@@ -32,19 +32,30 @@ CLUES.forEach((c,i) => {
   d.className = 'spot'; d.innerHTML = `<i></i><div class="note" style="--rot:${c.rot}deg"><b>${esc(c.t)}</b>${esc(c.s)}</div>`;
   spotsEl.appendChild(d); c.el = d; c.note = d.querySelector('.note');
 });
+let zTop = 10;
 function placeSpots(){
-  const R = imgRect(), sr = spotsEl.getBoundingClientRect();
+  const R = imgRect(), sr = spotsEl.getBoundingClientRect(), W = sr.width, H = sr.height, M = 10;
   CLUES.forEach(c => {
-    const x = R.left + c.x*R.w - sr.left, y = R.top + c.y*R.h - sr.top;
-    c.px = x; c.py = y;
-    c.el.style.left = x+'px'; c.el.style.top = y+'px';
-    // Zettel so legen, dass er im Bild bleibt
-    const nw = c.note.offsetWidth || 220, nh = c.note.offsetHeight || 80;
-    let nx = -nw/2, ny = 26;
-    if (x + nx < 10) nx = 10 - x;
-    if (x + nx + nw > sr.width - 10) nx = sr.width - 10 - nw - x;
-    if (y + ny + nh > sr.height - 20) ny = -nh - 26;
-    c.note.style.left = nx+'px'; c.note.style.top = ny+'px';
+    c.px = R.left + c.x*R.w - sr.left; c.py = R.top + c.y*R.h - sr.top;
+    c.el.style.left = c.px+'px'; c.el.style.top = c.py+'px';
+  });
+  // Zettel ohne Überlappung legen: gefundene in Fundreihenfolge, jeder sucht die Lage mit der geringsten Überdeckung
+  const placed = [], order = [...found, ...CLUES.map((_,i) => i).filter(i => !found.has(i))];
+  const over = (a,b) => Math.max(0, Math.min(a.x+a.w,b.x+b.w) - Math.max(a.x,b.x)) * Math.max(0, Math.min(a.y+a.h,b.y+b.h) - Math.max(a.y,b.y));
+  order.forEach(i => {
+    const c = CLUES[i], nw = c.note.offsetWidth || 220, nh = c.note.offsetHeight || 80, x = c.px, y = c.py;
+    const cand = [[-nw/2, 28], [-nw/2, -nh-28], [-nw-26, -nh/2], [26, -nh/2], [-nw+20, 28], [-20, 28], [-nw+20, -nh-28], [-20, -nh-28]];
+    let best = null;
+    cand.forEach(([dx,dy], k) => {
+      let ax = Math.min(Math.max(x+dx, M), W-M-nw), ay = Math.min(Math.max(y+dy, M+60), H-M-nh);
+      const r = {x:ax, y:ay, w:nw, h:nh};
+      let cost = k*40 + Math.abs(ax-(x+dx)) + Math.abs(ay-(y+dy));
+      placed.forEach(p => cost += over(r,p)*4);
+      CLUES.forEach(o => { if (o.x > -1) cost += over(r, {x:o.px-20, y:o.py-20, w:40, h:40})*2; });
+      if (!best || cost < best.cost) best = {cost, r};
+    });
+    if (found.has(i)) placed.push({x:best.r.x-14, y:best.r.y-14, w:best.r.w+28, h:best.r.h+28});
+    c.note.style.left = (best.r.x - x)+'px'; c.note.style.top = (best.r.y - y)+'px';
   });
 }
 
@@ -128,7 +139,7 @@ sndBtn.addEventListener('click', () => { soundOn = !soundOn; try{ localStorage.s
 paintSnd();
 
 function discover(i){
-  found.add(i); CLUES[i].el.classList.add('found'); paper(true);
+  found.add(i); CLUES[i].el.style.zIndex = ++zTop; placeSpots(); CLUES[i].el.classList.add('found'); paper(true);
   $('#cnt').textContent = I.count.replace('{n}', found.size);
   if (navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
   if (found.size === 2) $('#taskTxt').textContent = I.task2;
