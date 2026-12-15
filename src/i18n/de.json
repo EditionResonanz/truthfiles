@@ -46,7 +46,7 @@
   "verdict_h": "Die Gendarmerie sagt: Selbstmord.",
   "verdict_q": "Mein Sohn hat sich nicht erschossen. Er wurde ermordet. Sie haben Zeit bis zu seiner Beerdigung.",
   "verdict_who": "Auguste Wendler, Mutter des Toten",
-  "accept": "Den Fall annehmen",
+  "accept": "Zum Tatort",
   "more": "Erst mehr erfahren",
   "scroll_label": "Weiter nach unten",
   "true_kicker": "True Crime zum Selberlösen",
@@ -189,5 +189,6 @@
   "gate_sound": "Mit Ton erleben – Lautsprecher an",
   "gate_quiet": "ohne Ton ansehen",
   "snd_on": "Ton an",
-  "snd_off": "Ton aus"
+  "snd_off": "Ton aus",
+  "play_free": "Gratis spielen"
 }

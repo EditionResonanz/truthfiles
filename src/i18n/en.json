@@ -46,7 +46,7 @@
   "verdict_h": "The gendarmes say: suicide.",
   "verdict_q": "My son did not shoot himself. He was murdered. You have until his funeral.",
   "verdict_who": "Auguste Wendler, the dead man's mother",
-  "accept": "Take the case",
+  "accept": "To the crime scene",
   "more": "Tell me more first",
   "scroll_label": "Scroll down",
   "true_kicker": "True crime you solve yourself",
@@ -189,5 +189,6 @@
   "gate_sound": "Best with sound – speakers on",
   "gate_quiet": "continue without sound",
   "snd_on": "Sound on",
-  "snd_off": "Sound off"
+  "snd_off": "Sound off",
+  "play_free": "Play for free"
 }
