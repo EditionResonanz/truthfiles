@@ -67,7 +67,7 @@ def page(l):
         'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/{p["id"]}.webp" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="560" height="746"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
         'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
         'JSONLD': jsonld(l),
-        'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip')}, ensure_ascii=False).replace('</', '<\\/'),
+        'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/'),
     }
     def sub(m):
         k = m.group(1)

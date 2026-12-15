@@ -184,5 +184,10 @@
       "q": "Which languages are available?",
       "a": "The website is in German and English. The first case is currently playable in German; the English edition is in production, and more languages will follow."
     }
-  ]
+  ],
+  "gate_btn": "Open the file",
+  "gate_sound": "Best with sound – speakers on",
+  "gate_quiet": "continue without sound",
+  "snd_on": "Sound on",
+  "snd_off": "Sound off"
 }

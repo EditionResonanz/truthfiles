@@ -184,5 +184,10 @@
       "q": "In welchen Sprachen gibt es Truth Files?",
       "a": "Die Website gibt es auf Deutsch und Englisch. Der erste Fall ist auf Deutsch spielbar, die englische Fassung entsteht gerade, weitere Sprachen folgen."
     }
-  ]
+  ],
+  "gate_btn": "Akte öffnen",
+  "gate_sound": "Mit Ton erleben – Lautsprecher an",
+  "gate_quiet": "ohne Ton ansehen",
+  "snd_on": "Ton an",
+  "snd_off": "Ton aus"
 }

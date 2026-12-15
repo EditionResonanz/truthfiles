@@ -43,6 +43,11 @@
   <header class="brand"><h1><span>Truth</span> <b>Files</b><small>{{h1_sub}}</small></h1></header>
   {{LANGS}}
 
+  <button class="snd" id="snd" type="button" aria-pressed="true" title="{{snd_off}}"><span class="ico" aria-hidden="true"></span><span class="lbl">{{snd_off}}</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>{{gate_btn}}</b><small>{{gate_sound}}</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">{{gate_quiet}}</button>
+  </div>
   <div class="cold" id="cold">
     <span class="based">{{based}}</span>
     {{LINES}}

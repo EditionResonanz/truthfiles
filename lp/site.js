@@ -84,15 +84,51 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 
-/* Ton: kurzes Papier-/Klick-Geräusch, nur nach einer Berührung */
-let ac = null;
-function blip(f=520){ try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==='suspended') ac.resume();
-  const o = ac.createOscillator(), g = ac.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.value=.0001;
-  o.connect(g); g.connect(ac.destination); const t=ac.currentTime; g.gain.exponentialRampToValueAtTime(.08,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.35);
-  o.frequency.exponentialRampToValueAtTime(f*.6,t+.3); o.start(t); o.stop(t+.4);}catch(e){} }
+/* Ton: Browser erlauben Ton erst nach einem Klick oder Tipp */
+let ac = null, soundOn = true;
+try{ soundOn = localStorage.getItem('tf_snd') !== '0' }catch(e){}
+function audio(){ if (!soundOn) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==='suspended') ac.resume(); return ac }catch(e){ return null } }
+let noiseBuf = null;
+function noise(c){ if (noiseBuf) return noiseBuf; const n = c.sampleRate*.25|0; noiseBuf = c.createBuffer(1, n, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i=0;i<n;i++) d[i] = Math.random()*2-1; return noiseBuf; }
+/* Schreibmaschinen-Anschlag: Metallklick + dumpfer Typenhebel, jedes Mal etwas anders */
+function key(ch){ const c = audio(); if (!c) return; const t = c.currentTime + .002, soft = ch === ' ';
+  const v = (soft ? .45 : 1) * (.8 + Math.random()*.4);
+  const src = c.createBufferSource(); src.buffer = noise(c); src.playbackRate.value = .9 + Math.random()*.3;
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random()*1800; bp.Q.value = 1.4;
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.42*v, t+.002); g.gain.exponentialRampToValueAtTime(.0001, t+.045);
+  src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t, Math.random()*.15); src.stop(t+.06);
+  const o = c.createOscillator(), g2 = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(190 + Math.random()*40, t); o.frequency.exponentialRampToValueAtTime(70, t+.05);
+  g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(.32*v, t+.003); g2.gain.exponentialRampToValueAtTime(.0001, t+.07);
+  o.connect(g2); g2.connect(c.destination); o.start(t); o.stop(t+.08); }
+/* Zeilenende: Glöckchen und Wagenrücklauf */
+function bell(){ const c = audio(); if (!c) return; const t = c.currentTime;
+  [2093, 4186*1.01].forEach((f,i) => { const o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(i? .03 : .09, t+.004); g.gain.exponentialRampToValueAtTime(.0001, t+1.1);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+1.2); });
+  const src = c.createBufferSource(); src.buffer = noise(c); const lp = c.createBiquadFilter(); lp.type='bandpass'; lp.Q.value=.7;
+  lp.frequency.setValueAtTime(900, t+.18); lp.frequency.exponentialRampToValueAtTime(2600, t+.5);
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t+.18); g.gain.exponentialRampToValueAtTime(.12, t+.24); g.gain.exponentialRampToValueAtTime(.0001, t+.55);
+  src.connect(lp); lp.connect(g); g.connect(c.destination); src.start(t+.18); src.stop(t+.56); }
+/* Fundstück: Papierkarte wird ins Licht gezogen, dazu ein tiefer, gedämpfter Schlag wie ein Herzschlag */
+function paper(deep){ const c = audio(); if (!c) return; const t = c.currentTime + .005;
+  const src = c.createBufferSource(); src.buffer = noise(c); src.playbackRate.value = .55;
+  const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .9; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(3800, t+.16);
+  const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t+.03); g.gain.linearRampToValueAtTime(.05, t+.11); g.gain.exponentialRampToValueAtTime(.0001, t+.22);
+  src.connect(f); f.connect(g); g.connect(c.destination); src.start(t, Math.random()*.1); src.stop(t+.24);
+  if (!deep) return;
+  [0, .19].forEach((d,i) => { const o = c.createOscillator(), g2 = c.createGain(), tt = t + .05 + d; o.type = 'sine';
+    o.frequency.setValueAtTime(i ? 52 : 58, tt); o.frequency.exponentialRampToValueAtTime(38, tt+.25);
+    g2.gain.setValueAtTime(.0001, tt); g2.gain.exponentialRampToValueAtTime(i ? .22 : .32, tt+.012); g2.gain.exponentialRampToValueAtTime(.0001, tt+.35);
+    o.connect(g2); g2.connect(c.destination); o.start(tt); o.stop(tt+.4); }); }
+/* Schalter Ton an/aus */
+const sndBtn = $('#snd');
+function paintSnd(){ sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.classList.toggle('off', !soundOn);
+  const l = soundOn ? I.snd_off : I.snd_on; sndBtn.title = l; sndBtn.querySelector('.lbl').textContent = l; }
+sndBtn.addEventListener('click', () => { soundOn = !soundOn; try{ localStorage.setItem('tf_snd', soundOn ? '1' : '0') }catch(e){} if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); });
+paintSnd();
 
 function discover(i){
-  found.add(i); CLUES[i].el.classList.add('found'); blip(440 + found.size*80);
+  found.add(i); CLUES[i].el.classList.add('found'); paper(true);
   $('#cnt').textContent = I.count.replace('{n}', found.size);
   if (navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
   if (found.size === 2) $('#taskTxt').textContent = I.task2;
@@ -112,8 +148,8 @@ async function typeLines(){
   for (const p of lines){
     const t = p.dataset.t; p.classList.add('cur');
     if (reduce){ p.textContent = t; }
-    else for (let k=1; k<=t.length; k++){ p.textContent = t.slice(0,k); await sleep(t[k-1]==='.'||t[k-1]===','?180:38); }
-    p.classList.remove('cur'); await sleep(420);
+    else for (let k=1; k<=t.length; k++){ const ch = t[k-1]; p.textContent = t.slice(0,k); key(ch); await sleep(ch==='.'||ch===','||ch==='…' ? 210 : 52 + Math.random()*38); }
+    p.classList.remove('cur'); if (!reduce) bell(); await sleep(reduce ? 420 : 900);
   }
   $('#big').classList.remove('hide'); await sleep(1400);
   $('#task').classList.remove('hide');
@@ -122,7 +158,19 @@ async function typeLines(){
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function init(){ placeSpots(); requestAnimationFrame(tick); typeLines(); }
+/* Eingang: erst nach dem Klick beginnt die Schreibmaschine, damit der Ton mitlaufen darf */
+let started = false, ready = false, wantStart = false;
+const gate = $('#gate');
+function begin(withSound){
+  if (started) return; started = true;
+  if (!withSound){ soundOn = false; paintSnd(); } else audio();
+  gate.classList.add('gone'); setTimeout(() => gate.remove(), 700);
+  if (ready) typeLines(); else wantStart = true;
+}
+$('#gateBtn').addEventListener('click', () => begin(soundOn));
+$('#gateQuiet').addEventListener('click', () => begin(false));
+addEventListener('keydown', e => { if (!started && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); begin(soundOn); } });
+function init(){ placeSpots(); requestAnimationFrame(tick); ready = true; if (wantStart) typeLines(); }
 if (lit.complete) init(); else lit.addEventListener('load', init);
 addEventListener('resize', placeSpots);
 
@@ -137,7 +185,7 @@ if (!reduce){ addEventListener('scroll', () => requestAnimationFrame(par), {pass
 
 /* ---------- Ermittlungstafel ---------- */
 const cork = $('#cork'), svg = $('#strings');
-cork.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); blip(300); }));
+cork.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); paper(false); }));
 function strings(){
   const R = cork.getBoundingClientRect(), pins = [...cork.querySelectorAll('.pin')].map(p => { const q = p.getBoundingClientRect(); return [q.left - R.left + 8, q.top - R.top + 8]; });
   const order = [[0,1],[1,2],[0,4],[2,3],[3,5],[4,3],[0,3]];
