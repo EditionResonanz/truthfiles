@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="{{base}}/{{lang}}/">
+{{HREFLANG}}
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_description}}">
+<meta property="og:image" content="{{base}}/lp/og.jpg">
+<meta property="og:url" content="{{base}}/{{lang}}/">
+<meta property="og:locale" content="{{lang}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../lp/hero.webp" as="image">
+<link rel="stylesheet" href="../lp/fonts.css">
+<link rel="stylesheet" href="../lp/site.css">
+</head>
+<body>
+
+<!-- 1 · Der Raum im Dunkeln -->
+<section id="scene" aria-label="{{scene_label}}">
+  <div class="stage" id="stage">
+    <img class="dark" src="../lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="../lp/hero.webp" alt="{{hero_alt}}">
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="brand"><span>Truth</span> <b>Files</b></header>
+  {{LANGS}}
+
+  <div class="cold" id="cold">
+    <span class="based">{{based}}</span>
+    {{LINES}}
+    <p class="big hide" id="big">{{big}}</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">{{task}}</span></p>
+      <div class="count" id="cnt">{{COUNT0}}</div>
+      <button class="lightbtn" id="lightOn">{{light_on}}</button>
+    </div>
+  </div>
+
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../lp/auguste.webp" alt="{{verdict_who}}">
+    <div>
+      <h2 id="vh">{{verdict_h}}</h2>
+      <q>{{verdict_q}}</q>
+      <small>{{verdict_who}}</small>
+      <div class="acts">
+        <a class="btn" href="{{play_url}}">{{accept}}</a>
+        <a class="btn ghost" href="#wahr">{{more}}</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scrollhint" href="#wahr" aria-label="{{scroll_label}}"><span></span></a>
+</section>
+
+<!-- 2 · Wahr -->
+<section id="wahr" class="band town">
+  <div class="bg" style="background-image:url(../lp/stadt.webp)"></div>
+  <div class="inner rv">
+    <p class="kicker">{{true_kicker}}</p>
+    <h2>{{true_h}}</h2>
+    <p class="lead">{{true_p}}</p>
+  </div>
+</section>
+
+<!-- 3 · Die Verdächtigen -->
+<section id="board" class="band">
+  <div class="inner">
+    <p class="kicker rv">{{board_kicker}}</p>
+    <h2 class="rv">{{board_h}}</h2>
+    <div class="cork" id="cork">
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+    </div>
+    <p class="hint rv">{{board_hint}}</p>
+  </div>
+</section>
+
+<!-- 4 · So ermittelst du -->
+<section id="how" class="band paper">
+  <div class="inner">
+    <p class="kicker rv">{{how_kicker}}</p>
+    <h2 class="rv">{{how_h}}</h2>
+    <ol class="steps">
+      {{STEPS}}
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Hör hin -->
+<section id="voice" class="band">
+  <div class="inner voicebox rv">
+    <button class="play" id="play" aria-label="{{play}}"><span class="ico"></span></button>
+    <div>
+      <p class="kicker">{{voice_kicker}}</p>
+      <h2>{{voice_h}}</h2>
+      <p class="lead">{{voice_p}} <span class="dim">{{voice_tag}} · {{audio_len}}</span></p>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+    </div>
+    <audio id="aud" src="{{audio}}" preload="none"></audio>
+  </div>
+</section>
+
+<!-- 6 · Der Fall -->
+<section id="case" class="band final">
+  <div class="bg" style="background-image:url(../lp/friedhof.webp)"></div>
+  <div class="inner">
+    <div class="file rv">
+      <div class="tab">{{file_tab}}</div>
+      <div class="stamp">{{stamp}}</div>
+      <p class="meta">{{case_meta}}</p>
+      <h2>{{case_h}}</h2>
+      <p>{{case_p}}</p>
+      <a class="btn big" href="{{play_url}}">{{accept}}</a>
+      {{LANGNOTE}}
+      <p class="fine">{{case_fine}}</p>
+    </div>
+    <div class="soon rv">
+      <p class="kicker">{{soon}}</p>
+      <div class="covers">
+        {{COVERS}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>{{tagline}}</p>
+  <p class="dim">{{foot_note}}</p>
+  <nav><a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a></nav>
+  {{LANGS_FOOT}}
+</footer>
+
+<script type="application/json" id="i18n">{{I18N}}</script>
+<script src="../lp/site.js"></script>
+</body>
+</html>

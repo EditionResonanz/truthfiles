@@ -1,0 +1,87 @@
+{
+  "lang": "en",
+  "name": "English",
+  "short": "EN",
+  "play_url": "../spiel.html",
+  "audio": "../lp/audio/en_prolog.mp3",
+  "audio_len": "0:22",
+  "title": "Truth Files – True cases. Your investigation.",
+  "description": "Solve real historical murder cases. Case 1: The Bridegroom of Silberberg, Saxony 1907. Free, no account, right in your browser.",
+  "og_title": "Truth Files – The Bridegroom of Silberberg",
+  "og_description": "Today was his wedding day. Instead, the bridegroom sits dead in his armchair. A true case. Can you solve it?",
+  "search": "Home page of a detective puzzle game based on true historical cases. Visitors sweep a lamp across a dark crime scene to find clues, then see an evidence board, how the game works, a voice sample and the file of the first case. Painted noir style in dark brown, paper and blood red.",
+  "lang_label": "Language",
+
+  "scene_label": "The crime scene",
+  "hero_alt": "A room at dawn. A dead man sits in a wing chair, a revolver lies on the floor, a wedding suit hangs on the wardrobe.",
+  "based": "Based on a true case · Saxony 1907",
+  "lines": ["Silberberg, in the Ore Mountains.", "Tuesday, 14 May 1907, 7:10 a.m.", "Today was meant to be his wedding day."],
+  "big": "Instead, the bridegroom sits dead in his armchair.",
+  "task": "Take the lamp. Search the room.",
+  "task_touch": "Move your finger across the picture. Search the room.",
+  "task2": "Keep going. Something is wrong here.",
+  "count": "{n} of 4 clues",
+  "light_on": "Lights on",
+  "clues": [
+    {"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."},
+    {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."},
+    {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."},
+    {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}
+  ],
+  "verdict_h": "The gendarmes say: suicide.",
+  "verdict_q": "My son did not shoot himself. He was murdered. You have until his funeral.",
+  "verdict_who": "Auguste Wendler, the dead man's mother",
+  "accept": "Take the case",
+  "more": "Tell me more first",
+  "scroll_label": "Scroll down",
+
+  "true_kicker": "Not fiction. History.",
+  "true_h": "Every case in Truth&nbsp;Files<br>really happened.",
+  "true_p": "We retell solved murder cases from history. Names and side stories are changed; the core is real. What truly happened, you only learn once you have made your accusation.",
+
+  "board_kicker": "The evidence board",
+  "board_h": "One of them is lying.<br><em>At least.</em>",
+  "board_hint": "Tap a photo.",
+  "note": "Note",
+  "flip": "Turn the note over",
+  "people": [
+    {"id": "lotte", "n": "Lotte Krämer", "r": "the bride, 22", "b": "She was to be married on 14 May. Today."},
+    {"id": "emil", "n": "Emil Wendler", "r": "the victim's brother, 29", "b": "Sleepless. Smells of stale smoke. And he owes his brother a great deal of money."},
+    {"id": "kraemer", "n": "Theodor Krämer", "r": "the mayor, 55", "b": "The first man in town. He stays standing and offers no chair."},
+    {"id": "paul", "n": "Paul Hartig", "r": "a clerk, 25", "b": "Turns his cap in his hands. Cheap aftershave, cold sweat."},
+    {"id": "minna", "n": "Minna Lehmann", "r": "a maid, 19", "b": "Was accused of theft. Keeps glancing at the door."},
+    {"id": "wenzel", "n": "Ottilie Wenzel", "r": "the landlady, 61", "b": "She found the body. “Such a fine gentleman. Always paid his rent on time.”"}
+  ],
+
+  "how_kicker": "How you investigate",
+  "how_h": "Three acts. One accusation.",
+  "steps": [
+    {"img": "ev_briefe", "alt": "Letters and envelopes", "no": "I", "h": "Secure the evidence", "p": "24 clues: letters, train tickets, newspaper reports. Some tell the truth. Some do not."},
+    {"img": "ev_telegramm", "alt": "A telegram", "no": "II", "h": "Question the witnesses", "p": "Ten people, thirteen lies. Ask again, confront them with evidence, and listen for what they leave out."},
+    {"img": "ev_zeitung", "alt": "A newspaper from 1907", "no": "III", "h": "Make your accusation", "p": "Who, how and why. Your accusation is checked point by point. Then you learn what really happened."}
+  ],
+
+  "voice_kicker": "Listen closely",
+  "voice_h": "Every character has a voice of their own.",
+  "voice_p": "The whole case is voiced, from the prologue to the verdict.",
+  "voice_tag": "Prologue",
+  "play": "Play the prologue",
+  "pause": "Pause",
+
+  "file_tab": "File 1",
+  "stamp": "Free",
+  "case_meta": "Saxony 1907 · about 60 minutes · 16+",
+  "case_h": "The Bridegroom of Silberberg",
+  "case_p": "A dead man in his armchair, a bride without tears, a whole small town full of secrets. And the clock runs until the funeral.",
+  "case_fine": "No account, no ads. In your browser, on phone or computer. Best with sound on.",
+  "case_lang_note": "The case is currently playable in German. The English edition is in production.",
+  "soon": "More files in preparation",
+  "locked": "Sealed",
+
+  "tagline": "True cases. Your investigation.",
+  "foot_note": "All voices are AI voices. All pictures are painted and do not show the real people.",
+  "imprint": "Legal notice",
+  "privacy": "Privacy",
+  "imprint_url": "https://humane-weltformel.de/impressum.html",
+  "privacy_url": "https://humane-weltformel.de/datenschutz.html"
+}

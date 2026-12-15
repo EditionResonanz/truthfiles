@@ -1,0 +1,87 @@
+{
+  "lang": "de",
+  "name": "Deutsch",
+  "short": "DE",
+  "play_url": "../spiel.html",
+  "audio": "../lp/audio/de_prolog.mp3",
+  "audio_len": "0:25",
+  "title": "Truth Files – Wahre Fälle. Deine Ermittlung.",
+  "description": "Löse echte historische Kriminalfälle. Fall 1: Der Bräutigam von Silberberg, Sachsen 1907. Gratis, ohne Konto, im Browser.",
+  "og_title": "Truth Files – Der Bräutigam von Silberberg",
+  "og_description": "Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?",
+  "search": "Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.",
+  "lang_label": "Sprache",
+
+  "scene_label": "Der Tatort",
+  "hero_alt": "Ein Zimmer im Morgengrauen. Im Ohrensessel sitzt ein Toter, am Boden liegt ein Revolver, am Schrank hängt der Hochzeitsanzug.",
+  "based": "Nach einem wahren Fall · Sachsen 1907",
+  "lines": ["Silberberg im Erzgebirge.", "Dienstag, 14. Mai 1907, 7:10 Uhr.", "Heute sollte Hochzeit gefeiert werden."],
+  "big": "Doch der Bräutigam sitzt tot in seinem Sessel.",
+  "task": "Nimm die Lampe. Such den Raum ab.",
+  "task_touch": "Fahr mit dem Finger über das Bild. Such den Raum ab.",
+  "task2": "Weiter. Hier stimmt etwas nicht.",
+  "count": "{n} von 4 Spuren",
+  "light_on": "Licht an",
+  "clues": [
+    {"t": "Der Tote", "s": "Carl Wendler. Er sitzt, als wäre er nur kurz eingenickt."},
+    {"t": "Am Boden", "s": "Ein Revolver. Die Gendarmerie sagt: Selbstmord."},
+    {"t": "Am Schrank", "s": "Der Hochzeitsanzug. Gebügelt, bereit für heute."},
+    {"t": "Auf der Kommode", "s": "Ein Brautstrauß. Weiße Rosen, eine rote."}
+  ],
+  "verdict_h": "Die Gendarmerie sagt: Selbstmord.",
+  "verdict_q": "Mein Sohn hat sich nicht erschossen. Er wurde ermordet. Sie haben Zeit bis zu seiner Beerdigung.",
+  "verdict_who": "Auguste Wendler, Mutter des Toten",
+  "accept": "Den Fall annehmen",
+  "more": "Erst mehr erfahren",
+  "scroll_label": "Weiter nach unten",
+
+  "true_kicker": "Kein Krimi. Geschichte.",
+  "true_h": "Jeder Fall in Truth&nbsp;Files<br>ist wirklich passiert.",
+  "true_p": "Wir erzählen gelöste Kriminalfälle aus der Geschichte nach. Namen und Nebenschauplätze sind verändert, der Kern ist echt. Was damals wirklich geschah, erfährst du erst, wenn du deine Anklage erhoben hast.",
+
+  "board_kicker": "Die Ermittlungstafel",
+  "board_h": "Einer von ihnen lügt.<br><em>Mindestens.</em>",
+  "board_hint": "Tipp auf ein Foto.",
+  "note": "Notiz",
+  "flip": "Notiz umdrehen",
+  "people": [
+    {"id": "lotte", "n": "Lotte Krämer", "r": "die Braut, 22", "b": "Sie wollte am 14. Mai heiraten. Heute."},
+    {"id": "emil", "n": "Emil Wendler", "r": "Bruder des Toten, 29", "b": "Übernächtigt. Riecht nach kaltem Rauch. Und er schuldet seinem Bruder viel Geld."},
+    {"id": "kraemer", "n": "Theodor Krämer", "r": "Bürgermeister, 55", "b": "Der erste Mann der Stadt. Er bleibt stehen und bietet keinen Stuhl an."},
+    {"id": "paul", "n": "Paul Hartig", "r": "Handlungsgehilfe, 25", "b": "Dreht seine Mütze in den Händen. Billiges Rasierwasser, kalter Schweiß."},
+    {"id": "minna", "n": "Minna Lehmann", "r": "Dienstmädchen, 19", "b": "Wurde des Diebstahls beschuldigt. Schaut immer wieder zur Tür."},
+    {"id": "wenzel", "n": "Ottilie Wenzel", "r": "Zimmerwirtin, 61", "b": "Sie hat den Toten gefunden. „So ein feiner Herr. So pünktlich mit der Miete.“"}
+  ],
+
+  "how_kicker": "So ermittelst du",
+  "how_h": "Drei Akte. Eine Anklage.",
+  "steps": [
+    {"img": "ev_briefe", "alt": "Briefe und Umschläge", "no": "I", "h": "Spuren sichern", "p": "24 Indizien: Briefe, Fahrkarten, Zeitungsmeldungen. Manche sagen die Wahrheit. Manche nicht."},
+    {"img": "ev_telegramm", "alt": "Ein Telegramm", "no": "II", "h": "Zeugen verhören", "p": "Zehn Menschen, dreizehn Lügen. Frag nach, halte ihnen Indizien vor, und achte auf das, was sie nicht sagen."},
+    {"img": "ev_zeitung", "alt": "Eine Zeitung von 1907", "no": "III", "h": "Anklage erheben", "p": "Wer, wie und warum. Deine Anklage wird Punkt für Punkt geprüft. Danach erfährst du, was damals wirklich geschah."}
+  ],
+
+  "voice_kicker": "Hör genau hin",
+  "voice_h": "Jede Figur hat ihre eigene Stimme.",
+  "voice_p": "Der ganze Fall ist vertont, vom Prolog bis zum Urteil.",
+  "voice_tag": "Prolog",
+  "play": "Prolog anhören",
+  "pause": "Pause",
+
+  "file_tab": "Akte 1",
+  "stamp": "Gratis",
+  "case_meta": "Sachsen 1907 · etwa 60 Minuten · ab 16",
+  "case_h": "Der Bräutigam von Silberberg",
+  "case_p": "Ein Toter im Sessel, eine Braut ohne Tränen, ein ganzes Städtchen voller Geheimnisse. Und die Uhr läuft bis zur Beerdigung.",
+  "case_fine": "Kein Konto, keine Werbung. Im Browser, am Handy wie am Rechner. Mit Ton am schönsten.",
+  "case_lang_note": "",
+  "soon": "Weitere Akten in Vorbereitung",
+  "locked": "Verschlossen",
+
+  "tagline": "Wahre Fälle. Deine Ermittlung.",
+  "foot_note": "Alle Stimmen sind KI-Stimmen. Alle Bilder sind gemalt und zeigen nicht die echten Personen.",
+  "imprint": "Impressum",
+  "privacy": "Datenschutz",
+  "imprint_url": "https://humane-weltformel.de/impressum.html",
+  "privacy_url": "https://humane-weltformel.de/datenschutz.html"
+}

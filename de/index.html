@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truth Files – Wahre Fälle. Deine Ermittlung.</title>
+<meta name="claude:search" content="Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.">
+<meta name="description" content="Löse echte historische Kriminalfälle. Fall 1: Der Bräutigam von Silberberg, Sachsen 1907. Gratis, ohne Konto, im Browser.">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="https://truthfiles.app/de/">
+<link rel="alternate" hreflang="de" href="https://truthfiles.app/de/">
+<link rel="alternate" hreflang="en" href="https://truthfiles.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://truthfiles.app/">
+<meta property="og:title" content="Truth Files – Der Bräutigam von Silberberg">
+<meta property="og:description" content="Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?">
+<meta property="og:image" content="https://truthfiles.app/lp/og.jpg">
+<meta property="og:url" content="https://truthfiles.app/de/">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../lp/hero.webp" as="image">
+<link rel="stylesheet" href="../lp/fonts.css">
+<link rel="stylesheet" href="../lp/site.css">
+</head>
+<body>
+
+<!-- 1 · Der Raum im Dunkeln -->
+<section id="scene" aria-label="Der Tatort">
+  <div class="stage" id="stage">
+    <img class="dark" src="../lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="../lp/hero.webp" alt="Ein Zimmer im Morgengrauen. Im Ohrensessel sitzt ein Toter, am Boden liegt ein Revolver, am Schrank hängt der Hochzeitsanzug.">
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="brand"><span>Truth</span> <b>Files</b></header>
+  <nav class="langs" aria-label="Sprache"><a href="../de/" hreflang="de" lang="de" data-lang="de" aria-current="true" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></nav>
+
+  <div class="cold" id="cold">
+    <span class="based">Nach einem wahren Fall · Sachsen 1907</span>
+    <p class="tw" data-t="Silberberg im Erzgebirge."></p>
+    <p class="tw" data-t="Dienstag, 14. Mai 1907, 7:10 Uhr."></p>
+    <p class="tw" data-t="Heute sollte Hochzeit gefeiert werden."></p>
+    <p class="big hide" id="big">Doch der Bräutigam sitzt tot in seinem Sessel.</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">Nimm die Lampe. Such den Raum ab.</span></p>
+      <div class="count" id="cnt">0 von 4 Spuren</div>
+      <button class="lightbtn" id="lightOn">Licht an</button>
+    </div>
+  </div>
+
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../lp/auguste.webp" alt="Auguste Wendler, Mutter des Toten">
+    <div>
+      <h2 id="vh">Die Gendarmerie sagt: Selbstmord.</h2>
+      <q>Mein Sohn hat sich nicht erschossen. Er wurde ermordet. Sie haben Zeit bis zu seiner Beerdigung.</q>
+      <small>Auguste Wendler, Mutter des Toten</small>
+      <div class="acts">
+        <a class="btn" href="../spiel.html">Den Fall annehmen</a>
+        <a class="btn ghost" href="#wahr">Erst mehr erfahren</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scrollhint" href="#wahr" aria-label="Weiter nach unten"><span></span></a>
+</section>
+
+<!-- 2 · Wahr -->
+<section id="wahr" class="band town">
+  <div class="bg" style="background-image:url(../lp/stadt.webp)"></div>
+  <div class="inner rv">
+    <p class="kicker">Kein Krimi. Geschichte.</p>
+    <h2>Jeder Fall in Truth&nbsp;Files<br>ist wirklich passiert.</h2>
+    <p class="lead">Wir erzählen gelöste Kriminalfälle aus der Geschichte nach. Namen und Nebenschauplätze sind verändert, der Kern ist echt. Was damals wirklich geschah, erfährst du erst, wenn du deine Anklage erhoben hast.</p>
+  </div>
+</section>
+
+<!-- 3 · Die Verdächtigen -->
+<section id="board" class="band">
+  <div class="inner">
+    <p class="kicker rv">Die Ermittlungstafel</p>
+    <h2 class="rv">Einer von ihnen lügt.<br><em>Mindestens.</em></h2>
+    <div class="cork" id="cork">
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+    </div>
+    <p class="hint rv">Tipp auf ein Foto.</p>
+  </div>
+</section>
+
+<!-- 4 · So ermittelst du -->
+<section id="how" class="band paper">
+  <div class="inner">
+    <p class="kicker rv">So ermittelst du</p>
+    <h2 class="rv">Drei Akte. Eine Anklage.</h2>
+    <ol class="steps">
+      <li class="rv"><img src="../lp/ev_briefe.webp" alt="Briefe und Umschläge" loading="lazy"><span class="no">I</span><h3>Spuren sichern</h3><p>24 Indizien: Briefe, Fahrkarten, Zeitungsmeldungen. Manche sagen die Wahrheit. Manche nicht.</p></li>
+      <li class="rv"><img src="../lp/ev_telegramm.webp" alt="Ein Telegramm" loading="lazy"><span class="no">II</span><h3>Zeugen verhören</h3><p>Zehn Menschen, dreizehn Lügen. Frag nach, halte ihnen Indizien vor, und achte auf das, was sie nicht sagen.</p></li>
+      <li class="rv"><img src="../lp/ev_zeitung.webp" alt="Eine Zeitung von 1907" loading="lazy"><span class="no">III</span><h3>Anklage erheben</h3><p>Wer, wie und warum. Deine Anklage wird Punkt für Punkt geprüft. Danach erfährst du, was damals wirklich geschah.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Hör hin -->
+<section id="voice" class="band">
+  <div class="inner voicebox rv">
+    <button class="play" id="play" aria-label="Prolog anhören"><span class="ico"></span></button>
+    <div>
+      <p class="kicker">Hör genau hin</p>
+      <h2>Jede Figur hat ihre eigene Stimme.</h2>
+      <p class="lead">Der ganze Fall ist vertont, vom Prolog bis zum Urteil. <span class="dim">Prolog · 0:25</span></p>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+    </div>
+    <audio id="aud" src="../lp/audio/de_prolog.mp3" preload="none"></audio>
+  </div>
+</section>
+
+<!-- 6 · Der Fall -->
+<section id="case" class="band final">
+  <div class="bg" style="background-image:url(../lp/friedhof.webp)"></div>
+  <div class="inner">
+    <div class="file rv">
+      <div class="tab">Akte 1</div>
+      <div class="stamp">Gratis</div>
+      <p class="meta">Sachsen 1907 · etwa 60 Minuten · ab 16</p>
+      <h2>Der Bräutigam von Silberberg</h2>
+      <p>Ein Toter im Sessel, eine Braut ohne Tränen, ein ganzes Städtchen voller Geheimnisse. Und die Uhr läuft bis zur Beerdigung.</p>
+      <a class="btn big" href="../spiel.html">Den Fall annehmen</a>
+      
+      <p class="fine">Kein Konto, keine Werbung. Im Browser, am Handy wie am Rechner. Mit Ton am schönsten.</p>
+    </div>
+    <div class="soon rv">
+      <p class="kicker">Weitere Akten in Vorbereitung</p>
+      <div class="covers">
+        <figure><img src="../lp/covers/cover_zug.webp" alt="" loading="lazy"><figcaption>Verschlossen</figcaption></figure>
+        <figure><img src="../lp/covers/cover_moor.webp" alt="" loading="lazy"><figcaption>Verschlossen</figcaption></figure>
+        <figure><img src="../lp/covers/cover_uniform.webp" alt="" loading="lazy"><figcaption>Verschlossen</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>Wahre Fälle. Deine Ermittlung.</p>
+  <p class="dim">Alle Stimmen sind KI-Stimmen. Alle Bilder sind gemalt und zeigen nicht die echten Personen.</p>
+  <nav><a href="https://humane-weltformel.de/impressum.html">Impressum</a> · <a href="https://humane-weltformel.de/datenschutz.html">Datenschutz</a></nav>
+  <nav class="langs foot" aria-label="Sprache"><a href="../de/" hreflang="de" lang="de" data-lang="de" aria-current="true" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></nav>
+</footer>
+
+<script type="application/json" id="i18n">{"clues": [{"t": "Der Tote", "s": "Carl Wendler. Er sitzt, als wäre er nur kurz eingenickt."}, {"t": "Am Boden", "s": "Ein Revolver. Die Gendarmerie sagt: Selbstmord."}, {"t": "Am Schrank", "s": "Der Hochzeitsanzug. Gebügelt, bereit für heute."}, {"t": "Auf der Kommode", "s": "Ein Brautstrauß. Weiße Rosen, eine rote."}], "people": [{"id": "lotte", "n": "Lotte Krämer", "r": "die Braut, 22", "b": "Sie wollte am 14. Mai heiraten. Heute."}, {"id": "emil", "n": "Emil Wendler", "r": "Bruder des Toten, 29", "b": "Übernächtigt. Riecht nach kaltem Rauch. Und er schuldet seinem Bruder viel Geld."}, {"id": "kraemer", "n": "Theodor Krämer", "r": "Bürgermeister, 55", "b": "Der erste Mann der Stadt. Er bleibt stehen und bietet keinen Stuhl an."}, {"id": "paul", "n": "Paul Hartig", "r": "Handlungsgehilfe, 25", "b": "Dreht seine Mütze in den Händen. Billiges Rasierwasser, kalter Schweiß."}, {"id": "minna", "n": "Minna Lehmann", "r": "Dienstmädchen, 19", "b": "Wurde des Diebstahls beschuldigt. Schaut immer wieder zur Tür."}, {"id": "wenzel", "n": "Ottilie Wenzel", "r": "Zimmerwirtin, 61", "b": "Sie hat den Toten gefunden. „So ein feiner Herr. So pünktlich mit der Miete.“"}], "task": "Nimm die Lampe. Such den Raum ab.", "task_touch": "Fahr mit dem Finger über das Bild. Such den Raum ab.", "task2": "Weiter. Hier stimmt etwas nicht.", "count": "{n} von 4 Spuren", "play": "Prolog anhören", "pause": "Pause", "note": "Notiz", "flip": "Notiz umdrehen"}</script>
+<script src="../lp/site.js"></script>
+</body>
+</html>

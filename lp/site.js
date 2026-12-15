@@ -4,14 +4,16 @@ const $ = s => document.querySelector(s);
 const scene = $('#scene'), lit = $('#lit'), spotsEl = $('#spots');
 const IMG_W = 1530, IMG_H = 2720;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const I = JSON.parse($('#i18n').textContent);
+const touch = matchMedia('(hover: none)').matches;
+if (touch) $('#taskTxt').textContent = I.task_touch;
+/* Sprachwahl merken */
+document.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => { try{ localStorage.setItem('tf_lang', a.dataset.lang) }catch(e){} }));
 
 /* Spuren im Bild (Anteile der Bildbreite/-höhe). Nichts davon verrät die Lösung. */
-const CLUES = [
-  {x:.68, y:.685, t:'Der Tote', s:'Carl Wendler. Er sitzt, als wäre er nur kurz eingenickt.', rot:-3},
-  {x:.73, y:.815, t:'Am Boden', s:'Ein Revolver. Die Gendarmerie sagt: Selbstmord.', rot:2},
-  {x:.82, y:.43,  t:'Am Schrank', s:'Der Hochzeitsanzug. Gebügelt, bereit für heute.', rot:-2},
-  {x:.90, y:.575, t:'Auf der Kommode', s:'Ein Brautstrauß. Weiße Rosen, eine rote.', rot:3}
-];
+const POS = [ {x:.68, y:.685, rot:-3}, {x:.73, y:.815, rot:2}, {x:.82, y:.43, rot:-2}, {x:.90, y:.575, rot:3} ];
+const CLUES = POS.map((p,i) => ({...p, t: I.clues[i].t, s: I.clues[i].s}));
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const found = new Set();
 let done = false, beamOn = false;
 
@@ -27,7 +29,7 @@ function imgRect(){
 /* Spuren-Elemente anlegen */
 CLUES.forEach((c,i) => {
   const d = document.createElement('div');
-  d.className = 'spot'; d.innerHTML = `<i></i><div class="note" style="--rot:${c.rot}deg"><b>${c.t}</b>${c.s}</div>`;
+  d.className = 'spot'; d.innerHTML = `<i></i><div class="note" style="--rot:${c.rot}deg"><b>${esc(c.t)}</b>${esc(c.s)}</div>`;
   spotsEl.appendChild(d); c.el = d; c.note = d.querySelector('.note');
 });
 function placeSpots(){
@@ -91,9 +93,9 @@ function blip(f=520){ try{ ac = ac || new (window.AudioContext||window.webkitAud
 
 function discover(i){
   found.add(i); CLUES[i].el.classList.add('found'); blip(440 + found.size*80);
-  $('#cnt').textContent = found.size;
+  $('#cnt').textContent = I.count.replace('{n}', found.size);
   if (navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
-  if (found.size === 2) $('#taskTxt').textContent = 'Weiter. Hier stimmt etwas nicht.';
+  if (found.size === 2) $('#taskTxt').textContent = I.task2;
   if (found.size === CLUES.length) setTimeout(reveal, 1600);
 }
 
@@ -134,20 +136,13 @@ function par(){ bgs.forEach(b => { const r = b.parentElement.getBoundingClientRe
 if (!reduce){ addEventListener('scroll', () => requestAnimationFrame(par), {passive:true}); par(); }
 
 /* ---------- Ermittlungstafel ---------- */
-const PEOPLE = [
-  ['lotte','Lotte Krämer','die Braut, 22','Sie wollte am 14. Mai heiraten. Heute.'],
-  ['emil','Emil Wendler','Bruder des Toten, 29','Übernächtigt. Riecht nach kaltem Rauch. Und er schuldet seinem Bruder viel Geld.'],
-  ['kraemer','Theodor Krämer','Bürgermeister, 55','Der erste Mann der Stadt. Er bleibt stehen und bietet keinen Stuhl an.'],
-  ['paul','Paul Hartig','Handlungsgehilfe, 25','Dreht seine Mütze in den Händen. Billiges Rasierwasser, kalter Schweiß.'],
-  ['minna','Minna Lehmann','Dienstmädchen, 19','Wurde des Diebstahls beschuldigt. Schaut immer wieder zur Tür.'],
-  ['wenzel','Ottilie Wenzel','Zimmerwirtin, 61','Sie hat den Toten gefunden. „So ein feiner Herr. So pünktlich mit der Miete.“']
-];
+const PEOPLE = I.people;
 const cork = $('#cork'), svg = $('#strings');
 const rots = [-4,3,-2,2.5,-3,4];
-PEOPLE.forEach(([id,n,r,b],i) => {
+PEOPLE.forEach(({id,n,r,b},i) => {
   const c = document.createElement('button'); c.className = 'card'; c.style.setProperty('--rot', rots[i]+'deg');
-  c.setAttribute('aria-label', `${n}, ${r}. Notiz umdrehen`);
-  c.innerHTML = `<span class="pin"></span><div class="flip"><div class="face"><img src="lp/${id}.webp" alt="" loading="lazy"><span>${n}</span><small>${r}</small></div><div class="back"><b>Notiz</b>${b}</div></div>`;
+  c.setAttribute('aria-label', `${n}, ${r}. ${I.flip}`);
+  c.innerHTML = `<span class="pin"></span><div class="flip"><div class="face"><img src="../lp/${id}.webp" alt="" loading="lazy"><span>${esc(n)}</span><small>${esc(r)}</small></div><div class="back"><b>${esc(I.note)}</b>${esc(b)}</div></div>`;
   c.addEventListener('click', () => { c.classList.toggle('on'); blip(300); });
   cork.appendChild(c);
 });
@@ -173,8 +168,8 @@ let waveT = null;
 play.addEventListener('click', () => {
   if (aud.paused){ aud.play(); } else { aud.pause(); }
 });
-aud.addEventListener('play', () => { play.classList.add('on'); play.setAttribute('aria-label','Pause');
+aud.addEventListener('play', () => { play.classList.add('on'); play.setAttribute('aria-label', I.pause);
   waveT = setInterval(() => bars.forEach((b,i) => b.style.height = (6 + Math.abs(Math.sin(Date.now()/160 + i*.7)) * 30 * Math.random()) + 'px'), 110); });
-const stopWave = () => { play.classList.remove('on'); play.setAttribute('aria-label','Prolog anhören'); clearInterval(waveT); bars.forEach(b => b.style.height = '6px'); };
+const stopWave = () => { play.classList.remove('on'); play.setAttribute('aria-label', I.play); clearInterval(waveT); bars.forEach(b => b.style.height = '6px'); };
 aud.addEventListener('pause', stopWave); aud.addEventListener('ended', stopWave);
 })();
