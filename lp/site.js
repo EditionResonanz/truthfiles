@@ -46,11 +46,13 @@ function placeSpots(){
     const c = CLUES[i], nw = c.note.offsetWidth || 220, nh = c.note.offsetHeight || 80, x = c.px, y = c.py;
     const cand = [[-nw/2, 28], [-nw/2, -nh-28], [-nw-26, -nh/2], [26, -nh/2], [-nw+20, 28], [-20, 28], [-nw+20, -nh-28], [-20, -nh-28]];
     let best = null;
+    const cr = $('#cold').getBoundingClientRect(), cold = {x:cr.left-sr.left-16, y:cr.top-sr.top-16, w:cr.width+32, h:cr.height+32};
     cand.forEach(([dx,dy], k) => {
       let ax = Math.min(Math.max(x+dx, M), W-M-nw), ay = Math.min(Math.max(y+dy, M+60), H-M-nh);
       const r = {x:ax, y:ay, w:nw, h:nh};
       let cost = k*40 + Math.abs(ax-(x+dx)) + Math.abs(ay-(y+dy));
       placed.forEach(p => cost += over(r,p)*4);
+      cost += over(r, cold)*6;
       CLUES.forEach(o => { if (o.x > -1) cost += over(r, {x:o.px-20, y:o.py-20, w:40, h:40})*2; });
       if (!best || cost < best.cost) best = {cost, r};
     });
@@ -74,7 +76,9 @@ function tick(now){
     if (beamOn && now - lastMove > 6000){
       const next = CLUES.find((c,i) => !found.has(i));
       if (next){ const r = lit.getBoundingClientRect(), s = spotsEl.getBoundingClientRect();
-        tx += ((next.px + s.left - r.left) - tx) * .012; ty += ((next.py + s.top - r.top) - ty) * .012; }
+        const gx = (next.px + s.left - r.left) - tx, gy = (next.py + s.top - r.top) - ty, d = Math.hypot(gx, gy), stop = radius * .9;
+        // nur hinzeigen: der Kegel bleibt kurz vor der Spur stehen, finden muss man sie selbst
+        if (d > stop){ const k = .012 * (d - stop) / d; tx += gx * k; ty += gy * k; } }
     }
     cx += (tx - cx) * .18; cy += (ty - cy) * .18;
     targetR = beamOn ? beamSize() : 0;
@@ -87,7 +91,7 @@ function tick(now){
       CLUES.forEach((c,i) => {
         if (found.has(i)) return;
         const dx = (c.px + s.left - r.left) - cx, dy = (c.py + s.top - r.top) - cy;
-        if (Math.hypot(dx,dy) < radius*.42){ dwell[i] = (dwell[i]||0) + 1; if (dwell[i] > 14) discover(i); }
+        if (Math.hypot(dx,dy) < radius*.42 && now - lastMove < 6000){ dwell[i] = (dwell[i]||0) + 1; if (dwell[i] > 14) discover(i); }
         else dwell[i] = 0;
       });
     }
@@ -138,8 +142,26 @@ function paintSnd(){ sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.classL
 sndBtn.addEventListener('click', () => { soundOn = !soundOn; try{ localStorage.setItem('tf_snd', soundOn ? '1' : '0') }catch(e){} if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); });
 paintSnd();
 
+/* Handy: Fundstücke unten in einer Ablage statt über dem Bild, Einstiegstext macht Platz */
+const narrow = matchMedia('(max-width: 820px)');
+const dock = document.createElement('div'); dock.className = 'dock'; dock.setAttribute('aria-live','polite');
+dock.innerHTML = '<div class="dnote"></div><div class="dtabs"></div>'; scene.appendChild(dock);
+function showDock(i){
+  const c = CLUES[i];
+  dock.querySelector('.dnote').innerHTML = `<b>${esc(c.t)}</b>${esc(c.s)}`;
+  dock.querySelector('.dnote').style.setProperty('--rot', c.rot*.5+'deg');
+  dock.querySelectorAll('.dtabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  dock.classList.add('show'); dock.querySelector('.dnote').classList.remove('pop'); void dock.offsetWidth; dock.querySelector('.dnote').classList.add('pop');
+}
+function addTab(i){
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = CLUES[i].t;
+  b.addEventListener('click', () => showDock(i)); dock.querySelector('.dtabs').appendChild(b);
+}
+function hunt(){ if (narrow.matches) scene.classList.add('hunt'); }
+scene.addEventListener('pointerdown', e => { if (!e.target.closest('button,a') && $('#task') && !$('#task').classList.contains('hide')) hunt(); }, {passive:true});
+
 function discover(i){
-  found.add(i); CLUES[i].el.style.zIndex = ++zTop; placeSpots(); CLUES[i].el.classList.add('found'); paper(true);
+  found.add(i); CLUES[i].el.style.zIndex = ++zTop; placeSpots(); CLUES[i].el.classList.add('found'); addTab(i); showDock(i); hunt(); paper(true);
   $('#cnt').textContent = I.count.replace('{n}', found.size);
   if (navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
   if (found.size === 2) $('#taskTxt').textContent = I.task2;
