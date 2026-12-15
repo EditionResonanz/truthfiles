@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Truth Files – True cases. Your investigation.</title>
+<title>Truth Files – Free Murder Mystery Game Based on True Crime</title>
 <meta name="claude:search" content="Home page of a detective puzzle game based on true historical cases. Visitors sweep a lamp across a dark crime scene to find clues, then see an evidence board, how the game works, a voice sample and the file of the first case. Painted noir style in dark brown, paper and blood red.">
-<meta name="description" content="Solve real historical murder cases. Case 1: The Bridegroom of Silberberg, Saxony 1907. Free, no account, right in your browser.">
+<meta name="description" content="Truth Files is a murder mystery game for adults based on real historical crimes. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.">
 <meta name="theme-color" content="#0b0908">
 <link rel="canonical" href="https://truthfiles.app/en/">
 <link rel="alternate" hreflang="de" href="https://truthfiles.app/de/">
@@ -15,9 +15,19 @@
 <meta property="og:description" content="Today was his wedding day. Instead, the bridegroom sits dead in his armchair. A true case. Can you solve it?">
 <meta property="og:image" content="https://truthfiles.app/lp/og.jpg">
 <meta property="og:url" content="https://truthfiles.app/en/">
-<meta property="og:locale" content="en">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../lp/hero.webp" as="image">
+<link rel="preload" href="../lp/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../lp/fonts.css">
 <link rel="stylesheet" href="../lp/site.css">
 </head>
@@ -32,7 +42,7 @@
     <div class="grain"></div>
   </div>
 
-  <header class="brand"><span>Truth</span> <b>Files</b></header>
+  <header class="brand"><h1><span>Truth</span> <b>Files</b><small>Murder mystery game based on true crimes</small></h1></header>
   <nav class="langs" aria-label="Language"><a href="../de/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
 
   <div class="cold" id="cold">
@@ -68,7 +78,7 @@
 <section id="wahr" class="band town">
   <div class="bg" style="background-image:url(../lp/stadt.webp)"></div>
   <div class="inner rv">
-    <p class="kicker">Not fiction. History.</p>
+    <p class="kicker">True crime you solve yourself</p>
     <h2>Every case in Truth&nbsp;Files<br>really happened.</h2>
     <p class="lead">We retell solved murder cases from history. Names and side stories are changed; the core is real. What truly happened, you only learn once you have made your accusation.</p>
   </div>
@@ -81,6 +91,12 @@
     <h2 class="rv">One of them is lying.<br><em>At least.</em></h2>
     <div class="cork" id="cork">
       <svg class="strings" id="strings" aria-hidden="true"></svg>
+      <button class="card" style="--rot:-4deg" aria-label="Lotte Krämer, the bride, 22. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/lotte.webp" alt="Lotte Krämer, the bride, 22" loading="lazy" width="560" height="746"><span>Lotte Krämer</span><small>the bride, 22</small></div><div class="back"><b>Note</b>She was to be married on 14 May. Today.</div></div></button>
+      <button class="card" style="--rot:3deg" aria-label="Emil Wendler, the victim&#x27;s brother, 29. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/emil.webp" alt="Emil Wendler, the victim&#x27;s brother, 29" loading="lazy" width="560" height="746"><span>Emil Wendler</span><small>the victim&#x27;s brother, 29</small></div><div class="back"><b>Note</b>Sleepless. Smells of stale smoke. And he owes his brother a great deal of money.</div></div></button>
+      <button class="card" style="--rot:-2deg" aria-label="Theodor Krämer, the mayor, 55. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/kraemer.webp" alt="Theodor Krämer, the mayor, 55" loading="lazy" width="560" height="746"><span>Theodor Krämer</span><small>the mayor, 55</small></div><div class="back"><b>Note</b>The first man in town. He stays standing and offers no chair.</div></div></button>
+      <button class="card" style="--rot:2.5deg" aria-label="Paul Hartig, a clerk, 25. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/paul.webp" alt="Paul Hartig, a clerk, 25" loading="lazy" width="560" height="746"><span>Paul Hartig</span><small>a clerk, 25</small></div><div class="back"><b>Note</b>Turns his cap in his hands. Cheap aftershave, cold sweat.</div></div></button>
+      <button class="card" style="--rot:-3deg" aria-label="Minna Lehmann, a maid, 19. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/minna.webp" alt="Minna Lehmann, a maid, 19" loading="lazy" width="560" height="746"><span>Minna Lehmann</span><small>a maid, 19</small></div><div class="back"><b>Note</b>Was accused of theft. Keeps glancing at the door.</div></div></button>
+      <button class="card" style="--rot:4deg" aria-label="Ottilie Wenzel, the landlady, 61. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/wenzel.webp" alt="Ottilie Wenzel, the landlady, 61" loading="lazy" width="560" height="746"><span>Ottilie Wenzel</span><small>the landlady, 61</small></div><div class="back"><b>Note</b>She found the body. “Such a fine gentleman. Always paid his rent on time.”</div></div></button>
     </div>
     <p class="hint rv">Tap a photo.</p>
   </div>
@@ -138,6 +154,24 @@
   </div>
 </section>
 
+<!-- 7 · Häufige Fragen -->
+<section id="faq" class="band faq">
+  <div class="inner">
+    <p class="kicker rv">Questions</p>
+    <h2 class="rv">Good to know before you investigate.</h2>
+    <div class="qa">
+      <details class="rv"><summary><h3>What is Truth Files?</h3></summary><p>Truth Files is a murder mystery game for adults in which you solve real historical crimes yourself. You gather clues, question witnesses and suspects, and make your accusation at the end. Only then do you learn what really happened.</p></details>
+      <details class="rv"><summary><h3>Did the cases really happen?</h3></summary><p>Yes. Every case is based on a solved crime from history. Names and some side stories are changed so you can&#x27;t simply look up the answer. The core of the case is real.</p></details>
+      <details class="rv"><summary><h3>Is the detective game free?</h3></summary><p>The first case, “The Bridegroom of Silberberg”, is free. You need no account, see no ads and download nothing.</p></details>
+      <details class="rv"><summary><h3>Do I need an app?</h3></summary><p>No. Truth Files runs right in your browser, on phone, tablet or computer. It is best with sound on, because every character speaks.</p></details>
+      <details class="rv"><summary><h3>How long does a case take?</h3></summary><p>About 60 minutes. You can stop at any time; your progress is saved in your browser.</p></details>
+      <details class="rv"><summary><h3>Can I play with a partner or friends?</h3></summary><p>You can investigate together on one screen and argue about who is lying. A group mode where everyone plays on their own phone is in the works.</p></details>
+      <details class="rv"><summary><h3>Who is the game for?</h3></summary><p>For anyone 16 and over who enjoys true crime, murder mysteries and detective stories.</p></details>
+      <details class="rv"><summary><h3>Which languages are available?</h3></summary><p>The website is in German and English. The first case is currently playable in German; the English edition is in production, and more languages will follow.</p></details>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="brand small"><span>Truth</span> <b>Files</b></div>
   <p>True cases. Your investigation.</p>
@@ -146,6 +180,7 @@
   <nav class="langs foot" aria-label="Language"><a href="../de/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
 </footer>
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://truthfiles.app/#website", "url": "https://truthfiles.app/", "name": "Truth Files", "inLanguage": ["de", "en"]}, {"@type": "WebPage", "@id": "https://truthfiles.app/en/", "url": "https://truthfiles.app/en/", "name": "Truth Files – Free Murder Mystery Game Based on True Crime", "description": "Truth Files is a murder mystery game for adults based on real historical crimes. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.", "inLanguage": "en", "isPartOf": {"@id": "https://truthfiles.app/#website"}, "about": {"@id": "https://truthfiles.app/#game"}, "primaryImageOfPage": "https://truthfiles.app/lp/og.jpg"}, {"@type": "VideoGame", "@id": "https://truthfiles.app/#game", "name": "Truth Files", "url": "https://truthfiles.app/en/", "description": "Truth Files is a murder mystery game for adults based on real historical crimes. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.", "image": "https://truthfiles.app/lp/og.jpg", "genre": ["Murder mystery game", "Detective game", "Puzzle game", "True crime"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "playMode": "SinglePlayer", "typicalAgeRange": "16-", "inLanguage": "de", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 16}, "hasPart": {"@type": "CreativeWork", "name": "The Bridegroom of Silberberg", "description": "A dead man in his armchair, a bride without tears, a whole small town full of secrets. And the clock runs until the funeral.", "inLanguage": "de"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/spiel.html"}}, {"@type": "FAQPage", "@id": "https://truthfiles.app/en/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is Truth Files?", "acceptedAnswer": {"@type": "Answer", "text": "Truth Files is a murder mystery game for adults in which you solve real historical crimes yourself. You gather clues, question witnesses and suspects, and make your accusation at the end. Only then do you learn what really happened."}}, {"@type": "Question", "name": "Did the cases really happen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every case is based on a solved crime from history. Names and some side stories are changed so you can't simply look up the answer. The core of the case is real."}}, {"@type": "Question", "name": "Is the detective game free?", "acceptedAnswer": {"@type": "Answer", "text": "The first case, “The Bridegroom of Silberberg”, is free. You need no account, see no ads and download nothing."}}, {"@type": "Question", "name": "Do I need an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Truth Files runs right in your browser, on phone, tablet or computer. It is best with sound on, because every character speaks."}}, {"@type": "Question", "name": "How long does a case take?", "acceptedAnswer": {"@type": "Answer", "text": "About 60 minutes. You can stop at any time; your progress is saved in your browser."}}, {"@type": "Question", "name": "Can I play with a partner or friends?", "acceptedAnswer": {"@type": "Answer", "text": "You can investigate together on one screen and argue about who is lying. A group mode where everyone plays on their own phone is in the works."}}, {"@type": "Question", "name": "Who is the game for?", "acceptedAnswer": {"@type": "Answer", "text": "For anyone 16 and over who enjoys true crime, murder mysteries and detective stories."}}, {"@type": "Question", "name": "Which languages are available?", "acceptedAnswer": {"@type": "Answer", "text": "The website is in German and English. The first case is currently playable in German; the English edition is in production, and more languages will follow."}}]}]}</script>
 <script type="application/json" id="i18n">{"clues": [{"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."}, {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."}, {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."}, {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}], "people": [{"id": "lotte", "n": "Lotte Krämer", "r": "the bride, 22", "b": "She was to be married on 14 May. Today."}, {"id": "emil", "n": "Emil Wendler", "r": "the victim's brother, 29", "b": "Sleepless. Smells of stale smoke. And he owes his brother a great deal of money."}, {"id": "kraemer", "n": "Theodor Krämer", "r": "the mayor, 55", "b": "The first man in town. He stays standing and offers no chair."}, {"id": "paul", "n": "Paul Hartig", "r": "a clerk, 25", "b": "Turns his cap in his hands. Cheap aftershave, cold sweat."}, {"id": "minna", "n": "Minna Lehmann", "r": "a maid, 19", "b": "Was accused of theft. Keeps glancing at the door."}, {"id": "wenzel", "n": "Ottilie Wenzel", "r": "the landlady, 61", "b": "She found the body. “Such a fine gentleman. Always paid his rent on time.”"}], "task": "Take the lamp. Search the room.", "task_touch": "Move your finger across the picture. Search the room.", "task2": "Keep going. Something is wrong here.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "note": "Note", "flip": "Turn the note over"}</script>
 <script src="../lp/site.js"></script>
 </body>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Truth Files – Wahre Fälle. Deine Ermittlung.</title>
+<title>Krimispiel online nach wahren Fällen – gratis | Truth Files</title>
 <meta name="claude:search" content="Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.">
-<meta name="description" content="Löse echte historische Kriminalfälle. Fall 1: Der Bräutigam von Silberberg, Sachsen 1907. Gratis, ohne Konto, im Browser.">
+<meta name="description" content="Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.">
 <meta name="theme-color" content="#0b0908">
 <link rel="canonical" href="https://truthfiles.app/de/">
 <link rel="alternate" hreflang="de" href="https://truthfiles.app/de/">
@@ -15,9 +15,19 @@
 <meta property="og:description" content="Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?">
 <meta property="og:image" content="https://truthfiles.app/lp/og.jpg">
 <meta property="og:url" content="https://truthfiles.app/de/">
-<meta property="og:locale" content="de">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../lp/hero.webp" as="image">
+<link rel="preload" href="../lp/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../lp/fonts.css">
 <link rel="stylesheet" href="../lp/site.css">
 </head>
@@ -32,7 +42,7 @@
     <div class="grain"></div>
   </div>
 
-  <header class="brand"><span>Truth</span> <b>Files</b></header>
+  <header class="brand"><h1><span>Truth</span> <b>Files</b><small>Krimispiel nach wahren Fällen</small></h1></header>
   <nav class="langs" aria-label="Sprache"><a href="../de/" hreflang="de" lang="de" data-lang="de" aria-current="true" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></nav>
 
   <div class="cold" id="cold">
@@ -68,7 +78,7 @@
 <section id="wahr" class="band town">
   <div class="bg" style="background-image:url(../lp/stadt.webp)"></div>
   <div class="inner rv">
-    <p class="kicker">Kein Krimi. Geschichte.</p>
+    <p class="kicker">True Crime zum Selberlösen</p>
     <h2>Jeder Fall in Truth&nbsp;Files<br>ist wirklich passiert.</h2>
     <p class="lead">Wir erzählen gelöste Kriminalfälle aus der Geschichte nach. Namen und Nebenschauplätze sind verändert, der Kern ist echt. Was damals wirklich geschah, erfährst du erst, wenn du deine Anklage erhoben hast.</p>
   </div>
@@ -81,6 +91,12 @@
     <h2 class="rv">Einer von ihnen lügt.<br><em>Mindestens.</em></h2>
     <div class="cork" id="cork">
       <svg class="strings" id="strings" aria-hidden="true"></svg>
+      <button class="card" style="--rot:-4deg" aria-label="Lotte Krämer, die Braut, 22. Notiz umdrehen"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/lotte.webp" alt="Lotte Krämer, die Braut, 22" loading="lazy" width="560" height="746"><span>Lotte Krämer</span><small>die Braut, 22</small></div><div class="back"><b>Notiz</b>Sie wollte am 14. Mai heiraten. Heute.</div></div></button>
+      <button class="card" style="--rot:3deg" aria-label="Emil Wendler, Bruder des Toten, 29. Notiz umdrehen"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/emil.webp" alt="Emil Wendler, Bruder des Toten, 29" loading="lazy" width="560" height="746"><span>Emil Wendler</span><small>Bruder des Toten, 29</small></div><div class="back"><b>Notiz</b>Übernächtigt. Riecht nach kaltem Rauch. Und er schuldet seinem Bruder viel Geld.</div></div></button>
+      <button class="card" style="--rot:-2deg" aria-label="Theodor Krämer, Bürgermeister, 55. Notiz umdrehen"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/kraemer.webp" alt="Theodor Krämer, Bürgermeister, 55" loading="lazy" width="560" height="746"><span>Theodor Krämer</span><small>Bürgermeister, 55</small></div><div class="back"><b>Notiz</b>Der erste Mann der Stadt. Er bleibt stehen und bietet keinen Stuhl an.</div></div></button>
+      <button class="card" style="--rot:2.5deg" aria-label="Paul Hartig, Handlungsgehilfe, 25. Notiz umdrehen"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/paul.webp" alt="Paul Hartig, Handlungsgehilfe, 25" loading="lazy" width="560" height="746"><span>Paul Hartig</span><small>Handlungsgehilfe, 25</small></div><div class="back"><b>Notiz</b>Dreht seine Mütze in den Händen. Billiges Rasierwasser, kalter Schweiß.</div></div></button>
+      <button class="card" style="--rot:-3deg" aria-label="Minna Lehmann, Dienstmädchen, 19. Notiz umdrehen"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/minna.webp" alt="Minna Lehmann, Dienstmädchen, 19" loading="lazy" width="560" height="746"><span>Minna Lehmann</span><small>Dienstmädchen, 19</small></div><div class="back"><b>Notiz</b>Wurde des Diebstahls beschuldigt. Schaut immer wieder zur Tür.</div></div></button>
+      <button class="card" style="--rot:4deg" aria-label="Ottilie Wenzel, Zimmerwirtin, 61. Notiz umdrehen"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/wenzel.webp" alt="Ottilie Wenzel, Zimmerwirtin, 61" loading="lazy" width="560" height="746"><span>Ottilie Wenzel</span><small>Zimmerwirtin, 61</small></div><div class="back"><b>Notiz</b>Sie hat den Toten gefunden. „So ein feiner Herr. So pünktlich mit der Miete.“</div></div></button>
     </div>
     <p class="hint rv">Tipp auf ein Foto.</p>
   </div>
@@ -138,6 +154,24 @@
   </div>
 </section>
 
+<!-- 7 · Häufige Fragen -->
+<section id="faq" class="band faq">
+  <div class="inner">
+    <p class="kicker rv">Häufige Fragen</p>
+    <h2 class="rv">Gut zu wissen, bevor du ermittelst.</h2>
+    <div class="qa">
+      <details class="rv"><summary><h3>Was ist Truth Files?</h3></summary><p>Truth Files ist ein Krimispiel für Erwachsene, in dem du echte historische Kriminalfälle selbst löst. Du sicherst Spuren, verhörst Zeugen und Verdächtige und erhebst am Ende Anklage. Erst danach erfährst du, was damals wirklich geschah.</p></details>
+      <details class="rv"><summary><h3>Sind die Fälle wirklich passiert?</h3></summary><p>Ja. Jeder Fall beruht auf einem gelösten Kriminalfall aus der Geschichte. Namen und einige Nebenschauplätze sind verändert, damit du nicht einfach nachschlagen kannst. Der Kern des Falls ist echt.</p></details>
+      <details class="rv"><summary><h3>Ist das Detektivspiel kostenlos?</h3></summary><p>Der erste Fall, „Der Bräutigam von Silberberg“, ist kostenlos. Du brauchst kein Konto, siehst keine Werbung und musst nichts herunterladen.</p></details>
+      <details class="rv"><summary><h3>Brauche ich eine App?</h3></summary><p>Nein. Truth Files läuft direkt im Browser, am Handy, Tablet oder Computer. Am schönsten ist es mit Ton, denn alle Figuren sprechen.</p></details>
+      <details class="rv"><summary><h3>Wie lange dauert ein Fall?</h3></summary><p>Etwa 60 Minuten. Du kannst jederzeit unterbrechen, dein Spielstand bleibt in deinem Browser gespeichert.</p></details>
+      <details class="rv"><summary><h3>Kann ich zu zweit oder mit Freunden spielen?</h3></summary><p>Du kannst gemeinsam an einem Bildschirm ermitteln und zusammen beraten, wer lügt. Ein Gruppenmodus, in dem jeder am eigenen Handy mitspielt, ist in Arbeit.</p></details>
+      <details class="rv"><summary><h3>Für wen ist das Krimispiel geeignet?</h3></summary><p>Für alle ab 16 Jahren, die True Crime, Krimirätsel und Detektivgeschichten mögen.</p></details>
+      <details class="rv"><summary><h3>In welchen Sprachen gibt es Truth Files?</h3></summary><p>Die Website gibt es auf Deutsch und Englisch. Der erste Fall ist auf Deutsch spielbar, die englische Fassung entsteht gerade, weitere Sprachen folgen.</p></details>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="brand small"><span>Truth</span> <b>Files</b></div>
   <p>Wahre Fälle. Deine Ermittlung.</p>
@@ -146,6 +180,7 @@
   <nav class="langs foot" aria-label="Sprache"><a href="../de/" hreflang="de" lang="de" data-lang="de" aria-current="true" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></nav>
 </footer>
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://truthfiles.app/#website", "url": "https://truthfiles.app/", "name": "Truth Files", "inLanguage": ["de", "en"]}, {"@type": "WebPage", "@id": "https://truthfiles.app/de/", "url": "https://truthfiles.app/de/", "name": "Krimispiel online nach wahren Fällen – gratis | Truth Files", "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.", "inLanguage": "de", "isPartOf": {"@id": "https://truthfiles.app/#website"}, "about": {"@id": "https://truthfiles.app/#game"}, "primaryImageOfPage": "https://truthfiles.app/lp/og.jpg"}, {"@type": "VideoGame", "@id": "https://truthfiles.app/#game", "name": "Truth Files", "url": "https://truthfiles.app/de/", "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.", "image": "https://truthfiles.app/lp/og.jpg", "genre": ["Krimispiel", "Detektivspiel", "Rätselspiel", "True Crime"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "playMode": "SinglePlayer", "typicalAgeRange": "16-", "inLanguage": "de", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 16}, "hasPart": {"@type": "CreativeWork", "name": "Der Bräutigam von Silberberg", "description": "Ein Toter im Sessel, eine Braut ohne Tränen, ein ganzes Städtchen voller Geheimnisse. Und die Uhr läuft bis zur Beerdigung.", "inLanguage": "de"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/spiel.html"}}, {"@type": "FAQPage", "@id": "https://truthfiles.app/de/#faq", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Was ist Truth Files?", "acceptedAnswer": {"@type": "Answer", "text": "Truth Files ist ein Krimispiel für Erwachsene, in dem du echte historische Kriminalfälle selbst löst. Du sicherst Spuren, verhörst Zeugen und Verdächtige und erhebst am Ende Anklage. Erst danach erfährst du, was damals wirklich geschah."}}, {"@type": "Question", "name": "Sind die Fälle wirklich passiert?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Jeder Fall beruht auf einem gelösten Kriminalfall aus der Geschichte. Namen und einige Nebenschauplätze sind verändert, damit du nicht einfach nachschlagen kannst. Der Kern des Falls ist echt."}}, {"@type": "Question", "name": "Ist das Detektivspiel kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Der erste Fall, „Der Bräutigam von Silberberg“, ist kostenlos. Du brauchst kein Konto, siehst keine Werbung und musst nichts herunterladen."}}, {"@type": "Question", "name": "Brauche ich eine App?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Truth Files läuft direkt im Browser, am Handy, Tablet oder Computer. Am schönsten ist es mit Ton, denn alle Figuren sprechen."}}, {"@type": "Question", "name": "Wie lange dauert ein Fall?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 60 Minuten. Du kannst jederzeit unterbrechen, dein Spielstand bleibt in deinem Browser gespeichert."}}, {"@type": "Question", "name": "Kann ich zu zweit oder mit Freunden spielen?", "acceptedAnswer": {"@type": "Answer", "text": "Du kannst gemeinsam an einem Bildschirm ermitteln und zusammen beraten, wer lügt. Ein Gruppenmodus, in dem jeder am eigenen Handy mitspielt, ist in Arbeit."}}, {"@type": "Question", "name": "Für wen ist das Krimispiel geeignet?", "acceptedAnswer": {"@type": "Answer", "text": "Für alle ab 16 Jahren, die True Crime, Krimirätsel und Detektivgeschichten mögen."}}, {"@type": "Question", "name": "In welchen Sprachen gibt es Truth Files?", "acceptedAnswer": {"@type": "Answer", "text": "Die Website gibt es auf Deutsch und Englisch. Der erste Fall ist auf Deutsch spielbar, die englische Fassung entsteht gerade, weitere Sprachen folgen."}}]}]}</script>
 <script type="application/json" id="i18n">{"clues": [{"t": "Der Tote", "s": "Carl Wendler. Er sitzt, als wäre er nur kurz eingenickt."}, {"t": "Am Boden", "s": "Ein Revolver. Die Gendarmerie sagt: Selbstmord."}, {"t": "Am Schrank", "s": "Der Hochzeitsanzug. Gebügelt, bereit für heute."}, {"t": "Auf der Kommode", "s": "Ein Brautstrauß. Weiße Rosen, eine rote."}], "people": [{"id": "lotte", "n": "Lotte Krämer", "r": "die Braut, 22", "b": "Sie wollte am 14. Mai heiraten. Heute."}, {"id": "emil", "n": "Emil Wendler", "r": "Bruder des Toten, 29", "b": "Übernächtigt. Riecht nach kaltem Rauch. Und er schuldet seinem Bruder viel Geld."}, {"id": "kraemer", "n": "Theodor Krämer", "r": "Bürgermeister, 55", "b": "Der erste Mann der Stadt. Er bleibt stehen und bietet keinen Stuhl an."}, {"id": "paul", "n": "Paul Hartig", "r": "Handlungsgehilfe, 25", "b": "Dreht seine Mütze in den Händen. Billiges Rasierwasser, kalter Schweiß."}, {"id": "minna", "n": "Minna Lehmann", "r": "Dienstmädchen, 19", "b": "Wurde des Diebstahls beschuldigt. Schaut immer wieder zur Tür."}, {"id": "wenzel", "n": "Ottilie Wenzel", "r": "Zimmerwirtin, 61", "b": "Sie hat den Toten gefunden. „So ein feiner Herr. So pünktlich mit der Miete.“"}], "task": "Nimm die Lampe. Such den Raum ab.", "task_touch": "Fahr mit dem Finger über das Bild. Such den Raum ab.", "task2": "Weiter. Hier stimmt etwas nicht.", "count": "{n} von 4 Spuren", "play": "Prolog anhören", "pause": "Pause", "note": "Notiz", "flip": "Notiz umdrehen"}</script>
 <script src="../lp/site.js"></script>
 </body>

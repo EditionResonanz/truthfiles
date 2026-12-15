@@ -136,16 +136,8 @@ function par(){ bgs.forEach(b => { const r = b.parentElement.getBoundingClientRe
 if (!reduce){ addEventListener('scroll', () => requestAnimationFrame(par), {passive:true}); par(); }
 
 /* ---------- Ermittlungstafel ---------- */
-const PEOPLE = I.people;
 const cork = $('#cork'), svg = $('#strings');
-const rots = [-4,3,-2,2.5,-3,4];
-PEOPLE.forEach(({id,n,r,b},i) => {
-  const c = document.createElement('button'); c.className = 'card'; c.style.setProperty('--rot', rots[i]+'deg');
-  c.setAttribute('aria-label', `${n}, ${r}. ${I.flip}`);
-  c.innerHTML = `<span class="pin"></span><div class="flip"><div class="face"><img src="../lp/${id}.webp" alt="" loading="lazy"><span>${esc(n)}</span><small>${esc(r)}</small></div><div class="back"><b>${esc(I.note)}</b>${esc(b)}</div></div>`;
-  c.addEventListener('click', () => { c.classList.toggle('on'); blip(300); });
-  cork.appendChild(c);
-});
+cork.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); blip(300); }));
 function strings(){
   const R = cork.getBoundingClientRect(), pins = [...cork.querySelectorAll('.pin')].map(p => { const q = p.getBoundingClientRect(); return [q.left - R.left + 8, q.top - R.top + 8]; });
   const order = [[0,1],[1,2],[0,4],[2,3],[3,5],[4,3],[0,3]];

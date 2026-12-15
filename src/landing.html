@@ -13,9 +13,19 @@
 <meta property="og:description" content="{{og_description}}">
 <meta property="og:image" content="{{base}}/lp/og.jpg">
 <meta property="og:url" content="{{base}}/{{lang}}/">
-<meta property="og:locale" content="{{lang}}">
+<meta property="og:locale" content="{{og_locale}}">
+{{OGALT}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../lp/hero.webp" as="image">
+<link rel="preload" href="../lp/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../lp/fonts.css">
 <link rel="stylesheet" href="../lp/site.css">
 </head>
@@ -30,7 +40,7 @@
     <div class="grain"></div>
   </div>
 
-  <header class="brand"><span>Truth</span> <b>Files</b></header>
+  <header class="brand"><h1><span>Truth</span> <b>Files</b><small>{{h1_sub}}</small></h1></header>
   {{LANGS}}
 
   <div class="cold" id="cold">
@@ -77,6 +87,7 @@
     <h2 class="rv">{{board_h}}</h2>
     <div class="cork" id="cork">
       <svg class="strings" id="strings" aria-hidden="true"></svg>
+      {{CARDS}}
     </div>
     <p class="hint rv">{{board_hint}}</p>
   </div>
@@ -130,6 +141,17 @@
   </div>
 </section>
 
+<!-- 7 · Häufige Fragen -->
+<section id="faq" class="band faq">
+  <div class="inner">
+    <p class="kicker rv">{{faq_kicker}}</p>
+    <h2 class="rv">{{faq_h}}</h2>
+    <div class="qa">
+      {{FAQ}}
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="brand small"><span>Truth</span> <b>Files</b></div>
   <p>{{tagline}}</p>
@@ -138,6 +160,7 @@
   {{LANGS_FOOT}}
 </footer>
 
+<script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
 <script src="../lp/site.js"></script>
 </body>
