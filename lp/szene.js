@@ -85,11 +85,23 @@ void main(){
   col+=fl*(1.15-d)*vec3(.55,.6,.78)*.9;
   col*=1.+fl*.35;
   // Regen
-  float cx=floor(s.x*170.+s.y*26.);
-  float sp=h(vec2(cx,3.1));
-  float y=fract(s.y*1.3-t*(1.1+sp*.9)+sp*9.);
-  float drop=step(.72,sp)*smoothstep(0.,.015,y)*smoothstep(.09,.02,y);
-  col+=vec3(.55,.58,.68)*drop*.16;
+  // drei Schichten in Bildschirm-Proportion: nah (grob, schnell), mittel, fern (fein)
+  vec2 rq=vec2(s.x*ra,s.y);
+  float rn=0.;
+  for(int i=0;i<3;i++){
+    float fi=float(i);
+    float k=mix(55.,170.,fi*.5);              // Spalten je Bildhöhe
+    float x=(rq.x+rq.y*.16)*k;                 // leicht schräg
+    float cx=floor(x), fx=fract(x);
+    float sp=h(vec2(cx,3.1+fi*7.));
+    float sp2=h(vec2(cx,8.7+fi*3.));
+    float ln=mix(.13,.05,fi*.5);               // Strichlänge
+    float y=fract(rq.y*(1.+sp2*.5)-t*mix(1.9,.95,fi*.5)*(1.+sp*.5)+sp*9.);
+    float line=smoothstep(.2,.5,fx)*smoothstep(.8,.5,fx);
+    float d=step(mix(.45,.3,fi*.5),sp)*smoothstep(0.,.02,y)*smoothstep(ln,ln*.3,y)*line;
+    rn+=d*mix(.30,.13,fi*.5);
+  }
+  col+=vec3(.62,.66,.76)*rn*(1.+fl*1.5);
   // Korn und Abdunkeln
   col+=(h(s*R+t)-.5)*.045;
   float vg=smoothstep(1.25,.35,length((s-.5)*vec2(ra*.75,1.)));
