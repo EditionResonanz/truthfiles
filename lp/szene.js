@@ -25,7 +25,7 @@ const FS = `precision mediump float;
 varying vec2 v;
 uniform sampler2D T,D;
 uniform vec2 R,P,L,F;
-uniform float A,t,z,fl,dk,li;
+uniform float A,t,z,fl,dk,li,it;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
@@ -52,6 +52,25 @@ void main(){
   vec2 asp=vec2(A,1.);
   float g=exp(-length((u-vec2(.406,.49))*asp)*13.)*1.1+exp(-length((u-vec2(.594,.6))*asp)*22.)*.7+exp(-length((u-vec2(.316,.47))*asp)*26.)*.35;
   col+=vec3(1.,.72,.38)*g*fk*.55;
+  // Fenster gehen an und aus (irgendwo hinter diesen Fenstern ...)
+  vec2 W[7];W[0]=vec2(.088,.17);W[1]=vec2(.19,.59);W[2]=vec2(.28,.32);W[3]=vec2(.508,.56);W[4]=vec2(.79,.58);W[5]=vec2(.92,.13);W[6]=vec2(.735,.53);
+  for(int i=0;i<7;i++){
+    float fi=float(i);
+    float ph=floor(t/6.+fi*.37);
+    float on=step(.55,h(vec2(ph,fi)));
+    float fade=smoothstep(0.,.6,fract(t/6.+fi*.37)*6.);
+    on*=fade*(.85+.15*n(vec2(t*3.,fi)));
+    col+=vec3(1.,.74,.4)*exp(-length((u-W[i])*asp)*38.)*on*.55;
+  }
+  // nasses Pflaster glitzert, Tropfen schlagen auf
+  float gr=smoothstep(.66,.8,u.y);
+  float lum=dot(col,vec3(.3,.59,.11));
+  col+=vec3(.9,.85,.8)*gr*smoothstep(.18,.4,lum)*pow(n(u*vec2(90.,40.)+vec2(0.,t*1.5)),6.)*.5;
+  vec2 gc=u*vec2(A*34.,68.);vec2 gi=floor(gc);vec2 gf=(fract(gc)-.5)*vec2(1.,.5);
+  float rp=h(gi+3.7);float rt=fract(t*1.1+rp*9.);
+  float road=smoothstep(.2,.3,u.x)*smoothstep(.84,.74,u.x)*smoothstep(.72,.8,u.y);
+  float ring=smoothstep(.03,0.,abs(length(gf)-rt*.3))*(1.-rt)*(1.-rt)*step(.72,rp);
+  col+=vec3(.75,.77,.85)*ring*road*.28;
   // Mond
   col+=vec3(.75,.8,.95)*exp(-length((u-vec2(.553,.12))*asp)*9.)*.25;
   // Nebel in der Ferne, dichter beim Hineinfahren
@@ -74,7 +93,7 @@ void main(){
   // Korn und Abdunkeln
   col+=(h(s*R+t)-.5)*.045;
   float vg=smoothstep(1.25,.35,length((s-.5)*vec2(ra*.75,1.)));
-  col*=mix(.55,1.,vg)*(1.-dk);
+  col*=mix(.55,1.,vg)*(1.-dk)*(1.-it);
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -90,7 +109,7 @@ gl.useProgram(pr);
 const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
 const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-const U = {}; ['T','D','R','P','L','F','A','t','z','fl','dk','li'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+const U = {}; ['T','D','R','P','L','F','A','t','z','fl','dk','li','it'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
 
 function tex(unit, img){
   const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -104,7 +123,7 @@ const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = 
 let W = 0, H = 0, aspect = 16/9, vis = true, raf = 0, t0 = performance.now();
 const par = {x:0, y:0, tx:0, ty:0};               // Tiefe (Maus, Finger, Neigung)
 const lamp = {x:.62, y:.55, tx:.62, ty:.55, on:0, ton:.0, last:0};
-let last = performance.now(), zoom = 0, tzoom = 0, dark = 0, flash = 0, nextFlash = performance.now() + 4500;
+let intro = still ? 0 : 1, introT = 0, last = performance.now(), zoom = 0, tzoom = 0, dark = 0, flash = 0, nextFlash = performance.now() + 4500;
 
 function size(){
   const dpr = Math.min(devicePixelRatio || 1, W > 900 ? 1.25 : 1.5);
@@ -137,7 +156,11 @@ function frame(now){
   gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.A, aspect);
   gl.uniform2f(U.F, W < 700 ? .6 : .55, .5);
   gl.uniform2f(U.P, par.x, par.y); gl.uniform2f(U.L, lamp.x, lamp.y);
-  gl.uniform1f(U.t, t); gl.uniform1f(U.z, zoom); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
+  if (intro > 0){ introT += dt / 60; intro = Math.max(0, 1 - introT / 2.4);
+    if (introT > .55 && introT < .62) flash = 1; }
+  const ie = intro * intro;
+  gl.uniform1f(U.it, Math.min(1, ie * 1.15));
+  gl.uniform1f(U.t, t); gl.uniform1f(U.z, zoom + ie * .45); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   if (!still && vis) raf = requestAnimationFrame(frame);
 }

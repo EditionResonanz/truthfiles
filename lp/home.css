@@ -112,3 +112,21 @@ body.home{background:var(--ink)}
   .hwrap+.hhero{padding-top:60px}
 }
 @media (prefers-reduced-motion:reduce){.hwrap{height:auto}.hsticky{position:relative}.caps{display:none}}
+/* Auftakt: Titel erscheint nach dem ersten Blitz */
+@media (prefers-reduced-motion:no-preference){
+  .htitle .kicker{animation:tin 1s 1.1s both}
+  .htitle h1{animation:tin 1.2s 1.4s both}
+  .htitle h1 em{display:inline-block;animation:tin2 1.2s 2.1s both}
+  .htitle .acts{animation:tin 1s 2.6s both}
+  .hint{animation:tin 1s 3.2s both}
+  .top{animation:fadein 1s 2.4s both}
+}
+@keyframes tin{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tin2{from{opacity:0;transform:translateX(-30px) skewX(-8deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+/* Krähe über dem Mond */
+.crow{position:absolute;z-index:1;top:9%;left:-60px;width:46px;height:20px;pointer-events:none;animation:crow 19s 4s linear infinite;opacity:.85}
+.crow svg{width:100%;height:100%;animation:flap .32s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes crow{0%{transform:translate(0,0) scale(.8)}40%{transform:translate(55vw,-3vh) scale(.6)}60%{transform:translate(70vw,1vh) scale(.55)}100%{transform:translate(calc(100vw + 120px),-6vh) scale(.5)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+@media (prefers-reduced-motion:reduce){.crow{display:none}}
