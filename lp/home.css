@@ -192,3 +192,7 @@ body.home{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.feat,.grp{transition:none}}
 .town .bg::after{display:none}
 .town::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0%,transparent 12%,transparent 80%,var(--ink) 100%)}
+/* Inhalte erscheinen früher und schneller, damit beim Scrollen keine leeren Flächen stehen */
+.rv{transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+#gruppe{padding-bottom:clamp(36px,4vw,60px)}
+#gruppe+#faelle{padding-top:clamp(36px,4vw,60px)}

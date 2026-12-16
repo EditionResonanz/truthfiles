@@ -6,7 +6,7 @@
   "audio": "lp/audio/en_prolog.mp3",
   "audio_len": "0:22",
   "title": "Truth Files – Free Murder Mystery Game Based on True Crime",
-  "description": "Truth Files is a murder mystery game for adults based on real historical crimes, solo or as a group with up to six phones. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.",
+  "description": "Truth Files is a murder mystery game for adults based on real historical crimes, solo or as a group with up to six devices. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.",
   "og_title": "Truth Files – The Bridegroom of Silberberg",
   "og_description": "Today was his wedding day. Instead, the bridegroom sits dead in his armchair. A true case. Can you solve it?",
   "search": "Home page of a detective puzzle game based on true historical cases. Visitors sweep a lamp across a dark crime scene to find clues, then see an evidence board, how the game works, a voice sample and the file of the first case. Painted noir style in dark brown, paper and blood red.",
@@ -174,7 +174,7 @@
     },
     {
       "q": "Can I play with a partner or friends?",
-      "a": "Yes. As a pair you can investigate at one screen. As a group you play with 2 to 6 phones: each phone gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a phone, so up to twelve can play. Every phone can use its own language."
+      "a": "Yes. As a pair you can investigate at one screen. As a group you play with 2 to 6 devices, whether phone, tablet or laptop: each device gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a device, so up to twelve can play. Every device can use its own language."
     },
     {
       "q": "Who is the game for?",
@@ -202,7 +202,7 @@
   "cta_how": "How it works",
   "trust": [
     "Case 1 is free",
-    "Solo or as a group with 2 to 6 phones",
+    "Solo or as a group with 2 to 6 devices",
     "No account, no ads",
     "In your browser, on phone and computer",
     "Fully voiced"
@@ -273,8 +273,8 @@
   "post_nav": "New cases by email",
   "cta_group": "Play as a group",
   "grp_kicker": "Solo or together",
-  "grp_h": "Investigate alone, as a pair or with up to six phones.",
-  "grp_p": "Every case can be solved alone or together on a game night. In a group, each phone gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
+  "grp_h": "Investigate alone, as a pair or as a group with up to six devices.",
+  "grp_p": "Every case can be solved alone or together on a game night. In a group, each device, whether phone, tablet or laptop, gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
   "grp": [
     {
       "h": "Solo",
@@ -284,12 +284,12 @@
     {
       "h": "As a pair",
       "n": "2 players",
-      "p": "Together at one screen or each on your own phone. You decide together who is lying."
+      "p": "Together at one screen or each on your own device. You decide together who is lying."
     },
     {
       "h": "As a group",
-      "n": "2 to 6 phones",
-      "p": "Inspector, police surgeon, reporter, detective, family confidant and handwriting expert: each role sees different files. Join with a code, no account needed. From seven people, two share a phone, so up to twelve can play."
+      "n": "2 to 6 devices",
+      "p": "Inspector, police surgeon, reporter, detective, family confidant and handwriting expert: each role sees different files. Join with a code, no account needed. From seven people, two share a device, so up to twelve can play."
     }
   ],
   "grp_print": "For game nights, the case files are also available to print.",

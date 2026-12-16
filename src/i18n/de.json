@@ -6,7 +6,7 @@
   "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
   "title": "Krimispiel online nach wahren Fällen – gratis | Truth Files",
-  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen, allein oder als Gruppe mit bis zu sechs Handys. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.",
+  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen, allein oder als Gruppe mit bis zu sechs Geräten. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.",
   "og_title": "Truth Files – Der Bräutigam von Silberberg",
   "og_description": "Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?",
   "search": "Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.",
@@ -174,7 +174,7 @@
     },
     {
       "q": "Kann ich zu zweit oder mit Freunden spielen?",
-      "a": "Ja. Zu zweit könnt ihr an einem Bildschirm ermitteln. Als Gruppe spielt ihr mit 2 bis 6 Handys: Jedes Handy bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Handy, so können bis zu zwölf mitspielen. Jedes Handy kann seine eigene Sprache haben."
+      "a": "Ja. Zu zweit könnt ihr an einem Bildschirm ermitteln. Als Gruppe spielt ihr mit 2 bis 6 Geräten, egal ob Handy, Tablet oder Laptop: Jedes Gerät bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Gerät, so können bis zu zwölf mitspielen. Jedes Gerät kann seine eigene Sprache haben."
     },
     {
       "q": "Für wen ist das Krimispiel geeignet?",
@@ -202,7 +202,7 @@
   "cta_how": "So funktioniert’s",
   "trust": [
     "Fall 1 kostenlos",
-    "Allein oder als Gruppe mit 2 bis 6 Handys",
+    "Allein oder als Gruppe mit 2 bis 6 Geräten",
     "Ohne Konto, ohne Werbung",
     "Im Browser, am Handy und am Rechner",
     "Komplett vertont"
@@ -273,8 +273,8 @@
   "post_nav": "Neue Fälle per Mail",
   "cta_group": "Als Gruppe spielen",
   "grp_kicker": "Allein oder gemeinsam",
-  "grp_h": "Ermittle allein, zu zweit oder mit bis zu sechs Handys.",
-  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Spieleabend. In der Gruppe bekommt jedes Handy eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
+  "grp_h": "Ermittle allein, zu zweit oder als Gruppe mit bis zu sechs Geräten.",
+  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Spieleabend. In der Gruppe bekommt jedes Gerät, ob Handy, Tablet oder Laptop, eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
   "grp": [
     {
       "h": "Allein",
@@ -284,12 +284,12 @@
     {
       "h": "Zu zweit",
       "n": "2 Personen",
-      "p": "Gemeinsam an einem Bildschirm oder jede Person am eigenen Handy. Ihr beratet, wer lügt."
+      "p": "Gemeinsam an einem Bildschirm oder jede Person am eigenen Gerät. Ihr beratet, wer lügt."
     },
     {
       "h": "Als Gruppe",
-      "n": "2 bis 6 Handys",
-      "p": "Kommissar, Gerichtsarzt, Reporter, Detektiv, Vertraute der Familie und Schriftexperte: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Handy, so spielen bis zu zwölf mit."
+      "n": "2 bis 6 Geräte",
+      "p": "Kommissar, Gerichtsarzt, Reporter, Detektiv, Vertraute der Familie und Schriftexperte: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Gerät, so spielen bis zu zwölf mit."
     }
   ],
   "grp_print": "Für Spieleabende gibt es die Fallakten auch zum Ausdrucken.",
