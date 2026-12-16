@@ -120,6 +120,7 @@ def home(l):
         'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l)),
         'GRP': '\n      '.join(f'<div class="grp rv"><span class="grpn">{e(g["n"])}</span><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p></div>' for g in t['grp']),
         'GROUP_URL': GROUP_URL,
+        'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
         'PRINT_URL': GROUP_URL + 'druck/Truth-Files_Der-Braeutigam-von-Silberberg_Akten-zum-Ausdrucken.pdf',
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),

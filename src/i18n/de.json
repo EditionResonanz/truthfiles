@@ -295,5 +295,25 @@
   "grp_print": "Für Spieleabende gibt es die Fallakten auch zum Ausdrucken.",
   "grp_btn_solo": "Allein spielen",
   "grp_btn_group": "Gruppe eröffnen",
-  "grp_print_link": "Akten zum Ausdrucken (PDF, 9,7 MB)"
+  "grp_print_link": "Akten zum Ausdrucken (PDF, 9,7 MB)",
+  "stats_h": "Im ersten Fall warten auf dich",
+  "stats": [
+    {
+      "n": 24,
+      "t": "Indizien"
+    },
+    {
+      "n": 10,
+      "t": "Personen"
+    },
+    {
+      "n": 13,
+      "t": "Lügen"
+    },
+    {
+      "n": 3,
+      "t": "Akte"
+    }
+  ],
+  "lamp_hint": "Halte die Lampe über das Bild."
 }

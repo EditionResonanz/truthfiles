@@ -295,5 +295,25 @@
   "grp_print": "For game nights, the case files are also available to print.",
   "grp_btn_solo": "Play solo",
   "grp_btn_group": "Start a group",
-  "grp_print_link": "Printable case files (PDF, 9.7 MB, currently in German)"
+  "grp_print_link": "Printable case files (PDF, 9.7 MB, currently in German)",
+  "stats_h": "In the first case, you will face",
+  "stats": [
+    {
+      "n": 24,
+      "t": "clues"
+    },
+    {
+      "n": 10,
+      "t": "people"
+    },
+    {
+      "n": 13,
+      "t": "lies"
+    },
+    {
+      "n": 3,
+      "t": "acts"
+    }
+  ],
+  "lamp_hint": "Move the lamp across the picture."
 }
