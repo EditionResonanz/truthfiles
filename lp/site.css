@@ -18,7 +18,7 @@ a{color:inherit}
 #scene>.brand{position:absolute;top:max(18px,env(safe-area-inset-top));left:22px;z-index:8}
 
 /* ---------- 1 · Szene ---------- */
-#scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;cursor:none;touch-action:pan-y}
+#scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;cursor:url(lampe.svg) 6 6,crosshair;touch-action:pan-y}
 #scene.done{cursor:auto}
 .stage{position:absolute;inset:0}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:80% 50%;user-select:none;-webkit-user-drag:none}
@@ -255,3 +255,6 @@ footer nav{margin-top:14px}
   .dtabs button.on{background:var(--brass);color:var(--ink)}
 }
 @keyframes dpop{from{transform:translateY(14px) rotate(0) scale(.96);opacity:.3}}
+
+/* Lampe als Mauszeiger überall im Tatort, Knöpfe zeigen die Hand */
+#scene button,#scene a,#scene .langs a{cursor:pointer}
