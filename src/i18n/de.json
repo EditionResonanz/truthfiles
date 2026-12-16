@@ -6,7 +6,7 @@
   "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
   "title": "Krimispiel online nach wahren Fällen – gratis | Truth Files",
-  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.",
+  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen, allein oder als Gruppe mit bis zu sechs Handys. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.",
   "og_title": "Truth Files – Der Bräutigam von Silberberg",
   "og_description": "Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?",
   "search": "Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.",
@@ -128,7 +128,7 @@
   "pause": "Pause",
   "file_tab": "Akte 1",
   "stamp": "Gratis",
-  "case_meta": "Sachsen 1907 · etwa 60 Minuten · ab 16",
+  "case_meta": "Sachsen 1907 · etwa 60 Minuten · 1 bis 6 Spieler · ab 16",
   "case_h": "Der Bräutigam von Silberberg",
   "case_p": "Ein Toter im Sessel, eine Braut ohne Tränen, ein ganzes Städtchen voller Geheimnisse. Und die Uhr läuft bis zur Beerdigung.",
   "case_fine": "Kein Konto, keine Werbung. Im Browser, am Handy wie am Rechner. Mit Ton am schönsten.",
@@ -174,7 +174,7 @@
     },
     {
       "q": "Kann ich zu zweit oder mit Freunden spielen?",
-      "a": "Du kannst gemeinsam an einem Bildschirm ermitteln und zusammen beraten, wer lügt. Ein Gruppenmodus, in dem jeder am eigenen Handy mitspielt, ist in Arbeit."
+      "a": "Ja. Zu zweit könnt ihr an einem Bildschirm ermitteln. Als Gruppe spielt ihr mit 2 bis 6 Handys: Jedes Handy bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Handy, so können bis zu zwölf mitspielen. Jedes Handy kann seine eigene Sprache haben."
     },
     {
       "q": "Für wen ist das Krimispiel geeignet?",
@@ -202,6 +202,7 @@
   "cta_how": "So funktioniert’s",
   "trust": [
     "Fall 1 kostenlos",
+    "Allein oder als Gruppe mit 2 bis 6 Handys",
     "Ohne Konto, ohne Werbung",
     "Im Browser, am Handy und am Rechner",
     "Komplett vertont"
@@ -269,5 +270,29 @@
   "install": "Als App installieren",
   "install_ios": "Tippe unten in Safari auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.",
   "post_privacy": "datenschutz/",
-  "post_nav": "Neue Fälle per Mail"
+  "post_nav": "Neue Fälle per Mail",
+  "cta_group": "Als Gruppe spielen",
+  "grp_kicker": "Allein oder gemeinsam",
+  "grp_h": "Ermittle allein, zu zweit oder mit bis zu sechs Handys.",
+  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Spieleabend. In der Gruppe bekommt jedes Handy eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
+  "grp": [
+    {
+      "h": "Allein",
+      "n": "1 Person",
+      "p": "Du übernimmst die Ermittlung, sicherst jede Spur selbst und erhebst am Ende Anklage."
+    },
+    {
+      "h": "Zu zweit",
+      "n": "2 Personen",
+      "p": "Gemeinsam an einem Bildschirm oder jede Person am eigenen Handy. Ihr beratet, wer lügt."
+    },
+    {
+      "h": "Als Gruppe",
+      "n": "2 bis 6 Handys",
+      "p": "Kommissar, Gerichtsarzt, Reporter, Detektiv, Vertraute der Familie und Schriftexperte: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Handy, so spielen bis zu zwölf mit."
+    }
+  ],
+  "grp_print": "Für Spieleabende kommen die Fallakten auch zum Ausdrucken. Wir sagen Bescheid, sobald es sie gibt.",
+  "grp_btn_solo": "Allein spielen",
+  "grp_btn_group": "Gruppe eröffnen"
 }

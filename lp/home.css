@@ -152,3 +152,14 @@ body.home{background:var(--ink)}
 #neu .tfpost{margin-top:34px}
 .soonc.heim{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass),0 0 22px rgba(201,162,92,.35)}
 .soonc .heimp{position:absolute;z-index:2;left:10px;top:10px;padding:4px 9px;background:var(--brass);color:#1a140e;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+/* Allein oder als Gruppe */
+.grpp{max-width:760px}
+.grps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,30px);margin:40px 0 34px}
+.grp{border:1px solid rgba(201,162,92,.45);padding:22px 22px 24px;background:rgba(42,35,28,.55)}
+.grp .grpn{display:inline-block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.grp h3{font:900 24px var(--serif);margin-bottom:8px}
+.grp p{color:#cdbfa8;font-size:15px;line-height:1.55;overflow-wrap:break-word}
+.grp:last-child{border-color:var(--brass);box-shadow:0 0 22px rgba(201,162,92,.2)}
+.grpbtn{display:flex;flex-wrap:wrap;gap:12px}
+.grpprint{margin-top:18px;font-size:14px;color:var(--dim)}
+@media (max-width:900px){.grps{grid-template-columns:minmax(0,1fr)}}

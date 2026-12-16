@@ -32,6 +32,7 @@ ROTS = [-4, 3, -2, 2.5, -3, 4]
 SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924', 'us'),
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
+GROUP_URL = 'https://truthfiles.truthfiles.workers.dev/'
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
@@ -47,7 +48,7 @@ def game(l):
     t = T[l]
     return {'@type': 'VideoGame', '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': home_url(l), 'description': t['description'],
             'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'gamePlatform': 'Web browser',
-            'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': 'SinglePlayer', 'typicalAgeRange': '16-',
+            'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12}, 'typicalAgeRange': '16-',
             'inLanguage': 'de', 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
             'hasPart': {'@type': 'CreativeWork', '@id': case_url(l) + '#case', 'name': t['case_h'], 'url': case_url(l), 'description': t['case_p'], 'inLanguage': 'de'},
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'}}
@@ -117,6 +118,8 @@ def home(l):
         'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
         'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l)),
+        'GRP': '\n      '.join(f'<div class="grp rv"><span class="grpn">{e(g["n"])}</span><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p></div>' for g in t['grp']),
+        'GROUP_URL': GROUP_URL,
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': '{}',
