@@ -66,5 +66,4 @@ body.home{background:var(--ink)}
   .case1{grid-template-columns:1fr}
   .case1 img{aspect-ratio:16/11;object-position:center 30%}
   .feats{grid-template-columns:1fr}
-  .langbar{font-size:13px;gap:8px;padding-left:14px}
 }

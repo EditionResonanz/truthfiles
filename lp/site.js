@@ -36,6 +36,8 @@ function placeSpots(){
   const R = imgRect(), sr = spotsEl.getBoundingClientRect(), W = sr.width, H = sr.height, M = 10;
   CLUES.forEach(c => {
     c.px = R.left + c.x*R.w - sr.left; c.py = R.top + c.y*R.h - sr.top;
+    // Handy: keine Spur am Bildschirmrand (Wischgeste) oder unter der Ablage
+    if (W < 821){ c.px = Math.min(Math.max(c.px, 56), W - 56); c.py = Math.min(Math.max(c.py, 210), H - 160); }
     c.el.style.left = c.px+'px'; c.el.style.top = c.py+'px';
   });
   // Zettel ohne Überlappung legen: gefundene in Fundreihenfolge, jeder sucht die Lage mit der geringsten Überdeckung
@@ -90,7 +92,8 @@ function tick(now){
       CLUES.forEach((c,i) => {
         if (found.has(i)) return;
         const dx = (c.px + s.left - r.left) - cx, dy = (c.py + s.top - r.top) - cy;
-        if (Math.hypot(dx,dy) < radius*.42 && now - lastMove < 6000){ dwell[i] = (dwell[i]||0) + 1; if (dwell[i] > 14) discover(i); }
+        const d = Math.hypot(dx,dy), near = touch ? .62 : .42, need = touch ? 6 : 14;
+        if (d < radius*near && now - lastMove < 6000){ dwell[i] = (dwell[i]||0) + 1; if (dwell[i] > need || (touch && d < radius*.3)) discover(i); }
         else dwell[i] = 0;
       });
     }
@@ -150,7 +153,8 @@ function showDock(i){
   dock.querySelector('.dnote').innerHTML = `<b>${esc(c.t)}</b>${esc(c.s)}`;
   dock.querySelector('.dnote').style.setProperty('--rot', c.rot*.5+'deg');
   dock.querySelectorAll('.dtabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-  dock.classList.add('show'); dock.querySelector('.dnote').classList.remove('pop'); void dock.offsetWidth; dock.querySelector('.dnote').classList.add('pop');
+  dock.classList.add('show'); dock.classList.remove('mini'); clearTimeout(dock._t); dock._t = setTimeout(() => dock.classList.add('mini'), 3800);
+  dock.querySelector('.dnote').classList.remove('pop'); void dock.offsetWidth; dock.querySelector('.dnote').classList.add('pop');
 }
 function addTab(i){
   const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = CLUES[i].t;
