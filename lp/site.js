@@ -172,7 +172,7 @@ function discover(i){
 }
 
 function reveal(){
-  if (done) return; done = true;
+  if (done) return; done = true; scene.classList.remove('hunting');
   scene.classList.add('done');
   setTimeout(() => $('#verdict').classList.remove('hide'), 900);
 }
@@ -189,6 +189,7 @@ async function typeLines(){
   }
   $('#big').classList.remove('hide'); await sleep(1400);
   $('#task').classList.remove('hide');
+  scene.classList.add('hunting');
   // Erst jetzt geht die Lampe an: in der Mitte des Bildes, damit man sieht, was gemeint ist
   if (!beamOn){ const R = imgRect(); setBeam(R.left + R.w*.55, R.top + R.h*.62); lastMove = performance.now() - 3500; }
 }

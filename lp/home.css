@@ -54,16 +54,22 @@ body.home{background:var(--ink)}
 .feat p{color:#cdbfa8;font-size:15px;line-height:1.55}
 .center{text-align:center}
 @media (max-width:900px){
-  .hinner{grid-template-columns:1fr}
+  .hinner{grid-template-columns:minmax(0,1fr)}
+  .htext h1{font-size:clamp(30px,9.4vw,64px)}
   .hstack{height:62vw;max-height:420px;margin-top:10px}
   .steps.four{grid-template-columns:1fr 1fr}
-  .cases{grid-template-columns:1fr}
+  .cases{grid-template-columns:minmax(0,1fr)}
   .feats{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
   .hhero{padding-top:90px}
-  .steps.four{grid-template-columns:1fr}
-  .case1{grid-template-columns:1fr}
+  .steps.four{grid-template-columns:minmax(0,1fr)}
+  .case1{grid-template-columns:minmax(0,1fr)}
   .case1 img{aspect-ratio:16/11;object-position:center 30%}
-  .feats{grid-template-columns:1fr}
+  .feats{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Handy mit großer Schrift: nichts darf über den Rand laufen */
+.htext,.hstack,.case1>*,.soonc,.feats>*,.steps>*{min-width:0}
+.htext .kicker{letter-spacing:.16em}
+@media (max-width:420px){.htext .kicker{letter-spacing:.08em}}
