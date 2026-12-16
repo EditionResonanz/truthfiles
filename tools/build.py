@@ -28,7 +28,7 @@ if problems: sys.exit('\n'.join(problems))
 
 HTML_KEYS = {'true_h', 'board_h', 'hero_h'}
 ROTS = [-4, 3, -2, 2.5, -3, 4]
-SOON = [('lp/covers/cover_zug', 2), ('lp/covers/cover_moor', 3), ('lp/covers/cover_uniform', 4), ('img/cover_rahmen', 5)]
+SOON = [('lp/covers/cover_london', 2, 'London · 1910'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924'), ('lp/covers/cover_uniform', 4, ''), ('img/cover_rahmen', 5, '')]
 home_url = lambda l: f'{BASE}/{l}/'
 case_url = lambda l: f'{BASE}/{l}/{T[l]["case_slug"]}/'
 plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
@@ -103,10 +103,10 @@ def home(l):
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
         'STACK': f'<figure class="s0"><img src="{R}img/titel_paar_a.webp" alt="" width="900" height="1600"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
-            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["soon_p"])}</span></figure>' for i, (c, n) in enumerate(SOON)),
+            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["soon_p"])}</span></figure>' for i, (c, n, o) in enumerate(SOON)),
         'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
-        'SOON': '\n        '.join(f'<figure class="soonc rv"><img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(t["soon_p"])}</figcaption></figure>' for c, n in SOON),
+        'SOON': '\n        '.join(f'<figure class="soonc rv"><img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in SOON),
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': '{}',
@@ -123,7 +123,7 @@ def case(l):
         'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
         'COUNT0': e(t['count'].replace('{n}', '0')),
         'STEPS': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
-        'COVERS': '\n        '.join(f'<figure><img src="{R}lp/covers/{c}.webp" alt="" loading="lazy"><figcaption>{e(t["locked"])}</figcaption></figure>' for c in ('cover_zug', 'cover_moor', 'cover_uniform')),
+        'COVERS': '\n        '.join(f'<figure><img src="{R}lp/covers/{c}.webp" alt="" loading="lazy"><figcaption>{e(t["locked"])}</figcaption></figure>' for c in ('cover_london', 'cover_chicago', 'cover_uniform')),
         'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{R}lp/{p["id"]}.webp" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="560" height="746"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
         'JSONLD': jsonld_case(l),
         'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/'),
