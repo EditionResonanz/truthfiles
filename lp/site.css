@@ -277,3 +277,5 @@ h1,h2,h3,p,li,q,small,.kicker{overflow-wrap:break-word}
 .card .face{max-width:100%}
 /* Suche am Handy: Wischen auf dem Bild bewegt die Lampe, die Seite scrollt nicht weg */
 #scene.hunting .stage{touch-action:none}
+.momplay{margin-left:8px;background:none;border:1px solid rgba(201,162,90,.55);color:var(--brass);font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:2px;cursor:pointer;vertical-align:middle}
+.momplay:hover{background:rgba(201,162,90,.12)}
