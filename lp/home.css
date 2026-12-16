@@ -163,3 +163,4 @@ body.home{background:var(--ink)}
 .grpbtn{display:flex;flex-wrap:wrap;gap:12px}
 .grpprint{margin-top:18px;font-size:14px;color:var(--dim)}
 @media (max-width:900px){.grps{grid-template-columns:minmax(0,1fr)}}
+.grpprint a{color:var(--brass);text-decoration:underline;text-underline-offset:3px;white-space:normal}

@@ -292,7 +292,8 @@
       "p": "Kommissar, Gerichtsarzt, Reporter, Detektiv, Vertraute der Familie und Schriftexperte: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Handy, so spielen bis zu zwölf mit."
     }
   ],
-  "grp_print": "Für Spieleabende kommen die Fallakten auch zum Ausdrucken. Wir sagen Bescheid, sobald es sie gibt.",
+  "grp_print": "Für Spieleabende gibt es die Fallakten auch zum Ausdrucken.",
   "grp_btn_solo": "Allein spielen",
-  "grp_btn_group": "Gruppe eröffnen"
+  "grp_btn_group": "Gruppe eröffnen",
+  "grp_print_link": "Akten zum Ausdrucken (PDF, 9,7 MB)"
 }
