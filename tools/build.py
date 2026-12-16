@@ -32,9 +32,13 @@ ROTS = [-4, 3, -2, 2.5, -3, 4]
 SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924', 'us'),
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
+HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
 def soon(l):
-    h = HEIMAT.get(l, [])
-    return [(c, n, o) for c, n, o, land in sorted(SOON_ALL, key=lambda x: (0 if x[3] in h else 1, x[1]))]
+    # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
+    return [(c, n, o) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
+def heim(l, n):
+    land = next(x[3] for x in SOON_ALL if x[1] == n)
+    return HEIM_TXT.get(l, {}).get(land, '') if land in HEIMAT.get(l, []) else ''
 home_url = lambda l: f'{BASE}/{l}/'
 case_url = lambda l: f'{BASE}/{l}/{T[l]["case_slug"]}/'
 plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
@@ -112,7 +116,7 @@ def home(l):
             f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["soon_p"])}</span></figure>' for i, (c, n, o) in enumerate(soon(l))),
         'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
-        'SOON': '\n        '.join(f'<figure class="soonc rv"><img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l)),
+        'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l)),
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': '{}',
