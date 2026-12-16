@@ -1746,7 +1746,7 @@ if(S.started){document.querySelectorAll('.cold .l').forEach(l=>l.textContent=l.d
 if(!S.started&&S.snd)voxGet('prolog');
 function titleUi(){$('#tGo').textContent=S.solved?Lt('Akte ansehen'):S.started?Lt('Weiter ermitteln'):Lt('Akte öffnen');$('#tSt').textContent=S.started||S.med.length?Lh`${rank()} · ${carPts()} Ansehen · ${S.med.length} von ${MED.length} Auszeichnungen`:Lt('Mit Ton am schönsten');$('#tRe').hidden=!S.started}
 titleUi();
-$('#tGo').onclick=()=>{audioOn();snd('open');if(S.started)return show('case');const typed=$('#big').classList.contains('in');show('intro');if(!typed)runIntro()};
+$('#tGo').onclick=()=>{audioOn();snd('open');if(S.started)return show('case');if($('#title').classList.contains('on')){S.met=1;save();return show('home')}const typed=$('#big').classList.contains('in');show('intro');if(!typed)runIntro()};
 $('#tLib').onclick=()=>{audioOn();show('home')};
 $('#startBtn').onclick=()=>{audioOn();if(S.started)return show('case');whoSheet(modeSheet)};
 function modeSheet(){
@@ -1862,7 +1862,7 @@ Seine Mutter glaubt nicht daran. Morgen um 20 Uhr wird Carl beerdigt. Danach ist
 /* Neu beginnen: Der Fall startet mit dem Prolog. Auszeichnungen, höchster Rang, bestes Ansehen und bestes Ergebnis bleiben. */
 function restartAsk(){openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Fall neu beginnen?</h2>${X}</div><p style="margin-top:0">Indizien, Verhöre, Notizen und die Uhr werden zurückgesetzt. Der Fall beginnt wieder mit dem Prolog, zum Beispiel wenn jemand Neues mitspielt.</p><div class="keep"><b>Das bleibt dir erhalten</b><span>${S.med.length} von ${MED.length} Auszeichnungen</span><span>Rang: ${rank()} (${carPts()} Ansehen)</span>${S.bs?Lh`<span>Bestes Ergebnis: ${'★'.repeat(S.bs)}${'☆'.repeat(5-S.bs)}</span>`:''}</div><div style="display:grid;gap:10px"><button class="btn" data-restart>Ja, von vorn beginnen</button><button class="btn ghost" data-close>Abbrechen</button></div>`)}
 $('#tRe').onclick=()=>{audioOn();restartAsk()};$('#hRe').onclick=()=>{audioOn();restartAsk()};
-$('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-restart]'))return;S=Object.assign(fresh(),{snd:S.snd,med:S.med,best:Math.max(S.best||0,S.pts||0),big:S.big,rk:S.rk||0,bs:S.bs||0,vo:S.vo!==false,pn:S.pn||'',pg:S.pg||'',fund:S.fund||[],wk:S.wk||{}});ans={};SH=null;hist=[];voStop();save();closeSheet();clock();tab('akte');$('#startBtn').textContent=Lt('Den Fall annehmen');introReset();show('intro');runIntro()});
+$('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-restart]'))return;S=Object.assign(fresh(),{snd:S.snd,med:S.med,best:Math.max(S.best||0,S.pts||0),big:S.big,rk:S.rk||0,bs:S.bs||0,vo:S.vo!==false,pn:S.pn||'',pg:S.pg||'',fund:S.fund||[],wk:S.wk||{}});ans={};SH=null;hist=[];voStop();save();closeSheet();clock();tab('akte');$('#startBtn').textContent=Lt('Den Fall annehmen');introReset();show('home')});
 $('#p-akte').addEventListener('input',e=>{if(e.target.id==='notes'){S.notes=e.target.value;save()}});
 $('#p-akte').addEventListener('click',e=>{if(e.target.id==='prologBtn'){audioOn();introReset();show('intro');return runIntro(1)}
   if(e.target.id==='langBtn')return setLang(LANG==='de'?'en':'de');
@@ -2525,12 +2525,12 @@ const KEYSVG='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="19" cy="21
 const FIMG={schluessel:['fund_schluessel','fund_schluessel_k']};
 const fImg=(x,k)=>FIMG[x.id]?`<img src="${IMG(FIMG[x.id][k?1:0])}" alt="">`:KEYSVG;
 function voOnce(k,o){S.cv=S.cv&&typeof S.cv==='object'?S.cv:{};if(S.cv[k]||!VK[k]||!voOn())return false;const r=voSay(k,o);if(r){S.cv[k]=1;save()}return r}
-function claraHi(){const f=S.fund||[],k=f.includes('schluessel')?'d':S.solved?'c':S.started?'b':'a';if(!(voA&&voA._p)||voC)return;
+function claraHi(){const f=S.fund||[],k=!S.started&&!S.solved?'a':f.includes('schluessel')?'d':S.solved?'c':'b';if(!(voA&&voA._p)||voC)return;
   setTimeout(()=>{if(voC||!$('#home').classList.contains('on')||$('#sheet').classList.contains('on')||$('#wk').classList.contains('on'))return;voOnce('clara.'+k,{ctx:'arch'})},700)}
 function fundAdd(id){if(!Array.isArray(S.fund))S.fund=[];if(S.fund.includes(id))return false;S.fund.push(id);return true}
 function figAv(b){return FIG.img?(b?`<button class="fk" data-fig aria-label="${FIG.l}"><img src="${IMG(FIG.img)}" alt=""></button>`:`<div class="fk" aria-hidden="true"><img src="${IMG(FIG.img)}" alt=""></div>`):`<div class="fk" aria-hidden="true">${FIG.m}</div>`}
 function figSheet(){openSheet(`<img class="shimg" style="aspect-ratio:4/5;max-height:380px;object-position:50% 18%" src="${IMG(FIG.big)}" alt=""><div class="shx"><h2 style="font-size:24px">${FIG.l}</h2>${X}</div><p class="figbio">${FIG.bio}</p>`)}
-function archHtml(){const f=S.fund||[],k=f.includes('schluessel')?'d':S.solved?'c':S.started?'b':'a';
+function archHtml(){const f=S.fund||[],k=!S.started&&!S.solved?'a':f.includes('schluessel')?'d':S.solved?'c':'b';
   return Lh`<div class="arch">${figAv(1)}<div><q>${FIG[k]}</q><small>${FIG.l}</small>${VK['clara.'+k]?Lh`<button class="tg vob" data-vo="clara.${k}" data-vc="arch">Anhören</button>`:''}</div></div>
   <div class="fundh"><b>Fundstücke</b><span>${f.length} von ${FUNDN}</span></div>
   <div class="funds">${Array.from({length:FUNDN},(_,i)=>{const x=FUND[i],on=!!x&&f.includes(x.id);return on?`<button class="on" data-fund="${i}" aria-label="${esc(x.n)}">${fImg(x,1)}</button>`:Lh`<button data-fund="${i}" aria-label="Noch verborgen">?</button>`}).join('')}</div>`}
