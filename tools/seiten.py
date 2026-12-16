@@ -45,7 +45,7 @@ PRIV = {
 <h1>Datenschutz</h1>
 <p class="lead">Kurz gesagt: Truth Files kommt ohne Konto, ohne Werbung und ohne Cookies aus. Wir zählen Besuche nur anonym. Was du im Spiel tust, bleibt auf deinem Gerät.</p>
 <h2>Verantwortlich</h2>
-<p>Verantwortlich ist der Betreiber, der im <a href="https://humane-weltformel.de/impressum.html">Impressum</a> genannt ist.</p>
+<p>Bernhard Fabek, Holling 2, 48351 Everswinkel, Deutschland, E-Mail: <a href="mailto:post@truthfiles.app">post@truthfiles.app</a> (siehe <a href="../impressum/">Impressum</a>).</p>
 <h2>Hosting</h2>
 <p>Website und Spiel liegen bei GitHub Pages (GitHub Inc., USA, eine Tochter von Microsoft). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie IP-Adresse, Uhrzeit und aufgerufene Seite, um die Seiten auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
 <h2>Speicher auf deinem Gerät</h2>
@@ -57,13 +57,13 @@ PRIV = {
 <p>Wir schreiben dir nur, wenn ein neuer Fall erscheint oder es zu Truth Files etwas Wichtiges gibt. Die Mails enthalten keine Zählpixel. Jede Mail hat einen Abmeldelink; danach löschen wir deine Adresse sofort.</p>
 <p>Die Adressen liegen auf unserem eigenen Webspace bei IONOS SE (Montabaur, Deutschland), mit der wir einen Vertrag zur Auftragsverarbeitung haben. Wir geben sie an niemanden weiter.</p>
 <h2>Deine Rechte</h2>
-<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung jederzeit zu widerrufen. Schreib dazu an die Adresse im Impressum. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung jederzeit zu widerrufen. Schreib dazu an post@truthfiles.app. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
 <p class="dim">Stand: Dezember 2026</p>'''),
 'en': ('privacy', 'Privacy', 'To the start page', '''<p class="kicker">Truth Files</p>
 <h1>Privacy</h1>
 <p class="lead">In short: Truth Files needs no account, shows no adverts and sets no cookies. We only count visits anonymously. What you do in the game stays on your device.</p>
 <h2>Who is responsible</h2>
-<p>The operator named in the <a href="https://humane-weltformel.de/impressum.html">legal notice</a> (German) is responsible.</p>
+<p>Bernhard Fabek, Holling 2, 48351 Everswinkel, Germany, email: <a href="mailto:post@truthfiles.app">post@truthfiles.app</a> (see <a href="../legal-notice/">legal notice</a>).</p>
 <h2>Hosting</h2>
 <p>The website and the game are hosted on GitHub Pages (GitHub Inc., USA, a Microsoft subsidiary). When you visit, GitHub processes technically necessary data such as your IP address, the time and the page requested, in order to deliver the pages and protect them against attacks (Art. 6(1)(f) GDPR). GitHub is certified under the EU-US Data Privacy Framework.</p>
 <h2>Storage on your device</h2>
@@ -75,8 +75,35 @@ PRIV = {
 <p>We only write when a new case is released or there is important news about Truth Files. The emails contain no tracking pixels. Every email has an unsubscribe link; after that we delete your address immediately.</p>
 <p>The addresses are stored on our own web space at IONOS SE (Montabaur, Germany), with which we have a data processing agreement. We never pass them on.</p>
 <h2>Your rights</h2>
-<p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and you may withdraw your consent at any time. Write to the address in the legal notice. You may also complain to a data protection supervisory authority.</p>
+<p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and you may withdraw your consent at any time. Write to post@truthfiles.app. You may also complain to a data protection supervisory authority.</p>
 <p class="dim">Last updated: December 2026</p>'''),
+}
+
+IMP = {
+'de': ('impressum', 'Impressum', 'Zur Startseite', '''<p class="kicker">Truth Files</p>
+<h1>Impressum</h1>
+<h2>Angaben gemäß § 5 DDG</h2>
+<p>Bernhard Fabek<br>Holling 2<br>48351 Everswinkel<br>Deutschland</p>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:post@truthfiles.app">post@truthfiles.app</a></p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p>Bernhard Fabek, Anschrift wie oben</p>
+<h2>Hinweise</h2>
+<p>Truth Files erzählt historische, gelöste Kriminalfälle als Spiel nach. Namen und Nebenschauplätze sind verändert. Alle Bilder sind gemalt und zeigen nicht die echten Personen, alle Stimmen sind KI-Stimmen.</p>
+<p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<p>Dieses Impressum gilt für truthfiles.app und alle zugehörigen Seiten. Zum <a href="../datenschutz/">Datenschutz</a>.</p>'''),
+'en': ('legal-notice', 'Legal notice', 'To the start page', '''<p class="kicker">Truth Files</p>
+<h1>Legal notice</h1>
+<h2>Information pursuant to Section 5 DDG (German Digital Services Act)</h2>
+<p>Bernhard Fabek<br>Holling 2<br>48351 Everswinkel<br>Germany</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:post@truthfiles.app">post@truthfiles.app</a></p>
+<h2>Responsible for content under Section 18(2) MStV</h2>
+<p>Bernhard Fabek, address as above</p>
+<h2>Notes</h2>
+<p>Truth Files retells historical, solved criminal cases as a game. Names and minor details have been changed. All images are painted and do not show the real people; all voices are AI voices.</p>
+<p>We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+<p>This legal notice applies to truthfiles.app and all related pages. See our <a href="../privacy/">privacy policy</a>.</p>'''),
 }
 
 def build(root, langs):
@@ -87,5 +114,8 @@ def build(root, langs):
         d = os.path.join(root, l, 'post'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, t, body, back))
         slug, title, back, body = PRIV[l]
+        d = os.path.join(root, l, slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, title, body, back, 'noindex, follow'))
+        slug, title, back, body = IMP[l]
         d = os.path.join(root, l, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, title, body, back, 'noindex, follow'))
