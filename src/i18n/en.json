@@ -43,8 +43,8 @@
       "s": "A bridal bouquet. White roses, and one red."
     }
   ],
-  "verdict_h": "The gendarmes say: suicide.",
-  "verdict_q": "My son did not shoot himself. He was murdered. You have until his funeral.",
+  "verdict_h": "A case nobody wants.",
+  "verdict_q": "The gendarmes say my son shot himself. I say he was murdered. You have until his funeral.",
   "verdict_who": "Auguste Wendler, the dead man's mother",
   "accept": "Start investigating",
   "more": "Tell me more first",
@@ -257,5 +257,7 @@
   ],
   "lang_hint": "This page is also available in English.",
   "lang_go": "Read in English",
-  "lang_stay": "Close"
+  "lang_stay": "Close",
+  "mother_audio": "lp/audio/en_mutter.mp3",
+  "mother_play": "Listen"
 }

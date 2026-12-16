@@ -65,7 +65,8 @@
     <div>
       <h2 id="vh">{{verdict_h}}</h2>
       <q>{{verdict_q}}</q>
-      <small>{{verdict_who}}</small>
+      <small>{{verdict_who}} <button class="momplay" id="momPlay" type="button" aria-label="{{mother_play}}">▶ {{mother_play}}</button></small>
+      <audio id="mom" src="{{R}}{{mother_audio}}" preload="auto"></audio>
       <div class="acts">
         <a class="btn" href="{{R}}{{play_url}}">{{accept}}</a>
         <a class="btn ghost" href="#wahr">{{more}}</a>

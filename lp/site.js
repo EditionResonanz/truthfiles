@@ -175,7 +175,13 @@ function reveal(){
   if (done) return; done = true; scene.classList.remove('hunting');
   scene.classList.add('done');
   setTimeout(() => $('#verdict').classList.remove('hide'), 900);
+  if (soundOn) setTimeout(playMom, 1500);
 }
+/* Die Mutter spricht ihren Satz */
+const mom = $('#mom');
+function playMom(){ if (!mom) return; try{ mom.muted = false; mom.currentTime = 0; const p = mom.play(); if (p) p.catch(() => {}); }catch(e){} }
+function unlockMom(){ if (!mom) return; try{ mom.muted = true; const p = mom.play(); if (p) p.then(() => { mom.pause(); mom.currentTime = 0; mom.muted = false; }).catch(() => { mom.muted = false; }); }catch(e){} }
+if ($('#momPlay')) $('#momPlay').addEventListener('click', playMom);
 $('#lightOn').addEventListener('click', reveal);
 
 /* Schreibmaschine */
@@ -200,7 +206,7 @@ let started = false, ready = false, wantStart = false;
 const gate = $('#gate');
 function begin(withSound){
   if (started) return; started = true;
-  if (!withSound){ soundOn = false; paintSnd(); } else audio();
+  if (!withSound){ soundOn = false; paintSnd(); } else { audio(); unlockMom(); }
   gate.classList.add('gone'); setTimeout(() => gate.remove(), 700);
   if (ready) typeLines(); else wantStart = true;
 }

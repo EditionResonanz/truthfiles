@@ -43,8 +43,8 @@
       "s": "Ein Brautstrauß. Weiße Rosen, eine rote."
     }
   ],
-  "verdict_h": "Die Gendarmerie sagt: Selbstmord.",
-  "verdict_q": "Mein Sohn hat sich nicht erschossen. Er wurde ermordet. Sie haben Zeit bis zu seiner Beerdigung.",
+  "verdict_h": "Ein Fall, den keiner mehr will.",
+  "verdict_q": "Die Gendarmerie sagt, mein Sohn hat sich erschossen. Ich sage: Er wurde ermordet. Sie haben Zeit bis zu seiner Beerdigung.",
   "verdict_who": "Auguste Wendler, Mutter des Toten",
   "accept": "Ermittlung starten",
   "more": "Erst mehr erfahren",
@@ -257,5 +257,7 @@
   ],
   "lang_hint": "Diese Seite gibt es auch auf Deutsch.",
   "lang_go": "Auf Deutsch lesen",
-  "lang_stay": "Schließen"
+  "lang_stay": "Schließen",
+  "mother_audio": "lp/audio/de_mutter.mp3",
+  "mother_play": "Anhören"
 }
