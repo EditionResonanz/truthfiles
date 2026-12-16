@@ -37,8 +37,13 @@
 </header>
 
 <!-- 1 · Worum es geht -->
-<section class="hhero">
+<div class="hwrap">
+<div class="hsticky" aria-hidden="true">
   <div class="hbg" style="background-image:url(../lp/stadt.webp)"></div>
+  <canvas class="scn" data-img="../lp/stadt.webp" data-depth="../lp/stadt_tiefe.png"></canvas>
+  <div class="hshade"></div>
+</div>
+<section class="hhero">
   <div class="hinner">
     <div class="htext">
       <p class="kicker">Detective game based on true crime</p>
@@ -55,6 +60,10 @@
     </a>
   </div>
 </section>
+<section class="hstory">
+  <p class="sl"><span>Every file begins on a night like this.</span></p><p class="sl"><span>Somewhere behind these windows, someone is lying.</span></p><p class="sl"><span>And only you can prove it.</span></p>
+</section>
+</div>
 
 <!-- 2 · So funktioniert es -->
 <section id="so" class="band paper">
@@ -152,6 +161,7 @@
 <script type="application/json" id="i18n">{}</script>
 <script type="application/json" id="alt">{"de": {"url": "../de/", "hint": "Diese Seite gibt es auch auf Deutsch.", "go": "Auf Deutsch lesen", "stay": "Schließen"}}</script>
 <script src="../lp/lang.js"></script>
+<script src="../lp/szene.js" defer></script>
 <script src="../lp/home.js"></script>
 </body>
 </html>

@@ -257,5 +257,10 @@
   ],
   "lang_hint": "Diese Seite gibt es auch auf Deutsch.",
   "lang_go": "Auf Deutsch lesen",
-  "lang_stay": "Schließen"
+  "lang_stay": "Schließen",
+  "story": [
+    "Jede Akte beginnt mit einer Nacht wie dieser.",
+    "Irgendwo hinter diesen Fenstern lügt jemand.",
+    "Und nur du kannst es beweisen."
+  ]
 }

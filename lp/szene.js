@@ -1,0 +1,171 @@
+/* Truth Files · bewegte Startszene
+   Ein gemaltes Bild mit Tiefenkarte, in WebGL gerendert:
+   Tiefe bei Maus, Finger und Neigung, Fahrt in die Gasse beim Scrollen,
+   Nebel, Regen, flackernde Laternen, Lichtkegel, Wetterleuchten. */
+(() => {
+'use strict';
+const wrap = document.querySelector('.hwrap');
+const cv = wrap && wrap.querySelector('canvas.scn');
+if (!cv) return;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gl = cv.getContext('webgl', {alpha:false, antialias:false, premultipliedAlpha:false, powerPreference:'high-performance'});
+if (!gl) return;
+
+const VS = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+const FS = `precision mediump float;
+varying vec2 v;
+uniform sampler2D T,D;
+uniform vec2 R,P,L,F;
+uniform float A,t,z,fl,dk,li;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+void main(){
+  vec2 s=vec2(v.x,1.-v.y);
+  float ra=R.x/R.y;
+  vec2 sc=ra>A?vec2(1.,A/ra):vec2(ra/A,1.);
+  vec2 c=clamp(F,sc*.5,1.-sc*.5);
+  vec2 uv=c+(s-.5)*sc;
+  vec2 vp=vec2(.62,.62);
+  float d=texture2D(D,uv).r;
+  vec2 u=uv;
+  for(int i=0;i<3;i++){
+    float k=1.+z*(.25+1.05*d);
+    u=vp+(uv-vp)/k+P*(d-.35)*vec2(.028,.018)*sc;
+    d=texture2D(D,u).r;
+  }
+  u=clamp(u,.001,.999);
+  vec3 col=texture2D(T,u).rgb;
+  col=mix(col,col*vec3(1.06,.95,.84),.35)*.62;
+  // Laternen und Fenster flackern
+  float fk=.82+.18*n(vec2(t*7.,1.))+.08*sin(t*31.);
+  vec2 asp=vec2(A,1.);
+  float g=exp(-length((u-vec2(.406,.49))*asp)*13.)*1.1+exp(-length((u-vec2(.594,.6))*asp)*22.)*.7+exp(-length((u-vec2(.316,.47))*asp)*26.)*.35;
+  col+=vec3(1.,.72,.38)*g*fk*.55;
+  // Mond
+  col+=vec3(.75,.8,.95)*exp(-length((u-vec2(.553,.12))*asp)*9.)*.25;
+  // Nebel in der Ferne, dichter beim Hineinfahren
+  float fg=fbm(u*vec2(3.,7.)+vec2(t*.035,t*.01))*fbm(u*vec2(5.,2.)-vec2(t*.02,0.));
+  col=mix(col,vec3(.36,.34,.38),clamp(fg*(1.15-d)*.9+z*.12,0.,.8));
+  // Lichtkegel der Lampe
+  vec2 q=(s-L)*vec2(ra,1.);
+  float lc=exp(-dot(q,q)*7.)*li;
+  col*=1.+lc*1.3;
+  col+=vec3(1.,.85,.6)*lc*.05;
+  // Wetterleuchten
+  col+=fl*(1.15-d)*vec3(.55,.6,.78)*.9;
+  col*=1.+fl*.35;
+  // Regen
+  float cx=floor(s.x*170.+s.y*26.);
+  float sp=h(vec2(cx,3.1));
+  float y=fract(s.y*1.3-t*(1.1+sp*.9)+sp*9.);
+  float drop=step(.72,sp)*smoothstep(0.,.015,y)*smoothstep(.09,.02,y);
+  col+=vec3(.55,.58,.68)*drop*.16;
+  // Korn und Abdunkeln
+  col+=(h(s*R+t)-.5)*.045;
+  float vg=smoothstep(1.25,.35,length((s-.5)*vec2(ra*.75,1.)));
+  col*=mix(.55,1.,vg)*(1.-dk);
+  gl_FragColor=vec4(col,1.);
+}`;
+
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+let pr;
+try {
+  pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+} catch (e) { return; }
+gl.useProgram(pr);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+const U = {}; ['T','D','R','P','L','F','A','t','z','fl','dk','li'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+
+function tex(unit, img){
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+}
+const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+// Zustand
+let W = 0, H = 0, aspect = 16/9, vis = true, raf = 0, t0 = performance.now();
+const par = {x:0, y:0, tx:0, ty:0};               // Tiefe (Maus, Finger, Neigung)
+const lamp = {x:.62, y:.55, tx:.62, ty:.55, on:0, ton:.0, last:0};
+let last = performance.now(), zoom = 0, tzoom = 0, dark = 0, flash = 0, nextFlash = performance.now() + 4500;
+
+function size(){
+  const dpr = Math.min(devicePixelRatio || 1, W > 900 ? 1.25 : 1.5);
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  gl.viewport(0, 0, cv.width, cv.height);
+}
+function prog(){
+  const r = wrap.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
+  const p = Math.min(1, Math.max(0, -r.top / span));
+  tzoom = still ? 0 : p * 1.25;
+  dark = Math.max(0, (p - .82) / .18) * .55;
+  wrap.style.setProperty('--p', p.toFixed(3));
+}
+function frame(now){
+  raf = 0;
+  const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000) * 60; last = now;
+  par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06;
+  if (now - lamp.last > 3500){ // ohne Bewegung wandert das Licht von selbst durch die Gasse
+    lamp.tx = .58 + Math.sin(t * .37) * .22; lamp.ty = .6 + Math.sin(t * .23) * .12;
+    if (!gyro){ par.tx = Math.sin(t * .21) * .6; par.ty = Math.sin(t * .17) * .35; }
+  }
+  lamp.x += (lamp.tx - lamp.x) * .08; lamp.y += (lamp.ty - lamp.y) * .08;
+  lamp.on += ((lamp.ton || .55) - lamp.on) * .05;
+  zoom += (tzoom - zoom) * .1;
+  if (!still && now > nextFlash){ flash = 1; nextFlash = now + 9000 + Math.random() * 9000; }
+  flash *= Math.pow(flash > .4 ? .82 : .9, dt);
+  const fl = flash > .02 ? flash * (.6 + .4 * Math.sin(now * .09)) : 0;
+
+  gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.A, aspect);
+  gl.uniform2f(U.F, W < 700 ? .6 : .55, .5);
+  gl.uniform2f(U.P, par.x, par.y); gl.uniform2f(U.L, lamp.x, lamp.y);
+  gl.uniform1f(U.t, t); gl.uniform1f(U.z, zoom); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  if (!still && vis) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+// Eingaben
+let gyro = false, lastTap = 0;
+function aim(x, y){
+  const r = cv.getBoundingClientRect();
+  const nx = (x - r.left) / r.width, ny = (y - r.top) / r.height;
+  lamp.tx = nx; lamp.ty = ny; lamp.ton = .9; lamp.last = performance.now();
+  if (!gyro){ par.tx = (nx - .5) * 2; par.ty = (ny - .5) * 2; }
+}
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') aim(e.clientX, e.clientY); }, {passive:true});
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive:true});
+addEventListener('pointerdown', e => {
+  if (e.target.closest('a,button')) return;
+  const r = wrap.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  aim(e.clientX, e.clientY);
+  const now = performance.now();
+  if (!still && flash < .1 && now - lastTap > 2500){ lastTap = now; flash = 1; nextFlash = now + 9000 + Math.random() * 6000; }
+}, {passive:true});
+addEventListener('deviceorientation', e => {
+  if (e.gamma == null) return;
+  gyro = true;
+  par.tx = Math.max(-1, Math.min(1, e.gamma / 25));
+  par.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+}, {passive:true});
+
+addEventListener('resize', () => { size(); prog(); kick(); }, {passive:true});
+addEventListener('scroll', () => { prog(); kick(); }, {passive:true});
+new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }).observe(wrap);
+
+Promise.all([load(cv.dataset.img), load(cv.dataset.depth)]).then(([img, dep]) => {
+  aspect = img.naturalWidth / img.naturalHeight;
+  tex(0, img); tex(1, dep);
+  gl.uniform1i(U.T, 0); gl.uniform1i(U.D, 1);
+  size(); prog(); wrap.classList.add('gl'); kick();
+}).catch(() => {});
+})();

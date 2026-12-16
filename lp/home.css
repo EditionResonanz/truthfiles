@@ -73,3 +73,25 @@ body.home{background:var(--ink)}
 .htext,.hstack,.case1>*,.soonc,.feats>*,.steps>*{min-width:0}
 .htext .kicker{letter-spacing:.16em}
 @media (max-width:420px){.htext .kicker{letter-spacing:.08em}}
+
+/* Bewegte Startszene (lp/szene.js) */
+.hwrap{position:relative;--p:0}
+.hsticky{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;z-index:0;background:var(--ink)}
+.hsticky .hbg{inset:0;transform:none}
+.hsticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.hwrap.gl .hsticky canvas{opacity:1}
+.hwrap.gl .hsticky .hbg{opacity:0}
+.hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,9,8,.82) 0%,rgba(11,9,8,.45) 45%,rgba(11,9,8,0) 75%);opacity:calc(1 - var(--p)*2.2)}
+.hwrap .hhero{background:none;z-index:1}
+.hwrap .hhero::after{display:none}
+.hwrap .hhero .hinner{opacity:calc(1 - var(--p)*2.4);transform:translateY(calc(var(--p)*-80px))}
+.hstory{position:relative;z-index:1;padding-bottom:30vh}
+.hstory .sl{min-height:75vh;min-height:75svh;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;padding:0 24px}
+.hstory .sl span{font:italic 400 clamp(28px,5.2vw,68px)/1.15 var(--serif);color:var(--paper,#efe6d4);text-shadow:0 2px 30px #000,0 0 60px rgba(0,0,0,.8);max-width:16ch;opacity:0;transform:translateY(30px) scale(.97);filter:blur(6px);transition:opacity 1.1s,transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1.1s}
+.hstory .sl.in span{opacity:1;transform:none;filter:none}
+.hstory .sl:last-child span{font-weight:700;font-style:normal;color:#e8d9bd;text-decoration:underline 3px var(--blood);text-underline-offset:.22em}
+.hstory .sl{background:radial-gradient(ellipse 60% 30% at 50% 50%,rgba(11,9,8,.55),transparent 70%)}
+@media (max-width:900px){
+  .hshade{background:linear-gradient(180deg,rgba(11,9,8,.55),rgba(11,9,8,.72) 60%,rgba(11,9,8,.8))}
+}
+@media (prefers-reduced-motion:reduce){.hstory .sl span{opacity:1;transform:none;filter:none;transition:none}}

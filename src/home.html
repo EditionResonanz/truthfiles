@@ -35,8 +35,13 @@
 </header>
 
 <!-- 1 · Worum es geht -->
-<section class="hhero">
+<div class="hwrap">
+<div class="hsticky" aria-hidden="true">
   <div class="hbg" style="background-image:url({{R}}lp/stadt.webp)"></div>
+  <canvas class="scn" data-img="{{R}}lp/stadt.webp" data-depth="{{R}}lp/stadt_tiefe.png"></canvas>
+  <div class="hshade"></div>
+</div>
+<section class="hhero">
   <div class="hinner">
     <div class="htext">
       <p class="kicker">{{hero_kicker}}</p>
@@ -53,6 +58,10 @@
     </a>
   </div>
 </section>
+<section class="hstory">
+  {{STORY}}
+</section>
+</div>
 
 <!-- 2 · So funktioniert es -->
 <section id="so" class="band paper">
@@ -133,6 +142,7 @@
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
 <script src="{{R}}lp/lang.js"></script>
+<script src="{{R}}lp/szene.js" defer></script>
 <script src="{{R}}lp/home.js"></script>
 </body>
 </html>
