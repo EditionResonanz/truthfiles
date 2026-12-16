@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="{{url}}">
+{{HREFLANG}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{base}}/lp/og.jpg">
+<meta property="og:url" content="{{url}}">
+<meta property="og:locale" content="{{og_locale}}">
+{{OGALT}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{R}}lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{R}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{R}}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
+<link rel="stylesheet" href="{{R}}lp/fonts.css">
+<link rel="stylesheet" href="{{R}}lp/site.css">
+<link rel="stylesheet" href="{{R}}lp/home.css">
+</head>
+<body class="home">
+
+<header class="top">
+  <a class="brand" href="./"><span>Truth</span> <b>Files</b></a>
+  {{LANGS}}
+</header>
+
+<!-- 1 · Worum es geht -->
+<section class="hhero">
+  <div class="hbg" style="background-image:url({{R}}lp/stadt.webp)"></div>
+  <div class="hinner">
+    <div class="htext">
+      <p class="kicker">{{hero_kicker}}</p>
+      <h1>{{hero_h}}</h1>
+      <p class="lead">{{hero_p}}</p>
+      <div class="acts">
+        <a class="btn" href="{{case_url}}">{{cta_play}}</a>
+        <a class="btn ghost" href="#so">{{cta_how}}</a>
+      </div>
+      <ul class="trust">{{TRUST}}</ul>
+    </div>
+    <a class="hstack" href="{{case_url}}" aria-label="{{case_h}}">
+      {{STACK}}
+    </a>
+  </div>
+</section>
+
+<!-- 2 · So funktioniert es -->
+<section id="so" class="band paper">
+  <div class="inner">
+    <p class="kicker rv">{{how2_kicker}}</p>
+    <h2 class="rv">{{how2_h}}</h2>
+    <ol class="steps four">
+      {{HOW}}
+    </ol>
+  </div>
+</section>
+
+<!-- 3 · Die Fälle -->
+<section id="faelle" class="band">
+  <div class="inner">
+    <p class="kicker rv">{{cases_kicker}}</p>
+    <h2 class="rv">{{cases_h}}</h2>
+    <div class="cases">
+      <a class="case1 rv" href="{{case_url}}">
+        <img src="{{R}}img/titel.webp" alt="{{case_h}}" loading="lazy" width="900" height="1600">
+        <div class="c1t">
+          <span class="stamp">{{stamp}}</span>
+          <p class="meta">{{CASE1_NO}} · {{case_meta}}</p>
+          <h3>{{case_h}}</h3>
+          <p>{{case_p}}</p>
+          {{LANGNOTE}}
+          <span class="btn">{{open_case}}</span>
+        </div>
+      </a>
+      <div class="soonlist">
+        {{SOON}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Wahr -->
+<section class="band town">
+  <div class="bg" style="background-image:url({{R}}lp/friedhof.webp)"></div>
+  <div class="inner rv">
+    <p class="kicker">{{true_kicker}}</p>
+    <h2>{{true_h}}</h2>
+    <p class="lead">{{true_p}}</p>
+  </div>
+</section>
+
+<!-- 5 · Besonders -->
+<section class="band">
+  <div class="inner">
+    <p class="kicker rv">{{feat_kicker}}</p>
+    <h2 class="rv">{{feat_h}}</h2>
+    <div class="feats">
+      {{FEATS}}
+    </div>
+    <p class="rv center"><a class="btn big" href="{{case_url}}">{{cta_play}}</a></p>
+  </div>
+</section>
+
+<!-- 6 · Häufige Fragen -->
+<section id="faq" class="band faq">
+  <div class="inner">
+    <p class="kicker rv">{{faq_kicker}}</p>
+    <h2 class="rv">{{faq_h}}</h2>
+    <div class="qa">
+      {{FAQ}}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>{{tagline}}</p>
+  <p class="dim">{{foot_note}}</p>
+  <nav><a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a></nav>
+  {{LANGS_FOOT}}
+</footer>
+
+<script type="application/ld+json">{{JSONLD}}</script>
+<script type="application/json" id="i18n">{{I18N}}</script>
+<script src="{{R}}lp/lang.js"></script>
+<script src="{{R}}lp/home.js"></script>
+</body>
+</html>

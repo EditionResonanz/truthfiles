@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{title}}</title>
+<title>{{case_title}}</title>
 <meta name="claude:search" content="{{search}}">
-<meta name="description" content="{{description}}">
+<meta name="description" content="{{case_description}}">
 <meta name="theme-color" content="#0b0908">
-<link rel="canonical" href="{{base}}/{{lang}}/">
+<link rel="canonical" href="{{url}}">
 {{HREFLANG}}
 <meta property="og:title" content="{{og_title}}">
 <meta property="og:description" content="{{og_description}}">
 <meta property="og:image" content="{{base}}/lp/og.jpg">
-<meta property="og:url" content="{{base}}/{{lang}}/">
+<meta property="og:url" content="{{url}}">
 <meta property="og:locale" content="{{og_locale}}">
 {{OGALT}}
 <meta property="og:type" content="website">
@@ -20,27 +20,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../lp/hero.webp" as="image" fetchpriority="high">
-<link rel="preload" href="../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lp/fonts.css">
-<link rel="stylesheet" href="../lp/site.css">
+<link rel="preload" href="{{R}}lp/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="{{R}}lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{R}}lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{R}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{R}}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
+<link rel="stylesheet" href="{{R}}lp/fonts.css">
+<link rel="stylesheet" href="{{R}}lp/site.css">
 </head>
 <body>
 
 <!-- 1 · Der Raum im Dunkeln -->
 <section id="scene" aria-label="{{scene_label}}">
   <div class="stage" id="stage">
-    <img class="dark" src="../lp/hero.webp" alt="" aria-hidden="true">
-    <img class="lit" id="lit" src="../lp/hero.webp" alt="{{hero_alt}}">
+    <img class="dark" src="{{R}}lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="{{R}}lp/hero.webp" alt="{{hero_alt}}">
     <div class="spots" id="spots"></div>
     <div class="grain"></div>
   </div>
 
-  <header class="brand"><h1><span>Truth</span> <b>Files</b><small>{{h1_sub}}</small></h1></header>
+  <h1 class="vh">{{case_h}}</h1>
+  <header class="brand"><a class="home" href="../" title="{{all_cases}}"><span>Truth</span> <b>Files</b><small>{{h1_sub}}</small></a></header>
   {{LANGS}}
 
   <button class="snd" id="snd" type="button" aria-pressed="true" title="{{snd_off}}"><span class="ico" aria-hidden="true"></span><span class="lbl">{{snd_off}}</span></button>
@@ -60,13 +61,13 @@
   </div>
 
   <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
-    <img src="../lp/auguste.webp" alt="{{verdict_who}}">
+    <img src="{{R}}lp/auguste.webp" alt="{{verdict_who}}">
     <div>
       <h2 id="vh">{{verdict_h}}</h2>
       <q>{{verdict_q}}</q>
       <small>{{verdict_who}}</small>
       <div class="acts">
-        <a class="btn" href="{{play_url}}">{{accept}}</a>
+        <a class="btn" href="{{R}}{{play_url}}">{{accept}}</a>
         <a class="btn ghost" href="#wahr">{{more}}</a>
       </div>
     </div>
@@ -77,7 +78,7 @@
 
 <!-- 2 · Wahr -->
 <section id="wahr" class="band town">
-  <div class="bg" style="background-image:url(../lp/stadt.webp)"></div>
+  <div class="bg" style="background-image:url({{R}}lp/stadt.webp)"></div>
   <div class="inner rv">
     <p class="kicker">{{true_kicker}}</p>
     <h2>{{true_h}}</h2>
@@ -119,13 +120,13 @@
       <p class="lead">{{voice_p}} <span class="dim">{{voice_tag}} · {{audio_len}}</span></p>
       <div class="wave" id="wave" aria-hidden="true"></div>
     </div>
-    <audio id="aud" src="{{audio}}" preload="none"></audio>
+    <audio id="aud" src="{{R}}{{audio}}" preload="none"></audio>
   </div>
 </section>
 
 <!-- 6 · Der Fall -->
 <section id="case" class="band final">
-  <div class="bg" style="background-image:url(../lp/friedhof.webp)"></div>
+  <div class="bg" style="background-image:url({{R}}lp/friedhof.webp)"></div>
   <div class="inner">
     <div class="file rv">
       <div class="tab">{{file_tab}}</div>
@@ -133,7 +134,7 @@
       <p class="meta">{{case_meta}}</p>
       <h2>{{case_h}}</h2>
       <p>{{case_p}}</p>
-      <a class="btn big" href="{{play_url}}">{{play_free}}</a>
+      <a class="btn big" href="{{R}}{{play_url}}">{{play_free}}</a>
       {{LANGNOTE}}
       <p class="fine">{{case_fine}}</p>
     </div>
@@ -146,27 +147,18 @@
   </div>
 </section>
 
-<!-- 7 · Häufige Fragen -->
-<section id="faq" class="band faq">
-  <div class="inner">
-    <p class="kicker rv">{{faq_kicker}}</p>
-    <h2 class="rv">{{faq_h}}</h2>
-    <div class="qa">
-      {{FAQ}}
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="brand small"><span>Truth</span> <b>Files</b></div>
   <p>{{tagline}}</p>
   <p class="dim">{{foot_note}}</p>
+  <p><a class="back" href="../">← {{all_cases}}</a></p>
   <nav><a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a></nav>
   {{LANGS_FOOT}}
 </footer>
 
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
-<script src="../lp/site.js"></script>
+<script src="{{R}}lp/lang.js"></script>
+<script src="{{R}}lp/site.js"></script>
 </body>
 </html>

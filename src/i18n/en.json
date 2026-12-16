@@ -2,8 +2,8 @@
   "lang": "en",
   "name": "English",
   "short": "EN",
-  "play_url": "../spiel.html",
-  "audio": "../lp/audio/en_prolog.mp3",
+  "play_url": "spiel.html",
+  "audio": "lp/audio/en_prolog.mp3",
   "audio_len": "0:22",
   "title": "Truth Files – Free Murder Mystery Game Based on True Crime",
   "description": "Truth Files is a murder mystery game for adults based on real historical crimes. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.",
@@ -190,5 +190,72 @@
   "gate_quiet": "continue without sound",
   "snd_on": "Sound on",
   "snd_off": "Sound off",
-  "play_free": "Play for free"
+  "play_free": "Play for free",
+  "case_slug": "the-bridegroom-of-silberberg",
+  "case_title": "The Bridegroom of Silberberg – A Murder Mystery Based on a True Case | Truth Files",
+  "case_description": "Saxony, 1907: on the morning of his wedding, the bridegroom is found dead in his armchair. A detective game based on a true crime. Secure clues, question witnesses, make your accusation. Free in your browser.",
+  "all_cases": "All cases",
+  "hero_kicker": "Detective game based on true crime",
+  "hero_h": "Real crimes.<br><em>You investigate.</em>",
+  "hero_p": "Truth Files turns solved criminal cases from history into a game. You secure clues, question witnesses and suspects, and finally make your accusation. Then you find out what really happened.",
+  "cta_play": "Play the first case free",
+  "cta_how": "How it works",
+  "trust": [
+    "Case 1 is free",
+    "No account, no ads",
+    "In your browser, on phone and computer",
+    "Fully voiced"
+  ],
+  "how2_kicker": "How Truth Files works",
+  "how2_h": "Four steps to the truth.",
+  "how2": [
+    {
+      "img": "hero",
+      "h": "Open the case",
+      "p": "Every case begins at the crime scene. You get the file and a deadline."
+    },
+    {
+      "img": "ev_briefe",
+      "h": "Secure clues",
+      "p": "Letters, train tickets, newspaper reports. Collect evidence and pin it to your investigation board."
+    },
+    {
+      "img": "lotte",
+      "h": "Question witnesses",
+      "p": "Every character has a voice and secrets of their own. Confront them with evidence and watch for every lie."
+    },
+    {
+      "img": "ev_zeitung",
+      "h": "Make your accusation",
+      "p": "Who, how and why? Your accusation is checked. Then you read what really happened."
+    }
+  ],
+  "cases_kicker": "The cases",
+  "cases_h": "Choose your file.",
+  "case_no": "Case {n}",
+  "open_case": "Open case",
+  "soon_p": "In preparation",
+  "feat_kicker": "What makes Truth Files different",
+  "feat_h": "Not a made-up mystery.",
+  "feats": [
+    {
+      "h": "It really happened",
+      "p": "Every case is based on a solved crime. Names are changed, the core is true."
+    },
+    {
+      "h": "Made for listening",
+      "p": "Narrator and characters speak with their own voices. Best with headphones."
+    },
+    {
+      "h": "Painted scenes",
+      "p": "Every scene is painted in the style of old oil paintings, from the first clue to the verdict."
+    },
+    {
+      "h": "Play instantly",
+      "p": "No download, no account. Just open it in your browser and start investigating."
+    }
+  ],
+  "lang_hint": "This page is also available in English.",
+  "lang_go": "Read in English",
+  "lang_stay": "Close"
 }

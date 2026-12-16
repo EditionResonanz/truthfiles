@@ -2,8 +2,8 @@
   "lang": "de",
   "name": "Deutsch",
   "short": "DE",
-  "play_url": "../spiel.html",
-  "audio": "../lp/audio/de_prolog.mp3",
+  "play_url": "spiel.html",
+  "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
   "title": "Krimispiel online nach wahren Fällen – gratis | Truth Files",
   "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.",
@@ -190,5 +190,72 @@
   "gate_quiet": "ohne Ton ansehen",
   "snd_on": "Ton an",
   "snd_off": "Ton aus",
-  "play_free": "Gratis spielen"
+  "play_free": "Gratis spielen",
+  "case_slug": "der-braeutigam-von-silberberg",
+  "case_title": "Der Bräutigam von Silberberg – Krimifall nach einer wahren Geschichte | Truth Files",
+  "case_description": "Sachsen 1907: Am Morgen seiner Hochzeit sitzt der Bräutigam tot in seinem Sessel. Ein Krimispiel nach einem wahren Fall. Spuren sichern, Zeugen verhören, Anklage erheben. Gratis im Browser.",
+  "all_cases": "Alle Fälle",
+  "hero_kicker": "Krimispiel nach wahren Fällen",
+  "hero_h": "Echte Kriminalfälle.<br><em>Du ermittelst.</em>",
+  "hero_p": "Truth Files erzählt gelöste Kriminalfälle aus der Geschichte als Spiel. Du sicherst Spuren, verhörst Zeugen und Verdächtige und erhebst am Ende Anklage. Danach erfährst du, was damals wirklich geschah.",
+  "cta_play": "Ersten Fall gratis spielen",
+  "cta_how": "So funktioniert’s",
+  "trust": [
+    "Fall 1 kostenlos",
+    "Ohne Konto, ohne Werbung",
+    "Im Browser, am Handy und am Rechner",
+    "Komplett vertont"
+  ],
+  "how2_kicker": "So funktioniert Truth Files",
+  "how2_h": "Vier Schritte bis zur Wahrheit.",
+  "how2": [
+    {
+      "img": "hero",
+      "h": "Fall öffnen",
+      "p": "Jeder Fall beginnt am Tatort. Du bekommst die Akte und eine Frist."
+    },
+    {
+      "img": "ev_briefe",
+      "h": "Spuren sichern",
+      "p": "Briefe, Fahrkarten, Zeitungsmeldungen. Du sammelst Indizien und pinnst sie an deine Ermittlungstafel."
+    },
+    {
+      "img": "lotte",
+      "h": "Zeugen verhören",
+      "p": "Jede Figur hat ihre eigene Stimme und ihre eigenen Geheimnisse. Halte ihnen Indizien vor und achte auf jede Lüge."
+    },
+    {
+      "img": "ev_zeitung",
+      "h": "Anklage erheben",
+      "p": "Wer, wie und warum? Deine Anklage wird geprüft. Danach liest du, was damals wirklich geschah."
+    }
+  ],
+  "cases_kicker": "Die Fälle",
+  "cases_h": "Wähle deine Akte.",
+  "case_no": "Fall {n}",
+  "open_case": "Zum Fall",
+  "soon_p": "In Vorbereitung",
+  "feat_kicker": "Was Truth Files besonders macht",
+  "feat_h": "Kein ausgedachter Krimi.",
+  "feats": [
+    {
+      "h": "Wirklich passiert",
+      "p": "Jeder Fall beruht auf einem gelösten Kriminalfall. Namen sind verändert, der Kern ist echt."
+    },
+    {
+      "h": "Zum Zuhören",
+      "p": "Erzähler und Figuren sprechen mit eigenen Stimmen. Mit Kopfhörern am schönsten."
+    },
+    {
+      "h": "Gemalte Bilder",
+      "p": "Jede Szene ist im Stil alter Ölgemälde gemalt, von der ersten Spur bis zum Urteil."
+    },
+    {
+      "h": "Sofort spielbar",
+      "p": "Kein Download, kein Konto. Einfach im Browser öffnen und ermitteln."
+    }
+  ],
+  "lang_hint": "Diese Seite gibt es auch auf Deutsch.",
+  "lang_go": "Auf Deutsch lesen",
+  "lang_stay": "Schließen"
 }

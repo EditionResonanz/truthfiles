@@ -8,7 +8,6 @@ const I = JSON.parse($('#i18n').textContent);
 const touch = matchMedia('(hover: none)').matches;
 if (touch) $('#taskTxt').textContent = I.task_touch;
 /* Sprachwahl merken */
-document.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => { try{ localStorage.setItem('tf_lang', a.dataset.lang) }catch(e){} }));
 
 /* Spuren im Bild (Anteile der Bildbreite/-höhe). Nichts davon verrät die Lösung. */
 const POS = [ {x:.68, y:.685, rot:-3}, {x:.73, y:.815, rot:2}, {x:.82, y:.43, rot:-2}, {x:.90, y:.575, rot:3} ];

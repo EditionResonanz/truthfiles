@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bridegroom of Silberberg – A Murder Mystery Based on a True Case | Truth Files</title>
+<meta name="claude:search" content="Home page of a detective puzzle game based on true historical cases. Visitors sweep a lamp across a dark crime scene to find clues, then see an evidence board, how the game works, a voice sample and the file of the first case. Painted noir style in dark brown, paper and blood red.">
+<meta name="description" content="Saxony, 1907: on the morning of his wedding, the bridegroom is found dead in his armchair. A detective game based on a true crime. Secure clues, question witnesses, make your accusation. Free in your browser.">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="https://truthfiles.app/en/the-bridegroom-of-silberberg/">
+<link rel="alternate" hreflang="de" href="https://truthfiles.app/de/der-braeutigam-von-silberberg/">
+<link rel="alternate" hreflang="en" href="https://truthfiles.app/en/the-bridegroom-of-silberberg/">
+<link rel="alternate" hreflang="x-default" href="https://truthfiles.app/en/the-bridegroom-of-silberberg/">
+<meta property="og:title" content="Truth Files – The Bridegroom of Silberberg">
+<meta property="og:description" content="Today was his wedding day. Instead, the bridegroom sits dead in his armchair. A true case. Can you solve it?">
+<meta property="og:image" content="https://truthfiles.app/lp/og.jpg">
+<meta property="og:url" content="https://truthfiles.app/en/the-bridegroom-of-silberberg/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../lp/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../lp/fonts.css">
+<link rel="stylesheet" href="../../lp/site.css">
+</head>
+<body>
+
+<!-- 1 · Der Raum im Dunkeln -->
+<section id="scene" aria-label="The crime scene">
+  <div class="stage" id="stage">
+    <img class="dark" src="../../lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="../../lp/hero.webp" alt="A room at dawn. A dead man sits in a wing chair, a revolver lies on the floor, a wedding suit hangs on the wardrobe.">
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+
+  <h1 class="vh">The Bridegroom of Silberberg</h1>
+  <header class="brand"><a class="home" href="../" title="All cases"><span>Truth</span> <b>Files</b><small>Murder mystery game based on true crimes</small></a></header>
+  <nav class="langs" aria-label="Language"><a href="../../de/der-braeutigam-von-silberberg/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/the-bridegroom-of-silberberg/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
+
+  <button class="snd" id="snd" type="button" aria-pressed="true" title="Sound off"><span class="ico" aria-hidden="true"></span><span class="lbl">Sound off</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>Open the file</b><small>Best with sound – speakers on</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">continue without sound</button>
+  </div>
+  <div class="cold" id="cold">
+    <span class="based">Based on a true case · Saxony 1907</span>
+    <p class="tw" data-t="Silberberg, in the Ore Mountains."></p>
+    <p class="tw" data-t="Tuesday, 14 May 1907, 7:10 a.m."></p>
+    <p class="tw" data-t="Today was meant to be his wedding day."></p>
+    <p class="big hide" id="big">Instead, the bridegroom sits dead in his armchair.</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">Take the lamp. Search the room.</span></p>
+      <div class="count" id="cnt">0 of 4 clues</div>
+      <button class="lightbtn" id="lightOn">Lights on</button>
+    </div>
+  </div>
+
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../../lp/auguste.webp" alt="Auguste Wendler, the dead man&#x27;s mother">
+    <div>
+      <h2 id="vh">The gendarmes say: suicide.</h2>
+      <q>My son did not shoot himself. He was murdered. You have until his funeral.</q>
+      <small>Auguste Wendler, the dead man&#x27;s mother</small>
+      <div class="acts">
+        <a class="btn" href="../../spiel.html">To the crime scene</a>
+        <a class="btn ghost" href="#wahr">Tell me more first</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scrollhint" href="#wahr" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- 2 · Wahr -->
+<section id="wahr" class="band town">
+  <div class="bg" style="background-image:url(../../lp/stadt.webp)"></div>
+  <div class="inner rv">
+    <p class="kicker">True crime you solve yourself</p>
+    <h2>Every case in Truth&nbsp;Files<br>really happened.</h2>
+    <p class="lead">We retell solved murder cases from history. Names and side stories are changed; the core is real. What truly happened, you only learn once you have made your accusation.</p>
+  </div>
+</section>
+
+<!-- 3 · Die Verdächtigen -->
+<section id="board" class="band">
+  <div class="inner">
+    <p class="kicker rv">The evidence board</p>
+    <h2 class="rv">One of them is lying.<br><em>At least.</em></h2>
+    <div class="cork" id="cork">
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+      <button class="card" style="--rot:-4deg" aria-label="Lotte Krämer, the bride, 22. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/lotte.webp" alt="Lotte Krämer, the bride, 22" loading="lazy" width="560" height="746"><span>Lotte Krämer</span><small>the bride, 22</small></div><div class="back"><b>Note</b>She was to be married on 14 May. Today.</div></div></button>
+      <button class="card" style="--rot:3deg" aria-label="Emil Wendler, the victim&#x27;s brother, 29. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/emil.webp" alt="Emil Wendler, the victim&#x27;s brother, 29" loading="lazy" width="560" height="746"><span>Emil Wendler</span><small>the victim&#x27;s brother, 29</small></div><div class="back"><b>Note</b>Sleepless. Smells of stale smoke. And he owes his brother a great deal of money.</div></div></button>
+      <button class="card" style="--rot:-2deg" aria-label="Theodor Krämer, the mayor, 55. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/kraemer.webp" alt="Theodor Krämer, the mayor, 55" loading="lazy" width="560" height="746"><span>Theodor Krämer</span><small>the mayor, 55</small></div><div class="back"><b>Note</b>The first man in town. He stays standing and offers no chair.</div></div></button>
+      <button class="card" style="--rot:2.5deg" aria-label="Paul Hartig, a clerk, 25. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/paul.webp" alt="Paul Hartig, a clerk, 25" loading="lazy" width="560" height="746"><span>Paul Hartig</span><small>a clerk, 25</small></div><div class="back"><b>Note</b>Turns his cap in his hands. Cheap aftershave, cold sweat.</div></div></button>
+      <button class="card" style="--rot:-3deg" aria-label="Minna Lehmann, a maid, 19. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/minna.webp" alt="Minna Lehmann, a maid, 19" loading="lazy" width="560" height="746"><span>Minna Lehmann</span><small>a maid, 19</small></div><div class="back"><b>Note</b>Was accused of theft. Keeps glancing at the door.</div></div></button>
+      <button class="card" style="--rot:4deg" aria-label="Ottilie Wenzel, the landlady, 61. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/wenzel.webp" alt="Ottilie Wenzel, the landlady, 61" loading="lazy" width="560" height="746"><span>Ottilie Wenzel</span><small>the landlady, 61</small></div><div class="back"><b>Note</b>She found the body. “Such a fine gentleman. Always paid his rent on time.”</div></div></button>
+    </div>
+    <p class="hint rv">Tap a photo.</p>
+  </div>
+</section>
+
+<!-- 4 · So ermittelst du -->
+<section id="how" class="band paper">
+  <div class="inner">
+    <p class="kicker rv">How you investigate</p>
+    <h2 class="rv">Three acts. One accusation.</h2>
+    <ol class="steps">
+      <li class="rv"><img src="../../lp/ev_briefe.webp" alt="Letters and envelopes" loading="lazy"><span class="no">I</span><h3>Secure the evidence</h3><p>24 clues: letters, train tickets, newspaper reports. Some tell the truth. Some do not.</p></li>
+      <li class="rv"><img src="../../lp/ev_telegramm.webp" alt="A telegram" loading="lazy"><span class="no">II</span><h3>Question the witnesses</h3><p>Ten people, thirteen lies. Ask again, confront them with evidence, and listen for what they leave out.</p></li>
+      <li class="rv"><img src="../../lp/ev_zeitung.webp" alt="A newspaper from 1907" loading="lazy"><span class="no">III</span><h3>Make your accusation</h3><p>Who, how and why. Your accusation is checked point by point. Then you learn what really happened.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Hör hin -->
+<section id="voice" class="band">
+  <div class="inner voicebox rv">
+    <button class="play" id="play" aria-label="Play the prologue"><span class="ico"></span></button>
+    <div>
+      <p class="kicker">Listen closely</p>
+      <h2>Every character has a voice of their own.</h2>
+      <p class="lead">The whole case is voiced, from the prologue to the verdict. <span class="dim">Prologue · 0:22</span></p>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+    </div>
+    <audio id="aud" src="../../lp/audio/en_prolog.mp3" preload="none"></audio>
+  </div>
+</section>
+
+<!-- 6 · Der Fall -->
+<section id="case" class="band final">
+  <div class="bg" style="background-image:url(../../lp/friedhof.webp)"></div>
+  <div class="inner">
+    <div class="file rv">
+      <div class="tab">File 1</div>
+      <div class="stamp">Free</div>
+      <p class="meta">Saxony 1907 · about 60 minutes · 16+</p>
+      <h2>The Bridegroom of Silberberg</h2>
+      <p>A dead man in his armchair, a bride without tears, a whole small town full of secrets. And the clock runs until the funeral.</p>
+      <a class="btn big" href="../../spiel.html">Play for free</a>
+      <p class="langnote">The case is currently playable in German. The English edition is in production.</p>
+      <p class="fine">No account, no ads. In your browser, on phone or computer. Best with sound on.</p>
+    </div>
+    <div class="soon rv">
+      <p class="kicker">More files in preparation</p>
+      <div class="covers">
+        <figure><img src="../../lp/covers/cover_zug.webp" alt="" loading="lazy"><figcaption>Sealed</figcaption></figure>
+        <figure><img src="../../lp/covers/cover_moor.webp" alt="" loading="lazy"><figcaption>Sealed</figcaption></figure>
+        <figure><img src="../../lp/covers/cover_uniform.webp" alt="" loading="lazy"><figcaption>Sealed</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>True cases. Your investigation.</p>
+  <p class="dim">All voices are AI voices. All pictures are painted and do not show the real people.</p>
+  <p><a class="back" href="../">← All cases</a></p>
+  <nav><a href="https://humane-weltformel.de/impressum.html">Legal notice</a> · <a href="https://humane-weltformel.de/datenschutz.html">Privacy</a></nav>
+  <nav class="langs foot" aria-label="Language"><a href="../../de/der-braeutigam-von-silberberg/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/the-bridegroom-of-silberberg/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
+</footer>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://truthfiles.app/en/the-bridegroom-of-silberberg/", "url": "https://truthfiles.app/en/the-bridegroom-of-silberberg/", "name": "The Bridegroom of Silberberg – A Murder Mystery Based on a True Case | Truth Files", "description": "Saxony, 1907: on the morning of his wedding, the bridegroom is found dead in his armchair. A detective game based on a true crime. Secure clues, question witnesses, make your accusation. Free in your browser.", "inLanguage": "en", "isPartOf": {"@id": "https://truthfiles.app/#website"}, "about": {"@id": "https://truthfiles.app/en/the-bridegroom-of-silberberg/#case"}, "primaryImageOfPage": "https://truthfiles.app/lp/og.jpg", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Truth Files", "item": "https://truthfiles.app/en/"}, {"@type": "ListItem", "position": 2, "name": "The Bridegroom of Silberberg", "item": "https://truthfiles.app/en/the-bridegroom-of-silberberg/"}]}}, {"@type": "VideoGame", "@id": "https://truthfiles.app/#game", "name": "Truth Files", "url": "https://truthfiles.app/en/", "description": "Truth Files is a murder mystery game for adults based on real historical crimes. Gather clues, question witnesses, unmask the killer. Play case 1 free online in your browser, no app, no account.", "image": "https://truthfiles.app/lp/og.jpg", "genre": ["Murder mystery game", "Detective game", "Puzzle game", "True crime"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "playMode": "SinglePlayer", "typicalAgeRange": "16-", "inLanguage": "de", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 16}, "hasPart": {"@type": "CreativeWork", "@id": "https://truthfiles.app/en/the-bridegroom-of-silberberg/#case", "name": "The Bridegroom of Silberberg", "url": "https://truthfiles.app/en/the-bridegroom-of-silberberg/", "description": "A dead man in his armchair, a bride without tears, a whole small town full of secrets. And the clock runs until the funeral.", "inLanguage": "de"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/spiel.html"}}]}</script>
+<script type="application/json" id="i18n">{"clues": [{"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."}, {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."}, {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."}, {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}], "people": [{"id": "lotte", "n": "Lotte Krämer", "r": "the bride, 22", "b": "She was to be married on 14 May. Today."}, {"id": "emil", "n": "Emil Wendler", "r": "the victim's brother, 29", "b": "Sleepless. Smells of stale smoke. And he owes his brother a great deal of money."}, {"id": "kraemer", "n": "Theodor Krämer", "r": "the mayor, 55", "b": "The first man in town. He stays standing and offers no chair."}, {"id": "paul", "n": "Paul Hartig", "r": "a clerk, 25", "b": "Turns his cap in his hands. Cheap aftershave, cold sweat."}, {"id": "minna", "n": "Minna Lehmann", "r": "a maid, 19", "b": "Was accused of theft. Keeps glancing at the door."}, {"id": "wenzel", "n": "Ottilie Wenzel", "r": "the landlady, 61", "b": "She found the body. “Such a fine gentleman. Always paid his rent on time.”"}], "task": "Take the lamp. Search the room.", "task_touch": "Move your finger across the picture. Search the room.", "task2": "Keep going. Something is wrong here.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "note": "Note", "flip": "Turn the note over", "snd_on": "Sound on", "snd_off": "Sound off"}</script>
+<script type="application/json" id="alt">{"de": {"url": "../../de/der-braeutigam-von-silberberg/", "hint": "Diese Seite gibt es auch auf Deutsch.", "go": "Auf Deutsch lesen", "stay": "Schließen"}}</script>
+<script src="../../lp/lang.js"></script>
+<script src="../../lp/site.js"></script>
+</body>
+</html>

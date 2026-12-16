@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die Startseite von Truth Files in allen Sprachen.
+"""Baut die Website von Truth Files in allen Sprachen: Übersicht (src/home.html) und Fallseite (src/case.html).
 
 Eine Vorlage (src/landing.html), je Sprache eine Textdatei (src/i18n/xx.json),
 die Liste der veröffentlichten Sprachen in src/site.json.
@@ -14,7 +14,7 @@ src = lambda *p: os.path.join(ROOT, 'src', *p)
 site = json.load(open(src('site.json'), encoding='utf-8'))
 LANGS = site['languages']; BASE = site['base']
 T = {l: json.load(open(src('i18n', l + '.json'), encoding='utf-8')) for l in LANGS}
-tpl = open(src('landing.html'), encoding='utf-8').read()
+TPL = {n: open(src(n + '.html'), encoding='utf-8').read() for n in ('home', 'case')}
 ref = T['de']
 e = lambda s: html.escape(s, quote=True)
 
@@ -26,49 +26,53 @@ for l, t in T.items():
         elif isinstance(v, list) and len(v) != len(t[k]): problems.append(f'{l}: {k} hat {len(t[k])} statt {len(v)} Einträge')
 if problems: sys.exit('\n'.join(problems))
 
-HTML_KEYS = {'true_h', 'board_h'}
+HTML_KEYS = {'true_h', 'board_h', 'hero_h'}
 ROTS = [-4, 3, -2, 2.5, -3, 4]
+SOON = [('lp/covers/cover_zug', 2), ('lp/covers/cover_moor', 3), ('lp/covers/cover_uniform', 4), ('img/cover_rahmen', 5)]
+home_url = lambda l: f'{BASE}/{l}/'
+case_url = lambda l: f'{BASE}/{l}/{T[l]["case_slug"]}/'
+plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
 
-def jsonld(l):
-    t = T[l]; url = f'{BASE}/{l}/'
-    plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
-    data = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebSite', '@id': f'{BASE}/#website', 'url': f'{BASE}/', 'name': 'Truth Files', 'inLanguage': LANGS},
-        {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['description'], 'inLanguage': l,
-         'isPartOf': {'@id': f'{BASE}/#website'}, 'about': {'@id': f'{BASE}/#game'}, 'primaryImageOfPage': f'{BASE}/lp/og.jpg'},
-        {'@type': 'VideoGame', '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': url, 'description': t['description'],
-         'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'gamePlatform': 'Web browser',
-         'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': 'SinglePlayer', 'typicalAgeRange': '16-',
-         'inLanguage': 'de', 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
-         'hasPart': {'@type': 'CreativeWork', 'name': t['case_h'], 'description': t['case_p'], 'inLanguage': 'de'},
-         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'}},
-        {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [
-            {'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}
-    ]}
-    return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')   # dürfen <br>, <em>, &nbsp; enthalten
+def game(l):
+    t = T[l]
+    return {'@type': 'VideoGame', '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': home_url(l), 'description': t['description'],
+            'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'gamePlatform': 'Web browser',
+            'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': 'SinglePlayer', 'typicalAgeRange': '16-',
+            'inLanguage': 'de', 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
+            'hasPart': {'@type': 'CreativeWork', '@id': case_url(l) + '#case', 'name': t['case_h'], 'url': case_url(l), 'description': t['case_p'], 'inLanguage': 'de'},
+            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'}}
 
-def langs_nav(cur, cls):
+def jsonld_home(l):
+    t = T[l]; url = home_url(l)
+    g = [{'@type': 'WebSite', '@id': f'{BASE}/#website', 'url': f'{BASE}/', 'name': 'Truth Files', 'inLanguage': LANGS},
+         {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['description'], 'inLanguage': l,
+          'isPartOf': {'@id': f'{BASE}/#website'}, 'about': {'@id': f'{BASE}/#game'}, 'primaryImageOfPage': f'{BASE}/lp/og.jpg'},
+         game(l),
+         {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [
+             {'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}]
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
+
+def jsonld_case(l):
+    t = T[l]; url = case_url(l)
+    g = [{'@type': 'WebPage', '@id': url, 'url': url, 'name': t['case_title'], 'description': t['case_description'], 'inLanguage': l,
+          'isPartOf': {'@id': f'{BASE}/#website'}, 'about': {'@id': url + '#case'}, 'primaryImageOfPage': f'{BASE}/lp/og.jpg',
+          'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': 'Truth Files', 'item': home_url(l)},
+              {'@type': 'ListItem', 'position': 2, 'name': t['case_h'], 'item': url}]}},
+         game(l)]
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
+
+def langs_nav(cur, cls, href):
     if len(LANGS) < 2: return ''
-    items = ''.join(f'<a href="../{l}/" hreflang="{l}" lang="{l}" data-lang="{l}"{" aria-current=\"true\"" if l == cur else ""} title="{e(T[l]["name"])}">{T[l]["short"]}</a>' for l in LANGS)
+    items = ''.join(f'<a href="{href(l)}" hreflang="{l}" lang="{l}" data-lang="{l}"{" aria-current=\"true\"" if l == cur else ""} title="{e(T[l]["name"])}">{T[l]["short"]}</a>' for l in LANGS)
     return f'<nav class="{cls}" aria-label="{e(T[cur]["lang_label"])}">{items}</nav>'
 
-def page(l):
+def alt_json(l, rel):
+    d = {x: {'url': rel(x), 'hint': T[x]['lang_hint'], 'go': T[x]['lang_go'], 'stay': T[x]['lang_stay']} for x in LANGS if x != l}
+    return '<script type="application/json" id="alt">' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+def fill(tpl, l, blocks):
     t = T[l]
-    blocks = {
-        'HREFLANG': '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/">' for x in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/">',
-        'LANGS': langs_nav(l, 'langs'),
-        'LANGS_FOOT': langs_nav(l, 'langs foot'),
-        'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
-        'COUNT0': e(t['count'].replace('{n}', '0')),
-        'STEPS': '\n      '.join(f'<li class="rv"><img src="../lp/{s["img"]}.webp" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
-        'COVERS': '\n        '.join(f'<figure><img src="../lp/covers/{c}.webp" alt="" loading="lazy"><figcaption>{e(t["locked"])}</figcaption></figure>' for c in ('cover_zug', 'cover_moor', 'cover_uniform')),
-        'LANGNOTE': f'<p class="langnote">{e(t["case_lang_note"])}</p>' if t['case_lang_note'] else '',
-        'OGALT': '\n'.join(f'<meta property="og:locale:alternate" content="{T[x]["og_locale"]}">' for x in LANGS if x != l),
-        'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="../lp/{p["id"]}.webp" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="560" height="746"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
-        'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
-        'JSONLD': jsonld(l),
-        'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/'),
-    }
     def sub(m):
         k = m.group(1)
         if k in blocks: return blocks[k]
@@ -80,9 +84,56 @@ def page(l):
     if left: sys.exit(f'{l}: nicht ersetzt {left}')
     return out
 
+def common(l, url_of, rel):
+    t = T[l]
+    return {
+        'url': url_of(l),
+        'HREFLANG': '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{url_of(x)}">' for x in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{url_of(site["default"])}">',
+        'LANGS': langs_nav(l, 'langs', rel), 'LANGS_FOOT': langs_nav(l, 'langs foot', rel),
+        'OGALT': '\n'.join(f'<meta property="og:locale:alternate" content="{T[x]["og_locale"]}">' for x in LANGS if x != l),
+        'LANGNOTE': f'<p class="langnote">{e(t["case_lang_note"])}</p>' if t['case_lang_note'] else '',
+        'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
+    }
+
+def home(l):
+    t = T[l]; R = '../'
+    b = common(l, home_url, lambda x: f'../{x}/')
+    b.update({
+        'R': R, 'case_url': f'{t["case_slug"]}/',
+        'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
+        'STACK': f'<figure class="s0"><img src="{R}img/titel.webp" alt="" width="900" height="1600"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
+            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["soon_p"])}</span></figure>' for i, (c, n) in enumerate(SOON)),
+        'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
+        'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
+        'SOON': '\n        '.join(f'<figure class="soonc rv"><img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(t["soon_p"])}</figcaption></figure>' for c, n in SOON),
+        'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
+        'JSONLD': jsonld_home(l),
+        'I18N': '{}',
+    })
+    out = fill(TPL['home'], l, b)
+    return out.replace('<script src="../lp/lang.js">', alt_json(l, lambda x: f'../{x}/') + '\n<script src="../lp/lang.js">')
+
+def case(l):
+    t = T[l]; R = '../../'
+    rel = lambda x: f'../../{x}/{T[x]["case_slug"]}/'
+    b = common(l, case_url, rel)
+    b.update({
+        'R': R,
+        'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
+        'COUNT0': e(t['count'].replace('{n}', '0')),
+        'STEPS': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
+        'COVERS': '\n        '.join(f'<figure><img src="{R}lp/covers/{c}.webp" alt="" loading="lazy"><figcaption>{e(t["locked"])}</figcaption></figure>' for c in ('cover_zug', 'cover_moor', 'cover_uniform')),
+        'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{R}lp/{p["id"]}.webp" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="560" height="746"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
+        'JSONLD': jsonld_case(l),
+        'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/'),
+    })
+    out = fill(TPL['case'], l, b)
+    return out.replace('<script src="../../lp/lang.js">', alt_json(l, rel) + '\n<script src="../../lp/lang.js">')
+
 for l in LANGS:
-    os.makedirs(os.path.join(ROOT, l), exist_ok=True)
-    open(os.path.join(ROOT, l, 'index.html'), 'w', encoding='utf-8').write(page(l))
+    d = os.path.join(ROOT, l); os.makedirs(os.path.join(d, T[l]['case_slug']), exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(home(l))
+    open(os.path.join(d, T[l]['case_slug'], 'index.html'), 'w', encoding='utf-8').write(case(l))
 
 # Sprachweiche: gespeicherte Wahl, sonst Browsersprache, sonst Standard
 links = ''.join(f'<a href="{l}/" hreflang="{l}" lang="{l}">{e(T[l]["name"])}</a>' for l in LANGS)
@@ -124,8 +175,9 @@ nf = f'''<!DOCTYPE html>
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for l in LANGS:
-    sm.append(f'<url><loc>{BASE}/{l}/</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}/{x}/"/>' for x in LANGS) + '</url>')
+for f in (home_url, case_url):
+    for l in LANGS:
+        sm.append(f'<url><loc>{f(l)}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS) + '</url>')
 sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 print('gebaut:', ', '.join(LANGS))
