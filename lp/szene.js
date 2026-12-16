@@ -17,11 +17,45 @@ function ui(){
 }
 addEventListener('scroll', ui, {passive:true}); addEventListener('resize', ui, {passive:true}); ui();
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Ersatz ohne WebGL (manche Handy-Ansichten): Regen und Blitze auf einer 2D-Fläche
+function regen2d(){
+  if (wrap.classList.contains('gl') || wrap.querySelector('canvas.r2d')) return;
+  const c = document.createElement('canvas'); c.className = 'r2d'; c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:1';
+  cv.parentNode.insertBefore(c, cv.nextSibling);
+  const x = c.getContext('2d'); if (!x) return;
+  let w = 0, hh = 0, dpr = 1, drops = [], fl = 0, nf = performance.now() + 4000, lt = performance.now();
+  function rs(){ dpr = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; hh = c.clientHeight; c.width = w * dpr; c.height = hh * dpr;
+    const n = Math.round(w * hh / 2600); drops = [];
+    for (let i = 0; i < n; i++){ const z = Math.random(); drops.push({x:Math.random() * w, y:Math.random() * hh, z, v:(.55 + z * .9) * hh * 1.1, l:8 + z * 26}); } }
+  rs(); addEventListener('resize', rs, {passive:true});
+  function fr(now){
+    const dt = Math.min(.05, (now - lt) / 1000); lt = now;
+    if (!still && now > nf){ fl = 1; nf = now + 9000 + Math.random() * 9000; if (window.tfDonner) tfDonner(); }
+    fl *= .9;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, hh);
+    if (fl > .02){ x.fillStyle = 'rgba(170,185,230,' + (fl * .35) + ')'; x.fillRect(0, 0, w, hh); }
+    x.lineCap = 'round';
+    for (const d of drops){
+      if (!still){ d.y += d.v * dt; d.x += d.v * dt * .16; if (d.y > hh){ d.y = -d.l; d.x = Math.random() * w * 1.1 - w * .1; } }
+      x.strokeStyle = 'rgba(200,210,230,' + (.18 + d.z * .32 + fl * .3) + ')'; x.lineWidth = .6 + d.z * 1.1;
+      x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x - d.l * .16, d.y - d.l); x.stroke();
+    }
+    if (!still) requestAnimationFrame(fr);
+  }
+  requestAnimationFrame(fr);
+  if (!still) wrap.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; fl = 1; if (window.tfDonner) tfDonner('nah'); });
+}
+setTimeout(regen2d, 3000);
 const gl = cv.getContext('webgl', {alpha:false, antialias:false, premultipliedAlpha:false, powerPreference:'high-performance'});
 if (!gl) return;
 
 const VS = `attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
-const FS = `precision mediump float;
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 v;
 uniform sampler2D T,D;
 uniform vec2 R,P,L,F;
@@ -97,11 +131,11 @@ void main(){
     float sp2=h(vec2(cx,8.7+fi*3.));
     float ln=mix(.13,.05,fi*.5);               // Strichlänge
     float y=fract(rq.y*(1.+sp2*.5)-t*mix(1.9,.95,fi*.5)*(1.+sp*.5)+sp*9.);
-    float line=smoothstep(.2,.5,fx)*smoothstep(.8,.5,fx);
+    float line=smoothstep(.12,.5,fx)*smoothstep(.88,.5,fx);
     float d=step(mix(.45,.3,fi*.5),sp)*smoothstep(0.,.02,y)*smoothstep(ln,ln*.3,y)*line;
-    rn+=d*mix(.30,.13,fi*.5);
+    rn+=d*mix(.55,.24,fi*.5);
   }
-  col+=vec3(.62,.66,.76)*rn*(1.+fl*1.5);
+  col=mix(col,vec3(.78,.82,.9),clamp(rn,0.,.6)*(1.+fl*.8));
   // Korn und Abdunkeln
   col+=(h(s*R+t)-.5)*.045;
   float vg=smoothstep(1.25,.35,length((s-.5)*vec2(ra*.75,1.)));
@@ -172,7 +206,7 @@ function frame(now){
     if (introT > .55 && introT < .62) flash = 1; }
   const ie = intro * intro;
   gl.uniform1f(U.it, Math.min(1, ie * 1.15));
-  gl.uniform1f(U.t, t); gl.uniform1f(U.z, zoom + ie * .45); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
+  gl.uniform1f(U.t, t % 600); gl.uniform1f(U.z, zoom + ie * .45); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   walk(t, zoom + ie * .45);
   if (!still && vis) raf = requestAnimationFrame(frame);
@@ -231,6 +265,6 @@ Promise.all([load(cv.dataset.img), load(cv.dataset.depth)]).then(([img, dep]) =>
   aspect = img.naturalWidth / img.naturalHeight;
   tex(0, img); tex(1, dep);
   gl.uniform1i(U.T, 0); gl.uniform1i(U.D, 1);
-  size(); prog(); wrap.classList.add('gl'); kick();
+  size(); prog(); wrap.classList.add('gl'); const r2 = wrap.querySelector('canvas.r2d'); if (r2) r2.remove(); kick();
 }).catch(() => {});
 })();
