@@ -43,13 +43,15 @@ POST = {
 PRIV = {
 'de': ('datenschutz', 'Datenschutz', 'Zur Startseite', '''<p class="kicker">Truth Files</p>
 <h1>Datenschutz</h1>
-<p class="lead">Kurz gesagt: Truth Files kommt ohne Konto, ohne Werbung und ohne Tracking aus. Was du im Spiel tust, bleibt auf deinem Gerät.</p>
+<p class="lead">Kurz gesagt: Truth Files kommt ohne Konto, ohne Werbung und ohne Cookies aus. Wir zählen Besuche nur anonym. Was du im Spiel tust, bleibt auf deinem Gerät.</p>
 <h2>Verantwortlich</h2>
 <p>Verantwortlich ist der Betreiber, der im <a href="https://humane-weltformel.de/impressum.html">Impressum</a> genannt ist.</p>
 <h2>Hosting</h2>
 <p>Website und Spiel liegen bei GitHub Pages (GitHub Inc., USA, eine Tochter von Microsoft). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie IP-Adresse, Uhrzeit und aufgerufene Seite, um die Seiten auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
 <h2>Speicher auf deinem Gerät</h2>
 <p>Spielstand, gewählte Sprache, Ton an oder aus und ob du dich für die Fall-Benachrichtigung eingetragen hast, speichern wir nur im Speicher deines Browsers (localStorage). Diese Angaben werden nicht an uns übertragen. Sie sind für die von dir gewünschten Funktionen nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit in deinem Browser löschen.</p>
+<h2>Besucherstatistik (Matomo)</h2>
+<p>Um zu verstehen, welche Seiten gelesen werden, nutzen wir die Open-Source-Software Matomo auf unserem eigenen Webspace bei IONOS SE in Deutschland. Die Zählung läuft über unsere eigene Zählstelle bei Cloudflare, Inc. (zaehler.truthfiles.workers.dev), die die Anfrage nur weiterreicht und nichts speichert. Matomo setzt keine Cookies, liest keine Geräte-Merkmale aus und kürzt deine IP-Adresse, bevor sie gespeichert wird. Gespeichert werden aufgerufene Seite, Zeitpunkt, Herkunftsseite, Sprache, ungefähres Land sowie Browser und Betriebssystem. Ein Rückschluss auf dich als Person ist nicht möglich, die Daten geben wir an niemanden weiter. Wenn dein Browser „Do Not Track“ sendet, zählen wir dich nicht. Rechtsgrundlage ist unser berechtigtes Interesse an einer verbesserten Website (Art. 6 Abs. 1 lit. f DSGVO); du kannst jederzeit widersprechen, zum Beispiel über „Do Not Track“.</p>
 <h2>Benachrichtigung bei neuen Fällen</h2>
 <p>Wenn du dich einträgst, speichern wir deine E-Mail-Adresse, die Sprache, die Stelle, an der du dich eingetragen hast, und die Zeitpunkte von Eintragung und Bestätigung. Erst nach einem Klick auf den Link in der Bestätigungsmail bist du eingetragen (Double-Opt-in). Unbestätigte Eintragungen löschen wir nach 14 Tagen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
 <p>Wir schreiben dir nur, wenn ein neuer Fall erscheint oder es zu Truth Files etwas Wichtiges gibt. Die Mails enthalten keine Zählpixel. Jede Mail hat einen Abmeldelink; danach löschen wir deine Adresse sofort.</p>
@@ -59,13 +61,15 @@ PRIV = {
 <p class="dim">Stand: Dezember 2026</p>'''),
 'en': ('privacy', 'Privacy', 'To the start page', '''<p class="kicker">Truth Files</p>
 <h1>Privacy</h1>
-<p class="lead">In short: Truth Files needs no account, shows no adverts and does no tracking. What you do in the game stays on your device.</p>
+<p class="lead">In short: Truth Files needs no account, shows no adverts and sets no cookies. We only count visits anonymously. What you do in the game stays on your device.</p>
 <h2>Who is responsible</h2>
 <p>The operator named in the <a href="https://humane-weltformel.de/impressum.html">legal notice</a> (German) is responsible.</p>
 <h2>Hosting</h2>
 <p>The website and the game are hosted on GitHub Pages (GitHub Inc., USA, a Microsoft subsidiary). When you visit, GitHub processes technically necessary data such as your IP address, the time and the page requested, in order to deliver the pages and protect them against attacks (Art. 6(1)(f) GDPR). GitHub is certified under the EU-US Data Privacy Framework.</p>
 <h2>Storage on your device</h2>
 <p>Your game progress, chosen language, sound on or off, and whether you signed up for case notifications are kept only in your browser's storage (localStorage). They are not sent to us. They are needed for the functions you ask for (Section 25(2) no. 2 TDDDG). You can delete them in your browser at any time.</p>
+<h2>Visitor statistics (Matomo)</h2>
+<p>To understand which pages are read, we use the open-source software Matomo on our own web space at IONOS SE in Germany. Counting goes through our own counting point at Cloudflare, Inc. (zaehler.truthfiles.workers.dev), which only passes the request on and stores nothing. Matomo sets no cookies, reads no device features and shortens your IP address before it is stored. It stores the page visited, the time, the referring page, the language, the approximate country, and the browser and operating system. It cannot identify you as a person, and we never pass the data on. If your browser sends “Do Not Track”, you are not counted. The legal basis is our legitimate interest in improving the website (Art. 6(1)(f) GDPR); you can object at any time, for example via “Do Not Track”.</p>
 <h2>Notifications about new cases</h2>
 <p>If you sign up, we store your email address, the language, where you signed up and the times of sign-up and confirmation. You are only on the list once you click the link in the confirmation email (double opt-in). Unconfirmed sign-ups are deleted after 14 days. The legal basis is your consent (Art. 6(1)(a) GDPR).</p>
 <p>We only write when a new case is released or there is important news about Truth Files. The emails contain no tracking pixels. Every email has an unsubscribe link; after that we delete your address immediately.</p>
