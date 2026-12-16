@@ -140,7 +140,7 @@
   "imprint": "Impressum",
   "privacy": "Datenschutz",
   "imprint_url": "https://humane-weltformel.de/impressum.html",
-  "privacy_url": "https://humane-weltformel.de/datenschutz.html",
+  "privacy_url": "https://truthfiles.app/de/datenschutz/",
   "og_locale": "de_DE",
   "h1_sub": "Krimispiel nach wahren Fällen",
   "genre": [
@@ -267,5 +267,7 @@
   "mother_play": "Anhören",
   "scroll_hint": "Scrolle in die Nacht",
   "install": "Als App installieren",
-  "install_ios": "Tippe unten in Safari auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“."
+  "install_ios": "Tippe unten in Safari auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.",
+  "post_privacy": "datenschutz/",
+  "post_nav": "Neue Fälle per Mail"
 }

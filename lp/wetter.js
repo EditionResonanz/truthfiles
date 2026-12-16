@@ -57,7 +57,7 @@ function start(){
   } catch (e) { return; }
   started = true; paint();
   if (!loading) loading = get('regen').then(startRain)
-    .then(() => Promise.all([...NAH, ...FERN].map(n => get(n).catch(() => {}))));
+    .then(() => Promise.all([...NAH, ...FERN, 'schrei'].map(n => get(n).catch(() => {}))));
   else setRain();
 }
 function stop(){
@@ -72,7 +72,7 @@ function donner(kind){
   let i, list = nah ? NAH : FERN;
   do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === (nah ? lastNah : lastFern));
   if (nah) lastNah = i; else lastFern = i;
-  const b = buf[list[i]];
+  const b = buf[list[i]]; if (b) lastDonner = ac.currentTime;
   if (!b){ if (loading && !retry){ retry = true; loading.then(() => { retry = false; donner(nah ? 'nah' : 'fern'); }); } return; }
   const s = ac.createBufferSource(); s.buffer = b;
   const g = ac.createGain(); g.gain.value = nah ? .85 : .5 + Math.random() * .2;
@@ -86,6 +86,30 @@ function donner(kind){
     rainG.gain.linearRampToValueAtTime(v * .6, t + .3); rainG.gain.linearRampToValueAtTime(v, t + 4); }
 }
 window.tfDonner = donner;
+
+// Ein ferner Schrei aus der Tiefe der Gasse: wortlos, leise, höchstens einmal je Besuch,
+// frühestens 45 Sekunden nach Beginn des Tons und nur, wenn die Szene im Bild ist.
+let schreiT = 0, schreiDone = false, lastDonner = 0;
+function schrei(){
+  if (schreiDone || !on || !started || !ac || document.hidden || !buf.schrei) return;
+  const r = wrap.getBoundingClientRect(); if (r.bottom < innerHeight * .5) return;
+  if (ac.currentTime - lastDonner < 5) return;
+  schreiDone = true;
+  try { sessionStorage.setItem('tf_schrei', '1'); } catch (e) {}
+  const s = ac.createBufferSource(); s.buffer = buf.schrei;
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+  const g = ac.createGain(); g.gain.value = .3;
+  s.connect(lp); lp.connect(g);
+  if (ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = Math.random() < .5 ? -.35 : .35; g.connect(p); p.connect(master); }
+  else g.connect(master);
+  s.start(ac.currentTime + .05);
+}
+setInterval(() => {
+  try { if (sessionStorage.getItem('tf_schrei')) schreiDone = true; } catch (e) {}
+  if (!started || schreiDone) return;
+  schreiT += 1;
+  if (schreiT >= 45 && (schreiT >= 90 || Math.random() < .03)) schrei();
+}, 1000);
 
 btn.addEventListener('click', () => {
   if (on && started){ on = false; stop(); }

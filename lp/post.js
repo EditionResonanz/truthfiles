@@ -1,0 +1,126 @@
+/* Truth Files · „Sag mir Bescheid, wenn ein neuer Fall erscheint“
+   Double-Opt-in über den eigenen Webspace (tf-post/api.php). Kein Pop-up.
+   Einbau:  <script src="/lp/post.js"></script>
+            tfPost.mount(element, {lang:'de'|'en', quelle:'akt1'|'ende'|'website', nein:true})
+   nein:true zeigt „Nein danke“; das Gerät merkt es sich (tf_post = 'nein').
+   Nach erfolgreicher Anmeldung tf_post = 'an'; dann erscheint das Modul nur noch als Dank. */
+(() => {
+'use strict';
+const API = 'https://humane-weltformel.de/tf-post/api.php';
+const T = {
+  de: {k: 'Die nächste Akte', h: 'Sag mir Bescheid, wenn ein neuer Fall erscheint.',
+       p: 'Eine kurze Mail, wenn der nächste wahre Fall freigegeben wird. Nichts sonst.',
+       ph: 'deine@email.de', b: 'Benachrichtigen', no: 'Nein danke',
+       legal: 'Du bekommst erst eine Mail zur Bestätigung. Abmelden geht jederzeit mit einem Klick. ',
+       priv: 'Datenschutz', sent: 'Fast geschafft. Bitte bestätige den Link in der Mail, die wir dir gerade geschickt haben (auch im Spam-Ordner nachsehen).',
+       done: 'Du stehst auf der Liste. Wir melden uns, sobald die nächste Akte freigegeben ist.',
+       bad: 'Diese Adresse sieht nicht richtig aus.', err: 'Das hat gerade nicht geklappt. Bitte versuche es später noch einmal.'},
+  en: {k: 'The next file', h: 'Tell me when a new case is released.',
+       p: 'One short email when the next true case is released. Nothing else.',
+       ph: 'you@email.com', b: 'Notify me', no: 'No thanks',
+       legal: 'You will first get an email to confirm. Unsubscribe any time with one click. ',
+       priv: 'Privacy', sent: 'Almost there. Please click the link in the email we just sent you (check your spam folder too).',
+       done: 'You are on the list. We will let you know as soon as the next file is released.',
+       bad: 'That address does not look right.', err: 'That did not work just now. Please try again later.'}
+};
+const get = () => { try { return localStorage.getItem('tf_post') || ''; } catch (e) { return ''; } };
+const set = v => { try { localStorage.setItem('tf_post', v); } catch (e) {} };
+let css = false;
+function style(){
+  if (css) return; css = true;
+  const s = document.createElement('style');
+  s.textContent = `.tfpost{box-sizing:border-box;max-width:560px;margin:24px auto;padding:22px 22px 18px;background:#17110e;border:1px solid rgba(201,162,92,.45);color:#efe6d4;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left}
+.tfpost *{box-sizing:border-box}
+.tfpost .k{margin:0 0 6px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25c}
+.tfpost h3{margin:0 0 6px;font:700 clamp(19px,4.6vw,23px)/1.25 Georgia,'Times New Roman',serif;color:#efe6d4;overflow-wrap:anywhere}
+.tfpost p{margin:0 0 12px;color:#cfc3ad;overflow-wrap:anywhere}
+.tfpost form{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.tfpost input[type=email]{flex:1 1 200px;min-width:0;padding:12px 12px;border:1px solid #5a4a3a;background:#0b0908;color:#efe6d4;font:16px system-ui,sans-serif;border-radius:2px}
+.tfpost input[type=email]:focus{outline:2px solid #c9a25c;outline-offset:1px}
+.tfpost button{flex:0 0 auto;padding:12px 18px;border:0;background:#9b1c1c;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;border-radius:2px}
+.tfpost button[disabled]{opacity:.6;cursor:default}
+.tfpost .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tfpost small{display:block;margin-top:10px;font-size:12.5px;line-height:1.45;color:#9d917c}
+.tfpost small a{color:#c9a25c}
+.tfpost .no{display:inline-block;margin-top:8px;padding:6px 0;background:none;color:#9d917c;font:13px system-ui,sans-serif;text-decoration:underline}
+.tfpost .msg{margin:10px 0 0;color:#e7c98d}
+.tfpost.ok .msg{color:#efe6d4}`;
+  document.head.appendChild(s);
+}
+function mount(el, o = {}){
+  if (!el) return null;
+  const lang = o.lang === 'en' ? 'en' : 'de', t = T[lang], st = get();
+  if (st === 'nein' && o.nein) { el.hidden = true; return null; }
+  style();
+  const box = document.createElement('div'); box.className = 'tfpost';
+  if (st === 'an') {
+    box.classList.add('ok');
+    box.innerHTML = `<p class="k"></p><p class="msg"></p>`;
+    box.querySelector('.k').textContent = t.k; box.querySelector('.msg').textContent = t.done;
+    if (o.nein) { el.hidden = true; return null; }    // im Spiel nicht nochmal zeigen
+    el.appendChild(box); return box;
+  }
+  const priv = o.privacy || (lang === 'en' ? '/en/privacy/' : '/de/datenschutz/');
+  box.innerHTML = `<p class="k"></p><h3></h3><p class="p"></p>
+<form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" required>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit"></button></form><p class="msg" role="status" hidden></p>
+<small><span class="l"></span><a target="_blank" rel="noopener"></a></small>`;
+  const q = s => box.querySelector(s);
+  q('.k').textContent = t.k; q('h3').textContent = t.h; q('.p').textContent = t.p;
+  const inp = q('input[type=email]'), btn = q('button'), msg = q('.msg');
+  inp.placeholder = t.ph; inp.setAttribute('aria-label', t.ph); btn.textContent = t.b;
+  q('.l').textContent = t.legal; q('small a').textContent = t.priv; q('small a').href = priv;
+  if (o.nein) {
+    const n = document.createElement('button'); n.type = 'button'; n.className = 'no'; n.textContent = t.no;
+    n.addEventListener('click', () => { set('nein'); box.remove(); el.hidden = true; });
+    box.appendChild(n);
+  }
+  const say = s => { msg.textContent = s; msg.hidden = false; };
+  q('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = inp.value.trim();
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(v)) { say(t.bad); inp.focus(); return; }
+    btn.disabled = true;
+    const fd = new FormData(); fd.append('a', 'anmelden'); fd.append('email', v); fd.append('l', lang);
+    fd.append('q', o.quelle || 'website'); fd.append('hp', q('.hp').value);
+    fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
+      .then(r => r.json().then(j => [r.status, j]))
+      .then(([s, j]) => {
+        if (s === 200 && j.r === 'ok') { set('an'); box.classList.add('ok'); q('form').remove(); say(t.sent);
+          const n = q('.no'); if (n) n.remove(); }
+        else if (j.r === 'adresse') { say(t.bad); btn.disabled = false; }
+        else { say(t.err); btn.disabled = false; }
+      })
+      .catch(() => { say(t.err); btn.disabled = false; });
+  });
+  el.hidden = false; el.appendChild(box); return box;
+}
+// Bestätigen oder abmelden auf /xx/post/?a=ok|ab&t=…
+function link(el, lang){
+  const u = new URLSearchParams(location.search), a = u.get('a'), tk = u.get('t') || '';
+  const L = lang === 'en' ? {
+    ok: ['Confirmed.', 'You will hear from us when the next case is released.'],
+    ab: ['Unsubscribed.', 'Your address has been deleted. No more emails.'],
+    bad: ['This link is no longer valid.', 'Perhaps it was already used. You can sign up again on the start page.'],
+    err: ['That did not work just now.', 'Please open the link again in a moment.'], wait: 'One moment …'} : {
+    ok: ['Bestätigt.', 'Wir melden uns, sobald der nächste Fall freigegeben ist.'],
+    ab: ['Abgemeldet.', 'Deine Adresse ist gelöscht. Es kommen keine Mails mehr.'],
+    bad: ['Dieser Link gilt nicht mehr.', 'Vielleicht wurde er schon benutzt. Auf der Startseite kannst du dich neu eintragen.'],
+    err: ['Das hat gerade nicht geklappt.', 'Bitte öffne den Link gleich noch einmal.'], wait: 'Einen Moment …'};
+  const h = el.querySelector('h1'), p = el.querySelector('p.lead');
+  const show = x => { h.textContent = x[0]; p.textContent = x[1]; };
+  if (!/^[a-f0-9]{32}$/.test(tk) || (a !== 'ok' && a !== 'ab')) { show(L.bad); return; }
+  p.textContent = L.wait;
+  const fd = new FormData(); fd.append('a', a === 'ok' ? 'bestaetigen' : 'abmelden'); fd.append('t', tk);
+  fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
+    .then(r => r.json().then(j => [r.status, j]))
+    .then(([s, j]) => { if (s === 200 && j.r === 'ok') { show(a === 'ok' ? L.ok : L.ab); set(a === 'ok' ? 'an' : ''); }
+      else show(s === 404 || s === 400 ? L.bad : L.err); })
+    .catch(() => show(L.err));
+  history.replaceState(null, '', location.pathname);   // Token nicht in der Adresszeile lassen
+}
+window.tfPost = {mount, link};
+document.querySelectorAll('[data-tfpost]').forEach(el => mount(el, {lang: el.dataset.lang, quelle: el.dataset.tfpost, nein: el.hasAttribute('data-nein'), privacy: el.dataset.privacy}));
+const pl = document.querySelector('[data-tfpost-link]'); if (pl) link(pl, pl.dataset.lang);
+})();

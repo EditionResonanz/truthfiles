@@ -181,4 +181,6 @@ for f in (home_url, case_url):
         sm.append(f'<url><loc>{f(l)}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS) + '</url>')
 sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seiten; seiten.build(ROOT, LANGS)
 print('gebaut:', ', '.join(LANGS))

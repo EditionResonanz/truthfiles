@@ -36,6 +36,7 @@
 
 <header class="top">
   <a class="brand" href="./"><span>Truth</span> <b>Files</b></a>
+  <a class="hpost" href="#neu" title="{{post_nav}}"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 1h22v16H1z M1 1l11 9 11-9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>{{post_nav}}</span></a>
   {{LANGS}}
 </header>
 
@@ -108,6 +109,7 @@
       <div class="soonlist">
         {{SOON}}
       </div>
+      <div id="neu" class="tfpostw" data-tfpost="website" data-lang="{{lang}}" data-privacy="{{post_privacy}}" hidden></div>
     </div>
   </div>
 </section>
@@ -159,6 +161,7 @@
 <script src="{{R}}lp/pwa.js" defer></script>
 <button class="wsnd" type="button" hidden data-base="{{R}}lp/audio/" data-on="{{snd_on}}" data-off="{{snd_off}}"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">{{snd_on}}</span></button>
 <script src="{{R}}lp/wetter.js" defer></script>
+<script src="{{R}}lp/post.js" defer></script>
 <script src="{{R}}lp/szene.js?v=2" defer></script>
 <script src="{{R}}lp/home.js"></script>
 </body>

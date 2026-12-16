@@ -142,3 +142,11 @@ body.home{background:var(--ink)}
 .wsnd.off{color:#c9a25c;animation:wsndp 2.4s ease-in-out 3s 3}
 @keyframes wsndp{50%{box-shadow:0 0 0 6px rgba(201,162,92,.18)}}
 @media (prefers-reduced-motion:reduce){.wsnd.off{animation:none}}
+
+/* Fall-Benachrichtigung */
+.top .hpost{margin-left:auto;margin-right:12px;display:flex;align-items:center;gap:8px;color:#efe6d4;text-decoration:none;font:600 12px/1 var(--sans,system-ui);letter-spacing:.06em;padding:9px 13px;border:1px solid rgba(201,162,92,.45);border-radius:30px;background:rgba(11,9,8,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.top .hpost svg{width:17px;height:13px;color:#c9a25c;flex:none}
+.top .hpost:hover{border-color:#c9a25c}
+@media (max-width:620px){.top .hpost span{display:none}.top .hpost{padding:9px 11px}}
+#neu{scroll-margin-top:90px}
+#neu .tfpost{margin-top:34px}
