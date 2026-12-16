@@ -7,6 +7,15 @@
 const wrap = document.querySelector('.hwrap');
 const cv = wrap && wrap.querySelector('canvas.scn');
 if (!cv) return;
+const caps = [...wrap.querySelectorAll('.cap')];
+// Titel und Sätze nach Scroll-Stand (läuft auch ohne WebGL)
+function ui(){
+  const r = wrap.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+  wrap.classList.toggle('s1', p > .07);
+  const k = p < .16 ? -1 : p < .42 ? 0 : p < .64 ? 1 : p < .88 ? 2 : -1;
+  caps.forEach((c, i) => c.classList.toggle('on', i === k));
+}
+addEventListener('scroll', ui, {passive:true}); addEventListener('resize', ui, {passive:true}); ui();
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gl = cv.getContext('webgl', {alpha:false, antialias:false, premultipliedAlpha:false, powerPreference:'high-performance'});
 if (!gl) return;
@@ -106,9 +115,9 @@ function size(){
 function prog(){
   const r = wrap.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
   const p = Math.min(1, Math.max(0, -r.top / span));
-  tzoom = still ? 0 : p * 1.25;
-  dark = Math.max(0, (p - .82) / .18) * .55;
-  wrap.style.setProperty('--p', p.toFixed(3));
+  tzoom = still ? 0 : Math.min(1, p / .9) * 1.25;
+  dark = Math.max(0, (p - .86) / .14);
+
 }
 function frame(now){
   raf = 0;

@@ -36,16 +36,26 @@
 
 <!-- 1 · Worum es geht -->
 <div class="hwrap">
-<div class="hsticky" aria-hidden="true">
-  <div class="hbg" style="background-image:url({{R}}lp/stadt.webp)"></div>
-  <canvas class="scn" data-img="{{R}}lp/stadt.webp" data-depth="{{R}}lp/stadt_tiefe.png"></canvas>
-  <div class="hshade"></div>
+<div class="hsticky">
+  <div class="hbg" aria-hidden="true" style="background-image:url({{R}}lp/stadt.webp)"></div>
+  <canvas class="scn" aria-hidden="true" data-img="{{R}}lp/stadt.webp" data-depth="{{R}}lp/stadt_tiefe.png"></canvas>
+  <div class="hshade" aria-hidden="true"></div>
+  <div class="htitle">
+    <p class="kicker">{{hero_kicker}}</p>
+    <h1>{{hero_h}}</h1>
+    <div class="acts">
+      <a class="btn" href="{{case_url}}">{{cta_play}}</a>
+    </div>
+    <a class="hint" href="#worum"><span>{{scroll_hint}}</span><i aria-hidden="true"></i></a>
+  </div>
+  <div class="caps" aria-hidden="true">
+    {{STORY}}
+  </div>
 </div>
-<section class="hhero">
+</div>
+<section class="hhero" id="worum">
   <div class="hinner">
     <div class="htext">
-      <p class="kicker">{{hero_kicker}}</p>
-      <h1>{{hero_h}}</h1>
       <p class="lead">{{hero_p}}</p>
       <div class="acts">
         <a class="btn" href="{{case_url}}">{{cta_play}}</a>
@@ -58,10 +68,6 @@
     </a>
   </div>
 </section>
-<section class="hstory">
-  {{STORY}}
-</section>
-</div>
 
 <!-- 2 · So funktioniert es -->
 <section id="so" class="band paper">

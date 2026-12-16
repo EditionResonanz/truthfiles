@@ -101,7 +101,7 @@ def home(l):
     b.update({
         'R': R, 'case_url': f'{t["case_slug"]}/',
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
-        'STORY': ''.join(f'<p class="sl"><span>{e(x)}</span></p>' for x in t['story']),
+        'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
         'STACK': f'<figure class="s0"><img src="{R}img/titel_zimmer.webp" alt="" width="900" height="1600"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
             f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["soon_p"])}</span></figure>' for i, (c, n) in enumerate(SOON)),
         'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),

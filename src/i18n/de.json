@@ -264,5 +264,6 @@
     "Und nur du kannst es beweisen."
   ],
   "mother_audio": "lp/audio/de_mutter.mp3",
-  "mother_play": "Anhören"
+  "mother_play": "Anhören",
+  "scroll_hint": "Scrolle in die Nacht"
 }

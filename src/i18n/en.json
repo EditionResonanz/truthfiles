@@ -264,5 +264,6 @@
     "And only you can prove it."
   ],
   "mother_audio": "lp/audio/en_mutter.mp3",
-  "mother_play": "Listen"
+  "mother_play": "Listen",
+  "scroll_hint": "Scroll into the night"
 }
