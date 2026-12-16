@@ -49,8 +49,8 @@ def game(l):
     return {'@type': 'VideoGame', '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': home_url(l), 'description': t['description'],
             'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'gamePlatform': 'Web browser',
             'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12}, 'typicalAgeRange': '16-',
-            'inLanguage': 'de', 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
-            'hasPart': {'@type': 'CreativeWork', '@id': case_url(l) + '#case', 'name': t['case_h'], 'url': case_url(l), 'description': t['case_p'], 'inLanguage': 'de'},
+            'inLanguage': ['de', 'en'], 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
+            'hasPart': {'@type': 'CreativeWork', '@id': case_url(l) + '#case', 'name': t['case_h'], 'url': case_url(l), 'description': t['case_p'], 'inLanguage': ['de', 'en']},
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'}}
 
 def jsonld_home(l):

@@ -2,7 +2,7 @@
   "lang": "de",
   "name": "Deutsch",
   "short": "DE",
-  "play_url": "spiel.html",
+  "play_url": "spiel.html?lang=de",
   "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
   "title": "Krimispiel online nach wahren Fällen – gratis | Truth Files",
@@ -289,7 +289,7 @@
     {
       "h": "Als Gruppe",
       "n": "2 bis 6 Geräte",
-      "p": "Kommissar, Gerichtsarzt, Reporter, Detektiv, Vertraute der Familie und Schriftexperte: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Gerät, so spielen bis zu zwölf mit."
+      "p": "Kommissar, Gerichtsarzt, Reporter, Privatdetektiv, Vertraute der Familie und Schriftsachverständiger: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Gerät, so spielen bis zu zwölf mit."
     }
   ],
   "grp_print": "Für Spieleabende gibt es die Fallakten auch zum Ausdrucken.",

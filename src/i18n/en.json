@@ -2,7 +2,7 @@
   "lang": "en",
   "name": "English",
   "short": "EN",
-  "play_url": "spiel.html",
+  "play_url": "spiel.html?lang=en",
   "audio": "lp/audio/en_prolog.mp3",
   "audio_len": "0:22",
   "title": "Truth Files – Free Murder Mystery Game Based on True Crime",
@@ -141,7 +141,7 @@
   "privacy": "Privacy",
   "imprint_url": "https://truthfiles.app/en/legal-notice/",
   "privacy_url": "https://truthfiles.app/en/privacy/",
-  "og_locale": "en_US",
+  "og_locale": "en_GB",
   "h1_sub": "Murder mystery game based on true crimes",
   "genre": [
     "Murder mystery game",
@@ -289,7 +289,7 @@
     {
       "h": "As a group",
       "n": "2 to 6 devices",
-      "p": "Inspector, police surgeon, reporter, detective, family confidant and handwriting expert: each role sees different files. Join with a code, no account needed. From seven people, two share a device, so up to twelve can play."
+      "p": "Inspector, police surgeon, reporter, private detective, family confidant and handwriting expert: each role sees different files. Join with a code, no account needed. From seven people, two share a device, so up to twelve can play."
     }
   ],
   "grp_print": "For game nights, the case files are also available to print.",
