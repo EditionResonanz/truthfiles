@@ -149,7 +149,7 @@ function frame(now){
   lamp.x += (lamp.tx - lamp.x) * .08; lamp.y += (lamp.ty - lamp.y) * .08;
   lamp.on += ((lamp.ton || .55) - lamp.on) * .05;
   zoom += (tzoom - zoom) * .1;
-  if (!still && now > nextFlash){ flash = 1; nextFlash = now + 9000 + Math.random() * 9000; }
+  if (!still && now > nextFlash){ flash = 1; nextFlash = now + 9000 + Math.random() * 9000; if (window.tfDonner) tfDonner(); }
   flash *= Math.pow(flash > .4 ? .82 : .9, dt);
   const fl = flash > .02 ? flash * (.6 + .4 * Math.sin(now * .09)) : 0;
 
@@ -202,7 +202,7 @@ addEventListener('pointerdown', e => {
   const r = wrap.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
   aim(e.clientX, e.clientY);
   const now = performance.now();
-  if (!still && flash < .1 && now - lastTap > 2500){ lastTap = now; flash = 1; nextFlash = now + 9000 + Math.random() * 6000; }
+  if (!still && flash < .1 && now - lastTap > 2500){ lastTap = now; flash = 1; nextFlash = now + 9000 + Math.random() * 6000; if (window.tfDonner) tfDonner('nah'); }
 }, {passive:true});
 addEventListener('deviceorientation', e => {
   if (e.gamma == null) return;

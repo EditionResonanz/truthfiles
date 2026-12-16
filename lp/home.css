@@ -132,3 +132,13 @@ body.home{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.crow{display:none}}
 .walker{position:absolute;left:0;top:0;width:auto;height:200px;opacity:0;pointer-events:none;filter:brightness(.78) saturate(.8) drop-shadow(0 6px 8px rgba(0,0,0,.6));will-change:transform,opacity;z-index:0}
 @media (prefers-reduced-motion:reduce){.walker{display:none}}
+
+/* Ton für Regen und Donner */
+.wsnd{position:fixed;z-index:40;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:rgba(11,9,8,.6);border:1px solid rgba(238,228,210,.2);border-radius:30px;padding:9px 14px 9px 12px;color:#efe6d4;font:600 12px/1 var(--sans,system-ui);letter-spacing:.08em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:color .2s,border-color .2s}
+.wsnd[hidden]{display:none}
+.wsnd:hover{border-color:rgba(201,162,92,.7)}
+.wsnd .ico{position:relative;width:15px;height:13px;background:currentColor;clip-path:polygon(0 30%,30% 30%,65% 0,65% 100%,30% 70%,0 70%)}
+.wsnd .ico i{display:none}
+.wsnd.off{color:#c9a25c;animation:wsndp 2.4s ease-in-out 3s 3}
+@keyframes wsndp{50%{box-shadow:0 0 0 6px rgba(201,162,92,.18)}}
+@media (prefers-reduced-motion:reduce){.wsnd.off{animation:none}}
