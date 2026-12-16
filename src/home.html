@@ -22,6 +22,11 @@
 <link rel="preload" href="{{R}}lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{{R}}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{R}}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
 <link rel="stylesheet" href="{{R}}lp/site.css">
@@ -62,6 +67,7 @@
       <div class="acts">
         <a class="btn" href="{{case_url}}">{{cta_play}}</a>
         <a class="btn ghost" href="#so">{{cta_how}}</a>
+        <button class="btn ghost inst" type="button" hidden data-ios="{{install_ios}}">{{install}}</button>
       </div>
       <ul class="trust">{{TRUST}}</ul>
     </div>
@@ -150,6 +156,7 @@
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
 <script src="{{R}}lp/lang.js"></script>
+<script src="{{R}}lp/pwa.js" defer></script>
 <script src="{{R}}lp/szene.js" defer></script>
 <script src="{{R}}lp/home.js"></script>
 </body>

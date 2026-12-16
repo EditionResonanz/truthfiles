@@ -24,6 +24,11 @@
 <link rel="preload" href="../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../lp/fonts.css">
 <link rel="stylesheet" href="../lp/site.css">
@@ -64,6 +69,7 @@
       <div class="acts">
         <a class="btn" href="the-bridegroom-of-silberberg/">Play the first case free</a>
         <a class="btn ghost" href="#so">How it works</a>
+        <button class="btn ghost inst" type="button" hidden data-ios="In Safari, tap “Share” (square with arrow), then “Add to Home Screen”.">Install as app</button>
       </div>
       <ul class="trust"><li>Case 1 is free</li><li>No account, no ads</li><li>In your browser, on phone and computer</li><li>Fully voiced</li></ul>
     </div>
@@ -169,6 +175,7 @@
 <script type="application/json" id="i18n">{}</script>
 <script type="application/json" id="alt">{"de": {"url": "../de/", "hint": "Diese Seite gibt es auch auf Deutsch.", "go": "Auf Deutsch lesen", "stay": "Schließen"}}</script>
 <script src="../lp/lang.js"></script>
+<script src="../lp/pwa.js" defer></script>
 <script src="../lp/szene.js" defer></script>
 <script src="../lp/home.js"></script>
 </body>

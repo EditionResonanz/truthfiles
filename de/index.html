@@ -24,6 +24,11 @@
 <link rel="preload" href="../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../lp/fonts.css">
 <link rel="stylesheet" href="../lp/site.css">
@@ -64,6 +69,7 @@
       <div class="acts">
         <a class="btn" href="der-braeutigam-von-silberberg/">Ersten Fall gratis spielen</a>
         <a class="btn ghost" href="#so">So funktioniert’s</a>
+        <button class="btn ghost inst" type="button" hidden data-ios="Tippe unten in Safari auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.">Als App installieren</button>
       </div>
       <ul class="trust"><li>Fall 1 kostenlos</li><li>Ohne Konto, ohne Werbung</li><li>Im Browser, am Handy und am Rechner</li><li>Komplett vertont</li></ul>
     </div>
@@ -169,6 +175,7 @@
 <script type="application/json" id="i18n">{}</script>
 <script type="application/json" id="alt">{"en": {"url": "../en/", "hint": "This page is also available in English.", "go": "Read in English", "stay": "Close"}}</script>
 <script src="../lp/lang.js"></script>
+<script src="../lp/pwa.js" defer></script>
 <script src="../lp/szene.js" defer></script>
 <script src="../lp/home.js"></script>
 </body>

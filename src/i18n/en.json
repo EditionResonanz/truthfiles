@@ -265,5 +265,7 @@
   ],
   "mother_audio": "lp/audio/en_mutter.mp3",
   "mother_play": "Listen",
-  "scroll_hint": "Scroll into the night"
+  "scroll_hint": "Scroll into the night",
+  "install": "Install as app",
+  "install_ios": "In Safari, tap “Share” (square with arrow), then “Add to Home Screen”."
 }

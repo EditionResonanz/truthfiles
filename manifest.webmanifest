@@ -1,0 +1,19 @@
+{
+  "id": "/spiel.html",
+  "name": "Truth Files – Krimispiel nach wahren Fällen",
+  "short_name": "Truth Files",
+  "description": "Echte Kriminalfälle. Du ermittelst.",
+  "lang": "de",
+  "start_url": "/spiel.html?quelle=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0908",
+  "theme_color": "#0b0908",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
