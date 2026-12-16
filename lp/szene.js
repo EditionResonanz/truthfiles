@@ -162,7 +162,28 @@ function frame(now){
   gl.uniform1f(U.it, Math.min(1, ie * 1.15));
   gl.uniform1f(U.t, t); gl.uniform1f(U.z, zoom + ie * .45); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  walk(t, zoom + ie * .45);
   if (!still && vis) raf = requestAnimationFrame(frame);
+}
+// Eine Gestalt mit Schirm geht die Gasse hinunter in den Nebel
+const walker = wrap.querySelector('.walker');
+function walk(t, z){
+  if (!walker) return;
+  const T = 40, ph = ((t - 3) % T + T) % T, go = ph / 32;
+  if (t < 3 || go > 1){ walker.style.opacity = 0; return; }
+  const D = 2 + go * 12;                                  // Entfernung 2 bis 14
+  const ux = .6 + (.47 - .6) / D, uy = .662 + .35 / D, hImg = .52 / D;
+  const ra = W / H, sc = ra > aspect ? [1, aspect / ra] : [ra / aspect, 1];
+  const F = [W < 700 ? .6 : .55, .5];
+  const c = [Math.min(Math.max(F[0], sc[0] / 2), 1 - sc[0] / 2), Math.min(Math.max(F[1], sc[1] / 2), 1 - sc[1] / 2)];
+  const d = Math.min(1, Math.max(0, (uy - .65) / .35)), k = 1 + z * (.25 + 1.05 * d);
+  const vx = .62, vy = .62;
+  const sx = ((vx + (ux - vx) * k) - c[0]) / sc[0] + .5, sy = ((vy + (uy - vy) * k) - c[1]) / sc[1] + .5;
+  const hp = hImg * k / sc[1] * H;
+  const bob = Math.abs(Math.sin(t * 5.2)) * hp * .012;
+  walker.style.height = hp + 'px';
+  walker.style.transform = `translate(${sx * W - hp * .24}px, ${sy * H - hp - bob}px) rotate(${Math.sin(t * 2.6) * 1.2}deg)`;
+  walker.style.opacity = Math.max(0, Math.min(1, go * 8, 1.25 - go * 1.15)) * (1 - dark) * (1 - Math.min(1, intro * 1.2));
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 

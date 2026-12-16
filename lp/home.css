@@ -130,3 +130,5 @@ body.home{background:var(--ink)}
 @keyframes crow{0%{transform:translate(0,0) scale(.8)}40%{transform:translate(55vw,-3vh) scale(.6)}60%{transform:translate(70vw,1vh) scale(.55)}100%{transform:translate(calc(100vw + 120px),-6vh) scale(.5)}}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
 @media (prefers-reduced-motion:reduce){.crow{display:none}}
+.walker{position:absolute;left:0;top:0;width:auto;height:200px;opacity:0;pointer-events:none;filter:brightness(.78) saturate(.8) drop-shadow(0 6px 8px rgba(0,0,0,.6));will-change:transform,opacity;z-index:0}
+@media (prefers-reduced-motion:reduce){.walker{display:none}}
