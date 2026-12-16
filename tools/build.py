@@ -121,7 +121,7 @@ def home(l):
         'GRP': '\n      '.join(f'<div class="grp rv"><span class="grpn">{e(g["n"])}</span><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p></div>' for g in t['grp']),
         'GROUP_URL': GROUP_URL,
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
-        'PRINT_URL': GROUP_URL + 'druck/Truth-Files_Der-Braeutigam-von-Silberberg_Akten-zum-Ausdrucken.pdf',
+        'PRINT_URL': GROUP_URL + {'de': 'druck/Truth-Files_Der-Braeutigam-von-Silberberg_Akten-zum-Ausdrucken.pdf', 'en': 'druck/Truth-Files_The-Bridegroom-of-Silberberg_Case-files-to-print.pdf'}[l],
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': '{}',

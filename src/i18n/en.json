@@ -132,7 +132,7 @@
   "case_h": "The Bridegroom of Silberberg",
   "case_p": "A dead man in his armchair, a bride without tears, a whole small town full of secrets. And the clock runs until the funeral.",
   "case_fine": "No account, no ads. In your browser, on phone or computer. Best with sound on.",
-  "case_lang_note": "The case is currently playable in German. The English edition is in production.",
+  "case_lang_note": "",
   "soon": "More files in preparation",
   "locked": "Sealed",
   "tagline": "True cases. Your investigation.",
@@ -182,7 +182,7 @@
     },
     {
       "q": "Which languages are available?",
-      "a": "The website is in German and English. The first case is currently playable in German; the English edition is in production, and more languages will follow."
+      "a": "Truth Files is fully available in English and German: website, game, all voices and the printable case files. More languages will follow, French next."
     }
   ],
   "gate_btn": "Open the file",
@@ -295,7 +295,7 @@
   "grp_print": "For game nights, the case files are also available to print.",
   "grp_btn_solo": "Play solo",
   "grp_btn_group": "Start a group",
-  "grp_print_link": "Printable case files (PDF, 9.7 MB, currently in German)",
+  "grp_print_link": "Printable case files (PDF, 9.7 MB)",
   "stats_h": "In the first case, you will face",
   "stats": [
     {
