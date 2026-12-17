@@ -162,8 +162,9 @@ gate = f'''<!DOCTYPE html>
 <title>Truth Files</title>
 <meta name="description" content="{e(T[site['default']]['description'])}">
 <meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="{BASE}/{site['default']}/">
 {alts}
-<link rel="alternate" hreflang="x-default" href="{BASE}/">
+<link rel="alternate" hreflang="x-default" href="{BASE}/{site['default']}/">
 <meta property="og:title" content="{e(T[site['default']]['og_title'])}">
 <meta property="og:image" content="{BASE}/lp/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
