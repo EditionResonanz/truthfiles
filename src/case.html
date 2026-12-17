@@ -32,7 +32,7 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
-<link rel="stylesheet" href="{{R}}lp/site.css">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=18">
 </head>
 <body>
 
@@ -73,7 +73,7 @@
       <small>{{verdict_who}} <button class="momplay" id="momPlay" type="button" aria-label="{{mother_play}}">▶ {{mother_play}}</button></small>
       <audio id="mom" src="{{R}}{{mother_audio}}" preload="auto"></audio>
       <div class="acts">
-        <a class="btn" href="{{R}}{{play_url}}">{{accept}}</a>
+        <a class="btn" href="{{R}}{{play_url}}" data-weiter>{{accept}}</a>
         <a class="btn ghost" href="#wahr">{{more}}</a>
       </div>
     </div>
@@ -140,7 +140,7 @@
       <p class="meta">{{case_meta}}</p>
       <h2>{{case_h}}</h2>
       <p>{{case_p}}</p>
-      <a class="btn big" href="{{R}}{{play_url}}">{{play_free}}</a>
+      <a class="btn big" href="{{R}}{{play_url}}" data-weiter>{{play_free}}</a>
       {{LANGNOTE}}
       <p class="fine">{{case_fine}}</p>
     </div>
@@ -170,5 +170,6 @@
 <script src="{{R}}lp/site.js"></script>
 <script src="{{R}}lp/post.js" defer></script>
 <script src="{{R}}lp/zaehl.js" defer></script>
+<script src="{{R}}lp/weiter.js?v=2" defer data-weiter data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 </body>
 </html>

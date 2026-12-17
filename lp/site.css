@@ -284,3 +284,14 @@ h1,h2,h3,p,li,q,small,.kicker{overflow-wrap:break-word}
 .insthint{position:fixed;z-index:50;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));background:#17110e;border:1px solid rgba(201,162,90,.6);color:#efe6d4;padding:16px 18px;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.7);font:16px/1.5 var(--sans);display:flex;gap:14px;align-items:center}
 .insthint p{margin:0;flex:1}
 .insthint button{background:var(--blood);color:#fff;border:0;padding:8px 14px;border-radius:3px;font:600 14px var(--sans)}
+
+/* Weiterspielen für Rückkehrer */
+.weiterbar{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;height:calc(36px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:linear-gradient(90deg,#b8893f,#d9b46a,#b8893f);color:#140f0a;font:600 14px/1.2 var(--sans,system-ui);text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden}
+.weiterbar b{font-weight:800;letter-spacing:.02em}
+.weiterbar span{overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.weiterbar i{font-style:normal;font-weight:800}
+.weiterbar:hover{filter:brightness(1.08)}
+body.hasweiter .top{top:calc(36px + env(safe-area-inset-top))}
+body.hasweiter #scene{margin-top:calc(36px + env(safe-area-inset-top));height:calc(100svh - 36px - env(safe-area-inset-top))}
+body.hasweiter .langbar{top:calc(max(16px,env(safe-area-inset-top)) + 94px)}
+@media (max-width:420px){.weiterbar{font-size:13px;gap:7px}}

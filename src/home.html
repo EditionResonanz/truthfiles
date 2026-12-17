@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
-<link rel="stylesheet" href="{{R}}lp/site.css">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=18">
 <link rel="stylesheet" href="{{R}}lp/home.css?v=14">
 </head>
 <body class="home">
@@ -52,7 +52,7 @@
     <p class="kicker">{{hero_kicker}}</p>
     <h1>{{hero_h}}</h1>
     <div class="acts">
-      <a class="btn" href="{{case_url}}">{{cta_play}}</a>
+      <a class="btn" href="{{case_url}}" data-weiter>{{cta_play}}</a>
     </div>
     <a class="hint" href="#worum"><span>{{scroll_hint}}</span><i aria-hidden="true"></i></a>
   </div>
@@ -66,7 +66,7 @@
     <div class="htext">
       <p class="lead">{{hero_p}}</p>
       <div class="acts">
-        <a class="btn" href="{{case_url}}">{{cta_play}}</a>
+        <a class="btn" href="{{case_url}}" data-weiter>{{cta_play}}</a>
         <a class="btn ghost" href="#so">{{cta_how}}</a>
         <a class="btn ghost" href="#gruppe">{{cta_group}}</a>
         <button class="btn ghost inst" type="button" hidden data-ios="{{install_ios}}">{{install}}</button>
@@ -99,7 +99,7 @@
     <div class="grps">
       {{GRP}}
     </div>
-    <p class="rv grpbtn"><a class="btn" href="{{case_url}}">{{grp_btn_solo}}</a> <a class="btn ghost" href="{{GROUP_URL}}?lang={{lang}}">{{grp_btn_group}}</a></p>
+    <p class="rv grpbtn"><a class="btn" href="{{case_url}}" data-weiter>{{grp_btn_solo}}</a> <a class="btn ghost" href="{{GROUP_URL}}?lang={{lang}}">{{grp_btn_group}}</a></p>
     <p class="rv grpprint">{{grp_print}} <a href="{{PRINT_URL}}" download>{{grp_print_link}}</a></p>
   </div>
 </section>
@@ -151,7 +151,7 @@
     <div class="feats">
       {{FEATS}}
     </div>
-    <p class="rv center"><a class="btn big" href="{{case_url}}">{{cta_play}}</a></p>
+    <p class="rv center"><a class="btn big" href="{{case_url}}" data-weiter>{{cta_play}}</a></p>
   </div>
 </section>
 
@@ -182,6 +182,7 @@
 <script src="{{R}}lp/wetter.js" defer></script>
 <script src="{{R}}lp/post.js" defer></script>
 <script src="{{R}}lp/zaehl.js" defer></script>
+<script src="{{R}}lp/weiter.js?v=2" defer data-weiter data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 <script src="{{R}}lp/szene.js?v=5" defer></script>
 <script src="{{R}}lp/katze.js?v=5" defer></script>
 <script src="{{R}}lp/home.js"></script>
