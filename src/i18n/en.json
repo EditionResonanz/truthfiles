@@ -103,14 +103,14 @@
       "alt": "Letters and envelopes",
       "no": "I",
       "h": "Secure the evidence",
-      "p": "24 clues: letters, train tickets, newspaper reports. Some tell the truth. Some do not."
+      "p": "29 clues: letters, train tickets, newspaper reports. Some tell the truth. Some do not."
     },
     {
       "img": "ev_telegramm",
       "alt": "A telegram",
       "no": "II",
       "h": "Question the witnesses",
-      "p": "Ten people, thirteen lies. Ask again, confront them with evidence, and listen for what they leave out."
+      "p": "Eleven people, fifteen lies. Ask again, confront them with evidence, and listen for what they leave out."
     },
     {
       "img": "ev_zeitung",
@@ -299,15 +299,15 @@
   "stats_h": "In the first case, you will face",
   "stats": [
     {
-      "n": 24,
+      "n": 29,
       "t": "clues"
     },
     {
-      "n": 10,
+      "n": 11,
       "t": "people"
     },
     {
-      "n": 13,
+      "n": 15,
       "t": "lies"
     },
     {

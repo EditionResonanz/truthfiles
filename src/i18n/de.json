@@ -103,14 +103,14 @@
       "alt": "Briefe und Umschläge",
       "no": "I",
       "h": "Spuren sichern",
-      "p": "24 Indizien: Briefe, Fahrkarten, Zeitungsmeldungen. Manche sagen die Wahrheit. Manche nicht."
+      "p": "29 Indizien: Briefe, Fahrkarten, Zeitungsmeldungen. Manche sagen die Wahrheit. Manche nicht."
     },
     {
       "img": "ev_telegramm",
       "alt": "Ein Telegramm",
       "no": "II",
       "h": "Zeugen verhören",
-      "p": "Zehn Menschen, dreizehn Lügen. Frag nach, halte ihnen Indizien vor, und achte auf das, was sie nicht sagen."
+      "p": "Elf Menschen, fünfzehn Lügen. Frag nach, halte ihnen Indizien vor, und achte auf das, was sie nicht sagen."
     },
     {
       "img": "ev_zeitung",
@@ -299,15 +299,15 @@
   "stats_h": "Im ersten Fall warten auf dich",
   "stats": [
     {
-      "n": 24,
+      "n": 29,
       "t": "Indizien"
     },
     {
-      "n": 10,
+      "n": 11,
       "t": "Personen"
     },
     {
-      "n": 13,
+      "n": 15,
       "t": "Lügen"
     },
     {
