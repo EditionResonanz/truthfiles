@@ -1,5 +1,5 @@
 /* Eine schwarze Katze schleicht unten ins Bild, setzt sich, blinzelt
-   und geht wieder zurück. Erst nach 9 s, dann etwa jede Minute. */
+   und geht wieder zurück. Erst nach 6 s, dann etwa jede Minute. */
 (function(){
   const wrap = document.querySelector('.hsticky');
   if (!wrap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -32,5 +32,5 @@
     if (vis && !document.hidden && !raf) { t0 = performance.now(); raf = requestAnimationFrame(step); }
     setTimeout(go, 52000 + Math.random() * 20000);
   }
-  setTimeout(go, 9000);
+  setTimeout(go, 6000);
 })();
