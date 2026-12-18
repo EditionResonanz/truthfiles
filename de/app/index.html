@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../lp/site.css?v=18">
 <link rel="stylesheet" href="../../lp/home.css?v=14">
 
-<link rel="stylesheet" href="../../lp/app.css?v=3">
+<link rel="stylesheet" href="../../lp/app.css?v=4">
 </head>
 <body class="home app" data-autoton>
 
@@ -27,9 +27,8 @@
   <span class="brand"><span>Truth</span> <b>Files</b></span>
   <nav class="langs" aria-label="Sprache"><a href="../../de/app/" hreflang="de" lang="de" data-lang="de" aria-current="true" title="Deutsch">DE</a><a href="../../en/app/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></nav>
 </header>
-<button class="appskip" type="button" hidden>Überspringen <i aria-hidden="true">›</i></button>
 
-<!-- 1 · Die Stadt im Regen: läuft von selbst durch -->
+<!-- 1 · Die Stadt im Regen: beim Wischen kommen die Sätze, wie auf der Website -->
 <div class="hwrap">
 <div class="hsticky">
   <div class="hbg" aria-hidden="true" style="background-image:url(../../lp/stadt.webp)"></div>
@@ -40,6 +39,7 @@
   <div class="htitle">
     <p class="kicker">Krimispiel nach wahren Fällen</p>
     <h1>Echte Kriminalfälle.<br><em>Du ermittelst.</em></h1>
+    <a class="hint" href="#scene"><span>Scrolle in die Nacht</span><i aria-hidden="true"></i></a>
   </div>
   <div class="caps" aria-hidden="true">
     <p class="cap"><span>Jede Akte beginnt mit einer Nacht wie dieser.</span></p><p class="cap"><span>Irgendwo hinter diesen Fenstern lügt jemand.</span></p><p class="cap"><span>Und nur du kannst es beweisen.</span></p>
@@ -56,6 +56,10 @@
     <div class="grain"></div>
   </div>
   <button class="snd" id="snd" type="button" aria-pressed="true" hidden><span class="ico" aria-hidden="true"></span><span class="lbl">Ton aus</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>Akte öffnen</b><small>Mit Ton erleben – Lautsprecher an</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">ohne Ton ansehen</button>
+  </div>
   <div class="cold" id="cold">
     <span class="based">Nach einem wahren Fall · Sachsen 1907</span>
     <p class="tw" data-t="Silberberg im Erzgebirge."></p>
@@ -84,11 +88,6 @@
 
 <nav class="applinks appfoot"><a href="../../de/">Zur Website</a> · <a href="https://truthfiles.app/de/impressum/">Impressum</a> · <a href="https://truthfiles.app/de/datenschutz/">Datenschutz</a></nav>
 
-<div class="apptap" hidden>
-  <button class="gatebtn" type="button"><span class="seal" aria-hidden="true"></span><b>Akte öffnen</b><small>Mit Ton erleben – Lautsprecher an</small></button>
-  <button class="gatequiet" type="button">ohne Ton ansehen</button>
-</div>
-
 <button class="wsnd" type="button" hidden data-base="../../lp/audio/" data-on="Ton an" data-off="Ton aus"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">Ton an</span></button>
 <script type="application/json" id="i18n">{"clues": [{"t": "Der Tote", "s": "Carl Wendler. Er sitzt, als wäre er nur kurz eingenickt."}, {"t": "Am Boden", "s": "Ein Revolver. Die Gendarmerie sagt: Selbstmord."}, {"t": "Am Schrank", "s": "Der Hochzeitsanzug. Gebügelt, bereit für heute."}, {"t": "Auf der Kommode", "s": "Ein Brautstrauß. Weiße Rosen, eine rote."}], "task": "Nimm die Lampe. Such den Raum ab.", "task_touch": "Fahr mit dem Finger über das Bild. Such den Raum ab.", "task2": "Weiter. Hier stimmt etwas nicht.", "count": "{n} von 4 Spuren", "play": "Prolog anhören", "pause": "Pause", "snd_on": "Ton an", "snd_off": "Ton aus"}</script>
 <script src="../../lp/wetter.js?v=2" defer></script>
@@ -96,6 +95,6 @@
 <script src="../../lp/szene.js?v=5" defer></script>
 <script src="../../lp/katze.js?v=5" defer></script>
 <script src="../../lp/site.js?v=2" defer></script>
-<script src="../../lp/app.js?v=1" defer data-play="../../spiel.html?lang=de&amp;quelle=app" data-cont="Weiterspielen:" data-case="Der Bräutigam von Silberberg" data-akt="Akt" data-arch="Zum Archiv" data-btn="Weiterspielen"></script>
+<script src="../../lp/app.js?v=2" defer data-play="../../spiel.html?lang=de&amp;quelle=app" data-cont="Weiterspielen:" data-case="Der Bräutigam von Silberberg" data-akt="Akt" data-arch="Zum Archiv" data-btn="Weiterspielen"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../lp/site.css?v=18">
 <link rel="stylesheet" href="../../lp/home.css?v=14">
 
-<link rel="stylesheet" href="../../lp/app.css?v=3">
+<link rel="stylesheet" href="../../lp/app.css?v=4">
 </head>
 <body class="home app" data-autoton>
 
@@ -27,9 +27,8 @@
   <span class="brand"><span>Truth</span> <b>Files</b></span>
   <nav class="langs" aria-label="Language"><a href="../../de/app/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/app/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
 </header>
-<button class="appskip" type="button" hidden>Skip <i aria-hidden="true">›</i></button>
 
-<!-- 1 · Die Stadt im Regen: läuft von selbst durch -->
+<!-- 1 · Die Stadt im Regen: beim Wischen kommen die Sätze, wie auf der Website -->
 <div class="hwrap">
 <div class="hsticky">
   <div class="hbg" aria-hidden="true" style="background-image:url(../../lp/stadt.webp)"></div>
@@ -40,6 +39,7 @@
   <div class="htitle">
     <p class="kicker">Detective game based on true crime</p>
     <h1>Real crimes.<br><em>You investigate.</em></h1>
+    <a class="hint" href="#scene"><span>Scroll into the night</span><i aria-hidden="true"></i></a>
   </div>
   <div class="caps" aria-hidden="true">
     <p class="cap"><span>Every file begins on a night like this.</span></p><p class="cap"><span>Somewhere behind these windows, someone is lying.</span></p><p class="cap"><span>And only you can prove it.</span></p>
@@ -56,6 +56,10 @@
     <div class="grain"></div>
   </div>
   <button class="snd" id="snd" type="button" aria-pressed="true" hidden><span class="ico" aria-hidden="true"></span><span class="lbl">Sound off</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>Open the file</b><small>Best with sound – speakers on</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">continue without sound</button>
+  </div>
   <div class="cold" id="cold">
     <span class="based">Based on a true case · Saxony 1907</span>
     <p class="tw" data-t="Silberberg, in the Ore Mountains."></p>
@@ -84,11 +88,6 @@
 
 <nav class="applinks appfoot"><a href="../../en/">Website</a> · <a href="https://truthfiles.app/en/legal-notice/">Legal notice</a> · <a href="https://truthfiles.app/en/privacy/">Privacy</a></nav>
 
-<div class="apptap" hidden>
-  <button class="gatebtn" type="button"><span class="seal" aria-hidden="true"></span><b>Open the file</b><small>Best with sound – speakers on</small></button>
-  <button class="gatequiet" type="button">continue without sound</button>
-</div>
-
 <button class="wsnd" type="button" hidden data-base="../../lp/audio/" data-on="Sound on" data-off="Sound off"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">Sound on</span></button>
 <script type="application/json" id="i18n">{"clues": [{"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."}, {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."}, {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."}, {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}], "task": "Take the lamp. Search the room.", "task_touch": "Move your finger across the picture. Search the room.", "task2": "Keep going. Something is wrong here.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "snd_on": "Sound on", "snd_off": "Sound off"}</script>
 <script src="../../lp/wetter.js?v=2" defer></script>
@@ -96,6 +95,6 @@
 <script src="../../lp/szene.js?v=5" defer></script>
 <script src="../../lp/katze.js?v=5" defer></script>
 <script src="../../lp/site.js?v=2" defer></script>
-<script src="../../lp/app.js?v=1" defer data-play="../../spiel.html?lang=en&amp;quelle=app" data-cont="Continue:" data-case="The Bridegroom of Silberberg" data-akt="Act" data-arch="To the archive" data-btn="Continue playing"></script>
+<script src="../../lp/app.js?v=2" defer data-play="../../spiel.html?lang=en&amp;quelle=app" data-cont="Continue:" data-case="The Bridegroom of Silberberg" data-akt="Act" data-arch="To the archive" data-btn="Continue playing"></script>
 </body>
 </html>
