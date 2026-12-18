@@ -14,7 +14,7 @@ src = lambda *p: os.path.join(ROOT, 'src', *p)
 site = json.load(open(src('site.json'), encoding='utf-8'))
 LANGS = site['languages']; BASE = site['base']
 T = {l: json.load(open(src('i18n', l + '.json'), encoding='utf-8')) for l in LANGS}
-TPL = {n: open(src(n + '.html'), encoding='utf-8').read() for n in ('home', 'case')}
+TPL = {n: open(src(n + '.html'), encoding='utf-8').read() for n in ('home', 'case', 'app')}
 ref = T['de']
 e = lambda s: html.escape(s, quote=True)
 
@@ -146,8 +146,16 @@ def case(l):
     out = fill(TPL['case'], l, b)
     return out.replace('<script src="../../lp/lang.js">', alt_json(l, rel) + '\n<script src="../../lp/lang.js">')
 
+def app(l):
+    t = T[l]; R = '../../'
+    b = {'R': R, 'LANGS': langs_nav(l, 'langs', lambda x: f'../../{x}/app/'),
+         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story'])}
+    return fill(TPL['app'], l, b)
+
 for l in LANGS:
     d = os.path.join(ROOT, l); os.makedirs(os.path.join(d, T[l]['case_slug']), exist_ok=True)
+    os.makedirs(os.path.join(d, 'app'), exist_ok=True)
+    open(os.path.join(d, 'app', 'index.html'), 'w', encoding='utf-8').write(app(l))
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(home(l))
     open(os.path.join(d, T[l]['case_slug'], 'index.html'), 'w', encoding='utf-8').write(case(l))
 
@@ -182,6 +190,24 @@ location.replace((c||D)+"/"+location.hash)}})();
 </html>
 '''
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(gate)
+
+# Eingang der App (Play Store): Sprache wie die Weiche, dann /xx/app/
+appgate = f'''<!DOCTYPE html>
+<html lang="{site['default']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truth Files</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0908">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>
+(function(){{var L={json.dumps(LANGS)},D="{site['default']}",c=null;
+try{{c=localStorage.getItem("tf_lang")}}catch(e){{}}
+if(L.indexOf(c)<0){{c=null;var n=navigator.languages||[navigator.language||""];
+for(var i=0;i<n.length&&!c;i++){{var x=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(x)>=0)c=x}}}}
+location.replace("/"+(c||D)+"/app/")}})();
+</script>
+<style>body{{margin:0;min-height:100vh;background:#0b0908}}</style>
+</head><body></body></html>
+'''
+os.makedirs(os.path.join(ROOT, 'app'), exist_ok=True)
+open(os.path.join(ROOT, 'app', 'index.html'), 'w', encoding='utf-8').write(appgate)
 
 nf = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

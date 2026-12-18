@@ -319,5 +319,11 @@
   "cont_b": "Weiterspielen:",
   "cont_akt": "Akt",
   "cont_arch": "Zum Archiv",
-  "cont_btn": "Weiterspielen"
+  "cont_btn": "Weiterspielen",
+  "app_play": "spiel.html?lang=de&quelle=app",
+  "app_open": "Akte öffnen",
+  "app_case_no": "Fall 1 · Sachsen 1907",
+  "app_p": "Am Morgen seiner Hochzeit sitzt der Bräutigam tot in seinem Sessel. Wer in diesem Haus sagt die Wahrheit?",
+  "app_meta": "Gratis · 1,5 bis 2,5 Stunden · mit Ton am schönsten",
+  "app_site": "Zur Website"
 }

@@ -319,5 +319,11 @@
   "cont_b": "Continue:",
   "cont_akt": "Act",
   "cont_arch": "To the archive",
-  "cont_btn": "Continue playing"
+  "cont_btn": "Continue playing",
+  "app_play": "spiel.html?lang=en&quelle=app",
+  "app_open": "Open the file",
+  "app_case_no": "Case 1 · Saxony, 1907",
+  "app_p": "On the morning of his wedding, the bridegroom is found dead in his armchair. Who in this house is telling the truth?",
+  "app_meta": "Free · 1.5 to 2.5 hours · best with sound",
+  "app_site": "Website"
 }
