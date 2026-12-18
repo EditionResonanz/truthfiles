@@ -19,16 +19,17 @@
 <link rel="stylesheet" href="../../lp/site.css?v=18">
 <link rel="stylesheet" href="../../lp/home.css?v=14">
 
-<link rel="stylesheet" href="../../lp/app.css?v=1">
+<link rel="stylesheet" href="../../lp/app.css?v=3">
 </head>
-<body class="home app">
+<body class="home app" data-autoton>
 
 <header class="top">
   <span class="brand"><span>Truth</span> <b>Files</b></span>
   <nav class="langs" aria-label="Language"><a href="../../de/app/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/app/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
 </header>
+<button class="appskip" type="button" hidden>Skip <i aria-hidden="true">›</i></button>
 
-<!-- 1 · Worum es geht -->
+<!-- 1 · Die Stadt im Regen: läuft von selbst durch -->
 <div class="hwrap">
 <div class="hsticky">
   <div class="hbg" aria-hidden="true" style="background-image:url(../../lp/stadt.webp)"></div>
@@ -39,10 +40,6 @@
   <div class="htitle">
     <p class="kicker">Detective game based on true crime</p>
     <h1>Real crimes.<br><em>You investigate.</em></h1>
-    <div class="acts">
-      <a class="btn" href="../../spiel.html?lang=en&amp;quelle=app" data-weiter>Open the file</a>
-    </div>
-    <a class="hint" href="#los"><span>Scroll into the night</span><i aria-hidden="true"></i></a>
   </div>
   <div class="caps" aria-hidden="true">
     <p class="cap"><span>Every file begins on a night like this.</span></p><p class="cap"><span>Somewhere behind these windows, someone is lying.</span></p><p class="cap"><span>And only you can prove it.</span></p>
@@ -50,21 +47,55 @@
 </div>
 </div>
 
-<section class="applos" id="los">
-  <img class="appcover" src="../../img/titel_paar_a.webp" alt="" width="900" height="1600">
-  <p class="kicker">Case 1 · Saxony, 1907</p>
-  <h2>The Bridegroom of Silberberg</h2>
-  <p class="appp">On the morning of his wedding, the bridegroom is found dead in his armchair. Who in this house is telling the truth?</p>
-  <a class="btn appbtn" href="../../spiel.html?lang=en&amp;quelle=app" data-weiter>Open the file</a>
-  <p class="appmeta">Free · 1.5 to 2.5 hours · best with sound</p>
-  <nav class="applinks"><a href="../../en/">Website</a> · <a href="https://truthfiles.app/en/legal-notice/">Legal notice</a> · <a href="https://truthfiles.app/en/privacy/">Privacy</a></nav>
+<!-- 2 · Der Tatort: Schreibmaschine, dann die Lampe -->
+<section id="scene" aria-label="The crime scene">
+  <div class="stage" id="stage">
+    <img class="dark" src="../../lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="../../lp/hero.webp" alt="A room at dawn. A dead man sits in a wing chair, a revolver lies on the floor, a wedding suit hangs on the wardrobe.">
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+  <button class="snd" id="snd" type="button" aria-pressed="true" hidden><span class="ico" aria-hidden="true"></span><span class="lbl">Sound off</span></button>
+  <div class="cold" id="cold">
+    <span class="based">Based on a true case · Saxony 1907</span>
+    <p class="tw" data-t="Silberberg, in the Ore Mountains."></p>
+    <p class="tw" data-t="Tuesday, 14 May 1907, 7:10 a.m."></p>
+    <p class="tw" data-t="Today was meant to be his wedding day."></p>
+    <p class="big hide" id="big">Instead, the bridegroom sits dead in his armchair.</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">Take the lamp. Search the room.</span></p>
+      <div class="count" id="cnt">0 of 4 clues</div>
+      <button class="lightbtn" id="lightOn">Lights on</button>
+    </div>
+  </div>
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../../lp/auguste.webp" alt="Auguste Wendler, the dead man&#x27;s mother">
+    <div>
+      <h2 id="vh">A case nobody wants.</h2>
+      <q>The gendarmes say my son shot himself. I say he was murdered. You have until his funeral.</q>
+      <small>Auguste Wendler, the dead man&#x27;s mother <button class="momplay" id="momPlay" type="button" aria-label="Listen">▶ Listen</button></small>
+      <audio id="mom" src="../../lp/audio/en_mutter.mp3" preload="auto"></audio>
+      <div class="acts">
+        <a class="btn" href="../../spiel.html?lang=en&amp;quelle=app" data-weiter>Start investigating</a>
+      </div>
+    </div>
+  </div>
 </section>
 
+<nav class="applinks appfoot"><a href="../../en/">Website</a> · <a href="https://truthfiles.app/en/legal-notice/">Legal notice</a> · <a href="https://truthfiles.app/en/privacy/">Privacy</a></nav>
+
+<div class="apptap" hidden>
+  <button class="gatebtn" type="button"><span class="seal" aria-hidden="true"></span><b>Open the file</b><small>Best with sound – speakers on</small></button>
+  <button class="gatequiet" type="button">continue without sound</button>
+</div>
+
 <button class="wsnd" type="button" hidden data-base="../../lp/audio/" data-on="Sound on" data-off="Sound off"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">Sound on</span></button>
-<script src="../../lp/wetter.js" defer></script>
+<script type="application/json" id="i18n">{"clues": [{"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."}, {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."}, {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."}, {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}], "task": "Take the lamp. Search the room.", "task_touch": "Move your finger across the picture. Search the room.", "task2": "Keep going. Something is wrong here.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "snd_on": "Sound on", "snd_off": "Sound off"}</script>
+<script src="../../lp/wetter.js?v=2" defer></script>
 <script src="../../lp/zaehl.js" defer></script>
-<script src="../../lp/weiter.js?v=2" defer data-weiter data-play="../../spiel.html?lang=en&amp;quelle=app" data-cont="Continue:" data-case="The Bridegroom of Silberberg" data-akt="Act" data-arch="To the archive" data-btn="Continue playing"></script>
 <script src="../../lp/szene.js?v=5" defer></script>
 <script src="../../lp/katze.js?v=5" defer></script>
+<script src="../../lp/site.js?v=2" defer></script>
+<script src="../../lp/app.js?v=1" defer data-play="../../spiel.html?lang=en&amp;quelle=app" data-cont="Continue:" data-case="The Bridegroom of Silberberg" data-akt="Act" data-arch="To the archive" data-btn="Continue playing"></script>
 </body>
 </html>

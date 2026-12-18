@@ -149,7 +149,10 @@ def case(l):
 def app(l):
     t = T[l]; R = '../../'
     b = {'R': R, 'LANGS': langs_nav(l, 'langs', lambda x: f'../../{x}/app/'),
-         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story'])}
+         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
+         'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
+         'COUNT0': e(t['count'].replace('{n}', '0')),
+         'I18N': json.dumps({k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 
 for l in LANGS:

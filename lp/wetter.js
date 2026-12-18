@@ -116,6 +116,7 @@ btn.addEventListener('click', () => {
   else { on = true; start(); setRain(); }
   try { localStorage.setItem('tf_snd', on ? '1' : '0'); } catch (e) {}
   paint();
+  dispatchEvent(new CustomEvent('tf-snd', {detail: on}));
 });
 // Erste Berührung, erster Klick oder erste Taste startet die Atmosphäre
 const first = e => {
@@ -130,4 +131,10 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) ac.suspend(); else if (on && started){ ac.resume(); setRain(); }
 });
 btn.hidden = false; paint();
+// App: Ton gleich beim Öffnen versuchen (installierte Apps dürfen das meist). Bleibt er gesperrt, meldet die Seite das.
+window.tfTon = {start, on: () => on, laeuft: () => !!ac && ac.state === 'running'};
+if (document.body.hasAttribute('data-autoton') && on){
+  start();
+  setTimeout(() => { if (!(ac && ac.state === 'running')) dispatchEvent(new Event('tf-tonblock')); }, 600);
+}
 })();

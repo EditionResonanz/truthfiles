@@ -3,7 +3,7 @@
 (function(){
   var S = null;
   try { S = JSON.parse(localStorage.getItem('kaltakte_fall1_v2') || 'null'); } catch (e) {}
-  if (!S || !(S.started || S.solved)) return;
+  if (!S || !(S.started || S.solved) || /[?&]neu=1/.test(location.search)) return;
   var me = document.currentScript || document.querySelector('script[data-weiter]');
   if (!me) return;
   var d = me.dataset, R = ['', 'I', 'II', 'III'];

@@ -204,15 +204,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* Eingang: erst nach dem Klick beginnt die Schreibmaschine, damit der Ton mitlaufen darf */
 let started = false, ready = false, wantStart = false;
 const gate = $('#gate');
+window.tfScene = {begin: () => begin(soundOn)};
+addEventListener('tf-snd', e => { soundOn = !!e.detail; if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); });
 function begin(withSound){
   if (started) return; started = true;
   if (!withSound){ soundOn = false; paintSnd(); } else { audio(); unlockMom(); }
-  gate.classList.add('gone'); setTimeout(() => gate.remove(), 700);
+  if (gate){ gate.classList.add('gone'); setTimeout(() => gate.remove(), 700); }
   if (ready) typeLines(); else wantStart = true;
 }
-$('#gateBtn').addEventListener('click', () => begin(soundOn));
-$('#gateQuiet').addEventListener('click', () => begin(false));
-addEventListener('keydown', e => { if (!started && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); begin(soundOn); } });
+if (gate){ $('#gateBtn').addEventListener('click', () => begin(soundOn));
+$('#gateQuiet').addEventListener('click', () => begin(false)); }
+addEventListener('keydown', e => { if (gate && !started && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); begin(soundOn); } });
 function init(){ placeSpots(); requestAnimationFrame(tick); ready = true; if (wantStart) typeLines(); }
 if (lit.complete) init(); else lit.addEventListener('load', init);
 addEventListener('resize', placeSpots);
@@ -228,6 +230,7 @@ if (!reduce){ addEventListener('scroll', () => requestAnimationFrame(par), {pass
 
 /* ---------- Ermittlungstafel ---------- */
 const cork = $('#cork'), svg = $('#strings');
+if (cork){
 cork.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); paper(false); }));
 function strings(){
   const R = cork.getBoundingClientRect(), pins = [...cork.querySelectorAll('.pin')].map(p => { const q = p.getBoundingClientRect(); return [q.left - R.left + 8, q.top - R.top + 8]; });
@@ -242,9 +245,11 @@ function strings(){
 const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ strings(); requestAnimationFrame(() => cork.classList.add('in')); io2.disconnect(); } }), {threshold:.25});
 io2.observe(cork);
 addEventListener('resize', () => { if (cork.classList.contains('in')) strings(); });
+}
 
 /* ---------- Stimme ---------- */
 const play = $('#play'), aud = $('#aud'), wave = $('#wave');
+if (play){
 for (let i=0;i<42;i++) wave.appendChild(document.createElement('i'));
 const bars = [...wave.children];
 let waveT = null;
@@ -255,4 +260,5 @@ aud.addEventListener('play', () => { play.classList.add('on'); play.setAttribute
   waveT = setInterval(() => bars.forEach((b,i) => b.style.height = (6 + Math.abs(Math.sin(Date.now()/160 + i*.7)) * 30 * Math.random()) + 'px'), 110); });
 const stopWave = () => { play.classList.remove('on'); play.setAttribute('aria-label', I.play); clearInterval(waveT); bars.forEach(b => b.style.height = '6px'); };
 aud.addEventListener('pause', stopWave); aud.addEventListener('ended', stopWave);
+}
 })();
