@@ -970,6 +970,7 @@ html.big .wkc .wkb2 .wkt{font-size:18px}
 .kbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 14px 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:rgba(201,162,92,.12)}
 .kbar span{flex:1 1 180px;min-width:0}
 .kbar .btn{flex:none;width:auto;margin:0}
+.tfk-on .gbox,.tfk-on #giftR{display:none!important}
 .tform .tfh2{display:block;letter-spacing:.3em;margin-bottom:8px}
 .tform .tfx{font-family:'Special Elite',monospace;margin:0 0 6px}
 .tst{display:flex;flex-wrap:wrap;gap:14px 12px;justify-content:center;margin-top:16px}
@@ -1744,6 +1745,7 @@ function kBar(){let b=$('#kbar');const on=$('#case').classList.contains('on')&&S
   if(!on){if(b)b.hidden=true;return}
   if(!b){b=document.createElement('div');b.id='kbar';b.className='kbar';$('#case .chead').insertAdjacentElement('afterend',b);b.addEventListener('click',e=>{if(e.target.closest('button'))kauf(0)})}
   b.innerHTML=`<span>${Lt('Akt I ist geschafft. Akt II wartet.')}</span><button class="btn" type="button">${Lt('Weiter ermitteln')}</button>`;b.hidden=false}
+if(KAUF())document.documentElement.classList.add('tfk-on');
 try{KAUF()&&KAUF().wennFrei(()=>{kNo=false;if(S.started&&$('#case').classList.contains('on'))checkAct(1);kBar()})}catch(e){}
 function checkAct(now){
   let n=0;
