@@ -254,6 +254,8 @@ sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitem
 for f in (home_url, case_url):
     for l in LANGS:
         sm.append(f'<url><loc>{f(l)}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS) + '</url>')
+for n in sorted(MORE):
+    sm.append(f'<url><loc>{BASE}/{MORE[n][1]}</loc></url>')
 sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
