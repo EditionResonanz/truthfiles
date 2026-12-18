@@ -2246,7 +2246,7 @@ function paywall(c){
   const ph=$('#postL'),el=postBox('bald');if(ph){if(el)ph.appendChild(el);else ph.innerHTML=Lt('<p class="note" style="margin:0 0 8px">Neue Fälle kündigen wir auf truthfiles.app an.</p>')}
 }
 $('#shBody').addEventListener('click',e=>{const oc=e.target.closest('[data-open]');if(oc)return openCase(oc.dataset.open);if(e.target.closest('[data-buy]')){closeSheet();toast(Lt('Testversion: Kauf nur simuliert'))}const g=e.target.closest('[data-giftof]');if(g){const i=+g.dataset.giftof;giftSheet(i>=0?i+1:1)}});
-const GRP_URL='https://truthfiles.truthfiles.workers.dev/';
+const GRP_URL='https://truthfiles.app/g/',GRP_DRUCK='https://truthfiles.truthfiles.workers.dev/druck/';
 const LEGAL={de:{home:'https://truthfiles.app/de/',imp:'https://truthfiles.app/de/impressum/',ds:'https://truthfiles.app/de/datenschutz/'},en:{home:'https://truthfiles.app/en/',imp:'https://truthfiles.app/en/legal-notice/',ds:'https://truthfiles.app/en/privacy/'}};
 document.querySelectorAll('[data-legal]').forEach(a=>{a.href=(LEGAL[LANG]||LEGAL.en)[a.dataset.legal]});
 document.querySelectorAll('.hlegal').forEach(n=>{const v=document.createElement('span');v.className='tfver';v.textContent='v'+TFVER;n.appendChild(v)});
@@ -2261,8 +2261,8 @@ function grpSheet(von){tfz('Gruppe angesehen',von);openSheet(Lh`<div class="shx"
 <li><b>Reden:</b> Die wichtigsten Beweise entstehen erst, wenn zwei Mappen zusammenkommen.</li>
 <li><b>Anklage:</b> Alle stimmen verdeckt ab, die Mehrheit entscheidet. Bei Gleichstand entscheidet, wer die Mappe des Kommissars führt.</li>
 </ol>
-<a class="btn" id="grpGo" href="${GRP_URL}?lang=${LANG}" target="_blank" rel="noopener">Gruppe gründen oder beitreten</a>
-${frei1()?Lh`<a class="btn ghost" id="grpPdf" href="${GRP_URL}druck/${GRP_PDF[LANG]||GRP_PDF.en}" target="_blank" rel="noopener" style="margin-top:10px">Akten zum Ausdrucken (PDF)</a>
+<a class="btn" id="grpGo" href="${GRP_URL}?lang=${LANG}"${location.hostname==='truthfiles.app'?'':' target="_blank" rel="noopener"'}>Gruppe gründen oder beitreten</a>
+${frei1()?Lh`<a class="btn ghost" id="grpPdf" href="${GRP_DRUCK}${GRP_PDF[LANG]||GRP_PDF.en}" target="_blank" rel="noopener" style="margin-top:10px">Akten zum Ausdrucken (PDF)</a>
 <p class="note">Für den Spieleabend am Tisch: 39 Seiten A4 mit Mappen, Startakten und gefalteten Beweisblättern. Die Gruppen-App nennt bei jedem Fund das Aktenzeichen.</p>`:Lh`<p class="note">Die Akten zum Ausdrucken gibt es, sobald der ganze Fall freigeschaltet ist.</p>`}
 <p class="note">Am besten mit 3 oder 4 Geräten. Jedes Gerät kann seine eigene Sprache wählen. Die Gruppe hat einen eigenen Spielstand, deine Ermittlung allein bleibt erhalten.</p>`)}
 $('#grpBtn').onclick=()=>grpSheet('archiv');
