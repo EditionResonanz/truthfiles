@@ -1,0 +1,9 @@
+Schriften für Truth Files, selbst ausgeliefert (seit Fassung 8.8, 16.12.2026), damit beim Spielen nichts an Google geht.
+Quelle: Google Fonts (fonts.gstatic.com), nur Latein und Latein erweitert, WOFF2.
+- Inter (inter-*.woff2), SIL Open Font License 1.1
+- Playfair Display (playfair-*.woff2, playfair-italic-*.woff2), SIL Open Font License 1.1
+- Special Elite (specialelite-*.woff2), Apache License 2.0
+- UnifrakturCook (unifrakturcook-latin.woff2), SIL Open Font License 1.1
+Die @font-face-Regeln stehen im Kopf von index.html (Vorlage werkzeug/fassung8/fonts88.css), Pfad relativ: fonts/<datei>.woff2.
+
+Seit Fassung 8.16 (17.12.2026): meddon-latin.woff2 (Meddon, Vernon Adams) und meaculpa-latin.woff2 (Mea Culpa), beide SIL Open Font License 1.1 (OFL_*.txt), von fonts.gstatic.com geladen und hier abgelegt. Nur für den Schriftvergleich (Carls Hand, Testament).
