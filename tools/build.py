@@ -46,7 +46,7 @@ def more(l, R, cls='case2 rv'):
         out.append(f'<a class="{cls}" href="{R}{u}?lang={l}" data-fall="fall{n}"><img src="{R}{c}.webp" alt="{e(m["h"])}" loading="lazy">'
                    f'<div class="c2t"><span class="stamp" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span>'
                    f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
-                   f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span></div></a>')
+                   f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span><span class="kbtn" role="button" tabindex="0" data-kauf="fall{n}">{e(t["buy_btn"])}</span></div></a>')
     return '\n        '.join(out)
 def heim(l, n):
     land = next(x[3] for x in SOON_ALL if x[1] == n)

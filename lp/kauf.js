@@ -24,7 +24,7 @@ const FUER = {fall1: 'fall1_rest', fall2: 'fall2', fall3: 'fall3'};
 const T = {
   de: {
     titel: 'Der Fall geht weiter', frei1: 'Rest des Falls freischalten', frei: 'Fall freischalten', alle: 'Alle drei Fälle',
-    alleKl: 'Fall 1, 2 und 3 zusammen', einmal: 'Einmalig, kein Abo, keine Werbung. Dein Spielstand bleibt erhalten.',
+    alleKl: 'Fall 1, 2 und 3 zusammen', statt: 'statt {p}', nur: 'Nur diesen Fall', einmal: 'Einmalig, kein Abo, keine Werbung. Dein Spielstand bleibt erhalten.',
     spaeter: 'Später', wieder: 'Schon gekauft? Käufe wiederherstellen', mail: 'E-Mail-Adresse vom Kauf', holen: 'Wiederherstellen',
     keine: 'Unter dieser Adresse ist kein Kauf gespeichert.', fehler: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',
     ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!', warte: 'Einen Moment …', play: 'Bezahlung über Google Play',
@@ -38,7 +38,7 @@ const T = {
   },
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
-    alleKl: 'Cases 1, 2 and 3 together', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
+    alleKl: 'Cases 1, 2 and 3 together', statt: 'instead of {p}', nur: 'This case only', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
     spaeter: 'Later', wieder: 'Already bought? Restore purchases', mail: 'Email used for the purchase', holen: 'Restore',
     keine: 'No purchase is stored under this address.', fehler: 'That did not work. Please try again in a moment.',
     ok: 'Unlocked. Good luck with the investigation!', warte: 'One moment …', play: 'Payment through Google Play',
@@ -51,6 +51,10 @@ const T = {
     playWeg: 'Google Play cannot be reached right now. Please check your connection and try again.', nochmal: 'Try again',
   },
 };
+
+// ---------- Messung (Matomo über lp/zaehl.js, ohne Cookies; nur auf truthfiles.app) ----------
+// Je Fall: Schranke gezeigt (= Akt I beendet), Kauf begonnen, Gekauft, Später. „Fall begonnen“ zählen die Spiele selbst.
+function zaehl(aktion, name){ try { if (window._paq && /(^|\.)truthfiles\.app$/.test(location.hostname)) window._paq.push(['trackEvent', 'Kauf', aktion, name]); } catch (e) {} }
 
 // ---------- Speicher ----------
 // tf_kauf {v:1, faelle:[…], gutschriften:n, play:[…]}  (play = Fälle, die aus Google-Play-Käufen stammen)
@@ -65,9 +69,9 @@ function merken(faelle, gutschriften, quelle){
   const s = lesen(), neu = faelle.filter(f => !hat(f));
   s.faelle = s.faelle.concat(faelle.filter(f => !s.faelle.includes(f))); if (gutschriften != null) s.gutschriften = Math.max(s.gutschriften || 0, gutschriften);
   if (quelle === 'play') s.play = [...new Set((s.play || []).concat(faelle))];
-  if (quelle === 'web' && s.play) s.play = s.play.filter(f => !faelle.includes(f));
+  if ((quelle === 'web' || quelle === 'wieder') && s.play) s.play = s.play.filter(f => !faelle.includes(f));
   if (!schreiben(s)){ faelle.forEach(f => fluechtig.add(f)); ungespeichert = true; if (faelle.length) hinweis(T[sprache()].voll, 9000); }
-  if (neu.length) hoerer.forEach(fn => { try { fn(neu); } catch (e) {} });
+  if (neu.length){ neu.forEach(f => zaehl(quelle === 'wieder' ? 'Wiederhergestellt' : 'Gekauft', f + ' · ' + (quelle === 'play' ? 'Play' : 'Web'))); hoerer.forEach(fn => { try { fn(neu); } catch (e) {} }); }
   return neu;
 }
 const hoerer = [];
@@ -190,7 +194,7 @@ async function webRueckkehr(){
 async function webWiederherstellen(email){
   const r = await fetch(KASSE + '/wiederherstellen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email})});
   const d = await r.json().catch(() => ({}));
-  if (d.ok){ merken(d.faelle || [], d.gutschriften, 'web'); return d.faelle || []; }
+  if (d.ok){ merken(d.faelle || [], d.gutschriften, 'wieder'); return d.faelle || []; }
   if (d.grund === 'keine_kaeufe') return [];
   throw new Error(d.grund || 'fehler');
 }
@@ -251,18 +255,21 @@ async function schranke(o){
   w.innerHTML = `<div class="tfkb"><h2>${esc(o.titel || L.titel)}</h2>${o.text ? `<p class="tfkt">${esc(o.text)}</p>` : ''}
     ${playWeg ? `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`
     : wartet ? `<p class="tfkt">${esc(L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`
-    : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}</span><b>${esc(preis(eigen))}</b></button>
-    ${paket ? `<button class="tfkk zwei" data-p="paket3"><span>${esc(L.alle)}<small>${esc(L.alleKl)}</small></span><b>${esc(preis('paket3'))}</b></button>` : ''}
-    <p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.</p>`}
+    : paket ? `<button class="tfkk" data-p="paket3"><span>${esc(L.alle)}<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€12.97' : '12,97 €'))}</small></span><b>${esc(preis('paket3'))}</b></button>
+    <button class="tfkk zwei" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.nur)}</span><b>${esc(preis(eigen))}</b></button>`
+    : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}</span><b>${esc(preis(eigen))}</b></button>`}
+    ${playWeg || wartet ? '' : `
+<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.</p>`}
     <div class="tfkl">${playWeg ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>
     <div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
     <p class="tfkm" aria-live="polite"></p></div>`;
   document.body.appendChild(w);
+  zaehl(o.quelle === 'karte' ? 'Kaufblatt von der Fallkarte' : 'Schranke gezeigt', fall);
   const msg = w.querySelector('.tfkm'), zu = () => w.remove();
   const fertig = () => { if (hat(fall)){ msg.textContent = ungespeichert ? L.voll : L.ok; setTimeout(() => { zu(); if (o.onFrei) o.onFrei(); }, ungespeichert ? 5000 : 900); return true; } return false; };
   const neuAuf = () => { zu(); schranke(o); };
   w.querySelectorAll('.tfkk[data-p]').forEach(b => b.addEventListener('click', async () => {
-    const p = b.dataset.p; msg.textContent = L.warte;
+    const p = b.dataset.p; msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · ' + p);
     if (imApp){ try { await playKaufen(p); fertig(); } catch (e) { msg.textContent = e && e.name === 'AbortError' ? '' : e && e.message === 'ausstehend' ? L.offen : L.fehler; } }
     else webKaufen(p, en ? 'en' : 'de');
   }));
@@ -274,7 +281,7 @@ async function schranke(o){
     if (!offene().length) return neuAuf();
     msg.textContent = e === 'wartet' ? L.offen : L.netz;
   });
-  w.querySelector('.sp').addEventListener('click', () => { zu(); if (o.onSpaeter) o.onSpaeter(); });
+  w.querySelector('.sp').addEventListener('click', () => { zaehl('Später', fall); zu(); if (o.onSpaeter) o.onSpaeter(); });
   const wd = w.querySelector('.wd'); if (wd) wd.addEventListener('click', async () => {
     if (imApp){ msg.textContent = L.warte; try { await playWiederherstellen(); if (!fertig()) msg.textContent = L.whKein.replace('{f}', fallName(L, fall)); } catch (e) { msg.textContent = L.fehler; } return; }
     w.querySelector('.tfkw').classList.add('on'); w.querySelector('.tfkw input').focus();

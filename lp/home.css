@@ -223,3 +223,9 @@ body.home{background:var(--ink)}
 .cases .pricesnote,.cases .soonk{grid-column:1/-1}
 .cases .pricesnote{margin-top:-6px}
 .cases .soonk{margin:14px 0 -14px}
+
+/* Knopf „Ganzen Fall freischalten“ auf den Fallkarten */
+.kbtn{display:inline-block;align-self:flex-start;margin-top:12px;font:700 13px var(--sans);letter-spacing:.04em;color:var(--blood);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0}
+.kbtn:hover,.kbtn:focus-visible{color:#7d1414}
+.case2 .c2l{display:none}
+.frei .kbtn{display:none}
