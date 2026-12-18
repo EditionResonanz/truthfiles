@@ -1,22 +1,41 @@
-/* Rückkehrer: Wer Fall 1 schon begonnen hat, sieht oben einen goldenen Balken
-   „Weiterspielen“, und die Spielknöpfe führen direkt ins Spiel. */
+/* Rückkehrer: Wer einen Fall schon begonnen hat, sieht oben einen goldenen Balken
+   „Weiterspielen“ für die zuletzt geöffnete Akte (Fall 1, 2 oder 3).
+   Läuft Fall 1, führen auch die Spielknöpfe direkt ins Spiel. */
 (function(){
-  var S = null;
-  try { S = JSON.parse(localStorage.getItem('kaltakte_fall1_v2') || 'null'); } catch (e) {}
-  if (!S || !(S.started || S.solved) || /[?&]neu=1/.test(location.search)) return;
+  if (/[?&]neu=1/.test(location.search)) return;
   var me = document.currentScript || document.querySelector('script[data-weiter]');
   if (!me) return;
   var d = me.dataset, R = ['', 'I', 'II', 'III'];
-  var play = d.play, solved = !!S.solved;
+  var lang = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
+  var F = [
+    {f: 'fall1', k: 'kaltakte_fall1_v2', t: d.case, u: d.play},
+    {f: 'fall2', k: 'truthfiles_fall2_v1', t: d.f2, u: '/fall2/?lang=' + lang},
+    {f: 'fall3', k: 'truthfiles_fall3_v1', t: d.f3, u: '/fall3/?lang=' + lang}
+  ];
+  var da = [], zuletzt = '';
+  try { zuletzt = localStorage.getItem('tf_zuletzt') || ''; } catch (e) {}
+  for (var i = 0; i < F.length; i++){
+    var S = null; try { S = JSON.parse(localStorage.getItem(F[i].k) || 'null'); } catch (e) {}
+    if (S && (S.started || S.solved) && F[i].t){ F[i].S = S; da.push(F[i]); }
+  }
+  if (!da.length) return;
+  var w = null;
+  for (i = 0; i < da.length; i++) if (da[i].f === zuletzt) w = da[i];
+  if (!w) for (i = 0; i < da.length; i++) if (!da[i].S.solved){ w = da[i]; break; }
+  if (!w) w = da[0];
+  var solved = !!w.S.solved;
   function go(){
     var bar = document.createElement('a');
-    bar.className = 'weiterbar'; bar.href = play;
-    bar.innerHTML = solved ? '<b>' + d.case + '</b><span>' + d.arch + '</span><i aria-hidden="true">→</i>'
-      : '<b>' + d.cont + '</b><span>' + d.case + ' · ' + d.akt + ' ' + (R[S.act] || 'I') + '</span><i aria-hidden="true">→</i>';
+    bar.className = 'weiterbar'; bar.href = w.u;
+    var b = document.createElement('b'), s = document.createElement('span'), p = document.createElement('i');
+    b.textContent = solved ? w.t : d.cont; s.textContent = solved ? d.arch : w.t + ' · ' + d.akt + ' ' + (R[w.S.act] || 'I');
+    p.setAttribute('aria-hidden', 'true'); p.textContent = '→';
+    bar.appendChild(b); bar.appendChild(s); bar.appendChild(p);
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('hasweiter');
+    if (w.f !== 'fall1' || me.hasAttribute('data-nurbalken')) return;
     var bs = document.querySelectorAll('a[data-weiter]');
-    for (var i = 0; i < bs.length; i++) { bs[i].href = play; bs[i].textContent = solved ? d.arch : d.btn; }
+    for (var i = 0; i < bs.length; i++) { bs[i].href = w.u; bs[i].textContent = solved ? d.arch : d.btn; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

@@ -222,11 +222,30 @@ const pfad = c => EXT ? '/g/' + (c ? '?c=' + c : '') : (c ? '/g/' + c : '/');
 const m = location.pathname.match(/^\/g\/([A-Za-z]{4})/) || (new URLSearchParams(location.search).get('c') || '').match(/^([A-Za-z]{4})$/);
 // Freischaltung (Baustein /lp/kauf.js, nur auf truthfiles.app vorhanden; fehlt er, gilt alles als frei)
 const FALL = 'fall1';
-if (EXT) { const k = document.createElement('script'); k.src = '/lp/kauf.js?v=1'; k.onload = () => { if (window.tfKauf) { tfKauf.wennFrei(freiMelden); freiMelden(); } }; document.head.appendChild(k); }
+// Lädt der Baustein nicht, bleibt alles gesperrt; jedes erneute Antippen versucht das Laden noch einmal.
+let kaufLauf = false, kaufVers = 0;
+function kaufLaden() {
+  if (!EXT || window.tfKauf || kaufLauf) return;
+  kaufLauf = true; kaufVers++;
+  const k = document.createElement('script'); k.src = '/lp/kauf.js?v=1' + (kaufVers > 1 ? '&n=' + kaufVers : '');
+  k.onload = () => { kaufLauf = false; if (window.tfKauf) { tfKauf.wennFrei(freiMelden); freiMelden(); } else k.remove(); };
+  k.onerror = () => { kaufLauf = false; k.remove(); };
+  document.head.appendChild(k);
+}
+kaufLaden();
 const gekauft = () => !window.tfKauf || tfKauf.hat(FALL);
 const kaufLaedt = () => EXT && !window.tfKauf;
-function freiMelden() { if (S && !S.frei && !kaufLaedt() && gekauft()) senden({ t:'frei' }); }
-function mitKauf(titel, text, dann) { if (kaufLaedt()) return toast(t.kaufLaedt); if (gekauft()) return dann(); tfKauf.schranke({ fall:FALL, lang:L, titel, text, onFrei:dann }); }
+// Einzige Stelle, die dem Raum die Freischaltung meldet: einmal je Verbindung, danach wartet sie auf die Bestätigung im Stand.
+let freiWs = null, nachFrei = null;
+function freiMelden() {
+  if (!S || kaufLaedt() || !gekauft()) return;
+  if (S.frei) { const d = nachFrei; nachFrei = null; if (d) d(); return; }
+  if (!ws || ws.readyState !== 1 || freiWs === ws) return;
+  freiWs = ws; ws.send(JSON.stringify({ t:'frei' }));
+}
+// Druckakten: frei mit eigener Freischaltung oder in einem freigeschalteten Raum (eine Freischaltung gilt für alle am Tisch)
+const druckFrei = () => (S && S.frei) || (!kaufLaedt() && gekauft());
+function mitKauf(titel, text, dann) { if (kaufLaedt()) { kaufLaden(); return toast(t.kaufLaedt); } if (gekauft()) return dann(); tfKauf.schranke({ fall:FALL, lang:L, titel, text, onFrei:dann }); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const zufall = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); };
 const rollenName = (r, anrede) => r ? ROLLEN[r][L][anrede === 'w' ? 1 : 0] : '';
@@ -395,7 +414,7 @@ Object.assign(T.de, {
   geben:'Schritt abgeben', gegeben:'Schritt abgegeben',
   leitBereit:'Die Leitfrage lässt sich jetzt beantworten.', leitStart:'Leitfrage zur Abstimmung stellen', leitNein:'Die Gruppe bleibt bei Selbstmord. Seht euch die Indizien noch einmal an.',
   optA:'Selbstmord', optB:'Mord', leit3:'Ihr wisst, woher das Gift kam und wem die Waffe gehörte. Ihr könnt Anklage erheben.',
-  anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Einen Moment, bitte noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
+  anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch, auch für die Akten zum Ausdrucken.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Die Freischaltung lädt noch. Bitte gleich noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
   tabA:'Anklage', tabS:'Schlussverhör', tabE:'Ergebnis',
   anklT:'Die Anklage', anklH:'Jeder füllt die Anklage erst für sich aus. Niemand sieht, was die anderen wählen, bis alle abgegeben haben.',
   niemand:'niemanden. Es war Selbstmord.', keinHelfer:'niemand', abgeben:'Verdeckt abgeben', aendern:'Meine Wahl ändern', abgegebenN:(a,b)=>a+' von '+b+' haben abgegeben',
@@ -425,7 +444,7 @@ Object.assign(T.en, {
   geben:'Give a step', gegeben:'Step given',
   leitBereit:'The key question can now be answered.', leitStart:'Put the key question to a vote', leitNein:'The group stays with suicide. Look at the evidence again.',
   optA:'Suicide', optB:'Murder', leit3:'You know where the poison came from and whose gun it was. You can bring the charge.',
-  anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'One moment, please tap again.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
+  anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table, including the files to print.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'The unlock is still loading. Please tap again in a moment.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
   tabA:'Charge', tabS:'Final interview', tabE:'Result',
   anklT:'The charge', anklH:'Everyone fills in the charge alone first. Nobody sees what the others choose until all have handed in.',
   niemand:'nobody. It was suicide.', keinHelfer:'nobody', abgeben:'Hand in face down', aendern:'Change my choice', abgegebenN:(a,b)=>a+' of '+b+' have handed in',
@@ -878,7 +897,7 @@ function warteraum() {
 }
 
 /* ---------- Knöpfe ---------- */
-function verlasseRaum() { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); if (ws) { ws.onclose = null; try { ws.close(); } catch {} } S = null; ICH = null; code = null; blatt = null; history.pushState(null, '', pfad()); startseite(); }
+function verlasseRaum() { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); if (ws) { ws.onclose = null; try { ws.close(); } catch {} } S = null; ICH = null; code = null; blatt = null; nachFrei = null; history.pushState(null, '', pfad()); startseite(); }
 function waehle(titelT, hinweis, liste, auf, zurueck) { wahlAuf = auf; oeffne({ typ:'wahl', titel:titelT, hinweis, liste, zurueck }); }
 function binden(root) {
   const pin = document.getElementById('pin'); if (pin) pin.onkeydown = e => { if (e.key === 'Enter') { const b = app.querySelector('[data-a="heften"]'); if (b) b.click(); } };
@@ -915,7 +934,7 @@ function binden(root) {
     else if (a === 'untersuchen') senden({ t:'untersuchen', e:d.e });
     else if (a === 'verkn') { const e = d.e, zur = { typ:'ev', e }; waehle(t.verknT, t.verknH, () => ICH.sicht.filter(x => x !== e), x => { blatt = zur; senden({ t:'verknuepfen', a:e, b:x }); zeichneBlatt(); }, zur); }
     else if (a === 'waehle') { if (wahlAuf) wahlAuf(d.e); }
-    else if (a === 'leit') { if (S.frei) senden({ t:'leit' }); else mitKauf(t.kaufT, t.kaufX, () => { senden({ t:'frei' }); senden({ t:'leit' }); }); }
+    else if (a === 'leit') { if (S.frei) senden({ t:'leit' }); else mitKauf(t.kaufT, t.kaufX, () => { nachFrei = () => senden({ t:'leit' }); freiMelden(); }); }
     else if (a === 'anklstart') { if (confirm(S.akt >= 3 ? t.anklFrage : t.suizidFrage)) senden({ t:'anklage_start' }); }
     else if (a === 'anklab') senden({ t:'anklage_ab' });
     else if (a === 'anklabgeben') {
@@ -977,7 +996,7 @@ setInterval(() => { if (S && S.phase !== 'warteraum' && (tab === 'gruppe' || doc
 
 let bz; window.addEventListener('resize', () => { clearTimeout(bz); bz = setTimeout(() => { if (S && S.phase === 'laeuft') zeichnen(); }, 200); });
 window.addEventListener('popstate', () => location.reload());
-document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[data-druck]'); if (!l) return; if (kaufLaedt()) { e.preventDefault(); return toast(t.kaufLaedt); } if (gekauft()) return; e.preventDefault(); mitKauf(t.kaufDruckT, t.kaufDruckX, () => { location.href = l.href; }); }, true);
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[data-druck]'); if (!l) return; if (druckFrei()) return; if (kaufLaedt()) { e.preventDefault(); kaufLaden(); return toast(t.kaufLaedt); } e.preventDefault(); mitKauf(t.kaufDruckT, t.kaufDruckX, () => { location.href = l.href; }); }, true);
 if (['localhost','127.0.0.1'].includes(location.hostname) || window.__tfApi) window.__tf = { senden, get S() { return S; }, get ICH() { return ICH; }, get F() { return F; } };   // nur für Tests am eigenen Rechner
 document.documentElement.lang = L;
 if (m) profil(m[1]); else startseite();

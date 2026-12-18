@@ -29,6 +29,12 @@ const T = {
     keine: 'Unter dieser Adresse ist kein Kauf gespeichert.', fehler: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',
     ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!', warte: 'Einen Moment …', play: 'Bezahlung über Google Play',
     web: 'Sichere Bezahlung über Stripe: Karte, Apple Pay, Google Pay', schon: 'Bereits freigeschaltet', offen: 'Die Zahlung ist noch nicht abgeschlossen. Sobald sie durch ist, wird der Fall freigeschaltet.',
+    fallN: 'Fall {n}', und: ' und ', wh: '{f} wiederhergestellt.', whKein: 'Für {f} wurde kein Kauf gefunden.',
+    pruef: 'Deine Zahlung wird noch geprüft. Du musst nicht noch einmal kaufen.', pruefK: 'Zahlung prüfen',
+    netz: 'Keine Verbindung zur Kasse. Deine Zahlung geht nicht verloren, wir prüfen sie gleich noch einmal.',
+    voll: 'Zahlung bestätigt. Auf diesem Gerät konnte sie nicht gespeichert werden, weil der Speicher voll oder gesperrt ist. Der Fall ist jetzt offen. Für später: „Käufe wiederherstellen“.',
+    klaer: 'Zahlung bestätigt, aber wir konnten sie keinem Fall zuordnen. Bitte kauf nicht noch einmal. Schreib an post@truthfiles.app, Kaufnummer: {id}',
+    playWeg: 'Google Play ist gerade nicht erreichbar. Bitte prüf deine Verbindung und versuch es noch einmal.', nochmal: 'Erneut versuchen',
   },
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
@@ -37,20 +43,36 @@ const T = {
     keine: 'No purchase is stored under this address.', fehler: 'That did not work. Please try again in a moment.',
     ok: 'Unlocked. Good luck with the investigation!', warte: 'One moment …', play: 'Payment through Google Play',
     web: 'Secure payment through Stripe: card, Apple Pay, Google Pay', schon: 'Already unlocked', offen: 'The payment has not gone through yet. The case unlocks as soon as it does.',
+    fallN: 'Case {n}', und: ' and ', wh: '{f} restored.', whKein: 'No purchase was found for {f}.',
+    pruef: 'Your payment is still being checked. You do not need to buy again.', pruefK: 'Check payment',
+    netz: 'No connection to the checkout. Your payment is not lost, we will check it again in a moment.',
+    voll: 'Payment confirmed. It could not be saved on this device because storage is full or blocked. The case is open now. For later: "Restore purchases".',
+    klaer: 'Payment confirmed, but we could not match it to a case. Please do not buy again. Write to post@truthfiles.app, purchase number: {id}',
+    playWeg: 'Google Play cannot be reached right now. Please check your connection and try again.', nochmal: 'Try again',
   },
 };
 
 // ---------- Speicher ----------
+// tf_kauf {v:1, faelle:[…], gutschriften:n, play:[…]}  (play = Fälle, die aus Google-Play-Käufen stammen)
+// fluechtig: bestätigte Käufe dieser Sitzung, falls das Gerät nicht speichern kann (Speicher voll oder gesperrt).
+const fluechtig = new Set();
+let ungespeichert = false;
 function lesen(){ try { const s = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); if (s && Array.isArray(s.faelle)) return s; } catch (e) {} return {v: 1, faelle: [], gutschriften: 0}; }
-function merken(faelle, gutschriften){
-  const s = lesen(), neu = faelle.filter(f => !s.faelle.includes(f));
-  s.faelle = s.faelle.concat(neu); if (gutschriften != null) s.gutschriften = Math.max(s.gutschriften || 0, gutschriften);
-  try { localStorage.setItem('tf_kauf', JSON.stringify(s)); } catch (e) {}
+function schreiben(s){
+  try { localStorage.setItem('tf_kauf', JSON.stringify(s)); const z = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); return !!z && s.faelle.every(f => z.faelle.includes(f)); } catch (e) { return false; }
+}
+function merken(faelle, gutschriften, quelle){
+  const s = lesen(), neu = faelle.filter(f => !hat(f));
+  s.faelle = s.faelle.concat(faelle.filter(f => !s.faelle.includes(f))); if (gutschriften != null) s.gutschriften = Math.max(s.gutschriften || 0, gutschriften);
+  if (quelle === 'play') s.play = [...new Set((s.play || []).concat(faelle))];
+  if (quelle === 'web' && s.play) s.play = s.play.filter(f => !faelle.includes(f));
+  if (!schreiben(s)){ faelle.forEach(f => fluechtig.add(f)); ungespeichert = true; if (faelle.length) hinweis(T[sprache()].voll, 9000); }
   if (neu.length) hoerer.forEach(fn => { try { fn(neu); } catch (e) {} });
   return neu;
 }
 const hoerer = [];
-function hat(fall){ return lesen().faelle.includes(fall); }
+function hat(fall){ return fluechtig.has(fall) || lesen().faelle.includes(fall); }
+function alle(){ return [...new Set(lesen().faelle.concat([...fluechtig]))]; }
 function spieler(){
   let id = ''; try { id = localStorage.getItem('tf_spieler') || ''; } catch (e) {}
   if (!/^[a-z0-9]{12,32}$/.test(id)){ id = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 16); try { localStorage.setItem('tf_spieler', id); } catch (e) {} }
@@ -60,12 +82,19 @@ const sprache = l => (l || document.documentElement.lang || 'de').slice(0, 2) ==
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 // ---------- Google Play (nur in der Store-App) ----------
-let dienst = null, dienstVersucht = false;
+// Store-App erkennen: Die Hülle startet mit ?quelle=twa; beim allerersten Aufruf nennt der Browser zudem die App als Herkunft.
+// Das Merkmal wird gemerkt, damit bei gestörtem Google-Play-Dienst nie die Browser-Kasse erscheint.
+function storeApp(){
+  let m = false; try { m = localStorage.getItem('tf_twa') === '1'; } catch (e) {}
+  if (!m && (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || ''))){ m = true; try { localStorage.setItem('tf_twa', '1'); } catch (e) {} }
+  return m;
+}
+const STORE = storeApp();
+let dienst = null;
 async function play(){
-  if (dienstVersucht) return dienst;
-  dienstVersucht = true;
+  if (dienst) return dienst;
   try { if ('getDigitalGoodsService' in window) dienst = await window.getDigitalGoodsService(PLAY); } catch (e) { dienst = null; }
-  return dienst;
+  return dienst;   // ein Fehlversuch wird nicht gemerkt: der nächste Aufruf versucht es erneut
 }
 async function playPreise(){
   const d = await play(); if (!d) return null;
@@ -76,8 +105,8 @@ async function playPreise(){
 async function playPruefen(sku, token){
   const r = await fetch(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler()})});
   const d = await r.json().catch(() => ({}));
-  if (!r.ok || !d.ok) throw new Error(d.grund || 'play');
-  merken(d.faelle || PRODUKTE[sku].faelle);
+  if (!r.ok || !d.ok){ const f = new Error(d.grund || 'play'); f.endgueltig = r.status === 402 || r.status === 404; throw f; }
+  merken(d.faelle || PRODUKTE[sku].faelle, null, 'play');
   return d;
 }
 async function playKaufen(sku){
@@ -86,10 +115,20 @@ async function playKaufen(sku){
   try { await playPruefen(sku, res.details.purchaseToken); await res.complete('success'); }
   catch (e) { await res.complete('fail'); throw e; }
 }
+// Die Kaufliste von Google Play ist die Wahrheit: Erstattete Käufe fehlen dort.
+// Fälle, die nur aus einem Play-Kauf stammen und dort nicht mehr stehen, werden wieder gesperrt.
+// Das geschieht nur, wenn die Liste vollständig und ohne Netzfehler geprüft wurde. Der Spielstand bleibt.
 async function playWiederherstellen(){
   const d = await play(); if (!d) return 0;
-  const liste = await d.listPurchases(); let n = 0;
-  for (const p of liste){ try { await playPruefen(p.itemId, p.purchaseToken); n++; } catch (e) {} }
+  const liste = await d.listPurchases(); let n = 0, sicher = true; const da = new Set();
+  for (const p of liste){
+    try { const e = await playPruefen(p.itemId, p.purchaseToken); (e.faelle || []).forEach(f => da.add(f)); n++; }
+    catch (e) { if (!e.endgueltig) sicher = false; }
+  }
+  if (sicher){
+    const s = lesen(), weg = (s.play || []).filter(f => !da.has(f));
+    if (weg.length){ s.faelle = s.faelle.filter(f => !weg.includes(f)); s.play = (s.play || []).filter(f => !weg.includes(f)); schreiben(s); }
+  }
   return n;
 }
 // Beim Start in der App still nachholen: ein bezahlter, aber noch nicht geprüfter Kauf (Netzfehler)
@@ -105,23 +144,54 @@ function webKaufen(produkt, lang){
   if (p.fall) u.searchParams.set('fall', p.fall);
   location.href = u.toString();
 }
-async function webRueckkehr(){
-  const m = location.search.match(/[?&]kauf=(cs_(?:test|live)_[A-Za-z0-9]+)/);
-  if (!m) return;
-  try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])kauf=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
-  try {
-    const r = await fetch(KASSE + '/pruefen?sitzung=' + m[1]); const d = await r.json();
-    if (d.ok){ merken(d.faelle || [], d.gutschriften); hinweis(T[sprache()].ok); }
-    else hinweis(T[sprache()].fehler);
-  } catch (e) { hinweis(T[sprache()].fehler); }
+// Offene Zahlungen: Die Sitzungsnummer bleibt im Gerät (tf_kauf_offen), bis die Kasse sie bestätigt hat.
+// So geht eine bezahlte Bestellung auch bei Netzabbruch auf dem Rückweg nicht verloren.
+function offene(){ try { const o = JSON.parse(localStorage.getItem('tf_kauf_offen') || '[]'); return Array.isArray(o) ? o.filter(x => x && /^cs_(test|live)_[A-Za-z0-9]+$/.test(x.id) && Date.now() - x.t < 14 * 864e5) : []; } catch (e) { return []; } }
+function offenSetzen(o){ try { if (o.length) localStorage.setItem('tf_kauf_offen', JSON.stringify(o)); else localStorage.removeItem('tf_kauf_offen'); } catch (e) {} }
+// → 'ok' | 'netz' (später erneut) | 'wartet' (noch nicht bezahlt) | 'klaerung' | 'nein'
+async function sitzungPruefen(id){
+  let r, d;
+  try { r = await fetch(KASSE + '/pruefen?sitzung=' + id); d = await r.json(); } catch (e) { return 'netz'; }
+  if (d && d.ok){ merken(d.faelle || [], d.gutschriften, 'web'); offenSetzen(offene().filter(x => x.id !== id)); return 'ok'; }
+  if (r.status === 409){ offenSetzen(offene().filter(x => x.id !== id)); try { localStorage.setItem('tf_kauf_klaerung', id); } catch (e) {} return 'klaerung'; }
+  if (r.status === 402) return 'wartet';
+  if (r.status >= 500) return 'netz';
+  offenSetzen(offene().filter(x => x.id !== id)); return 'nein';
+}
+let laeuft = null;
+function offenePruefen(){
+  if (laeuft) return laeuft;
+  laeuft = (async () => { let e = ''; for (const x of offene()){ const r = await sitzungPruefen(x.id); if (r === 'ok') e = 'ok'; else if (!e) e = r; } return e; })();
+  laeuft.then(() => { laeuft = null; }, () => { laeuft = null; });
+  return laeuft;
+}
+function zumZiel(){
   let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); } catch (e) {}
   if (/^\/kauf\/?$/.test(location.pathname) && /^\/[^/]/.test(ziel)) setTimeout(() => location.replace(ziel), 1400);
+}
+async function webRueckkehr(){
+  const m = location.search.match(/[?&]kauf=(cs_(?:test|live)_[A-Za-z0-9]+)/);
+  if (m){
+    const o = offene(); if (!o.some(x => x.id === m[1])) o.push({id: m[1], t: Date.now()}); offenSetzen(o);
+    // Die Nummer darf aus der sichtbaren Adresse verschwinden: Sie liegt jetzt im Gerät.
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])kauf=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+  }
+  if (!offene().length) return;
+  const L = T[sprache()];
+  for (let versuch = 0; versuch < 6; versuch++){
+    const e = await offenePruefen();
+    if (e === 'ok'){ if (!ungespeichert) hinweis(L.ok); zumZiel(); return; }
+    if (e === 'klaerung'){ let id = ''; try { id = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (x) {} hinweis(L.klaer.replace('{id}', id), 20000); return; }
+    if (e === 'nein' || e === ''){ if (m) hinweis(L.fehler); return; }
+    if (m && versuch === 0) hinweis(e === 'wartet' ? L.offen : L.netz, 7000);
+    await new Promise(r => setTimeout(r, 4000 + versuch * 3000));
+  }
 }
 async function webWiederherstellen(email){
   const r = await fetch(KASSE + '/wiederherstellen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email})});
   const d = await r.json().catch(() => ({}));
-  if (d.ok){ merken(d.faelle || [], d.gutschriften); return (d.faelle || []).length; }
-  if (d.grund === 'keine_kaeufe') return 0;
+  if (d.ok){ merken(d.faelle || [], d.gutschriften, 'web'); return d.faelle || []; }
+  if (d.grund === 'keine_kaeufe') return [];
   throw new Error(d.grund || 'fehler');
 }
 
@@ -151,53 +221,80 @@ function stil(){
 .tfk .tfkw input{flex:1 1 200px;min-width:0;padding:12px;border-radius:8px;border:1px solid rgba(238,228,210,.3);background:#0b0908;color:#efe6d4;font:inherit}
 .tfk .tfkw button{padding:12px 16px;border-radius:8px;border:1px solid rgba(201,162,92,.65);background:none;color:#efe6d4}
 .tfk .tfkm{min-height:1.4em;font-size:14px;color:#e8c27a;margin-top:8px}
-.tfkh{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;background:#14100d;color:#efe6d4;border:1px solid rgba(201,162,92,.6);border-radius:30px;padding:12px 20px;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+.tfkh{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;background:#14100d;color:#efe6d4;border:1px solid rgba(201,162,92,.6);border-radius:22px;padding:12px 20px;width:max-content;line-height:1.45;overflow-wrap:break-word;hyphens:none;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
 @keyframes tfkIn{from{opacity:0}}`;
   document.head.appendChild(s);
 }
-function hinweis(text){
-  const go = () => { stil(); const h = document.createElement('div'); h.className = 'tfkh'; h.textContent = text; document.body.appendChild(h); setTimeout(() => h.remove(), 4200); };
+function hinweis(text, dauer){
+  const go = () => { stil(); document.querySelectorAll('.tfkh').forEach(x => x.remove()); const h = document.createElement('div'); h.className = 'tfkh'; h.setAttribute('role', 'status'); h.textContent = text; document.body.appendChild(h); setTimeout(() => h.remove(), dauer || 4200); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 }
 
+const fallName = (L, f) => L.fallN.replace('{n}', f.replace('fall', ''));
+const liste = (L, fs) => fs.map(f => fallName(L, f)).join(L.und);
 async function schranke(o){
   o = o || {};
   const fall = o.fall || 'fall1', L = T[sprache(o.lang)], en = sprache(o.lang) === 'en';
   if (hat(fall)){ if (o.onFrei) o.onFrei(); return; }
+  // Eine bezahlte, noch ungeprüfte Bestellung zuerst prüfen: kein zweiter Kauf.
+  if (offene().length){ await offenePruefen(); if (hat(fall)){ if (o.onFrei) o.onFrei(); return; } }
   stil();
-  const eigen = FUER[fall], alleDa = ['fall1', 'fall2', 'fall3'].every(hat);
+  const eigen = FUER[fall], besitz = ['fall1', 'fall2', 'fall3'].filter(hat).length;
   const imApp = !!(await play());
+  const playWeg = STORE && !imApp;   // Store-App, aber Google Play antwortet nicht: nie die Browser-Kasse zeigen
   const pr = (imApp && await playPreise()) || {};
   const preis = k => pr[k] || (en ? PRODUKTE[k].preisEn : PRODUKTE[k].preis);
+  // Das Dreierpaket lohnt sich nur, solange noch kein Fall gekauft ist (danach sind die Einzelkäufe günstiger).
+  const paket = besitz === 0;
+  const wartet = !imApp && !playWeg && offene().length > 0;
   const w = document.createElement('div'); w.className = 'tfk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
   w.innerHTML = `<div class="tfkb"><h2>${esc(o.titel || L.titel)}</h2>${o.text ? `<p class="tfkt">${esc(o.text)}</p>` : ''}
-    <button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}</span><b>${esc(preis(eigen))}</b></button>
-    ${alleDa ? '' : `<button class="tfkk zwei" data-p="paket3"><span>${esc(L.alle)}<small>${esc(L.alleKl)}</small></span><b>${esc(preis('paket3'))}</b></button>`}
-    <p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.</p>
-    <div class="tfkl"><button type="button" class="wd">${esc(L.wieder)}</button><button type="button" class="sp">${esc(L.spaeter)}</button></div>
+    ${playWeg ? `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`
+    : wartet ? `<p class="tfkt">${esc(L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`
+    : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}</span><b>${esc(preis(eigen))}</b></button>
+    ${paket ? `<button class="tfkk zwei" data-p="paket3"><span>${esc(L.alle)}<small>${esc(L.alleKl)}</small></span><b>${esc(preis('paket3'))}</b></button>` : ''}
+    <p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.</p>`}
+    <div class="tfkl">${playWeg ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>
     <div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
     <p class="tfkm" aria-live="polite"></p></div>`;
   document.body.appendChild(w);
   const msg = w.querySelector('.tfkm'), zu = () => w.remove();
-  const fertig = () => { if (hat(fall)){ msg.textContent = L.ok; setTimeout(() => { zu(); if (o.onFrei) o.onFrei(); }, 900); return true; } return false; };
-  w.querySelectorAll('.tfkk').forEach(b => b.addEventListener('click', async () => {
+  const fertig = () => { if (hat(fall)){ msg.textContent = ungespeichert ? L.voll : L.ok; setTimeout(() => { zu(); if (o.onFrei) o.onFrei(); }, ungespeichert ? 5000 : 900); return true; } return false; };
+  const neuAuf = () => { zu(); schranke(o); };
+  w.querySelectorAll('.tfkk[data-p]').forEach(b => b.addEventListener('click', async () => {
     const p = b.dataset.p; msg.textContent = L.warte;
     if (imApp){ try { await playKaufen(p); fertig(); } catch (e) { msg.textContent = e && e.name === 'AbortError' ? '' : e && e.message === 'ausstehend' ? L.offen : L.fehler; } }
     else webKaufen(p, en ? 'en' : 'de');
   }));
+  const nm = w.querySelector('.nm'); if (nm) nm.addEventListener('click', async () => { msg.textContent = L.warte; if (await play()) neuAuf(); else msg.textContent = L.playWeg; });
+  const zp = w.querySelector('.zp'); if (zp) zp.addEventListener('click', async () => {
+    msg.textContent = L.warte; const e = await offenePruefen();
+    if (fertig()) return;
+    if (e === 'klaerung'){ let id = ''; try { id = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (x) {} msg.textContent = L.klaer.replace('{id}', id); return; }
+    if (!offene().length) return neuAuf();
+    msg.textContent = e === 'wartet' ? L.offen : L.netz;
+  });
   w.querySelector('.sp').addEventListener('click', () => { zu(); if (o.onSpaeter) o.onSpaeter(); });
-  w.querySelector('.wd').addEventListener('click', async () => {
-    if (imApp){ msg.textContent = L.warte; try { await playWiederherstellen(); if (!fertig()) msg.textContent = L.keine; } catch (e) { msg.textContent = L.fehler; } return; }
+  const wd = w.querySelector('.wd'); if (wd) wd.addEventListener('click', async () => {
+    if (imApp){ msg.textContent = L.warte; try { await playWiederherstellen(); if (!fertig()) msg.textContent = L.whKein.replace('{f}', fallName(L, fall)); } catch (e) { msg.textContent = L.fehler; } return; }
     w.querySelector('.tfkw').classList.add('on'); w.querySelector('.tfkw input').focus();
   });
   w.querySelector('.tfkw button').addEventListener('click', async () => {
     const m = w.querySelector('.tfkw input').value.trim(); if (!m) return;
     msg.textContent = L.warte;
-    try { const n = await webWiederherstellen(m); if (!fertig()) msg.textContent = n ? L.schon : L.keine; } catch (e) { msg.textContent = L.fehler; }
+    try {
+      const da = await webWiederherstellen(m);
+      if (fertig()) return;
+      // Ehrlich sagen, was gefunden wurde: andere Fälle ja, der gewünschte nicht.
+      msg.textContent = da.length ? L.wh.replace('{f}', liste(L, da.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
+    } catch (e) { msg.textContent = L.fehler; }
   });
 }
 
-window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: () => lesen().faelle.slice(), imApp: async () => !!(await play()), produkte: PRODUKTE};
+// Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
+try { const z = /^\/fall([23])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
+window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE};
 webRueckkehr();
 playStill();
+addEventListener('online', () => { if (offene().length) webRueckkehr(); });
 })();

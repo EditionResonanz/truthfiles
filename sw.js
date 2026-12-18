@@ -2,7 +2,7 @@
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
    Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-29';
+const V = 'tf-30';
 const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}));
@@ -16,8 +16,9 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (/\.mp3$/i.test(u.pathname) || r.headers.has('range')) return;
   if (r.mode === 'navigate' || /\.html?$/.test(u.pathname) || u.pathname.endsWith('/')){
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); return res; })
-      .catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('/spiel.html'))));
+    // Ohne Netz nur genau die angefragte Seite aus dem Speicher geben, nie eine andere Akte.
+    e.respondWith(fetch(r).then(res => { if (res.ok){ const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; })
+      .catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || offline())));
     return;
   }
   if (/\.(webp|png|jpe?g|svg|woff2|css|js|json|webmanifest)$/i.test(u.pathname)){
@@ -27,3 +28,12 @@ self.addEventListener('fetch', e => {
     })));
   }
 });
+
+// Hinweis ohne Netz: erklärt, was los ist, und lädt auf Wunsch dieselbe Adresse neu.
+function offline(){
+  const en = !/^de/i.test((self.navigator && self.navigator.language) || 'de');
+  const t = en ? ['No connection', 'This page is not stored on your device yet. As soon as you are online again, it will open here.', 'Try again']
+    : ['Keine Verbindung', 'Diese Seite ist auf deinem Gerät noch nicht gespeichert. Sobald du wieder online bist, öffnet sie sich hier.', 'Erneut versuchen'];
+  return new Response(`<!DOCTYPE html><html lang="${en ? 'en' : 'de'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Truth Files</title><meta name="theme-color" content="#0b0908"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0908;color:#efe6d4;font:17px/1.55 Georgia,serif;text-align:center}main{max-width:26em;padding:28px}h1{font-size:28px;margin:0 0 12px}p{color:#d9ccb6;margin:0 0 22px}a{display:inline-block;background:#b01f1f;color:#fff;text-decoration:none;font:700 16px system-ui,sans-serif;padding:14px 22px;border-radius:10px}</style></head><body><main><h1>${t[0]}</h1><p>${t[1]}</p><a href="">${t[2]}</a></main></body></html>`,
+    {status: 503, headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
+}
