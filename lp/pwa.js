@@ -1,9 +1,8 @@
-/* Truth Files · als App installieren (v2, 16.12.2026)
-   Der Knopf .inst ist immer sichtbar (außer in der installierten App) und tut immer etwas:
-   Bietet der Browser die Installation an (beforeinstallprompt), öffnet er dessen Fenster.
-   Sonst zeigt er eine kurze Anleitung für genau dieses Gerät.
-   Texte je Knopf über data-ios, data-android, data-inapp, data-desktop, data-mac, data-ok
-   (sonst Deutsch oder Englisch nach <html lang>). */
+/* Truth Files · als App installieren (v3, 18.12.2026)
+   Der Knopf .inst ist immer sichtbar (außer in der installierten App). Er öffnet ein Blatt mit den vier Wegen:
+   Android über Google Play, Android direkt aus Chrome, Rechner (Chrome/Edge), iPhone/iPad über Safari.
+   Der Weg für genau dieses Gerät steht oben; bietet der Browser die Installation an, gibt es dort „Jetzt installieren“.
+   Zu jedem Weg steht, wie man dort bezahlt (Website und direkt installierte App: Stripe; Play-Store-App: Google Play). */
 (() => {
 'use strict';
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
@@ -15,53 +14,94 @@ const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' &
 const android = /android/i.test(ua);
 const inapp = /; wv\)|FBAN|FBAV|Instagram|Line\/|WhatsApp|GSA\//i.test(ua);
 const mac = !ios && /Macintosh/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|Edg\//i.test(ua);
-const en = (document.documentElement.lang || '').toLowerCase().startsWith('en');
-const T = en ? {
-  ios: 'Tap “Share” at the bottom of Safari (the square with the arrow), then “Add to Home Screen”.',
-  android: 'In Chrome, tap ⋮ at the top right, then “Install app” or “Add to Home screen”. If Truth Files is already installed, you will find it on your home screen.',
-  inapp: 'This browser cannot install apps. Open truthfiles.app in Chrome or Safari and tap the install button there.',
-  desktop: 'In Chrome or Edge, click the install icon at the right end of the address bar, or open the ⋮ menu and choose “Install Truth Files”. If it is already installed, open it from your start menu or desktop.',
-  mac: 'In Safari, choose File and then “Add to Dock”. In Chrome, click the install icon at the right end of the address bar.',
-  ok: 'OK'
-} : {
-  ios: 'Tippe in Safari unten auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.',
-  android: 'Tippe in Chrome oben rechts auf ⋮ und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“. Ist Truth Files schon installiert, findest du es auf dem Startbildschirm.',
-  inapp: 'Dieser Browser kann keine Apps installieren. Öffne truthfiles.app in Chrome oder Safari und tippe dort auf „Als App installieren“.',
-  desktop: 'Klicke in Chrome oder Edge rechts in der Adresszeile auf das Installieren-Symbol oder im Menü ⋮ auf „Truth Files installieren“. Ist es schon installiert, öffnest du es über das Startmenü oder den Desktop.',
-  mac: 'In Safari: Menü „Ablage“ und dann „Zum Dock hinzufügen“. In Chrome: Installieren-Symbol rechts in der Adresszeile.',
-  ok: 'OK'
+// Sobald die App im Play Store öffentlich ist: Adresse eintragen, dann wird der Eintrag zum Link.
+const PLAY_URL = '';
+const TEXT = {
+  de: {
+    h: 'Truth Files als App', lead: 'Gleiche Fälle, gleicher Spielstand je Gerät. Such dir den Weg für dein Gerät aus.', dein: 'Dein Gerät', jetzt: 'Jetzt installieren', zu: 'Schließen', bald: 'Erscheint in Kürze', zumStore: 'Im Play Store öffnen',
+    inapp: 'Dieser Browser kann keine Apps installieren. Öffne truthfiles.app in Chrome (Android, Rechner) oder Safari (iPhone, iPad).',
+    wege: {
+      play: ['Android: über Google Play', 'Im Play Store nach „Truth Files“ suchen und installieren.', 'Bezahlen über Google Play: alle Zahlarten deines Google-Kontos, zum Beispiel PayPal, Karte oder Guthaben.'],
+      android: ['Android: direkt aus Chrome', 'In Chrome oben rechts auf ⋮ tippen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'Bezahlen wie auf der Website: Karte, Google Pay oder Apple Pay.'],
+      desktop: ['Rechner: Chrome oder Edge', 'Rechts in der Adresszeile auf das Installieren-Symbol klicken oder im Menü ⋮ „Truth Files installieren“ wählen.', 'Bezahlen wie auf der Website: Karte, Google Pay oder Apple Pay.'],
+      mac: ['Mac: Safari oder Chrome', 'In Safari: Menü „Ablage“, dann „Zum Dock hinzufügen“. In Chrome: Installieren-Symbol rechts in der Adresszeile.', 'Bezahlen wie auf der Website: Karte, Apple Pay oder Google Pay.'],
+      ios: ['iPhone und iPad: über Safari', 'truthfiles.app in Safari öffnen, unten auf „Teilen“ (Quadrat mit Pfeil) tippen, dann „Zum Home-Bildschirm“. Im App Store gibt es Truth Files noch nicht.', 'Bezahlen mit Apple Pay oder Karte.'],
+    },
+    fuss: 'Auf der Website läuft die Zahlung über Stripe: Kredit- und Debitkarte, Apple Pay, Google Pay. PayPal gibt es nur in der App aus dem Google Play Store. Ein Kauf gilt auf dem Weg, auf dem du ihn gemacht hast.',
+  },
+  en: {
+    h: 'Truth Files as an app', lead: 'Same cases, same progress per device. Pick the way that fits your device.', dein: 'Your device', jetzt: 'Install now', zu: 'Close', bald: 'Coming soon', zumStore: 'Open in the Play Store',
+    inapp: 'This browser cannot install apps. Open truthfiles.app in Chrome (Android, computer) or Safari (iPhone, iPad).',
+    wege: {
+      play: ['Android: through Google Play', 'Search the Play Store for “Truth Files” and install it.', 'Pay through Google Play: every payment method of your Google account, for example PayPal, card or credit.'],
+      android: ['Android: straight from Chrome', 'In Chrome, tap ⋮ at the top right, then “Install app” or “Add to Home screen”.', 'Pay as on the website: card, Google Pay or Apple Pay.'],
+      desktop: ['Computer: Chrome or Edge', 'Click the install icon at the right end of the address bar, or open the ⋮ menu and choose “Install Truth Files”.', 'Pay as on the website: card, Google Pay or Apple Pay.'],
+      mac: ['Mac: Safari or Chrome', 'In Safari, choose File, then “Add to Dock”. In Chrome, click the install icon at the right end of the address bar.', 'Pay as on the website: card, Apple Pay or Google Pay.'],
+      ios: ['iPhone and iPad: through Safari', 'Open truthfiles.app in Safari, tap “Share” at the bottom (the square with the arrow), then “Add to Home Screen”. Truth Files is not in the App Store yet.', 'Pay with Apple Pay or card.'],
+    },
+    fuss: 'On the website, payment runs through Stripe: credit and debit card, Apple Pay, Google Pay. PayPal is only available in the app from the Google Play Store. A purchase counts on the route you bought it on.',
+  },
 };
 let ev = null;
 const show = on => btns.forEach(b => { b.hidden = !on; });
 if (standalone) { show(false); return; }
 show(true);
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; });
-addEventListener('appinstalled', () => { ev = null; show(false); });
-const kind = () => ios ? 'ios' : inapp ? 'inapp' : android ? 'android' : mac ? 'mac' : 'desktop';
-function hint(b) {
-  const k = kind();
-  const old = document.querySelector('.insthint');
-  if (old) old.remove();
-  const box = document.createElement('div');
-  box.className = 'insthint'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite');
-  box.innerHTML = '<p></p><button type="button"></button>';
-  box.querySelector('p').textContent = (b.dataset[k] || T[k]);
-  const ok = box.querySelector('button');
-  ok.textContent = b.dataset.ok || T.ok;
-  ok.addEventListener('click', () => box.remove());
-  document.body.appendChild(box);
-  try { ok.focus({ preventScroll: true }); } catch (e) {}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; const j = document.querySelector('.tfi .tfij'); if (j) j.hidden = false; });
+addEventListener('appinstalled', () => { ev = null; show(false); const o = document.querySelector('.tfi'); if (o) o.remove(); });
+const kind = () => ios ? 'ios' : android ? 'android' : mac ? 'mac' : 'desktop';
+let css = false;
+function stil(){
+  if (css) return; css = true;
+  const s = document.createElement('style');
+  s.textContent = `.tfi{position:fixed;inset:0;z-index:9998;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.74);font-family:Inter,system-ui,sans-serif;color:#efe6d4}
+.tfi *{box-sizing:border-box}
+.tfi .tfib{width:min(560px,100%);max-height:100%;overflow:auto;background:#14100d;border-top:3px solid #c9a25c;border-radius:16px 16px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.tfi{align-items:center}.tfi .tfib{border-radius:14px;border:1px solid rgba(201,162,92,.35);border-top:3px solid #c9a25c;max-height:92vh}}
+.tfi h2{font:900 clamp(23px,6vw,28px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px;color:#efe6d4;overflow-wrap:break-word;hyphens:none}
+.tfi p{margin:0;overflow-wrap:break-word;hyphens:none}
+.tfi .tfil{color:#d9ccb6;font-size:15px;line-height:1.5;margin-bottom:16px}
+.tfi .tfiw{border:1px solid rgba(238,228,210,.18);border-radius:10px;padding:13px 14px;margin-bottom:10px}
+.tfi .tfiw.mein{border-color:#c9a25c;background:rgba(201,162,92,.08)}
+.tfi .tfiw b{display:block;font-size:16px;line-height:1.3;color:#efe6d4}
+.tfi .tfid{display:inline-block;font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1a120b;background:#c9a25c;padding:3px 8px;border-radius:3px;margin-bottom:7px}
+.tfi .tfiw .wie{font-size:14.5px;line-height:1.5;color:#d9ccb6;margin-top:5px}
+.tfi .tfiw .zahl{font-size:13.5px;line-height:1.45;color:#e8c27a;margin-top:6px}
+.tfi .tfiw .bald{font-size:12.5px;color:#a99b86;margin-top:6px}
+.tfi .tfiw a{display:inline-block;margin-top:8px;color:#e8c27a;font-weight:700;font-size:14.5px}
+.tfi .tfij,.tfi .tfiz{font:700 15px Inter,system-ui,sans-serif;border-radius:9px;padding:12px 18px;cursor:pointer}
+.tfi .tfij{display:block;width:100%;margin-top:11px;background:#b01f1f;color:#fff;border:0}
+.tfi .tfij[hidden]{display:none}
+.tfi .tfif{font-size:13px;line-height:1.5;color:#a99b86;margin:14px 0 14px}
+.tfi .tfiz{background:none;border:1px solid rgba(201,162,92,.65);color:#efe6d4}`;
+  document.head.appendChild(s);
 }
-btns.forEach(b => b.addEventListener('click', async () => {
-  if (ev) {
-    const e = ev; ev = null;
-    try {
-      await e.prompt();
-      const r = await e.userChoice;
-      if (r && r.outcome === 'accepted') show(false);
-    } catch (err) { hint(b); }
-    return;
-  }
-  hint(b);
-}));
+const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function blatt(){
+  stil();
+  const alt = document.querySelector('.tfi'); if (alt) alt.remove();
+  const L = TEXT[(document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'de'];
+  const k = kind();
+  // Der Weg für dieses Gerät zuerst; auf Android zusätzlich Google Play, auf dem Mac statt „Rechner“ der Mac-Text.
+  const alle = ['play', 'android', mac ? 'mac' : 'desktop', 'ios'];
+  const folge = [k].concat(alle.filter(x => x !== k));
+  const w = document.createElement('div'); w.className = 'tfi'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', L.h);
+  w.innerHTML = `<div class="tfib"><h2>${esc(L.h)}</h2><p class="tfil">${esc(inapp ? L.inapp : L.lead)}</p>` + folge.map(x => {
+    const t = L.wege[x], mein = x === k && !inapp;
+    return `<div class="tfiw${mein ? ' mein' : ''}">${mein ? `<span class="tfid">${esc(L.dein)}</span>` : ''}<b>${esc(t[0])}</b><p class="wie">${esc(t[1])}</p><p class="zahl">${esc(t[2])}</p>` +
+      (x === 'play' ? (PLAY_URL ? `<a href="${PLAY_URL}" rel="noopener">${esc(L.zumStore)} →</a>` : `<p class="bald">${esc(L.bald)}</p>`) : '') +
+      (mein && (x === 'android' || x === 'desktop' || x === 'mac') ? `<button type="button" class="tfij"${ev ? '' : ' hidden'}>${esc(L.jetzt)}</button>` : '') + `</div>`;
+  }).join('') + `<p class="tfif">${esc(L.fuss)}</p><button type="button" class="tfiz">${esc(L.zu)}</button></div>`;
+  document.body.appendChild(w);
+  const zu = () => w.remove();
+  w.querySelector('.tfiz').addEventListener('click', zu);
+  w.addEventListener('click', e => { if (e.target === w) zu(); });
+  const j = w.querySelector('.tfij');
+  if (j) j.addEventListener('click', async () => {
+    if (!ev) return; const e = ev; ev = null;
+    try { await e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted'){ show(false); zu(); } else j.hidden = true; } catch (err) { j.hidden = true; }
+  });
+  try { w.querySelector('.tfiz').focus({ preventScroll: true }); } catch (e) {}
+}
+btns.forEach(b => b.addEventListener('click', blatt));
+window.tfInstall = blatt;
 })();
