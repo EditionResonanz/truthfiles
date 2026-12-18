@@ -346,5 +346,11 @@
   "more_kicker": "More files",
   "f2_h": "The Singer of Islington",
   "f3_h": "The Kenwood Ransom",
-  "buy_btn": "Unlock the full case"
+  "buy_btn": "Unlock the full case",
+  "akten_h": "Another file",
+  "akten_p": "The first act is free here too. You will find The Bridegroom of Silberberg in the archive later.",
+  "akten_tip": "Our suggestion for you",
+  "akten_other": "Choose another file",
+  "akten_start": "Open file",
+  "akten_cont": "Continue"
 }

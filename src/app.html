@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="{{R}}lp/site.css?v=19">
 <link rel="stylesheet" href="{{R}}lp/home.css?v=15">
 
-<link rel="stylesheet" href="{{R}}lp/app.css?v=4">
+<link rel="stylesheet" href="{{R}}lp/app.css?v=5">
 </head>
 <body class="home app" data-autoton>
 
@@ -78,9 +78,18 @@
       <small>{{verdict_who}} <button class="momplay" id="momPlay" type="button" aria-label="{{mother_play}}">▶ {{mother_play}}</button></small>
       <audio id="mom" src="{{R}}{{mother_audio}}" preload="auto"></audio>
       <div class="acts">
-        <a class="btn" href="{{R}}{{app_play}}" data-weiter>{{accept}}</a>
+        <a class="btn" id="vStart" href="{{R}}{{app_play}}" data-weiter>{{accept}}</a>
+        <a class="vwahl" id="vWahl" href="#akten">{{akten_other}}</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="akten" class="appakten" aria-labelledby="akh" hidden>
+  <h2 id="akh">{{akten_h}}</h2>
+  <p class="aklead">{{akten_p}}</p>
+  <div class="akliste" id="akliste">
+    {{AKTEN}}
   </div>
 </section>
 
@@ -93,6 +102,7 @@
 <script src="{{R}}lp/szene.js?v=5" defer></script>
 <script src="{{R}}lp/katze.js?v=5" defer></script>
 <script src="{{R}}lp/site.js?v=2" defer></script>
-<script src="{{R}}lp/app.js?v=3" defer data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-play="{{R}}{{app_play}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
+<script src="{{R}}lp/frei.js?v=2" defer></script>
+<script src="{{R}}lp/app.js?v=4" defer data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-play="{{R}}{{app_play}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 </body>
 </html>

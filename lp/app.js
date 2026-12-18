@@ -33,6 +33,37 @@ if (w){
 // Store-App merken (die Hülle startet mit ?quelle=twa), damit dort nie die Browser-Kasse erscheint.
 try { if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')) localStorage.setItem('tf_twa', '1'); } catch (e) {}
 document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = d.play; });
+
+// ---------- Welche Akte? Der Fall aus dem eigenen Land steht groß oben ----------
+// Erkennung ohne Standortabfrage: Zeitzone des Geräts, dann Region der Sprache, sonst die Sprache.
+// USA und Kanada → Chicago (Fall 3); Großbritannien, Irland, Australien, Neuseeland → London (Fall 2);
+// Deutschland, Österreich, Schweiz → Fall 1. Es bleibt eine Auswahl, weil die Erkennung danebenliegen kann.
+function heimat(){
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (/^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/.test(tz)) return ['fall1', 'DACH'];
+  if (/^Europe\/(London|Dublin|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz) || /^(Australia\/|Pacific\/Auckland)/.test(tz)) return ['fall2', 'GB'];
+  if (/^(America\/|US\/|Canada\/|Pacific\/Honolulu)/.test(tz)) return ['fall3', 'US'];
+  const ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (const x of ls){ const r = (String(x).split('-')[1] || '').toUpperCase();
+    if (/^(DE|AT|CH|LI)$/.test(r)) return ['fall1', 'DACH']; if (/^(GB|IE|AU|NZ)$/.test(r)) return ['fall2', 'GB']; if (/^(US|CA)$/.test(r)) return ['fall3', 'US']; }
+  return [lang === 'en' ? 'fall2' : 'fall1', 'Sprache ' + lang];
+}
+const zaehl = (a, n) => { try { if (window._paq) window._paq.push(['trackEvent', 'App-Eingang', a, n]); } catch (e) {} };
+const liste = document.getElementById('akliste'), wahl = document.getElementById('akten');
+if (liste && wahl){
+  const [vor, land] = heimat();
+  // Der Einstieg bleibt, wie er ist: Die Auswahl erscheint erst, wenn jemand an der Frage der Mutter
+  // „Andere Akte wählen“ antippt. Dort stehen die anderen Fälle, der aus dem eigenen Land groß oben.
+  const karten = [...liste.querySelectorAll('.akte')];
+  const k = karten.find(x => x.dataset.fall === vor && vor !== 'fall1');
+  if (k){ k.classList.add('gross'); liste.insertBefore(k, liste.firstChild); }
+  karten.forEach(x => x.addEventListener('click', () => zaehl('Akte gewählt', x.dataset.fall + ' · ' + (x === k ? 'Vorschlag' : 'andere') + ' · ' + land)));
+  const vw = document.getElementById('vWahl');
+  if (vw) vw.addEventListener('click', ev => { ev.preventDefault(); wahl.hidden = false; zaehl('Andere Akte wählen', land); wahl.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  const vs = document.getElementById('vStart'); if (vs) vs.addEventListener('click', () => zaehl('Akte gewählt', 'fall1 · angenommen · ' + land));
+  zaehl('Vorschlag gezeigt', vor + ' · ' + land);
+}
+
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
 })();

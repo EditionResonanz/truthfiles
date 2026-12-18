@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../lp/site.css?v=19">
 <link rel="stylesheet" href="../../lp/home.css?v=15">
 
-<link rel="stylesheet" href="../../lp/app.css?v=4">
+<link rel="stylesheet" href="../../lp/app.css?v=5">
 </head>
 <body class="home app" data-autoton>
 
@@ -80,9 +80,19 @@
       <small>Auguste Wendler, Mutter des Toten <button class="momplay" id="momPlay" type="button" aria-label="Anhören">▶ Anhören</button></small>
       <audio id="mom" src="../../lp/audio/de_mutter.mp3" preload="auto"></audio>
       <div class="acts">
-        <a class="btn" href="../../spiel.html?lang=de&amp;quelle=app" data-weiter>Ermittlung starten</a>
+        <a class="btn" id="vStart" href="../../spiel.html?lang=de&amp;quelle=app" data-weiter>Ermittlung starten</a>
+        <a class="vwahl" id="vWahl" href="#akten">Andere Akte wählen</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="akten" class="appakten" aria-labelledby="akh" hidden>
+  <h2 id="akh">Eine andere Akte</h2>
+  <p class="aklead">Auch hier ist der erste Akt gratis. Den Bräutigam von Silberberg findest du später im Archiv.</p>
+  <div class="akliste" id="akliste">
+    <a class="akte" href="../../fall2/?lang=de&quelle=app" data-fall="fall2"><span class="aktip">Unser Vorschlag für dich</span><img class="akimg" src="../../lp/covers/cover_london.webp" alt="" loading="lazy"><span class="aktx"><span class="akmeta">Fall 2 · London · 1910</span><b>Die Sängerin von Islington</b><span class="akp">Eine Sängerin verschwindet aus ihrem Haus in Islington. Fünf Monate lang fragt niemand nach. Dann landet die Akte bei dir.</span><span class="akfoot"><span class="aktag" data-owned="Freigeschaltet">Akt I gratis</span><span class="akgo" data-cont="Weiterspielen">Akte öffnen →</span></span></span></a>
+    <a class="akte" href="../../fall3/?lang=de&quelle=app" data-fall="fall3"><span class="aktip">Unser Vorschlag für dich</span><img class="akimg" src="../../lp/covers/cover_chicago.webp" alt="" loading="lazy"><span class="aktx"><span class="akmeta">Fall 3 · Chicago · 1924</span><b>Das Lösegeld von Kenwood</b><span class="akp">Ein Vierzehnjähriger verschwindet auf dem Heimweg. Dann kommt eine Lösegeldforderung, und jede Stunde zählt.</span><span class="akfoot"><span class="aktag" data-owned="Freigeschaltet">Akt I gratis</span><span class="akgo" data-cont="Weiterspielen">Akte öffnen →</span></span></span></a>
   </div>
 </section>
 
@@ -95,6 +105,7 @@
 <script src="../../lp/szene.js?v=5" defer></script>
 <script src="../../lp/katze.js?v=5" defer></script>
 <script src="../../lp/site.js?v=2" defer></script>
-<script src="../../lp/app.js?v=3" defer data-f2="Die Sängerin von Islington" data-f3="Das Lösegeld von Kenwood" data-play="../../spiel.html?lang=de&amp;quelle=app" data-cont="Weiterspielen:" data-case="Der Bräutigam von Silberberg" data-akt="Akt" data-arch="Zum Archiv" data-btn="Weiterspielen"></script>
+<script src="../../lp/frei.js?v=2" defer></script>
+<script src="../../lp/app.js?v=4" defer data-f2="Die Sängerin von Islington" data-f3="Das Lösegeld von Kenwood" data-play="../../spiel.html?lang=de&amp;quelle=app" data-cont="Weiterspielen:" data-case="Der Bräutigam von Silberberg" data-akt="Akt" data-arch="Zum Archiv" data-btn="Weiterspielen"></script>
 </body>
 </html>

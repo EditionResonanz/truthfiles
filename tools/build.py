@@ -161,12 +161,26 @@ def case(l):
     out = fill(TPL['case'], l, b)
     return out.replace('<script src="../../lp/lang.js">', alt_json(l, rel) + '\n<script src="../../lp/lang.js">')
 
+def akten(l, R):
+    """Auswahl im App-Eingang: alle spielbaren Fälle; lp/app.js stellt den Fall aus dem eigenen Land groß nach oben."""
+    t = T[l]
+    karten = []  # Fall 1 ist der Tatort des Eingangs selbst (Hauptknopf); hier stehen die anderen Akten
+    for i, n in enumerate(sorted(MORE)):
+        c, u = MORE[n]; m = t['more_cases'][i]
+        karten.append((f'fall{n}', n, c, f'{u}?lang={l}&quelle=app', m['ort'], m['h'], m['p'], ''))
+    return '\n    '.join(
+        f'<a class="akte" href="{R}{u}" data-fall="{f}"><span class="aktip">{e(t["akten_tip"])}</span><img class="akimg{hoch}" src="{R}{c}.webp" alt="" loading="lazy">'
+        f'<span class="aktx"><span class="akmeta">{e(t["case_no"].replace("{n}", str(n)))} · {e(ort)}</span><b>{e(h)}</b><span class="akp">{e(p)}</span>'
+        f'<span class="akfoot"><span class="aktag" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span><span class="akgo" data-cont="{e(t["akten_cont"])}">{e(t["akten_start"])} →</span></span></span></a>'
+        for f, n, c, u, ort, h, p, hoch in karten)
+
 def app(l):
     t = T[l]; R = '../../'
     b = {'R': R, 'LANGS': langs_nav(l, 'langs', lambda x: f'../../{x}/app/'),
          'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
          'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
          'COUNT0': e(t['count'].replace('{n}', '0')),
+         'AKTEN': akten(l, R),
          'I18N': json.dumps({k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 

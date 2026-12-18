@@ -346,5 +346,11 @@
   "more_kicker": "Weitere Akten",
   "f2_h": "Die Sängerin von Islington",
   "f3_h": "Das Lösegeld von Kenwood",
-  "buy_btn": "Ganzen Fall freischalten"
+  "buy_btn": "Ganzen Fall freischalten",
+  "akten_h": "Eine andere Akte",
+  "akten_p": "Auch hier ist der erste Akt gratis. Den Bräutigam von Silberberg findest du später im Archiv.",
+  "akten_tip": "Unser Vorschlag für dich",
+  "akten_other": "Andere Akte wählen",
+  "akten_start": "Akte öffnen",
+  "akten_cont": "Weiterspielen"
 }
