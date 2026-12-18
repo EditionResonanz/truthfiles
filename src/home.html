@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
 <link rel="stylesheet" href="{{R}}lp/site.css?v=18">
-<link rel="stylesheet" href="{{R}}lp/home.css?v=14">
+<link rel="stylesheet" href="{{R}}lp/home.css?v=15">
 </head>
 <body class="home">
 
@@ -110,10 +110,10 @@
     <p class="kicker rv">{{cases_kicker}}</p>
     <h2 class="rv">{{cases_h}}</h2>
     <div class="cases">
-      <a class="case1 rv" href="{{case_url}}">
+      <a class="case1 rv" href="{{case_url}}" data-fall="fall1">
         <img src="{{R}}img/titel_paar_a.webp" alt="{{case_h}}" loading="lazy" width="900" height="1600">
         <div class="c1t">
-          <span class="stamp">{{stamp}}</span>
+          <span class="stamp" data-owned="{{owned}}">{{stamp}}</span>
           <p class="meta">{{CASE1_NO}} · {{case_meta}}</p>
           <h3>{{case_h}}</h3>
           <p>{{case_p}}</p>
@@ -121,6 +121,11 @@
           <span class="btn">{{open_case}}</span>
         </div>
       </a>
+      <div class="morecases">
+        {{MORE}}
+      </div>
+      <p class="pricesnote rv">{{prices_note}}</p>
+      <p class="kicker rv soonk">{{soon}}</p>
       <div class="soonlist">
         {{SOON}}
       </div>
@@ -185,6 +190,7 @@
 <script src="{{R}}lp/weiter.js?v=3" defer data-weiter data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 <script src="{{R}}lp/szene.js?v=5" defer></script>
 <script src="{{R}}lp/katze.js?v=5" defer></script>
-<script src="{{R}}lp/home.js"></script>
+<script src="{{R}}lp/home.js?v=2"></script>
+<script src="{{R}}lp/frei.js" defer></script>
 </body>
 </html>

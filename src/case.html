@@ -32,7 +32,7 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
-<link rel="stylesheet" href="{{R}}lp/site.css?v=18">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=19">
 </head>
 <body>
 
@@ -134,9 +134,9 @@
 <section id="case" class="band final">
   <div class="bg" style="background-image:url({{R}}lp/friedhof.webp)"></div>
   <div class="inner">
-    <div class="file rv">
+    <div class="file rv" data-fall="fall1">
       <div class="tab">{{file_tab}}</div>
-      <div class="stamp">{{stamp}}</div>
+      <div class="stamp" data-owned="{{owned}}">{{stamp}}</div>
       <p class="meta">{{case_meta}}</p>
       <h2>{{case_h}}</h2>
       <p>{{case_p}}</p>
@@ -145,7 +145,7 @@
       <p class="fine">{{case_fine}}</p>
     </div>
     <div class="soon rv">
-      <p class="kicker">{{soon}}</p>
+      <p class="kicker">{{more_kicker}}</p>
       <div class="covers">
         {{COVERS}}
       </div>
@@ -169,6 +169,7 @@
 <script src="{{R}}lp/pwa.js" defer></script>
 <script src="{{R}}lp/site.js?v=2"></script>
 <script src="{{R}}lp/post.js" defer></script>
+<script src="{{R}}lp/frei.js" defer></script>
 <script src="{{R}}lp/zaehl.js" defer></script>
 <script src="{{R}}lp/weiter.js?v=3" defer data-weiter data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 </body>

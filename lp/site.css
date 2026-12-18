@@ -295,3 +295,15 @@ body.hasweiter .top{top:calc(36px + env(safe-area-inset-top))}
 body.hasweiter #scene{margin-top:calc(36px + env(safe-area-inset-top));height:calc(100svh - 36px - env(safe-area-inset-top))}
 body.hasweiter .langbar{top:calc(max(16px,env(safe-area-inset-top)) + 94px)}
 @media (max-width:420px){.weiterbar{font-size:13px;gap:7px}}
+/* Weitere Akten auf der Fallseite: Fall 2 und 3 sind spielbar */
+.covers a.open{text-decoration:none;color:inherit}
+.covers a.open figure{width:clamp(130px,24vw,230px);aspect-ratio:4/3;border-color:rgba(201,162,92,.6)}
+.covers a.open img{filter:brightness(.55);transform:none}
+.covers a.open figcaption{place-items:end start;align-content:end;text-align:left;padding:10px;text-transform:none;letter-spacing:0;font:700 clamp(13px,1.6vw,17px)/1.15 var(--serif);color:#f1e7d3;gap:3px}
+.covers a.open figcaption b{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.covers a.open figcaption small{font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.covers a.open.frei figcaption small{color:#8fd19c}
+.covers{flex-wrap:wrap}
+.file .stamp{font-size:15px;white-space:nowrap}
+.file .meta{padding-right:150px}
+@media (max-width:520px){.file .stamp{font-size:12px;border-width:2px;top:14px;right:12px}.file .meta{padding-right:0;margin-top:26px}}

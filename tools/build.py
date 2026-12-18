@@ -37,6 +37,17 @@ HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, o) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
+# Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
+MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/')}
+def more(l, R, cls='case2 rv'):
+    t = T[l]; out = []
+    for i, n in enumerate(sorted(MORE)):
+        c, u = MORE[n]; m = t['more_cases'][i]
+        out.append(f'<a class="{cls}" href="{R}{u}?lang={l}" data-fall="fall{n}"><img src="{R}{c}.webp" alt="{e(m["h"])}" loading="lazy">'
+                   f'<div class="c2t"><span class="stamp" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span>'
+                   f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
+                   f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span></div></a>')
+    return '\n        '.join(out)
 def heim(l, n):
     land = next(x[3] for x in SOON_ALL if x[1] == n)
     return HEIM_TXT.get(l, {}).get(land, '') if land in HEIMAT.get(l, []) else ''
@@ -51,7 +62,10 @@ def game(l):
             'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12}, 'typicalAgeRange': '16-',
             'inLanguage': ['de', 'en'], 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
             'hasPart': {'@type': 'CreativeWork', '@id': case_url(l) + '#case', 'name': t['case_h'], 'url': case_url(l), 'description': t['case_p'], 'inLanguage': ['de', 'en'], 'timeRequired': 'PT2H'},
-            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'}}
+            'offers': [{'@type': 'Offer', 'name': t['buy_tag'], 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'},
+                       {'@type': 'Offer', 'name': t['case_h'], 'price': '2.99', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'},
+                       {'@type': 'Offer', 'name': t['more_cases'][0]['h'], 'price': '4.99', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/fall2/'},
+                       {'@type': 'Offer', 'name': t['more_cases'][1]['h'], 'price': '4.99', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/fall3/'}]}
 
 def jsonld_home(l):
     t = T[l]; url = home_url(l)
@@ -114,10 +128,11 @@ def home(l):
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
         'STACK': f'<figure class="s0"><img src="{R}img/titel_paar_a.webp" alt="" width="900" height="1600"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
-            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["soon_p"])}</span></figure>' for i, (c, n, o) in enumerate(soon(l))),
+            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["buy_tag"] if n in MORE else t["soon_p"])}</span></figure>' for i, (c, n, o) in enumerate(soon(l))),
         'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
-        'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l)),
+        'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l) if n not in MORE),
+        'MORE': more(l, R),
         'GRP': '\n      '.join(f'<div class="grp rv"><span class="grpn">{e(g["n"])}</span><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p></div>' for g in t['grp']),
         'GROUP_URL': GROUP_URL,
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
@@ -138,7 +153,7 @@ def case(l):
         'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
         'COUNT0': e(t['count'].replace('{n}', '0')),
         'STEPS': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
-        'COVERS': '\n        '.join(f'<figure><img src="{R}lp/covers/{c}.webp" alt="" loading="lazy"><figcaption>{e(t["locked"])}</figcaption></figure>' for c in [x[0].split('/')[-1] for x in soon(l)][:3]),
+        'COVERS': '\n        '.join(f'<a class="open" href="{R}{MORE[n][1]}?lang={l}" data-fall="fall{n}"><figure><img src="{R}{MORE[n][0]}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(t["more_cases"][i]["h"])}<small data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</small></figcaption></figure></a>' for i, n in enumerate(sorted(MORE))),
         'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{R}lp/{p["id"]}.webp" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="560" height="746"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
         'JSONLD': jsonld_case(l),
         'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/'),

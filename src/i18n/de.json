@@ -5,8 +5,8 @@
   "play_url": "spiel.html?lang=de",
   "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
-  "title": "Krimispiel online nach wahren Fällen – gratis | Truth Files",
-  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen, allein oder als Gruppe mit bis zu sechs Geräten. Sichere Spuren, verhöre Zeugen, überführe den Täter. Fall 1 gratis im Browser, ohne App und ohne Konto.",
+  "title": "Krimispiel online nach wahren Fällen – gratis anspielen | Truth Files",
+  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen, allein oder als Gruppe mit bis zu sechs Geräten. Sichere Spuren, verhöre Zeugen, überführe den Täter. Akt I jedes Falls gratis im Browser, ohne App und ohne Konto.",
   "og_title": "Truth Files – Der Bräutigam von Silberberg",
   "og_description": "Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?",
   "search": "Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.",
@@ -127,7 +127,7 @@
   "play": "Prolog anhören",
   "pause": "Pause",
   "file_tab": "Akte 1",
-  "stamp": "Gratis",
+  "stamp": "Akt I gratis",
   "case_meta": "Sachsen 1907 · 1,5 bis 2,5 Stunden · 1 bis 12 Personen · ab 16",
   "case_h": "Der Bräutigam von Silberberg",
   "case_p": "Ein Toter im Sessel, eine Braut ohne Tränen, ein ganzes Städtchen voller Geheimnisse. Und die Uhr läuft bis zur Beerdigung.",
@@ -162,7 +162,7 @@
     },
     {
       "q": "Ist das Detektivspiel kostenlos?",
-      "a": "Der erste Fall, „Der Bräutigam von Silberberg“, ist kostenlos. Du brauchst kein Konto, siehst keine Werbung und musst nichts herunterladen."
+      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, alle drei Fälle zusammen für 9,99 €. Es gibt kein Abo."
     },
     {
       "q": "Brauche ich eine App?",
@@ -190,18 +190,18 @@
   "gate_quiet": "ohne Ton ansehen",
   "snd_on": "Ton an",
   "snd_off": "Ton aus",
-  "play_free": "Gratis spielen",
+  "play_free": "Gratis anspielen",
   "case_slug": "der-braeutigam-von-silberberg",
   "case_title": "Der Bräutigam von Silberberg – Krimifall nach einer wahren Geschichte | Truth Files",
-  "case_description": "Sachsen 1907: Am Morgen seiner Hochzeit sitzt der Bräutigam tot in seinem Sessel. Ein Krimispiel nach einem wahren Fall. Spuren sichern, Zeugen verhören, Anklage erheben. Gratis im Browser.",
+  "case_description": "Sachsen 1907: Am Morgen seiner Hochzeit sitzt der Bräutigam tot in seinem Sessel. Ein Krimispiel nach einem wahren Fall. Spuren sichern, Zeugen verhören, Anklage erheben. Akt I gratis im Browser.",
   "all_cases": "Alle Fälle",
   "hero_kicker": "Krimispiel nach wahren Fällen",
   "hero_h": "Echte Kriminalfälle.<br><em>Du ermittelst.</em>",
   "hero_p": "Truth Files erzählt gelöste Kriminalfälle aus der Geschichte als Spiel. Du sicherst Spuren, verhörst Zeugen und Verdächtige und erhebst am Ende Anklage. Danach erfährst du, was damals wirklich geschah.",
-  "cta_play": "Ersten Fall gratis spielen",
+  "cta_play": "Ersten Fall gratis anspielen",
   "cta_how": "So funktioniert’s",
   "trust": [
-    "Fall 1 kostenlos",
+    "Akt I gratis",
     "Allein oder als Gruppe mit 2 bis 6 Geräten",
     "Ohne Konto, ohne Werbung",
     "Im Browser, am Handy und am Rechner",
@@ -324,7 +324,24 @@
   "app_open": "Akte öffnen",
   "app_case_no": "Fall 1 · Sachsen 1907",
   "app_p": "Am Morgen seiner Hochzeit sitzt der Bräutigam tot in seinem Sessel. Wer in diesem Haus sagt die Wahrheit?",
-  "app_meta": "Gratis · 1,5 bis 2,5 Stunden · mit Ton am schönsten",
+  "app_meta": "Akt I gratis · 1,5 bis 2,5 Stunden · mit Ton am schönsten",
   "app_site": "Zur Website",
-  "app_skip": "Überspringen"
+  "app_skip": "Überspringen",
+  "more_cases": [
+    {
+      "h": "Die Sängerin von Islington",
+      "ort": "London · 1910",
+      "p": "Eine Sängerin verschwindet aus ihrem Haus in Islington. Fünf Monate lang fragt niemand nach. Dann landet die Akte bei dir."
+    },
+    {
+      "h": "Das Lösegeld von Kenwood",
+      "ort": "Chicago · 1924",
+      "p": "Ein Vierzehnjähriger verschwindet auf dem Heimweg. Dann kommt eine Lösegeldforderung, und jede Stunde zählt."
+    }
+  ],
+  "buy_tag": "Akt I gratis",
+  "buy_line": "Ganzer Fall zum Freischalten",
+  "owned": "Freigeschaltet",
+  "prices_note": "Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, alle drei zusammen für 9,99 €. Einmalig, kein Abo.",
+  "more_kicker": "Weitere Akten"
 }

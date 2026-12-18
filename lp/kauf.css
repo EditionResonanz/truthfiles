@@ -1,0 +1,6 @@
+.kaufseite{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#0b0908;color:#efe6d4;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}
+.kaufseite .brand{font:italic 400 28px "Playfair Display",Georgia,serif;margin:0 0 26px}
+.kaufseite .brand b{font-style:normal;font-weight:900;color:#b01f1f}
+.kaufseite h1{font:900 clamp(24px,6vw,34px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 12px}
+.kaufseite p{color:#d9ccb6;line-height:1.55;margin:0 0 14px}
+.kaufseite a{color:#c9a25c}
