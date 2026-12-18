@@ -1554,7 +1554,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.28';
+const TFVER='8.29';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -1803,6 +1803,7 @@ const MED=[
 ];;LXC('MED',MED);
 const mdIcon=(m,on,cls)=>`<span class="md ${on?'':'off'} ${cls||''}">${on?`<svg viewBox="0 0 24 24">${IC[m.i]}</svg>`:'?'}</span>`;
 if(!S.pts&&(S.found.length>3||S.ded.length||S.lies.length))S.pts=Math.max(0,S.found.length-3)*10+S.ded.length*25+S.lies.length*30;
+if(S.gpend>0){S.pts=(S.pts||0)+S.gpend;S.gpend=0;if((S.best||0)<S.pts)S.best=S.pts;save()}else if(S.gpend)S.gpend=0;
 if(S.rk==null||S.rk<rankIdx())S.rk=rankIdx();
 if((S.best||0)<S.pts)S.best=S.pts;if(S.solved&&(S.solved.stars||0)>(S.bs||0))S.bs=S.solved.stars;
 for(const m of MED)if(!S.med.includes(m.id)&&m.c())S.med.push(m.id);
@@ -3046,8 +3047,8 @@ function finish(out,won){const quiz=['how','why','help'].filter(okA).length,miss
   if(S.auf)stars=Math.min(stars,4);
   const weak=out==='confess'&&chWeak();if(weak)stars=Math.min(stars,3);
   tfz('Fall beendet',LANG+' · '+out+' · '+stars,Math.round((S.rt||0)/60));
-  S.solved={out,acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss,SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():S.otx?0:null};setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);if(out==='confess')fundAdd('schluessel');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
-  setTimeout(()=>{if(!S.solved)return;gain(out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0);medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
+  S.solved={out,acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss,SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():S.otx?0:null};S.gpend=out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0;setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);if(out==='confess')fundAdd('schluessel');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
+  setTimeout(()=>{{const g=S.gpend||0;S.gpend=0;if(g)gain(g);else save()}if(!S.solved)return;medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
 
 /* =========== Fassung 8.25: Bestenliste (Bernds Karte 17.12.2026, „Etappe 1 und 2 vor dem Store-Start“) ===========
    Das Spiel schickt nach dem Ende die Spielschritte an den Gruppen-Server (/liste/fall1), der Sterne und Schlussbericht selbst nachrechnet.
