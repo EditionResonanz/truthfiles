@@ -1243,7 +1243,7 @@ const profNow=()=>({pn:S.pn||'',pg:S.pg||'',big:S.big?1:0,vo:S.vo!==false?1:0});
 const profSave=()=>{try{const n=profNow(),p=Object.assign({v:1},profGet()||{});for(const k in n)if(n[k]!==PROF0[k])p[k]=n[k];PROF0=n;localStorage.setItem('tf_profile',JSON.stringify(p))}catch(e){}};
 if(!S.started&&!S.pg){const p=profGet();if(p){if(p.big)S.big=true;if(p.vo===0)S.vo=false}}PROF0=profNow();
 for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
-function repairS(){if(!S.started)return;let ch=0;const add=k=>{if(EV[k]&&!S.found.includes(k)){S.found.push(k);ch=1}};
+function repairS(){if(!S.started)return;let ch=0;const add=k=>{if(EV[k]&&!S.found.includes(k)){S.found.push(k);S.pts=(S.pts||0)+10;if(S.pts>(S.best||0))S.best=S.pts;ch=1}};
   (S.evs||[]).forEach(i=>{const e=EVENTS[i];if(e&&e.u)e.u.forEach(add)});
   (S.spots||[]).forEach(id=>{const p=SPOTS.find(x=>x.id===id);if(p&&p.u)p.u.forEach(add)});
   (S.lies||[]).forEach(key=>{const [k,i]=key.split(':');const l=P[k]&&P[k].lies&&P[k].lies[+i];if(l&&l.u)l.u.forEach(add)});
@@ -1253,9 +1253,9 @@ function repairS(){if(!S.started)return;let ch=0;const add=k=>{if(EV[k]&&!S.foun
   (S.ex||[]).forEach(k=>{const x=EV[k]&&EV[k].ex;if(!x||!x.u||x.pz)return;if(x.timer){if(!S.found.includes(x.u)&&!S.pend.some(y=>y[1][0]===x.u)){S.pend.push([S.min,[x.u]]);ch=1}}else add(x.u)});
   const fa=((S.asked||{}).ferris||[]).length;if((S.funk||0)>fa){S.funk=fa;ch=1}
   if(P.ferris&&(S.funk||0)>=P.ferris.funk&&S.nach!==1&&['liste','nadeln'].some(z=>!S.found.includes(z))){S.nach=1;['liste','nadeln'].forEach(add);S.min+=240;ch=1}
-  if(ch)save()}
+  if(ch){save();try{ptsUi();checkAct()}catch(e){}}}
 setTimeout(()=>{try{repairS()}catch(e){}},0);
-EV.funk.ex={l:Lt('Morsezeichen entschlüsseln'),pz:'morse'};EV.funk.t=Lt('Verstümmelter Funkspruch');P.reiss.qs[2].nl=[1,0];P.ferris.cnd=()=>S.ex.includes('funk');{const dm=DED.find(x=>x.id==='d_merrill');dm.a=['liste','steckbrief'];dm.alt=[]}LIEQ.reiss[1]=[2];EV.telegramm.ex&&(EV.telegramm.ex.u='stempel');EV.funk.ex.u='liste';
+EV.funk.ex={l:Lt('Morsezeichen entschlüsseln'),pz:'morse'};EV.funk.t=Lt('Verstümmelter Funkspruch');P.reiss.qs[2].nl=[1,0];for(const k in LIEQ)(LIEQ[k]||[]).forEach((qs,j)=>(qs||[]).forEach(n=>{const q=P[k]&&P[k].qs[n];if(q){q.nl=q.nl||[];if(!q.nl.includes(j))q.nl.push(j)}}));P.ferris.cnd=()=>S.ex.includes('funk');{const dm=DED.find(x=>x.id==='d_merrill');dm.a=['liste','steckbrief'];dm.alt=[]}LIEQ.reiss[1]=[2];EV.telegramm.ex&&(EV.telegramm.ex.u='stempel');EV.funk.ex.u='liste';
 if(!Array.isArray(S.pend))S.pend=[];if(!Array.isArray(S.am))S.am=[0,0,0,0];
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
@@ -2324,7 +2324,7 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');
    const key=k+':'+li,l=p.lies[li],al=(l.alt||[]).find(x=>x.ev.includes(id));voBub(say(k,'them',al?al.a:l.ax&&lie0(k)?l.ax:l.a));
    if(!S.lies.includes(key)&&l.flag){S.dec=S.dec||{};S.dec[l.flag]=1;if(l.flag==='keller')setTimeout(()=>toast(Lt('Der Kohlenkeller ist jetzt offen. Du findest ihn unter „Orte“.')),1600)}
    if(!S.lies.includes(key)){S.lies.push(key);save();say(k,'lie',Lt('Lüge entlarvt!'));snd('lie');if(curP===k){hit($('#chat .chh'));lstamp($('#chat .chh'))}gain(30);try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}}
-   unlock(l.u,curP===k);if(curP===k)renderChips()},900)});
+   unlock(l.u,curP===k);checkAct();if(curP===k)renderChips()},900)});
 /* =========== Fassung 6.2: Fragen einsprechen ===========
    Im Verhör kann man die eigene Frage sprechen statt tippen. Drei Wege, der beste verfügbare gewinnt:
    'd' Diktat der Plattform (claude.use('dictation')): Vorschau im Chromium-Browser und in der Desktop-App.
@@ -2446,7 +2446,7 @@ Neue Frage: ${q}
 Antworte nur mit JSON: {"antwort":"…","freischalten":[]}`;
   try{const r=await ai.json(prompt);ty.remove();
     const a=r&&r.antwort?String(r.antwort):'…';say(k,'them',a);
-    unlock(Array.isArray(r&&r.freischalten)?r.freischalten.filter(id=>typeof id==='string'&&p.ai.includes(id+' (')&&p.qs.some(x=>(x.u||[]).includes(id)&&qOk(x))):[],curP===k);
+    unlock(Array.isArray(r&&r.freischalten)?r.freischalten.filter(id=>typeof id==='string'&&p.qs.some(x=>!x.tm&&(x.u||[]).includes(id)&&qOk(x))):[],curP===k);
   }catch(err){ty.remove();
     if(err&&err.code==='not_granted'){ai=null;$('#inp').classList.add('off');note(Lt('Freie Fragen sind hier nicht verfügbar. Nutze die vorgeschlagenen Fragen.'));renderChips()}
     else note(err&&err.code==='rate_limited'?Lt('Zu viele Fragen auf einmal. Bitte kurz warten.'):Lt('Keine Antwort erhalten. Bitte nochmal fragen.'))}
@@ -2673,8 +2673,8 @@ function finish(out,won){const quiz=['how','why','help'].filter(okA).length,miss
   if(out==='confess'&&noraHelp())stars=Math.min(stars,4);
   const weak=out==='confess'&&chWeak();if(weak)stars=Math.min(stars,3);
   tfz('Fall beendet',LANG+' · '+out+' · '+stars,Math.round((S.rt||0)/60));
-  S.solved={out,nk:SH&&SH.nk,nh:noraHelp(),acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,gw:!!(SH&&SH.gw),quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss+(SH&&SH.gw?1:0),SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():null};setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);if(out==='confess')fundAdd('anhaenger');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
-  setTimeout(()=>{if(!S.solved)return;gain(out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0);medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
+  S.solved={out,nk:SH&&SH.nk,nh:noraHelp(),acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,gw:!!(SH&&SH.gw),quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss+(SH&&SH.gw?1:0),SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():null};setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);{const bn=out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0;S.solved.bonus=bn;S.pts=(S.pts||0)+bn;if(S.pts>(S.best||0))S.best=S.pts}if(out==='confess')fundAdd('anhaenger');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
+  setTimeout(()=>{if(!S.solved)return;ptsUi();{const r=rankIdx();if(r>(S.rk||0)){S.rk=r;save();fx('rank',gN(RANKS[r]))}}medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
 /* =========== Fassung 8.25: Bestenliste (Bernds Karte 17.12.2026, „Etappe 1 und 2 vor dem Store-Start“) ===========
    Das Spiel schickt nach dem Ende die Spielschritte an den Gruppen-Server (/liste/fall2), der Sterne und Schlussbericht selbst nachrechnet.
    Je Gerät (tf_id) zählt nur der erste Durchlauf (S.run). Gründer-Nummer sofort, Prozent ab 50, Namensliste ab 100 gelösten Akten.
