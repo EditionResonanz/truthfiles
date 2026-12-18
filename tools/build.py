@@ -32,7 +32,7 @@ ROTS = [-4, 3, -2, 2.5, -3, 4]
 SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924', 'us'),
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
-GROUP_URL = 'https://truthfiles.truthfiles.workers.dev/'
+GROUP_URL = '/g/'
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
@@ -136,7 +136,7 @@ def home(l):
         'GRP': '\n      '.join(f'<div class="grp rv"><span class="grpn">{e(g["n"])}</span><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p></div>' for g in t['grp']),
         'GROUP_URL': GROUP_URL,
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
-        'PRINT_URL': GROUP_URL + {'de': 'druck/Truth-Files_Der-Braeutigam-von-Silberberg_Akten-zum-Ausdrucken.pdf', 'en': 'druck/Truth-Files_The-Bridegroom-of-Silberberg_Case-files-to-print.pdf'}[l],
+        'PRINT_URL': GROUP_URL + '?lang=' + l,
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': '{}',

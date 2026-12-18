@@ -295,7 +295,7 @@
   "grp_print": "For game nights, the case files are also available to print.",
   "grp_btn_solo": "Play solo",
   "grp_btn_group": "Start a group",
-  "grp_print_link": "Printable case files (PDF, 9.7 MB)",
+  "grp_print_link": "Printable case files (on the group page)",
   "stats_h": "In the first case, you will face",
   "stats": [
     {

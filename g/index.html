@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b12">
+<title>Truth Files – Gemeinsam ermitteln</title>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/playfair-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/playfair-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/playfair-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/playfair-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/specialelite-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/specialelite-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*,*::before,*::after{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:manual!important;hyphens:manual!important}</style>
+<style>
+:root{--bg:#120b12;--bg2:#1d121b;--card:#271824;--line:#412c3c;--ink:#f3ebe1;--mute:#b5a3a9;--paper:#ece2cf;--red:#e3392f;--ok:#7fbf7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;min-height:100%}
+body{background:radial-gradient(120% 60% at 50% 0,#2a1726 0,var(--bg) 70%) fixed}
+main{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+h1{font:900 clamp(30px,8vw,42px)/1.05 "Playfair Display",serif;letter-spacing:.3px}
+h2{font:700 22px/1.2 "Playfair Display",serif;margin:22px 0 10px}
+.tw{font-family:"Special Elite",monospace;color:var(--mute);font-size:14px;letter-spacing:.4px}
+.mut{color:var(--mute);font-size:14px}
+.brand{font:700 13px/1 Inter;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+button,.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink);background:#3a2433;width:100%;display:block;text-align:center;text-decoration:none}
+button.pri{background:var(--red);color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+button.klein{width:auto;display:inline-block;padding:9px 12px;font-size:14px;border-radius:10px}
+input{font:16px Inter;width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#160d15;color:var(--ink)}
+input.code{font:700 30px "Special Elite",monospace;letter-spacing:10px;text-transform:uppercase;text-align:center}
+.reihe{display:flex;gap:10px;align-items:center}
+.reihe>*{flex:1}
+.wahl{display:flex;gap:8px}
+.wahl button{background:#1d121b;border:1px solid var(--line)}
+.wahl button.an{border-color:var(--red);background:#3a1a1c}
+.gross{font:700 54px/1 "Special Elite",monospace;letter-spacing:12px;text-align:center;margin:6px 0 2px}
+.qr{background:#fff;border-radius:12px;padding:8px;width:170px;height:170px;margin:10px auto}
+.qr img{width:100%;height:100%;display:block}
+.sp{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sp:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;background:#6b5a63;flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.sp .n{font-weight:600}
+.sp .r{color:var(--mute);font-size:13px}
+.sp .rechts{margin-left:auto;text-align:right;font-size:13px;color:var(--mute)}
+.rollen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rolle{background:#1d121b;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-weight:400;font-size:13px;color:var(--mute)}
+.rolle b{display:block;color:var(--ink);font:700 16px "Playfair Display",serif;margin-bottom:4px}
+.rolle.meine{border-color:var(--red);background:#3a1a1c}
+.rolle.belegt{opacity:.55}
+.rolle .wer{display:block;margin-top:6px;color:var(--paper);font-size:12px}
+.kopf{position:sticky;top:0;z-index:5;background:rgba(18,11,18,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px}
+.kopf .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.uhr{font:700 15px "Special Elite",monospace}
+.uhrbalken{height:4px;background:#2c1d29;border-radius:2px;margin-top:6px;overflow:hidden}
+.uhrbalken i{display:block;height:100%;background:var(--red)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(18,11,18,.96);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.tabs button{background:transparent;font-size:13px;padding:10px 4px;color:var(--mute);position:relative}
+.tabs button.an{color:var(--ink)}
+.tabs button.an::after{content:"";position:absolute;left:30%;right:30%;bottom:2px;height:2px;background:var(--red)}
+.tabs .neu::before{content:"";position:absolute;top:6px;right:28%;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.zettel{background:var(--paper);color:#2a1d14;border-radius:4px;padding:12px 14px;margin:12px 4px;box-shadow:0 6px 16px rgba(0,0,0,.45);font-family:"Special Elite",monospace;font-size:15px;position:relative}
+.zettel:nth-child(odd){transform:rotate(-.8deg)}
+.zettel:nth-child(even){transform:rotate(.7deg)}
+.zettel::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.zettel small{display:block;font:500 12px Inter;color:#6d5545;margin-top:6px}
+.zettel .x{position:absolute;top:4px;right:8px;background:none;border:0;color:#6d5545;width:auto;padding:4px;font-size:16px}
+.banner{border-radius:12px;padding:12px 14px;margin:12px 0;background:#3a1a1c;border:1px solid var(--red)}
+.banner b{font-family:"Playfair Display",serif;font-size:18px}
+.toast{position:fixed;z-index:40;left:50%;top:70px;transform:translateX(-50%);background:var(--paper);color:#2a1d14;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:20;max-width:90vw;transition:opacity .3s}
+.netz{position:fixed;left:0;right:0;top:0;background:#7a2a20;color:#fff;text-align:center;font-size:13px;padding:6px;z-index:30}
+.schnell{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.schnell button{font-size:13px;padding:10px 6px;background:#1d121b;border:1px solid var(--line)}
+.opt{margin:8px 0}
+.opt.gew{outline:2px solid var(--red)}
+.balken{height:8px;background:#2c1d29;border-radius:4px;overflow:hidden;margin-top:4px}
+.balken i{display:block;height:100%;background:var(--red)}
+.log{font-size:13px;color:var(--mute)}
+.log div{padding:3px 0}
+.hidden{display:none!important}
+.stern{color:#e6b34a}
+.mappe{border-left:3px solid var(--red)}
+.mappe b{font:700 18px "Playfair Display",serif}
+.zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+body.breit main{max-width:1080px}
+body.breit .kopf .in{max-width:1080px}
+body.breit .tabs{display:none}
+body.breit main{padding-bottom:40px}
+.lang{position:absolute;top:14px;right:16px;width:auto;padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line)}
+.blatt{position:fixed;inset:0;z-index:15;background:rgba(10,6,10,.86);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.blatt .in{max-width:640px;min-height:100%;margin:0 auto;background:var(--bg2);padding:16px 16px 28px;position:relative}
+body.breit .blatt .in{min-height:0;margin:40px auto;border-radius:16px;border:1px solid var(--line)}
+.blatt .zu{position:sticky;top:8px;float:right;width:40px;height:40px;padding:0;border-radius:50%;background:#3a2433;font-size:20px;z-index:2}
+.pkopf{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.pkopf img,.prow img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--line);flex:none;background:#1d121b}
+.prow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#1d121b;border:1px solid var(--line);margin:8px 0;padding:10px 12px}
+.prow img{width:48px;height:48px}
+.prow .n{font-weight:600}.prow .r{color:var(--mute);font-size:13px;font-weight:400}
+.prow .z{margin-left:auto;font-size:12px;color:var(--paper);background:#3a1a1c;border-radius:10px;padding:3px 8px;flex:none}
+.sprech{margin:10px 0;max-width:88%;padding:10px 12px;border-radius:14px;font-size:15px;white-space:pre-line;overflow-wrap:normal}
+.sprech.ich{margin-left:auto;background:#3a2433;border-bottom-right-radius:4px}
+.sprech.sie{background:var(--paper);color:#2a1d14;border-bottom-left-radius:4px;font-family:"Special Elite",monospace}
+.sprech.sys{max-width:100%;background:transparent;border:1px dashed var(--line);color:var(--mute);font-size:13px;text-align:center}
+.stempel{display:inline-block;border:2px solid var(--red);color:var(--red);font:700 13px "Special Elite",monospace;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;transform:rotate(-3deg);margin:4px 0;border-radius:4px}
+.hoer{background:none;border:0;width:auto;display:inline;padding:0 0 0 8px;font-size:15px;color:inherit;opacity:.7}
+.fragen button{margin:6px 0;text-align:left;background:#1d121b;border:1px solid var(--line);font-weight:500;font-size:15px;overflow-wrap:normal}
+.chip{display:inline-block;width:auto;margin:4px 6px 4px 0;padding:8px 12px;font-size:14px;font-weight:500;border-radius:20px;background:#1d121b;border:1px solid var(--line);text-align:left;overflow-wrap:normal}
+.chip.pin{border-color:#6b5a63}.chip.neu{border-color:var(--red)}
+.unter{font:600 12px Inter;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
+.bew{background:var(--paper);color:#2a1d14;border-radius:4px;padding:12px 14px;margin:12px 4px;box-shadow:0 6px 16px rgba(0,0,0,.45);position:relative;cursor:pointer;text-align:left;width:calc(100% - 8px);display:block;font-weight:400}
+.bew b{font:700 17px "Playfair Display",serif;display:block}
+.bew small{display:block;font:500 12px Inter;color:#6d5545;margin-top:4px}
+.bew.erk{background:#3a1a1c;color:var(--ink);border:1px solid var(--red)}
+.bew.erk small{color:var(--mute)}
+.bew .az{font:12px "Special Elite",monospace;color:#8a6f5c;float:right}
+.evbild{width:100%;border-radius:10px;margin:10px 0;display:block;max-height:300px;object-fit:cover}
+.evtext{white-space:pre-line;font-family:"Special Elite",monospace;background:var(--paper);color:#2a1d14;padding:14px;border-radius:6px;margin:10px 0;overflow-wrap:normal}
+.aktbild{width:100%;border-radius:12px;display:block;margin:6px 0 12px;max-height:340px;object-fit:cover}
+select{font:16px Inter;width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:#160d15;color:var(--ink);margin:6px 0 14px}
+.zeitung{background:var(--paper);color:#2a1d14;padding:18px 16px;border-radius:4px;margin:14px 0;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.zeitung .kopfz{font:12px "Special Elite",monospace;text-align:center;border-bottom:2px solid #2a1d14;padding-bottom:6px;margin-bottom:10px;letter-spacing:1px}
+.zeitung h3{font:900 26px/1.1 "Playfair Display",serif;margin-bottom:8px}
+.sterne{font-size:34px;letter-spacing:4px;text-align:center;color:#e6b34a;margin:8px 0}
+.sterne i{font-style:normal;color:#4a3a45}
+.zt{width:100%;border-collapse:collapse;font-size:14px}.zt td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
+.ton{width:auto;background:transparent;padding:4px 6px;font-size:18px}
+.tatort{position:relative;border-radius:12px;overflow:hidden;margin:8px 0}
+.tatort img{width:100%;display:block}
+.tatort button{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;padding:0;background:rgba(227,57,47,.85);border:2px solid #fff;font-size:14px;box-shadow:0 0 0 6px rgba(227,57,47,.25)}
+.tatort button.da{background:rgba(60,50,56,.85);border-color:#b5a3a9;box-shadow:none}
+.tatort button.fremd{display:none}
+</style>
+</head>
+<body>
+<div id="netz" class="netz hidden"></div>
+<div id="kopf" class="kopf hidden"><div class="in">
+  <div style="flex:1"><div class="uhr" id="uhr"></div><div class="uhrbalken"><i id="uhrb"></i></div></div>
+  <div class="tw" id="kcode"></div>
+</div></div>
+<main id="app"></main>
+<nav id="tabs" class="tabs hidden">
+  <button data-tab="mappen"></button><button data-tab="tafel"></button><button data-tab="gruppe"></button>
+</nav>
+<div id="blatt" class="blatt hidden"></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(() => {
+'use strict';
+/* ---------- Texte DE / EN ---------- */
+const T = {
+de: {
+  titel:'Gemeinsam ermitteln', unter:'Ein Fall. Mehrere Geräte: Handy, Tablet, Laptop oder PC. Jeder kennt einen Teil, nur gemeinsam findet ihr die Wahrheit.',
+  neu:'Neue Gruppe eröffnen', oder:'oder mit Code beitreten', beitreten:'Beitreten', codeFalsch:'Diesen Raum gibt es nicht.',
+  wer:'Wer ermittelt?', name:'Dein Name', komm:'Kommissar', kommin:'Kommissarin', weiter:'Weiter',
+  warte:'Warteraum', ladeEin:'Lade die anderen ein: Code zeigen, QR-Code scannen lassen oder Link schicken.', teilen:'Link teilen', kopiert:'Link kopiert',
+  dabei:'Dabei', rolleW:'Wähle deine Rolle', zufall:'Rolle zufällig', start:'Ermittlung starten', ab2:'Ab 2 Personen', wartAuf:'Warte auf den Start durch', verlassen:'Raum verlassen',
+  gast:'leitet', du:'du', frei:'frei', voll:'Der Raum ist voll (6 Geräte). Tipp: zu zweit an einem Gerät spielen.', zu:'Die Gruppe ist schon zu weit, Einstieg nur bis Ende Akt I.',
+  tabM:'Meine Mappen', tabT:'Tafel', tabG:'Gruppe', akt:'Akt',
+  abschn:['Dienstag, Morgen','Dienstag, Mittag','Dienstag, Abend','Dienstag, Nacht','Mittwoch, Morgen','Mittwoch, Mittag','Mittwoch, Abend'],
+  runde:'Ermittlungsrunde', schritte:n=>n===1?'1 Schritt übrig':n+' Schritte übrig', fertig:'Ich bin fertig mit der Runde', nichtFertig:'Doch noch nicht fertig',
+  fertigS:'fertig', wartAndere:'Warte auf die anderen …',
+  bespr:'Lagebesprechung', besprT:'Alle an die Tafel. Erzählt, was ihr gefunden habt, und heftet es an.', besprEnde:'Besprechung beenden, Uhr weiter', besprWer:'Die Leitung oder die Kommissarsrolle beendet die Besprechung.',
+  anklage:'Die Zeit ist um',
+  heften:'An die Tafel heften', heftenP:'Was hast du gefunden?', leer:'Noch hängt nichts an der Tafel. Was ihr hier anheftet, sehen alle.',
+  von:'von', jetzt:'gerade eben', vor:m=>'vor '+m+' Min.',
+  schnellT:'Schnellnachricht an alle', sch:{tafel:'Kommt zur Tafel!',fund:'Ich habe was!',warte:'Wartet kurz',frage:'Ich habe eine Frage',ja:'Einverstanden',nein:'Bin dagegen'},
+  abst:'Abstimmung', abstStart:'Abstimmung starten', leitfrage:'Selbstmord oder Mord?', optA:'Selbstmord', optB:'Mord', eigene:'Eigene Frage …',
+  abgegeben:(a,b)=>a+' von '+b+' haben abgestimmt', auszaehlen:'Jetzt auszählen', ergebnis:'Ergebnis', gleich:'Gleichstand',
+  weg:'kurz weg', uebern:'Mappe übernehmen', vertr:'vertreten von', zurueckg:'Zurückgeben', deineVertr:'Vertretung für',
+  verbindung:'Verbindung weg, verbinde neu …', protokoll:'Was zuletzt geschah', sprache:'English',
+  nichtDa:'Diesen Raum gibt es nicht mehr.', platz:'Dieser Platz gehört zu einem anderen Gerät.',
+  akte:'Akte', mappenVon:'Mappen von',
+  log:{beigetreten:'ist beigetreten',nachzuegler:'ist später dazugekommen',verlassen:'hat den Raum verlassen',start:'hat die Ermittlung gestartet',weiter:'hat die Uhr weitergestellt',besprechung:'Lagebesprechung beginnt',angeheftet:'hat etwas angeheftet',schnell:'',abstimmung:'hat eine Abstimmung gestartet',abgestimmt:'Abstimmung entschieden',uebernommen:'hat eine Mappe übernommen',zurueck:'ist wieder da',weg:'hat die Verbindung verloren',leitung:'leitet jetzt',mappe_bekommen:'hat eine Mappe bekommen',zeit_um:'Die Zeit ist um',akt:'Neuer Akt'},
+  fehler:{rolle_belegt:'Diese Rolle hat schon jemand.',zu_wenige:'Ihr braucht mindestens 2 Geräte.',nur_leitung:'Das darf nur die Leitung.',haengt_schon:'Hängt schon an der Tafel.',tafel_voll:'Die Tafel ist voll.',zu_frueh:'Erst nach 3 Minuten möglich.',ist_online:'Ist wieder online.',voll:'Der Raum ist voll.',geschlossen:'Einstieg nicht mehr möglich.',name:'Bitte einen Namen eingeben.'},
+},
+en: {
+  titel:'Investigate together', unter:'One case. Several devices: phone, tablet, laptop or PC. Each of you knows a part. Only together will you find the truth.',
+  neu:'Open a new group', oder:'or join with a code', beitreten:'Join', codeFalsch:'There is no room with this code.',
+  wer:'Who is investigating?', name:'Your name', komm:'Inspector (Mr)', kommin:'Inspector (Ms)', weiter:'Continue',
+  warte:'Waiting room', ladeEin:'Invite the others: show the code, let them scan the QR code or send the link.', teilen:'Share link', kopiert:'Link copied',
+  dabei:'In the room', rolleW:'Choose your role', zufall:'Random role', start:'Start the investigation', ab2:'From 2 people', wartAuf:'Waiting for the start by', verlassen:'Leave room',
+  gast:'host', du:'you', frei:'free', voll:'The room is full (6 devices). Tip: play in pairs on one device.', zu:'The group is too far along. Joining is possible until the end of Act I.',
+  tabM:'My files', tabT:'Board', tabG:'Group', akt:'Act',
+  abschn:['Tuesday, morning','Tuesday, noon','Tuesday, evening','Tuesday, night','Wednesday, morning','Wednesday, noon','Wednesday, evening'],
+  runde:'Investigation round', schritte:n=>n===1?'1 step left':n+' steps left', fertig:'I am done with this round', nichtFertig:'Not done yet after all',
+  fertigS:'done', wartAndere:'Waiting for the others …',
+  bespr:'Briefing', besprT:'Everyone to the board. Tell the others what you found and pin it.', besprEnde:'End briefing, advance the clock', besprWer:'The host or the inspector role ends the briefing.',
+  anklage:'Time is up',
+  heften:'Pin to the board', heftenP:'What did you find?', leer:'Nothing on the board yet. Everyone sees what you pin here.',
+  von:'by', jetzt:'just now', vor:m=>m+' min ago',
+  schnellT:'Quick message to all', sch:{tafel:'Come to the board!',fund:'I found something!',warte:'Wait a moment',frage:'I have a question',ja:'Agreed',nein:'I disagree'},
+  abst:'Vote', abstStart:'Start a vote', leitfrage:'Suicide or murder?', optA:'Suicide', optB:'Murder', eigene:'Own question …',
+  abgegeben:(a,b)=>a+' of '+b+' have voted', auszaehlen:'Count now', ergebnis:'Result', gleich:'Tie',
+  weg:'away', uebern:'Take over files', vertr:'covered by', zurueckg:'Give back', deineVertr:'Covering for',
+  verbindung:'Connection lost, reconnecting …', protokoll:'What happened last', sprache:'Deutsch',
+  nichtDa:'This room no longer exists.', platz:'This seat belongs to another device.',
+  akte:'File', mappenVon:'Files of',
+  log:{beigetreten:'joined',nachzuegler:'joined later',verlassen:'left the room',start:'started the investigation',weiter:'advanced the clock',besprechung:'Briefing begins',angeheftet:'pinned something',schnell:'',abstimmung:'started a vote',abgestimmt:'Vote decided',uebernommen:'took over files',zurueck:'is back',weg:'lost the connection',leitung:'is now the host',mappe_bekommen:'received a file',zeit_um:'Time is up',akt:'New act'},
+  fehler:{rolle_belegt:'Someone already has this role.',zu_wenige:'You need at least 2 devices.',nur_leitung:'Only the host can do that.',haengt_schon:'Already on the board.',tafel_voll:'The board is full.',zu_frueh:'Possible after 3 minutes.',ist_online:'Is back online.',voll:'The room is full.',geschlossen:'Joining is no longer possible.',name:'Please enter a name.'},
+}};
+const ROLLEN = {
+  kommissar:{de:['Kommissar','Kommissarin','Leitet die Ermittlung, reicht die Anklage ein und entscheidet bei Gleichstand.'],en:['Inspector','Inspector','Leads the investigation, files the charge and breaks ties.']},
+  arzt:{de:['Gerichtsarzt','Gerichtsärztin','Untersucht Spuren und Todesursachen.'],en:['Police surgeon','Police surgeon','Examines traces and causes of death.']},
+  reporter:{de:['Reporter','Reporterin','Hört Gerüchte, kennt die Stadt und bekommt Nachrichten aus der Redaktion.'],en:['Reporter','Reporter','Hears rumours, knows the town and gets news from the editor.']},
+  detektiv:{de:['Privatdetektiv','Privatdetektivin','Beschattet Personen und folgt Spuren, die andere übersehen.'],en:['Private detective','Private detective','Shadows people and follows leads others miss.']},
+  familie:{de:['Vertrauter der Familie','Vertraute der Familie','Kommt an private Papiere und an die Menschen hinter verschlossenen Türen.'],en:['Family confidant','Family confidante','Gets at private papers and the people behind closed doors.']},
+  schrift:{de:['Schriftsachverständiger','Schriftsachverständige','Liest Handschriften, Papier und Stempel. Darf alles untersuchen, was an der Tafel hängt.'],en:['Handwriting expert','Handwriting expert','Reads handwriting, paper and stamps. May examine anything on the board.']},
+};
+const ROLLEN_REIHE = ['kommissar','arzt','reporter','detektiv','familie','schrift'];
+
+/* ---------- Zustand ---------- */
+const qL = new URLSearchParams(location.search).get('lang');
+if (qL === 'de' || qL === 'en') { try { localStorage.setItem('tf_sprache', qL); } catch {} }
+let L = localStorage.getItem('tf_sprache') || ((navigator.language||'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+let t = T[L];
+const app = document.getElementById('app');
+let geheftet = false;
+let code = null, pid = null, geheim = null, ws = null, S = null, tab = 'mappen', versuch = 0, zuletzt = 0, neuTafel = false, sahTafel = 0, abstimmungZu = false;
+const plaetze = JSON.parse(localStorage.getItem('tf_plaetze') || '{}');
+// Auf truthfiles.app liegt nur die Seite (unter /g/, Code als ?c=ABCD); Räume, Texte und Akten kommen vom Server.
+const EXT = /(^|\.)truthfiles\.app$/.test(location.hostname);
+const API = EXT ? (window.__tfApi || 'https://truthfiles.truthfiles.workers.dev') : '';   // __tfApi: nur für Tests
+const pfad = c => EXT ? '/g/' + (c ? '?c=' + c : '') : (c ? '/g/' + c : '/');
+const m = location.pathname.match(/^\/g\/([A-Za-z]{4})/) || (new URLSearchParams(location.search).get('c') || '').match(/^([A-Za-z]{4})$/);
+// Freischaltung (Baustein /lp/kauf.js, nur auf truthfiles.app vorhanden; fehlt er, gilt alles als frei)
+const FALL = 'fall1';
+if (EXT) { const k = document.createElement('script'); k.src = '/lp/kauf.js?v=1'; k.onload = () => { if (window.tfKauf) { tfKauf.wennFrei(freiMelden); freiMelden(); } }; document.head.appendChild(k); }
+const gekauft = () => !window.tfKauf || tfKauf.hat(FALL);
+const kaufLaedt = () => EXT && !window.tfKauf;
+function freiMelden() { if (S && !S.frei && !kaufLaedt() && gekauft()) senden({ t:'frei' }); }
+function mitKauf(titel, text, dann) { if (kaufLaedt()) return toast(t.kaufLaedt); if (gekauft()) return dann(); tfKauf.schranke({ fall:FALL, lang:L, titel, text, onFrei:dann }); }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zufall = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); };
+const rollenName = (r, anrede) => r ? ROLLEN[r][L][anrede === 'w' ? 1 : 0] : '';
+const ich = () => S && S.spieler.find(p => p.pid === pid);
+const name = id => { const p = S && S.spieler.find(x => x.pid === id); return p ? p.name : ''; };
+
+function toast(txt) {
+  const el = document.getElementById('toast');
+  el.textContent = txt; el.classList.remove('hidden'); el.style.opacity = 1;
+  clearTimeout(toast.z); toast.z = setTimeout(() => { el.style.opacity = 0; setTimeout(() => el.classList.add('hidden'), 300); }, 2600);
+}
+
+/* ---------- Startseite ---------- */
+function startseite(fehler) {
+  zeigeSpiel(false);
+  app.innerHTML = `
+    <button class="lang" id="lang">${t.sprache}</button>
+    <div style="height:30px"></div>
+    <div class="brand">Truth Files</div>
+    <h1>${t.titel}</h1>
+    <p class="mut" style="margin:12px 0 26px">${t.unter}</p>
+    <button class="pri" id="neu">${t.neu}</button>
+    <p class="tw" style="text-align:center;margin:22px 0 10px">${t.oder}</p>
+    <input class="code" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="····">
+    <div style="height:10px"></div>
+    <button id="bei">${t.beitreten}</button>
+    <p class="mut" style="text-align:center;margin:26px 0 10px">${t.wieviele}</p>${EXT ? `<p class="mut" style="text-align:center;margin:0 0 14px;font-size:13px">${t.gratis}</p>` : ''}
+    <a class="btn ghost" style="border:1px solid var(--line);background:transparent" href="${DRUCK[L]}" data-druck target="_blank" rel="noopener">${t.druck}</a>
+    <p class="mut" style="text-align:center;margin:8px 0 18px;font-size:13px">${t.druckH}</p>
+    <p style="text-align:center"><a href="${SOLO}" style="color:var(--mute)">${t.solo}</a></p>
+    ${recht()}
+    ${fehler ? `<p class="banner" style="margin-top:16px">${esc(fehler)}</p>` : ''}`;
+  document.getElementById('lang').onclick = umschalten;
+  document.getElementById('neu').onclick = async e => {
+    e.target.disabled = true;
+    try {
+      const r = await fetch(API + '/raum', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({fall:'fall1'}) });
+      const j = await r.json();
+      if (!j.code) throw 0;
+      history.pushState(null, '', pfad(j.code));
+      profil(j.code);
+    } catch { e.target.disabled = false; toast('Fehler / error'); }
+  };
+  const ci = document.getElementById('code');
+  ci.oninput = () => { ci.value = ci.value.toUpperCase().replace(/[^A-Z]/g, ''); };
+  document.getElementById('bei').onclick = async () => {
+    const c = ci.value.toUpperCase();
+    if (c.length !== 4) return;
+    const r = await fetch(API + '/raum/' + c);
+    if (!r.ok) return startseite(t.codeFalsch);
+    history.pushState(null, '', pfad(c));
+    profil(c);
+  };
+}
+
+function umschalten() {
+  L = L === 'de' ? 'en' : 'de'; t = T[L]; localStorage.setItem('tf_sprache', L);
+  document.documentElement.lang = L;
+  if (S) { senden({ t:'profil', sprache:L }); zeichnen(); } else if (code) profil(code); else startseite();
+}
+
+/* ---------- Wer ermittelt? ---------- */
+async function profil(c) {
+  code = c.toUpperCase();
+  const p = plaetze[code];
+  if (p) { pid = p.pid; geheim = p.geheim; return verbinden(); }
+  const info = await fetch(API + '/raum/' + code).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!info) return startseite(t.codeFalsch);
+  if (!info.offen) return startseite(t.zu);
+  if (info.anzahl >= info.max) return startseite(t.voll);
+  zeigeSpiel(false);
+  let anrede = localStorage.getItem('tf_anrede') || 'm';
+  app.innerHTML = `
+    <button class="lang" id="lang">${t.sprache}</button>
+    <div style="height:30px"></div>
+    <div class="brand">Truth Files · ${esc(code)}</div>
+    <h1>${t.wer}</h1>
+    <div style="height:20px"></div>
+    <input id="nm" maxlength="24" placeholder="${t.name}" value="${esc(localStorage.getItem('tf_name') || '')}">
+    <div style="height:12px"></div>
+    <div class="wahl"><button id="am">${t.komm}</button><button id="aw">${t.kommin}</button></div>
+    <div style="height:18px"></div>
+    <button class="pri" id="los">${t.weiter}</button>`;
+  document.getElementById('lang').onclick = umschalten;
+  const setA = a => { anrede = a; document.getElementById('am').classList.toggle('an', a === 'm'); document.getElementById('aw').classList.toggle('an', a === 'w'); };
+  setA(anrede);
+  document.getElementById('am').onclick = () => setA('m');
+  document.getElementById('aw').onclick = () => setA('w');
+  document.getElementById('los').onclick = () => {
+    const n = document.getElementById('nm').value.trim();
+    if (!n) return toast(t.fehler.name);
+    localStorage.setItem('tf_name', n); localStorage.setItem('tf_anrede', anrede);
+    pid = zufall(16); geheim = zufall(24);
+    plaetze[code] = { pid, geheim, name:n, anrede };
+    localStorage.setItem('tf_plaetze', JSON.stringify(plaetze));
+    verbinden();
+  };
+}
+
+/* ---------- Verbindung ---------- */
+function verbinden() {
+  if (ws) { try { ws.onclose = null; ws.close(); } catch {} }
+  const basis = (API || location.origin).replace(/^http/, 'ws');
+  ws = new WebSocket(`${basis}/raum/${code}/ws?pid=${pid}`);
+  ws.onopen = () => {
+    versuch = 0;
+    const p = plaetze[code] || {};
+    zuletzt = Date.now();
+    ws.send(JSON.stringify({ t:'hallo', geheim, name:p.name, anrede:p.anrede, sprache:L }));
+  };
+  ws.onmessage = e => {
+    zuletzt = Date.now();
+    const m = JSON.parse(e.data);
+    if (m.t === 'pong') return;
+    if (m.t === 'stand') { const alt = S; ICH = m.ich || null; netz(false); bemerke(alt, m.s); S = m.s; zeichnen(); freiMelden(); }
+    else if (m.t === 'antwort') antwort(m);
+    else if (m.t === 'schnell') { if (m.von !== pid) { toast(name(m.von) + ': ' + t.sch[m.k]); if (navigator.vibrate) navigator.vibrate(80); } }
+    else if (m.t === 'fehler') {
+      if (m.was === 'falscher_platz') { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return profil(code); }
+      if (['voll','geschlossen'].includes(m.was)) { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return startseite(t.fehler[m.was] || t.platz); }
+      toast(t.fehler[m.was] || m.was);
+    }
+  };
+  ws.onclose = e => {
+    if (e.code === 4010) { S = null; return startseite(t.nichtDa); }
+    if (e.code >= 4001 && e.code <= 4003) return;
+    netz(true);
+    const warte = Math.min(8000, 500 * 2 ** versuch++);
+    setTimeout(verbinden, warte);
+  };
+  ws.onerror = () => {};
+}
+setInterval(() => {
+  if (!ws || !code) return;
+  if (ws.readyState === 1 && zuletzt && Date.now() - zuletzt > 65000) { try { ws.close(); } catch {} netz(true); return verbinden(); }
+  if (ws.readyState === 1) ws.send('{"t":"ping"}');
+}, 25000);
+let wach = null;
+async function wachBleiben() { try { if ('wakeLock' in navigator && !document.hidden && S && S.phase === 'laeuft') wach = await navigator.wakeLock.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !code || !pid) return;
+  wachBleiben();
+  if (!ws || ws.readyState > 1) return verbinden();
+  // Verbindung kann im Hintergrund still gestorben sein: kurz prüfen
+  const vor = zuletzt; ws.send('{"t":"ping"}');
+  setTimeout(() => { if (zuletzt === vor) { try { ws.close(); } catch {} verbinden(); } }, 4000);
+});
+window.addEventListener('online', () => { if (code && pid && (!ws || ws.readyState > 1)) verbinden(); });
+function senden(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); else toast(t.verbindung); }
+function netz(weg) { const el = document.getElementById('netz'); el.textContent = t.verbindung; el.classList.toggle('hidden', !weg); }
+
+/* ---------- Texte der Spielansichten ---------- */
+Object.assign(T.de, {
+  wieviele:'Für 2 bis 6 Geräte, egal ob Handy, Tablet, Laptop oder PC. Ab 7 Personen spielt ihr zu zweit an einem Gerät.', druck:'Akten zum Ausdrucken (PDF)', druckH:'Für den Spieleabend: Mappen für jede Rolle und verschlossene Beweisblätter. Geht auch ohne.', solo:'Lieber allein ermitteln',
+  abschn:['Dienstag, Morgen','Dienstag, Mittag','Dienstag, Nachmittag','Dienstag, Abend','Dienstag, Nacht','Mittwoch, Morgen','Mittwoch, Mittag','Mittwoch, Nachmittag','Mittwoch, Abend','Mittwoch, letzte Stunde'],
+  nachspiel:'Nachspielzeit', nachspielT:'Die Zeit ist um. Ihr dürft weiter ermitteln, aber mehr als drei Sterne gibt es jetzt nicht mehr.',
+  schrittInfo:'Fragen, Vorlegen, Suchen und Untersuchen kosten je einen Schritt. Anheften und Verknüpfen sind frei.',
+  verhoere:'Verhöre', tatort:'Tatort', indizien:'Indizien in dieser Mappe', nachrichten:'Nachrichten', leerMappe:'Hier ist im Augenblick nichts zu tun. Gib deine Schritte ab oder hilf an der Tafel.',
+  offeneFr:n=>n===1?'1 Frage':n+' Fragen', keineFr:'alles gefragt', vertretungFuer:'in Vertretung',
+  vorlegen:'Beweis vorlegen', vorlegenT:'Was legst du vor?', vorlegenH:'Du kannst vorlegen, was in deinen Mappen liegt oder an der Tafel hängt.',
+  pend:n=>n+' hat dazu noch nichts behauptet, was du widerlegen könntest. Frag zuerst nach.',
+  neuMappe:'Neu in deiner Mappe', neuErk:'Neue Erkenntnis', quelle:'Quelle', gefundenVon:'Gefunden von',
+  anTafel:'An die Tafel heften', haengt:'Hängt an der Tafel', verkn:'Mit einem anderen Indiz verknüpfen', verknT:'Womit gehört das zusammen?', verknH:'Zwei Indizien, die zusammen etwas beweisen, ergeben eine Erkenntnis für alle.',
+  passtNicht:'Das passt nicht zusammen.', keinSchritt:'Kein Schritt mehr übrig', nurRunde:'Erst in der nächsten Ermittlungsrunde',
+  erkenntnisse:'Erkenntnisse', beweise:'Beweise', notizen:'Notizen', tafelH:'Tippe ein Indiz an, um es zu lesen oder zu verknüpfen.',
+  geben:'Schritt abgeben', gegeben:'Schritt abgegeben',
+  leitBereit:'Die Leitfrage lässt sich jetzt beantworten.', leitStart:'Leitfrage zur Abstimmung stellen', leitNein:'Die Gruppe bleibt bei Selbstmord. Seht euch die Indizien noch einmal an.',
+  optA:'Selbstmord', optB:'Mord', leit3:'Ihr wisst, woher das Gift kam und wem die Waffe gehörte. Ihr könnt Anklage erheben.',
+  anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Einen Moment, bitte noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
+  tabA:'Anklage', tabS:'Schlussverhör', tabE:'Ergebnis',
+  anklT:'Die Anklage', anklH:'Jeder füllt die Anklage erst für sich aus. Niemand sieht, was die anderen wählen, bis alle abgegeben haben.',
+  niemand:'niemanden. Es war Selbstmord.', keinHelfer:'niemand', abgeben:'Verdeckt abgeben', aendern:'Meine Wahl ändern', abgegebenN:(a,b)=>a+' von '+b+' haben abgegeben',
+  aufdecken:'Jetzt aufdecken', aufgedeckt:'Aufgedeckt', gruppeSagt:'Anklage der Gruppe', mehrheit:'Die Mehrheit entscheidet. Bei Gleichstand zählt die Kommissarsrolle.',
+  einreichen:'Anklage einreichen', neuWaehlen:'Noch einmal verdeckt wählen', einreichenWer:'Die Leitung oder die Kommissarsrolle reicht die Anklage ein.',
+  satz:(w,h,y,g)=>`Angeklagt: ${w}. Tatmittel: ${h}. Motiv: ${y}. Geholfen hat: ${g}.`, satzKein:'Keine Anklage. Es war Selbstmord.',
+  showOrt:'Amtsgericht Silberberg · Zimmer des Staatsanwalts', treffer:'Treffer', fehlv:'Fehlversuche', widerlegen:'Womit widerlegt ihr das?', vorschlagen:'Beweis vorschlagen', vorschlag:'schlägt vor', nehmen:'Diesen Beweis vorlegen', selbst:'Selbst einen Beweis wählen', keinBeweis:'Dazu haben wir keinen Beweis', showWer:'Alle schlagen vor, die Leitung oder die Kommissarsrolle legt vor.',
+  ergebnisT:'Das Ergebnis', zeitungK:'Silberberger Anzeiger · Mai 1907', stat:(e)=>`Indizien ${e.gefunden} von ${e.von} · Erkenntnisse ${e.ded} von ${e.dedVon} · Lügen entlarvt ${e.lies} von ${e.liesVon}`, eureAnkl:'Eure Anklageschrift', neuGruppe:'Neue Gruppe eröffnen', nachspielS:'Wegen der Nachspielzeit höchstens drei Sterne.',
+  tonAn:'Ton an', tonAus:'Ton aus', lade:'Die Akte wird geholt …', schliessen:'Schließen', weiterlesen:'Weiter',
+  ereignisJa:'1 Schritt',
+});
+Object.assign(T.de.log, { anklage_ab:'Zurück zur Lagebesprechung', nachricht:'Eine Nachricht ist eingetroffen', luege:'hat eine Lüge entlarvt', erkenntnis:'hat eine Erkenntnis gewonnen', leit_bereit:'Die Leitfrage lässt sich beantworten', akt:'Ein neuer Akt beginnt', leit3:'Gift und Waffe sind geklärt', anklage:'Die Anklage wird vorbereitet', aufgedeckt:'Die Anklagen sind aufgedeckt', eingereicht:'hat die Anklage eingereicht', ende:'Der Fall ist entschieden', gegeben:'hat einen Schritt abgegeben', bahnhof:'lässt den Bahnhof überwachen', aschekasten:'hat im Aschekasten nachgesehen', zeit_um:'Die Zeit ist um, es beginnt die Nachspielzeit' });
+Object.assign(T.de.fehler, { nicht_deine_mappe:'Das gehört nicht in deine Mappe.', keine_schritte:'Du hast keinen Schritt mehr.', keine_runde:'Gerade läuft keine Ermittlungsrunde.', schon_gefragt:'Das ist schon erledigt.', noch_nicht:'Dafür ist es noch zu früh.', passt_nicht:'Das passt nicht zusammen.', schon_erkannt:'Diese Erkenntnis habt ihr schon.', vergleich_fehlt:'Dafür fehlt dir eine Schriftprobe von Carl zum Vergleichen.', keine_besprechung:'Das geht nur in der Lagebesprechung.', eingabe:'Das geht gerade nicht.', leer:'Bitte etwas eingeben.', nicht_deins:'Das kannst du nicht abnehmen.' });
+Object.assign(T.en, {
+  wieviele:'For 2 to 6 devices: phone, tablet, laptop or PC. From 7 people, play two to a device.', druck:'Case files to print (PDF)', druckH:'For game night: a file for every role and sealed evidence sheets. Works without them too.', solo:'Rather investigate alone',
+  abschn:['Tuesday, morning','Tuesday, noon','Tuesday, afternoon','Tuesday, evening','Tuesday, night','Wednesday, morning','Wednesday, noon','Wednesday, afternoon','Wednesday, evening','Wednesday, the last hour'],
+  nachspiel:'Extra time', nachspielT:'Time is up. You may keep investigating, but you cannot earn more than three stars now.',
+  schrittInfo:'Asking, presenting, searching and examining cost one step each. Pinning and linking are free.',
+  verhoere:'Interviews', tatort:'Crime scene', indizien:'Evidence in this file', nachrichten:'Messages', leerMappe:'Nothing to do here right now. Give your steps away or help at the board.',
+  offeneFr:n=>n===1?'1 question':n+' questions', keineFr:'all asked', vertretungFuer:'covering',
+  vorlegen:'Present evidence', vorlegenT:'What do you present?', vorlegenH:'You can present anything in your files or on the board.',
+  pend:n=>n+' has not yet claimed anything about this that you could disprove. Ask first.',
+  neuMappe:'New in your file', neuErk:'New deduction', quelle:'Source', gefundenVon:'Found by',
+  anTafel:'Pin to the board', haengt:'On the board', verkn:'Link with another piece of evidence', verknT:'What does this belong with?', verknH:'Two pieces of evidence that prove something together give a deduction for everyone.',
+  passtNicht:'These do not fit together.', keinSchritt:'No steps left', nurRunde:'Wait for the next investigation round',
+  erkenntnisse:'Deductions', beweise:'Evidence', notizen:'Notes', tafelH:'Tap a piece of evidence to read or link it.',
+  geben:'Give a step', gegeben:'Step given',
+  leitBereit:'The key question can now be answered.', leitStart:'Put the key question to a vote', leitNein:'The group stays with suicide. Look at the evidence again.',
+  optA:'Suicide', optB:'Murder', leit3:'You know where the poison came from and whose gun it was. You can bring the charge.',
+  anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'One moment, please tap again.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
+  tabA:'Charge', tabS:'Final interview', tabE:'Result',
+  anklT:'The charge', anklH:'Everyone fills in the charge alone first. Nobody sees what the others choose until all have handed in.',
+  niemand:'nobody. It was suicide.', keinHelfer:'nobody', abgeben:'Hand in face down', aendern:'Change my choice', abgegebenN:(a,b)=>a+' of '+b+' have handed in',
+  aufdecken:'Reveal now', aufgedeckt:'Revealed', gruppeSagt:'The group\'s charge', mehrheit:'The majority decides. In a tie the inspector role counts.',
+  einreichen:'File the charge', neuWaehlen:'Choose face down once more', einreichenWer:'The host or the inspector role files the charge.',
+  satz:(w,h,y,g)=>`Accused: ${w}. Means: ${h}. Motive: ${y}. Helped by: ${g}.`, satzKein:'No charge. It was suicide.',
+  showOrt:'Silberberg District Court · the public prosecutor\'s room', treffer:'Hits', fehlv:'Misses', widerlegen:'How do you disprove this?', vorschlagen:'Suggest evidence', vorschlag:'suggests', nehmen:'Present this evidence', selbst:'Choose evidence yourself', keinBeweis:'We have no evidence for this', showWer:'Everyone suggests, the host or the inspector role presents.',
+  ergebnisT:'The result', zeitungK:'Silberberg Gazette · May 1907', stat:(e)=>`Evidence ${e.gefunden} of ${e.von} · deductions ${e.ded} of ${e.dedVon} · lies exposed ${e.lies} of ${e.liesVon}`, eureAnkl:'Your bill of indictment', neuGruppe:'Open a new group', nachspielS:'Three stars at most because of extra time.',
+  tonAn:'Sound on', tonAus:'Sound off', lade:'Fetching the file …', schliessen:'Close', weiterlesen:'Continue',
+  ereignisJa:'1 step',
+});
+Object.assign(T.en.log, { anklage_ab:'Back to the briefing', nachricht:'A message has arrived', luege:'exposed a lie', erkenntnis:'made a deduction', leit_bereit:'The key question can be answered', akt:'A new act begins', leit3:'Poison and weapon are cleared up', anklage:'The charge is being prepared', aufgedeckt:'The charges are revealed', eingereicht:'filed the charge', ende:'The case is decided', gegeben:'gave a step away', bahnhof:'has the station watched', aschekasten:'looked into the ash bin', zeit_um:'Time is up, extra time begins' });
+Object.assign(T.en.fehler, { nicht_deine_mappe:'That is not in your file.', keine_schritte:'You have no steps left.', keine_runde:'No investigation round is running.', schon_gefragt:'That is already done.', noch_nicht:'It is too early for that.', passt_nicht:'These do not fit together.', schon_erkannt:'You already have this deduction.', vergleich_fehlt:'You need a sample of Carl\'s handwriting to compare.', keine_besprechung:'Only possible during the briefing.', eingabe:'That is not possible right now.', leer:'Please enter something.', nicht_deins:'You cannot take that down.' });
+
+/* ---------- Fallpaket, Bilder, Ton ---------- */
+const MEDIEN = 'https://truthfiles.app/';
+const bild = n => MEDIEN + 'img/' + n + '.webp';
+let F = null, Fl = null, ICH = null, blatt = null, wahlAuf = null, blattLen = 0, aktGesehen = 0, evt3Gesehen = false, neuEv = {};
+async function ladeFall() {
+  if (F && Fl === L) return;
+  if (ladeFall.l === L) return; ladeFall.l = L;
+  try { const r = await fetch(API + '/fall/fall1/' + L + '.json'); F = await r.json(); Fl = L; } catch { F = null; }
+  ladeFall.l = null;
+  if (F) zeichnen(); else setTimeout(ladeFall, 3000);
+}
+const istErk = x => !!(F && F.DED[x]);
+const mitAz = x => titel(x) + (F && F.AZ[x] ? ' · ' + F.AZ[x] : '');
+const DRUCK = { de:API + '/druck/Truth-Files_Der-Braeutigam-von-Silberberg_Akten-zum-Ausdrucken.pdf', en:API + '/druck/Truth-Files_The-Bridegroom-of-Silberberg_Case-files-to-print.pdf' };
+const SOLO = 'https://truthfiles.app/spiel.html';
+const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy'] };
+const recht = () => { const r = RECHT[L]; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a></p>`; };
+const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
+let tonAn = localStorage.getItem('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0;
+function tonStop() { tonQ = []; if (tonEl) { try { tonEl.pause(); } catch {} } }
+function ton(keys) {
+  tonStop();
+  if (!tonAn || !F) return;
+  for (const k of [].concat(keys)) for (const c of (F.VP.k[k] || [])) tonQ.push(c);
+  tonWeiter();
+}
+function tonWeiter() {
+  const c = tonQ.shift();
+  if (!c) return;
+  if (!tonEl) { tonEl = new Audio(); tonEl.preload = 'auto'; tonEl.addEventListener('timeupdate', () => { if (tonEnde && tonEl.currentTime >= tonEnde) { tonEnde = 0; tonEl.pause(); setTimeout(tonWeiter, 350); } }); tonEl.addEventListener('ended', () => { if (tonEnde) { tonEnde = 0; tonWeiter(); } }); }
+  const src = MEDIEN + 'audio/' + L + '/' + F.VP.f[c[0]] + '.mp3';
+  const los = () => { try { tonEl.currentTime = c[1]; } catch {} tonEnde = c[1] + c[2]; tonEl.play().catch(() => { tonEnde = 0; }); };
+  if (tonEl.src !== src) { tonEl.src = src; tonEl.addEventListener('loadedmetadata', los, { once: true }); tonEl.load(); } else los();
+}
+// Erkenntnisse mit Teilsätzen (xs): nur Sätze zeigen und sprechen, deren Indiz man sieht (wie im Einzelspiel ab 8.24)
+const kenntEv = k => !!(S && S.g && ((S.g.pool && k in S.g.pool) || (ICH && ICH.sicht.includes(k)) || S.tafel.some(z => z.ref === k)));
+const dedAn = D => D.xs ? D.xs.map((x, i) => x[1].some(kenntEv) ? i : -1).filter(i => i >= 0) : [];
+const dedText = id => { const D = F.DED[id], an = dedAn(D); return an.length ? an.map(i => D.xs[i][0]).join(' ') : D.x; };
+const dedTon = id => { const D = F.DED[id], b = 'ded.' + id; if (!D || !D.xs || !F.VP.k[b + '.t']) return [b]; const an = dedAn(D); return an.length ? [b + '.t', ...an.map(i => b + '.' + i).filter(k => F.VP.k[k])] : [b]; };
+const tonKeys = k => typeof k === 'string' && k.startsWith('ded.') && F && F.DED[k.slice(4)] ? dedTon(k.slice(4)) : k;
+const hoer = k => F && F.VP.k[k] ? `<button class="hoer" data-ton="${esc(k)}" aria-label="▶">▶</button>` : '';
+
+/* ---------- Anzeige ---------- */
+function zeigeSpiel(an) {
+  document.getElementById('kopf').classList.toggle('hidden', !an);
+  document.getElementById('tabs').classList.toggle('hidden', !an);
+  if (!an) document.getElementById('blatt').classList.add('hidden');
+}
+const meine = () => ICH ? ROLLEN_REIHE.filter(r => ICH.mappen[r]) : [];
+const meineSchritte = () => { const i = ich() || {}; return (i.schritte || 0) + S.spieler.filter(p => p.vertretung === pid).reduce((n, p) => n + p.schritte, 0); };
+const kannSchritt = () => S.runde === 'ermitteln' && meineSchritte() > 0;
+const warum = () => S.runde !== 'ermitteln' ? t.nurRunde : t.keinSchritt;
+const sichtbar = () => ICH ? [...S.g.ded, ...ICH.sicht] : [];
+const haengt = e => S.tafel.some(z => z.ref === e);
+const schluss = () => ['anklage','show','ende'].includes(S.runde);
+
+function zeichnen() {
+  if (!S) return;
+  document.title = 'Truth Files · ' + S.code;
+  if (S.phase === 'warteraum') return warteraum();
+  if (!F || Fl !== L || !ICH) { ladeFall(); zeigeSpiel(false); app.innerHTML = `<div style="height:80px"></div><p class="tw" style="text-align:center">${t.lade}</p>`; return; }
+  zeigeSpiel(true);
+  const i = ich() || {};
+  const ueber = S.ueber > 0;
+  document.getElementById('uhr').textContent = `${t.akt} ${['I','II','III'][S.akt-1]} · ${ueber ? t.nachspiel : t.abschn[Math.min(S.abschnitt, t.abschn.length - 1)]}`;
+  document.getElementById('uhrb').style.width = ((S.abschnitt + 1) / S.abschnitte * 100) + '%';
+  document.getElementById('kcode').innerHTML = `${esc(S.code)} <button class="ton" id="tonb" aria-label="${tonAn ? t.tonAus : t.tonAn}">${tonAn ? '🔊' : '🔇'}</button>`;
+  document.getElementById('tonb').onclick = () => { tonAn = !tonAn; localStorage.setItem('tf_ton', tonAn ? '1' : '0'); if (!tonAn) tonStop(); zeichnen(); };
+  const tb = document.querySelectorAll('#tabs button');
+  const erste = S.runde === 'anklage' ? t.tabA : S.runde === 'show' ? t.tabS : S.runde === 'ende' ? t.tabE : t.tabM;
+  const namen = { mappen:erste, tafel:t.tabT + ' (' + S.tafel.length + ')', gruppe:t.tabG };
+  tb.forEach(b => { b.textContent = namen[b.dataset.tab]; b.classList.toggle('an', b.dataset.tab === tab); b.classList.toggle('neu', b.dataset.tab === 'tafel' && neuTafel); b.onclick = () => { tab = b.dataset.tab; if (tab === 'tafel') neuTafel = false; zeichnen(); window.scrollTo(0,0); }; });
+
+  wachBleiben();
+  const alt = document.getElementById('pin');
+  const merk = alt ? { v: alt.value, f: document.activeElement === alt, a: alt.selectionStart, e: alt.selectionEnd } : null;
+  const wahlen = {}; app.querySelectorAll('select[id]').forEach(s => wahlen[s.id] = s.value);
+  const breit = window.innerWidth >= 900;
+  document.body.classList.toggle('breit', breit);
+  const haupt = S.runde === 'anklage' ? anklageSeite(i) : S.runde === 'show' ? showSeite(i) : S.runde === 'ende' ? endeSeite(i) : mappenSeite(i);
+  let h = phasenBanner(i) + abstimmungKarte(i);
+  if (breit) h += `<div class="zwei"><div>${haupt}${tafelSeite(i)}</div><div>${gruppenSeite(i)}</div></div>`;
+  else {
+    if (tab === 'mappen') h += haupt;
+    if (tab === 'tafel') h += tafelSeite(i);
+    if (tab === 'gruppe') h += gruppenSeite(i);
+  }
+  app.innerHTML = h;
+  const neu = document.getElementById('pin');
+  if (neu && merk && !geheftet) { neu.value = merk.v; if (merk.f) { neu.focus(); try { neu.setSelectionRange(merk.a, merk.e); } catch {} } }
+  geheftet = false;
+  for (const k in wahlen) { const s = document.getElementById(k); if (s && [...s.options].some(o => o.value === wahlen[k])) s.value = wahlen[k]; }
+  binden(app);
+  zeichneBlatt();
+}
+
+function leitet(i) { return S.gastgeber === pid || !!(ICH && ICH.mappen.kommissar); }
+
+function phasenBanner(i) {
+  let h = '';
+  if (S.ueber > 0 && !schluss()) h += `<div class="banner"><b>${t.nachspiel}</b><p class="mut" style="margin-top:4px">${t.nachspielT}</p></div>`;
+  if (S.akt === 1 && S.g.leit1 && !(S.abstimmung && S.abstimmung.offen) && !schluss()) h += `<div class="banner"><b>${esc(F.LEIT[1].q)}</b><p class="mut" style="margin:4px 0 10px">${t.leitBereit}</p>${leitet(i) ? `<button class="pri" data-a="leit">${t.leitStart}</button>` : `<p class="mut">${t.besprWer}</p>`}</div>`;
+  if (S.akt === 3 && S.g.leit3 && !schluss()) h += `<div class="banner"><b>${esc(F.LEIT[3].q)}</b><p class="mut" style="margin-top:4px">${t.leit3}</p></div>`;
+  if (S.runde === 'besprechung') h += `<div class="banner"><b>${t.bespr}</b><p class="mut" style="margin:4px 0 10px">${t.besprT}</p>${leitet(i) ? `<button class="pri" data-a="weiter">${t.besprEnde}</button>${S.akt >= 2 ? `<div style="height:8px"></div><button data-a="anklstart">${S.akt >= 3 ? t.anklStart : t.suizidStart}</button><p class="mut" style="margin-top:8px">${S.akt >= 3 ? '' : t.anklAb3}</p>` : ''}` : `<p class="mut">${t.besprWer}</p>`}</div>`;
+  return h;
+}
+
+function abstimmungKarte(i) {
+  const a = S.abstimmung;
+  if (!a) return '';
+  if (!a.offen && (abstimmungZu || schluss() || (a.zweck === 'leit1' && S.akt > 1))) return '';
+  const tx = x => x === '@leit1' ? F.LEIT[1].q : x === '@optA' ? t.optA : x === '@optB' ? t.optB : x;
+  const n = S.spieler.filter(p => p.online).length;
+  let h = `<div class="card"><div class="tw">${t.abst}</div><h2 style="margin-top:4px">${esc(tx(a.frage))}</h2>`;
+  if (a.offen) {
+    const hab = a.abgegeben.includes(pid);
+    h += a.optionen.map((o, k) => `<button class="opt" data-a="stimme" data-w="${k}" ${hab ? 'disabled' : ''}>${esc(tx(o))}</button>`).join('');
+    h += `<p class="mut" style="margin-top:8px">${t.abgegeben(a.abgegeben.length, n)}</p>`;
+    if (leitet(i)) h += `<div style="height:8px"></div><button class="ghost klein" data-a="auszaehlen">${t.auszaehlen}</button>`;
+  } else {
+    const max = Math.max(1, ...a.ergebnis.zahlen);
+    h += a.optionen.map((o, k) => `<div class="opt"><div class="reihe"><span>${a.ergebnis.sieg === k ? '<b class="stern">★ </b>' : ''}${esc(tx(o))}</span><span style="flex:none">${a.ergebnis.zahlen[k]}</span></div><div class="balken"><i style="width:${a.ergebnis.zahlen[k]/max*100}%"></i></div><div class="mut" style="font-size:12px">${Object.entries(a.stimmen).filter(([,w]) => w === k).map(([p]) => esc(name(p))).join(', ')}</div></div>`).join('');
+    if (a.ergebnis.sieg === null) h += `<p class="mut">${t.gleich}</p>`;
+    if (a.zweck === 'leit1') h += a.ergebnis.sieg === 1 ? `<p style="margin-top:8px">${esc(F.LEIT[1].a)} ${hoer('leit.1.a')}</p>` : `<p class="mut" style="margin-top:8px">${t.leitNein}</p>`;
+    h += `<div style="height:6px"></div><button class="ghost klein" data-a="abstzu">OK</button>`;
+  }
+  return h + '</div>';
+}
+
+/* ---------- Meine Mappen ---------- */
+function mappenSeite(i) {
+  let h = `<div class="tw" style="margin-top:6px">${esc(i.name)} · ${rollenName(i.rolle, i.anrede)}</div>`;
+  if (S.runde === 'ermitteln') {
+    h += `<div class="card"><div class="tw">${t.runde}</div><p style="margin:6px 0 4px;font-weight:600">${t.schritte(meineSchritte())}</p><p class="mut" style="margin-bottom:12px">${t.schrittInfo}</p>`;
+    if (!i.fertig) h += `<button class="pri" data-a="fertig">${t.fertig}</button>`;
+    else h += `<p class="mut" style="margin-bottom:10px">${t.wartAndere} (${S.spieler.filter(p => p.fertig).length}/${S.spieler.length})</p>${i.schritte > 0 ? `<button class="ghost" data-a="nichtfertig">${t.nichtFertig}</button>` : ''}`;
+    h += '</div>';
+  }
+  for (const n of (S.g.evtAlle || []).slice().reverse()) h += `<div class="card"><div class="tw">${esc(F.EVENTS[n].t)}${hoer('event.' + n)}</div><p style="margin-top:6px;white-space:pre-line">${esc(F.EVENTS[n].x)}</p></div>`;
+  for (const r of meine()) h += mappeKarte(r, i);
+  return h;
+}
+function mappeKarte(r, i) {
+  const m = ICH.mappen[r];
+  const fremd = !(i.mappen || []).includes(r);
+  const bes = fremd ? S.spieler.find(p => p.vertretung === pid && p.mappen.includes(r)) : null;
+  let h = `<div class="card mappe"><div class="tw">${t.akte}${bes ? ' · ' + t.vertretungFuer + ' ' + esc(bes.name) : ''}</div><b>${rollenName(r, (bes || i).anrede)}</b><p class="mut" style="margin-top:4px">${ROLLEN[r][L][2]}</p>`;
+  let leer = true;
+  // Nachrichten und Telegramme
+  const nachr = m.prot.filter(e => e.a === 'e');
+  if (nachr.length) {
+    leer = false;
+    h += `<div class="unter">${t.nachrichten}</div>`;
+    for (const e of nachr) {
+      const E = F.EVENTS[e.i], offen = m.wahl.includes(e.i);
+      h += `<div class="evtext" style="font-size:14px"><b>${esc(E.t)}</b>${hoer('event.' + e.i)}\n${esc(E.x)}</div>`;
+      if (offen) h += `<button data-a="ereignis" data-i="${e.i}" ${kannSchritt() ? '' : 'disabled'}>${esc(E.ch[0].replace(/\s*\(.*\)\s*$/, ''))} · ${t.ereignisJa}</button>`;
+    }
+  }
+  if (m.personen.length || (m.verdeckt || []).length) {
+    leer = false;
+    h += `<div class="unter">${t.verhoere}</div>`;
+    for (const p of m.personen) {
+      const P = F.P[p.k], n = p.offen.length, gebr = p.lies.filter(Boolean).length;
+      h += `<button class="prow" data-a="verhoer" data-p="${p.k}"><img src="${bild(p.k)}" alt="" loading="lazy"><span><span class="n">${esc(P.n)}</span><br><span class="r">${esc(P.r)}${gebr ? ' · ' + '✗'.repeat(gebr) : ''}</span></span><span class="z">${n ? t.offeneFr(n) : t.keineFr}</span></button>`;
+    }
+    for (const v of (m.verdeckt || [])) h += `<div class="prow" style="opacity:.55"><span style="width:48px;height:48px;border-radius:50%;border:2px dashed var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--mute)">?</span><span><span class="n">${t.unbekannt}</span></span><span class="z">${v ? t.abAkt(v) : t.spurFehlt}</span></div>`;
+  }
+  if (m.spots.length) {
+    leer = false;
+    h += `<div class="unter">${t.tatort}</div>`;
+    for (const sp of m.spots) {
+      const Sp = F.SPOTS[sp.id];
+      if (sp.da) h += `<div class="sprech sys" style="text-align:left"><b>${esc(Sp.l)}</b>${hoer('spot.' + sp.id)}<br>${esc(Sp.a)}</div>`;
+      else h += `<button class="chip" data-a="spot" data-id="${sp.id}" ${kannSchritt() ? '' : 'disabled'}>🔍 ${esc(Sp.l)}</button>`;
+    }
+  }
+  if (m.ev.length) {
+    leer = false;
+    h += `<div class="unter">${t.indizien}</div>` + m.ev.map(e => `<button class="chip ${haengt(e) ? 'pin' : ''} ${neuEv[e] ? 'neu' : ''}" data-a="ev" data-e="${e}">${haengt(e) ? '📌 ' : ''}${esc(titel(e))}</button>`).join('');
+  }
+  if (leer) h += `<p class="mut" style="margin-top:10px">${t.leerMappe}</p>`;
+  return h + '</div>';
+}
+
+/* ---------- Blätter: Verhör, Indiz, Auswahl, Akt ---------- */
+function oeffne(b) { blatt = b; blattLen = -1; tonStop(); zeichneBlatt(); }
+function zeichneBlatt() {
+  const el = document.getElementById('blatt');
+  if (!blatt || !S || S.phase !== 'laeuft' || !F) { el.classList.add('hidden'); document.body.style.overflow = ''; return; }
+  let h = '', len = 0;
+  if (blatt.typ === 'verhoer') { const r = verhoerBlatt(blatt.p); if (!r) { blatt = null; return zeichneBlatt(); } h = r.h; len = r.len; }
+  else if (blatt.typ === 'ev') h = evBlatt(blatt.e);
+  else if (blatt.typ === 'wahl') h = wahlBlatt(blatt);
+  else if (blatt.typ === 'akt') h = aktBlatt(blatt.akt);
+  const sc = el.scrollTop;
+  el.innerHTML = `<div class="in"><button class="zu" data-a="zu" aria-label="${t.schliessen}">×</button>${h}</div>`;
+  el.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  if (blattLen >= 0 && len > blattLen || (blattLen < 0 && blatt.typ === 'verhoer')) { const l = el.querySelectorAll('.sprech.ich'); if (l.length && len) l[l.length - 1].scrollIntoView({ block: 'start' }); else el.scrollTop = 0; }
+  else el.scrollTop = blattLen < 0 ? 0 : sc;
+  blattLen = len;
+  binden(el);
+}
+function rolleVon(p) { return meine().find(r => ICH.mappen[r].personen.some(x => x.k === p)); }
+function antwortText(P, e) {
+  if (e.r === 'lie') { const l = P.lies[e.li]; return e.alt >= 0 ? l.alt[e.alt] : e.ax && l.ax ? l.ax : l.a; }
+  if (e.r === 're') return P.re[e.e]; if (e.r === 'rx') return P.rx[e.e];
+  if (e.r === 'dfa') return P.dfa; if (e.r === 'dfx') return P.dfx;
+  return P.df[e.n] || P.df[0];
+}
+function antwortTon(k, e) {
+  if (e.r === 'lie') return 'p.' + k + '.lie.' + e.li + (e.alt >= 0 ? '.alt.' + e.alt : e.ax ? '.ax' : '');
+  if (e.r === 'df') return 'p.' + k + '.' + (e.n ? 'dfs.' + (e.n - 1) : 'dfl');
+  if (e.r === 'dfa' || e.r === 'dfx') return 'p.' + k + '.' + e.r;
+  return 'p.' + k + '.' + e.r + '.' + e.e;
+}
+const neuZeile = l => l && l.length ? `<div class="sprech sys">${t.neuMappe}: ${l.map(x => `<b>${esc(mitAz(x))}</b>`).join(', ')}</div>` : '';
+function verhoerBlatt(k) {
+  const r = rolleVon(k); if (!r) return null;
+  const m = ICH.mappen[r], p = m.personen.find(x => x.k === k), P = F.P[k];
+  const ein = m.prot.filter(e => e.p === k);
+  let h = `<div class="pkopf"><img src="${bild(k)}" alt=""><div><h2 style="margin:0">${esc(P.n)}</h2><div class="mut">${esc(P.r)}</div></div></div>`;
+  h += `<p class="mut" style="font-style:italic;margin-bottom:8px">${esc(P.open)} ${hoer('p.' + k + '.open')}</p>`;
+  for (const e of ein) {
+    if (e.a === 'q') h += `<div class="sprech ich">${esc(P.qs[e.i][0])}</div><div class="sprech sie">${esc(P.qs[e.i][1])}${hoer('p.' + k + '.q.' + e.i)}</div>` + neuZeile(e.neu);
+    else if (e.a === 'v') {
+      h += `<div class="sprech ich">${esc(F.FIN.erkl)}${esc(titel(e.e))}</div><div class="sprech sie">${esc(antwortText(P, e))}${hoer(antwortTon(k, e))}</div>`;
+      if (e.r === 'lie' && e.frisch) h += `<div style="text-align:center"><span class="stempel">${esc(F.FIN.luege)}</span></div>` + neuZeile(e.neu);
+      if (e.pend) h += `<div class="sprech sys">${esc(t.pend(P.n))}</div>`;
+    }
+  }
+  const kann = kannSchritt();
+  h += `<div class="unter">${t.schritte(meineSchritte())}${kann ? '' : ' · ' + warum()}</div><div class="fragen">`;
+  for (const i of p.offen) h += `<button data-a="frage" data-p="${k}" data-i="${i}" ${kann ? '' : 'disabled'}>${esc(P.qs[i][0])}</button>`;
+  h += `<button class="pri" data-a="vorlegen" data-p="${k}" ${kann ? '' : 'disabled'} style="text-align:center">${t.vorlegen}</button></div>`;
+  return { h, len: ein.length };
+}
+function evBlatt(e) {
+  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div><p>${hoer('ded.' + e)}</p>`; }
+  const E = F.EV[e]; if (!E || !ICH.sicht.includes(e)) return `<p class="mut">–</p>`;
+  const bes = (S.g.pool || {})[e] || S.g.besitz[e] || meine().find(r => ICH.mappen[r].ev.includes(e));
+  const mein = meine().some(r => ICH.mappen[r].ev.includes(e));
+  let h = `<div class="tw">${esc(F.AZ[e] || '')}</div><h2 style="margin-top:4px">${esc(E.t)}</h2>`;
+  if (E.img) h += `<img class="evbild" src="${bild(E.img)}" alt="">`;
+  h += `<div class="evtext">${esc(E.txt)}</div><p>${hoer('ev.' + e)}</p>`;
+  h += `<p class="mut">${t.quelle}: ${esc(F.SRC[e] || '')}${bes ? ' · ' + t.gefundenVon + ': ' + rollenName(bes, 'm') + ' / ' + rollenName(bes, 'w') : ''}</p>`;
+  if (ICH.exDa.includes(e) && E.exa) h += `<div class="sprech sys" style="text-align:left"><b>${esc(E.exl)}</b>${hoer('ev.' + e + '.ex.a')}<br>${esc(E.exa)}</div>`;
+  h += '<div style="height:10px"></div>';
+  if (!schluss()) {
+    if (mein && !haengt(e)) h += `<button class="pri" data-a="anheften" data-e="${e}">📌 ${t.anTafel}</button><div style="height:8px"></div>`;
+    else if (haengt(e)) h += `<p class="mut" style="margin-bottom:8px">📌 ${t.haengt}</p>`;
+    if (ICH.ex.includes(e)) h += `<button data-a="untersuchen" data-e="${e}" ${kannSchritt() ? '' : 'disabled'}>🔍 ${esc(E.exl)} · ${t.ereignisJa}</button><div style="height:8px"></div>`;
+    h += `<button data-a="verkn" data-e="${e}">🔗 ${t.verkn}</button>`;
+  }
+  return h;
+}
+function wahlBlatt(b) {
+  const liste = b.liste();
+  let h = `<h2 style="margin-top:4px">${esc(b.titel)}</h2><p class="mut">${esc(b.hinweis || '')}</p>`;
+  const erk = liste.filter(istErk), bew = liste.filter(x => !istErk(x));
+  if (erk.length) h += `<div class="unter">${t.erkenntnisse}</div>` + erk.map(x => `<button class="chip neu" data-a="waehle" data-e="${x}">${esc(titel(x))}</button>`).join('');
+  if (bew.length) h += `<div class="unter">${t.beweise}</div>` + bew.map(x => `<button class="chip" data-a="waehle" data-e="${x}">${esc(titel(x))}</button>`).join('');
+  return h;
+}
+function aktBlatt(a) {
+  const A = F.ACTS[a];
+  let h = `<div class="tw">${esc(A.k)}</div><h1 style="margin:4px 0 10px">${esc(A.t)}</h1><img class="aktbild" src="${bild(A.img)}" alt="">`;
+  if (a > 1) h += `<div class="card"><div class="tw">${esc(F.LEIT[a-1].q)}</div><p style="margin-top:6px">${esc(F.LEIT[a-1].a)} ${hoer('leit.' + (a-1) + '.a')}</p></div>`;
+  h += `<p style="margin:10px 0">${esc(A.p)} ${hoer('act.' + a)}</p><div class="card"><div class="tw">${L === 'de' ? 'Leitfrage' : 'Key question'}</div><p style="margin-top:6px;font-weight:600">${esc(F.LEIT[a].q)}</p></div><button class="pri" data-a="zu">${t.weiterlesen}</button>`;
+  return h;
+}
+
+/* ---------- Tafel ---------- */
+function tafelSeite(i) {
+  const jetzt = Date.now();
+  const refs = S.tafel.filter(z => z.ref), notizen = S.tafel.filter(z => !z.ref);
+  let h = `<h2>${t.tabT}</h2>`;
+  const erk = S.g.ded;
+  if (erk.length) h += `<div class="unter">${t.erkenntnisse}</div>` + erk.slice().reverse().map(d => `<button class="bew erk" data-a="ev" data-e="${d}"><b>${esc(F.DED[d].t)}</b><small>${esc(dedText(d))}</small></button>`).join('');
+  let bew = refs.filter(z => !istErk(z.ref)).map(z => z.ref);
+  if (schluss() && S.g.pool) bew = Object.keys(S.g.pool);
+  h += `<div class="unter">${t.beweise} (${bew.length})</div>`;
+  if (!bew.length) h += `<p class="mut">${t.leer}</p>`;
+  else h += `<p class="mut">${t.tafelH}</p>` + bew.slice().reverse().map(e => {
+    const z = refs.find(x => x.ref === e), bes = (S.g.pool || {})[e] || S.g.besitz[e];
+    const wer = z && z.von ? name(z.von) : '';
+    return `<button class="bew" data-a="ev" data-e="${e}"><span class="az">${esc(F.AZ[e] || '')}</span><b>${esc(F.EV[e].t)}</b><small>${bes ? rollenName(bes, (S.spieler.find(p => p.mappen.includes(bes)) || {}).anrede) : ''}${wer ? ' · ' + esc(wer) : ''}</small></button>`;
+  }).join('');
+  h += `<div class="unter">${t.notizen}</div><div class="card"><input id="pin" maxlength="280" placeholder="${t.heftenP}"><div style="height:8px"></div><button data-a="heften">${t.heften}</button></div>`;
+  h += '<div>' + notizen.slice().reverse().map(z => {
+    const min = Math.floor((jetzt - z.zeit) / 60000);
+    const darf = z.von === pid || S.gastgeber === pid;
+    return `<div class="zettel">${darf ? `<button class="x" data-a="abheften" data-id="${z.id}">×</button>` : ''}${esc(z.text)}<small>${t.von} ${esc(name(z.von))} · ${min < 1 ? t.jetzt : t.vor(min)}</small></div>`;
+  }).join('') + '</div>';
+  return h;
+}
+
+/* ---------- Gruppe ---------- */
+function gruppenSeite(i) {
+  const jetzt = Date.now();
+  let h = `<h2>${t.tabG}</h2><div class="card">` + S.spieler.map(p => {
+    const rollen = p.mappen.map(r => rollenName(r, p.anrede)).join(', ');
+    let rechts = '';
+    if (S.runde === 'ermitteln') rechts = p.fertig ? '✓ ' + t.fertigS : t.schritte(p.schritte);
+    if (!p.online) rechts = t.weg + (p.vertretung ? ` · ${t.vertr} ${esc(name(p.vertretung))}` : '');
+    const kann = !p.online && !p.vertretung && p.pid !== pid && p.wegSeit >= S.uebernahmeNach;
+    const gib = S.runde === 'ermitteln' && p.pid !== pid && p.online && (i.schritte || 0) > 0;
+    return `<div class="sp"><span class="dot ${p.online ? 'on' : ''}"></span><div><div class="n">${esc(p.name)}${p.pid === pid ? ' ('+t.du+')' : ''}${S.gastgeber === p.pid ? ' <span class="stern">★</span>' : ''}</div><div class="r">${esc(rollen)}</div></div><div class="rechts">${rechts}${kann ? `<br><button class="klein ghost" data-a="uebern" data-p="${p.pid}">${t.uebern}</button>` : ''}${p.vertretung === pid ? `<br><button class="klein ghost" data-a="zurueck" data-p="${p.pid}">${t.zurueckg}</button>` : ''}${gib ? `<br><button class="klein ghost" data-a="geben" data-p="${p.pid}">${t.geben}</button>` : ''}</div></div>`;
+  }).join('') + '</div>';
+  h += `<h2>${t.schnellT}</h2><div class="schnell">` + Object.keys(t.sch).map(k => `<button data-a="schnell" data-k="${k}">${t.sch[k]}</button>`).join('') + '</div>';
+  if (leitet(i) && !(S.abstimmung && S.abstimmung.offen) && !schluss()) h += `<h2>${t.abst}</h2><button class="ghost" data-a="eigene">${t.eigene}</button>`;
+  h += `<h2>${t.protokoll}</h2><div class="card log">` + S.log.slice().reverse().filter(e => e.w !== 'schnell' && t.log[e.w]).slice(0, 15).map(e => {
+    const min = Math.floor((jetzt - e.z) / 60000);
+    return `<div>${min < 1 ? t.jetzt : t.vor(min)}: ${e.p ? '<b>' + esc(name(e.p) || '?') + '</b> ' : ''}${t.log[e.w]}${e.rolle ? ' (' + rollenName(e.rolle, 'm') + ')' : ''}${e.person && F.P[e.person] ? ': ' + esc(F.P[e.person].n) : ''}${e.ded && F.DED[e.ded] ? ': ' + esc(F.DED[e.ded].t) : ''}${e.an ? ' → ' + esc(name(e.an)) : ''}${e.text ? ': „' + esc(e.text) + '“' : ''}</div>`;
+  }).join('') + '</div>';
+  h += `<div style="height:16px"></div><button class="ghost klein" id="lang2">${t.sprache}</button>${recht()}`;
+  return h;
+}
+
+/* ---------- Anklage ---------- */
+const wortL = (k, id) => k === 'who' || k === 'help' ? (id === 'none' ? t.niemand : id === 'nohelp' ? t.keinHelfer : (F.P[id] || {}).n || '') : (F.WORDS[k][id] || '');
+const satz = z => z.who === 'none' ? t.satzKein : t.satz(wortL('who', z.who), wortL('how', z.how), wortL('why', z.why), wortL('help', z.help));
+function anklageSeite(i) {
+  const a = S.g.ank, n = S.spieler.filter(p => p.online).length;
+  let h = `<h2>${t.anklT}</h2>`;
+  if (!a.offen) {
+    const z = ICH.zettel, aendern = document.body.dataset.aendern === String(a.nr);
+    if (z && !aendern) {
+      h += `<div class="card"><div class="tw">${t.abgeben} ✓</div><p style="margin:8px 0">${esc(satz(z))}</p><p class="mut">${t.abgegebenN(a.abgegeben.length, n)}</p><div style="height:8px"></div><button class="ghost klein" data-a="anklaendern">${t.aendern}</button></div>`;
+    } else {
+      const op = (k, l) => `<option value="${k}">${esc(l)}</option>`;
+      const pers = S.g.bekannt;
+      h += `<p class="mut">${t.anklH}</p><div class="card">
+        <div class="tw">${esc(F.GAPQ.who)}</div><select id="a_who"><option value="">…</option>${S.akt >= 3 ? pers.map(p => op(p, F.P[p].n)).join('') : ''}${op('none', t.niemand)}</select>${S.akt >= 3 ? '' : `<p class="mut" style="margin:6px 0 10px">${t.anklAb3}</p>`}
+        <div class="tw">${esc(F.GAPQ.how)}</div><select id="a_how"><option value="">…</option>${S.g.worte.how.map(w => op(w, F.WORDS.how[w])).join('')}</select>
+        <div class="tw">${esc(F.GAPQ.why)}</div><select id="a_why"><option value="">…</option>${S.g.worte.why.map(w => op(w, F.WORDS.why[w])).join('')}</select>
+        <div class="tw">${esc(F.GAPQ.help)}</div><select id="a_help"><option value="">…</option>${op('nohelp', t.keinHelfer)}${pers.map(p => op(p, F.P[p].n)).join('')}</select>
+        <button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
+    }
+    if (leitet(i)) h += `<button class="ghost" data-a="anklab">${t.anklZurueck}</button><div style="height:8px"></div>`;
+    if (leitet(i) && a.abgegeben.length) h += `<button class="ghost" data-a="aufdecken">${t.aufdecken} (${a.abgegeben.length}/${n})</button>`;
+  } else {
+    h += `<div class="card"><div class="tw">${t.aufgedeckt}</div><table class="zt">` + Object.entries(a.zettel).map(([p, z]) => `<tr><td style="overflow-wrap:normal;padding-right:10px"><b>${esc(name(p))}</b></td><td>${esc(satz(z))}</td></tr>`).join('') + `</table></div>`;
+    h += `<div class="banner"><div class="tw">${t.gruppeSagt}</div><p style="margin:6px 0;font-weight:600">${esc(satz(a.gruppe))}</p><p class="mut" style="margin-bottom:10px">${t.mehrheit}</p>${leitet(i) ? `<button class="pri" data-a="einreichen">${t.einreichen}</button><div style="height:8px"></div><button class="ghost" data-a="anklneu">${t.neuWaehlen}</button>` : `<p class="mut">${t.einreichenWer}</p>`}</div>`;
+  }
+  return h;
+}
+
+/* ---------- Schlussverhör ---------- */
+function showZeilen(sh) {
+  let h = '';
+  let letzte = -1;
+  for (const v of sh.verlauf) {
+    const R = F.SHOW[v.r];
+    if (v.r !== letzte) { h += `<div class="sprech sie">${esc(R.s)}${hoer('show.' + v.r + '.s')}</div>`; letzte = v.r; }
+    if (v.res === 'pass') h += `<div class="sprech ich">${esc(F.FIN.nichts)}</div><div class="sprech sys">${esc(F.FIN.pass)}</div>`;
+    else {
+      h += `<div class="sprech ich">${esc(F.FIN.erkl)}${esc(titel(v.e))}</div>`;
+      if (v.res === 'hit') h += `<div class="sprech sie">${esc(v.rk && R.rk[v.e] ? R.rk[v.e] : R.r)}${hoer(v.rk && R.rk[v.e] ? 'show.' + v.r + '.r.' + v.e : 'show.' + v.r + '.r')}</div><div style="text-align:center"><span class="stempel">${t.treffer}</span></div><div class="sprech sys">${esc(v.hl && F.FIN['hit' + v.hl] ? F.FIN['hit' + v.hl] : F.FIN.hit)}</div>`;
+      else h += `<div class="sprech sie">${esc(v.res === 'weak' && R.wr ? R.wr : F.LDFL[v.n])}</div><div class="sprech sys">${esc(v.s >= 3 ? F.FIN.miss3 : v.s === 2 && F.FIN.miss1 ? F.FIN.miss1 : F.FIN.miss)}</div>`;
+    }
+  }
+  return { h, letzte };
+}
+function showSeite(i) {
+  const sh = S.g.show, P = F.P.lotte;
+  let h = `<div class="pkopf" style="margin-top:8px"><img src="${bild(sh.strikes >= 2 ? 'lotte' : sh.won >= 3 ? 'lotte_gebrochen' : sh.won >= 1 ? 'lotte_nervoes' : 'lotte')}" alt=""><div><h2 style="margin:0">${esc(P.n)}</h2><div class="mut">${t.showOrt}</div></div></div>`;
+  h += `<p class="tw">${t.treffer} ${sh.won} · ${t.fehlv} ${sh.strikes}/3</p><div class="sprech sys">${esc(F.FIN.open)}${hoer('fin.open')}</div>`;
+  const z = showZeilen(sh); h += z.h;
+  if (sh.q != null) {
+    if (z.letzte !== sh.q) h += `<div class="sprech sie">${esc(F.SHOW[sh.q].s)}${hoer('show.' + sh.q + '.s')}</div>`;
+    h += `<div class="card"><div class="tw">${t.widerlegen}</div><p class="mut" style="margin:6px 0 10px">${t.showWer}</p>`;
+    const vor = Object.entries(sh.vor);
+    for (const [p, e] of vor) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}: ${esc(titel(e))}</span>${leitet(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
+    h += `<button data-a="showvor">${t.vorschlagen}</button>`;
+    if (leitet(i)) h += `<div style="height:8px"></div><button class="pri" data-a="showselbst">${t.selbst}</button><div style="height:8px"></div><button class="ghost" data-a="showpass">${t.keinBeweis}</button>`;
+    h += '</div>';
+  }
+  return h;
+}
+
+/* ---------- Ergebnis ---------- */
+function endeSeite(i) {
+  const e = S.g.erg, sh = S.g.show || {};
+  let h = `<h2>${t.ergebnisT}</h2>`;
+  if (sh.alibi) {
+    const A = F.ALIBI[e.acc];
+    if (A) h += `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc(F.P[e.acc].n)}</b></div></div><div class="sprech sie">${esc(A.s)}${hoer('alibi.' + e.acc + '.s')}</div><div class="sprech sys">${esc(A.r)}${hoer('alibi.' + e.acc + '.r')}</div>`;
+    else h += `<div class="sprech sys">${esc(F.ALIBIX)}${hoer('alibix')}</div>`;
+  } else if (sh.verlauf) {
+    h += showZeilen(sh).h;
+    if (e.out === 'confess') h += `<div class="sprech sie">${esc(F.FIN.confess)}${hoer('fin.confess')}</div><div style="text-align:center"><span class="stempel">${L === 'de' ? 'Geständnis' : 'Confession'}</span></div><div class="sprech sys">${esc(F.FIN.led)}</div>${e.weak ? `<div class="sprech sys">${esc(F.FIN.weak)}</div>` : ''}`;
+    else h += `<div class="sprech sys">${esc(F.FIN.free)}${hoer('fin.free')}</div>`;
+  }
+  const N = F.NEWS[e.out] || F.NEWS.wrong_x;
+  h += `<div class="zeitung"><div class="kopfz">${t.zeitungK}</div><h3>${esc(N[0])}</h3><p>${esc(N[1])}</p></div>`;
+  h += `<div class="sterne">${'★'.repeat(e.stars)}<i>${'★'.repeat(5 - e.stars)}</i></div>`;
+  if (e.stat.ueber && e.out === 'confess') h += `<p class="mut" style="text-align:center">${t.nachspielS}</p>`;
+  h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
+  const ok = k => e.out === 'confess' ? (e.richtig[k] ? ' ✓' : ' ✗') : '';
+  if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${['who','how','why','help'].map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortL(k, e.gruppe[k]))}${ok(k)}</td></tr>`).join('')}</table></div>`;
+  h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
+  return h;
+}
+
+function warteraum() {
+  zeigeSpiel(false);
+  document.body.classList.remove('breit');
+  const i = ich() || {};
+  const link = location.origin + pfad(S.code);
+  const leitung = S.gastgeber === pid;
+  let h = `<div style="height:10px"></div><div class="brand">Truth Files · ${t.warte}</div>
+    <div class="gross">${esc(S.code)}</div>
+    <div class="qr"><img alt="QR" src="${API}/qr/${esc(S.code)}.svg${EXT ? '?basis=app' : ''}"></div>
+    <p class="mut" style="text-align:center;margin-bottom:10px">${t.ladeEin}</p>
+    <button id="teilen">${t.teilen}</button>
+    <div style="height:8px"></div><a class="btn ghost" style="border:1px solid var(--line);background:transparent" href="${DRUCK[L]}" data-druck target="_blank" rel="noopener">${t.druck}</a>
+    <p class="mut" style="text-align:center;margin-top:6px;font-size:13px">${t.druckH}</p>
+    <h2>${t.dabei} (${S.spieler.length}/${S.max})</h2><div class="card">` +
+    S.spieler.map(p => `<div class="sp"><span class="dot ${p.online ? 'on' : ''}"></span><div><div class="n">${esc(p.name)}${p.pid === pid ? ' ('+t.du+')' : ''}${S.gastgeber === p.pid ? ' <span class="stern">★</span> <span class="r">' + t.gast + '</span>' : ''}</div><div class="r">${p.rolle ? rollenName(p.rolle, p.anrede) : '–'}</div></div></div>`).join('') + '</div>' +
+    `<h2>${t.rolleW}</h2><div class="rollen">` + ROLLEN_REIHE.map(r => {
+      const wer = S.spieler.find(p => p.rolle === r);
+      const meine = wer && wer.pid === pid;
+      return `<button class="rolle ${meine ? 'meine' : ''} ${wer && !meine ? 'belegt' : ''}" data-a="rolle" data-r="${r}" ${wer && !meine ? 'disabled' : ''}><b>${rollenName(r, i.anrede)}</b>${ROLLEN[r][L][2]}<span class="wer">${wer ? esc(wer.name) : t.frei}</span></button>`;
+    }).join('') + `</div><div style="height:10px"></div><button class="ghost" data-a="rolle" data-r="">${t.zufall}</button><div style="height:22px"></div>`;
+  if (leitung) h += `<button class="pri" data-a="start" ${S.spieler.length < S.min ? 'disabled' : ''}>${t.start}</button><p class="mut" style="text-align:center;margin-top:6px">${t.ab2}</p>`;
+  else h += `<p class="tw" style="text-align:center">${t.wartAuf} ${esc(name(S.gastgeber))} …</p>`;
+  h += `<div style="height:22px"></div><button class="ghost klein" data-a="verlassen">${t.verlassen}</button> <button class="ghost klein" id="lang2">${t.sprache}</button>${recht()}`;
+  app.innerHTML = h;
+  document.getElementById('teilen').onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title:'Truth Files', text:t.titel + ': ' + S.code, url:link }); return; } catch {} }
+    try { await navigator.clipboard.writeText(link); toast(t.kopiert); } catch { prompt('Link', link); }
+  };
+  binden(app);
+}
+
+/* ---------- Knöpfe ---------- */
+function verlasseRaum() { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); if (ws) { ws.onclose = null; try { ws.close(); } catch {} } S = null; ICH = null; code = null; blatt = null; history.pushState(null, '', pfad()); startseite(); }
+function waehle(titelT, hinweis, liste, auf, zurueck) { wahlAuf = auf; oeffne({ typ:'wahl', titel:titelT, hinweis, liste, zurueck }); }
+function binden(root) {
+  const pin = document.getElementById('pin'); if (pin) pin.onkeydown = e => { if (e.key === 'Enter') { const b = app.querySelector('[data-a="heften"]'); if (b) b.click(); } };
+  const l2 = document.getElementById('lang2'); if (l2) l2.onclick = umschalten;
+  root.querySelectorAll('[data-ton]').forEach(b => b.onclick = e => { e.stopPropagation(); ton(tonKeys(b.dataset.ton)); });
+  root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a, d = b.dataset;
+    if (a === 'rolle') senden({ t:'rolle', rolle:d.r || null });
+    else if (a === 'start') senden({ t:'start' });
+    else if (a === 'verlassen') { senden({ t:'verlassen' }); verlasseRaum(); }
+    else if (a === 'neugruppe') verlasseRaum();
+    else if (a === 'fertig') senden({ t:'fertig' });
+    else if (a === 'nichtfertig') senden({ t:'fertig', wert:false });
+    else if (a === 'weiter') senden({ t:'weiter' });
+    else if (a === 'heften') { const v = document.getElementById('pin').value.trim(); if (v) { geheftet = true; senden({ t:'anheften', text:v }); } }
+    else if (a === 'abheften') senden({ t:'abheften', id:+d.id });
+    else if (a === 'schnell') { senden({ t:'schnell', k:d.k }); toast('✓ ' + t.sch[d.k]); }
+    else if (a === 'stimme') senden({ t:'stimme', wahl:+d.w });
+    else if (a === 'auszaehlen') senden({ t:'auszaehlen' });
+    else if (a === 'abstzu') { abstimmungZu = true; zeichnen(); }
+    else if (a === 'eigene') { const f = prompt(t.eigene); if (!f) return; const o = prompt('Optionen (mit Komma) / options (comma separated)', L === 'de' ? 'Ja, Nein' : 'Yes, No'); if (!o) return; senden({ t:'abstimmung', frage:f, optionen:o.split(',').map(s => s.trim()).filter(Boolean) }); }
+    else if (a === 'uebern') senden({ t:'uebernehmen', von:d.p });
+    else if (a === 'zurueck') senden({ t:'zurueckgeben', von:d.p });
+    else if (a === 'geben') { senden({ t:'geben', an:d.p }); toast('✓ ' + t.gegeben); }
+    // Spiel
+    else if (a === 'zu') { const z = blatt && blatt.zurueck; blatt = z || null; blattLen = -1; tonStop(); zeichneBlatt(); }
+    else if (a === 'verhoer') oeffne({ typ:'verhoer', p:d.p });
+    else if (a === 'frage') senden({ t:'frage', p:d.p, i:+d.i });
+    else if (a === 'vorlegen') { const p = d.p, zur = { typ:'verhoer', p }; waehle(t.vorlegenT, t.vorlegenH, sichtbar, e => { blatt = zur; blattLen = 0; senden({ t:'vorlegen', p, e }); zeichneBlatt(); }, zur); }
+    else if (a === 'spot') senden({ t:'spot', id:d.id });
+    else if (a === 'ereignis') senden({ t:'ereignis', i:+d.i, wahl:'ja' });
+    else if (a === 'ev') { delete neuEv[d.e]; oeffne({ typ:'ev', e:d.e }); }
+    else if (a === 'anheften') senden({ t:'anheften', ref:d.e });
+    else if (a === 'untersuchen') senden({ t:'untersuchen', e:d.e });
+    else if (a === 'verkn') { const e = d.e, zur = { typ:'ev', e }; waehle(t.verknT, t.verknH, () => ICH.sicht.filter(x => x !== e), x => { blatt = zur; senden({ t:'verknuepfen', a:e, b:x }); zeichneBlatt(); }, zur); }
+    else if (a === 'waehle') { if (wahlAuf) wahlAuf(d.e); }
+    else if (a === 'leit') { if (S.frei) senden({ t:'leit' }); else mitKauf(t.kaufT, t.kaufX, () => { senden({ t:'frei' }); senden({ t:'leit' }); }); }
+    else if (a === 'anklstart') { if (confirm(S.akt >= 3 ? t.anklFrage : t.suizidFrage)) senden({ t:'anklage_start' }); }
+    else if (a === 'anklab') senden({ t:'anklage_ab' });
+    else if (a === 'anklabgeben') {
+      const v = k => (document.getElementById('a_' + k) || {}).value || '';
+      const z = { who:v('who'), how:v('how'), why:v('why'), help:v('help') };
+      if (!z.who || (z.who !== 'none' && (!z.how || !z.why || !z.help || z.help === z.who))) return toast(t.fehler.eingabe);
+      delete document.body.dataset.aendern; senden({ t:'anklage', ...z });
+    }
+    else if (a === 'anklaendern') { document.body.dataset.aendern = String(S.g.ank.nr); zeichnen(); }
+    else if (a === 'aufdecken') senden({ t:'aufdecken' });
+    else if (a === 'einreichen') senden({ t:'einreichen' });
+    else if (a === 'anklneu') senden({ t:'anklage_neu' });
+    else if (a === 'showvor') waehle(t.widerlegen, '', sichtbar, e => { blatt = null; senden({ t:'vorschlag', e }); zeichneBlatt(); });
+    else if (a === 'showselbst') waehle(t.widerlegen, '', sichtbar, e => { blatt = null; senden({ t:'show_wahl', e }); zeichneBlatt(); });
+    else if (a === 'shownimm') senden({ t:'show_wahl', e:d.e });
+    else if (a === 'showpass') senden({ t:'show_pass' });
+  });
+}
+
+/* ---------- Was sich geändert hat ---------- */
+function bemerke(alt, neu) {
+  if (alt && neu.tafel.length > alt.tafel.length && tab !== 'tafel') neuTafel = true;
+  if (alt && alt.runde !== neu.runde) {
+    if (neu.runde === 'besprechung') { tab = 'tafel'; neuTafel = false; if (navigator.vibrate) navigator.vibrate([60,60,60]); }
+    if (['anklage','show','ende'].includes(neu.runde)) { tab = 'mappen'; blatt = null; window.scrollTo(0, 0); }
+  }
+  if (neu.abstimmung && neu.abstimmung.offen && (!alt || !alt.abstimmung || alt.abstimmung.id !== neu.abstimmung.id)) abstimmungZu = false;
+  if (neu.phase !== 'laeuft' || !neu.g) return;
+  // Neuer Akt: Auftaktblatt, je Gerät nur einmal
+  const key = 'tf_akt_' + neu.code, gesehen = +(sessionStorage.getItem(key) || localStorage.getItem(key) || 0);
+  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { localStorage.setItem(key, neu.akt); } catch {} oeffne({ typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a'] : []).concat('act.' + neu.akt)), 400); }
+  // Schlussverhör: das Gerät der Leitung spricht
+  if (F && neu.runde !== 'ermitteln' && neu.g.show && neu.g.show.verlauf && S && leitetStand(neu)) {
+    const a = alt && alt.g && alt.g.show && alt.g.show.verlauf ? alt.g.show : null, sh = neu.g.show;
+    const keys = [];
+    if (!a) keys.push('fin.open');
+    if (a && sh.verlauf.length > a.verlauf.length) {
+      const v = sh.verlauf[sh.verlauf.length - 1];
+      if (v.res === 'hit') keys.push(v.rk ? 'show.' + v.r + '.r.' + v.e : 'show.' + v.r + '.r', v.hl && F.VP.k['fin.hit.' + v.hl] ? 'fin.hit.' + v.hl : 'fin.hit');
+      else if (v.res === 'pass') keys.push('fin.pass');
+      else keys.push(v.res === 'weak' ? 'show.' + v.r + '.wr' : 'ldfl.' + v.n, v.s >= 3 ? 'fin.miss3' : v.s === 2 && F.VP.k['fin.miss.1'] ? 'fin.miss.1' : 'fin.miss');
+    }
+    if (neu.runde === 'show' && (!a || sh.round !== a.round) && sh.q != null) keys.push('show.' + sh.q + '.s');
+    if (neu.runde === 'ende' && alt && alt.runde === 'show') keys.push(neu.g.erg.out === 'confess' ? 'fin.confess' : 'fin.free');
+    if (keys.length) setTimeout(() => ton(keys), 300);
+  }
+  if (F && alt && alt.runde !== 'ende' && neu.runde === 'ende' && neu.g.show && neu.g.show.alibi && leitetStand(neu)) { const acc = neu.g.erg.acc; setTimeout(() => ton(F.ALIBI[acc] ? ['alibi.' + acc + '.s', 'alibi.' + acc + '.r'] : ['alibix']), 300); }
+}
+function leitetStand(n) { return n.gastgeber === pid || !!(ICH && ICH.mappen.kommissar); }
+function antwort(m) {
+  if (m.neu && m.neu.length) { m.neu.forEach(e => neuEv[e] = 1); toast(t.neuMappe + ': ' + m.neu.map(mitAz).join(', ')); if (navigator.vibrate) navigator.vibrate(60); }
+  if (m.treffer) { if (navigator.vibrate) navigator.vibrate([80,50,80]); }
+  if (m.ded) { toast(t.neuErk + ': ' + titel(m.ded)); oeffne({ typ:'ev', e:m.ded }); if (navigator.vibrate) navigator.vibrate([80,50,80]); }
+  if (m.ton) setTimeout(() => ton(tonKeys(m.ton)), 200);
+}
+
+// Wartezeiten der Abwesenden laufen sichtbar weiter
+setInterval(() => { if (S && S.phase !== 'warteraum' && (tab === 'gruppe' || document.body.classList.contains('breit'))) { S.spieler.forEach(p => { if (!p.online) p.wegSeit += 15000; }); zeichnen(); } }, 15000);
+
+let bz; window.addEventListener('resize', () => { clearTimeout(bz); bz = setTimeout(() => { if (S && S.phase === 'laeuft') zeichnen(); }, 200); });
+window.addEventListener('popstate', () => location.reload());
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[data-druck]'); if (!l) return; if (kaufLaedt()) { e.preventDefault(); return toast(t.kaufLaedt); } if (gekauft()) return; e.preventDefault(); mitKauf(t.kaufDruckT, t.kaufDruckX, () => { location.href = l.href; }); }, true);
+if (['localhost','127.0.0.1'].includes(location.hostname) || window.__tfApi) window.__tf = { senden, get S() { return S; }, get ICH() { return ICH; }, get F() { return F; } };   // nur für Tests am eigenen Rechner
+document.documentElement.lang = L;
+if (m) profil(m[1]); else startseite();
+})();
+</script>
+<script>
+(function(){
+  var busy=0,q=0;
+  function texts(el){var out=[];for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3)out.push(n);
+    else if(n.nodeType===1&&getComputedStyle(n).display==='inline')out=out.concat(texts(n))}return out}
+  function longest(ts){var m=0,r=document.createRange();ts.forEach(function(n){var re=/[^ \t\n\r\u00AD\u2013\u2014-]{4,}/g,x;
+    while(x=re.exec(n.nodeValue)){r.setStart(n,x.index);r.setEnd(n,x.index+x[0].length);var b=r.getBoundingClientRect();if(b.width>m)m=b.width}});return m}
+  function avail(el,cs){el.style.setProperty('overflow-wrap','anywhere','important');
+    var w=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.removeProperty('overflow-wrap');return w}
+  function fit(){q=0;busy=1;
+    var els=document.body?document.body.querySelectorAll('*'):[];
+    for(var i=0;i<els.length;i++){var el=els[i];
+      if(!el.clientWidth||el.id==='clk'||el.hasAttribute('data-nofit')||/^(SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|OPTION|svg)$/i.test(el.tagName))continue;
+      var cs=getComputedStyle(el);
+      if(cs.display==='inline'||/nowrap|pre/.test(cs.whiteSpace)||cs.textOverflow==='ellipsis')continue;
+      var ts=texts(el);if(!ts.some(function(n){return /[^\s]{4,}/.test(n.nodeValue)}))continue;
+      if(el.style.zoom)el.style.zoom='';
+      var lw=longest(ts),aw=avail(el,cs);if(lw<=aw+0.5)continue;
+      el.style.zoom=Math.max(0.5,Math.floor((aw-2)/lw*100)/100);el.dataset.wf=1;
+    }
+    busy=0}
+  function later(){if(!busy&&!q)q=requestAnimationFrame(fit)}
+  window.wortFit=fit;
+  document.addEventListener('DOMContentLoaded',function(){
+    new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});
+    addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);later()});
+})();
+</script>
+</body>
+</html>
