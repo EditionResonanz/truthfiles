@@ -279,7 +279,7 @@ async function schranke(o){
     <div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
     <p class="tfkm" aria-live="polite"></p></div>`;
   document.body.appendChild(w);
-  zaehl(o.quelle === 'karte' ? 'Kaufblatt von der Fallkarte' : 'Schranke gezeigt', fall);
+  zaehl(o.quelle === 'karte' ? 'Kaufblatt von der Fallkarte' : o.quelle === 'spiel' ? 'Kaufblatt im Spiel' : 'Schranke gezeigt', fall);
   const msg = w.querySelector('.tfkm'), zu = () => w.remove();
   const fertig = () => { if (hat(fall)){ msg.textContent = ungespeichert ? L.voll : L.ok; setTimeout(() => { zu(); if (o.onFrei) o.onFrei(); }, ungespeichert ? 5000 : 900); return true; } return false; };
   const neuAuf = () => { zu(); schranke(o); };
@@ -322,6 +322,40 @@ async function schranke(o){
       msg.textContent = da.length ? L.wh.replace('{f}', liste(L, da.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
     } catch (e) { msg.textContent = L.fehler; }
   });
+}
+
+// ---------- Kaufknopf im Spiel: auf dem Titelbild und im Archiv, von Anfang an sichtbar ----------
+// Die Schranke kommt erst am Ende von Akt I. Wer den Fall gleich ganz haben will, findet hier den Knopf dazu.
+const SEITE = (() => { const z = /^\/fall([23])\//.exec(location.pathname); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; })();
+const DIREKT = {
+  de: {k: 'Ganzen Fall freischalten', t: 'Ganzen Fall freischalten', x: 'Akt I spielst du gratis. Mit der Freischaltung gehört dir der Fall bis zur Auflösung, ohne Unterbrechung.'},
+  en: {k: 'Unlock the full case', t: 'Unlock the full case', x: 'Act I is free to play. Unlock the case and it is yours through to the solution, without interruption.'},
+};
+function knoepfe(){
+  if (!SEITE || !document.body) return;
+  const da = document.querySelectorAll('[data-tfk-direkt]');
+  if (hat(SEITE)){ da.forEach(x => x.remove()); return; }
+  const sp = sprache(), p = PRODUKTE[FUER[SEITE]];
+  const text = DIREKT[sp].k + (STORE ? '' : ' · ' + (sp === 'en' ? p.preisEn : p.preis));
+  const setzen = (nach, klasse, stil) => {
+    if (!nach || !nach.parentNode) return;
+    let b = nach.parentNode.querySelector('[data-tfk-direkt]');
+    if (!b){ b = document.createElement('button'); b.type = 'button'; b.className = klasse; b.setAttribute('data-tfk-direkt', ''); if (stil) b.style.cssText = stil; nach.insertAdjacentElement('afterend', b); }
+    if (b.textContent !== text) b.textContent = text;
+  };
+  setzen(document.getElementById('tLib'), 'tlink', '');
+  setzen(document.querySelector('#home #case1'), 'btn ghost', 'width:100%;margin-top:12px');
+}
+if (SEITE){
+  const los = () => { knoepfe(); try { new MutationObserver(knoepfe).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']}); } catch (e) {} };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
+  // Die Spiele schreiben beim Sprachwechsel ihre Oberfläche neu: deshalb ein Klick-Hörer am Dokument und Nachsetzen nach jedem Klick.
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('[data-tfk-direkt]');
+    if (b){ ev.preventDefault(); ev.stopPropagation(); const sp = sprache(); schranke({fall: SEITE, lang: sp, titel: DIREKT[sp].t, text: DIREKT[sp].x, quelle: 'spiel', onFrei: knoepfe}); return; }
+    setTimeout(knoepfe, 0);
+  }, true);
+  hoerer.push(knoepfe);
 }
 
 // Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
