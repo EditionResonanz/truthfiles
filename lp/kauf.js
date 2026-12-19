@@ -47,7 +47,7 @@ const T = {
     spaeter: 'Später', wieder: 'Schon gekauft? Käufe wiederherstellen', mail: 'E-Mail-Adresse vom Kauf', holen: 'Code senden', code: 'Freischaltcode',
     codeDa: 'Wenn zu {m} ein Kauf gehört, ist jetzt ein sechsstelliger Code dorthin unterwegs. Er gilt 15 Minuten. Schau auch im Spam-Ordner nach. Kommt nichts an, prüf die Adresse: Es muss die vom Kauf sein.', code6: 'Code aus der E-Mail', code6K: 'Freischalten', codeFalsch: 'Der Code stimmt nicht. Bitte prüf ihn noch einmal.', codeAlt: 'Der Code ist abgelaufen. Bitte fordere einen neuen an.', zuOft: 'Zu viele Versuche. Bitte versuch es in einer Stunde noch einmal.',
     gvoll: 'Dieser Kauf ist schon auf 3 Geräten aktiv. Gib eines frei, dann geht es hier weiter. Das freigegebene Gerät verliert die Freischaltung.', gfrei: 'Gerät {n} freigeben (aktiv seit {d})', gfreiVoll: 'In den letzten 30 Tagen wurden schon mehrmals Geräte gewechselt. Schreib uns an post@truthfiles.app, wir helfen dir.', versand: 'Die E-Mail konnte gerade nicht verschickt werden. Bitte versuch es gleich noch einmal.',
-    geraete: 'Gilt auf bis zu 3 Geräten (Handy, Tablet, Laptop): dort „Käufe wiederherstellen“ wählen.', gesperrt: 'Deine Freischaltung wurde auf ein anderes Gerät übertragen. Über „Käufe wiederherstellen“ holst du sie hierher zurück.', mailApp: 'E-Mail-Adresse oder Freischaltcode', wiederK: 'Schon gekauft? Hier freischalten', codeK: 'Freischalten', codeNein: 'Dieser Code ist nicht gültig.', codeFrage: 'Woanders gekauft? Gib die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein.', codeFrageAlt: 'Hast du einen Freischaltcode?',
+    geraete: 'Gilt auf bis zu 3 Geräten (Handy, Tablet, Laptop): dort „Käufe wiederherstellen“ wählen.', gesperrt: 'Deine Freischaltung wurde auf ein anderes Gerät übertragen. Über „Käufe wiederherstellen“ holst du sie hierher zurück.', mailApp: 'E-Mail-Adresse oder Freischaltcode', wiederK: 'Schon gekauft? Hier freischalten', codeK: 'Freischalten', codeNein: 'Dieser Code ist nicht gültig.', codeFrage: 'Woanders gekauft? Gib die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein.', playNicht: 'Google Play ließ sich gerade nicht abfragen.', codeFrageAlt: 'Hast du einen Freischaltcode?',
     spaeterK: 'Der Zahlungsdienst antwortet gerade nicht. Bitte versuch es in ein paar Minuten noch einmal. Dein Kauf geht nicht verloren.',
     neinT: 'Zu diesem Kauf liegt keine gültige Zahlung vor', neinX: 'Die Kasse kennt zu dieser Nummer keine abgeschlossene Zahlung: Sie wurde abgebrochen, ist abgelaufen oder wurde erstattet. Es ist nichts freigeschaltet. Wurde dir trotzdem Geld abgebucht, schreib an post@truthfiles.app, Kaufnummer: {id}',
     leerT: 'Hier wartet kein Kauf', leerX: 'Auf diesem Gerät ist keine Zahlung offen. Gekaufte Fälle erkennst du auf der Startseite am Stempel „Freigeschaltet“.',
@@ -76,7 +76,7 @@ const T = {
     spaeter: 'Later', wieder: 'Already bought? Restore purchases', mail: 'Email used for the purchase', holen: 'Send code', code: 'Access code',
     codeDa: 'If a purchase belongs to {m}, a six-digit code is now on its way there. It is valid for 15 minutes. Please check your spam folder too. If nothing arrives, check the address: it must be the one used for the purchase.', code6: 'Code from the email', code6K: 'Unlock', codeFalsch: 'That code is not right. Please check it again.', codeAlt: 'The code has expired. Please request a new one.', zuOft: 'Too many attempts. Please try again in an hour.',
     gvoll: 'This purchase is already active on 3 devices. Release one to continue here. The released device loses its unlock.', gfrei: 'Release device {n} (active since {d})', gfreiVoll: 'Devices were switched several times in the last 30 days. Write to post@truthfiles.app and we will help.', versand: 'The email could not be sent just now. Please try again in a moment.',
-    geraete: 'Works on up to 3 devices (phone, tablet, laptop): choose “Restore purchases” there.', gesperrt: 'Your unlock was moved to another device. Use “Restore purchases” to bring it back here.', mailApp: 'Email or access code', wiederK: 'Already bought? Unlock here', codeK: 'Unlock', codeNein: 'This code is not valid.', codeFrage: 'Bought elsewhere? Enter the email used for the purchase, or your access code.',
+    geraete: 'Works on up to 3 devices (phone, tablet, laptop): choose “Restore purchases” there.', gesperrt: 'Your unlock was moved to another device. Use “Restore purchases” to bring it back here.', mailApp: 'Email or access code', wiederK: 'Already bought? Unlock here', codeK: 'Unlock', codeNein: 'This code is not valid.', codeFrage: 'Bought elsewhere? Enter the email used for the purchase, or your access code.', playNicht: 'Google Play could not be checked just now.',
     spaeterK: 'The payment service is not answering right now. Please try again in a few minutes. Your purchase is not lost.',
     neinT: 'There is no valid payment for this purchase', neinX: 'The checkout has no completed payment for this number: it was cancelled, has expired or was refunded. Nothing has been unlocked. If you were charged anyway, write to post@truthfiles.app, purchase number: {id}',
     leerT: 'No purchase is waiting here', leerX: 'There is no open payment on this device. You can tell purchased cases on the home page by the “Unlocked” stamp.',
@@ -201,7 +201,7 @@ async function playKaufen(sku){
 // Das geschieht nur, wenn die Liste vollständig und ohne Netzfehler geprüft wurde. Der Spielstand bleibt.
 async function playWiederherstellen(){
   const d = await play(); if (!d) return 0;
-  const liste = await d.listPurchases(); let n = 0, sicher = true; const da = new Set(), daS = new Set();
+  const liste = typeof d.listPurchases === 'function' ? (await d.listPurchases()) || [] : []; let n = 0, sicher = true; const da = new Set(), daS = new Set();
   for (const p of liste){
     try { const e = await playPruefen(p.itemId, p.purchaseToken); (e.faelle || []).forEach(f => da.add(f)); (e.stimme || []).forEach(f => daS.add(f)); n++; }
     catch (e) { if (!e.endgueltig) sicher = false; }
@@ -735,7 +735,9 @@ async function schranke(o){
   const wd = w.querySelector('.wd'); const wdAuf = async () => {
     if (imApp){
       msg.textContent = L.warte;
-      try { await playWiederherstellen(); if (await fertig()) return; msg.textContent = fehlt() + ' ' + L.codeFrage; } catch (e) { msg.textContent = L.fehler; return; }
+      // Klappt die Abfrage bei Google Play nicht, bleibt der zweite Weg offen: E-Mail-Adresse oder Freischaltcode.
+      try { await playWiederherstellen(); if (await fertig()) return; msg.textContent = fehlt() + ' ' + L.codeFrage; }
+      catch (e) { try { console.warn('Truth Files: Wiederherstellen über Google Play', e); } catch (x) {} zaehl('Wiederherstellen Fehler', fall + ' · ' + String((e && (e.name || '') + ' ' + (e.message || '')) || e).trim().slice(0, 80)); msg.textContent = L.playNicht + ' ' + L.codeFrage; }
     }
     stufeMail(); box.classList.add('on'); if (!imApp) feld.focus();
   };
