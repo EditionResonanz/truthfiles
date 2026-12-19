@@ -1,6 +1,7 @@
 /* Rückkehr von der Kasse: Sprache setzen, Ziel für den Link merken. Das Verbuchen macht lp/kauf.js. */
 (function(){
-  var l = 'de'; try { l = localStorage.getItem('tf_lang') || (navigator.language || 'de').slice(0, 2); } catch (e) {}
+  var l = ''; try { l = localStorage.getItem('tf_lang') || ''; } catch (e) {}
+  if (!l) l = (navigator.language || 'de').slice(0, 2);
   if (l !== 'en') l = 'de';
   document.documentElement.lang = l;
   var els = document.querySelectorAll('[data-' + l + ']');

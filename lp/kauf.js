@@ -156,8 +156,19 @@ function webKaufen(produkt, lang){
 }
 // Offene Zahlungen: Die Sitzungsnummer bleibt im Gerät (tf_kauf_offen), bis die Kasse sie bestätigt hat.
 // So geht eine bezahlte Bestellung auch bei Netzabbruch auf dem Rückweg nicht verloren.
-function offene(){ try { const o = JSON.parse(localStorage.getItem('tf_kauf_offen') || '[]'); return Array.isArray(o) ? o.filter(x => x && /^cs_(test|live)_[A-Za-z0-9]+$/.test(x.id) && Date.now() - x.t < 14 * 864e5) : []; } catch (e) { return []; } }
-function offenSetzen(o){ try { if (o.length) localStorage.setItem('tf_kauf_offen', JSON.stringify(o)); else localStorage.removeItem('tf_kauf_offen'); } catch (e) {} }
+// Kann das Gerät nicht speichern (Speicher voll oder gesperrt), hält der Arbeitsspeicher die Nummer für diese Sitzung (offenMem),
+// damit die Zahlung trotzdem geprüft wird; die Nummer bleibt dann auch in der Adresse stehen.
+let offenMem = [];
+const offenGut = x => x && /^cs_(test|live)_[A-Za-z0-9]+$/.test(x.id) && Date.now() - x.t < 14 * 864e5;
+function offene(){
+  let o = []; try { const j = JSON.parse(localStorage.getItem('tf_kauf_offen') || '[]'); if (Array.isArray(j)) o = j.filter(offenGut); } catch (e) {}
+  offenMem.filter(offenGut).forEach(x => { if (!o.some(y => y.id === x.id)) o.push(x); });
+  return o;
+}
+function offenSetzen(o){
+  offenMem = o.slice();
+  try { if (o.length) localStorage.setItem('tf_kauf_offen', JSON.stringify(o)); else localStorage.removeItem('tf_kauf_offen'); const z = JSON.parse(localStorage.getItem('tf_kauf_offen') || '[]'); return o.every(x => z.some(y => y.id === x.id)); } catch (e) { return false; }
+}
 // → 'ok' | 'netz' (später erneut) | 'wartet' (noch nicht bezahlt) | 'klaerung' | 'nein'
 async function sitzungPruefen(id){
   let r, d;
@@ -210,9 +221,9 @@ function zumZiel(){
 async function webRueckkehr(){
   const m = location.search.match(/[?&]kauf=(cs_(?:test|live)_[A-Za-z0-9]+)/);
   if (m){
-    const o = offene(); if (!o.some(x => x.id === m[1])) o.push({id: m[1], t: Date.now()}); offenSetzen(o);
-    // Die Nummer darf aus der sichtbaren Adresse verschwinden: Sie liegt jetzt im Gerät.
-    try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])kauf=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+    const o = offene(); if (!o.some(x => x.id === m[1])) o.push({id: m[1], t: Date.now()});
+    // Die Nummer darf aus der sichtbaren Adresse nur verschwinden, wenn sie sicher im Gerät liegt.
+    if (offenSetzen(o)) try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])kauf=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
   }
   if (!offene().length) return;
   const L = T[sprache()];
