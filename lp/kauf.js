@@ -10,7 +10,7 @@
      tfKauf.wennFrei(fn)                         → fn() nach jedem neuen Kauf (z. B. Rückkehr von Stripe)
    Produkte: fall1_rest 2,99 € (Rest von Fall 1), fall2 4,99 €, fall3 4,99 €, paket3 9,99 € (Fall 1 bis 3).
 
-   Zusatz „Freies Verhör mit Live-Stimme“ (0,99 € je Fall, 2,99 € für alle drei), nur solange die Kasse ihn verkauft:
+   Zusatz „Freies Verhör mit Live-Stimme“ (0,99 € je Fall, 2,79 € für alle drei), nur solange die Kasse ihn verkauft:
      tfKauf.schranke({fall, lang, stimme:true})  → Fall nicht gekauft: Kaufblatt mit hervorgehobenem Häkchen (nie vorausgewählt);
                                                    Fall gekauft: Blatt „Live-Stimme dazukaufen“; beides da: sofort onFrei
      tfKauf.stimme('fall2')                      → true, wenn der Zusatz für diesen Fall auf dem Gerät liegt
@@ -32,12 +32,12 @@ const ALLE = ['fall1', 'fall2', 'fall3'];
 // Zusatz „Freies Verhör mit Live-Stimme“: im Browser eigene Zahlungslinks der Kasse (Fall + Stimme in einer Zahlung, oder nur die Stimme),
 // in der Store-App eigene Google-Play-Produkte. Verkauft wird er nur, wenn die Kasse es meldet (Schalter dort).
 const VERHOER = 'https://truthfiles.truthfiles.workers.dev';
-const ZUSATZ = {fall: {preis: '0,99 €', preisEn: '€0.99'}, alle: {preis: '2,99 €', preisEn: '€2.99'}};
+const ZUSATZ = {fall: {preis: '0,99 €', preisEn: '€0.99'}, alle: {preis: '2,79 €', preisEn: '€2.79'}};
 const MIT = {
   fall1_rest: {web: 'fall1_rest_stimme', summe: '3,98 €', summeEn: '€3.98'},
   fall2: {web: 'fall_einzel_stimme', summe: '5,98 €', summeEn: '€5.98'},
   fall3: {web: 'fall_einzel_stimme', summe: '5,98 €', summeEn: '€5.98'},
-  paket3: {web: 'paket3_stimme', summe: '12,98 €', summeEn: '€12.98'},
+  paket3: {web: 'paket3_stimme', summe: '12,78 €', summeEn: '€12.78'},
 };
 const PLAY_STIMME = {fall1: 'stimme_fall1', fall2: 'stimme_fall2', fall3: 'stimme_fall3', alle: 'stimme_paket3'};
 const T = {
