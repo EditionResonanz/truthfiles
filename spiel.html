@@ -825,6 +825,7 @@ html.big .f0qs span,html.big .f0sp li{font-size:16.5px}
 html.big .legal{font-size:15px}
 .chat.sub{top:var(--chT,0px)}
 .chat.sub .chh{height:24vh;min-height:140px}
+@media(max-width:999px){.chat .chh,.chat.sub .chh{height:min(84vw,46vh,400px);min-height:230px}.chat .chh img{object-position:center 18%}.chat .chh::after{background:linear-gradient(#0000 62%,var(--bg))}}
 .soon{margin:0 0 14px;padding-left:20px;line-height:1.7}
 .mini.home{box-shadow:inset 0 0 0 1.5px #e9b949b3}
 .mini .hm{display:inline-block;margin-top:7px;padding:2px 9px;border-radius:99px;background:var(--gold);color:#1a1016;font:700 11.5px Inter,sans-serif}
@@ -1622,7 +1623,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.33';
+const TFVER='8.34';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -2687,8 +2688,21 @@ function openChat(k){const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide')
   if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
   $('#inp').classList.toggle('off',!ai);renderChips();micUi();$('#chat').classList.add('on');chatTop();$('#msgs').scrollTop=1e9}
 /* 8.15: Das Verhör liegt unter dem Fallkopf, damit Menü, Uhr und Ton immer erreichbar bleiben. */
-function chatTop(){const c=$('#chat');if(!c)return;const h=$('#case').classList.contains('on')?$('#case .chead'):null;const t=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;c.style.setProperty('--chT',t+'px');c.classList.toggle('sub',t>0)}
+function chatTop(){const c=$('#chat');if(!c)return;const h=$('#case').classList.contains('on')?$('#case .chead'):null;const t=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;c.style.setProperty('--chT',t+'px');c.classList.toggle('sub',t>0);chhFit()}
 addEventListener('resize',()=>{if($('#chat').classList.contains('on'))chatTop()});
+/* 8.34: Gesicht im Verhör immer frei (Bernds Regel: Köpfe nie abschneiden oder verdecken). FACE = Kopf oben und Kinn als Anteil der Bildhöhe.
+   Unter 1000 px wird der Ausschnitt je Person so gesetzt, dass der Kopf oben ganz drin ist und das Kinn über Name und Rolle liegt;
+   reicht der Platz nicht (große Schrift, kleines Gerät), wird der Bildkopf höher, höchstens 60 % der Fensterhöhe. */
+const FACE={wenzel:[.06,.46],hofmann:[.07,.5],krause:[.06,.49],auguste:[.06,.47],lotte:[.06,.45],emil:[.05,.5],kraemer:[.08,.47],seidel:[.09,.49],minna:[.09,.45],paul:[.08,.53],rosa:[.06,.42]};
+function chhFit(){const c=$('#chat .chh'),im=$('#chImg'),wh=c&&c.querySelector('.who');if(!c||!im||!wh)return;
+  c.style.height='';im.style.objectPosition='';
+  const f=FACE[curP||voP];if(!f||innerWidth>=1000||!$('#chat').classList.contains('on'))return;
+  const W=c.clientWidth,IH=W*(im.naturalWidth?im.naturalHeight/im.naturalWidth:4/3);let H=c.clientHeight;if(!W||!H)return;
+  const txt=H-wh.offsetTop,m=6,need=(f[1]-f[0])*IH+2*m+txt;
+  if(need>H){H=Math.max(H,Math.min(Math.ceil(need),Math.round(innerHeight*.6),Math.floor(IH)));c.style.height=H+'px'}
+  const N=H-txt,lo=f[1]*IH+m-N,hi=f[0]*IH-m;
+  const o=Math.max(0,Math.min((lo+hi)/2,IH-H));im.style.objectPosition='50% '+(-Math.round(o))+'px'}
+$('#chImg').addEventListener('load',()=>{if($('#chat').classList.contains('on'))chhFit()});
 function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$('#chat').classList.remove('on');curP=null;voP=null;voEnd('chat');if($('#case').classList.contains('on'))renderCase()}
 $('#chBack').onclick=closeChat;
 function renderChips(){if(!curP)return;const p=P[curP],asked=S.asked[curP]||[],pro=S.mode==='p'&&ai&&!ai.server;
