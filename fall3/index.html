@@ -13,7 +13,7 @@
 <script src="/lp/pwa.js" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
-<script src="/lp/kauf.js?v=1" defer></script>
+<script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER -->
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 3: Das Lösegeld von Kenwood, Chicago 1924. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -1589,7 +1589,7 @@ const SUS={elliot:['brille','verkaufsbuch','d_brille','d_frisch','versuch','voge
 const LVL=[Lt('Unklar'),Lt('Verdächtig'),Lt('Hauptverdacht'),Lt('Entlastet')];
 
 let ai=null,curP=null,hist=[];
-(async()=>{try{if(window.claude&&claude.use){ai=await claude.use('sample');if(ai&&curP){$('#inp').classList.remove('off');renderChips()}}}catch(e){ai=null}})();
+(async()=>{try{if(window.tfVerhoer&&tfVerhoer.server){ai=tfVerhoer;if(curP){$('#inp').classList.remove('off');renderChips()}}else if(window.claude&&claude.use){ai=await claude.use('sample');if(ai&&curP){$('#inp').classList.remove('off');renderChips()}}}catch(e){ai=null}})();
 
 /* =========== Stimmen (Fassung 6.1) ===========
    Jede vertonte Zeile liegt als audio/de/<Schlüssel>-<Teil>.mp3 oder (ab Fassung 7.2) in einer Sammeldatei, siehe VP. VK nennt je Schlüssel die Längen der Teile in Sekunden
@@ -1641,12 +1641,12 @@ function voStart(key,o){if(vxCur)voxStop();stopSay();voC={key,o,i:0,d:VK[key],el
 function voSay(key,o){o=o||{};if(!VK[key]||!voOn()||!voEl())return false;
   if(o.q&&voC){voQ.push([key,o]);return true}
   voHalt();voStart(key,o);return true}
-function voHalt(){clearTimeout(voT);voTok++;voQ=[];const c=voC;voC=null;
+function voHalt(){/* TFV-F3TON */try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}clearTimeout(voT);voTok++;voQ=[];const c=voC;voC=null;
   if(voA){voA.onended=voA.onerror=null;try{voA.pause()}catch(e){}}
   if(c&&c.o.end){try{c.o.end()}catch(e){}}}
 function voStop(){voHalt();voMark();voFlush()}
 /* Beendet nur, was zu einem Bereich gehört (Blatt, Verhör, Rückblende …). */
-function voEnd(ctx){voQ=voQ.filter(x=>(x[1].ctx||'')!==ctx);if(!voC||voC.ctx!==ctx)return;
+function voEnd(ctx){if(ctx==='chat')try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}voQ=voQ.filter(x=>(x[1].ctx||'')!==ctx);if(!voC||voC.ctx!==ctx)return;
   clearTimeout(voT);voTok++;if(voA){voA.onended=voA.onerror=null;try{voA.pause()}catch(e){}}voDone()}
 /* Führt fn frühestens nach ms aus und erst, wenn keine Stimme mehr spricht. */
 function voThen(fn,ms,gap){const t0=Date.now();if(!voC)return void setTimeout(fn,ms);
@@ -2157,7 +2157,7 @@ try{const ro=new ResizeObserver(titleFitSoon);ro.observe($('#title'));ro.observe
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(titleFitSoon);
 titleFitSoon();
 function renderPer(){
-  const card=k=>{const p=P[k],hid=!!p.cnd&&!p.cnd(),lock=p.act>S.act||hid,nl=(p.lies||[]).filter((l,i)=>S.lies.includes(k+':'+i)).length,as=S.asked[k]||[],op=lock||(S.mode==='p'&&ai)?0:p.qs.filter((x,i)=>qOk(x)&&(!as.includes(i)||flNeu(k,i))).length;
+  const card=k=>{const p=P[k],hid=!!p.cnd&&!p.cnd(),lock=p.act>S.act||hid,nl=(p.lies||[]).filter((l,i)=>S.lies.includes(k+':'+i)).length,as=S.asked[k]||[],op=lock||(S.mode==='p'&&ai&&!ai.server)?0:p.qs.filter((x,i)=>qOk(x)&&(!as.includes(i)||flNeu(k,i))).length;
    return `<button class="per ${lock?'lock':''}" data-pp="${k}" ${lock?'aria-disabled="true"':''}><img src="${IMG(k)}" alt="" loading="lazy">${lock?`<span class="tag">${p.act>S.act?ACTS[p.act].k:Lt('Spur fehlt')}</span>`:S.sus[k]?`<span class="tag l${S.sus[k]}">${LVL[S.sus[k]]}</span>`:p.cnd&&!(S.log[k]||[]).length?Lh`<span class="tag l1">Neu</span>`:''}<span class="bds">${nl?Lh`<span class="li">✓ ${nl} ${Lpl(nl,'Lüge','Lügen')} entlarvt</span>`:''}${op?Lh`<span>${op} offen</span>`:''}</span><div class="nm"><h3>${lock?'???':p.n}</h3><p>${lock?Lt('Noch unbekannt'):p.r}</p></div></button>`};
   $('#p-per').innerHTML=Lh`${guideNote('per')}<p class="cap2 pcap">Wen du für verdächtig hältst, entscheidest du selbst: im Verhör oben rechts oder auf der Pinnwand.</p><div class="ppl">${ORDER.map(card).join('')}</div>`;
 }
@@ -2201,7 +2201,7 @@ function hintTarget(){
       const qi=p.qs.findIndex((q,i)=>(q.u||[]).includes(key)&&qOk(q)&&!(S.asked[pk]||[]).includes(i));
       if(qi>=0)return {key,go:['q',pk,qi],l:[H1[key]||Lt('Jemand weiß mehr, als er dir bisher gesagt hat.'),Lh`Sprich mit ${p.n}.`,Lh`Frag ${p.n}: ${T(p.qs[qi].q)}`]};
       const li=(p.lies||[]).findIndex((l,i)=>(l.u||[]).includes(key)&&!S.lies.includes(pk+':'+i)&&lieEv(l).some(has));
-      if(li>=0&&!lieReady(pk,li)){const id=lieEv(p.lies[li]).find(has),pro=S.mode==='p'&&ai,qn=((LIEQ[pk]||[])[li]||[]).find(n=>qOk(p.qs[n]));
+      if(li>=0&&!lieReady(pk,li)){const id=lieEv(p.lies[li]).find(has),pro=S.mode==='p'&&ai&&!ai.server,qn=((LIEQ[pk]||[])[li]||[]).find(n=>qOk(p.qs[n]));
         if(pro)return {key,go:['lie',pk,id],l:[H1[key]||Lt('Jemand sagt dir nicht die Wahrheit.'),Lh`${p.n} verschweigt etwas. Lass dir erst die eigene Darstellung geben, dann lege das passende Indiz vor.`,Lh`Stell ${p.n} zuerst eine Frage zur Sache. Dann lege vor: ${T(nm(id))}.`]};
         if(qn==null)continue;
         return {key,go:['q',pk,qn],l:[H1[key]||Lt('Jemand sagt dir nicht die Wahrheit.'),Lh`${p.n} verschweigt etwas. Frag zuerst danach, dann lege das passende Indiz vor.`,Lh`Frag ${p.n}: ${T(p.qs[qn].q)}`]}}
@@ -2325,7 +2325,7 @@ function chatTop(){const c=$('#chat');if(!c)return;const h=$('#case').classList.
 addEventListener('resize',()=>{if($('#chat').classList.contains('on'))chatTop()});
 function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$('#chat').classList.remove('on');curP=null;voP=null;voEnd('chat');if($('#case').classList.contains('on'))renderCase()}
 $('#chBack').onclick=closeChat;
-function renderChips(){if(!curP)return;const p=P[curP],asked=S.asked[curP]||[],pro=S.mode==='p'&&ai;
+function renderChips(){if(!curP)return;const p=P[curP],asked=S.asked[curP]||[],pro=S.mode==='p'&&ai&&!ai.server;
   const list=pro?[]:p.qs.map((x,i)=>({...x,i})).filter(qOk);
   $('#chips').innerHTML=Lh`<button class="conf" data-conf>Indiz vorlegen</button>`+list.map(x=>`<button data-q="${x.i}" class="${asked.includes(x.i)&&!flNeu(curP,x.i)?'done':''}">${esc(x.q)}</button>`).join('');
   $('#q').placeholder=pro?Lh`Deine Frage an ${p.n.split(' ').pop()} …`:Lt('Eigene Frage stellen …')}
@@ -2357,7 +2357,7 @@ function vorhalt(k,id){const p=P[k],x=lie0(k);
 const vhN={};
 function vorhaltDfl(k){const p=P[k];if(p.dfa&&lieAll(k))return p.dfa;if(p.dfx&&lie0(k))return p.dfx;
   const l=[p.dfl,...(p.dfs||[])],n=vhN[k]=(vhN[k]||0)+1;return l[(n-1)%l.length]}
-async function aiVorhalt(k,id,name){const p=P[k],d=DED.find(x=>x.id===id),inh=String(d?d.x:EV[id].txt||'').replace(/\s+/g,' ').trim();
+async function aiVorhalt(k,id,name){if(ai&&ai.server)return '';const p=P[k],d=DED.find(x=>x.id===id),inh=String(d?d.x:EV[id].txt||'').replace(/\s+/g,' ').trim();
   const prompt=Lh`${aiKopf(k)}
 
 Dein Gegenüber legt dir jetzt ein Beweisstück vor und sagt: „Erklären Sie mir das.“
@@ -2494,9 +2494,27 @@ function aiKopf(k){const p=P[k],zg=(p.lies||[]).filter((l,i)=>S.lies.includes(k+
   return Lh`Du spielst eine Figur in einem Krimi-Rätselspiel. Chicago, ${fdate(S.min)} 1924, ${fmt(S.min)} Uhr. Der vierzehnjährige Tommy Kessler aus Kenwood kam am Mittwoch, 21. Mai, nicht von der Schule nach Hause. Ein getippter Brief verlangt zehntausend Dollar Lösegeld. ${S.pg?Lh`${S.pg==='w'?Lt('Eine Kommissarin'):Lt('Ein Kommissar')}${S.pn?Lt(' namens ')+S.pn:''} ermittelt im Auftrag der Familie Kessler und befragt dich. Wenn du dein Gegenüber ansprichst, dann nur mit „${pAddr()}“${S.pn?Lh` oder kurz „${S.pg==='w'?Lt('Frau Kommissarin'):Lt('Herr Kommissar')}“`:''}, höchstens einmal je Antwort.${S.pg==='w'?Lt(' Dass eine Frau ermittelt, ist in dieser Geschichte selbstverständlich; niemand wundert sich darüber.'):''}`:Lt('Im Auftrag der Familie Kessler wird ermittelt, und du wirst befragt. Sprich dein Gegenüber nie mit einer Anrede an, die ein Geschlecht verrät (kein „Herr“, „Frau“, „Fräulein“, „junger Mann“).')}
 
 ${flAi(k,p.ai)}${adm}`}
+/* TFV-SERVER: freies Verhör über truthfiles-Server (lp/verhoer.js). Rollenblätter liegen auf dem Server,
+   das Spiel schickt nur Figur, Frage und Spielstand. */
+function tfStand(k){const P_=P[k];return {akt:S.act,min:S.min,anrede:S.pg||'',name:S.pn||'',
+  luegen:(S.lies||[]).filter(x=>x.startsWith(k+':')).map(x=>+x.slice(k.length+1)),indizien:S.found.slice(),
+  vorgelegt:[],zusatz:[],stufe:k==='flora'?flL():0}}
+let tfBusy=false;
+async function tfFrage(k,p,q){if(tfBusy)return;tfBusy=true;
+  const verlauf=(S.log[k]||[]).filter(([w])=>w==='me'||w==='them').slice(-12).map(([w,t])=>({w,t}));
+  voEnd('chat');addMsg('me',q);const ty=typing(p);
+  let r;try{r=await tfVerhoer.frage({fall:'fall3',figur:k,name:p.n,frage:q,lang:LANG,stand:tfStand(k),verlauf,ton:voOn()})}catch(e){r={fehler:Lt('Keine Antwort erhalten. Bitte nochmal fragen.')}}
+  ty.remove();tfBusy=false;if(r&&r.audio){if(curP!==k)try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}else{try{tonVo(r.audio)}catch(e){}}}
+  if(r&&r.sperre==='aus'){ai=null;$('#inp').classList.add('off');note(Lt('Freie Fragen sind hier nicht verfügbar. Nutze die vorgeschlagenen Fragen.'));renderChips();return}
+  if(!r||r.fehler){note(r&&r.fehler||Lt('Keine Antwort erhalten. Bitte nochmal fragen.'));return}
+  spend(COST.ai);S.fq=S.fq||{};S.fq[k]=(S.fq[k]||0)+1;save();
+  const a=r.ausweich||!r.antwort?vorhaltDfl(k):String(r.antwort),el=say(k,'them',a);
+  if(el)tfVerhoer.meldeKnopf(el,{fall:'fall3',figur:k,frage:q,antwort:a,lang:LANG});
+  unlock((r.freischalten||[]).filter(id=>typeof id==='string').filter(id=>p.qs.some(x=>qOk(x)&&(x.u||[]).includes(id)&&EV[id]&&!S.found.includes(id))),curP===k);
+  (r.hinweise||[]).forEach(h=>note(h))}
 $('#inp').addEventListener('submit',async e=>{
   e.preventDefault();const q=$('#q').value.trim();if(!q||!ai||!curP)return;if(outOfTime())return toast(Lt('Keine Zeit mehr.'),1);$('#q').value='';
-  const k=curP,p=P[k];
+  const k=curP,p=P[k];if(ai.server)return void tfFrage(k,p,q);
   const verlauf=(S.log[k]||[]).filter(([w])=>w==='me'||w==='them').slice(-12).map(([w,t])=>(w==='me'?(S.pg?pTitle():Lt('Frage'))+': ':p.n+': ')+t).join('\n');
   voEnd('chat');addMsg('me',q);const ty=typing(p);spend(COST.ai);S.fq=S.fq||{};S.fq[k]=(S.fq[k]||0)+1;save();
   const known=S.found.map(id=>EV[id].t).join(', ');

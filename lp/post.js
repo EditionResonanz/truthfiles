@@ -1,12 +1,12 @@
 /* Truth Files · „Sag mir Bescheid, wenn ein neuer Fall erscheint“
-   Double-Opt-in über den eigenen Webspace (tf-post/api.php). Kein Pop-up.
+   Double-Opt-in: Die Seite spricht nur mit unserer Kasse (POST /nl), die reicht an das Skript auf dem Webspace weiter. Kein Pop-up.
    Einbau:  <script src="/lp/post.js"></script>
             tfPost.mount(element, {lang:'de'|'en', quelle:'akt1'|'ende'|'website', nein:true})
    nein:true zeigt „Nein danke“; das Gerät merkt es sich (tf_post = 'nein').
    Nach erfolgreicher Anmeldung tf_post = 'an'; dann erscheint das Modul nur noch als Dank. */
 (() => {
 'use strict';
-const API = 'https://humane-weltformel.de/tf-post/api.php';
+const API = 'https://truthfiles-kasse.truthfiles.workers.dev/nl';
 const T = {
   de: {k: 'Die nächste Akte', h: 'Sag mir Bescheid, wenn ein neuer Fall erscheint.',
        p: 'Eine kurze Mail, wenn der nächste wahre Fall freigegeben wird. Nichts sonst.',
