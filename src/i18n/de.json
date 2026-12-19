@@ -178,7 +178,7 @@
     },
     {
       "q": "Kann ich zu zweit oder mit Freunden spielen?",
-      "a": "Ja. Zu zweit könnt ihr an einem Bildschirm ermitteln. Als Gruppe spielt ihr mit 2 bis 6 Geräten, egal ob Handy, Tablet oder Laptop: Jedes Gerät bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Gerät, so können bis zu zwölf mitspielen. Jedes Gerät kann seine eigene Sprache haben. Ihr müsst nicht im selben Raum sein: Jeder spielt am eigenen Gerät, und ihr sprecht per Telefon oder Videocall miteinander."
+      "a": "Ja. Zu zweit könnt ihr jeden Fall an einem Bildschirm ermitteln. Den Gruppenmodus mit eigenen Rollen gibt es für Fall 1, „Der Bräutigam von Silberberg“. Dort spielt ihr mit 2 bis 6 Geräten, egal ob Handy, Tablet oder Laptop: Jedes Gerät bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Gerät, so können bis zu zwölf mitspielen. Jedes Gerät kann seine eigene Sprache haben. Ihr müsst nicht im selben Raum sein: Jeder spielt am eigenen Gerät, und ihr sprecht per Telefon oder Videocall miteinander."
     },
     {
       "q": "Für wen ist das Krimispiel geeignet?",
@@ -278,7 +278,7 @@
   "cta_group": "Als Gruppe spielen",
   "grp_kicker": "Allein oder gemeinsam",
   "grp_h": "Ermittle allein, zu zweit oder als Gruppe mit bis zu sechs Geräten.",
-  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Spieleabend. In der Gruppe bekommt jedes Gerät, ob Handy, Tablet oder Laptop, eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
+  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Bildschirm. Den Gruppenmodus mit eigenen Rollen auf mehreren Geräten gibt es für Fall 1, „Der Bräutigam von Silberberg“: Jedes Gerät, ob Handy, Tablet oder Laptop, bekommt eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
   "grp": [
     {
       "h": "Allein",
@@ -292,7 +292,7 @@
     },
     {
       "h": "Als Gruppe",
-      "n": "2 bis 6 Geräte",
+      "n": "2 bis 6 Geräte · Fall 1",
       "p": "Kommissar, Gerichtsarzt, Reporter, Privatdetektiv, Vertraute der Familie und Schriftsachverständiger: Jede Rolle sieht andere Akten. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Gerät, so spielen bis zu zwölf mit."
     }
   ],

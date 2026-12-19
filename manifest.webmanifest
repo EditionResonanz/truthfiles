@@ -4,7 +4,7 @@
   "short_name": "Truth Files",
   "description": "Echte Kriminalfälle. Du ermittelst.",
   "lang": "de",
-  "start_url": "/spiel.html?quelle=app",
+  "start_url": "/app/?quelle=app",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",

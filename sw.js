@@ -2,7 +2,7 @@
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
    Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-34';
+const V = 'tf-35';
 const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}));
@@ -19,6 +19,13 @@ self.addEventListener('fetch', e => {
     // Ohne Netz nur genau die angefragte Seite aus dem Speicher geben, nie eine andere Akte.
     e.respondWith(fetch(r).then(res => { if (res.ok){ const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; })
       .catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || offline())));
+    return;
+  }
+  // Der Kaufbaustein kommt immer frisch aus dem Netz (nur ohne Netz aus dem Speicher): Nach einer Korrektur an der Kasse
+  // darf kein Gerät erst einmal die alte Fassung ausführen. Alle Seiten laden dieselbe Datei, gleich mit welcher Versionsangabe.
+  if (u.pathname === '/lp/kauf.js'){
+    e.respondWith(fetch(r, {cache: 'no-cache'}).then(res => { if (res.ok){ const c = res.clone(); caches.open(V).then(x => x.put('/lp/kauf.js', c)); } return res; })
+      .catch(() => caches.match('/lp/kauf.js').then(m => m || Response.error())));
     return;
   }
   if (/\.(webp|png|jpe?g|svg|woff2|css|js|json|webmanifest)$/i.test(u.pathname)){

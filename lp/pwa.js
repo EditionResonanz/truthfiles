@@ -53,7 +53,7 @@ let css = false;
 function stil(){
   if (css) return; css = true;
   const s = document.createElement('style');
-  s.textContent = `.tfi{position:fixed;inset:0;z-index:9998;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.74);font-family:Inter,system-ui,sans-serif;color:#efe6d4}
+  s.textContent = `.tfi{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:9998;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.74);font-family:Inter,system-ui,sans-serif;color:#efe6d4}
 .tfi *{box-sizing:border-box}
 .tfi .tfib{width:min(560px,100%);max-height:100%;overflow:auto;background:#14100d;border-top:3px solid #c9a25c;border-radius:16px 16px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.tfi{align-items:center}.tfi .tfib{border-radius:14px;border:1px solid rgba(201,162,92,.35);border-top:3px solid #c9a25c;max-height:92vh}}

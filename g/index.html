@@ -17,6 +17,7 @@ h1{font:900 clamp(30px,8vw,42px)/1.05 "Playfair Display",serif;letter-spacing:.3
 h2{font:700 22px/1.2 "Playfair Display",serif;margin:22px 0 10px}
 .tw{font-family:"Special Elite",monospace;color:var(--mute);font-size:14px;letter-spacing:.4px}
 .mut{color:var(--mute);font-size:14px}
+.dno{display:block;margin-top:10px;font-style:italic;opacity:.8;font-size:14px}
 .brand{font:700 13px/1 Inter;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 button,.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink);background:#3a2433;width:100%;display:block;text-align:center;text-decoration:none}
@@ -169,7 +170,7 @@ de: {
   nichtDa:'Diesen Raum gibt es nicht mehr.', platz:'Dieser Platz gehört zu einem anderen Gerät.',
   akte:'Akte', mappenVon:'Mappen von',
   log:{beigetreten:'ist beigetreten',nachzuegler:'ist später dazugekommen',verlassen:'hat den Raum verlassen',start:'hat die Ermittlung gestartet',weiter:'hat die Uhr weitergestellt',besprechung:'Lagebesprechung beginnt',angeheftet:'hat etwas angeheftet',schnell:'',abstimmung:'hat eine Abstimmung gestartet',abgestimmt:'Abstimmung entschieden',uebernommen:'hat eine Mappe übernommen',zurueck:'ist wieder da',weg:'hat die Verbindung verloren',leitung:'leitet jetzt',mappe_bekommen:'hat eine Mappe bekommen',zeit_um:'Die Zeit ist um',akt:'Neuer Akt'},
-  fehler:{rolle_belegt:'Diese Rolle hat schon jemand.',zu_wenige:'Ihr braucht mindestens 2 Geräte.',nur_leitung:'Das darf nur die Leitung.',haengt_schon:'Hängt schon an der Tafel.',tafel_voll:'Die Tafel ist voll.',zu_frueh:'Erst nach 3 Minuten möglich.',ist_online:'Ist wieder online.',voll:'Der Raum ist voll.',geschlossen:'Einstieg nicht mehr möglich.',name:'Bitte einen Namen eingeben.'},
+  fehler:{rolle_belegt:'Diese Rolle hat schon jemand.',zu_wenige:'Ihr braucht mindestens 2 Geräte.',nur_leitung:'Das darf nur die Leitung.',haengt_schon:'Hängt schon an der Tafel.',tafel_voll:'Die Tafel ist voll.',zu_frueh:'Erst nach 3 Minuten möglich.',ist_online:'Ist wieder online.',voll:'Der Raum ist voll.',geschlossen:'Einstieg nicht mehr möglich.',name:'Bitte einen Namen eingeben.',nicht_gekauft:'Die Kasse kennt für dieses Gerät keine Freischaltung. Tippe im Kaufblatt auf „Käufe wiederherstellen“.',kasse_weg:'Die Freischaltung konnte gerade nicht bestätigt werden. Bitte gleich noch einmal tippen.',frei_zu_oft:'Zu viele Versuche. Bitte lass ein anderes Gerät freischalten.',nicht_frei:'Für Akt II braucht die Gruppe die Freischaltung des Falls.'},
 },
 en: {
   titel:'Investigate together', unter:'One case. Several devices: phone, tablet, laptop or PC. Each of you knows a part. Only together will you find the truth.',
@@ -194,7 +195,7 @@ en: {
   nichtDa:'This room no longer exists.', platz:'This seat belongs to another device.',
   akte:'File', mappenVon:'Files of',
   log:{beigetreten:'joined',nachzuegler:'joined later',verlassen:'left the room',start:'started the investigation',weiter:'advanced the clock',besprechung:'Briefing begins',angeheftet:'pinned something',schnell:'',abstimmung:'started a vote',abgestimmt:'Vote decided',uebernommen:'took over files',zurueck:'is back',weg:'lost the connection',leitung:'is now the host',mappe_bekommen:'received a file',zeit_um:'Time is up',akt:'New act'},
-  fehler:{rolle_belegt:'Someone already has this role.',zu_wenige:'You need at least 2 devices.',nur_leitung:'Only the host can do that.',haengt_schon:'Already on the board.',tafel_voll:'The board is full.',zu_frueh:'Possible after 3 minutes.',ist_online:'Is back online.',voll:'The room is full.',geschlossen:'Joining is no longer possible.',name:'Please enter a name.'},
+  fehler:{rolle_belegt:'Someone already has this role.',zu_wenige:'You need at least 2 devices.',nur_leitung:'Only the host can do that.',haengt_schon:'Already on the board.',tafel_voll:'The board is full.',zu_frueh:'Possible after 3 minutes.',ist_online:'Is back online.',voll:'The room is full.',geschlossen:'Joining is no longer possible.',name:'Please enter a name.',nicht_gekauft:'The checkout has no unlock on record for this device. Tap “Restore purchases” on the purchase sheet.',kasse_weg:'The unlock could not be confirmed just now. Please tap again in a moment.',frei_zu_oft:'Too many attempts. Please let another device unlock the case.',nicht_frei:'For Act II the group needs the case unlocked.'},
 }};
 const ROLLEN = {
   kommissar:{de:['Kommissar','Kommissarin','Leitet die Ermittlung, reicht die Anklage ein und entscheidet bei Gleichstand.'],en:['Inspector','Inspector','Leads the investigation, files the charge and breaks ties.']},
@@ -241,7 +242,8 @@ function freiMelden() {
   if (!S || kaufLaedt() || !gekauft()) return;
   if (S.frei) { const d = nachFrei; nachFrei = null; if (d) d(); return; }
   if (!ws || ws.readyState !== 1 || freiWs === ws) return;
-  freiWs = ws; ws.send(JSON.stringify({ t:'frei' }));
+  freiWs = ws; let sp = ''; try { sp = (tfKauf.spieler && tfKauf.spieler()) || localStorage.getItem('tf_spieler') || ''; } catch {}
+  ws.send(JSON.stringify({ t:'frei', spieler: sp }));
 }
 // Druckakten: frei mit eigener Freischaltung oder in einem freigeschalteten Raum (eine Freischaltung gilt für alle am Tisch)
 const druckFrei = () => (S && S.frei) || (!kaufLaedt() && gekauft());
@@ -366,6 +368,8 @@ function verbinden() {
     else if (m.t === 'fehler') {
       if (m.was === 'falscher_platz') { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return profil(code); }
       if (['voll','geschlossen'].includes(m.was)) { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return startseite(t.fehler[m.was] || t.platz); }
+      // Antworten auf die Freischalt-Meldung: nur anzeigen, wenn gerade jemand auf die Abstimmung wartet (nicht beim stillen Melden nach dem Beitritt)
+      if (['kasse_weg','nicht_gekauft','frei_zu_oft'].includes(m.was)) { const laut = !!nachFrei; nachFrei = null; if (m.was === 'kasse_weg') freiWs = null; if (!laut) return; }
       toast(t.fehler[m.was] || m.was);
     }
   };
@@ -414,7 +418,7 @@ Object.assign(T.de, {
   geben:'Schritt abgeben', gegeben:'Schritt abgegeben',
   leitBereit:'Die Leitfrage lässt sich jetzt beantworten.', leitStart:'Leitfrage zur Abstimmung stellen', leitNein:'Die Gruppe bleibt bei Selbstmord. Seht euch die Indizien noch einmal an.',
   optA:'Selbstmord', optB:'Mord', leit3:'Ihr wisst, woher das Gift kam und wem die Waffe gehörte. Ihr könnt Anklage erheben.',
-  anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch, auch für die Akten zum Ausdrucken.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Die Freischaltung lädt noch. Bitte gleich noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
+  notizValetti:'Hartigs Geständnis bestätigt es: Enrico Valetti ist erfunden.', notizRosa:'Für die Tatnacht ist sie entlastet. Warum Carl sie kannte, ist noch offen.', anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch, auch für die Akten zum Ausdrucken.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Die Freischaltung lädt noch. Bitte gleich noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
   tabA:'Anklage', tabS:'Schlussverhör', tabE:'Ergebnis',
   anklT:'Die Anklage', anklH:'Jeder füllt die Anklage erst für sich aus. Niemand sieht, was die anderen wählen, bis alle abgegeben haben.',
   niemand:'niemanden. Es war Selbstmord.', keinHelfer:'niemand', abgeben:'Verdeckt abgeben', aendern:'Meine Wahl ändern', abgegebenN:(a,b)=>a+' von '+b+' haben abgegeben',
@@ -444,7 +448,7 @@ Object.assign(T.en, {
   geben:'Give a step', gegeben:'Step given',
   leitBereit:'The key question can now be answered.', leitStart:'Put the key question to a vote', leitNein:'The group stays with suicide. Look at the evidence again.',
   optA:'Suicide', optB:'Murder', leit3:'You know where the poison came from and whose gun it was. You can bring the charge.',
-  anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table, including the files to print.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'The unlock is still loading. Please tap again in a moment.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
+  notizValetti:"Hartig's confession confirms it: Enrico Valetti is an invention.", notizRosa:'She is cleared for the night of the crime. Why Carl knew her is still open.', anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table, including the files to print.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'The unlock is still loading. Please tap again in a moment.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
   tabA:'Charge', tabS:'Final interview', tabE:'Result',
   anklT:'The charge', anklH:'Everyone fills in the charge alone first. Nobody sees what the others choose until all have handed in.',
   niemand:'nobody. It was suicide.', keinHelfer:'nobody', abgeben:'Hand in face down', aendern:'Change my choice', abgegebenN:(a,b)=>a+' of '+b+' have handed in',
@@ -496,6 +500,8 @@ function tonWeiter() {
 // Erkenntnisse mit Teilsätzen (xs): nur Sätze zeigen und sprechen, deren Indiz man sieht (wie im Einzelspiel ab 8.24)
 const kenntEv = k => !!(S && S.g && ((S.g.pool && k in S.g.pool) || (ICH && ICH.sicht.includes(k)) || S.tafel.some(z => z.ref === k)));
 const dedAn = D => D.xs ? D.xs.map((x, i) => x[1].some(kenntEv) ? i : -1).filter(i => i >= 0) : [];
+// Stumme Randnotiz wie im Einzelspiel (dNote): erst wenn die spätere Spur da ist
+const dedNotiz = id => { const n = id === 'd_valetti' && kenntEv('paulgest') ? t.notizValetti : id === 'd_rosaalibi' && !S.g.ded.includes('d_rosa') ? t.notizRosa : ''; return n ? `<em class="dno">${esc(n)}</em>` : ''; };
 const dedText = id => { const D = F.DED[id], an = dedAn(D); return an.length ? an.map(i => D.xs[i][0]).join(' ') : D.x; };
 const dedTon = id => { const D = F.DED[id], b = 'ded.' + id; if (!D || !D.xs || !F.VP.k[b + '.t']) return [b]; const an = dedAn(D); return an.length ? [b + '.t', ...an.map(i => b + '.' + i).filter(k => F.VP.k[k])] : [b]; };
 const tonKeys = k => typeof k === 'string' && k.startsWith('ded.') && F && F.DED[k.slice(4)] ? dedTon(k.slice(4)) : k;
@@ -698,7 +704,7 @@ function verhoerBlatt(k) {
   return { h, len: ein.length };
 }
 function evBlatt(e) {
-  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div><p>${hoer('ded.' + e)}</p>`; }
+  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div>${dedNotiz(e)}<p>${hoer('ded.' + e)}</p>`; }
   const E = F.EV[e]; if (!E || !ICH.sicht.includes(e)) return `<p class="mut">–</p>`;
   const bes = (S.g.pool || {})[e] || S.g.besitz[e] || meine().find(r => ICH.mappen[r].ev.includes(e));
   const mein = meine().some(r => ICH.mappen[r].ev.includes(e));

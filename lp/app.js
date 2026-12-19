@@ -31,7 +31,7 @@ if (w){
   document.body.classList.add('hasweiter');
 }
 // Store-App merken (die Hülle startet mit ?quelle=twa), damit dort nie die Browser-Kasse erscheint.
-try { if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')) localStorage.setItem('tf_twa', '1'); } catch (e) {}
+try { if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')) { sessionStorage.setItem('tf_twa', '1'); localStorage.setItem('tf_twa', '1'); } } catch (e) {}
 document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = d.play; });
 
 // ---------- Welche Akte? Der Fall aus dem eigenen Land steht groß oben ----------

@@ -26,9 +26,14 @@ const T = {
     titel: 'Der Fall geht weiter', frei1: 'Rest des Falls freischalten', frei: 'Fall freischalten', alle: 'Alle drei Fälle',
     alleKl: 'Fall 1 bis 3', statt: 'regulär {p}', spar: '−33 %', spar1: '−40 %', einf: 'Einführungspreis · regulär 4,99 € je Fall', nur: 'Nur diesen Fall', einmal: 'Einmalig, kein Abo, keine Werbung. Dein Spielstand bleibt erhalten.',
     spaeter: 'Später', wieder: 'Schon gekauft? Käufe wiederherstellen', mail: 'E-Mail-Adresse vom Kauf', holen: 'Code senden', code: 'Freischaltcode',
-    codeDa: 'Wir haben einen sechsstelligen Code an {m} geschickt. Er gilt 15 Minuten. Schau auch im Spam-Ordner nach.', code6: 'Code aus der E-Mail', code6K: 'Freischalten', codeFalsch: 'Der Code stimmt nicht. Bitte prüf ihn noch einmal.', codeAlt: 'Der Code ist abgelaufen. Bitte fordere einen neuen an.', zuOft: 'Zu viele Versuche. Bitte versuch es in einer Stunde noch einmal.',
+    codeDa: 'Wenn zu {m} ein Kauf gehört, ist jetzt ein sechsstelliger Code dorthin unterwegs. Er gilt 15 Minuten. Schau auch im Spam-Ordner nach. Kommt nichts an, prüf die Adresse: Es muss die vom Kauf sein.', code6: 'Code aus der E-Mail', code6K: 'Freischalten', codeFalsch: 'Der Code stimmt nicht. Bitte prüf ihn noch einmal.', codeAlt: 'Der Code ist abgelaufen. Bitte fordere einen neuen an.', zuOft: 'Zu viele Versuche. Bitte versuch es in einer Stunde noch einmal.',
     gvoll: 'Dieser Kauf ist schon auf 3 Geräten aktiv. Gib eines frei, dann geht es hier weiter. Das freigegebene Gerät verliert die Freischaltung.', gfrei: 'Gerät {n} freigeben (aktiv seit {d})', gfreiVoll: 'In den letzten 30 Tagen wurden schon mehrmals Geräte gewechselt. Schreib uns an post@truthfiles.app, wir helfen dir.', versand: 'Die E-Mail konnte gerade nicht verschickt werden. Bitte versuch es gleich noch einmal.',
     geraete: 'Gilt auf bis zu 3 Geräten (Handy, Tablet, Laptop): dort „Käufe wiederherstellen“ wählen.', gesperrt: 'Deine Freischaltung wurde auf ein anderes Gerät übertragen. Über „Käufe wiederherstellen“ holst du sie hierher zurück.', mailApp: 'E-Mail-Adresse vom Kauf oder Freischaltcode', wiederK: 'Schon gekauft? Hier freischalten', codeK: 'Freischalten', codeNein: 'Dieser Code ist nicht gültig.', codeFrage: 'Woanders gekauft? Gib die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein.', codeFrageAlt: 'Hast du einen Freischaltcode?',
+    spaeterK: 'Der Zahlungsdienst antwortet gerade nicht. Bitte versuch es in ein paar Minuten noch einmal. Dein Kauf geht nicht verloren.',
+    neinT: 'Zu diesem Kauf liegt keine gültige Zahlung vor', neinX: 'Die Kasse kennt zu dieser Nummer keine abgeschlossene Zahlung: Sie wurde abgebrochen, ist abgelaufen oder wurde erstattet. Es ist nichts freigeschaltet. Wurde dir trotzdem Geld abgebucht, schreib an post@truthfiles.app, Kaufnummer: {id}',
+    leerT: 'Hier wartet kein Kauf', leerX: 'Auf diesem Gerät ist keine Zahlung offen. Gekaufte Fälle erkennst du auf der Startseite am Stempel „Freigeschaltet“.',
+    netzT: 'Die Kasse antwortet gerade nicht', netzX: 'Die Kasse ist gerade nicht erreichbar. Deine Zahlung geht nicht verloren, und du musst nicht noch einmal kaufen. Prüf es in ein paar Minuten erneut. Kaufnummer: {id}',
+    klaerT: 'Deine Zahlung ist angekommen', klaerK: 'Erneut prüfen', klaerM: 'An post@truthfiles.app schreiben', wartT: 'Deine Zahlung ist noch nicht bestätigt', wartX: 'Die Kasse hat die Zahlung noch nicht als abgeschlossen gemeldet. Du musst nicht noch einmal kaufen. Prüf es in ein paar Minuten erneut. Wurde dir Geld abgebucht und es klappt weiterhin nicht, schreib an post@truthfiles.app, Kaufnummer: {id}', gruppe: 'Zurück zu deiner Gruppe', dialog: 'Kaufen und freischalten',
     keine: 'Unter dieser Adresse ist kein Kauf gespeichert.', fehler: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',
     ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!', warte: 'Einen Moment …', play: 'Bezahlung über Google Play',
     web: 'Sichere Bezahlung über Stripe: Karte, Apple Pay, Google Pay', schon: 'Bereits freigeschaltet', offen: 'Die Zahlung ist noch nicht abgeschlossen. Sobald sie durch ist, wird der Fall freigeschaltet.',
@@ -37,15 +42,21 @@ const T = {
     netz: 'Keine Verbindung zur Kasse. Deine Zahlung geht nicht verloren, wir prüfen sie gleich noch einmal.',
     voll: 'Zahlung bestätigt. Auf diesem Gerät konnte sie nicht gespeichert werden, weil der Speicher voll oder gesperrt ist. Der Fall ist jetzt offen. Für später: „Käufe wiederherstellen“.',
     klaer: 'Zahlung bestätigt, aber wir konnten sie keinem Fall zuordnen. Bitte kauf nicht noch einmal. Schreib an post@truthfiles.app, Kaufnummer: {id}',
+    vollS: 'Die Zahlung ist bestätigt und der Fall ist jetzt offen. Dieses Gerät kann die Freischaltung aber nicht speichern (Speicher voll oder gesperrt, zum Beispiel im privaten Modus). Öffnest du den Fall später neu, wähle „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du musst nicht noch einmal kaufen.',
     playWeg: 'Google Play ist gerade nicht erreichbar. Bitte prüf deine Verbindung und versuch es noch einmal.', nochmal: 'Erneut versuchen',
   },
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
     alleKl: 'Cases 1 to 3', statt: 'regular price {p}', spar: '−33%', spar1: '−40%', einf: 'Introductory price · regular price €4.99 per case', nur: 'This case only', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
     spaeter: 'Later', wieder: 'Already bought? Restore purchases', mail: 'Email used for the purchase', holen: 'Send code', code: 'Access code',
-    codeDa: 'We sent a six-digit code to {m}. It is valid for 15 minutes. Please check your spam folder too.', code6: 'Code from the email', code6K: 'Unlock', codeFalsch: 'That code is not right. Please check it again.', codeAlt: 'The code has expired. Please request a new one.', zuOft: 'Too many attempts. Please try again in an hour.',
+    codeDa: 'If a purchase belongs to {m}, a six-digit code is now on its way there. It is valid for 15 minutes. Please check your spam folder too. If nothing arrives, check the address: it must be the one used for the purchase.', code6: 'Code from the email', code6K: 'Unlock', codeFalsch: 'That code is not right. Please check it again.', codeAlt: 'The code has expired. Please request a new one.', zuOft: 'Too many attempts. Please try again in an hour.',
     gvoll: 'This purchase is already active on 3 devices. Release one to continue here. The released device loses its unlock.', gfrei: 'Release device {n} (active since {d})', gfreiVoll: 'Devices were switched several times in the last 30 days. Write to post@truthfiles.app and we will help.', versand: 'The email could not be sent just now. Please try again in a moment.',
     geraete: 'Works on up to 3 devices (phone, tablet, laptop): choose “Restore purchases” there.', gesperrt: 'Your unlock was moved to another device. Use “Restore purchases” to bring it back here.', mailApp: 'Email used for the purchase, or access code', wiederK: 'Already bought? Unlock here', codeK: 'Unlock', codeNein: 'This code is not valid.', codeFrage: 'Bought elsewhere? Enter the email used for the purchase, or your access code.',
+    spaeterK: 'The payment service is not answering right now. Please try again in a few minutes. Your purchase is not lost.',
+    neinT: 'There is no valid payment for this purchase', neinX: 'The checkout has no completed payment for this number: it was cancelled, has expired or was refunded. Nothing has been unlocked. If you were charged anyway, write to post@truthfiles.app, purchase number: {id}',
+    leerT: 'No purchase is waiting here', leerX: 'There is no open payment on this device. You can tell purchased cases on the home page by the “Unlocked” stamp.',
+    netzT: 'The checkout is not responding right now', netzX: 'The checkout cannot be reached right now. Your payment is not lost, and you do not need to buy again. Check again in a few minutes. Purchase number: {id}',
+    klaerT: 'Your payment has arrived', klaerK: 'Check again', klaerM: 'Write to post@truthfiles.app', wartT: 'Your payment is not confirmed yet', wartX: 'The checkout has not reported the payment as completed yet. You do not need to buy again. Check again in a few minutes. If you were charged and it still does not work, write to post@truthfiles.app, purchase number: {id}', gruppe: 'Back to your group', dialog: 'Buy and unlock',
     keine: 'No purchase is stored under this address.', fehler: 'That did not work. Please try again in a moment.',
     ok: 'Unlocked. Good luck with the investigation!', warte: 'One moment …', play: 'Payment through Google Play',
     web: 'Secure payment through Stripe: card, Apple Pay, Google Pay', schon: 'Already unlocked', offen: 'The payment has not gone through yet. The case unlocks as soon as it does.',
@@ -54,6 +65,7 @@ const T = {
     netz: 'No connection to the checkout. Your payment is not lost, we will check it again in a moment.',
     voll: 'Payment confirmed. It could not be saved on this device because storage is full or blocked. The case is open now. For later: "Restore purchases".',
     klaer: 'Payment confirmed, but we could not match it to a case. Please do not buy again. Write to post@truthfiles.app, purchase number: {id}',
+    vollS: 'The payment is confirmed and the case is open now. This device cannot save the unlock, though (storage is full or blocked, for example in private mode). If you open the case again later, choose “Already bought? Unlock here” and enter the email used for the purchase. You do not need to buy again.',
     playWeg: 'Google Play cannot be reached right now. Please check your connection and try again.', nochmal: 'Try again',
   },
 };
@@ -63,20 +75,25 @@ const T = {
 function zaehl(aktion, name){ try { if (window._paq && /(^|\.)truthfiles\.app$/.test(location.hostname)) window._paq.push(['trackEvent', 'Kauf', aktion, name]); } catch (e) {} }
 
 // ---------- Speicher ----------
-// tf_kauf {v:1, faelle:[…], gutschriften:n, play:[…]}  (play = Fälle, die aus Google-Play-Käufen stammen)
+// tf_kauf {v:1, faelle:[…], gutschriften:n, web:[…], play:[…]}
+// web = Fälle aus einem Kauf auf der Website (oder per Code), play = Fälle aus Google-Play-Käufen. Ein Fall kann beide Quellen haben;
+// fällt eine weg (Erstattung bei Play, Gerät freigegeben), bleibt er über die andere offen. faelle ist immer die Vereinigung.
 // fluechtig: bestätigte Käufe dieser Sitzung, falls das Gerät nicht speichern kann (Speicher voll oder gesperrt).
 const fluechtig = new Set();
 let ungespeichert = false;
-function lesen(){ try { const s = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); if (s && Array.isArray(s.faelle)) return s; } catch (e) {} return {v: 1, faelle: [], gutschriften: 0}; }
+function lesen(){
+  try { const s = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); if (s && Array.isArray(s.faelle)){ if (!Array.isArray(s.play)) s.play = []; if (!Array.isArray(s.web)) s.web = s.faelle.filter(f => !s.play.includes(f)); return s; } } catch (e) {}
+  return {v: 1, faelle: [], gutschriften: 0, web: [], play: []};
+}
+const vereint = s => { s.faelle = [...new Set(s.web.concat(s.play))]; return s; };
 function schreiben(s){
   try { localStorage.setItem('tf_kauf', JSON.stringify(s)); const z = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); return !!z && s.faelle.every(f => z.faelle.includes(f)); } catch (e) { return false; }
 }
 function merken(faelle, gutschriften, quelle){
   const s = lesen(), neu = faelle.filter(f => !hat(f));
-  s.faelle = s.faelle.concat(faelle.filter(f => !s.faelle.includes(f))); if (gutschriften != null) s.gutschriften = Math.max(s.gutschriften || 0, gutschriften);
-  if (quelle === 'play') s.play = [...new Set((s.play || []).concat(faelle))];
-  if ((quelle === 'web' || quelle === 'wieder') && s.play) s.play = s.play.filter(f => !faelle.includes(f));
-  if (!schreiben(s)){ faelle.forEach(f => fluechtig.add(f)); ungespeichert = true; if (faelle.length) hinweis(T[sprache()].voll, 9000); }
+  if (quelle === 'play') s.play = [...new Set(s.play.concat(faelle))]; else s.web = [...new Set(s.web.concat(faelle))];
+  vereint(s);
+  if (!schreiben(s)){ faelle.forEach(f => fluechtig.add(f)); ungespeichert = true; if (neu.length) hinweis(T[sprache()].voll, 9000); }
   if (neu.length){ neu.forEach(f => zaehl(quelle === 'wieder' ? 'Wiederhergestellt' : 'Gekauft', f + ' · ' + (quelle === 'play' ? 'Play' : 'Web'))); hoerer.forEach(fn => { try { fn(neu); } catch (e) {} }); }
   return neu;
 }
@@ -93,11 +110,18 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&am
 
 // ---------- Google Play (nur in der Store-App) ----------
 // Store-App erkennen: Die Hülle startet mit ?quelle=twa; beim allerersten Aufruf nennt der Browser zudem die App als Herkunft.
-// Das Merkmal wird gemerkt, damit bei gestörtem Google-Play-Dienst nie die Browser-Kasse erscheint.
+// Das Merkmal wird für das Fenster gemerkt, damit bei gestörtem Google-Play-Dienst nie die Browser-Kasse erscheint.
 function storeApp(){
+  // Die App läuft im selben Browserprofil wie Chrome. Ein dauerhaftes Merkmal allein würde deshalb auch den normalen
+  // Browser zur „App“ machen und dort Kauf und Wiederherstellung sperren. Es zählt, was für diesen Aufruf gilt:
+  // der Start aus der App (Adresse oder Herkunft), gemerkt für dieses Fenster.
+  let sitz = false; try { sitz = sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
+  if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')){ try { sessionStorage.setItem('tf_twa', '1'); localStorage.setItem('tf_twa', '1'); } catch (e) {} return true; }
+  if (sitz) return true;
+  // Älteres dauerhaftes Merkmal: nur noch gültig, wenn die Seite wirklich als App läuft (ohne Adressleiste).
   let m = false; try { m = localStorage.getItem('tf_twa') === '1'; } catch (e) {}
-  if (!m && (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || ''))){ m = true; try { localStorage.setItem('tf_twa', '1'); } catch (e) {} }
-  return m;
+  try { if (m && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)){ try { sessionStorage.setItem('tf_twa', '1'); } catch (e) {} return true; } } catch (e) {}
+  return false;
 }
 const STORE = storeApp();
 let dienst = null;
@@ -126,7 +150,7 @@ async function playKaufen(sku){
   catch (e) { await res.complete('fail'); throw e; }
 }
 // Die Kaufliste von Google Play ist die Wahrheit: Erstattete Käufe fehlen dort.
-// Fälle, die nur aus einem Play-Kauf stammen und dort nicht mehr stehen, werden wieder gesperrt.
+// Fällt ein Play-Kauf dort weg, verliert der Fall nur diese Quelle; ein Kauf desselben Falls auf der Website gilt weiter.
 // Das geschieht nur, wenn die Liste vollständig und ohne Netzfehler geprüft wurde. Der Spielstand bleibt.
 async function playWiederherstellen(){
   const d = await play(); if (!d) return 0;
@@ -136,8 +160,8 @@ async function playWiederherstellen(){
     catch (e) { if (!e.endgueltig) sicher = false; }
   }
   if (sicher){
-    const s = lesen(), weg = (s.play || []).filter(f => !da.has(f));
-    if (weg.length){ s.faelle = s.faelle.filter(f => !weg.includes(f)); s.play = (s.play || []).filter(f => !weg.includes(f)); schreiben(s); }
+    const s = lesen(), weg = s.play.filter(f => !da.has(f));
+    if (weg.length){ s.play = s.play.filter(f => !weg.includes(f)); schreiben(vereint(s)); }
   }
   return n;
 }
@@ -148,7 +172,7 @@ function playStill(){ const go = () => { playWiederherstellen().catch(() => {});
 // ---------- Stripe (Browser) ----------
 function webKaufen(produkt, lang){
   const p = PRODUKTE[produkt];
-  try { localStorage.setItem('tf_kauf_ziel', location.pathname + location.search.replace(/([?&])kauf=[^&]*/, '$1') + location.hash); } catch (e) {}
+  try { localStorage.setItem('tf_kauf_ziel', location.pathname + location.search.replace(/([?&])kauf=[^&]*/, '$1') + location.hash); localStorage.setItem('tf_kauf_wahl', JSON.stringify({f: p.faelle, t: Date.now()})); } catch (e) {}
   const u = new URL(KASSE + '/kauf/' + p.web);
   u.searchParams.set('spieler', spieler()); u.searchParams.set('lang', lang);
   if (p.fall) u.searchParams.set('fall', p.fall);
@@ -169,20 +193,40 @@ function offenSetzen(o){
   offenMem = o.slice();
   try { if (o.length) localStorage.setItem('tf_kauf_offen', JSON.stringify(o)); else localStorage.removeItem('tf_kauf_offen'); const z = JSON.parse(localStorage.getItem('tf_kauf_offen') || '[]'); return o.every(x => z.some(y => y.id === x.id)); } catch (e) { return false; }
 }
+// Klärfall: bezahlt, aber die Kasse konnte keinen Fall zuordnen. Bleibt im Gerät, bis die Kasse den Kauf bestätigt.
+function klaerung(){
+  let k = ''; try { k = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (e) {}
+  if (!k) return klaerMem;
+  try { const j = JSON.parse(k); if (j && j.id) return j; } catch (e) {}
+  return /^cs_/.test(k) ? {id: k} : klaerMem;
+}
+let klaerMem = null;
+function klaerSetzen(x){ klaerMem = x; try { if (x) localStorage.setItem('tf_kauf_klaerung', JSON.stringify(x)); else localStorage.removeItem('tf_kauf_klaerung'); } catch (e) {} }
 // → 'ok' | 'netz' (später erneut) | 'wartet' (noch nicht bezahlt) | 'klaerung' | 'nein'
+// belege: in diesem Fenster bestätigte Bestellnummern (für den Weg in den Fall, wenn das Gerät nicht speichern kann).
+let belege = [];
 async function sitzungPruefen(id){
   let r, d;
   try { r = await fetch(KASSE + '/pruefen?sitzung=' + id); d = await r.json(); } catch (e) { return 'netz'; }
-  if (d && d.ok){ bezahlt = [...new Set(bezahlt.concat(d.faelle || []))]; merken(d.faelle || [], d.gutschriften, 'web'); offenSetzen(offene().filter(x => x.id !== id)); return 'ok'; }
-  if (r.status === 409){ offenSetzen(offene().filter(x => x.id !== id)); try { localStorage.setItem('tf_kauf_klaerung', id); } catch (e) {} return 'klaerung'; }
+  const eintrag = offene().find(x => x.id === id) || {id, t: Date.now()}, ohne = () => offene().filter(x => x.id !== id);
+  if (d && d.ok && (d.faelle || []).length){
+    bezahlt = [...new Set(bezahlt.concat(d.faelle))]; if (!belege.includes(id)) belege.push(id);
+    merken(d.faelle, d.gutschriften, 'web');
+    const k = klaerung(); if (k && k.id === id) klaerSetzen(null);
+    // Liegt die Freischaltung nicht sicher im Gerät, bleibt der Beleg erhalten: Der nächste Seitenaufruf holt sie damit erneut.
+    if (d.faelle.every(f => lesen().faelle.includes(f))) offenSetzen(ohne()); else offenSetzen(ohne().concat([{...eintrag, ok: 1, f: d.faelle}]));
+    return 'ok';
+  }
+  // Bezahlt, aber ohne zugeordneten Fall (auch: Erfolg mit leerer Liste aus einer älteren Kasse): Klärfall, nie „Freigeschaltet“.
+  if (r.status === 409 || (d && d.ok)){ offenSetzen(ohne()); klaerSetzen({id, t: Date.now(), f: eintrag.f || null}); return 'klaerung'; }
   if (r.status === 402) return 'wartet';
   if (r.status >= 500) return 'netz';
-  offenSetzen(offene().filter(x => x.id !== id)); return 'nein';
+  offenSetzen(ohne()); return 'nein';   // abgelaufen (410), erstattet oder unbekannt: Vorgang beendet, ein neuer Kauf ist möglich
 }
 let laeuft = null;
 function offenePruefen(){
   if (laeuft) return laeuft;
-  laeuft = (async () => { let e = ''; for (const x of offene()){ const r = await sitzungPruefen(x.id); if (r === 'ok') e = 'ok'; else if (!e) e = r; } return e; })();
+  laeuft = (async () => { let e = ''; for (const x of offene()){ const r = await sitzungPruefen(x.id); if (r === 'ok') e = 'ok'; else if (!e || (r === 'klaerung' && e !== 'ok')) e = r; } return e; })();
   laeuft.then(() => { laeuft = null; }, () => { laeuft = null; });
   return laeuft;
 }
@@ -195,46 +239,86 @@ const NAMEN = {
 };
 const B = {
   de: {eins: '„{n}“ ist jetzt vollständig freigeschaltet.', alle: 'Alle drei Fälle sind jetzt vollständig freigeschaltet.', mehr: 'Deine Fälle sind jetzt vollständig freigeschaltet.',
-    dank: 'Danke für deinen Kauf. Die Zahlung ist bestätigt, die Freischaltung liegt auf diesem Gerät.', mehrG: 'Auf einem weiteren Gerät spielen? Wähle dort „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du bekommst einen Code per E-Mail. Ein Kauf gilt auf bis zu 3 Geräten.', los: 'Jetzt ermitteln', losN: 'Fall {z} öffnen: {n}', heim: 'Zur Startseite'},
+    dank: 'Danke für deinen Kauf. Die Zahlung ist bestätigt, die Freischaltung liegt auf diesem Gerät.', mehrG: 'Auf einem weiteren Gerät spielen? Wähle dort „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du bekommst einen Code per E-Mail. Ein Kauf gilt auf bis zu 3 Geräten.', los: 'Jetzt ermitteln', losN: 'Fall {z} öffnen: {n}', heim: 'Zur Startseite', dankFl: 'Danke für deinen Kauf.'},
   en: {eins: '“{n}” is now fully unlocked.', alle: 'All three cases are now fully unlocked.', mehr: 'Your cases are now fully unlocked.',
-    dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', mehrG: 'Playing on another device? Choose “Already bought? Unlock here” there and enter the email used for the purchase. You will get a code by email. One purchase works on up to 3 devices.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home'},
+    dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', mehrG: 'Playing on another device? Choose “Already bought? Unlock here” there and enter the email used for the purchase. You will get a code by email. One purchase works on up to 3 devices.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home', dankFl: 'Thank you for your purchase.'},
 };
 const fallVon = pfad => { const z = /^\/fall([23])\//.exec(pfad); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(pfad) ? 'fall1' : ''; };
+const istKaufseite = () => /^\/kauf\/?$/.test(location.pathname);
 function zumZiel(){
-  let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); } catch (e) {}
-  if (!/^\/kauf\/?$/.test(location.pathname)) return false;
+  let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); localStorage.removeItem('tf_kauf_wahl'); } catch (e) {}
+  if (!istKaufseite()) return false;
   if (!/^\/[^/]/.test(ziel)) ziel = '';
   const sp = sprache(), L = B[sp], fs = (bezahlt.length ? bezahlt : alle()).slice().sort();
   const main = document.querySelector('main'); if (!main || !fs.length) return false;
+  // Kann das Gerät nicht speichern, lebt die Freischaltung nur in diesem Fenster. Dann sagt die Seite das offen
+  // und gibt den Beleg im Link mit: Die nächste Seite lässt ihn von der Kasse bestätigen und öffnet den Fall.
+  const fl = fs.some(f => !lesen().faelle.includes(f));
+  const mit = u => { if (!fl || !belege.length) return u; const h = u.indexOf('#'), kopf = h < 0 ? u : u.slice(0, h); return kopf + (kopf.indexOf('?') < 0 ? '?' : '&') + 'kauf=' + belege[belege.length - 1] + (h < 0 ? '' : u.slice(h)); };
   // Kauf von der Startseite aus: zurück zur Startseite, dort wird „Freigeschaltet“ sichtbar auf die Fallkarte gestempelt (lp/frei.js).
-  if (/^\/(de|en)\/$/.test(ziel.split(/[?#]/)[0])){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
+  if (!fl && /^\/(de|en)\/$/.test(ziel.split(/[?#]/)[0])){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
+  // Kauf aus einem Gruppenraum: zuerst zurück in genau diesen Raum (die Freischaltung gilt dort für den ganzen Tisch).
+  const gruppe = /^\/g\//.test(ziel);
   const zf = fallVon(ziel), app = /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
   const adr = f => f === zf ? ziel : (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + app;
   const reihe = zf && fs.includes(zf) ? [zf].concat(fs.filter(f => f !== zf)) : fs;
   const titel = fs.length === 1 ? L.eins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 ? L.alle : L.mehr;
-  main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(L.dank)}</p>`
-    + reihe.map((f, i) => `<p><a class="kfb${i ? ' zwei' : ''}" href="${esc(adr(f))}">${esc(reihe.length === 1 ? L.los : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
-    + `<p class="kfg">${esc(L.mehrG)}</p><p><a class="kfh" href="${esc(zf || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
+  main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(fl ? L.dankFl : L.dank)}</p>`
+    + (fl ? `<p class="kfw" role="alert">${esc(T[sp].vollS)}</p>` : '')
+    + (gruppe ? `<p><a class="kfb" href="${esc(mit(ziel))}">${esc(T[sp].gruppe)}</a></p>` : '')
+    + reihe.map((f, i) => `<p><a class="kfb${i || gruppe ? ' zwei' : ''}" href="${esc(mit(adr(f)))}">${esc(reihe.length === 1 && !gruppe ? L.los : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
+    + (fl ? '' : `<p class="kfg">${esc(L.mehrG)}</p>`) + `<p><a class="kfh" href="${esc(zf || gruppe || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
   main.setAttribute('role', 'status');
+  return true;
+}
+// Auf der Rückkehrseite bleibt jeder Zustand ohne Erfolg dauerhaft stehen (kein Hinweis, der nach Sekunden verschwindet):
+// Klärfall mit Kaufnummer, oder „noch nicht bestätigt“ mit Knopf zum erneuten Prüfen.
+function standSeite(art, id){
+  if (!istKaufseite()) return false;
+  const main = document.querySelector('main'); if (!main) return false;
+  const sp = sprache(), L = T[sp];
+  const kopf = {klaerung: L.klaerT, wartet: L.wartT, netz: L.netzT, nein: L.neinT, leer: L.leerT}[art];
+  const text = ({klaerung: L.klaer, wartet: L.wartX, netz: L.netzX, nein: L.neinX, leer: L.leerX}[art]).replace('{id}', id || '');
+  const pruefbar = art === 'klaerung' || art === 'wartet' || art === 'netz';
+  main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><h1>${esc(kopf)}</h1><p class="kfw" role="alert">${esc(text)}</p>`
+    + (pruefbar ? `<p><button type="button" class="kfb" data-nochmal>${esc(L.klaerK)}</button></p>` : '')
+    + (art === 'leer' ? '' : `<p><a class="kfb zwei" href="mailto:post@truthfiles.app?subject=${encodeURIComponent((sp === 'en' ? 'Purchase ' : 'Kauf ') + (id || ''))}">${esc(L.klaerM)}</a></p>`)
+    + `<p><a class="kfh" href="/${sp}/">${esc(B[sp].heim)}</a></p>`;
+  if (pruefbar) main.querySelector('[data-nochmal]').addEventListener('click', async ev => {
+    ev.target.disabled = true; ev.target.textContent = L.warte;
+    let e = '';
+    if (art === 'klaerung' && id && !offene().some(x => x.id === id)) e = await sitzungPruefen(id); else e = await offenePruefen();
+    if (bezahlt.length && zumZiel()) return;
+    const k = klaerung(); const o = offene().find(x => !x.ok);
+    if (k) standSeite('klaerung', k.id); else if (o) standSeite(e === 'netz' ? 'netz' : 'wartet', o.id); else standSeite('nein', id);
+  });
   return true;
 }
 async function webRueckkehr(){
   const m = location.search.match(/[?&]kauf=(cs_(?:test|live)_[A-Za-z0-9]+)/);
   if (m){
-    const o = offene(); if (!o.some(x => x.id === m[1])) o.push({id: m[1], t: Date.now()});
+    const o = offene();
+    if (!o.some(x => x.id === m[1])){
+      // Was gekauft werden sollte, steht seit dem Klick auf den Kaufknopf im Gerät: So sperrt eine wartende Zahlung nur ihren eigenen Fall.
+      let f = null; try { const wl = JSON.parse(localStorage.getItem('tf_kauf_wahl') || 'null'); if (wl && Array.isArray(wl.f) && Date.now() - wl.t < 2 * 3600e3) f = wl.f; } catch (e) {}
+      o.push({id: m[1], t: Date.now(), f});
+    }
     // Die Nummer darf aus der sichtbaren Adresse nur verschwinden, wenn sie sicher im Gerät liegt.
     if (offenSetzen(o)) try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])kauf=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
   }
-  if (!offene().length) return;
-  const L = T[sprache()];
+  if (!offene().length){ const k = klaerung(); if (k && istKaufseite()) standSeite('klaerung', k.id); else if (!m) standSeite('leer'); return; }
+  const L = T[sprache()], neuDabei = !!m || offene().some(x => !x.ok);   // still nachgeholte Belege (Gerät konnte nicht speichern) melden sich nicht erneut
+  let e = '';
   for (let versuch = 0; versuch < 6; versuch++){
-    const e = await offenePruefen();
-    if (e === 'ok'){ if (!zumZiel() && !ungespeichert) hinweis(L.ok); return; }
-    if (e === 'klaerung'){ let id = ''; try { id = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (x) {} hinweis(L.klaer.replace('{id}', id), 20000); return; }
-    if (e === 'nein' || e === ''){ if (m) hinweis(L.fehler); return; }
+    e = await offenePruefen();
+    if (e === 'ok'){ if (!zumZiel() && !ungespeichert && neuDabei) hinweis(L.ok); return; }
+    if (e === 'klaerung'){ const k = klaerung() || {}; if (!standSeite('klaerung', k.id)) hinweis(L.klaer.replace('{id}', k.id || ''), 20000); return; }
+    if (e === 'nein' || e === ''){ if (m){ if (!standSeite('nein', m[1])) hinweis(L.fehler); } else standSeite('leer'); return; }
     if (m && versuch === 0) hinweis(e === 'wartet' ? L.offen : L.netz, 7000);
     await new Promise(r => setTimeout(r, 4000 + versuch * 3000));
   }
+  // Nach sechs Versuchen ohne Ergebnis: ein klarer, bleibender Zustand statt einer Überschrift, die weiter „wird geprüft“ verspricht.
+  const o = offene().find(x => !x.ok); if (o) standSeite(e === 'netz' ? 'netz' : 'wartet', o.id);
 }
 // Weitere Geräte: Schritt 1 schickt einen Code an die Kaufadresse, Schritt 2 löst ihn ein (höchstens drei Geräte je Käufer).
 async function webWiederherstellen(email){
@@ -253,21 +337,22 @@ async function webCode(email, code, frei){
   throw new Error(d.grund || 'fehler');
 }
 // Einmal am Tag fragen, ob dieses Gerät freigegeben wurde (weil der Kauf auf ein viertes Gerät geholt wurde).
-// Käufe aus Google Play bleiben unberührt: die hängen am Google-Konto.
+// Käufe aus Google Play bleiben unberührt: die hängen am Google-Konto. Die Kasse nennt die Fälle des übertragenen Kaufs;
+// andere Website-Käufe auf diesem Gerät (zweite Kaufadresse) bleiben.
 async function geraetPruefen(){
-  const s = lesen(), web = s.faelle.filter(f => !(s.play || []).includes(f));
-  if (!web.length || STORE && !web.length) return;
+  const s = lesen(), web = s.web;
+  if (!web.length) return;
   let t = 0; try { t = parseInt(localStorage.getItem('tf_geraet_t') || '0', 10); } catch (e) {}
   if (Date.now() - t < 20 * 3600 * 1000) return;
   try {
     const d = await (await fetch(KASSE + '/geraet?spieler=' + spieler())).json();
     try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {}
-    if (d && d.gesperrt){ s.faelle = s.faelle.filter(f => (s.play || []).includes(f)); schreiben(s); hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} }); }
+    if (d && d.gesperrt){ const nur = Array.isArray(d.faelle) ? d.faelle : null; s.web = nur ? s.web.filter(f => !nur.includes(f)) : []; schreiben(vereint(s)); hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} }); }
   } catch (e) {}
 }
 // Freischaltcode (z. B. für die Prüfung durch Google Play): die Kasse prüft ihn, hier steht keiner.
 async function codeEinloesen(code){
-  const r = await fetch(KASSE + '/pruefer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({code})});
+  const r = await fetch(KASSE + '/pruefer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({code, spieler: spieler()})});
   const d = await r.json().catch(() => ({}));
   if (d.ok){ merken(d.faelle || [], 0, 'wieder'); return d.faelle || []; }
   if (r.status === 404 || r.status === 400) return [];
@@ -286,7 +371,7 @@ let css = false;
 function stil(){
   if (css) return; css = true;
   const s = document.createElement('style');
-  s.textContent = `.tfk{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:Inter,system-ui,sans-serif;color:#efe6d4;animation:tfkIn .3s both}
+  s.textContent = `.tfk{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:Inter,system-ui,sans-serif;color:#efe6d4;animation:tfkIn .3s both}
 .tfk *{box-sizing:border-box}
 .tfk .tfkb{width:min(520px,100%);max-height:100%;overflow:auto;background:#14100d;border-top:3px solid #b01f1f;border-radius:16px 16px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
 @media(min-width:700px){.tfk{align-items:center}.tfk .tfkb{border-radius:14px;border:1px solid rgba(201,162,92,.35);border-top:3px solid #b01f1f}}
@@ -331,6 +416,10 @@ async function schranke(o){
   if (hat(fall)){ if (o.onFrei) o.onFrei(); return; }
   // Eine bezahlte, noch ungeprüfte Bestellung zuerst prüfen: kein zweiter Kauf.
   if (offene().length){ await offenePruefen(); if (hat(fall)){ if (o.onFrei) o.onFrei(); return; } }
+  // Ein offener Klärfall wird bei jedem Öffnen erneut bei der Kasse angefragt: Ist er dort gelöst, schaltet er hier frei.
+  let kl = klaerung(); if (kl && kl.id){ await sitzungPruefen(kl.id); kl = klaerung(); if (hat(fall)){ if (o.onFrei) o.onFrei(); return; } }
+  const betrifft = x => !Array.isArray(x.f) || !x.f.length || x.f.includes(fall);
+  const klHier = !!(kl && betrifft(kl));
   stil();
   const eigen = FUER[fall], besitz = ['fall1', 'fall2', 'fall3'].filter(hat).length;
   const imApp = !!(await play());
@@ -340,25 +429,41 @@ async function schranke(o){
   // Das Dreierpaket lohnt sich nur, solange noch kein Fall gekauft ist (danach sind die Einzelkäufe günstiger).
   const paket = besitz === 0;
   const einf = fall === 'fall1' && !imApp ? `<small><i class="tfkr">${esc(L.spar1)}</i> ${esc(L.einf)}</small>` : '';
-  const wartet = !imApp && !playWeg && offene().length > 0;
-  const w = document.createElement('div'); w.className = 'tfk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
-  w.innerHTML = `<div class="tfkb"><h2>${esc(o.titel || L.titel)}</h2>${o.text ? `<p class="tfkt">${esc(o.text)}</p>` : ''}
+  // Eine wartende Zahlung sperrt nur den Fall, um den es dabei geht; die anderen Fälle bleiben kaufbar.
+  const wartet = !imApp && !playWeg && (klHier || offene().some(x => !x.ok && betrifft(x)));
+  const vorher = document.activeElement;
+  const w = document.createElement('div'); w.className = 'tfk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'tfkTitel');
+  w.innerHTML = `<div class="tfkb" tabindex="-1"><h2 id="tfkTitel">${esc(o.titel || L.titel)}</h2>${o.text ? `<p class="tfkt">${esc(o.text)}</p>` : ''}
     ${playWeg ? `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`
-    : wartet ? `<p class="tfkt">${esc(L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`
+    : wartet ? `<p class="tfkt">${esc(klHier ? L.klaer.replace('{id}', kl.id) : L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`
     : paket ? `<button class="tfkk" data-p="paket3"><span>${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar)}</i>`}<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€14.97' : '14,97 €'))}</small></span><b>${esc(preis('paket3'))}</b></button>
     <button class="tfkk zwei" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.nur)}${einf}</span><b>${esc(preis(eigen))}</b></button>`
     : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}${einf}</span><b>${esc(preis(eigen))}</b></button>`}
     ${playWeg || wartet ? '' : `
 <p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}</p>`}
     <div class="tfkl">${playWeg ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>
-    <div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
+    <div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}" aria-label="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
     <p class="tfkm" aria-live="polite"></p>
     <div class="tfkg"></div></div>`;
   document.body.appendChild(w);
   zaehl(o.quelle === 'karte' ? 'Kaufblatt von der Fallkarte' : o.quelle === 'spiel' ? 'Kaufblatt im Spiel' : 'Schranke gezeigt', fall);
-  const msg = w.querySelector('.tfkm'), zu = () => w.remove();
+  const msg = w.querySelector('.tfkm'), zu = () => { document.removeEventListener('keydown', tasten, true); w.remove(); try { if (vorher && vorher.focus && document.contains(vorher)) vorher.focus(); } catch (e) {} };
+  // Bedienung mit der Tastatur: Fokus ins Blatt, Tabulator bleibt darin, Escape schließt wie „Später“.
+  const tasten = ev => {
+    if (!document.contains(w)) return;
+    if (ev.key === 'Escape'){ ev.preventDefault(); w.querySelector('.sp').click(); return; }
+    if (ev.key !== 'Tab') return;
+    const f = [...w.querySelectorAll('button,input,a[href]')].filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return;
+    const erst = f[0], letzt = f[f.length - 1];
+    if (!w.contains(document.activeElement)){ ev.preventDefault(); erst.focus(); }
+    else if (ev.shiftKey && document.activeElement === erst){ ev.preventDefault(); letzt.focus(); }
+    else if (!ev.shiftKey && document.activeElement === letzt){ ev.preventDefault(); erst.focus(); }
+  };
+  document.addEventListener('keydown', tasten, true);
+  try { w.querySelector('.tfkb').focus({preventScroll: true}); } catch (e) {}
+  if (o.meldung) msg.textContent = o.meldung;
   const fertig = () => { if (hat(fall)){ msg.textContent = ungespeichert ? L.voll : L.ok; setTimeout(() => { zu(); if (o.onFrei) o.onFrei(); }, ungespeichert ? 5000 : 900); return true; } return false; };
-  const neuAuf = () => { zu(); schranke(o); };
+  const neuAuf = meldung => { zu(); schranke({...o, wieder: false, meldung: meldung || ''}); };
   w.querySelectorAll('.tfkk[data-p]').forEach(b => b.addEventListener('click', async () => {
     const p = b.dataset.p; msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · ' + p);
     if (imApp){ try { await playKaufen(p); fertig(); } catch (e) { msg.textContent = e && e.name === 'AbortError' ? '' : e && e.message === 'ausstehend' ? L.offen : L.fehler; } }
@@ -368,8 +473,10 @@ async function schranke(o){
   const zp = w.querySelector('.zp'); if (zp) zp.addEventListener('click', async () => {
     msg.textContent = L.warte; const e = await offenePruefen();
     if (fertig()) return;
-    if (e === 'klaerung'){ let id = ''; try { id = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (x) {} msg.textContent = L.klaer.replace('{id}', id); return; }
-    if (!offene().length) return neuAuf();
+    if (klHier){ await sitzungPruefen(kl.id); if (fertig()) return; }
+    const k2 = klaerung();
+    if (k2 && betrifft(k2)){ msg.textContent = L.klaer.replace('{id}', k2.id); return; }
+    if (!offene().some(x => !x.ok && betrifft(x))) return neuAuf();
     msg.textContent = e === 'wartet' ? L.offen : L.netz;
   });
   w.querySelector('.sp').addEventListener('click', () => { zaehl('Später', fall); zu(); if (o.onSpaeter) o.onSpaeter(); });
@@ -378,7 +485,7 @@ async function schranke(o){
   let stufe = 'mail', adresse = '';
   const stufeMail = () => { stufe = 'mail'; feld.type = imApp ? 'text' : 'email'; feld.value = ''; feld.removeAttribute('inputmode'); feld.autocomplete = imApp ? 'off' : 'email'; feld.placeholder = imApp ? L.mailApp : L.mail; fk.textContent = L.holen; gl.innerHTML = ''; };
   const stufeCode = () => { stufe = 'code'; feld.type = 'text'; feld.value = ''; feld.setAttribute('inputmode', 'numeric'); feld.autocomplete = 'one-time-code'; feld.maxLength = 8; feld.placeholder = L.code6; fk.textContent = L.code6K; feld.focus(); };
-  const grund = e => { const g = e && e.message; return g === 'code_falsch' ? L.codeFalsch : g === 'code_abgelaufen' ? L.codeAlt : g === 'zu_oft' ? L.zuOft : g === 'freigaben_voll' ? L.gfreiVoll : g === 'versand' ? L.versand : g === 'code_ungueltig' ? L.codeFalsch : L.fehler; };
+  const grund = e => { const g = e && e.message; return g === 'code_falsch' ? L.codeFalsch : g === 'code_abgelaufen' ? L.codeAlt : g === 'zu_oft' ? L.zuOft : g === 'freigaben_voll' ? L.gfreiVoll : g === 'versand' ? L.versand : g === 'spaeter' ? L.spaeterK : g === 'code_ungueltig' ? L.codeFalsch : L.fehler; };
   const einloesen = async frei => {
     msg.textContent = L.warte;
     try {
@@ -392,7 +499,9 @@ async function schranke(o){
       }
       gl.innerHTML = '';
       if (fertig()) return;
-      msg.textContent = e.faelle.length ? L.wh.replace('{f}', liste(L, e.faelle.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
+      // Der Besitz hat sich geändert: Angebote sofort neu berechnen (das Dreierpaket lohnt sich dann nicht mehr).
+      if (e.faelle.length) return neuAuf(L.wh.replace('{f}', liste(L, e.faelle.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)));
+      msg.textContent = L.keine;
     } catch (e) { msg.textContent = grund(e); if (e && e.message === 'code_abgelaufen') stufeMail(); }
   };
   const wd = w.querySelector('.wd'); const wdAuf = async () => {
@@ -408,14 +517,15 @@ async function schranke(o){
     if (stufe === 'code') return einloesen();
     msg.textContent = L.warte;
     if (m.indexOf('@') < 0){
-      try { await codeEinloesen(m); if (!fertig()) msg.textContent = L.codeNein; } catch (e) { msg.textContent = L.fehler; }
+      try { const da = await codeEinloesen(m); if (fertig()) return; if (da.length) return neuAuf(L.wh.replace('{f}', liste(L, da.slice().sort()))); msg.textContent = L.codeNein; } catch (e) { msg.textContent = L.fehler; }
       return;
     }
     try {
       const e = await webWiederherstellen(m);
       if (e.gesendet){ adresse = m; msg.textContent = L.codeDa.replace('{m}', m); stufeCode(); return; }
       if (fertig()) return;
-      msg.textContent = e.faelle.length ? L.wh.replace('{f}', liste(L, e.faelle.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
+      if (e.faelle.length) return neuAuf(L.wh.replace('{f}', liste(L, e.faelle.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)));
+      msg.textContent = L.keine;
     } catch (e) { msg.textContent = grund(e); }
   });
   feld.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); fk.click(); } });
@@ -487,7 +597,7 @@ if (SEITE){
 
 // Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
 try { const z = /^\/fall([23])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
-window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE};
+window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler};
 webRueckkehr();
 codeAusAdresse();
 playStill();
