@@ -229,3 +229,15 @@ body.home{background:var(--ink)}
 .kbtn:hover,.kbtn:focus-visible{color:#7d1414}
 .case2 .c2l{display:none}
 .frei .kbtn{display:none}
+
+/* Nach dem Kauf: „Freigeschaltet“ wird auf die Fallkarte gestempelt */
+.case1.frei .c1t .meta{margin-top:34px}
+.frei .stamp{background:#f3ead8}
+.gestempelt .stamp{font-size:15px;border:3px double #2f6b3a;padding:7px 11px 6px;opacity:1;z-index:3;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:stempelAuf .45s cubic-bezier(.2,1.5,.4,1) both}
+.case2.gestempelt .stamp{top:-22px}
+.gestempelt{animation:stempelStoss .34s .32s}
+.gestempelt .btn{animation:stempelKnopf 1.6s .9s 2}
+.gestempelt.ruhig,.gestempelt.ruhig .stamp,.gestempelt.ruhig .btn{animation:none}
+@keyframes stempelAuf{0%{opacity:0;scale:4.2;rotate:-16deg}55%{opacity:1}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes stempelStoss{0%,100%{translate:0 0}25%{translate:0 5px}55%{translate:0 -2px}}
+@keyframes stempelKnopf{0%,100%{box-shadow:0 0 0 0 rgba(176,31,31,0)}50%{box-shadow:0 0 0 9px rgba(176,31,31,.28)}}

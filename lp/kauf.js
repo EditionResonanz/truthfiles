@@ -24,7 +24,7 @@ const FUER = {fall1: 'fall1_rest', fall2: 'fall2', fall3: 'fall3'};
 const T = {
   de: {
     titel: 'Der Fall geht weiter', frei1: 'Rest des Falls freischalten', frei: 'Fall freischalten', alle: 'Alle drei Fälle',
-    alleKl: 'Fall 1, 2 und 3 zusammen', statt: 'statt {p}', nur: 'Nur diesen Fall', einmal: 'Einmalig, kein Abo, keine Werbung. Dein Spielstand bleibt erhalten.',
+    alleKl: 'Fall 1 bis 3', statt: 'regulär {p}', spar: '−33 %', spar1: '−40 %', einf: 'Einführungspreis · regulär 4,99 € je Fall', nur: 'Nur diesen Fall', einmal: 'Einmalig, kein Abo, keine Werbung. Dein Spielstand bleibt erhalten.',
     spaeter: 'Später', wieder: 'Schon gekauft? Käufe wiederherstellen', mail: 'E-Mail-Adresse vom Kauf', holen: 'Wiederherstellen', code: 'Freischaltcode', codeK: 'Freischalten', codeNein: 'Dieser Code ist nicht gültig.', codeFrage: 'Hast du einen Freischaltcode?',
     keine: 'Unter dieser Adresse ist kein Kauf gespeichert.', fehler: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',
     ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!', warte: 'Einen Moment …', play: 'Bezahlung über Google Play',
@@ -38,7 +38,7 @@ const T = {
   },
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
-    alleKl: 'Cases 1, 2 and 3 together', statt: 'instead of {p}', nur: 'This case only', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
+    alleKl: 'Cases 1 to 3', statt: 'regular price {p}', spar: '−33%', spar1: '−40%', einf: 'Introductory price · regular price €4.99 per case', nur: 'This case only', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
     spaeter: 'Later', wieder: 'Already bought? Restore purchases', mail: 'Email used for the purchase', holen: 'Restore', code: 'Access code', codeK: 'Unlock', codeNein: 'This code is not valid.', codeFrage: 'Do you have an access code?',
     keine: 'No purchase is stored under this address.', fehler: 'That did not work. Please try again in a moment.',
     ok: 'Unlocked. Good luck with the investigation!', warte: 'One moment …', play: 'Payment through Google Play',
@@ -156,7 +156,7 @@ function offenSetzen(o){ try { if (o.length) localStorage.setItem('tf_kauf_offen
 async function sitzungPruefen(id){
   let r, d;
   try { r = await fetch(KASSE + '/pruefen?sitzung=' + id); d = await r.json(); } catch (e) { return 'netz'; }
-  if (d && d.ok){ merken(d.faelle || [], d.gutschriften, 'web'); offenSetzen(offene().filter(x => x.id !== id)); return 'ok'; }
+  if (d && d.ok){ bezahlt = [...new Set(bezahlt.concat(d.faelle || []))]; merken(d.faelle || [], d.gutschriften, 'web'); offenSetzen(offene().filter(x => x.id !== id)); return 'ok'; }
   if (r.status === 409){ offenSetzen(offene().filter(x => x.id !== id)); try { localStorage.setItem('tf_kauf_klaerung', id); } catch (e) {} return 'klaerung'; }
   if (r.status === 402) return 'wartet';
   if (r.status >= 500) return 'netz';
@@ -169,9 +169,37 @@ function offenePruefen(){
   laeuft.then(() => { laeuft = null; }, () => { laeuft = null; });
   return laeuft;
 }
+// Nach dem Kauf: eine klare Bestätigung auf der Rückkehrseite /kauf/, mit Knopf direkt in den freigeschalteten Fall.
+let bezahlt = [];
+const NAMEN = {
+  fall1: {de: 'Der Bräutigam von Silberberg', en: 'The Bridegroom of Silberberg'},
+  fall2: {de: 'Die Sängerin von Islington', en: 'The Singer of Islington'},
+  fall3: {de: 'Das Lösegeld von Kenwood', en: 'The Kenwood Ransom'},
+};
+const B = {
+  de: {eins: '„{n}“ ist jetzt vollständig freigeschaltet.', alle: 'Alle drei Fälle sind jetzt vollständig freigeschaltet.', mehr: 'Deine Fälle sind jetzt vollständig freigeschaltet.',
+    dank: 'Danke für deinen Kauf. Die Zahlung ist bestätigt, die Freischaltung liegt auf diesem Gerät.', los: 'Jetzt ermitteln', losN: 'Fall {z} öffnen: {n}', heim: 'Zur Startseite'},
+  en: {eins: '“{n}” is now fully unlocked.', alle: 'All three cases are now fully unlocked.', mehr: 'Your cases are now fully unlocked.',
+    dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home'},
+};
+const fallVon = pfad => { const z = /^\/fall([23])\//.exec(pfad); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(pfad) ? 'fall1' : ''; };
 function zumZiel(){
   let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); } catch (e) {}
-  if (/^\/kauf\/?$/.test(location.pathname) && /^\/[^/]/.test(ziel)) setTimeout(() => location.replace(ziel), 1400);
+  if (!/^\/kauf\/?$/.test(location.pathname)) return false;
+  if (!/^\/[^/]/.test(ziel)) ziel = '';
+  const sp = sprache(), L = B[sp], fs = (bezahlt.length ? bezahlt : alle()).slice().sort();
+  const main = document.querySelector('main'); if (!main || !fs.length) return false;
+  // Kauf von der Startseite aus: zurück zur Startseite, dort wird „Freigeschaltet“ sichtbar auf die Fallkarte gestempelt (lp/frei.js).
+  if (/^\/(de|en)\/$/.test(ziel.split(/[?#]/)[0])){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
+  const zf = fallVon(ziel), app = /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
+  const adr = f => f === zf ? ziel : (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + app;
+  const reihe = zf && fs.includes(zf) ? [zf].concat(fs.filter(f => f !== zf)) : fs;
+  const titel = fs.length === 1 ? L.eins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 ? L.alle : L.mehr;
+  main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(L.dank)}</p>`
+    + reihe.map((f, i) => `<p><a class="kfb${i ? ' zwei' : ''}" href="${esc(adr(f))}">${esc(reihe.length === 1 ? L.los : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
+    + `<p><a class="kfh" href="${esc(zf || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
+  main.setAttribute('role', 'status');
+  return true;
 }
 async function webRueckkehr(){
   const m = location.search.match(/[?&]kauf=(cs_(?:test|live)_[A-Za-z0-9]+)/);
@@ -184,7 +212,7 @@ async function webRueckkehr(){
   const L = T[sprache()];
   for (let versuch = 0; versuch < 6; versuch++){
     const e = await offenePruefen();
-    if (e === 'ok'){ if (!ungespeichert) hinweis(L.ok); zumZiel(); return; }
+    if (e === 'ok'){ if (!zumZiel() && !ungespeichert) hinweis(L.ok); return; }
     if (e === 'klaerung'){ let id = ''; try { id = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (x) {} hinweis(L.klaer.replace('{id}', id), 20000); return; }
     if (e === 'nein' || e === ''){ if (m) hinweis(L.fehler); return; }
     if (m && versuch === 0) hinweis(e === 'wartet' ? L.offen : L.netz, 7000);
@@ -228,8 +256,12 @@ function stil(){
 .tfk button{font:inherit;cursor:pointer}
 .tfk .tfkk{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:10px;padding:15px 18px;margin:0 0 10px;text-align:left;background:#b01f1f;color:#fff;font-weight:700;font-size:16px}
 .tfk .tfkk small{display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:3px}
-.tfk .tfkk b{white-space:nowrap;font-size:17px}
+.tfk .tfkk b{white-space:nowrap;font-size:17px;flex:0 0 auto}
+.tfk .tfkk span{flex:1 1 auto;min-width:0}
+.tfk .tfkk .tfkr{font:800 12.5px Inter,system-ui,sans-serif;font-style:normal;background:#efe6d4;color:#8f1414;border-radius:20px;padding:3px 9px;margin-left:6px;white-space:nowrap;vertical-align:1px;display:inline-block}
+.tfk .tfkk small .tfkr{margin:0 4px 0 0;opacity:1}
 .tfk .tfkk.zwei{background:transparent;border:1px solid rgba(201,162,92,.65);color:#efe6d4}
+.tfk .tfkk.zwei .tfkr{background:#b01f1f;color:#fff}
 .tfk .tfkk[disabled]{opacity:.5;cursor:default}
 .tfk .tfkf{font-size:12.5px;color:#a99b86;line-height:1.5;margin:6px 0 14px}
 .tfk .tfkl{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center}
@@ -265,14 +297,15 @@ async function schranke(o){
   const preis = k => pr[k] || (en ? PRODUKTE[k].preisEn : PRODUKTE[k].preis);
   // Das Dreierpaket lohnt sich nur, solange noch kein Fall gekauft ist (danach sind die Einzelkäufe günstiger).
   const paket = besitz === 0;
+  const einf = fall === 'fall1' && !imApp ? `<small><i class="tfkr">${esc(L.spar1)}</i> ${esc(L.einf)}</small>` : '';
   const wartet = !imApp && !playWeg && offene().length > 0;
   const w = document.createElement('div'); w.className = 'tfk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
   w.innerHTML = `<div class="tfkb"><h2>${esc(o.titel || L.titel)}</h2>${o.text ? `<p class="tfkt">${esc(o.text)}</p>` : ''}
     ${playWeg ? `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`
     : wartet ? `<p class="tfkt">${esc(L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`
-    : paket ? `<button class="tfkk" data-p="paket3"><span>${esc(L.alle)}<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€12.97' : '12,97 €'))}</small></span><b>${esc(preis('paket3'))}</b></button>
-    <button class="tfkk zwei" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.nur)}</span><b>${esc(preis(eigen))}</b></button>`
-    : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}</span><b>${esc(preis(eigen))}</b></button>`}
+    : paket ? `<button class="tfkk" data-p="paket3"><span>${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar)}</i>`}<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€14.97' : '14,97 €'))}</small></span><b>${esc(preis('paket3'))}</b></button>
+    <button class="tfkk zwei" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.nur)}${einf}</span><b>${esc(preis(eigen))}</b></button>`
+    : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}${einf}</span><b>${esc(preis(eigen))}</b></button>`}
     ${playWeg || wartet ? '' : `
 <p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.</p>`}
     <div class="tfkl">${playWeg ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>
@@ -328,23 +361,49 @@ async function schranke(o){
 // Die Schranke kommt erst am Ende von Akt I. Wer den Fall gleich ganz haben will, findet hier den Knopf dazu.
 const SEITE = (() => { const z = /^\/fall([23])\//.exec(location.pathname); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; })();
 const DIREKT = {
-  de: {k: 'Ganzen Fall freischalten', t: 'Ganzen Fall freischalten', x: 'Akt I spielst du gratis. Mit der Freischaltung gehört dir der Fall bis zur Auflösung, ohne Unterbrechung.'},
-  en: {k: 'Unlock the full case', t: 'Unlock the full case', x: 'Act I is free to play. Unlock the case and it is yours through to the solution, without interruption.'},
+  de: {k: 'Ganzen Fall freischalten', t: 'Ganzen Fall freischalten', x: 'Akt I spielst du gratis. Mit der Freischaltung gehört dir der Fall bis zur Auflösung, ohne Unterbrechung.', drei: 'alle drei Fälle {p} · −33 %', spar1: 'Einführungspreis · −40 %', heim: 'Startseite'},
+  en: {k: 'Unlock the full case', t: 'Unlock the full case', x: 'Act I is free to play. Unlock the case and it is yours through to the solution, without interruption.', drei: 'all three cases {p} · −33%', spar1: 'Introductory price · −40%', heim: 'Home'},
 };
 function knoepfe(){
   if (!SEITE || !document.body) return;
+  const sp = sprache(), D = DIREKT[sp];
+  // Gut sichtbarer Weg zurück zur Startseite: oben links auf dem Titelbild und im Archiv.
+  const hl = document.querySelector('a[data-legal="home"]'), heim = (hl && hl.getAttribute('href')) || '/' + sp + '/';
+  const zurueck = (eltern, stil) => {
+    if (!eltern) return;
+    let a = eltern.querySelector(':scope > [data-tfk-heim]');
+    if (!a){ a = document.createElement('a'); a.setAttribute('data-tfk-heim', ''); a.style.cssText = stil; eltern.insertAdjacentElement('afterbegin', a); }
+    if (a.getAttribute('href') !== heim) a.href = heim;
+    if (a.textContent !== '‹ ' + D.heim) a.textContent = '‹ ' + D.heim;
+  };
+  const HS = 'z-index:6;color:#efe6d4;font:600 14.5px Inter,system-ui,sans-serif;text-decoration:none;background:rgba(11,9,8,.55);border:1px solid rgba(238,228,210,.28);border-radius:20px;padding:8px 14px;line-height:1.2;';
+  zurueck(document.getElementById('title'), HS + 'position:absolute;left:14px;top:calc(10px + env(safe-area-inset-top))');
+  zurueck(document.querySelector('#home .sec'), HS + 'display:inline-block;margin:0 0 14px');
+  // Im Archiv: Ist der Fall gekauft, liegt ein Stempel schräg oben rechts auf der Fallkarte (statt des gelben Schildchens).
+  const karte = document.querySelector('#home #case1');
+  if (karte){
+    let st = karte.querySelector('[data-tfk-stempel]'); const bd = karte.querySelector('.badge'), wort = sp === 'en' ? 'Unlocked' : 'Freigeschaltet';
+    if (hat(SEITE)){
+      if (!st){ st = document.createElement('span'); st.setAttribute('data-tfk-stempel', ''); st.style.cssText = 'position:absolute;top:20px;right:12px;z-index:2;pointer-events:none;white-space:nowrap;font:900 14px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2f8a47;border:3px double #2f8a47;border-radius:4px;padding:7px 10px 6px;background:rgba(243,234,216,.93);box-shadow:0 6px 18px rgba(0,0,0,.45);transform:rotate(9deg)'; karte.appendChild(st); }
+      if (st.textContent !== wort) st.textContent = wort;
+      if (bd && /^(Freigeschaltet|Unlocked)$/.test(bd.textContent.trim()) && bd.style.display !== 'none') bd.style.display = 'none';
+    } else { if (st) st.remove(); if (bd && bd.style.display === 'none') bd.style.display = ''; }
+  }
   const da = document.querySelectorAll('[data-tfk-direkt]');
   if (hat(SEITE)){ da.forEach(x => x.remove()); return; }
-  const sp = sprache(), p = PRODUKTE[FUER[SEITE]];
-  const text = DIREKT[sp].k + (STORE ? '' : ' · ' + (sp === 'en' ? p.preisEn : p.preis));
-  const setzen = (nach, klasse, stil) => {
+  const p = PRODUKTE[FUER[SEITE]], en = sp === 'en';
+  const haupt = D.k + (STORE ? '' : ' · ' + (en ? p.preisEn : p.preis).replace(' ', '\u00a0'));
+  const fest = t => t.replace(/ /g, '\u00a0');
+  const klein = STORE ? '' : [SEITE === 'fall1' ? fest(D.spar1) : '', ['fall1', 'fall2', 'fall3'].some(hat) ? '' : fest(D.drei.replace('{p}', en ? PRODUKTE.paket3.preisEn : PRODUKTE.paket3.preis))].filter(Boolean).join('\n');
+  const setzen = (nach, stil) => {
     if (!nach || !nach.parentNode) return;
     let b = nach.parentNode.querySelector('[data-tfk-direkt]');
-    if (!b){ b = document.createElement('button'); b.type = 'button'; b.className = klasse; b.setAttribute('data-tfk-direkt', ''); if (stil) b.style.cssText = stil; nach.insertAdjacentElement('afterend', b); }
-    if (b.textContent !== text) b.textContent = text;
+    if (!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost grp2'; b.setAttribute('data-tfk-direkt', ''); b.style.cssText = 'border-color:rgba(201,162,92,.75);' + stil; nach.insertAdjacentElement('afterend', b); }
+    if (b.getAttribute('data-t') !== haupt + '|' + klein){ b.setAttribute('data-t', haupt + '|' + klein); b.textContent = haupt; klein.split('\n').filter(Boolean).forEach(z => { const k = document.createElement('small'); k.style.display = 'block'; k.textContent = z; b.appendChild(k); }); }
   };
-  setzen(document.getElementById('tLib'), 'tlink', '');
-  setzen(document.querySelector('#home #case1'), 'btn ghost', 'width:100%;margin-top:12px');
+  const go = document.getElementById('tGo');
+  setzen(go, '');
+  setzen(document.querySelector('#home #case1'), 'width:100%;margin-top:12px');
 }
 if (SEITE){
   const los = () => { knoepfe(); try { new MutationObserver(knoepfe).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']}); } catch (e) {} };

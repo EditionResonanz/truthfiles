@@ -4,3 +4,10 @@
 .kaufseite h1{font:900 clamp(24px,6vw,34px)/1.15 "Playfair Display",Georgia,serif;margin:0 0 12px}
 .kaufseite p{color:#d9ccb6;line-height:1.55;margin:0 0 14px}
 .kaufseite a{color:#c9a25c}
+
+.kaufseite main{max-width:520px}
+.kaufseite h1{overflow-wrap:break-word;hyphens:none}
+.kaufseite .kfok{width:58px;height:58px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:#1f5d36;color:#fff;font:700 30px/1 Inter,system-ui,sans-serif}
+.kaufseite .kfb{display:block;background:#b01f1f;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border-radius:10px;padding:16px 18px;margin-top:8px;line-height:1.35}
+.kaufseite .kfb.zwei{background:none;border:1px solid rgba(201,162,92,.65);color:#efe6d4}
+.kaufseite .kfh{color:#a99b86;font-size:14.5px;text-underline-offset:3px;display:inline-block;padding:10px}
