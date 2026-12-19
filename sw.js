@@ -2,14 +2,18 @@
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
    Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-37';
+const V = 'tf-38';
 const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js'];
 const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css'];
+// Adressen mit Kaufnummer, Prüfer-Code oder Bestätigungs-/Abmeldelink werden nie gespeichert (M13).
+const PRIVAT = /[?&](kauf|pruefer|t|a|token|code|sitzung|session_id)=/i;
+const sauber = u => { const x = new URL(u); [...x.searchParams.keys()].forEach(k => { if (/^(kauf|pruefer|t|a|token|code|sitzung|session_id)$/i.test(k)) x.searchParams.delete(k); }); return x.toString(); };
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
+  // Alte Speicher (mit womöglich gespeicherten Kauf- oder Bestätigungsadressen) werden beim Wechsel ganz gelöscht.
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
@@ -18,6 +22,8 @@ self.addEventListener('fetch', e => {
   if (/\.mp3$/i.test(u.pathname) || r.headers.has('range')) return;
   if (r.mode === 'navigate' || /\.html?$/.test(u.pathname) || u.pathname.endsWith('/')){
     // Ohne Netz nur genau die angefragte Seite aus dem Speicher geben, nie eine andere Akte.
+    // Mit privaten Angaben in der Adresse: nur aus dem Netz, nichts speichern; ohne Netz die bereinigte Seite (falls gespeichert).
+    if (PRIVAT.test(u.search)){ e.respondWith(fetch(r, {cache: 'no-store'}).catch(() => caches.match(sauber(r.url), {ignoreSearch:true}).then(m => m || offline()))); return; }
     e.respondWith(fetch(r).then(res => { if (res.ok){ const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; })
       .catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || offline())));
     return;

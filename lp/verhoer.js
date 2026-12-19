@@ -12,7 +12,11 @@
       kostprobe: 'Kostprobe: Du darfst jeder Person zwei eigene Fragen stellen. Im ganzen Fall mit dem Zusatz „Freies Verhör mit Live-Stimme“ antwortet jede Figur mit ihrer eigenen Stimme.',
       voll: 'Weitere eigene Fragen gibt es im ganzen Fall. Die vorgeschlagenen Fragen kannst du weiter stellen.',
       geduld: '{n} hat genug und beantwortet keine eigenen Fragen mehr. Die vorgeschlagenen Fragen gehen weiter.',
-      genug: 'Für heute sind die eigenen Fragen in diesem Fall aufgebraucht. Die vorgeschlagenen Fragen gehen weiter.',
+      genug: 'Für heute sind die eigenen Fragen aufgebraucht. Morgen geht es weiter, die vorgeschlagenen Fragen gehen schon jetzt.',
+      deckel: 'In diesem Fall sind die eigenen Fragen aufgebraucht. Die vorgeschlagenen Fragen gehen weiter.',
+      stimmeTag: 'Die Live-Stimme macht für heute Pause. Die Antworten kommen bis morgen als Text.',
+      stimmeWeg: 'Die Live-Stimme ist gerade nicht erreichbar. Die Antwort kommt als Text.',
+      nochmalHoeren: 'Antwort anhören', meldenNein: 'Meldung nicht gesendet. Noch einmal versuchen', meldenVoll: 'Meldungen sind für heute voll. Bitte morgen noch einmal.',
       weg: 'Eigene Fragen sind gerade nicht erreichbar. Nutze die vorgeschlagenen Fragen.',
       tempo: 'Zu viele Fragen auf einmal. Bitte kurz warten.',
       spaeter: '{n} spricht darüber erst später im Fall.',
@@ -26,7 +30,11 @@
       kostprobe: 'A taste: you may ask each person two questions of your own. In the full case with the add-on “Open Interrogation with Live Voice”, every character answers in their own voice.',
       voll: 'More questions of your own come with the full case. You can keep asking the suggested questions.',
       geduld: '{n} has had enough and will not answer any more questions of your own. The suggested questions still work.',
-      genug: 'Your own questions in this case are used up for today. The suggested questions still work.',
+      genug: 'Your own questions are used up for today. They return tomorrow; the suggested questions work right now.',
+      deckel: 'Your own questions in this case are used up. The suggested questions still work.',
+      stimmeTag: 'Live Voice is taking a break for today. Answers come as text until tomorrow.',
+      stimmeWeg: 'Live Voice cannot be reached right now. This answer comes as text.',
+      nochmalHoeren: 'Play answer', meldenNein: 'Report not sent. Try again', meldenVoll: 'Reports are full for today. Please try again tomorrow.',
       weg: 'Questions of your own are not available right now. Use the suggested questions.',
       tempo: 'Too many questions at once. Please wait a moment.',
       spaeter: '{n} will only speak about this later in the case.',
@@ -39,58 +47,90 @@
   function tx(lang, k, n) { var s = (T[lang] || T.de)[k] || ''; return n ? s.replace('{n}', n) : s; }
   function lies(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function merk(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // Kennung für die Kostprobe: einmal je Seite festgelegt; kann das Gerät nicht speichern, hält der Fensterspeicher sie (H10).
+  var gMem = '';
   function geraet() {
-    var g = lies('tf_vg'); if (g && /^[A-Za-z0-9_-]{16,64}$/.test(g)) return g;
-    var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
-    g = 'v' + Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); merk('tf_vg', g); return g;
+    if (gMem) return gMem;
+    var gut = function (x) { return !!x && /^[A-Za-z0-9_-]{16,64}$/.test(x); };
+    var g = lies('tf_vg'); if (!gut(g)) { try { g = sessionStorage.getItem('tf_vg'); } catch (e) { g = null; } }
+    if (!gut(g)) { var a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
+      g = 'v' + Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+    merk('tf_vg', g); try { sessionStorage.setItem('tf_vg', g); } catch (e) {}
+    return gMem = g;
   }
   var einmal = {};
   function einmalig(key) { if (einmal[key] || lies('tf_vh_' + key)) return false; einmal[key] = 1; merk('tf_vh_' + key, '1'); return true; }
   // Verhörpass vom Kaufbaustein (kauf.js). Ohne Kauf oder ohne kauf.js: null = Gratis-Kostprobe.
+  // Zustände (M05): null = Gast (Kostprobe), {pass…} = Käufer, {stoerung:true} = Kauf auf dem Gerät, aber gerade nicht prüfbar.
+  // Bei einer Störung wird keine Frage als Gratisfrage geschickt.
   function pass(fall, neu) {
     var K = window.tfKauf;
-    if (!K || typeof K.verhoerPass !== 'function' || !(K.hat && K.hat(fall))) return Promise.resolve(null);
+    if (!K || !(K.hat && K.hat(fall))) return Promise.resolve(null);
+    if (typeof K.verhoerPassInfo === 'function') return Promise.resolve(K.verhoerPassInfo(!!neu)).then(function (e) {
+      return e && e.p ? e.p : e && e.grund === 'netz' ? { stoerung: true } : null; }, function () { return { stoerung: true }; });
+    if (typeof K.verhoerPass !== 'function') return Promise.resolve(null);
     return Promise.resolve(K.verhoerPass(!!neu)).catch(function () { return null; });
   }
   function hatStimme(p, fall) { return !!(p && p.stimme && p.stimme.indexOf(fall) >= 0); }
-  var audio = null;
+  var audio = null, letzte = null;   // letzte gesprochene Antwort: meldeKnopf setzt daneben „Antwort anhören“
   function stopp() { if (audio) { try { audio.pause(); audio.src = ''; } catch (e) {} audio = null; } }
+  // a.tfFehler: true, wenn der Browser den Start blockiert hat oder der Ton nicht kam. Das Spiel kann dann tfVerhoer.hoerKnopf anbieten (H11).
   function spiele(ton) {
     stopp();
-    try { audio = new Audio(API + ton); audio.preload = 'auto'; var a = audio; a.play().catch(function () {}); return a; } catch (e) { return null; }
+    try { audio = new Audio(API + ton); audio.preload = 'auto'; var a = audio; a.tfTon = ton; a.tfFehler = false;
+      a.addEventListener('error', function () { a.tfFehler = true; if (a.tfMeld) a.tfMeld(); });
+      a.play().catch(function () { a.tfFehler = true; if (a.tfMeld) a.tfMeld(); }); return a; } catch (e) { return null; }
+  }
+  // Kleiner Knopf „Antwort anhören“ unter einer gesprochenen Antwort. Spielt dieselbe Aufnahme noch einmal (kostet keine weitere Antwort).
+  function hoerKnopf(el, a, lang) {
+    if (!el || !el.parentNode || !a || !a.tfTon) return;
+    lang = lang === 'en' ? 'en' : 'de';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tfv-hoeren'; b.textContent = '▶ ' + tx(lang, 'nochmalHoeren');
+    b.style.cssText = 'display:block;margin:2px auto 4px 0;background:none;border:0;color:inherit;opacity:.7;font:12px system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 4px';
+    b.addEventListener('click', function () { var n = spiele(a.tfTon); if (n) n.tfMeld = function () { b.textContent = tx(lang, 'stimmeWeg'); b.disabled = true; }; });
+    el.parentNode.insertBefore(b, el.nextSibling);
   }
   // Kaufblatt mit hervorgehobener Zeile „Live-Stimme“ (Häkchen nie vorausgewählt) (kauf.js); ohne kauf.js passiert nichts
   function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer' }); } catch (e) {} }, 500); }
   async function frage(o) {
     // o: {fall, figur, name, frage, lang, stand, verlauf:[{w,t}], ton:true|false}
     var lang = o.lang === 'en' ? 'en' : 'de', p = await pass(o.fall), r, d;
+    if (p && p.stoerung) { p = await pass(o.fall, true); if (p && p.stoerung) return { fehler: tx(lang, 'weg'), sperre: 'stoerung', nochmal: true }; }
     var body = { fall: o.fall, figur: o.figur, frage: o.frage, lang: lang, geraet: geraet(), stand: o.stand || {}, verlauf: (o.verlauf || []).slice(-12), ton: o.ton !== false };
     for (var v = 0; v < 2; v++) {
       if (p && p.pass) body.pass = p.pass; else delete body.pass;
+      // Zeitlimit bis zum gelesenen Inhalt; jede ungültige Antwort ist ein Fehler, damit das Spiel keine Zeit abzieht (M07).
+      var ab = typeof AbortController !== 'undefined' ? new AbortController() : null, uhr = ab ? setTimeout(function () { ab.abort(); }, 20000) : null;
       try {
-        r = await fetch(API + '/verhoer/frage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        r = await fetch(API + '/verhoer/frage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ab ? ab.signal : undefined });
         d = await r.json();
-      } catch (e) { return { fehler: tx(lang, 'weg') }; }
+      } catch (e) { return { fehler: tx(lang, 'weg'), nochmal: true }; }
+      finally { if (uhr) clearTimeout(uhr); }
       if (d && d.sperre === 'pass' && v === 0) { p = await pass(o.fall, true); continue; }
       break;
     }
-    if (!d) return { fehler: tx(lang, 'weg') };
+    if (!d || typeof d !== 'object') return { fehler: tx(lang, 'weg'), nochmal: true };
     if (d.sperre) {
       var s = d.sperre;
       if (s === 'vollversion') { kaufblatt(o.fall, lang); return { fehler: tx(lang, 'voll'), sperre: s }; }
       if (s === 'geduld') return { fehler: tx(lang, 'geduld', o.name), sperre: s };
-      if (s === 'deckel' || s === 'tag') return { fehler: tx(lang, 'genug'), sperre: s };
+      if (s === 'deckel') return { fehler: tx(lang, 'deckel'), sperre: s };   // N01: Fallgrenze ist nicht „für heute“
+      if (s === 'tag') return { fehler: tx(lang, 'genug'), sperre: s };
       if (s === 'tempo') return { fehler: tx(lang, 'tempo'), sperre: s, nochmal: true };
       if (s === 'akt') return { fehler: tx(lang, 'spaeter', o.name), sperre: s };
       return { fehler: tx(lang, 'weg'), sperre: s, nochmal: s === 'ausfall' };
     }
+    if (!r.ok || d.fehler || typeof d.antwort !== 'string') return { fehler: tx(lang, 'weg'), nochmal: r.status >= 500 || r.status === 429 };
     var nach = [];
     if (einmalig('ki')) nach.push(tx(lang, 'ki'));
     var preis = window.tfKauf && tfKauf.stimmePreis ? String(tfKauf.stimmePreis(o.fall, lang) || '') : '';   // '' = Zusatz wird gerade nicht verkauft
     if (d.hinweis === 'stimme' && einmalig('kost_' + o.fall)) nach.push(tx(lang, preis ? 'kostprobe' : 'kostprobe0'));
     if (p && preis && !hatStimme(p, o.fall) && !(tfKauf.stimme && tfKauf.stimme(o.fall)) && einmalig('angebot_' + o.fall)) nach.push(tx(lang, 'angebot').replace('{preis}', preis));
     if (d.stimme === 'verbraucht' && einmalig('stimmeaus_' + o.fall)) nach.push(tx(lang, 'stimmeAus'));
+    if (d.stimme === 'tag' && !einmal['stag_' + o.fall]) { einmal['stag_' + o.fall] = 1; nach.push(tx(lang, 'stimmeTag')); }
+    if (d.stimme === 'aus' && hatStimme(p, o.fall) && !einmal['saus_' + o.fall]) { einmal['saus_' + o.fall] = 1; nach.push(tx(lang, 'stimmeWeg')); }
     var a = null; if (d.ton && o.ton !== false) a = spiele(d.ton);
+    letzte = a ? { a: a, antwort: d.antwort } : null;
     return { antwort: d.antwort || '', ausweich: !!d.ausweich, freischalten: d.freischalten || [], hinweise: nach, audio: a, letzte: !!d.letzte };
   }
   // Kleiner Knopf „Antwort melden“ unter einer KI-Antwort (Vorgabe von Google Play für KI-Inhalte)
@@ -100,11 +140,16 @@
     b.type = 'button'; b.className = 'tfv-melden'; b.textContent = tx(lang, 'melden');
     b.style.cssText = 'display:block;margin:2px 0 8px auto;background:none;border:0;color:inherit;opacity:.55;font:12px system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 4px';
     b.addEventListener('click', function () {
-      b.disabled = true; b.textContent = tx(lang, 'gemeldet');
+      b.disabled = true; b.textContent = '…';
       fetch(API + '/verhoer/melden', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ fall: o.fall, figur: o.figur, frage: String(o.frage || '').slice(0, 300), antwort: String(o.antwort || '').slice(0, 600), lang: lang, geraet: geraet() }) }).catch(function () {});
+        body: JSON.stringify({ fall: o.fall, figur: o.figur, frage: String(o.frage || '').slice(0, 300), antwort: String(o.antwort || '').slice(0, 600), lang: lang }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.ok === true) { b.textContent = tx(lang, 'gemeldet'); return; }
+          b.textContent = tx(lang, d && d.grund === 'grenze' ? 'meldenVoll' : 'meldenNein'); b.disabled = d && d.grund === 'grenze'; })
+        .catch(function () { b.textContent = tx(lang, 'meldenNein'); b.disabled = false; });
     });
     el.parentNode.insertBefore(b, el.nextSibling);
+    if (letzte && letzte.antwort === o.antwort) { hoerKnopf(b, letzte.a, lang); letzte = null; }
   }
-  window.tfVerhoer = { frage: frage, stopp: stopp, meldeKnopf: meldeKnopf, geraet: geraet, kaufblatt: kaufblatt, server: true };
+  window.tfVerhoer = { frage: frage, stopp: stopp, meldeKnopf: meldeKnopf, hoerKnopf: hoerKnopf, geraet: geraet, kaufblatt: kaufblatt, server: true };
 })();

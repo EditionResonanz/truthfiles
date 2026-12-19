@@ -138,10 +138,18 @@ const hoerer = [], hoererS = [];
 function hat(fall){ return fluechtig.has(fall) || lesen().faelle.includes(fall); }
 function hatStimme(fall){ return fluechtigS.has(fall) || lesen().stimme.includes(fall); }
 function alle(){ return [...new Set(lesen().faelle.concat([...fluechtig]))]; }
+// Gerätekennung: einmal je Seite gelesen und danach im Arbeitsspeicher gehalten (Befund H10). Kann das Gerät nicht dauerhaft
+// speichern, hält der Fensterspeicher (sessionStorage) dieselbe Kennung über den Weg zur Kasse und zurück.
+let spielerMem = '';
 function spieler(){
+  if (spielerMem) return spielerMem;
+  const gut = x => /^[a-z0-9]{12,32}$/.test(x || '');
   let id = ''; try { id = localStorage.getItem('tf_spieler') || ''; } catch (e) {}
-  if (!/^[a-z0-9]{12,32}$/.test(id)){ id = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 16); try { localStorage.setItem('tf_spieler', id); } catch (e) {} }
-  return id;
+  if (!gut(id)){ try { id = sessionStorage.getItem('tf_spieler') || ''; } catch (e) {} }
+  if (!gut(id)) id = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 16);
+  try { if (localStorage.getItem('tf_spieler') !== id) localStorage.setItem('tf_spieler', id); } catch (e) {}
+  try { sessionStorage.setItem('tf_spieler', id); } catch (e) {}
+  return spielerMem = id;
 }
 const sprache = l => (l || document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -186,7 +194,7 @@ const playSumme = (pr, a, b) => { const x = pr && pr['#'] && pr['#'][a], y = pr 
 async function playPruefen(sku, token){
   const r = await fetch(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler()})});
   const d = await r.json().catch(() => ({}));
-  if (!r.ok || !d.ok){ const f = new Error(d.grund || 'play'); f.endgueltig = r.status === 402 || r.status === 404; throw f; }
+  if (!r.ok || !d.ok){ const f = new Error(d.grund || 'play'); f.endgueltig = r.status === 402; throw f; }   // 404 (Produkt unbekannt) ist ein Einstellungsfehler, kein Entzug (M01)
   merken(d.faelle || (PRODUKTE[sku] ? PRODUKTE[sku].faelle : []), null, 'play', d.stimme || []);
   return d;
 }
@@ -201,7 +209,11 @@ async function playKaufen(sku){
 // Das geschieht nur, wenn die Liste vollständig und ohne Netzfehler geprüft wurde. Der Spielstand bleibt.
 async function playWiederherstellen(){
   const d = await play(); if (!d) return 0;
-  const liste = typeof d.listPurchases === 'function' ? (await d.listPurchases()) || [] : []; let n = 0, sicher = true; const da = new Set(), daS = new Set();
+  // Nur eine gültige, vollständige Liste zählt als Abgleich (M01). Fehlt die Funktion oder kommt keine Liste, bleibt alles, wie es ist.
+  if (typeof d.listPurchases !== 'function') return 0;
+  const liste = await d.listPurchases();
+  if (!Array.isArray(liste)) throw new Error('liste');
+  let n = 0, sicher = true; const da = new Set(), daS = new Set();
   for (const p of liste){
     try { const e = await playPruefen(p.itemId, p.purchaseToken); (e.faelle || []).forEach(f => da.add(f)); (e.stimme || []).forEach(f => daS.add(f)); n++; }
     catch (e) { if (!e.endgueltig) sicher = false; }
@@ -281,8 +293,10 @@ async function sitzungPruefen(id){
   // Bezahlt, aber ohne zugeordneten Fall (auch: Erfolg mit leerer Liste aus einer älteren Kasse): Klärfall, nie „Freigeschaltet“.
   if (r.status === 409 || (d && d.ok)){ offenSetzen(ohne()); klaerSetzen({id, t: Date.now(), f: eintrag.f || null, s: eintrag.s || null}); return 'klaerung'; }
   if (r.status === 402) return 'wartet';
-  if (r.status >= 500) return 'netz';
-  offenSetzen(ohne()); return 'nein';   // abgelaufen (410), erstattet oder unbekannt: Vorgang beendet, ein neuer Kauf ist möglich
+  // Nur eindeutige Endzustände beenden den Vorgang: ungültig (400), unbekannt (404), abgelaufen oder erstattet (410).
+  // Alles andere (408, 429, 5xx, Unerwartetes) ist vorübergehend: Der Beleg bleibt und wird später erneut geprüft (H09).
+  if (r.status === 400 || r.status === 404 || r.status === 410){ offenSetzen(ohne()); return 'nein'; }
+  return 'netz';
 }
 let laeuft = null;
 function offenePruefen(){
@@ -332,6 +346,7 @@ function zumZiel(){
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(fl ? L.dankFl : L.dank)}</p>`
     + (!nurS && bezahltS.length ? `<p>${esc(L.zDazu)}</p>` : '')
     + (fl ? `<p class="kfw" role="alert">${esc(T[sp].vollS)}</p>` : '')
+    + (klaerung() && klaerung().id ? `<p class="kfw" role="alert">${esc(T[sp].klaer.replace('{id}', klaerung().id))}</p>` : '')
     + (gruppe ? `<p><a class="kfb" href="${esc(mit(ziel))}">${esc(T[sp].gruppe)}</a></p>` : '')
     + reihe.map((f, i) => `<p><a class="kfb${i || gruppe ? ' zwei' : ''}" href="${esc(mit(adr(f)))}">${esc(reihe.length === 1 && !gruppe ? (nurS ? L.zLos : L.los) : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
     + (fl ? '' : `<p class="kfg">${esc(L.mehrG)}</p>`) + `<p><a class="kfh" href="${esc(zf || gruppe || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
@@ -379,7 +394,7 @@ async function webRueckkehr(){
   let e = '';
   for (let versuch = 0; versuch < 6; versuch++){
     e = await offenePruefen();
-    if (e === 'ok'){ if (!zumZiel() && !ungespeichert && neuDabei) hinweis(L.ok); return; }
+    if (e === 'ok'){ const k = klaerung(); if (!zumZiel()){ if (k && k.id) hinweis(L.klaer.replace('{id}', k.id), 20000); else if (!ungespeichert && neuDabei) hinweis(L.ok); } return; }
     if (e === 'klaerung'){ const k = klaerung() || {}; if (!standSeite('klaerung', k.id)) hinweis(L.klaer.replace('{id}', k.id || ''), 20000); return; }
     if (e === 'nein' || e === ''){ if (m){ if (!standSeite('nein', m[1])) hinweis(L.fehler); } else standSeite('leer'); return; }
     if (m && versuch === 0) hinweis(e === 'wartet' ? L.offen : L.netz, 7000);
@@ -418,6 +433,13 @@ async function geraetPruefen(sofort){
     if (d && d.gesperrt){ const nur = Array.isArray(d.faelle) ? d.faelle : null, nurS = Array.isArray(d.stimme) ? d.stimme : null;
       s.web = nur ? s.web.filter(f => !nur.includes(f)) : []; s.sw = nurS ? s.sw.filter(f => !nurS.includes(f)) : nur ? s.sw : [];
       schreiben(vereint(s)); passWeg(); hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} }); }
+    // Erstattet (Kasse 19e meldet weg:{faelle, stimme}): nur die Quelle Website fällt weg, ein Play-Kauf desselben Falls gilt weiter (H03).
+    else if (d && d.weg && (Array.isArray(d.weg.faelle) || Array.isArray(d.weg.stimme))){
+      const wf = Array.isArray(d.weg.faelle) ? d.weg.faelle : [], ws = Array.isArray(d.weg.stimme) ? d.weg.stimme : [];
+      if (s.web.some(f => wf.includes(f)) || s.sw.some(f => ws.includes(f))){
+        s.web = s.web.filter(f => !wf.includes(f)); s.sw = s.sw.filter(f => !ws.includes(f)); schreiben(vereint(s)); passWeg(); hoerer.forEach(fn => { try { fn([]); } catch (e) {} });
+      }
+    }
   } catch (e) {}
 }
 // Freischaltcode (z. B. für die Prüfung durch Google Play): die Kasse prüft ihn, hier steht keiner.
@@ -438,14 +460,15 @@ async function codeAusAdresse(){
 
 // ---------- Zusatz „Freies Verhör mit Live-Stimme“: Schalter der Kasse und Verhörpass ----------
 // Die Kasse meldet auf GET /, ob der Zusatz gerade verkauft wird. Gemerkt für zehn Minuten; ohne Antwort gilt „nein“.
-let zusatzStand = null;
+let zusatzStand = null, zusatzT = 0;
 async function zusatzAn(){
-  if (zusatzStand !== null) return zusatzStand;
-  try { const c = JSON.parse(sessionStorage.getItem('tf_zusatz') || 'null'); if (c && Date.now() - c.t < 10 * 60e3){ zusatzStand = !!c.an; return zusatzStand; } } catch (e) {}
+  if (zusatzStand !== null && Date.now() - zusatzT < 10 * 60e3) return zusatzStand;   // N03: auch auf offener Seite nach zehn Minuten neu fragen
+  zusatzStand = null;
+  try { const c = JSON.parse(sessionStorage.getItem('tf_zusatz') || 'null'); if (c && Date.now() - c.t < 10 * 60e3){ zusatzStand = !!c.an; zusatzT = c.t; return zusatzStand; } } catch (e) {}
   try {
     const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 2500);
     const d = await (await fetch(KASSE + '/', {signal: ab.signal})).json(); clearTimeout(uhr);
-    zusatzStand = !!(d && d.stimme === true);
+    zusatzStand = !!(d && d.stimme === true); zusatzT = Date.now();
     try { sessionStorage.setItem('tf_zusatz', JSON.stringify({an: zusatzStand, t: Date.now()})); } catch (e) {}
     return zusatzStand;
   } catch (e) { return false; }   // nicht gemerkt: der nächste Aufruf fragt erneut
@@ -600,9 +623,10 @@ async function schranke(o){
   const klHier = modus !== 'kennen' && !!(kl && betrifft(kl));
   stil();
   const eigen = FUER[fall], besitz = ALLE.filter(hat).length;
-  const preis = k => pr[k] || (en ? PRODUKTE[k].preisEn : PRODUKTE[k].preis);
+  const preis = k => pr[k] || (imApp ? '' : en ? PRODUKTE[k].preisEn : PRODUKTE[k].preis);   // in der App nur der Preis aus Google Play (M02)
+  const ohnePreis = imApp && !pr[eigen];
   // Das Dreierpaket lohnt sich nur, solange noch kein Fall gekauft ist (danach sind die Einzelkäufe günstiger).
-  const paket = besitz === 0;
+  const paket = besitz === 0 && !offene().some(x => !x.ok) && !(kl && kl.id);   // ein offener Einzelkauf steckt sonst im Paket (H09)
   const einf = fall === 'fall1' && !imApp ? `<small><i class="tfkr">${esc(L.spar1)}</i> ${esc(L.einf)}</small>` : '';
   const wartet = modus !== 'kennen' && !imApp && !playWeg && (klHier || offene().some(x => !x.ok && betrifft(x)));
   // Preise des Zusatzes: im Browser fest, in der Store-App aus Google Play (Summe der beiden Produkte).
@@ -615,7 +639,7 @@ async function schranke(o){
   if (modus === 'kennen'){ kopf = L.kennT; text = STORE ? L.kennXApp : L.kennX; }
   else if (modus === 'stimme'){ kopf = L.zH; text = L.zX; }
   if (modus === 'kennen') mitte = '';
-  else if (playWeg) mitte = `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`;
+  else if (playWeg || (ohnePreis && modus === 'fall')) mitte = `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`;
   else if (wartet) mitte = `<p class="tfkt">${esc(klHier ? L.klaer.replace('{id}', kl.id) : modus === 'stimme' ? L.zPruef : L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`;
   else if (modus === 'stimme'){
     // „Für alle drei Fälle“ nur, wem alle drei gehören und wer noch keine Live-Stimme hat: eine Zahlung statt drei.
@@ -625,7 +649,7 @@ async function schranke(o){
     fuss = `<p class="tfkf">${esc(L.zEinmal)} ${esc(imApp ? L.play : L.web)}. ${esc(L.zKlein)}</p>`;
   } else {
     mitte = haken + (paket
-      ? kauf('paket3', true, `${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar)}</i>`}`, `<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€14.97' : '14,97 €'))}</small>`)
+      && (!imApp || pr.paket3) ? kauf('paket3', true, `${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar)}</i>`}`, `<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€14.97' : '14,97 €'))}</small>`)
         + kauf(eigen, false, esc(fall === 'fall1' ? L.frei1 : L.nur), einf)
       : kauf(eigen, true, esc(fall === 'fall1' ? L.frei1 : L.frei), einf));
     fuss = `<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}</p>` + (zs ? `<p class="tfkf tfkzm">${esc(L.zKlein)}</p>` : '');
@@ -686,7 +710,9 @@ async function schranke(o){
     if (!imApp) return webKaufen(p, en ? 'en' : 'de', mit);
     try { await playKaufen(p); } catch (e) { msg.textContent = playFehler(e); return; }
     // In der Store-App sind Fall und Live-Stimme zwei Käufe bei Google Play. Bricht der zweite ab, bleibt der Fall gekauft.
-    if (mit){ try { await playKaufen(sSku(p)); } catch (e) { hinweis(L.zSpaeterApp, 7000); } }
+    // Scheitert der zweite, bleibt der Fall gekauft. Der Hinweis nennt den eigenen Knopf „Live-Stimme dazukaufen“ im Spiel (Preis aus Google Play);
+    // eine noch ausstehende Zahlung heißt nicht Abbruch (M02).
+    if (mit){ try { await playKaufen(sSku(p)); } catch (e) { hinweis(e && e.message === 'ausstehend' ? L.offen : L.zSpaeterApp, 9000); } }
     fertig();
   }));
   w.querySelectorAll('.tfkk[data-s]').forEach(b => b.addEventListener('click', async () => {
@@ -710,7 +736,7 @@ async function schranke(o){
   const feld = w.querySelector('.tfkw input'), fk = w.querySelector('.tfkw button'), box = w.querySelector('.tfkw'), gl = w.querySelector('.tfkg');
   const frei2 = imApp || STORE;   // in der Store-App nimmt das Feld Adresse oder Freischaltcode
   let stufe = 'mail', adresse = '';
-  const stufeMail = () => { stufe = 'mail'; feld.type = frei2 ? 'text' : 'email'; feld.value = ''; feld.removeAttribute('inputmode'); feld.autocomplete = frei2 ? 'off' : 'email'; feld.placeholder = frei2 ? L.mailApp : L.mail; feld.setAttribute('aria-label', feld.placeholder); fk.textContent = L.holen; gl.innerHTML = ''; };
+  const stufeMail = () => { stufe = 'mail'; feld.maxLength = 254; feld.type = frei2 ? 'text' : 'email'; feld.value = ''; feld.removeAttribute('inputmode'); feld.autocomplete = frei2 ? 'off' : 'email'; feld.placeholder = frei2 ? L.mailApp : L.mail; feld.setAttribute('aria-label', feld.placeholder); fk.textContent = L.holen; gl.innerHTML = ''; };
   const stufeCode = () => { stufe = 'code'; feld.type = 'text'; feld.value = ''; feld.setAttribute('inputmode', 'numeric'); feld.autocomplete = 'one-time-code'; feld.maxLength = 8; feld.placeholder = L.code6; feld.setAttribute('aria-label', L.code6); fk.textContent = L.code6K; feld.focus(); };
   const grund = e => { const g = e && e.message; return g === 'code_falsch' ? L.codeFalsch : g === 'code_abgelaufen' ? L.codeAlt : g === 'zu_oft' ? L.zuOft : g === 'freigaben_voll' ? L.gfreiVoll : g === 'versand' ? L.versand : g === 'spaeter' ? L.spaeterK : g === 'code_ungueltig' ? L.codeFalsch : L.fehler; };
   // Wiederhergestellt, aber das Gesuchte ist nicht dabei: Blatt neu aufbauen (der Besitz hat sich geändert) und sagen, was fehlt.
@@ -737,7 +763,7 @@ async function schranke(o){
       msg.textContent = L.warte;
       // Klappt die Abfrage bei Google Play nicht, bleibt der zweite Weg offen: E-Mail-Adresse oder Freischaltcode.
       try { await playWiederherstellen(); if (await fertig()) return; msg.textContent = fehlt() + ' ' + L.codeFrage; }
-      catch (e) { try { console.warn('Truth Files: Wiederherstellen über Google Play', e); } catch (x) {} zaehl('Wiederherstellen Fehler', fall + ' · ' + String((e && (e.name || '') + ' ' + (e.message || '')) || e).trim().slice(0, 80)); msg.textContent = L.playNicht + ' ' + L.codeFrage; }
+      catch (e) { try { console.warn('Truth Files: Wiederherstellen über Google Play', e); } catch (x) {} zaehl('Wiederherstellen Fehler', fall + ' · ' + (e && e.name === 'AbortError' ? 'abbruch' : e && e.message === 'liste' ? 'liste' : e && /network|fetch/i.test(String(e.message || '')) ? 'netz' : 'sonst')); /* nur Kategorie, kein Fehlertext (M14) */ msg.textContent = L.playNicht + ' ' + L.codeFrage; }
     }
     stufeMail(); box.classList.add('on'); if (!imApp) feld.focus();
   };
@@ -850,7 +876,7 @@ if (SEITE){
 // Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
 try { const z = /^\/fall([23])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
 window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler,
-  stimme: hatStimme, stimmePreis, verhoerPass, wennStimme: fn => hoererS.push(fn)};
+  stimme: hatStimme, stimmePreis, verhoerPass, verhoerPassInfo: neu => passHolen(!!neu), wennStimme: fn => hoererS.push(fn)};
 webRueckkehr();
 codeAusAdresse();
 playStill();

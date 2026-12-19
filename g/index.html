@@ -1013,7 +1013,6 @@ async function druckHolen() {
     const b = {}; if (S && S.frei && code) { b.raum = code; b.pid = pid; b.geheim = geheim; }
     try { b.spieler = (window.tfKauf && tfKauf.spieler && tfKauf.spieler()) || localStorage.getItem('tf_spieler') || ''; } catch {}
     const r = await fetch(DRUCK[L], { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify(b) });
-    if (r.status === 405 || r.status === 404) { window.open(DRUCK[L], '_blank', 'noopener'); return; }   // Server noch ohne Beleg-Weg: Datei direkt
     if (!r.ok) { const f = (await r.json().catch(() => ({}))).fehler; toast(t.fehler[f] || t.druckFehler); return; }
     const u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
     a.href = u; a.download = DRUCK[L].split('/').pop(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
