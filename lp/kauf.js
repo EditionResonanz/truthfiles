@@ -25,7 +25,10 @@ const T = {
   de: {
     titel: 'Der Fall geht weiter', frei1: 'Rest des Falls freischalten', frei: 'Fall freischalten', alle: 'Alle drei Fälle',
     alleKl: 'Fall 1 bis 3', statt: 'regulär {p}', spar: '−33 %', spar1: '−40 %', einf: 'Einführungspreis · regulär 4,99 € je Fall', nur: 'Nur diesen Fall', einmal: 'Einmalig, kein Abo, keine Werbung. Dein Spielstand bleibt erhalten.',
-    spaeter: 'Später', wieder: 'Schon gekauft? Käufe wiederherstellen', mail: 'E-Mail-Adresse vom Kauf', holen: 'Wiederherstellen', code: 'Freischaltcode', codeK: 'Freischalten', codeNein: 'Dieser Code ist nicht gültig.', codeFrage: 'Hast du einen Freischaltcode?',
+    spaeter: 'Später', wieder: 'Schon gekauft? Käufe wiederherstellen', mail: 'E-Mail-Adresse vom Kauf', holen: 'Code senden', code: 'Freischaltcode',
+    codeDa: 'Wir haben einen sechsstelligen Code an {m} geschickt. Er gilt 15 Minuten. Schau auch im Spam-Ordner nach.', code6: 'Code aus der E-Mail', code6K: 'Freischalten', codeFalsch: 'Der Code stimmt nicht. Bitte prüf ihn noch einmal.', codeAlt: 'Der Code ist abgelaufen. Bitte fordere einen neuen an.', zuOft: 'Zu viele Versuche. Bitte versuch es in einer Stunde noch einmal.',
+    gvoll: 'Dieser Kauf ist schon auf 3 Geräten aktiv. Gib eines frei, dann geht es hier weiter. Das freigegebene Gerät verliert die Freischaltung.', gfrei: 'Gerät {n} freigeben (aktiv seit {d})', gfreiVoll: 'In den letzten 30 Tagen wurden schon mehrmals Geräte gewechselt. Schreib uns an post@truthfiles.app, wir helfen dir.', versand: 'Die E-Mail konnte gerade nicht verschickt werden. Bitte versuch es gleich noch einmal.',
+    geraete: 'Gilt auf bis zu 3 Geräten (Handy, Tablet, Laptop): dort „Käufe wiederherstellen“ wählen.', gesperrt: 'Deine Freischaltung wurde auf ein anderes Gerät übertragen. Über „Käufe wiederherstellen“ holst du sie hierher zurück.', mailApp: 'E-Mail-Adresse vom Kauf oder Freischaltcode', wiederK: 'Schon gekauft? Hier freischalten', codeK: 'Freischalten', codeNein: 'Dieser Code ist nicht gültig.', codeFrage: 'Woanders gekauft? Gib die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein.', codeFrageAlt: 'Hast du einen Freischaltcode?',
     keine: 'Unter dieser Adresse ist kein Kauf gespeichert.', fehler: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',
     ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!', warte: 'Einen Moment …', play: 'Bezahlung über Google Play',
     web: 'Sichere Bezahlung über Stripe: Karte, Apple Pay, Google Pay', schon: 'Bereits freigeschaltet', offen: 'Die Zahlung ist noch nicht abgeschlossen. Sobald sie durch ist, wird der Fall freigeschaltet.',
@@ -39,7 +42,10 @@ const T = {
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
     alleKl: 'Cases 1 to 3', statt: 'regular price {p}', spar: '−33%', spar1: '−40%', einf: 'Introductory price · regular price €4.99 per case', nur: 'This case only', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
-    spaeter: 'Later', wieder: 'Already bought? Restore purchases', mail: 'Email used for the purchase', holen: 'Restore', code: 'Access code', codeK: 'Unlock', codeNein: 'This code is not valid.', codeFrage: 'Do you have an access code?',
+    spaeter: 'Later', wieder: 'Already bought? Restore purchases', mail: 'Email used for the purchase', holen: 'Send code', code: 'Access code',
+    codeDa: 'We sent a six-digit code to {m}. It is valid for 15 minutes. Please check your spam folder too.', code6: 'Code from the email', code6K: 'Unlock', codeFalsch: 'That code is not right. Please check it again.', codeAlt: 'The code has expired. Please request a new one.', zuOft: 'Too many attempts. Please try again in an hour.',
+    gvoll: 'This purchase is already active on 3 devices. Release one to continue here. The released device loses its unlock.', gfrei: 'Release device {n} (active since {d})', gfreiVoll: 'Devices were switched several times in the last 30 days. Write to post@truthfiles.app and we will help.', versand: 'The email could not be sent just now. Please try again in a moment.',
+    geraete: 'Works on up to 3 devices (phone, tablet, laptop): choose “Restore purchases” there.', gesperrt: 'Your unlock was moved to another device. Use “Restore purchases” to bring it back here.', mailApp: 'Email used for the purchase, or access code', wiederK: 'Already bought? Unlock here', codeK: 'Unlock', codeNein: 'This code is not valid.', codeFrage: 'Bought elsewhere? Enter the email used for the purchase, or your access code.',
     keine: 'No purchase is stored under this address.', fehler: 'That did not work. Please try again in a moment.',
     ok: 'Unlocked. Good luck with the investigation!', warte: 'One moment …', play: 'Payment through Google Play',
     web: 'Secure payment through Stripe: card, Apple Pay, Google Pay', schon: 'Already unlocked', offen: 'The payment has not gone through yet. The case unlocks as soon as it does.',
@@ -178,9 +184,9 @@ const NAMEN = {
 };
 const B = {
   de: {eins: '„{n}“ ist jetzt vollständig freigeschaltet.', alle: 'Alle drei Fälle sind jetzt vollständig freigeschaltet.', mehr: 'Deine Fälle sind jetzt vollständig freigeschaltet.',
-    dank: 'Danke für deinen Kauf. Die Zahlung ist bestätigt, die Freischaltung liegt auf diesem Gerät.', los: 'Jetzt ermitteln', losN: 'Fall {z} öffnen: {n}', heim: 'Zur Startseite'},
+    dank: 'Danke für deinen Kauf. Die Zahlung ist bestätigt, die Freischaltung liegt auf diesem Gerät.', mehrG: 'Auf einem weiteren Gerät spielen? Wähle dort „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du bekommst einen Code per E-Mail. Ein Kauf gilt auf bis zu 3 Geräten.', los: 'Jetzt ermitteln', losN: 'Fall {z} öffnen: {n}', heim: 'Zur Startseite'},
   en: {eins: '“{n}” is now fully unlocked.', alle: 'All three cases are now fully unlocked.', mehr: 'Your cases are now fully unlocked.',
-    dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home'},
+    dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', mehrG: 'Playing on another device? Choose “Already bought? Unlock here” there and enter the email used for the purchase. You will get a code by email. One purchase works on up to 3 devices.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home'},
 };
 const fallVon = pfad => { const z = /^\/fall([23])\//.exec(pfad); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(pfad) ? 'fall1' : ''; };
 function zumZiel(){
@@ -190,14 +196,14 @@ function zumZiel(){
   const sp = sprache(), L = B[sp], fs = (bezahlt.length ? bezahlt : alle()).slice().sort();
   const main = document.querySelector('main'); if (!main || !fs.length) return false;
   // Kauf von der Startseite aus: zurück zur Startseite, dort wird „Freigeschaltet“ sichtbar auf die Fallkarte gestempelt (lp/frei.js).
-  if (/^\/(de|en)\/$/.test(ziel.split(/[?#]/)[0])){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
+  if (/^\/(de|en)\/$/.test(ziel.split(/[?#]/)[0])){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
   const zf = fallVon(ziel), app = /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
   const adr = f => f === zf ? ziel : (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + app;
   const reihe = zf && fs.includes(zf) ? [zf].concat(fs.filter(f => f !== zf)) : fs;
   const titel = fs.length === 1 ? L.eins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 ? L.alle : L.mehr;
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(L.dank)}</p>`
     + reihe.map((f, i) => `<p><a class="kfb${i ? ' zwei' : ''}" href="${esc(adr(f))}">${esc(reihe.length === 1 ? L.los : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
-    + `<p><a class="kfh" href="${esc(zf || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
+    + `<p class="kfg">${esc(L.mehrG)}</p><p><a class="kfh" href="${esc(zf || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
   main.setAttribute('role', 'status');
   return true;
 }
@@ -219,12 +225,34 @@ async function webRueckkehr(){
     await new Promise(r => setTimeout(r, 4000 + versuch * 3000));
   }
 }
+// Weitere Geräte: Schritt 1 schickt einen Code an die Kaufadresse, Schritt 2 löst ihn ein (höchstens drei Geräte je Käufer).
 async function webWiederherstellen(email){
-  const r = await fetch(KASSE + '/wiederherstellen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email})});
+  const r = await fetch(KASSE + '/wiederherstellen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, lang: sprache()})});
   const d = await r.json().catch(() => ({}));
-  if (d.ok){ merken(d.faelle || [], d.gutschriften, 'wieder'); return d.faelle || []; }
-  if (d.grund === 'keine_kaeufe') return [];
+  if (d.ok && d.code_gesendet) return {gesendet: true};
+  if (d.ok){ merken(d.faelle || [], d.gutschriften, 'wieder'); return {faelle: d.faelle || []}; }   // ältere Kasse ohne Code
+  if (d.grund === 'keine_kaeufe') return {faelle: []};
   throw new Error(d.grund || 'fehler');
+}
+async function webCode(email, code, frei){
+  const r = await fetch(KASSE + '/wiederherstellen/code', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, code, spieler: spieler(), frei})});
+  const d = await r.json().catch(() => ({}));
+  if (d.ok){ try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {} merken(d.faelle || [], d.gutschriften, 'wieder'); return {faelle: d.faelle || []}; }
+  if (d.grund === 'geraete_voll') return {voll: d.geraete || []};
+  throw new Error(d.grund || 'fehler');
+}
+// Einmal am Tag fragen, ob dieses Gerät freigegeben wurde (weil der Kauf auf ein viertes Gerät geholt wurde).
+// Käufe aus Google Play bleiben unberührt: die hängen am Google-Konto.
+async function geraetPruefen(){
+  const s = lesen(), web = s.faelle.filter(f => !(s.play || []).includes(f));
+  if (!web.length || STORE && !web.length) return;
+  let t = 0; try { t = parseInt(localStorage.getItem('tf_geraet_t') || '0', 10); } catch (e) {}
+  if (Date.now() - t < 20 * 3600 * 1000) return;
+  try {
+    const d = await (await fetch(KASSE + '/geraet?spieler=' + spieler())).json();
+    try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {}
+    if (d && d.gesperrt){ s.faelle = s.faelle.filter(f => (s.play || []).includes(f)); schreiben(s); hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} }); }
+  } catch (e) {}
 }
 // Freischaltcode (z. B. für die Prüfung durch Google Play): die Kasse prüft ihn, hier steht keiner.
 async function codeEinloesen(code){
@@ -271,6 +299,9 @@ function stil(){
 .tfk .tfkw.on{display:flex;flex-wrap:wrap}
 .tfk .tfkw input{flex:1 1 200px;min-width:0;padding:12px;border-radius:8px;border:1px solid rgba(238,228,210,.3);background:#0b0908;color:#efe6d4;font:inherit}
 .tfk .tfkw button{padding:12px 16px;border-radius:8px;border:1px solid rgba(201,162,92,.65);background:none;color:#efe6d4}
+.tfk .tfkg{display:grid;gap:8px;margin-top:10px}
+.tfk .tfkg:empty{display:none}
+.tfk .tfkg button{padding:12px 14px;border-radius:8px;border:1px solid rgba(201,162,92,.65);background:none;color:#efe6d4;text-align:left;font-size:15px}
 .tfk .tfkm{min-height:1.4em;font-size:14px;color:#e8c27a;margin-top:8px}
 .tfkh{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;background:#14100d;color:#efe6d4;border:1px solid rgba(201,162,92,.6);border-radius:22px;padding:12px 20px;width:max-content;line-height:1.45;overflow-wrap:break-word;hyphens:none;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
 @keyframes tfkIn{from{opacity:0}}`;
@@ -307,10 +338,11 @@ async function schranke(o){
     <button class="tfkk zwei" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.nur)}${einf}</span><b>${esc(preis(eigen))}</b></button>`
     : `<button class="tfkk" data-p="${eigen}"><span>${esc(fall === 'fall1' ? L.frei1 : L.frei)}${einf}</span><b>${esc(preis(eigen))}</b></button>`}
     ${playWeg || wartet ? '' : `
-<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.</p>`}
+<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}</p>`}
     <div class="tfkl">${playWeg ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>
     <div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
-    <p class="tfkm" aria-live="polite"></p></div>`;
+    <p class="tfkm" aria-live="polite"></p>
+    <div class="tfkg"></div></div>`;
   document.body.appendChild(w);
   zaehl(o.quelle === 'karte' ? 'Kaufblatt von der Fallkarte' : o.quelle === 'spiel' ? 'Kaufblatt im Spiel' : 'Schranke gezeigt', fall);
   const msg = w.querySelector('.tfkm'), zu = () => w.remove();
@@ -330,31 +362,53 @@ async function schranke(o){
     msg.textContent = e === 'wartet' ? L.offen : L.netz;
   });
   w.querySelector('.sp').addEventListener('click', () => { zaehl('Später', fall); zu(); if (o.onSpaeter) o.onSpaeter(); });
-  const wd = w.querySelector('.wd'); if (wd) wd.addEventListener('click', async () => {
+  // Wiederherstellen in zwei Schritten: E-Mail-Adresse → Code aus der Mail. Das Feld nimmt auch einen Freischaltcode (ohne @).
+  const feld = w.querySelector('.tfkw input'), fk = w.querySelector('.tfkw button'), box = w.querySelector('.tfkw'), gl = w.querySelector('.tfkg');
+  let stufe = 'mail', adresse = '';
+  const stufeMail = () => { stufe = 'mail'; feld.type = imApp ? 'text' : 'email'; feld.value = ''; feld.removeAttribute('inputmode'); feld.autocomplete = imApp ? 'off' : 'email'; feld.placeholder = imApp ? L.mailApp : L.mail; fk.textContent = L.holen; gl.innerHTML = ''; };
+  const stufeCode = () => { stufe = 'code'; feld.type = 'text'; feld.value = ''; feld.setAttribute('inputmode', 'numeric'); feld.autocomplete = 'one-time-code'; feld.maxLength = 8; feld.placeholder = L.code6; fk.textContent = L.code6K; feld.focus(); };
+  const grund = e => { const g = e && e.message; return g === 'code_falsch' ? L.codeFalsch : g === 'code_abgelaufen' ? L.codeAlt : g === 'zu_oft' ? L.zuOft : g === 'freigaben_voll' ? L.gfreiVoll : g === 'versand' ? L.versand : g === 'code_ungueltig' ? L.codeFalsch : L.fehler; };
+  const einloesen = async frei => {
+    msg.textContent = L.warte;
+    try {
+      const e = await webCode(adresse, feld.value.trim(), frei);
+      if (e.voll){
+        msg.textContent = L.gvoll;
+        gl.innerHTML = e.voll.map(x => `<button type="button" data-nr="${x.nr}">${esc(L.gfrei.replace('{n}', x.nr).replace('{d}', new Date(x.seit * 1000).toLocaleDateString(en ? 'en-GB' : 'de-DE', en ? {day: 'numeric', month: 'short'} : {day: 'numeric', month: 'numeric'})))}</button>`).join('');
+        gl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => einloesen(parseInt(b.dataset.nr, 10))));
+        try { gl.scrollIntoView({block: 'end', behavior: 'smooth'}); } catch (x) {}
+        return;
+      }
+      gl.innerHTML = '';
+      if (fertig()) return;
+      msg.textContent = e.faelle.length ? L.wh.replace('{f}', liste(L, e.faelle.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
+    } catch (e) { msg.textContent = grund(e); if (e && e.message === 'code_abgelaufen') stufeMail(); }
+  };
+  const wd = w.querySelector('.wd'); const wdAuf = async () => {
     if (imApp){
       msg.textContent = L.warte;
       try { await playWiederherstellen(); if (fertig()) return; msg.textContent = L.whKein.replace('{f}', fallName(L, fall)) + ' ' + L.codeFrage; } catch (e) { msg.textContent = L.fehler; return; }
-      // In der Store-App gibt es keine E-Mail-Wiederherstellung: das Feld nimmt hier nur einen Freischaltcode.
-      const fe = w.querySelector('.tfkw input'); fe.type = 'text'; fe.autocomplete = 'off'; fe.setAttribute('autocapitalize', 'characters'); fe.placeholder = L.code;
-      w.querySelector('.tfkw button').textContent = L.codeK; w.querySelector('.tfkw').classList.add('on'); return;
     }
-    w.querySelector('.tfkw').classList.add('on'); w.querySelector('.tfkw input').focus();
-  });
-  w.querySelector('.tfkw button').addEventListener('click', async () => {
-    const m = w.querySelector('.tfkw input').value.trim(); if (!m) return;
+    stufeMail(); box.classList.add('on'); if (!imApp) feld.focus();
+  };
+  if (wd) wd.addEventListener('click', wdAuf);
+  fk.addEventListener('click', async () => {
+    const m = feld.value.trim(); if (!m) return;
+    if (stufe === 'code') return einloesen();
     msg.textContent = L.warte;
     if (m.indexOf('@') < 0){
       try { await codeEinloesen(m); if (!fertig()) msg.textContent = L.codeNein; } catch (e) { msg.textContent = L.fehler; }
       return;
     }
-    if (imApp){ msg.textContent = L.codeNein; return; }
     try {
-      const da = await webWiederherstellen(m);
+      const e = await webWiederherstellen(m);
+      if (e.gesendet){ adresse = m; msg.textContent = L.codeDa.replace('{m}', m); stufeCode(); return; }
       if (fertig()) return;
-      // Ehrlich sagen, was gefunden wurde: andere Fälle ja, der gewünschte nicht.
-      msg.textContent = da.length ? L.wh.replace('{f}', liste(L, da.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
-    } catch (e) { msg.textContent = L.fehler; }
+      msg.textContent = e.faelle.length ? L.wh.replace('{f}', liste(L, e.faelle.slice().sort())) + ' ' + L.whKein.replace('{f}', fallName(L, fall)) : L.keine;
+    } catch (e) { msg.textContent = grund(e); }
   });
+  feld.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); fk.click(); } });
+  if (o.wieder && wd) wdAuf();
 }
 
 // ---------- Kaufknopf im Spiel: auf dem Titelbild und im Archiv, von Anfang an sichtbar ----------
@@ -389,7 +443,7 @@ function knoepfe(){
       if (bd && /^(Freigeschaltet|Unlocked)$/.test(bd.textContent.trim()) && bd.style.display !== 'none') bd.style.display = 'none';
     } else { if (st) st.remove(); if (bd && bd.style.display === 'none') bd.style.display = ''; }
   }
-  const da = document.querySelectorAll('[data-tfk-direkt]');
+  const da = document.querySelectorAll('[data-tfk-direkt],[data-tfk-wieder]');
   if (hat(SEITE)){ da.forEach(x => x.remove()); return; }
   const p = PRODUKTE[FUER[SEITE]], en = sp === 'en';
   const haupt = D.k + (STORE ? '' : ' · ' + (en ? p.preisEn : p.preis).replace(' ', '\u00a0'));
@@ -399,6 +453,9 @@ function knoepfe(){
     if (!nach || !nach.parentNode) return;
     let b = nach.parentNode.querySelector('[data-tfk-direkt]');
     if (!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost grp2'; b.setAttribute('data-tfk-direkt', ''); b.style.cssText = 'border-color:rgba(201,162,92,.75);' + stil; nach.insertAdjacentElement('afterend', b); }
+    let wl = nach.parentNode.querySelector('[data-tfk-wieder]');
+    if (!wl){ wl = document.createElement('button'); wl.type = 'button'; wl.className = 'tlink'; wl.setAttribute('data-tfk-wieder', ''); wl.style.cssText = 'animation:none;margin:-2px 0 0;font-size:14.5px;justify-self:center;display:block;width:100%;text-align:center' ; b.insertAdjacentElement('afterend', wl); }
+    if (wl.textContent !== T[sp].wiederK) wl.textContent = T[sp].wiederK;
     if (b.getAttribute('data-t') !== haupt + '|' + klein){ b.setAttribute('data-t', haupt + '|' + klein); b.textContent = haupt; klein.split('\n').filter(Boolean).forEach(z => { const k = document.createElement('small'); k.style.display = 'block'; k.textContent = z; b.appendChild(k); }); }
   };
   const go = document.getElementById('tGo');
@@ -410,8 +467,8 @@ if (SEITE){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
   // Die Spiele schreiben beim Sprachwechsel ihre Oberfläche neu: deshalb ein Klick-Hörer am Dokument und Nachsetzen nach jedem Klick.
   document.addEventListener('click', ev => {
-    const b = ev.target.closest && ev.target.closest('[data-tfk-direkt]');
-    if (b){ ev.preventDefault(); ev.stopPropagation(); const sp = sprache(); schranke({fall: SEITE, lang: sp, titel: DIREKT[sp].t, text: DIREKT[sp].x, quelle: 'spiel', onFrei: knoepfe}); return; }
+    const b = ev.target.closest && ev.target.closest('[data-tfk-direkt],[data-tfk-wieder]');
+    if (b){ ev.preventDefault(); ev.stopPropagation(); const sp = sprache(); schranke({fall: SEITE, lang: sp, titel: DIREKT[sp].t, text: DIREKT[sp].x, quelle: 'spiel', wieder: b.hasAttribute('data-tfk-wieder'), onFrei: knoepfe}); return; }
     setTimeout(knoepfe, 0);
   }, true);
   hoerer.push(knoepfe);
@@ -423,5 +480,6 @@ window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, i
 webRueckkehr();
 codeAusAdresse();
 playStill();
+geraetPruefen();
 addEventListener('online', () => { if (offene().length) webRueckkehr(); });
 })();

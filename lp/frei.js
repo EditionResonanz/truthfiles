@@ -14,7 +14,13 @@
     var ziel = karten[0].querySelector('.stamp') || karten[0];
     try { ziel.scrollIntoView({block: 'center', behavior: ruhig ? 'auto' : 'smooth'}); } catch (e) { ziel.scrollIntoView(); }
     function einer(n){
-      if (n >= karten.length){ warten = []; zeigen(); return; }
+      if (n >= karten.length){
+        warten = []; zeigen();
+        /* Unter der letzten gestempelten Karte: wie man den Kauf auf weiteren Geräten nutzt. */
+        var tx = ''; try { tx = sessionStorage.getItem('tf_stempel_text') || ''; sessionStorage.removeItem('tf_stempel_text'); } catch (e) {}
+        if (tx){ var hp = document.createElement('p'); hp.className = 'stempelhinweis'; hp.textContent = tx; var ort = karten[0].closest('.morecases') || karten[0]; if (karten.length > 1) ort = document.querySelector('.morecases') || ort; ort.insertAdjacentElement('afterend', hp); }
+        return;
+      }
       var k = karten[n], f = k.getAttribute('data-fall');
       warten = warten.filter(function(x){ return x !== f; }); zeigen();
       k.classList.add('gestempelt'); if (ruhig) k.classList.add('ruhig');
