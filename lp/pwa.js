@@ -14,8 +14,8 @@ const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' &
 const android = /android/i.test(ua);
 const inapp = /; wv\)|FBAN|FBAV|Instagram|Line\/|WhatsApp|GSA\//i.test(ua);
 const mac = !ios && /Macintosh/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|Edg\//i.test(ua);
-// Sobald die App im Play Store öffentlich ist: Adresse eintragen, dann wird der Eintrag zum Link.
-const PLAY_URL = '';
+// Die App ist seit 19.12.2026 im Play Store: Der Eintrag „Android: über Google Play“ führt direkt dorthin.
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles';
 const TEXT = {
   de: {
     h: 'Truth Files als App', lead: 'Gleiche Fälle, gleicher Spielstand je Gerät. Such dir den Weg für dein Gerät aus.', dein: 'Dein Gerät', jetzt: 'Jetzt installieren', zu: 'Schließen', bald: 'Erscheint in Kürze', zumStore: 'Im Play Store öffnen',

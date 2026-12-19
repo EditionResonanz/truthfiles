@@ -229,11 +229,14 @@ function kaufLaden() {
   if (!EXT || window.tfKauf || kaufLauf) return;
   kaufLauf = true; kaufVers++;
   const k = document.createElement('script'); k.src = '/lp/kauf.js?v=1' + (kaufVers > 1 ? '&n=' + kaufVers : '');
-  k.onload = () => { kaufLauf = false; if (window.tfKauf) { tfKauf.wennFrei(freiMelden); freiMelden(); } else k.remove(); };
+  k.onload = () => { kaufLauf = false; if (window.tfKauf) { tfKauf.wennFrei(freiMelden); freiMelden(); druckWunsch(); } else k.remove(); };
   k.onerror = () => { kaufLauf = false; k.remove(); };
   document.head.appendChild(k);
 }
-kaufLaden();
+// Aufruf mit ?druck=1 (alte PDF-Adresse, Link aus dem Einzelspiel): einmal von selbst nach den Druckakten fragen
+let druckAuto = new URLSearchParams(location.search).get('druck') === '1';
+function druckWunsch() { if (!druckAuto) return; druckAuto = false; setTimeout(() => { if (typeof druckKlick === 'function') druckKlick(); }, 600); }
+kaufLaden(); if (!EXT) addEventListener('load', druckWunsch);
 const gekauft = () => !window.tfKauf || tfKauf.hat(FALL);
 const kaufLaedt = () => EXT && !window.tfKauf;
 // Einzige Stelle, die dem Raum die Freischaltung meldet: einmal je Verbindung, danach wartet sie auf die Bestätigung im Stand.
@@ -418,7 +421,7 @@ Object.assign(T.de, {
   geben:'Schritt abgeben', gegeben:'Schritt abgegeben',
   leitBereit:'Die Leitfrage lässt sich jetzt beantworten.', leitStart:'Leitfrage zur Abstimmung stellen', leitNein:'Die Gruppe bleibt bei Selbstmord. Seht euch die Indizien noch einmal an.',
   optA:'Selbstmord', optB:'Mord', leit3:'Ihr wisst, woher das Gift kam und wem die Waffe gehörte. Ihr könnt Anklage erheben.',
-  notizValetti:'Hartigs Geständnis bestätigt es: Enrico Valetti ist erfunden.', notizRosa:'Für die Tatnacht ist sie entlastet. Warum Carl sie kannte, ist noch offen.', anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch, auch für die Akten zum Ausdrucken.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Die Freischaltung lädt noch. Bitte gleich noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
+  notizValetti:'Hartigs Geständnis bestätigt es: Enrico Valetti ist erfunden.', notizRosa:'Für die Tatnacht ist sie entlastet. Warum Carl sie kannte, ist noch offen.', anklStart:'Anklage erheben', kaufT:'Der erste Akt ist geschafft', kaufX:'Ihr könnt die erste große Frage beantworten. Ab hier braucht die Gruppe die Freischaltung des Falls. Eine Freischaltung reicht für alle am Tisch, auch für die Akten zum Ausdrucken.', kaufDruckT:'Die Akten zum Ausdrucken', kaufDruckX:'Die Druckakten enthalten den ganzen Fall. Sie gehören zur Freischaltung des Falls.', kaufLaedt:'Die Freischaltung lädt noch. Bitte gleich noch einmal tippen.', druckLaedt:'Die Akten werden geholt …', druckFehler:'Die Akten konnten gerade nicht geladen werden. Bitte noch einmal tippen.', gratis:'Akt I ist gratis. Ab Akt II braucht eine Person der Gruppe die Freischaltung des Falls.', suizidStart:'Fall als Selbstmord schließen', suizidFrage:'Wirklich abstimmen, ob der Fall als Selbstmord geschlossen wird?', anklAb3:'Eine Anklage gegen eine Person ist erst ab Akt III möglich.', anklZurueck:'Zurück zur Lagebesprechung', unbekannt:'Noch unbekannt', spurFehlt:'Spur fehlt', abAkt:n=>'Akt '+['','I','II','III'][n], anklFrage:'Wirklich jetzt Anklage erheben? Danach wird nicht mehr ermittelt.',
   tabA:'Anklage', tabS:'Schlussverhör', tabE:'Ergebnis',
   anklT:'Die Anklage', anklH:'Jeder füllt die Anklage erst für sich aus. Niemand sieht, was die anderen wählen, bis alle abgegeben haben.',
   niemand:'niemanden. Es war Selbstmord.', keinHelfer:'niemand', abgeben:'Verdeckt abgeben', aendern:'Meine Wahl ändern', abgegebenN:(a,b)=>a+' von '+b+' haben abgegeben',
@@ -448,7 +451,7 @@ Object.assign(T.en, {
   geben:'Give a step', gegeben:'Step given',
   leitBereit:'The key question can now be answered.', leitStart:'Put the key question to a vote', leitNein:'The group stays with suicide. Look at the evidence again.',
   optA:'Suicide', optB:'Murder', leit3:'You know where the poison came from and whose gun it was. You can bring the charge.',
-  notizValetti:"Hartig's confession confirms it: Enrico Valetti is an invention.", notizRosa:'She is cleared for the night of the crime. Why Carl knew her is still open.', anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table, including the files to print.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'The unlock is still loading. Please tap again in a moment.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
+  notizValetti:"Hartig's confession confirms it: Enrico Valetti is an invention.", notizRosa:'She is cleared for the night of the crime. Why Carl knew her is still open.', anklStart:'Bring the charge', kaufT:'The first act is done', kaufX:'You can answer the first big question. From here on the group needs the case unlocked. One unlock is enough for everyone at the table, including the files to print.', kaufDruckT:'The case files to print', kaufDruckX:'The printed files contain the whole case. They come with unlocking the case.', kaufLaedt:'The unlock is still loading. Please tap again in a moment.', druckLaedt:'Fetching the files …', druckFehler:'The files could not be loaded just now. Please tap again.', gratis:'Act I is free. From Act II on, one person in the group needs the case unlocked.', suizidStart:'Close the case as suicide', suizidFrage:'Really vote on closing the case as suicide?', anklAb3:'You can only charge a person from Act III onwards.', anklZurueck:'Back to the briefing', unbekannt:'Not yet known', spurFehlt:'Lead missing', abAkt:n=>'Act '+['','I','II','III'][n], anklFrage:'Really bring the charge now? There will be no more investigating.',
   tabA:'Charge', tabS:'Final interview', tabE:'Result',
   anklT:'The charge', anklH:'Everyone fills in the charge alone first. Nobody sees what the others choose until all have handed in.',
   niemand:'nobody. It was suicide.', keinHelfer:'nobody', abgeben:'Hand in face down', aendern:'Change my choice', abgegebenN:(a,b)=>a+' of '+b+' have handed in',
@@ -1002,7 +1005,22 @@ setInterval(() => { if (S && S.phase !== 'warteraum' && (tab === 'gruppe' || doc
 
 let bz; window.addEventListener('resize', () => { clearTimeout(bz); bz = setTimeout(() => { if (S && S.phase === 'laeuft') zeichnen(); }, 200); });
 window.addEventListener('popstate', () => location.reload());
-document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[data-druck]'); if (!l) return; if (druckFrei()) return; if (kaufLaedt()) { e.preventDefault(); kaufLaden(); return toast(t.kaufLaedt); } e.preventDefault(); mitKauf(t.kaufDruckT, t.kaufDruckX, () => { location.href = l.href; }); }, true);
+// Druckakten: Die Datei gibt der Server nur gegen Beleg heraus (Platz im freigeschalteten Raum oder eigener Kauf laut Kasse).
+let druckLauf = false;
+async function druckHolen() {
+  if (druckLauf) return; druckLauf = true; toast(t.druckLaedt);
+  try {
+    const b = {}; if (S && S.frei && code) { b.raum = code; b.pid = pid; b.geheim = geheim; }
+    try { b.spieler = (window.tfKauf && tfKauf.spieler && tfKauf.spieler()) || localStorage.getItem('tf_spieler') || ''; } catch {}
+    const r = await fetch(DRUCK[L], { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify(b) });
+    if (r.status === 405 || r.status === 404) { window.open(DRUCK[L], '_blank', 'noopener'); return; }   // Server noch ohne Beleg-Weg: Datei direkt
+    if (!r.ok) { const f = (await r.json().catch(() => ({}))).fehler; toast(t.fehler[f] || t.druckFehler); return; }
+    const u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+    a.href = u; a.download = DRUCK[L].split('/').pop(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  } catch { toast(t.verbindung); } finally { druckLauf = false; }
+}
+function druckKlick() { if (druckFrei()) return druckHolen(); if (kaufLaedt()) { kaufLaden(); return toast(t.kaufLaedt); } mitKauf(t.kaufDruckT, t.kaufDruckX, druckHolen); }
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('a[data-druck]'); if (!l) return; e.preventDefault(); druckKlick(); }, true);
 if (['localhost','127.0.0.1'].includes(location.hostname) || window.__tfApi) window.__tf = { senden, get S() { return S; }, get ICH() { return ICH; }, get F() { return F; } };   // nur für Tests am eigenen Rechner
 document.documentElement.lang = L;
 if (m) profil(m[1]); else startseite();
