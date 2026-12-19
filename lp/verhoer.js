@@ -23,7 +23,7 @@
     },
     en: {
       kostprobe0: 'A taste: you may ask each person two questions of your own. In the full case you can keep asking freely.',
-      kostprobe: 'A taste: you may ask each person two questions of your own. In the full case with the add-on “Free Interrogation with Live Voice”, every character answers in their own voice.',
+      kostprobe: 'A taste: you may ask each person two questions of your own. In the full case with the add-on “Open Interrogation with Live Voice”, every character answers in their own voice.',
       voll: 'More questions of your own come with the full case. You can keep asking the suggested questions.',
       geduld: '{n} has had enough and will not answer any more questions of your own. The suggested questions still work.',
       genug: 'Your own questions in this case are used up for today. The suggested questions still work.',
@@ -31,7 +31,7 @@
       tempo: 'Too many questions at once. Please wait a moment.',
       spaeter: '{n} will only speak about this later in the case.',
       stimmeAus: 'From now on the characters in this case answer in writing.',
-      angebot: 'With the add-on “Free Interrogation with Live Voice” ({preis}) the characters answer in their own voice.',
+      angebot: 'With the add-on “Open Interrogation with Live Voice” ({preis}) the characters answer in their own voice.',
       melden: 'Report answer', gemeldet: 'Thank you, reported.',
       ki: 'Your own questions are answered by an AI playing the character. It can be wrong; the file is what counts.'
     }
@@ -59,7 +59,7 @@
     stopp();
     try { audio = new Audio(API + ton); audio.preload = 'auto'; var a = audio; a.play().catch(function () {}); return a; } catch (e) { return null; }
   }
-  // Kaufblatt mit vorausgewähltem Häkchen „Live-Stimme“ (kauf.js); ohne kauf.js passiert nichts
+  // Kaufblatt mit hervorgehobener Zeile „Live-Stimme“ (Häkchen nie vorausgewählt) (kauf.js); ohne kauf.js passiert nichts
   function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer' }); } catch (e) {} }, 500); }
   async function frage(o) {
     // o: {fall, figur, name, frage, lang, stand, verlauf:[{w,t}], ton:true|false}
