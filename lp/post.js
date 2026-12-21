@@ -11,14 +11,14 @@ const T = {
   de: {k: 'Die nächste Akte', h: 'Sag mir Bescheid, wenn ein neuer Fall erscheint.',
        p: 'Eine kurze Mail, wenn der nächste wahre Fall freigegeben wird. Nichts sonst.',
        ph: 'deine@email.de', b: 'Benachrichtigen', no: 'Nein danke',
-       legal: 'Du bekommst erst eine Mail zur Bestätigung. Abmelden geht jederzeit mit einem Klick. ',
+       legal: 'Du bekommst erst eine Mail zur Bestätigung. Abmelden geht jederzeit über den Link in jeder Mail. ',
        priv: 'Datenschutz', sent: 'Fast geschafft. Bitte bestätige den Link in der Mail, die wir dir gerade geschickt haben (auch im Spam-Ordner nachsehen).',
        done: 'Du stehst auf der Liste. Wir melden uns, sobald die nächste Akte freigegeben ist.',
        bad: 'Diese Adresse sieht nicht richtig aus.', err: 'Das hat gerade nicht geklappt. Bitte versuche es später noch einmal.'},
   en: {k: 'The next file', h: 'Tell me when a new case is released.',
        p: 'One short email when the next true case is released. Nothing else.',
        ph: 'you@email.com', b: 'Notify me', no: 'No thanks',
-       legal: 'You will first get an email to confirm. Unsubscribe any time with one click. ',
+       legal: 'You will first get an email to confirm. Unsubscribe any time via the link in every email. ',
        priv: 'Privacy', sent: 'Almost there. Please click the link in the email we just sent you (check your spam folder too).',
        done: 'You are on the list. We will let you know as soon as the next file is released.',
        bad: 'That address does not look right.', err: 'That did not work just now. Please try again later.'}
@@ -50,7 +50,7 @@ function style(){
 function mount(el, o = {}){
   if (!el) return null;
   const lang = o.lang === 'en' ? 'en' : 'de', t = T[lang], st = get();
-  if (st === 'nein' && o.nein) { el.hidden = true; return null; }
+  if ((st === 'nein' || st === 'wartet') && o.nein) { el.hidden = true; return null; }
   style();
   const box = document.createElement('div'); box.className = 'tfpost';
   if (st === 'an') {
@@ -87,7 +87,7 @@ function mount(el, o = {}){
     fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
       .then(r => r.json().then(j => [r.status, j]))
       .then(([s, j]) => {
-        if (s === 200 && j.r === 'ok') { set('an'); box.classList.add('ok'); q('form').remove(); say(t.sent);
+        if (s === 200 && j.r === 'ok') { set('wartet');   // erst nach dem Klick auf den Bestätigungslink eingetragen (M19) box.classList.add('ok'); q('form').remove(); say(t.sent);
           const n = q('.no'); if (n) n.remove(); }
         else if (j.r === 'adresse') { say(t.bad); btn.disabled = false; }
         else { say(t.err); btn.disabled = false; }
@@ -103,22 +103,35 @@ function link(el, lang){
     ok: ['Confirmed.', 'You will hear from us when the next case is released.'],
     ab: ['Unsubscribed.', 'Your address has been deleted. No more emails.'],
     bad: ['This link is no longer valid.', 'Perhaps it was already used. You can sign up again on the start page.'],
-    err: ['That did not work just now.', 'Please open the link again in a moment.'], wait: 'One moment …'} : {
+    err: ['That did not work just now.', 'Please open the link again in a moment.'], wait: 'One moment …',
+    frage: {ok: ['Confirm notifications', 'Tap the button to confirm that you want an email when a new case is released.', 'Yes, notify me'],
+      ab: ['Unsubscribe', 'Tap the button and your address will be deleted. No more emails.', 'Unsubscribe']}} : {
     ok: ['Bestätigt.', 'Wir melden uns, sobald der nächste Fall freigegeben ist.'],
     ab: ['Abgemeldet.', 'Deine Adresse ist gelöscht. Es kommen keine Mails mehr.'],
     bad: ['Dieser Link gilt nicht mehr.', 'Vielleicht wurde er schon benutzt. Auf der Startseite kannst du dich neu eintragen.'],
-    err: ['Das hat gerade nicht geklappt.', 'Bitte öffne den Link gleich noch einmal.'], wait: 'Einen Moment …'};
+    err: ['Das hat gerade nicht geklappt.', 'Bitte öffne den Link gleich noch einmal.'], wait: 'Einen Moment …',
+    frage: {ok: ['Benachrichtigung bestätigen', 'Tippe auf den Knopf, um zu bestätigen, dass du eine Mail bekommen möchtest, sobald ein neuer Fall erscheint.', 'Ja, benachrichtigen'],
+      ab: ['Abmelden', 'Tippe auf den Knopf, dann wird deine Adresse gelöscht. Es kommen keine Mails mehr.', 'Abmelden']}};
   const h = el.querySelector('h1'), p = el.querySelector('p.lead');
   const show = x => { h.textContent = x[0]; p.textContent = x[1]; };
   if (!/^[a-f0-9]{32}$/.test(tk) || (a !== 'ok' && a !== 'ab')) { show(L.bad); return; }
-  p.textContent = L.wait;
-  const fd = new FormData(); fd.append('a', a === 'ok' ? 'bestaetigen' : 'abmelden'); fd.append('t', tk);
-  fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
-    .then(r => r.json().then(j => [r.status, j]))
-    .then(([s, j]) => { if (s === 200 && j.r === 'ok') { show(a === 'ok' ? L.ok : L.ab); set(a === 'ok' ? 'an' : ''); }
-      else show(s === 404 || s === 400 ? L.bad : L.err); })
-    .catch(() => show(L.err));
-  history.replaceState(null, '', location.pathname);   // Token nicht in der Adresszeile lassen
+  // Gesamtprüfung 21.12. (M19): Erst ein ausdrücklicher Tipp bestätigt oder meldet ab. Eine Linkvorschau, die die Seite
+  // nur lädt (auch mit JavaScript), ändert nichts. Der Knopf bleibt nach einem Fehler bedienbar.
+  const F = L.frage[a]; show(F);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = F[2];
+  b.style.cssText = 'border:0;cursor:pointer;margin:6px 0 8px';
+  p.insertAdjacentElement('afterend', b);
+  let lauf = false;
+  b.addEventListener('click', () => {
+    if (lauf) return; lauf = true; b.disabled = true; p.textContent = L.wait;
+    const fd = new FormData(); fd.append('a', a === 'ok' ? 'bestaetigen' : 'abmelden'); fd.append('t', tk);
+    fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
+      .then(r => r.json().then(j => [r.status, j]))
+      .then(([s, j]) => { if (s === 200 && j.r === 'ok') { b.remove(); show(a === 'ok' ? L.ok : L.ab); set(a === 'ok' ? 'an' : ''); }
+        else { show(s === 404 || s === 400 ? L.bad : L.err); if (s !== 404 && s !== 400) { lauf = false; b.disabled = false; } else b.remove(); } })
+      .catch(() => { show(L.err); lauf = false; b.disabled = false; });
+  });
+  history.replaceState(null, '', location.pathname);   // Token nicht in der Adresszeile lassen (bleibt für den Knopf im Speicher)
 }
 window.tfPost = {mount, link};
 document.querySelectorAll('[data-tfpost]').forEach(el => mount(el, {lang: el.dataset.lang, quelle: el.dataset.tfpost, nein: el.hasAttribute('data-nein'), privacy: el.dataset.privacy}));

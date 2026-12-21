@@ -208,14 +208,17 @@ const ROLLEN = {
 const ROLLEN_REIHE = ['kommissar','arzt','reporter','detektiv','familie','schrift'];
 
 /* ---------- Zustand ---------- */
+// M14: gesperrter oder voller Speicher (privates Fenster, WebView) darf die Seite nicht anhalten
+const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const SS = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } } };
 const qL = new URLSearchParams(location.search).get('lang');
-if (qL === 'de' || qL === 'en') { try { localStorage.setItem('tf_sprache', qL); } catch {} }
-let L = localStorage.getItem('tf_sprache') || ((navigator.language||'de').toLowerCase().startsWith('de') ? 'de' : 'en');
+if (qL === 'de' || qL === 'en') { try { LS.set('tf_sprache', qL); } catch {} }
+let L = LS.get('tf_sprache') || ((navigator.language||'de').toLowerCase().startsWith('de') ? 'de' : 'en');
 let t = T[L];
 const app = document.getElementById('app');
 let geheftet = false;
 let code = null, pid = null, geheim = null, ws = null, S = null, tab = 'mappen', versuch = 0, zuletzt = 0, neuTafel = false, sahTafel = 0, abstimmungZu = false;
-const plaetze = JSON.parse(localStorage.getItem('tf_plaetze') || '{}');
+const plaetze = (() => { try { const p = JSON.parse(LS.get('tf_plaetze') || '{}'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; } catch { return {}; } })();
 // Auf truthfiles.app liegt nur die Seite (unter /g/, Code als ?c=ABCD); Räume, Texte und Akten kommen vom Server.
 const EXT = /(^|\.)truthfiles\.app$/.test(location.hostname);
 const API = EXT ? (window.__tfApi || 'https://truthfiles.truthfiles.workers.dev') : '';   // __tfApi: nur für Tests
@@ -240,12 +243,16 @@ kaufLaden(); if (!EXT) addEventListener('load', druckWunsch);
 const gekauft = () => !window.tfKauf || tfKauf.hat(FALL);
 const kaufLaedt = () => EXT && !window.tfKauf;
 // Einzige Stelle, die dem Raum die Freischaltung meldet: einmal je Verbindung, danach wartet sie auf die Bestätigung im Stand.
-let freiWs = null, nachFrei = null;
+let freiWs = null, freiSig = '', nachFrei = null;
+// M15: nach „nicht gekauft“ darf dieselbe Verbindung es erneut versuchen, sobald sich am Kauf etwas geändert hat
+const kaufSig = sp => sp + '|' + ((window.tfKauf && tfKauf.faelle) ? tfKauf.faelle().slice().sort().join(',') : '');
 function freiMelden() {
   if (!S || kaufLaedt() || !gekauft()) return;
   if (S.frei) { const d = nachFrei; nachFrei = null; if (d) d(); return; }
-  if (!ws || ws.readyState !== 1 || freiWs === ws) return;
-  freiWs = ws; let sp = ''; try { sp = (tfKauf.spieler && tfKauf.spieler()) || localStorage.getItem('tf_spieler') || ''; } catch {}
+  if (!ws || ws.readyState !== 1) return;
+  let sp = ''; try { sp = (tfKauf.spieler && tfKauf.spieler()) || LS.get('tf_spieler') || ''; } catch {}
+  if (freiWs === ws && freiSig === kaufSig(sp)) return;
+  freiWs = ws; freiSig = kaufSig(sp);
   ws.send(JSON.stringify({ t:'frei', spieler: sp }));
 }
 // Druckakten: frei mit eigener Freischaltung oder in einem freigeschalteten Raum (eine Freischaltung gilt für alle am Tisch)
@@ -307,7 +314,7 @@ function startseite(fehler) {
 }
 
 function umschalten() {
-  L = L === 'de' ? 'en' : 'de'; t = T[L]; localStorage.setItem('tf_sprache', L);
+  L = L === 'de' ? 'en' : 'de'; t = T[L]; LS.set('tf_sprache', L);
   document.documentElement.lang = L;
   if (S) { senden({ t:'profil', sprache:L }); zeichnen(); } else if (code) profil(code); else startseite();
 }
@@ -322,14 +329,14 @@ async function profil(c) {
   if (!info.offen) return startseite(t.zu);
   if (info.anzahl >= info.max) return startseite(t.voll);
   zeigeSpiel(false);
-  let anrede = localStorage.getItem('tf_anrede') || 'm';
+  let anrede = LS.get('tf_anrede') || 'm';
   app.innerHTML = `
     <button class="lang" id="lang">${t.sprache}</button>
     <div style="height:30px"></div>
     <div class="brand">Truth Files · ${esc(code)}</div>
     <h1>${t.wer}</h1>
     <div style="height:20px"></div>
-    <input id="nm" maxlength="24" placeholder="${t.name}" value="${esc(localStorage.getItem('tf_name') || '')}">
+    <input id="nm" maxlength="24" placeholder="${t.name}" value="${esc(LS.get('tf_name') || '')}">
     <div style="height:12px"></div>
     <div class="wahl"><button id="am">${t.komm}</button><button id="aw">${t.kommin}</button></div>
     <div style="height:18px"></div>
@@ -342,10 +349,10 @@ async function profil(c) {
   document.getElementById('los').onclick = () => {
     const n = document.getElementById('nm').value.trim();
     if (!n) return toast(t.fehler.name);
-    localStorage.setItem('tf_name', n); localStorage.setItem('tf_anrede', anrede);
+    LS.set('tf_name', n); LS.set('tf_anrede', anrede);
     pid = zufall(16); geheim = zufall(24);
     plaetze[code] = { pid, geheim, name:n, anrede };
-    localStorage.setItem('tf_plaetze', JSON.stringify(plaetze));
+    LS.set('tf_plaetze', JSON.stringify(plaetze));
     verbinden();
   };
 }
@@ -369,8 +376,8 @@ function verbinden() {
     else if (m.t === 'antwort') antwort(m);
     else if (m.t === 'schnell') { if (m.von !== pid) { toast(name(m.von) + ': ' + t.sch[m.k]); if (navigator.vibrate) navigator.vibrate(80); } }
     else if (m.t === 'fehler') {
-      if (m.was === 'falscher_platz') { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return profil(code); }
-      if (['voll','geschlossen'].includes(m.was)) { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return startseite(t.fehler[m.was] || t.platz); }
+      if (m.was === 'falscher_platz') { delete plaetze[code]; LS.set('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return profil(code); }
+      if (['voll','geschlossen'].includes(m.was)) { delete plaetze[code]; LS.set('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return startseite(t.fehler[m.was] || t.platz); }
       // Antworten auf die Freischalt-Meldung: nur anzeigen, wenn gerade jemand auf die Abstimmung wartet (nicht beim stillen Melden nach dem Beitritt)
       if (['kasse_weg','nicht_gekauft','frei_zu_oft'].includes(m.was)) { const laut = !!nachFrei; nachFrei = null; if (m.was === 'kasse_weg') freiWs = null; if (!laut) return; }
       toast(t.fehler[m.was] || m.was);
@@ -484,7 +491,7 @@ const SOLO = 'https://truthfiles.app/spiel.html';
 const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy'] };
 const recht = () => { const r = RECHT[L]; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a></p>`; };
 const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
-let tonAn = localStorage.getItem('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0;
+let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0;
 function tonStop() { tonQ = []; if (tonEl) { try { tonEl.pause(); } catch {} } }
 function ton(keys) {
   tonStop();
@@ -535,7 +542,7 @@ function zeichnen() {
   document.getElementById('uhr').textContent = `${t.akt} ${['I','II','III'][S.akt-1]} · ${ueber ? t.nachspiel : t.abschn[Math.min(S.abschnitt, t.abschn.length - 1)]}`;
   document.getElementById('uhrb').style.width = ((S.abschnitt + 1) / S.abschnitte * 100) + '%';
   document.getElementById('kcode').innerHTML = `${esc(S.code)} <button class="ton" id="tonb" aria-label="${tonAn ? t.tonAus : t.tonAn}">${tonAn ? '🔊' : '🔇'}</button>`;
-  document.getElementById('tonb').onclick = () => { tonAn = !tonAn; localStorage.setItem('tf_ton', tonAn ? '1' : '0'); if (!tonAn) tonStop(); zeichnen(); };
+  document.getElementById('tonb').onclick = () => { tonAn = !tonAn; LS.set('tf_ton', tonAn ? '1' : '0'); if (!tonAn) tonStop(); zeichnen(); };
   const tb = document.querySelectorAll('#tabs button');
   const erste = S.runde === 'anklage' ? t.tabA : S.runde === 'show' ? t.tabS : S.runde === 'ende' ? t.tabE : t.tabM;
   const namen = { mappen:erste, tafel:t.tabT + ' (' + S.tafel.length + ')', gruppe:t.tabG };
@@ -906,7 +913,7 @@ function warteraum() {
 }
 
 /* ---------- Knöpfe ---------- */
-function verlasseRaum() { delete plaetze[code]; localStorage.setItem('tf_plaetze', JSON.stringify(plaetze)); if (ws) { ws.onclose = null; try { ws.close(); } catch {} } S = null; ICH = null; code = null; blatt = null; nachFrei = null; history.pushState(null, '', pfad()); startseite(); }
+function verlasseRaum() { delete plaetze[code]; LS.set('tf_plaetze', JSON.stringify(plaetze)); if (ws) { ws.onclose = null; try { ws.close(); } catch {} } S = null; ICH = null; code = null; blatt = null; nachFrei = null; history.pushState(null, '', pfad()); startseite(); }
 function waehle(titelT, hinweis, liste, auf, zurueck) { wahlAuf = auf; oeffne({ typ:'wahl', titel:titelT, hinweis, liste, zurueck }); }
 function binden(root) {
   const pin = document.getElementById('pin'); if (pin) pin.onkeydown = e => { if (e.key === 'Enter') { const b = app.querySelector('[data-a="heften"]'); if (b) b.click(); } };
@@ -973,8 +980,8 @@ function bemerke(alt, neu) {
   if (neu.abstimmung && neu.abstimmung.offen && (!alt || !alt.abstimmung || alt.abstimmung.id !== neu.abstimmung.id)) abstimmungZu = false;
   if (neu.phase !== 'laeuft' || !neu.g) return;
   // Neuer Akt: Auftaktblatt, je Gerät nur einmal
-  const key = 'tf_akt_' + neu.code, gesehen = +(sessionStorage.getItem(key) || localStorage.getItem(key) || 0);
-  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { localStorage.setItem(key, neu.akt); } catch {} oeffne({ typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a'] : []).concat('act.' + neu.akt)), 400); }
+  const key = 'tf_akt_' + neu.code, gesehen = +(SS.get(key) || LS.get(key) || 0);
+  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { LS.set(key, neu.akt); } catch {} oeffne({ typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a'] : []).concat('act.' + neu.akt)), 400); }
   // Schlussverhör: das Gerät der Leitung spricht
   if (F && neu.runde !== 'ermitteln' && neu.g.show && neu.g.show.verlauf && S && leitetStand(neu)) {
     const a = alt && alt.g && alt.g.show && alt.g.show.verlauf ? alt.g.show : null, sh = neu.g.show;
@@ -1011,7 +1018,7 @@ async function druckHolen() {
   if (druckLauf) return; druckLauf = true; toast(t.druckLaedt);
   try {
     const b = {}; if (S && S.frei && code) { b.raum = code; b.pid = pid; b.geheim = geheim; }
-    try { b.spieler = (window.tfKauf && tfKauf.spieler && tfKauf.spieler()) || localStorage.getItem('tf_spieler') || ''; } catch {}
+    try { b.spieler = (window.tfKauf && tfKauf.spieler && tfKauf.spieler()) || LS.get('tf_spieler') || ''; } catch {}
     const r = await fetch(DRUCK[L], { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify(b) });
     if (!r.ok) { const f = (await r.json().catch(() => ({}))).fehler; toast(t.fehler[f] || t.druckFehler); return; }
     const u = URL.createObjectURL(await r.blob()), a = document.createElement('a');

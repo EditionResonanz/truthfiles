@@ -60,6 +60,8 @@ const T = {
     pruef: 'Deine Zahlung wird noch geprüft. Du musst nicht noch einmal kaufen.', pruefK: 'Zahlung prüfen',
     netz: 'Keine Verbindung zur Kasse. Deine Zahlung geht nicht verloren, wir prüfen sie gleich noch einmal.',
     voll: 'Zahlung bestätigt. Auf diesem Gerät konnte sie nicht gespeichert werden, weil der Speicher voll oder gesperrt ist. Der Fall ist jetzt offen. Für später: „Käufe wiederherstellen“.',
+    klaerS: 'Der Fall ist freigeschaltet. Die Live-Stimme aus dieser Zahlung prüfen wir noch von Hand, bitte nicht noch einmal kaufen. Fragen an post@truthfiles.app, Kaufnummer: {id}',
+    zJetzt: 'Der Fall ist freigeschaltet. Für die Live-Stimme tippe jetzt auf den Knopf, Google Play fragt dafür eigens.',
     klaer: 'Zahlung bestätigt, aber wir konnten sie keinem Fall zuordnen. Bitte kauf nicht noch einmal. Schreib an post@truthfiles.app, Kaufnummer: {id}',
     vollS: 'Die Zahlung ist bestätigt und der Fall ist jetzt offen. Dieses Gerät kann die Freischaltung aber nicht speichern (Speicher voll oder gesperrt, zum Beispiel im privaten Modus). Öffnest du den Fall später neu, wähle „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du musst nicht noch einmal kaufen.',
     playWeg: 'Google Play ist gerade nicht erreichbar. Bitte prüf deine Verbindung und versuch es noch einmal.', nochmal: 'Erneut versuchen',
@@ -89,6 +91,8 @@ const T = {
     pruef: 'Your payment is still being checked. You do not need to buy again.', pruefK: 'Check payment',
     netz: 'No connection to the checkout. Your payment is not lost, we will check it again in a moment.',
     voll: 'Payment confirmed. It could not be saved on this device because storage is full or blocked. The case is open now. For later: "Restore purchases".',
+    klaerS: 'The case is unlocked. We are still checking the live voice from this payment by hand, please do not buy again. Questions to post@truthfiles.app, purchase number: {id}',
+    zJetzt: 'The case is unlocked. For the live voice, tap the button now; Google Play asks for it separately.',
     klaer: 'Payment confirmed, but we could not match it to a case. Please do not buy again. Write to post@truthfiles.app, purchase number: {id}',
     vollS: 'The payment is confirmed and the case is open now. This device cannot save the unlock, though (storage is full or blocked, for example in private mode). If you open the case again later, choose “Already bought? Unlock here” and enter the email used for the purchase. You do not need to buy again.',
     playWeg: 'Google Play cannot be reached right now. Please check your connection and try again.', nochmal: 'Try again',
@@ -115,10 +119,11 @@ const fluechtig = new Set(), fluechtigS = new Set();
 let ungespeichert = false;
 function lesen(){
   try { const s = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); if (s && Array.isArray(s.faelle)){ if (!Array.isArray(s.play)) s.play = []; if (!Array.isArray(s.web)) s.web = s.faelle.filter(f => !s.play.includes(f));
-    if (!Array.isArray(s.sw)) s.sw = []; if (!Array.isArray(s.sp)) s.sp = []; s.stimme = [...new Set(s.sw.concat(s.sp))]; return s; } } catch (e) {}
-  return {v: 1, faelle: [], gutschriften: 0, web: [], play: [], stimme: [], sw: [], sp: []};
+    if (!Array.isArray(s.sw)) s.sw = []; if (!Array.isArray(s.sp)) s.sp = []; if (!Array.isArray(s.sa)) s.sa = []; s.stimme = [...new Set(s.sw.concat(s.sp, s.sa))]; return s; } } catch (e) {}
+  return {v: 1, faelle: [], gutschriften: 0, web: [], play: [], stimme: [], sw: [], sp: [], sa: []};
 }
-const vereint = s => { s.faelle = [...new Set(s.web.concat(s.play))]; s.stimme = [...new Set(s.sw.concat(s.sp))]; return s; };
+// sa (M05): Live-Stimme, die nur der Verhör-Server kennt (Kauf auf einem anderen Gerät). Wird mit jedem Pass ersetzt, nie bloß ergänzt.
+const vereint = s => { s.faelle = [...new Set(s.web.concat(s.play))]; s.stimme = [...new Set(s.sw.concat(s.sp, s.sa || []))]; return s; };
 function schreiben(s){
   try { localStorage.setItem('tf_kauf', JSON.stringify(s)); const z = JSON.parse(localStorage.getItem('tf_kauf') || 'null'); return !!z && s.faelle.every(f => z.faelle.includes(f)) && s.stimme.every(f => (z.stimme || []).includes(f)); } catch (e) { return false; }
 }
@@ -201,8 +206,11 @@ async function playPruefen(sku, token){
 async function playKaufen(sku){
   const req = new PaymentRequest([{supportedMethods: PLAY, data: {sku}}], {total: {label: 'Total', amount: {currency: 'EUR', value: '0'}}});
   const res = await req.show();
-  try { await playPruefen(sku, res.details.purchaseToken); await res.complete('success'); }
-  catch (e) { await res.complete('fail'); throw e; }
+  // M28: complete() genau einmal; ein Fehler beim Schließen des Dialogs zählt nicht als gescheiterter Kauf
+  let fehler = null;
+  try { await playPruefen(sku, res.details.purchaseToken); } catch (e) { fehler = e; }
+  try { await res.complete(fehler ? 'fail' : 'success'); } catch (e) {}
+  if (fehler) throw fehler;
 }
 // Die Kaufliste von Google Play ist die Wahrheit: Erstattete Käufe fehlen dort.
 // Fällt ein Play-Kauf dort weg, verliert der Fall nur diese Quelle; ein Kauf desselben Falls auf der Website gilt weiter.
@@ -278,13 +286,15 @@ function klaerSetzen(x){ klaerMem = x; try { if (x) localStorage.setItem('tf_kau
 let belege = [];
 async function sitzungPruefen(id){
   let r, d;
-  try { r = await fetch(KASSE + '/pruefen?sitzung=' + id); d = await r.json(); } catch (e) { return 'netz'; }
+  try { r = await mitFrist(KASSE + '/pruefen?sitzung=' + id, {}, 15000); d = await r.json(); } catch (e) { return 'netz'; }
   const eintrag = offene().find(x => x.id === id) || {id, t: Date.now()}, ohne = () => offene().filter(x => x.id !== id);
   const fa = (d && Array.isArray(d.faelle) && d.faelle) || [], st = (d && Array.isArray(d.stimme) && d.stimme) || [];
   if (d && d.ok && (fa.length || st.length)){
     bezahlt = [...new Set(bezahlt.concat(fa))]; bezahltS = [...new Set(bezahltS.concat(st))]; if (!belege.includes(id)) belege.push(id);
     merken(fa, d.gutschriften, 'web', st);
     const k = klaerung(); if (k && k.id === id) klaerSetzen(null);
+    // H02: Fall bezahlt und offen, die Live-Stimme aus derselben Zahlung wird noch geklärt
+    if (d.klaerung) hinweis(T[sprache()].klaerS.replace('{id}', id), 20000);
     // Liegt die Freischaltung nicht sicher im Gerät, bleibt der Beleg erhalten: Der nächste Seitenaufruf holt sie damit erneut.
     const z = lesen();
     if (fa.every(f => z.faelle.includes(f)) && st.every(f => z.stimme.includes(f))) offenSetzen(ohne()); else offenSetzen(ohne().concat([{...eintrag, ok: 1, f: fa, s: st}]));
@@ -422,19 +432,27 @@ async function webCode(email, code, frei){
 // Einmal am Tag fragen, ob dieses Gerät freigegeben wurde (weil der Kauf auf ein viertes Gerät geholt wurde).
 // Käufe aus Google Play bleiben unberührt: die hängen am Google-Konto. Die Kasse nennt die Fälle des übertragenen Kaufs;
 // andere Website-Käufe auf diesem Gerät (zweite Kaufadresse) bleiben.
+// M06: jede Anfrage an Kasse und Server mit Zeitgrenze, damit nichts ewig „lädt“
+function mitFrist(url, opt, ms){
+  if (typeof AbortController === 'undefined') return fetch(url, opt);
+  const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), ms || 15000);
+  return fetch(url, {...(opt || {}), signal: ab.signal}).finally(() => clearTimeout(uhr));
+}
 async function geraetPruefen(sofort){
-  const s = lesen(), web = s.web;
-  if (!web.length && !s.sw.length) return;
+  const s0 = lesen();
+  if (!s0.web.length && !s0.sw.length) return;
   let t = 0; try { t = parseInt(localStorage.getItem('tf_geraet_t') || '0', 10); } catch (e) {}
   if (!sofort && Date.now() - t < 20 * 3600 * 1000) return;
   try {
-    const d = await (await fetch(KASSE + '/geraet?spieler=' + spieler())).json();
+    const r = await mitFrist(KASSE + '/geraet?spieler=' + spieler(), {}, 15000), d = await r.json();
+    if (!r.ok || !d || typeof d !== 'object') return;   // H03: Störung der Kasse ist keine Antwort; später erneut fragen
     try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {}
-    if (d && d.gesperrt){ const nur = Array.isArray(d.faelle) ? d.faelle : null, nurS = Array.isArray(d.stimme) ? d.stimme : null;
+    const s = lesen();   // H03: frisch lesen, ein Kauf während der Anfrage darf nicht überschrieben werden
+    if (d.gesperrt){ const nur = Array.isArray(d.faelle) ? d.faelle : null, nurS = Array.isArray(d.stimme) ? d.stimme : null;
       s.web = nur ? s.web.filter(f => !nur.includes(f)) : []; s.sw = nurS ? s.sw.filter(f => !nurS.includes(f)) : nur ? s.sw : [];
       schreiben(vereint(s)); passWeg(); hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} }); }
     // Erstattet (Kasse 19e meldet weg:{faelle, stimme}): nur die Quelle Website fällt weg, ein Play-Kauf desselben Falls gilt weiter (H03).
-    else if (d && d.weg && (Array.isArray(d.weg.faelle) || Array.isArray(d.weg.stimme))){
+    else if (d.weg && (Array.isArray(d.weg.faelle) || Array.isArray(d.weg.stimme))){
       const wf = Array.isArray(d.weg.faelle) ? d.weg.faelle : [], ws = Array.isArray(d.weg.stimme) ? d.weg.stimme : [];
       if (s.web.some(f => wf.includes(f)) || s.sw.some(f => ws.includes(f))){
         s.web = s.web.filter(f => !wf.includes(f)); s.sw = s.sw.filter(f => !ws.includes(f)); schreiben(vereint(s)); passWeg(); hoerer.forEach(fn => { try { fn([]); } catch (e) {} });
@@ -483,10 +501,18 @@ function stimmePreis(fall, lang){
 // Verhörpass: Der Verhör-Server fragt die Kasse, was dieses Gerät gekauft hat, und stellt einen Pass aus (dort drei Tage gültig).
 // Hier zwei Tage gemerkt; nach jedem Kauf, jeder Wiederherstellung und jeder Freigabe wird er verworfen.
 let passMem = null, passLauf = null;
+// M05: Stand des Servers zur Live-Stimme übernehmen. Was er nicht mehr kennt (Erstattung anderswo), fällt aus sa wieder weg.
+function abgleichStimme(liste){
+  const s = lesen(), alt = s.stimme.slice(), neu = liste.filter(f => typeof f === 'string');
+  if (neu.length === s.sa.length && neu.every(f => s.sa.includes(f))) return;
+  s.sa = neu; vereint(s); if (!schreiben(s)) return;
+  const dazu = s.stimme.filter(f => !alt.includes(f));
+  if (dazu.length) hoererS.forEach(fn => { try { fn(dazu); } catch (e) {} });
+}
 function passWeg(){ passMem = null; try { localStorage.removeItem('tf_vpass'); } catch (e) {} }
 // → {p:{pass, faelle, stimme}} | {grund:'beleg'} (die Kasse kennt für dieses Gerät keinen Kauf) | {grund:'netz'}
 function passHolen(neu){
-  const g = spieler(), frisch = c => c && c.p && c.g === g && Date.now() - c.t < 2 * 864e5;
+  const g = spieler(), frisch = c => c && c.p && c.g === g && Date.now() - c.t < 8 * 3600e3;   // H07: Server-Pass gilt 12 Stunden, hier höchstens 8
   if (!neu){
     if (!frisch(passMem)){ passMem = null; try { const c = JSON.parse(localStorage.getItem('tf_vpass') || 'null'); if (frisch(c)) passMem = c; } catch (e) {} }
     if (passMem) return Promise.resolve({p: passMem.p});
@@ -494,12 +520,12 @@ function passHolen(neu){
   if (passLauf) return passLauf;
   passLauf = (async () => {
     try {
-      const r = await fetch(VERHOER + '/verhoer/pass', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({art: 'geraet', spieler: g})});
+      const r = await mitFrist(VERHOER + '/verhoer/pass', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({art: 'geraet', spieler: g})});
       const d = await r.json();
       if (d && typeof d.pass === 'string' && d.pass){
         const p = {pass: d.pass, faelle: Array.isArray(d.faelle) ? d.faelle : [], stimme: Array.isArray(d.stimme) ? d.stimme : []};
         // Der Zusatz kann auf einem anderen Gerät gekauft worden sein: was der Server kennt, gilt auch hier (nur ergänzen, nie wegnehmen).
-        const fehlt = p.stimme.filter(f => !hatStimme(f)); if (fehlt.length) merken([], null, 'abgleich', fehlt);
+        abgleichStimme(p.stimme);
         passMem = {p, t: Date.now(), g}; try { localStorage.setItem('tf_vpass', JSON.stringify(passMem)); } catch (e) {}
         return {p};
       }
@@ -712,7 +738,9 @@ async function schranke(o){
     // In der Store-App sind Fall und Live-Stimme zwei Käufe bei Google Play. Bricht der zweite ab, bleibt der Fall gekauft.
     // Scheitert der zweite, bleibt der Fall gekauft. Der Hinweis nennt den eigenen Knopf „Live-Stimme dazukaufen“ im Spiel (Preis aus Google Play);
     // eine noch ausstehende Zahlung heißt nicht Abbruch (M02).
-    if (mit){ try { await playKaufen(sSku(p)); } catch (e) { hinweis(e && e.message === 'ausstehend' ? L.offen : L.zSpaeterApp, 9000); } }
+    // M28: kein zweiter Google-Play-Dialog ohne eigenes Tippen (der Browser verlangt dafür eine Nutzergeste).
+    // Der Fall läuft sofort weiter; das Blatt für die Live-Stimme öffnet sich danach mit eigenem Knopf.
+    if (mit && hat(fall)){ zu(); frei(); setTimeout(() => { schranke({fall, lang: o.lang, stimme: true, quelle: 'kauf2', meldung: L.zJetzt}).catch(() => {}); }, 400); return; }
     fertig();
   }));
   w.querySelectorAll('.tfkk[data-s]').forEach(b => b.addEventListener('click', async () => {

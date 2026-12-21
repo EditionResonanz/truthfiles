@@ -2,14 +2,16 @@
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
    Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-38';
+const V = 'tf-39';
 const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js'];
-const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css'];
+// M30: auch der App-Einstieg (Startadresse der installierten App), die Sprachseiten, Fall 2 und 3 und der Kaufbaustein
+const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/de/app/', '/en/app/', '/fall2/', '/fall3/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
 // Adressen mit Kaufnummer, Prüfer-Code oder Bestätigungs-/Abmeldelink werden nie gespeichert (M13).
 const PRIVAT = /[?&](kauf|pruefer|t|a|token|code|sitzung|session_id)=/i;
 const sauber = u => { const x = new URL(u); [...x.searchParams.keys()].forEach(k => { if (/^(kauf|pruefer|t|a|token|code|sitzung|session_id)$/i.test(k)) x.searchParams.delete(k); }); return x.toString(); };
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}));
+  // Jede Datei einzeln: fehlt eine, landen die anderen trotzdem im Speicher (addAll bräche sonst ganz ab).
+  e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(p => c.add(p).catch(() => {})))).catch(() => {}));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {

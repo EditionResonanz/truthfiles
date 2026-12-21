@@ -19,6 +19,7 @@
       nochmalHoeren: 'Antwort anhören', meldenNein: 'Meldung nicht gesendet. Noch einmal versuchen', meldenVoll: 'Meldungen sind für heute voll. Bitte morgen noch einmal.',
       weg: 'Eigene Fragen sind gerade nicht erreichbar. Nutze die vorgeschlagenen Fragen.',
       tempo: 'Zu viele Fragen auf einmal. Bitte kurz warten.',
+      netz: 'Aus diesem Netz kamen heute schon sehr viele Gratisfragen. Morgen geht es weiter, die vorgeschlagenen Fragen gehen schon jetzt.',
       spaeter: '{n} spricht darüber erst später im Fall.',
       stimmeAus: 'Ab jetzt antworten die Figuren in diesem Fall schriftlich.',
       angebot: 'Mit dem Zusatz „Freies Verhör mit Live-Stimme“ ({preis}) antworten die Figuren mit ihrer eigenen Stimme.',
@@ -37,6 +38,7 @@
       nochmalHoeren: 'Play answer', meldenNein: 'Report not sent. Try again', meldenVoll: 'Reports are full for today. Please try again tomorrow.',
       weg: 'Questions of your own are not available right now. Use the suggested questions.',
       tempo: 'Too many questions at once. Please wait a moment.',
+      netz: 'Very many free questions came from this network today. They return tomorrow; the suggested questions work right now.',
       spaeter: '{n} will only speak about this later in the case.',
       stimmeAus: 'From now on the characters in this case answer in writing.',
       angebot: 'With the add-on “Open Interrogation with Live Voice” ({preis}) the characters answer in their own voice.',
@@ -92,11 +94,22 @@
   }
   // Kaufblatt mit hervorgehobener Zeile „Live-Stimme“ (Häkchen nie vorausgewählt) (kauf.js); ohne kauf.js passiert nichts
   function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer' }); } catch (e) {} }, 500); }
+  // M31: jede Frage trägt eine Vorgangsnummer. Wiederholt das Spiel dieselbe Frage nach einer Störung,
+  // geht dieselbe Nummer mit, damit der Server die schon bezahlte Antwort liefert statt neu zu zählen.
+  var vorgaenge = {};
+  function vorgang(o) {
+    var k = o.fall + '|' + o.figur + '|' + o.frage, j = Date.now(), alt = vorgaenge[k];
+    if (alt && j - alt.t < 9 * 60 * 1000) return { k: k, vid: alt.vid };
+    var a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256 | 0; });
+    var vid = Array.prototype.map.call(a, function (x) { return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[x & 63]; }).join('');
+    vorgaenge[k] = { vid: vid, t: j }; return { k: k, vid: vid };
+  }
   async function frage(o) {
     // o: {fall, figur, name, frage, lang, stand, verlauf:[{w,t}], ton:true|false}
     var lang = o.lang === 'en' ? 'en' : 'de', p = await pass(o.fall), r, d;
     if (p && p.stoerung) { p = await pass(o.fall, true); if (p && p.stoerung) return { fehler: tx(lang, 'weg'), sperre: 'stoerung', nochmal: true }; }
-    var body = { fall: o.fall, figur: o.figur, frage: o.frage, lang: lang, geraet: geraet(), stand: o.stand || {}, verlauf: (o.verlauf || []).slice(-12), ton: o.ton !== false };
+    var vg = vorgang(o);
+    var body = { fall: o.fall, figur: o.figur, frage: o.frage, lang: lang, geraet: geraet(), stand: o.stand || {}, verlauf: (o.verlauf || []).slice(-12), ton: o.ton !== false, vid: vg.vid };
     for (var v = 0; v < 2; v++) {
       if (p && p.pass) body.pass = p.pass; else delete body.pass;
       // Zeitlimit bis zum gelesenen Inhalt; jede ungültige Antwort ist ein Fehler, damit das Spiel keine Zeit abzieht (M07).
@@ -117,10 +130,12 @@
       if (s === 'deckel') return { fehler: tx(lang, 'deckel'), sperre: s };   // N01: Fallgrenze ist nicht „für heute“
       if (s === 'tag') return { fehler: tx(lang, 'genug'), sperre: s };
       if (s === 'tempo') return { fehler: tx(lang, 'tempo'), sperre: s, nochmal: true };
+      if (s === 'netz_tag') return { fehler: tx(lang, 'netz'), sperre: s };   // N03: geteiltes Netz hat sein Tageskontingent verbraucht
       if (s === 'akt') return { fehler: tx(lang, 'spaeter', o.name), sperre: s };
       return { fehler: tx(lang, 'weg'), sperre: s, nochmal: s === 'ausfall' };
     }
     if (!r.ok || d.fehler || typeof d.antwort !== 'string') return { fehler: tx(lang, 'weg'), nochmal: r.status >= 500 || r.status === 429 };
+    delete vorgaenge[vg.k];   // beantwortet: dieselbe Frage später ist ein neuer Vorgang
     var nach = [];
     if (einmalig('ki')) nach.push(tx(lang, 'ki'));
     var preis = window.tfKauf && tfKauf.stimmePreis ? String(tfKauf.stimmePreis(o.fall, lang) || '') : '';   // '' = Zusatz wird gerade nicht verkauft
