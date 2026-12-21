@@ -3,7 +3,8 @@
    Einbau:  <script src="/lp/post.js"></script>
             tfPost.mount(element, {lang:'de'|'en', quelle:'akt1'|'ende'|'website', nein:true})
    nein:true zeigt „Nein danke“; das Gerät merkt es sich (tf_post = 'nein').
-   Nach erfolgreicher Anmeldung tf_post = 'an'; dann erscheint das Modul nur noch als Dank. */
+   Nach der Anmeldung tf_post = 'wartet', nach dem Bestätigungslink 'an'. Im Spiel (nein:true) erscheint das Modul dann nicht mehr;
+   auf der Website steht immer das Formular, bei 'an' mit einem Hinweis darüber. */
 (() => {
 'use strict';
 const API = 'https://truthfiles-kasse.truthfiles.workers.dev/nl';
@@ -14,14 +15,16 @@ const T = {
        legal: 'Du bekommst erst eine Mail zur Bestätigung. Abmelden geht jederzeit über den Link in jeder Mail. ',
        priv: 'Datenschutz', sent: 'Fast geschafft. Bitte bestätige den Link in der Mail, die wir dir gerade geschickt haben (auch im Spam-Ordner nachsehen).',
        done: 'Du stehst auf der Liste. Wir melden uns, sobald die nächste Akte freigegeben ist.',
-       bad: 'Diese Adresse sieht nicht richtig aus.', err: 'Das hat gerade nicht geklappt. Bitte versuche es später noch einmal.'},
+       bad: 'Diese Adresse sieht nicht richtig aus.', err: 'Das hat gerade nicht geklappt. Bitte versuche es später noch einmal.',
+       schon: 'Auf diesem Gerät ist schon eine Adresse eingetragen. Du kannst hier eine weitere eintragen.'},
   en: {k: 'The next file', h: 'Tell me when a new case is released.',
        p: 'One short email when the next true case is released. Nothing else.',
        ph: 'you@email.com', b: 'Notify me', no: 'No thanks',
        legal: 'You will first get an email to confirm. Unsubscribe any time via the link in every email. ',
        priv: 'Privacy', sent: 'Almost there. Please click the link in the email we just sent you (check your spam folder too).',
        done: 'You are on the list. We will let you know as soon as the next file is released.',
-       bad: 'That address does not look right.', err: 'That did not work just now. Please try again later.'}
+       bad: 'That address does not look right.', err: 'That did not work just now. Please try again later.',
+       schon: 'An address is already signed up on this device. You can add another one here.'}
 };
 const get = () => { try { return localStorage.getItem('tf_post') || ''; } catch (e) { return ''; } };
 const set = v => { try { localStorage.setItem('tf_post', v); } catch (e) {} };
@@ -44,7 +47,8 @@ function style(){
 .tfpost small a{color:#c9a25c}
 .tfpost .no{display:inline-block;margin-top:8px;padding:6px 0;background:none;color:#9d917c;font:13px system-ui,sans-serif;text-decoration:underline}
 .tfpost .msg{margin:10px 0 0;color:#e7c98d}
-.tfpost.ok .msg{color:#efe6d4}`;
+.tfpost.ok .msg{color:#efe6d4}
+.tfpost .schon{margin:0 0 10px;font-size:14px;color:#e7c98d}`;
   document.head.appendChild(s);
 }
 function mount(el, o = {}){
@@ -53,13 +57,9 @@ function mount(el, o = {}){
   if ((st === 'nein' || st === 'wartet') && o.nein) { el.hidden = true; return null; }
   style();
   const box = document.createElement('div'); box.className = 'tfpost';
-  if (st === 'an') {
-    box.classList.add('ok');
-    box.innerHTML = `<p class="k"></p><p class="msg"></p>`;
-    box.querySelector('.k').textContent = t.k; box.querySelector('.msg').textContent = t.done;
-    if (o.nein) { el.hidden = true; return null; }    // im Spiel nicht nochmal zeigen
-    el.appendChild(box); return box;
-  }
+  if (st === 'an' && o.nein) { el.hidden = true; return null; }    // im Spiel nicht nochmal zeigen
+  // Auf der Website immer das Formular (Bernd 21.12.: das Briefsymbol darf nie ins Leere führen, vielleicht will jemand
+  // eine andere Adresse eintragen). Ist auf dem Gerät schon jemand eingetragen, steht nur ein Hinweis darüber.
   const priv = o.privacy || (lang === 'en' ? '/en/privacy/' : '/de/datenschutz/');
   box.innerHTML = `<p class="k"></p><h3></h3><p class="p"></p>
 <form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" required>
@@ -68,6 +68,7 @@ function mount(el, o = {}){
 <small><span class="l"></span><a target="_blank" rel="noopener"></a></small>`;
   const q = s => box.querySelector(s);
   q('.k').textContent = t.k; q('h3').textContent = t.h; q('.p').textContent = t.p;
+  if (st === 'an') { const sc = document.createElement('p'); sc.className = 'schon'; sc.textContent = t.schon; q('form').before(sc); }
   const inp = q('input[type=email]'), btn = q('button'), msg = q('.msg');
   inp.placeholder = t.ph; inp.setAttribute('aria-label', t.ph); btn.textContent = t.b;
   q('.l').textContent = t.legal; q('small a').textContent = t.priv; q('small a').href = priv;
