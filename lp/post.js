@@ -87,7 +87,7 @@ function mount(el, o = {}){
     fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
       .then(r => r.json().then(j => [r.status, j]))
       .then(([s, j]) => {
-        if (s === 200 && j.r === 'ok') { set('wartet');   // erst nach dem Klick auf den Bestätigungslink eingetragen (M19) box.classList.add('ok'); q('form').remove(); say(t.sent);
+        if (s === 200 && j.r === 'ok') { set('wartet'); box.classList.add('ok'); q('form').remove(); say(t.sent);   // 'wartet': erst nach dem Klick auf den Bestätigungslink eingetragen (M19)
           const n = q('.no'); if (n) n.remove(); }
         else if (j.r === 'adresse') { say(t.bad); btn.disabled = false; }
         else { say(t.err); btn.disabled = false; }
