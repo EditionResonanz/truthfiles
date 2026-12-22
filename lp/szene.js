@@ -227,6 +227,19 @@ function schirm(ux, uy, d, z){
   return [((Q[0] + (ux - V[0] - px) * k) - c[0]) / sc[0] * W + W / 2, ((Q[1] + (uy - V[1] - py) * k) - c[1]) / sc[1] * H + H / 2, k];
 }
 
+// Für die Katze (lp/katze.js): Was auf dem Pflaster steht, bleibt an seiner Stelle im Gemälde, auch bei Fahrt, Umsehen und Neigung.
+// merke() hält den jetzigen Ausschnitt fest, ort() sagt, wo ein damals gewählter Punkt des Schirms gerade liegt: [x, y, Vergrößerung]
+let karte = null, zJetzt = 0;
+function tiefe(ux, uy){
+  const x = Math.min(Math.max(ux, 0), 1) * (karte.b - 1), y = Math.min(Math.max(uy, 0), 1) * (karte.h - 1), i = Math.min(x | 0, karte.b - 2), j = Math.min(y | 0, karte.h - 2), a = x - i, b = y - j, p = (m, n) => karte.d[(n * karte.b + m) * 4] / 255;
+  return (p(i, j) * (1 - a) + p(i + 1, j) * a) * (1 - b) + (p(i, j + 1) * (1 - a) + p(i + 1, j + 1) * a) * b;
+}
+window.tfGasse = {
+  bereit: () => !!karte && W > 0, fahrt: () => Math.max(zoom, tzoom),
+  merke: () => ({c: [...c], sc: [...sc], W, H}),
+  ort(m, x, y){ const ux = m.c[0] + (x / m.W - .5) * m.sc[0], uy = m.c[1] + (y / m.H - .5) * m.sc[1], [X, Y, k] = schirm(ux, uy, tiefe(ux, uy), zJetzt); return [X, Y, k * (H / sc[1]) / (m.H / m.sc[1])]; }
+};
+
 function size(){
   const dpr = Math.min(devicePixelRatio || 1, W > 900 ? 1.25 : 1.5);
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
@@ -280,7 +293,7 @@ function frame(now){
   gl.uniform1f(U.it, Math.min(1, ie * 1.15 + schau.schwarz));
   gl.uniform1f(U.t, t % 600); gl.uniform1f(U.z, zges); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  walk(t, zges, e); fensterLage(zges, e);
+  zJetzt = zges; walk(t, zges, e); fensterLage(zges, e); if (window.tfKatze) tfKatze.setz();
   if (!still && vis && !window.tfRuht) raf = requestAnimationFrame(frame);      // tfRuht: Eine Szene verdeckt die Straße (lp/auftritt.js)
 }
 // Ein Mann mit Schirm geht die Gasse hinunter in den Nebel. Sein Gang ist eine vorab gerechnete Bildfolge (lp/strasse/mann.webp),
@@ -449,6 +462,7 @@ Promise.all([load(cv.dataset.img), load(cv.dataset.depth)]).then(([img, dep]) =>
   tex(0, img); tex(1, dep);
   try { // Tiefe an jedem Fenster, damit Kamera und Knöpfe genau sitzen
     const h = document.createElement('canvas'); h.width = dep.naturalWidth; h.height = dep.naturalHeight; const g = h.getContext('2d', {willReadFrequently: true}); g.drawImage(dep, 0, 0);
+    karte = {b: h.width, h: h.height, d: g.getImageData(0, 0, h.width, h.height).data};
     FEN.forEach(f => { f.d = g.getImageData(Math.round(f.x * h.width), Math.round(f.y * h.height), 1, 1).data[0] / 255; });
   } catch (e) {}
   const w4 = new Float32Array(44); FEN.forEach((f, i) => w4.set([f.x, f.y, f.w, f.h], i * 4)); gl.uniform4fv(U.W, w4); gl.uniform1fv(U.K, new Float32Array(FEN.map(f => f.n)));
