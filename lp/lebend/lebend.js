@@ -5,36 +5,54 @@
    Aufruf durch das Spiel:
      tfLebend.an({ort:'chat', img, bild:'lotte', lang:'de', jetzt:()=>({k:'p.lotte.q.1-0', t:1.23, l:true}) | null})
      tfLebend.aus('chat')
-     tfLebend.live(audio)   gesprochene Live-Antwort: Der Mund folgt dem Klang */
+     tfLebend.live(audio)   gesprochene Live-Antwort: Der Mund folgt dem Klang
+     tfLebend.bereit(schluessel)   null, wenn die Figur gleich sprechen kann, sonst ein Versprechen: erst die Geste, dann die Stimme */
 import{Figur,hoerer,VERZUG}from'./figur.js';
 /* Je Fall ein Ordner; die Namen kommen über alle Fälle nur einmal vor, daraus ergibt sich der Ordner. */
 const B=new URL('./',import.meta.url).href,FALL=new Map();
 ['auguste wenzel hofmann krause lotte emil kraemer seidel minna paul rosa lotte_nervoes lotte_gebrochen',
- 'callahan dobbs nora reiss briggs maud prewitt ashby ferris pym prewitt_nervoes prewitt_gebrochen',
+ 'callahan callahan_hand dobbs nora reiss briggs maud prewitt ashby ferris pym prewitt_nervoes prewitt_gebrochen',
  'ames julius kitty olaf keough hollis elliot rex flora whitcomb elliot_nervoes elliot_gebrochen rex_nervoes rex_gebrochen'].forEach((x,i)=>x.split(' ').forEach(n=>FALL.set(n,'fall'+(i+1)+'/')));
+/* Wer im Gemälde etwas im Mund hat, nimmt es heraus, bevor er antwortet: erst der Film …_geste.mp4, dann spricht das zweite Bild (…_hand).
+   Bis zur ersten Frage und in allen Listen bleibt das Gemälde. */
+const GESTE={callahan:'callahan_hand'};
 const VOR=.03;                       /* Mund ist dem Ton 30 ms voraus, so wirkt es natürlich und gleicht ein Bild Verzug aus */
 const spur={},O={};let AC=null,LV=null,breite=0;
 /* Wer am Gerät „Bewegung reduzieren“ eingestellt hat, sieht Mund und Miene, aber kaum Kopfbewegung */
 const ruhig=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
 const kann=(()=>{let k;return()=>{if(k==null){try{const c=document.createElement('canvas'),g=c.getContext('webgl');k=!!g&&g.getParameter(g.MAX_TEXTURE_SIZE)>=2048&&g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision>0;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){k=false}}return k}})();
 const spuren=(d,l)=>{const k=d+'spur_'+l+'.json';return spur[k]||(spur[k]=fetch(B+k).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete spur[k];return{}}))};
-function weg(ort){const o=O[ort];if(!o)return;delete O[ort];o.tot=true;if(o.mo)o.mo.disconnect();if(o.cv)o.cv.remove();if(o.f)o.f.ende()}
+function weg(ort){const o=O[ort];if(!o)return;delete O[ort];o.tot=true;if(o.mo)o.mo.disconnect();for(const x of[o,o.alt,o.g]){if(!x)continue;if(x.cv)x.cv.remove();if(x.f)x.f.ende()}if(o.g)gfertig(o.g)}
+const STIL='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity ';
+function leinwand(o,dauer){const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='leb';cv.style.cssText=STIL+dauer;cv.addEventListener('webglcontextlost',()=>{if(!o.tot&&o.cv===cv)weg(o.ort)});return cv}
+/* ---- Geste ---- */
+function gfertig(g){g.fertig=true;for(const f of g.wart.splice(0))f()}
+async function glade(o,d){const g=o.g;try{const cv=g.cv=leinwand(o,'.18s'),v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  const url=B+d+o.wer+'_geste.mp4',film=ruhig()?null:fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((k,x)=>{v.oncanplaythrough=()=>k(v);v.onerror=()=>{if(v.src.startsWith('blob:')){v.src=url;v.load()}else x()};v.src=URL.createObjectURL(b);v.load();setTimeout(x,6000)})).catch(()=>null);
+  const f=await Figur.lade(cv,B+d,g.name,{breite,kopf:ruhig()?.35:1});if(o.tot){f.ende();return}g.f=f;g.v=await film;if(o.tot){f.ende();return}
+  g.da=true;if(g.will)geste(o)}catch(e){if(o.f)o.f.steif=false;gfertig(g)}}
+function geste(o){const g=o.g;if(!g||g.an||g.fertig||!o.f)return;if(!g.da){g.will=true;o.f.steif=true;return}
+  g.an=true;const alt=o.alt={f:o.f,cv:o.cv};alt.f.steif=true;o.f=g.f;o.cv=g.cv;g.f=g.cv=null;alt.cv.insertAdjacentElement('afterend',o.cv);if(alt.f.rede)o.f.rede=alt.f.rede;o.f.ziel=alt.f.ziel;o.f.t0=performance.now()/1000;o.pk=o.bk=null;passe(o,1);
+  const v=g.v;if(v&&o.f.film){o.f.film(v,()=>gfertig(g));v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{o.f.vt=-1e9})}else setTimeout(()=>gfertig(g),250);
+  o.f.bild(null);o.cv.offsetWidth;o.cv.style.transitionDelay='.07s';o.cv.style.opacity=1;setTimeout(()=>{alt.cv.remove();alt.f.ende();if(o.alt===alt)o.alt=null},420)}
+/* Vor jeder Aufnahme: Hat die Figur noch etwas im Mund, erst die Geste. Wartet höchstens drei Sekunden. */
+function bereit(k){for(const o of Object.values(O)){const g=o.g;if(!g||g.fertig||(o.S&&!(o.S[k+'-0']&&o.S[k+'-0'].f===o.wer))||(!o.S&&!k.includes('.'+o.wer+'.')))continue;
+   if(o.f)geste(o);else g.will=true;return new Promise(f=>{g.wart.push(f);setTimeout(f,3000)})}return null}
 async function an(x){try{
   const alt=O[x.ort];if(alt&&alt.bild===x.bild&&alt.img===x.img){alt.jetzt=x.jetzt;return}
   const d=FALL.get(x.bild);if(!d||!kann())return weg(x.ort);
   const o={...x,wer:x.bild.split('_')[0]};
   if(alt&&alt.wer===o.wer){o.vor=alt;alt.ersetzt=true;delete O[x.ort]}else weg(x.ort);   /* gleiche Figur, anderes Bild: altes stehen lassen, bis das neue da ist */
-  O[x.ort]=o;
-  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='leb';
+  O[x.ort]=o;if(GESTE[x.bild])o.g={name:GESTE[x.bild],wart:[]};
+  const cv=leinwand(o,'.3s');
   if(!breite)breite=Math.min(900,Math.max(480,Math.round((x.img.clientWidth||400)*Math.min(2.2,devicePixelRatio||1))));
   const[f,S]=await Promise.all([Figur.lade(cv,B+d,x.bild,{breite,kopf:ruhig()?.35:1}),spuren(d,x.lang)]);
   if(o.tot){f.ende();return}
-  o.f=f;o.cv=cv;o.S=S;o.u={};cv.addEventListener('webglcontextlost',()=>{if(!o.tot)weg(x.ort)});
-  cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .3s';
+  o.f=f;o.cv=cv;o.S=S;o.u={};
   x.img.insertAdjacentElement('afterend',cv);
-  o.mo=new MutationObserver(()=>{if(cv.parentElement.classList.contains('hit')&&!o.hit){o.hit=1;f.zucke();setTimeout(()=>o.hit=0,900)}});o.mo.observe(cv.parentElement,{attributes:true,attributeFilter:['class']});
+  o.mo=new MutationObserver(()=>{if(cv.parentElement.classList.contains('hit')&&!o.hit){o.hit=1;o.f.zucke();setTimeout(()=>o.hit=0,900)}});o.mo.observe(cv.parentElement,{attributes:true,attributeFilter:['class']});
   passe(o,1);f.bild(null);cv.offsetWidth;cv.style.opacity=1;if(o.vor){const v=o.vor;o.vor=null;setTimeout(()=>{v.tot=true;if(v.mo)v.mo.disconnect();if(v.cv)v.cv.remove();if(v.f)v.f.ende()},350)}
-  start()}catch(e){const o=O[x.ort];if(o&&o.bild===x.bild&&!o.f)weg(x.ort)}}
+  if(o.g)glade(o,d);start()}catch(e){const o=O[x.ort];if(o&&o.bild===x.bild&&!o.f)weg(x.ort)}}
 /* Ausschnitt vom Bild übernehmen und nur den sichtbaren Streifen zeichnen */
 function passe(o,neu){const I=o.img,b=I.offsetLeft+'px,'+I.offsetTop+'px,'+I.offsetWidth+'px,'+I.offsetHeight+'px';if(b!==o.bk&&I.offsetWidth){o.bk=b;[o.cv.style.left,o.cv.style.top,o.cv.style.width,o.cv.style.height]=b.split(',')}   /* liegt immer genau auf dem Bild, auch wenn es kleiner ist als sein Rahmen */
   const c=getComputedStyle(I).objectPosition,w=o.cv.clientWidth,h=o.cv.clientHeight,k=c+w+'x'+h;if(k===o.pk&&!neu)return;o.pk=k;o.cv.style.objectPosition=c;if(!w||!h)return;
@@ -48,14 +66,14 @@ function bild(ms){laeuft=0;const L=Object.values(O).filter(o=>o.f);if(!L.length&
   if(document.hidden||(window.tfSzene&&tfSzene.laeuft&&tfSzene.laeuft()))return;
   /* höchstens rund 40 Bilder je Sekunde; ist das Gerät zu langsam, wird das Bild kleiner gerechnet */
   if(ms-takt<22)return;const d=ms-takt;takt=ms;
-  if(zuletzt&&d<400){bn++;lang+=d;if(bn>=60){if(lang/bn>45&&breite>480){breite=480;for(const o of L)o.f.groesse(480)}bn=lang=0}}zuletzt=ms;
+  if(zuletzt&&d<400){bn++;lang+=d;if(bn>=60){if(lang/bn>45&&breite>480){breite=480;for(const o of L){o.f.groesse(480);if(o.g&&o.g.f)o.g.f.groesse(480)}}bn=lang=0}}zuletzt=ms;
   const n=ms/1000;for(const o of L){if(!o.cv.isConnected||!o.cv.clientWidth)continue;passe(o);let t=null;
     if(LV&&LV.ort===o.ort){if(LV.a.paused||LV.a.ended){if(LV.lief){LV.lief=0;o.f.still()}}else{if(!LV.lief){LV.lief=1;o.tu=0;o.f.spiele({dauer:1e9});o.f.haltung({mi:LV.mi})}o.f.live=LV.h.lies(n);t=1}}
     if(t==null){let z=null;try{z=o.jetzt()}catch(e){}const s=z&&o.S[z.k];
       if(s&&s.f===o.wer){if(o.rk!==z.k||(z.t<.3&&o.rt>1)){o.rk=z.k;o.tu=0;o.f.spiele({dauer:s.d,spur:s.s,regie:(s.r||[]).map(r=>[r[0]/s.d,r[1]])})}t=uhr(o,z,n)+VOR;o.rt=z.t;o.aus=0;if(!z.l)t=null}
       else if(o.tu&&performance.now()>o.tu){o.tu=0;o.f.still()}
       else if(o.rk){if(!o.aus)o.aus=n;if(n-o.aus>.7){o.rk=null;o.f.still()}}}
-    o.f.bild(t)}}
+    if(o.alt)o.alt.f.bild(null);o.f.bild(t)}}
 /* Live-Antwort: Klang mitlesen. Der Ton läuft dabei unverändert weiter; klappt es nicht, bleibt alles beim Alten. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
 /* iPhone und iPad: Läuft Ton durch WebAudio, verstummt er beim Stummschalter. Dort bleibt der Ton unangetastet, und der Mund spricht im Silbentakt mit. */
@@ -66,6 +84,8 @@ async function live(a){try{if(!a||a.tfLeb||!O.chat)return;const mi=['ernst','ruh
   a.tfLeb=1;const s=AC.createMediaElementSource(a),h=hoerer(AC),d=AC.createDelay(.5);d.delayTime.value=VERZUG;s.connect(d);d.connect(AC.destination);s.connect(h.a);a.addEventListener('play',()=>{if(AC.state!=='running')AC.resume().catch(()=>{})});LV={a,h,ort:'chat',mi}}catch(e){}}
 /* Zuhören und Überlegen: kleine Reaktionen zwischen Frage und Antwort. Für alle Figuren gleich, damit sie nichts verraten. */
 function tu(ort,was){const o=O[ort];if(!o||!o.f)return;const s=Math.random()<.5?1:-1;if(was==='ruhe'){if(o.tu){o.tu=0;if(!o.rk&&!(LV&&LV.lief))o.f.still()}return}
-  o.f.rede=null;o.rk=null;o.tu=performance.now()+(was==='denkt'?9000:2600);o.f.haltung(was==='denkt'?{mi:'grueb',g:.75*s,y:.2*s,n:.12}:{mi:'ernst',gu:.9,n:.4,g:.2*s})}
-window.tfLebend={an,aus:weg,live,tu,vorladen:(l,fall)=>spuren('fall'+(fall||1)+'/',l),stand:()=>Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{bild:o.bild,da:!!o.f,rede:o.rk||null,t:o.u&&o.u.t,mund:o.f?o.f.zuletzt:null,miene:o.f&&o.f.rede?o.f.ci:null}]))};
+  if(was==='denkt')geste(o);o.f.rede=null;o.rk=null;o.tu=performance.now()+(was==='denkt'?9000:2600);o.f.haltung(was==='denkt'?{mi:'grueb',g:.75*s,y:.2*s,n:.12}:{mi:'ernst',gu:.9,n:.4,g:.2*s})}
+/* Bedenkzeit bis zur Antwort: mindestens so lang wie die Geste, damit der Text nicht vor ihr da ist */
+const warte=(ort,ms)=>{const g=O[ort]&&O[ort].g;return g&&!g.fertig?Math.max(ms,1050):ms};
+window.tfLebend={an,aus:weg,live,tu,bereit,warte,vorladen:(l,fall)=>spuren('fall'+(fall||1)+'/',l),stand:()=>Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{bild:o.g&&o.g.an?o.g.name:o.bild,geste:o.g?o.g.fertig?'fertig':o.g.an?'läuft':o.g.da?'bereit':'lädt':null,da:!!o.f,rede:o.rk||null,t:o.u&&o.u.t,mund:o.f?o.f.zuletzt:null,miene:o.f&&o.f.rede?o.f.ci:null}]))};
 try{dispatchEvent(new Event('tflebend'))}catch(e){}

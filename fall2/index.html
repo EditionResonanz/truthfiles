@@ -1660,7 +1660,9 @@ function voFlush(){const w=voW;voW=[];w.forEach(f=>{try{f()}catch(e){}})}
 function voDone(){const c=voC;voC=null;clearTimeout(voT);voTok++;if(c&&c.o.end){try{c.o.end()}catch(e){}}
   if(voQ.length){const n=voQ.shift();return voStart(n[0],n[1])}
   voMark();voFlush()}
-function voStart(key,o){if(vxCur)voxStop();stopSay();voC={key,o,i:0,d:VK[key],el:o.el||null,ctx:o.ctx||''};voMark();voPart()}
+/* Hat die Figur im Gemälde etwas im Mund (Callahan: Zigarre), nimmt sie es erst heraus, dann kommt die Stimme. */
+function voStart(key,o){if(vxCur)voxStop();stopSay();voC={key,o,i:0,d:VK[key],el:o.el||null,ctx:o.ctx||''};voMark();let w=null;try{w=window.tfLebend&&tfLebend.bereit&&tfLebend.bereit(key)}catch(e){}
+  if(!w)return voPart();const c=voC;w.then(()=>{if(voC===c)voPart()})}
 /* Spricht eine Zeile. o.q: hinten anstellen statt unterbrechen. o.ctx: wozu die Zeile gehört. o.el: Sprechblase. */
 function voSay(key,o){o=o||{};if(key==='ev.funk'&&!(S.ex||[]).includes('funk'))return false;if(!VK[key]||!voOn()||!voEl()||szLauf())return false;
   if(o.q&&voC){voQ.push([key,o]);return true}
@@ -2394,7 +2396,7 @@ $('#chips').addEventListener('click',e=>{if(chatPend)return;
   const los=()=>{chatPend=false;$('#chips').classList.remove('wait');ty.remove();voBub(say(k,'them',qAns(k,x)));
    if(!again){if(fk)S.funk=(S.funk||0)+1;S.asked[k]=[...(S.asked[k]||[]),i];if(fk&&S.funk>=p.funk&&['liste','nadeln'].some(z=>!has(z)))S.nach=2;spend(fk?60:COST.q);if(x.tm)pendAdd(S.min+x.tm,x.u)}save();if(!x.tm)unlock(x.u,curP===k);if(curP===k)renderChips();
    if(fk&&!again&&S.funk>=p.funk)setTimeout(()=>{const miss=['liste','nadeln'].filter(z=>!has(z));if(miss.length){S.nach=1;save();voBub(say(k,'sys',p.nachreich));unlock(miss,curP===k);spend(240)}voBub(say(k,'sys',p.still));if(curP===k)renderChips()},1200)};
-  setTimeout(()=>ball?szene('varietee',{},los):los(),650)});
+  setTimeout(()=>ball?szene('varietee',{},los):los(),window.tfLebend&&tfLebend.warte?tfLebend.warte('chat',650):650)});
 /* =========== Fassung 6.3: Vorhalt ===========
    Wer einer Person etwas vorlegt, bekommt eine Antwort, die zum Vorgelegten passt:
    1. Trifft es eine Lüge (ev oder alt), fällt die Lüge. alt = weiterer Weg zur selben Lüge, mit eigenem Wortlaut.

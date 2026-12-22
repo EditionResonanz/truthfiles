@@ -1,21 +1,28 @@
 /* Truth Files · Lebendes Porträt
    Ein <canvas> ersetzt das Porträtbild. Grundlage ist das Gemälde selbst; dazu kommen je Figur ein Blatt mit
    Mund- und Augenteilen (…_teile.webp) und ein Bewegungsgitter für den Kopf (….json).
+   …_grund.webp (wenn gd in der json steht) trennt Figur und Hintergrund: Nur die Figur bewegt sich, das Gemälde dahinter steht still.
    figur.spiele({dauer, spur, regie}) spricht eine Aufnahme, die Zeit kommt je Bild von außen: figur.bild(sekunden).
    spur ist die Lautspur (siehe LAUT). Ohne spur folgt der Mund figur.live = {o, w, e} aus dem Klang (hoerer). */
 const RA=['r','m','b'], ST=[-.2,.03,.22,.42,.66,.96], MU=[...RA.flatMap(b=>ST.map((x,i)=>b+i)),'laech','bitter'], NM=8, MI=['ernst','hart','zorn','trauer','schreck','angst','kalt','spott','grueb'], AU=['lid1','lid2','gl','gr','gu',...MI];
-const VS=`attribute vec2 p,y,n,r;uniform vec3 k;uniform vec2 s,b;varying vec2 u;
-void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x,-b.y)*t;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
-const FS=`precision highp float;varying vec2 u;uniform sampler2D B,T,F;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mo[8],ao[14];uniform float mw[8],mi[8],aw[14];uniform vec4 l;uniform float l2,li,le;
+const VS=`attribute vec2 p,y,n,r;uniform vec3 k;uniform vec2 s,b;varying vec2 u,x;
+void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x,-b.y)*t;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
+const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mo[8],ao[14];uniform float mw[8],mi[8],aw[14];uniform vec4 l;uniform float l2,li,le;
 float m(vec2 q,vec2 g){vec2 a=q/g,e=min(a,1.-a);vec2 f=smoothstep(0.,.17,e);return f.x*f.y;}
 vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
+/* H: links der Hintergrund (am Rand der Figur nach innen weitergemalt), rechts der Freisteller. a = Anteil der Figur, h = Hintergrund an fester Stelle */
+vec2 z(vec2 q,float o){return vec2((clamp(q.x,.002,.998)+o)*.5,q.y);}
+float a(vec2 q){return clamp((texture2D(H,z(q,1.)).g-.02)*1.042,0.,1.);}
+vec3 h(vec2 q){return mix(texture2D(B,q).rgb,texture2D(H,z(q,0.)).rgb,smoothstep(0.,.1,a(q)));}
 void main(){vec3 k=texture2D(B,u).rgb;vec2 f=(u*s-c.xy)/c.z*512.;vec2 q=f-mb.xy;
 if(q.x>0.&&q.y>0.&&q.x<mb.z&&q.y<mb.w){
 /* Erst die Lage der Lippen mitteln, dann jede Form dorthin ziehen: so gibt es zwischen zwei Mundformen keine doppelten Lippen */
 vec2 h=(q/mb.zw*23.+.5)/24.,g[8],D=vec2(0);float r=1.;for(int i=0;i<8;i++){g[i]=vec2(0);if(mw[i]>.004){g[i]=(texture2D(F,vec2((mi[i]+h.x)/20.,h.y)).rg*255.-128.)/4.;D+=g[i]*mw[i];r-=mw[i];}}
 vec3 d=vec3(0);if(r>.004)d=t(mn,clamp(q-D,vec2(-1),mb.zw+1.))*r;for(int i=0;i<8;i++)if(mw[i]>.004)d+=t(mo[i],clamp(q+g[i]-D,vec2(-1),mb.zw+1.))*mw[i];k=mix(k,d,m(q,mb.zw)*l2);}
 q=f-ab.xy;if(q.x>0.&&q.y>0.&&q.x<ab.z&&q.y<ab.w){vec3 n=t(an,q),d=vec3(0);for(int i=0;i<14;i++)if(aw[i]>.004)d+=(t(ao[i],q)-n)*aw[i];vec3 e=mix(n+d,mix(t(ao[0],q),t(ao[1],q),clamp(li*2.-1.,0.,1.)),clamp(li*2.,0.,1.)*smoothstep(le-.17,le-.05,q.y/ab.w));k=mix(k,e,m(q,ab.zw)*l2);}
-float g2=distance(u,l.xy);k*=l.z+l.w*exp(-g2*g2*5.);gl_FragColor=vec4(k,1);}`;
+if(gd>0.){float w=a(u);k=w<.004?h(x):k+(1.-w)*(h(x)-h(u));}
+if(vm>0.)k=mix(k,texture2D(V,x).rgb,vm);
+float g2=distance(x,l.xy);k*=l.z+l.w*exp(-g2*g2*5.);gl_FragColor=vec4(k,1);}`;
 /* Zu manchen Mienen gehört ein eigener geschlossener Mund */
 const MUND={hart:'bitter',zorn:'bitter',trauer:'bitter',spott:'laech'};
 const bild=u=>new Promise((g,x)=>{const i=new Image;i.onload=()=>g(i);i.onerror=x;i.src=u});
@@ -25,8 +32,9 @@ const rausch=(t,s)=>Math.sin(t*.61+s)*.5+Math.sin(t*1.07+s*2.3)*.3+Math.sin(t*1.
 export class Figur{
  static async lade(cv,basis,name,opt={}){
   const [J,b,t]=await Promise.all([fetch(`${basis}${name}.json`).then(r=>r.json()),bild(`${basis}${name}.webp`),bild(`${basis}${name}_teile.webp`)]);
-  return new Figur(cv,J,b,t,opt)}
- constructor(cv,J,b,t,opt){
+  const h=J.gd?await bild(`${basis}${name}_grund.webp`).catch(()=>null):null;
+  return new Figur(cv,J,b,t,opt,h)}
+ constructor(cv,J,b,t,opt,grund){
   this.cv=cv;this.J=J;this.o={kopf:1,...opt};this.t0=performance.now()/1000;this.lebt=true;
   this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};
   cv.width=opt.breite||900;cv.height=Math.round(cv.width*4/3);
@@ -34,26 +42,34 @@ export class Figur{
   const sh=(y,q)=>{const s=G.createShader(y);G.shaderSource(s,q);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};
   const P=this.P=G.createProgram();G.attachShader(P,sh(G.VERTEX_SHADER,VS));G.attachShader(P,sh(G.FRAGMENT_SHADER,FS));G.linkProgram(P);G.useProgram(P);
   this.U={};for(let i=0,n=G.getProgramParameter(P,G.ACTIVE_UNIFORMS);i<n;i++){const x=G.getActiveUniform(P,i).name.replace('[0]','');this.U[x]=G.getUniformLocation(P,x)}
-  /* Netz über das ganze Bild, Verschiebung aus dem Bewegungsgitter */
+  /* Netz über das ganze Bild und ein Feld darüber hinaus (damit beim Atmen am Rand nichts aufreißt), Verschiebung aus dem Bewegungsgitter */
   /* kb = Lage und Teilung des Gitters, ks = Einheiten je Bildpunkt, kf = Werte: Kopf samt Haar, Hut und Helm bewegt sich als ein Stück.
      Dateien ohne kb haben nur das ältere Gitter über dem Gesichtsausschnitt (g, fl) */
   const X=54,Y=72,[cx,cy,cs]=J.crop,[bx,by,bw,bh,gw,gh]=J.kb||[cx,cy,cs,cs,J.g,J.g],ks=J.kb?J.ks:4*512/cs,F=Int8Array.from(atob(J.kb?J.kf:J.fl),c=>c.charCodeAt(0)),V=[];
   const fl=(a,px,py)=>{const x=(px-bx)/bw*(gw-1),y=(py-by)/bh*(gh-1);if(x<=0||y<=0||x>=gw-1||y>=gh-1)return[0,0];const i=x|0,j=y|0,u=x-i,w=y-j;
    return[0,1].map(d=>{const q=(i,j)=>F[(a*gw*gh+j*gw+i)*2+d];return mix(mix(q(i,j),q(i+1,j),u),mix(q(i,j+1),q(i+1,j+1),u),w)/ks})};
-  for(let j=0;j<=Y;j++)for(let i=0;i<=X;i++){const x=i/X*720,y=j/Y*960;V.push(x,y,...fl(0,x,y),...fl(1,x,y),...fl(2,x,y))}
-  const I=[];for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const a=j*(X+1)+i;I.push(a,a+1,a+X+1,a+1,a+X+2,a+X+1)}this.n=I.length;
+  for(let j=-1;j<=Y+1;j++)for(let i=-1;i<=X+1;i++){const x=i/X*720,y=j/Y*960;V.push(x,y,...fl(0,x,y),...fl(1,x,y),...fl(2,x,y))}
+  const I=[],Q=X+3;for(let j=0;j<Y+2;j++)for(let i=0;i<X+2;i++){const a=j*Q+i;I.push(a,a+1,a+Q,a+1,a+Q+1,a+Q)}this.n=I.length;
   G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array(V),G.STATIC_DRAW);
   G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),G.STATIC_DRAW);
   ['p','y','n','r'].forEach((q,i)=>{const l=G.getAttribLocation(P,q);G.enableVertexAttribArray(l);G.vertexAttribPointer(l,2,G.FLOAT,false,32,i*8)});
-  [b,t].forEach((im,i)=>{G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);
+  [b,t,null,grund].forEach((im,i)=>{if(!im)return;G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);
    for(const[a,w]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,w)});
   {const q=Uint8Array.from(atob(J.mf),c=>c.charCodeAt(0)),w=480,p=new Uint8Array(w*24*4);for(let i=0;i<w*24;i++){p[i*4]=q[i*2];p[i*4+1]=q[i*2+1];p[i*4+3]=255}
    G.activeTexture(G.TEXTURE2);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,24,0,G.RGBA,G.UNSIGNED_BYTE,p);
    for(const[a,v]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,v)}
-  const U=this.U;G.uniform1i(U.B,0);G.uniform1i(U.F,2);G.uniform1i(U.T,1);G.uniform2f(U.s,720,960);G.uniform2f(U.ts,J.W,J.H);G.uniform4f(U.c,cx,cy,cs,0);G.uniform4f(U.mb,...J.mb);G.uniform4f(U.ab,...J.ab);
+  const U=this.U;G.uniform1i(U.B,0);G.uniform1i(U.F,2);G.uniform1i(U.T,1);G.uniform1i(U.H,3);G.uniform1f(U.gd,grund?1:0);G.uniform2f(U.s,720,960);G.uniform2f(U.ts,J.W,J.H);G.uniform4f(U.c,cx,cy,cs,0);G.uniform4f(U.mb,...J.mb);G.uniform4f(U.ab,...J.ab);
   G.uniform2f(U.mn,...J.mu.n);G.uniform2f(U.an,...J.au.n);G.uniform2fv(U.ao,AU.flatMap(k=>J.au[k]));
   G.viewport(0,0,cv.width,cv.height);this.zeichne({},{},0)}
- /* ---- Sprechen ---- */
+ /* ---- Geste ---- Ein kurzer Film (video) liegt über der Figur, bis er zu Ende ist, und geht dann weich in sie über.
+    Das letzte Filmbild ist das Gemälde dieser Figur, deshalb sieht man keinen Wechsel. fertig() kommt, sobald die Figur sprechen kann. */
+ film(v,fertig){this.vf=v;this.fm=1;this.vt=performance.now();this.vd=fertig;const G=this.gl;G.activeTexture(G.TEXTURE4);if(!this.vx){this.vx=G.createTexture();G.bindTexture(G.TEXTURE_2D,this.vx);
+   for(const[a,w]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,w)}
+  G.uniform1i(this.U.V,4);this.filmbild(0)}
+ filmbild(dt){const v=this.vf,G=this.gl;if(v.readyState>=2){G.activeTexture(G.TEXTURE4);G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,v)}
+  const T=v.ended||v.error||performance.now()-this.vt>3500?9:v.currentTime-v.duration;if(this.vd&&T>-.22){const f=this.vd;this.vd=null;f()}   /* die Stimme braucht einen Augenblick zum Anlaufen */
+  if(T>-.03){this.fm=Math.max(0,this.fm-dt/.16);if(!this.fm){this.vf=null;v.pause()}}}
+/* ---- Sprechen ---- */
  spiele(x){this.rede=x;this.ci=-1;if(x.spur&&!x.kurve)x.kurve=kurve(x.spur,x.dauer)}
  still(){this.rede=null;this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0}}
  haltung(z){this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0,...z}}
@@ -72,14 +88,15 @@ export class Figur{
   /* Blick springt, statt zu gleiten */
   this.sak.t-=dt;if(this.sak.t<0){this.sak=Math.random()<.45?{g:(Math.random()-.5)*.9,gu:Math.random()*.35,t:.5+Math.random()*.8}:{g:0,gu:0,t:1.2+Math.random()*2.6}}
   const zi={y:Z.y+rausch(t,1)*.22+(spr?rausch(t*2.6,5)*.2:0),n:Z.n+rausch(t,7)*.14+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.16+(spr?rausch(t*2.1,9)*.14:0),g:Z.g+this.sak.g*(Z.g?.3:1),gu:Z.gu+this.sak.gu*(Z.gu?.3:1)};
-  for(const k in zi){const f=k[0]==='g'?900:46,d=2*Math.sqrt(f);this.v[k]+=((zi[k]-this.p[k])*f-this.v[k]*d)*dt;this.p[k]+=this.v[k]*dt}
+  const S=this.steif||this.vf;if(S)for(const k in zi)zi[k]=0;   /* vor und während der Geste hält der Kopf still */
+  for(const k in zi){const f=k[0]==='g'?900:S?260:46,d=2*Math.sqrt(f);this.v[k]+=((zi[k]-this.p[k])*f-this.v[k]*d)*dt;this.p[k]+=this.v[k]*dt}
   /* Miene wechselt zügig, damit nie lange zwei Gesichter übereinander liegen */
   if(this.schock>0)this.schock-=dt;
-  for(const k of MI){const z=(this.schock>0?'schreck':Z.mi)===k?1:0;this.a[k]=(this.a[k]||0)+(z-(this.a[k]||0))*Math.min(1,dt*11)}
+  for(const k of MI){const z=(this.schock>0?'schreck':Z.mi)===k&&!S?1:0;this.a[k]=(this.a[k]||0)+(z-(this.a[k]||0))*Math.min(1,dt*11)}
   /* Lidschlag */
   this.blinz-=dt;if(this.blinz<0){const q=-this.blinz;this.lid=q<.05?q/.05:q<.09?1:q<.2?1-(q-.09)/.11:0;if(q>.2)this.blinz=Math.random()<.14?.12:1.7+Math.random()*3.6}else this.lid=0}
  bild(ton){const jetzt=performance.now()/1000;let dt=Math.min(.05,jetzt-(this.letzt||jetzt));this.letzt=jetzt;this.setze(jetzt-this.t0,dt,ton)}
- setze(t,dt,ts){
+ setze(t,dt,ts){if(this.vf)this.filmbild(dt);
   if(!this.lebt){this.zeichne({},{},t,true);return}
   const n=Math.max(1,Math.ceil(dt/.008));for(let i=0;i<n;i++)this.schritt(dt/n,t,ts);
   const m=ts==null?{}:this.mund(ts),A={...this.a},auf=klemm(Object.entries(m).reduce((s,[k,v])=>s+v,0)),L=this.lid;
@@ -92,10 +109,10 @@ export class Figur{
  ende(){this.lebt=false;const x=this.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
  zeichne(m,A,t,fest,L=0){this.zuletzt=m;const G=this.gl,U=this.U,k=this.o.kopf,p=this.p;
   const M=Object.entries(m).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NM);G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));G.uniform1fv(U.mi,Array.from({length:NM},(_,i)=>M[i]?MU.indexOf(M[i][0]):0));G.uniform1fv(U.aw,AU.map(x=>A[x]||0));
-  G.uniform1f(U.l2,fest?0:1);G.uniform1f(U.li,L);G.uniform1f(U.le,this.J.auge);
+  G.uniform1f(U.l2,fest?0:1);G.uniform1f(U.vm,this.fm||0);G.uniform1f(U.li,L);G.uniform1f(U.le,this.J.auge);
   if(fest){G.uniform3f(U.k,0,0,0);G.uniform2f(U.b,0,0);G.uniform4f(U.l,.5,.4,1,0)}
   else{const a=Math.sin(t*1.45);G.uniform3f(U.k,p.y*k,p.n*k,p.r*k);G.uniform2f(U.b,a*3.2+1,a*2.6);
-   const f=Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.2;G.uniform4f(U.l,.48+Math.sin(t*.9)*.09,.3,.86,.2+.035*f)}
+   const f=Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.2;G.uniform4f(U.l,...(this.o.licht||[.48+Math.sin(t*.9)*.09,.3,.86,.2+.035*f]))}
   if(this.sicht){const h=this.cv.height,a=Math.max(0,Math.floor(this.sicht[0]*h)),b=Math.min(h,Math.ceil(this.sicht[1]*h));G.enable(G.SCISSOR_TEST);G.scissor(0,h-b,this.cv.width,Math.max(1,b-a))}else G.disable(G.SCISSOR_TEST);
   G.drawElements(G.TRIANGLES,this.n,G.UNSIGNED_SHORT,0)}
 }
