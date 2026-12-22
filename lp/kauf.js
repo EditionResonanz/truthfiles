@@ -65,8 +65,9 @@ const T = {
     klaer: 'Zahlung bestätigt, aber wir konnten sie keinem Fall zuordnen. Bitte kauf nicht noch einmal. Schreib an post@truthfiles.app, Kaufnummer: {id}',
     vollS: 'Die Zahlung ist bestätigt und der Fall ist jetzt offen. Dieses Gerät kann die Freischaltung aber nicht speichern (Speicher voll oder gesperrt, zum Beispiel im privaten Modus). Öffnest du den Fall später neu, wähle „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du musst nicht noch einmal kaufen.',
     playWeg: 'Google Play ist gerade nicht erreichbar. Bitte prüf deine Verbindung und versuch es noch einmal.', nochmal: 'Erneut versuchen',
-    zH: 'Freies Verhör mit Live-Stimme', zDazu: 'Freies Verhör mit Live-Stimme dazu', zX: 'Stell jeder Figur deine eigenen Fragen und hör die Antwort in ihrer Stimme.',
+    zH: 'Freies Verhör mit Live-Stimme', zDazu: 'Freies Verhör mit Live-Stimme dazu', zX: 'Deine eigenen Fragen, live gesprochen beantwortet: jede Figur mit ihrer eigenen Stimme.',
     zPlus: '+ {a} je Fall, + {b} für alle drei Fälle.', zPlus1: '+ {a} für diesen Fall.', zMit: 'mit Live-Stimme: {a} + {b}', zFall: 'Für diesen Fall', zAlle: 'Für alle drei Fälle', zEinmal: 'Einmalig, kein Abo.',
+    fragen: 'Eigene Fragen im Verhör gehören zum Fall: bis zu 150 je Fall, bei jeder Figur so viele, wie ihre Geduld zulässt. Eine KI antwortet schriftlich in der Rolle der Figur.',
     zKlein: 'Live-Stimme: Eine KI antwortet in der Rolle der Figur, die Antwort wird live vertont. Je Fall bis zu 80 gesprochene Antworten, danach antworten die Figuren schriftlich weiter.',
     zOk: 'Live-Stimme freigeschaltet. Viel Erfolg im Verhör!', zSpaeterApp: 'Der Fall ist freigeschaltet. Die Live-Stimme kannst du jederzeit dazukaufen.', zKnopf: 'Live-Stimme dazukaufen', zKnopfX: 'Eigene Fragen, gesprochene Antworten', zPruef: 'Deine Zahlung für die Live-Stimme wird noch geprüft. Du musst nicht noch einmal kaufen.',
     kennT: 'Kauf auf diesem Gerät bestätigen', kennX: 'Für eigene Fragen an die Figuren muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf ein, dann bekommst du einen Code. Das kostet nichts.',
@@ -98,8 +99,9 @@ const T = {
     klaer: 'Payment confirmed, but we could not match it to a case. Please do not buy again. Write to post@truthfiles.app, purchase number: {id}',
     vollS: 'The payment is confirmed and the case is open now. This device cannot save the unlock, though (storage is full or blocked, for example in private mode). If you open the case again later, choose “Already bought? Unlock here” and enter the email used for the purchase. You do not need to buy again.',
     playWeg: 'Google Play cannot be reached right now. Please check your connection and try again.', nochmal: 'Try again',
-    zH: 'Open Interrogation with Live Voice', zDazu: 'Add Open Interrogation with Live Voice', zX: 'Ask every character your own questions and hear them answer in their own voice.',
+    zH: 'Open Interrogation with Live Voice', zDazu: 'Add Open Interrogation with Live Voice', zX: 'Your own questions, answered out loud: every character in their own voice.',
     zPlus: '+ {a} per case, + {b} for all three cases.', zPlus1: '+ {a} for this case.', zMit: 'with Live Voice: {a} + {b}', zFall: 'For this case', zAlle: 'For all three cases', zEinmal: 'One-off, no subscription.',
+    fragen: 'Your own questions are part of the case: up to 150 per case, with each character for as long as their patience lasts. An AI answers in writing, in the role of the character.',
     zKlein: 'Live Voice: an AI answers in the role of the character and the answer is voiced live. Up to 80 spoken answers per case; after that the characters keep answering in writing.',
     zOk: 'Live Voice unlocked. Good luck with the interrogation!', zSpaeterApp: 'The case is unlocked. You can add Live Voice at any time.', zKnopf: 'Add Live Voice', zKnopfX: 'Your own questions, spoken answers', zPruef: 'Your payment for Live Voice is still being checked. You do not need to buy again.',
     kennT: 'Confirm your purchase on this device', kennX: 'To ask the characters your own questions, the checkout needs to know your purchase on this device. Enter the email used for the purchase once and you will get a code. It costs nothing.',
@@ -685,7 +687,7 @@ async function schranke(o){
       && (!imApp || pr.paket3) ? kauf('paket3', true, `${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar)}</i>`}`, `<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€14.97' : '14,97 €'))}</small>`)
         + kauf(eigen, false, esc(fall === 'fall1' ? L.frei1 : L.nur), einf)
       : kauf(eigen, true, esc(fall === 'fall1' ? L.frei1 : L.frei), einf));
-    fuss = `<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}</p>` + (zs ? `<p class="tfkf tfkzm">${esc(L.zKlein)}</p>` : '');
+    fuss = `<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}</p><p class="tfkf">${esc(L.fragen)}</p>` + (zs ? `<p class="tfkf tfkzm">${esc(L.zKlein)}</p>` : '');
   }
   const zeile = `<div class="tfkl">${playWeg || modus === 'kennen' ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>`;
   const feldH = `<div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}" aria-label="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>

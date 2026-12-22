@@ -8,9 +8,12 @@
   var API = (window.__tfVerhoerApi || 'https://truthfiles.truthfiles.workers.dev');
   var T = {
     de: {
-      kostprobe0: 'Kostprobe: Du darfst jeder Person zwei eigene Fragen stellen. Im ganzen Fall fragst du frei weiter.',
-      kostprobe: 'Kostprobe: Du darfst jeder Person zwei eigene Fragen stellen. Im ganzen Fall mit dem Zusatz „Freies Verhör mit Live-Stimme“ antwortet jede Figur mit ihrer eigenen Stimme.',
-      voll: 'Weitere eigene Fragen gibt es im ganzen Fall. Die vorgeschlagenen Fragen kannst du weiter stellen.',
+      // Karte nach der ersten Gratisfrage; *…* wird hervorgehoben. Fragen gehören zum Fall, nur die Stimme ist ein Zusatz.
+      karteT: 'Noch eine eigene Frage an {n}',
+      karteFall: 'Zum Kennenlernen hast du bei jeder Person zwei. Im vollen Fall verhörst du alle *fast unbegrenzt*.',
+      karteStimme: 'Und mit dem Zusatz *Live-Stimme* hörst du ihre Antworten, jede Figur mit ihrer eigenen Stimme.',
+      voll: 'Im vollen Fall verhörst du alle fast unbegrenzt weiter. Die vorgeschlagenen Fragen stehen dir auch jetzt offen.',
+      vollBlatt: 'Im vollen Fall stellst du deine eigenen Fragen fast unbegrenzt.',
       geduld: '{n} hat genug und beantwortet keine eigenen Fragen mehr. Die vorgeschlagenen Fragen gehen weiter.',
       genug: 'Für heute sind die eigenen Fragen aufgebraucht. Morgen geht es weiter, die vorgeschlagenen Fragen gehen schon jetzt.',
       deckel: 'In diesem Fall sind die eigenen Fragen aufgebraucht. Die vorgeschlagenen Fragen gehen weiter.',
@@ -22,14 +25,15 @@
       netz: 'Aus diesem Netz kamen heute schon sehr viele Gratisfragen. Morgen geht es weiter, die vorgeschlagenen Fragen gehen schon jetzt.',
       spaeter: '{n} spricht darüber erst später im Fall.',
       stimmeAus: 'Ab jetzt antworten die Figuren in diesem Fall schriftlich.',
-      angebot: 'Mit dem Zusatz „Freies Verhör mit Live-Stimme“ ({preis}) antworten die Figuren mit ihrer eigenen Stimme.',
-      melden: 'Antwort melden', gemeldet: 'Danke, gemeldet.',
-      ki: 'Eigene Fragen beantwortet eine KI in der Rolle der Figur. Sie kann sich irren; die Akte zählt.'
+      angebot: 'Willst du die Antworten hören? Mit dem Zusatz „Freies Verhör mit Live-Stimme“ ({preis}) spricht jede Figur mit ihrer eigenen Stimme zu dir.',
+      melden: 'Antwort melden', gemeldet: 'Danke, gemeldet.'
     },
     en: {
-      kostprobe0: 'A taste: you may ask each person two questions of your own. In the full case you can keep asking freely.',
-      kostprobe: 'A taste: you may ask each person two questions of your own. In the full case with the add-on “Open Interrogation with Live Voice”, every character answers in their own voice.',
-      voll: 'More questions of your own come with the full case. You can keep asking the suggested questions.',
+      karteT: 'One more question of your own for {n}',
+      karteFall: 'To get you started, you have two for each person. In the full case you can question everyone *almost without limit*.',
+      karteStimme: 'And with the *Live Voice* add-on you hear their answers, every character in their own voice.',
+      voll: 'In the full case you can go on questioning everyone, almost without limit. The suggested questions are open to you right now.',
+      vollBlatt: 'In the full case you can ask your own questions almost without limit.',
       geduld: '{n} has had enough and will not answer any more questions of your own. The suggested questions still work.',
       genug: 'Your own questions are used up for today. They return tomorrow; the suggested questions work right now.',
       deckel: 'Your own questions in this case are used up. The suggested questions still work.',
@@ -41,9 +45,8 @@
       netz: 'Very many free questions came from this network today. They return tomorrow; the suggested questions work right now.',
       spaeter: '{n} will only speak about this later in the case.',
       stimmeAus: 'From now on the characters in this case answer in writing.',
-      angebot: 'With the add-on “Open Interrogation with Live Voice” ({preis}) the characters answer in their own voice.',
-      melden: 'Report answer', gemeldet: 'Thank you, reported.',
-      ki: 'Your own questions are answered by an AI playing the character. It can be wrong; the file is what counts.'
+      angebot: 'Want to hear the answers? With the add-on “Open Interrogation with Live Voice” ({preis}) every character speaks to you in their own voice.',
+      melden: 'Report answer', gemeldet: 'Thank you, reported.'
     }
   };
   function tx(lang, k, n) { var s = (T[lang] || T.de)[k] || ''; return n ? s.replace('{n}', n) : s; }
@@ -94,7 +97,7 @@
     el.parentNode.insertBefore(b, el.nextSibling);
   }
   // Kaufblatt mit hervorgehobener Zeile „Live-Stimme“ (Häkchen nie vorausgewählt) (kauf.js); ohne kauf.js passiert nichts
-  function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer' }); } catch (e) {} }, 500); }
+  function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer', text: tx(lang === 'en' ? 'en' : 'de', 'vollBlatt') }); } catch (e) {} }, 500); }
   // M31: jede Frage trägt eine Vorgangsnummer. Wiederholt das Spiel dieselbe Frage nach einer Störung,
   // geht dieselbe Nummer mit, damit der Server die schon bezahlte Antwort liefert statt neu zu zählen.
   var vorgaenge = {};
@@ -138,9 +141,9 @@
     if (!r.ok || d.fehler || typeof d.antwort !== 'string') return { fehler: tx(lang, 'weg'), nochmal: r.status >= 500 || r.status === 429 };
     delete vorgaenge[vg.k];   // beantwortet: dieselbe Frage später ist ein neuer Vorgang
     var nach = [];
-    if (einmalig('ki')) nach.push(tx(lang, 'ki'));
+    // Der KI-Hinweis steht seit 22.12. vor Spielbeginn („Gut zu wissen“) und im Reiter Akte, nie mitten im Verhör (Bernd: „Das macht die Stimmung kaputt“).
     var preis = window.tfKauf && tfKauf.stimmePreis ? String(tfKauf.stimmePreis(o.fall, lang) || '') : '';   // '' = Zusatz wird gerade nicht verkauft
-    if (d.hinweis === 'stimme' && einmalig('kost_' + o.fall)) nach.push(tx(lang, preis ? 'kostprobe' : 'kostprobe0'));
+    karte = d.hinweis === 'stimme' ? { antwort: d.antwort, fall: o.fall, name: o.name, stimme: !!preis } : null;   // zeigt meldeKnopf unter der Antwort
     if (p && preis && !hatStimme(p, o.fall) && !(tfKauf.stimme && tfKauf.stimme(o.fall)) && einmalig('angebot_' + o.fall)) nach.push(tx(lang, 'angebot').replace('{preis}', preis));
     if (d.stimme === 'verbraucht' && einmalig('stimmeaus_' + o.fall)) nach.push(tx(lang, 'stimmeAus'));
     if (d.stimme === 'tag' && !einmal['stag_' + o.fall]) { einmal['stag_' + o.fall] = 1; nach.push(tx(lang, 'stimmeTag')); }
@@ -148,6 +151,23 @@
     var a = null; if (d.ton && o.ton !== false) a = spiele(d.ton);
     letzte = a ? { a: a, antwort: d.antwort } : null;
     return { antwort: d.antwort || '', ausweich: !!d.ausweich, freischalten: d.freischalten || [], hinweise: nach, audio: a, letzte: !!d.letzte };
+  }
+  // Karte unter der ersten Gratisantwort, einmal je Fall. Erst beim Zeigen gemerkt: Wer schon bei einer anderen Person ist, sieht sie später.
+  var karte = null;
+  function zeigeKarte(antwEl, nachEl, k, lang) {
+    if (!nachEl.parentNode || !einmalig('kost_' + k.fall)) return;
+    var d = document.createElement('div'); d.className = 'tfv-karte';
+    d.style.cssText = 'align-self:stretch;flex:none;margin:6px 0 4px;padding:14px 16px 13px;border:1px solid rgba(233,185,73,.38);border-radius:14px;background:linear-gradient(160deg,rgba(233,185,73,.11),rgba(233,185,73,.03));text-align:left;overflow-wrap:normal;hyphens:none';
+    var h = document.createElement('div'); h.textContent = tx(lang, 'karteT', k.name || '');
+    h.style.cssText = 'font:700 18px/1.3 "Playfair Display",Georgia,serif;color:#e9b949;margin:0 0 6px;text-wrap:balance'; d.appendChild(h);
+    ['karteFall'].concat(k.stimme ? ['karteStimme'] : []).forEach(function (s, i) {
+      var p = document.createElement('p'); p.style.cssText = 'margin:' + (i ? '7px' : '0') + ' 0 0;font-size:15px;line-height:1.45;color:#f3ebe1';
+      tx(lang, s).split('*').forEach(function (t, j) { var n = document.createElement(j % 2 ? 'b' : 'span'); n.textContent = t; if (j % 2) n.style.color = '#e9b949'; p.appendChild(n); });
+      d.appendChild(p); });
+    nachEl.parentNode.insertBefore(d, nachEl.nextSibling);
+    // Die Antwort bleibt von Anfang an lesbar, die Karte folgt darunter
+    var m = d.parentNode, oben = antwEl.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 10;
+    m.scrollTop = Math.min(oben, m.scrollHeight);
   }
   // Kleiner Knopf „Antwort melden“ unter einer KI-Antwort (Vorgabe von Google Play für KI-Inhalte)
   function meldeKnopf(el, o) {
@@ -166,6 +186,7 @@
     });
     el.parentNode.insertBefore(b, el.nextSibling);
     if (letzte && letzte.antwort === o.antwort) { hoerKnopf(b, letzte.a, lang); letzte = null; }
+    if (karte && karte.antwort === o.antwort) { zeigeKarte(el, b, karte, lang); karte = null; }
   }
   window.tfVerhoer = { frage: frage, stopp: stopp, meldeKnopf: meldeKnopf, hoerKnopf: hoerKnopf, geraet: geraet, kaufblatt: kaufblatt, server: true };
 })();
