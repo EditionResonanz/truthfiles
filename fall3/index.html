@@ -13,6 +13,7 @@
 <script src="/lp/pwa.js" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
+<script src="/lp/bewerten.js" defer></script>
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER -->
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 3: Das Lösegeld von Kenwood, Chicago 1924. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1760,7 +1761,7 @@ function pendHtml(){if(!waitOk())return '';const n=nextEv(),d=n.at-S.min;return 
 const POST={};
 const postOk=()=>{if(!window.tfPost)return false;let v='';try{v=localStorage.getItem('tf_post')||''}catch(e){}return v!=='nein'&&v!=='an'};
 function postBox(q){const k=q+LANG;if(POST[k])return POST[k];if(!window.tfPost)return null;const el=document.createElement('div');el.className='postw';if(!tfPost.mount(el,{lang:LANG==='en'?'en':'de',quelle:q,nein:true,privacy:LANG==='en'?'/en/privacy/':'/de/datenschutz/'}))return null;return POST[k]=el}
-function postFill(){const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
+function postFill(){if(window.tfBew)tfBew.ende('fall3',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
 window.addEventListener('load',postFill);
 function postSheet(){if(!postOk())return false;const el=postBox('akt1');if(!el)return false;openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Akt I ist gelöst</h2>${X}</div><div id="postA"></div><button class="btn ghost" data-postgo style="width:100%;margin-top:4px">Weiter ermitteln</button>`);document.querySelector('#postA').appendChild(el);return true}
 $('#shBody').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-postgo]')||(t.classList.contains('no')&&t.closest('.tfpost')))setTimeout(closeSheet,0)});
@@ -1815,7 +1816,7 @@ function kaufGate(then,later,art){if(kfFrei()){if(then)then();kfBar();return}if(
  tfz('Schranke gezeigt',art||'akt2');
  window.tfKauf.schranke({fall:KF,lang:LANG,titel:A.t,text:A.x,
   onFrei:()=>{kfOpen=false;kfBar();tfz('Fall freigeschaltet');if(then)then()},
-  onSpaeter:()=>{kfOpen=false;kfBar();if(later)later()}})}
+  onSpaeter:()=>{kfOpen=false;kfBar();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG)}})}
 document.addEventListener('DOMContentLoaded',()=>{kfInit();if(kfOn()&&!window.tfKauf){kfBar();if($('#home').classList.contains('on'))renderHome()}});
 function checkAct(now){
   let n=0;
@@ -2963,6 +2964,7 @@ Der Lösegeldbrief stammte von Elliots Reiseschreibmaschine, das Geld war nur Th
   ${win&&r.ot!=null&&!r.weak?Lt('<p class="note" style="margin:-8px 0 16px">Gelöst in der Nachspielzeit, deshalb gibt es höchstens drei Sterne.</p>'):''}
   ${win&&S.auf&&r.ot==null&&!r.weak&&!r.tries?Lt('<p class="note" style="margin:-8px 0 16px">Gelöst mit dem Aufschub, den Hollis erwirkt hat, deshalb gibt es höchstens vier Sterne.</p>'):''}
   ${win&&r.stars<5&&!S.auf&&!r.tries&&!r.weak&&r.ot==null&&r.won!=null?(r.gier?Lt('<p class="note" style="margin:-8px 0 16px">Du hast Gier als Antrieb genannt. Die beiden hatten Geld genug, deshalb gibt es höchstens vier Sterne.</p>'):Lt('<p class="note" style="margin:-8px 0 16px">Fünf Sterne gibt es, wenn du alle sechs Ausreden ohne Fehlgriff widerlegst und Lösegeld und Antrieb richtig benennst.</p>')):''}
+  ${win?'<div id="bewE"></div>':''}
   ${win?`<div class="duo">${DUO.map(k=>`<img src="${IMG(k+'_gebrochen')}" alt="${esc(P[k].n)}">`).join('')}</div>${sol}`
    :Lh`<div class="task" style="margin:0"><h3>${out==='only'?Lt('Einer fehlt'):Lt('Die Wahrheit bleibt im Dunkeln')}</h3><p>${out==='free'?Lt('Sie hatten die Richtigen, aber nicht genug in der Hand. Sammeln Sie mehr Beweise und verknüpfen Sie Ihre Indizien.'):out==='only'?Lt('Sie waren nah dran. Aber in der Telefonzelle im Hotel Wabash standen zwei. Wollen Sie es noch einmal versuchen?'):Lt('Flora Kessler sieht Sie lange an und geht wortlos. Wollen Sie es noch einmal versuchen?')}</p></div>
    <details class="old"><summary>Auflösung ansehen (verrät die Lösung)</summary>${sol}</details>`}

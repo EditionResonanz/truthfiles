@@ -13,6 +13,7 @@
 <script src="/lp/pwa.js" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
+<script src="/lp/bewerten.js" defer></script>
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER -->
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, eine kurze Sonderakte als Belohnung für den gelösten Fall, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1564,7 +1565,7 @@ let gateBusy=false,gateAuto=false;
 function kaufGate(art,weiter){if(frei1()){if(weiter)weiter();return}
   if(gateBusy)return;const G=GATE[art]||GATE.a2;tfz('Schranke',art);
   if(window.tfKauf&&typeof window.tfKauf.schranke==='function'){gateBusy=true;
-    try{window.tfKauf.schranke({fall:'fall1',lang:LANG,titel:G.t,text:G.x,onFrei(){gateBusy=false;tfz('Kauf frei',art);if(weiter)weiter()},onSpaeter(){gateBusy=false;if(art==='a2'&&$('#case').classList.contains('on'))renderCase()}});return}catch(e){gateBusy=false}}
+    try{window.tfKauf.schranke({fall:'fall1',lang:LANG,titel:G.t,text:G.x,onFrei(){gateBusy=false;tfz('Kauf frei',art);if(weiter)weiter()},onSpaeter(){gateBusy=false;if(art==='a2'&&$('#case').classList.contains('on'))renderCase();if(art==='a2'&&window.tfBew)tfBew.akt1('fall1',LANG)}});return}catch(e){gateBusy=false}}
   openSheet(Lh`<div class="shx"><h2 style="font-size:24px">${esc(G.t)}</h2>${X}</div><p style="margin-top:0;color:var(--mute)">${esc(G.x)}</p><p class="note" style="text-align:left">Zum Freischalten braucht es eine Internetverbindung. Versuch es gleich noch einmal.</p><button class="btn" data-kaufre>Erneut versuchen</button>`)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gate]');if(g){const a=g.dataset.gate||'a2';return kaufGate(a,a==='sol'?()=>{closeSheet();tab('sol')}:()=>checkAct(true))}
   if(e.target.closest('[data-kaufre]'))location.reload()});
@@ -2121,7 +2122,7 @@ const outOfTime=()=>false,OTP=10;
 const POST={};
 const postOk=()=>{if(!window.tfPost)return false;let v='';try{v=localStorage.getItem('tf_post')||''}catch(e){}return v!=='nein'&&v!=='an'};
 function postBox(q){const k=q+LANG;if(POST[k])return POST[k];if(!window.tfPost)return null;const el=document.createElement('div');el.className='postw';if(!tfPost.mount(el,{lang:LANG==='en'?'en':'de',quelle:q,nein:true,privacy:LANG==='en'?'/en/privacy/':'/de/datenschutz/'}))return null;return POST[k]=el}
-function postFill(){const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
+function postFill(){if(window.tfBew)tfBew.ende('fall1',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
 window.addEventListener('load',postFill);
 function postSheet(){if(!postOk())return false;const el=postBox('akt1');if(!el)return false;openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Akt I ist gelöst</h2>${X}</div><div id="postA"></div><button class="btn ghost" data-postgo style="width:100%;margin-top:4px">Weiter ermitteln</button>`);document.querySelector('#postA').appendChild(el);return true}
 $('#shBody').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-postgo]')||(t.classList.contains('no')&&t.closest('.tfpost')))setTimeout(closeSheet,0)});
@@ -3363,6 +3364,7 @@ Die Briefe des „Enrico Valetti“ hatte Hartig auf Kontorpapier geschrieben. U
   ${win&&r.ot!=null&&!r.weak?Lt('<p class="note" style="margin:-8px 0 16px">Gelöst in der Nachspielzeit, deshalb gibt es höchstens drei Sterne.</p>'):''}
   ${win&&S.auf&&r.ot==null&&!r.weak&&!r.tries?Lt('<p class="note" style="margin:-8px 0 16px">Gelöst mit Reuters Aufschub, deshalb gibt es höchstens vier Sterne.</p>'):''}
   ${win&&r.stars<5&&!S.auf&&!r.tries&&!r.weak&&r.ot==null&&r.won!=null?Lt('<p class="note" style="margin:-8px 0 16px">Fünf Sterne gibt es, wenn du alle Ausreden ohne Fehlgriff widerlegst und Tathergang, Motiv und Gehilfen richtig benennst.</p>'):''}
+  ${win?'<div id="bewE"></div>':''}
   ${win?`<img src="${IMG('lotte_gebrochen')}" alt="Lotte Krämer" style="width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:cover;max-height:440px;margin-bottom:14px">${sol}`
    :`<div class="task" style="margin:0"><h3>${out==='suicide'?Lt('War es das wirklich?'):Lt('Die Wahrheit bleibt im Dunkeln')}</h3><p>${out==='free'?Lt('Sie hatten die Richtige, aber nicht genug in der Hand. Sammeln Sie mehr Beweise und verknüpfen Sie Ihre Indizien.'):out==='gehilfe'?Lt('Sie waren nah dran. Aber wer war an dem Abend wirklich bei Carl?'):Lt('Carls Mutter sieht Sie lange an und geht wortlos. Wollen Sie es noch einmal versuchen?')}</p></div>
    ${S.act<2&&!frei1()?Lh`<button class="btn ghost" data-gate="sol" style="margin-top:12px;width:100%">Auflösung ansehen</button>`:Lh`<details class="old"><summary>Auflösung ansehen (verrät die Lösung)</summary>${sol}</details>`}`}

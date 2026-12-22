@@ -13,6 +13,7 @@
 <script src="/lp/pwa.js" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
+<script src="/lp/bewerten.js" defer></script>
 <script src="/lp/kauf.js?v=1"></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER -->
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 2: Die Sängerin von Islington, London 1910. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1731,7 +1732,7 @@ function pendHtml(){const p=(S.pend||[]).map(x=>Lh`<li>${EV[x[1][0]].t}: in ${hm
 const POST={};
 const postOk=()=>{if(!window.tfPost)return false;let v='';try{v=localStorage.getItem('tf_post')||''}catch(e){}return v!=='nein'&&v!=='an'};
 function postBox(q){const k=q+LANG;if(POST[k])return POST[k];if(!window.tfPost)return null;const el=document.createElement('div');el.className='postw';if(!tfPost.mount(el,{lang:LANG==='en'?'en':'de',quelle:q,nein:true,privacy:LANG==='en'?'/en/privacy/':'/de/datenschutz/'}))return null;return POST[k]=el}
-function postFill(){const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
+function postFill(){if(window.tfBew)tfBew.ende('fall2',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
 window.addEventListener('load',postFill);
 function postSheet(){if(!postOk())return false;const el=postBox('akt1');if(!el)return false;openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Akt I ist gelöst</h2>${X}</div><div id="postA"></div><button class="btn ghost" data-postgo style="width:100%;margin-top:4px">Weiter ermitteln</button>`);document.querySelector('#postA').appendChild(el);return true}
 $('#shBody').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-postgo]')||(t.classList.contains('no')&&t.closest('.tfpost')))setTimeout(closeSheet,0)});
@@ -1771,7 +1772,7 @@ function kauf(auto,frei){if(kOpen||auto&&kNo)return;const k=KAUF();
     openSheet(`<div class="shx"><h2 style="font-size:24px">${Lt('Freischalten gerade nicht möglich')}</h2>${X}</div><p style="margin-top:0">${Lt('Die Verbindung zur Kasse kam nicht zustande. Dein Spielstand bleibt erhalten. Prüfe die Verbindung und versuche es noch einmal.')}</p><div class="evchoice"><button class="btn" data-kretry>${Lt('Erneut versuchen')}</button></div>`)}});return}
   kOpen=true;try{closeChat()}catch(e){}
   k.schranke({fall:'fall2',lang:LANG,titel:Lt('Die Spur wird heiß'),text:Lt('Du hast die erste Lüge durchschaut. Was jetzt in Islington geschieht, verändert alles. Schalte den ganzen Fall frei und ermittle weiter.'),
-    onFrei:()=>{kOpen=false;kNo=false;kBar();(frei||(()=>checkAct(1)))()},onSpaeter:()=>{kOpen=false;kNo=true;kBar()}})}
+    onFrei:()=>{kOpen=false;kNo=false;kBar();(frei||(()=>checkAct(1)))()},onSpaeter:()=>{kOpen=false;kNo=true;kBar();if(!frei&&window.tfBew)tfBew.akt1('fall2',LANG)}})}
 $('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-kretry]'))return;closeSheet();const f=kPend;kPend=null;kauf(0,f||undefined)});
 function kBar(){let b=$('#kbar');const on=$('#case').classList.contains('on')&&S.act===1&&!kFrei()&&LEIT[1].done()&&S.found.length>=ACT2MIN;
   if(!on){if(b)b.hidden=true;return}
@@ -2926,6 +2927,7 @@ Nora Hale wusste nichts. Sie war Ende Januar in Brighton und glaubte bis zuletzt
   ${win&&r.ot!=null&&!r.weak?Lt('<p class="note" style="margin:-8px 0 16px">Gelöst in der Nachspielzeit, deshalb gibt es höchstens drei Sterne.</p>'):''}
   ${win&&S.auf&&r.ot==null&&!r.weak&&!r.tries?Lt('<p class="note" style="margin:-8px 0 16px">Gelöst mit Briggs’ Aufschub, deshalb gibt es höchstens vier Sterne.</p>'):''}
   ${win&&r.stars<5&&!S.auf&&!r.tries&&!r.weak&&r.ot==null&&r.won!=null?(r.nh?Lt('<p class="note" style="margin:-8px 0 16px">Du hast Nora Hale als Helferin genannt. Sie wusste nichts, deshalb gibt es höchstens vier Sterne.</p>'):Lt('<p class="note" style="margin:-8px 0 16px">Fünf Sterne gibt es, wenn du alle fünf Ausreden ohne Fehlgriff widerlegst und Tatmittel, Motiv und Helfer richtig benennst.</p>')):''}
+  ${win?'<div id="bewE"></div>':''}
   ${win?`<img src="${IMG('prewitt_gebrochen')}" alt="Dr. Alden Prewitt" style="width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:cover;max-height:440px;margin-bottom:14px">${sol}`
    :Lh`<div class="task" style="margin:0"><h3>${out==='suicide'?Lt('Ist sie wirklich verreist?'):Lt('Die Wahrheit bleibt im Dunkeln')}</h3><p>${out==='free'?Lt('Sie hatten den Richtigen, aber nicht genug in der Hand. Sammeln Sie mehr Beweise und verknüpfen Sie Ihre Indizien.'):Lt('Maud Harcourt sieht Sie lange an und geht wortlos. Wollen Sie es noch einmal versuchen?')}</p></div>
    <details class="old"><summary>Auflösung ansehen (verrät die Lösung)</summary>${sol}</details>`}
