@@ -52,7 +52,7 @@ function bild(ms){laeuft=0;const L=Object.values(O).filter(o=>o.f);if(!L.length&
   const n=ms/1000;for(const o of L){if(!o.cv.isConnected||!o.cv.clientWidth)continue;passe(o);let t=null;
     if(LV&&LV.ort===o.ort){if(LV.a.paused||LV.a.ended){if(LV.lief){LV.lief=0;o.f.still()}}else{if(!LV.lief){LV.lief=1;o.tu=0;o.f.spiele({dauer:1e9});o.f.haltung({mi:LV.mi})}o.f.live=LV.h.lies(n);t=1}}
     if(t==null){let z=null;try{z=o.jetzt()}catch(e){}const s=z&&o.S[z.k];
-      if(s&&s.f===o.wer){if(o.rk!==z.k||(z.t<.3&&o.rt>1)){o.rk=z.k;o.tu=0;o.f.spiele({dauer:s.d,spur:s.s,regie:s.r})}t=uhr(o,z,n)+VOR;o.rt=z.t;o.aus=0;if(!z.l)t=null}
+      if(s&&s.f===o.wer){if(o.rk!==z.k||(z.t<.3&&o.rt>1)){o.rk=z.k;o.tu=0;o.f.spiele({dauer:s.d,spur:s.s,regie:(s.r||[]).map(r=>[r[0]/s.d,r[1]])})}t=uhr(o,z,n)+VOR;o.rt=z.t;o.aus=0;if(!z.l)t=null}
       else if(o.tu&&performance.now()>o.tu){o.tu=0;o.f.still()}
       else if(o.rk){if(!o.aus)o.aus=n;if(n-o.aus>.7){o.rk=null;o.f.still()}}}
     o.f.bild(t)}}
@@ -67,5 +67,5 @@ async function live(a){try{if(!a||a.tfLeb||!O.chat)return;const mi=['ernst','ruh
 /* Zuhören und Überlegen: kleine Reaktionen zwischen Frage und Antwort. Für alle Figuren gleich, damit sie nichts verraten. */
 function tu(ort,was){const o=O[ort];if(!o||!o.f)return;const s=Math.random()<.5?1:-1;if(was==='ruhe'){if(o.tu){o.tu=0;if(!o.rk&&!(LV&&LV.lief))o.f.still()}return}
   o.f.rede=null;o.rk=null;o.tu=performance.now()+(was==='denkt'?9000:2600);o.f.haltung(was==='denkt'?{mi:'grueb',g:.75*s,y:.2*s,n:.12}:{mi:'ernst',gu:.9,n:.4,g:.2*s})}
-window.tfLebend={an,aus:weg,live,tu,vorladen:(l,fall)=>spuren('fall'+(fall||1)+'/',l),stand:()=>Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{bild:o.bild,da:!!o.f,rede:o.rk||null,t:o.u&&o.u.t,mund:o.f?o.f.zuletzt:null}]))};
+window.tfLebend={an,aus:weg,live,tu,vorladen:(l,fall)=>spuren('fall'+(fall||1)+'/',l),stand:()=>Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{bild:o.bild,da:!!o.f,rede:o.rk||null,t:o.u&&o.u.t,mund:o.f?o.f.zuletzt:null,miene:o.f&&o.f.rede?o.f.ci:null}]))};
 try{dispatchEvent(new Event('tflebend'))}catch(e){}
