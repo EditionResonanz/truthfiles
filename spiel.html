@@ -16,6 +16,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/rueckblende/rueckblende.js" defer></script>
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, eine kurze Sonderakte als Belohnung für den gelösten Fall, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1639,7 +1640,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.38';
+const TFVER='8.39';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -1917,7 +1918,13 @@ const FILM=[
  ['rb_verhaftung','Dank Ihrer Ermittlung','Lotte Krämer wird abgeführt. Der Fall ist gelöst.']
 ];;LXC('FILM',FILM);
 let fI=0,fH=null,fCb=null,fSeq=0;
-function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');ambSet('film');fNext()}
+/* Die Rückblende als Film (/lp/rueckblende/): gemalte Szenen, die sich bewegen, mit Erzähler, Geräuschen und Musik. Kann ein Gerät sie nicht
+   zeigen oder bricht das Laden ab, geht es an derselben Stelle mit den Gemälden weiter. fVor holt die erste Szene, sobald das Geständnis fällt. */
+const fKann=()=>!!(window.tfFilm&&tfFilm.gibt(1)),fRuhe=v=>{try{window.tfSzene&&tfSzene.still&&tfSzene.still(v)}catch(e){}};
+function fVor(){try{if(fKann())tfFilm.vor(1,LANG)}catch(e){}}
+function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');if(!fKann()){ambSet('film');return fNext()}
+  voStop();fRuhe(true);ambSet('kino',1);tfFilm.spiele(1,{lang:LANG,ton:szTon()}).catch(()=>({r:'fehler',i:0})).then(e=>{fRuhe(false);tfz('Rückblende',LANG+' · '+e.r);
+    if(e.r!=='fehler')return fEnd();ambSet('film');fI=e.i-1;fNext()})}
 function fNext(){clearTimeout(fH);fI++;if(fI>=FILM.length)return fEnd();const [im,t,p]=FILM[fI],el=$('#fImg'),c=$('#fCap');
   el.style.backgroundImage=`url(${IMG(im)})`;el.classList.remove('go');c.classList.remove('go');void el.offsetWidth;el.classList.add('go');c.classList.add('go');
   $('#fT').textContent=t;$('#fP').textContent=p;$('#fBar').style.width=((fI+1)/FILM.length*100)+'%';
@@ -3203,7 +3210,7 @@ function startShow(){const acc=ans.who;SH=null;if(acc==='none')return finish('su
 function shRound(){
   if(SH.strikes>=3){SH.out='free';shSay('sys',Lt('Reuter erhebt sich. „Das reicht mir nicht für eine Anklage. Fräulein Krämer, Sie können gehen.“'),'fin.free');snd('bell');return shBtns('next')}
   if(SH.round>=SH.ord.length&&!SH.rec){shSay('sys',Lt('Reuter lehnt sich zurück. „Dann schildern Sie mir die Tatnacht. Schritt für Schritt.“'),'fin.recon');return shBtns('recon')}
-  if(SH.round>=SH.ord.length){SH.done=true;SH.out='confess';shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Geständnis'),1);shSay('them',Lt('Er wollte mich in einen goldenen Käfig sperren. Amerika! Ich wollte leben. Mit Paul. Sie hätten dasselbe getan.'),'fin.confess');shSay('sys',Lt('Lotte Krämer wird abgeführt.'),'fin.led');if(chWeak())shSay('sys',Lt('Reuter legt die Anklageschrift beiseite. „Das Geständnis haben wir. Aber Ihre Anklageschrift hätte ich so nicht unterschrieben.“'),'fin.weak');return shBtns('next')}
+  if(SH.round>=SH.ord.length){SH.done=true;SH.out='confess';fVor();shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Geständnis'),1);shSay('them',Lt('Er wollte mich in einen goldenen Käfig sperren. Amerika! Ich wollte leben. Mit Paul. Sie hätten dasselbe getan.'),'fin.confess');shSay('sys',Lt('Lotte Krämer wird abgeführt.'),'fin.led');if(chWeak())shSay('sys',Lt('Reuter legt die Anklageschrift beiseite. „Das Geständnis haben wir. Aber Ihre Anklageschrift hätte ich so nicht unterschrieben.“'),'fin.weak');return shBtns('next')}
   {const ri=SH.ord[SH.round];shSay('them',SHOW[ri].s,'show.'+ri+'.s')}shBtns('round')}
 $('#shGo').onclick=()=>{pickFor='show';pickSheet(Lt('Womit widerlegst du das?'),Lt('Wähle den Beweis, der diese Aussage zu Fall bringt.'),SHOW[SH.ord[SH.round]].s)};
 $('#shPass').onclick=()=>{voEnd('show');shSay('me',Lt('Dazu habe ich keinen Beweis.'));SH.strikes++;SH.round++;shUi();snd('bad');shSay('sys',Lt('Reuter notiert etwas. Dieser Punkt geht an die Beschuldigte.'),'fin.pass');shBtns('wait');voThen(shRound,1400)};

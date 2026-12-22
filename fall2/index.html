@@ -16,6 +16,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/rueckblende/rueckblende.js" defer></script>
 <script src="/lp/kauf.js?v=1"></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 2: Die Sängerin von Islington, London 1910. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1520,7 +1521,13 @@ $('#fx').addEventListener('click',fxNext);
 /* =========== Rückblende =========== */
 const FILM=F2.RB.map((r,i)=>[r.img,[Lt('1. Februar 1910, kurz nach eins'),Lt('2. Februar 1910'),Lt('20. Juli 1910'),Lt('31. Juli 1910')][i],r.x]);
 let fI=0,fH=null,fCb=null,fSeq=0;
-function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');ambSet('film');fNext()}
+/* Die Rückblende als Film (/lp/rueckblende/): gemalte Szenen, die sich bewegen, mit Erzähler, Geräuschen und Musik. Kann ein Gerät sie nicht
+   zeigen oder bricht das Laden ab, geht es an derselben Stelle mit den Gemälden weiter. fVor holt die erste Szene, sobald das Geständnis fällt. */
+const fKann=()=>!!(window.tfFilm&&tfFilm.gibt(2)),fRuhe=v=>{try{window.tfSzene&&tfSzene.still&&tfSzene.still(v)}catch(e){}};
+function fVor(){try{if(fKann())tfFilm.vor(2,LANG)}catch(e){}}
+function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');if(!fKann()){ambSet('film');return fNext()}
+  voStop();fRuhe(true);ambSet('kino',1);tfFilm.spiele(2,{lang:LANG,ton:szTon()}).catch(()=>({r:'fehler',i:0})).then(e=>{fRuhe(false);tfz('Rückblende',LANG+' · '+e.r);
+    if(e.r!=='fehler')return fEnd();ambSet('film');fI=e.i-1;fNext()})}
 function fNext(){clearTimeout(fH);fI++;if(fI>=FILM.length)return fEnd();const [im,t,p]=FILM[fI],el=$('#fImg'),c=$('#fCap');
   el.style.backgroundImage=`url(${IMG(im)})`;el.classList.remove('go');c.classList.remove('go');void el.offsetWidth;el.classList.add('go');c.classList.add('go');
   $('#fT').textContent=t;$('#fP').textContent=p;$('#fBar').style.width=((fI+1)/FILM.length*100)+'%';
@@ -2772,7 +2779,7 @@ function startShow(){const acc=ans.who;SH=null;if(acc==='none')return finish('su
   else{const al=ALIBI[acc]||ALIBIX;voThen(()=>{if(al.s)shSay('them',al.s,'alibi.'+acc+'.s');voThen(()=>{shSay('sys',al.r,al.s?'alibi.'+acc+'.r':'alibix');snd('bad');SH.out=al.out;SH.nk=al.nk||'wrong_x';shBtns('next')},al.s?2000:700)},1300)}}
 function shRound(){
   if(SH.strikes>=3){SH.out='free';shSay('sys',Lt('Die Geschworenen sprechen ihn frei. Dr. Prewitt verbeugt sich höflich und verlässt den Saal.'),'fin.free');snd('bell');return shBtns('next')}
-  if(SH.round>=SH.ord.length){SH.done=true;SH.out='confess';shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Schuldig'),1);shSay('sys',F2.VERDIKT,'verdikt');if(chWeak())shSay('sys',Lt('Briggs legt die Anklageschrift beiseite. „Das Urteil haben wir. Aber Ihre Anklageschrift hätte ich so nicht unterschrieben.“'));return shBtns('next')}
+  if(SH.round>=SH.ord.length){SH.done=true;SH.out='confess';fVor();shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Schuldig'),1);shSay('sys',F2.VERDIKT,'verdikt');if(chWeak())shSay('sys',Lt('Briggs legt die Anklageschrift beiseite. „Das Urteil haben wir. Aber Ihre Anklageschrift hätte ich so nicht unterschrieben.“'));return shBtns('next')}
   {const ri=SH.ord[SH.round];shSay('them',SHOW[ri].s,'show.'+ri+'.s')}shBtns('round')}
 $('#shGo').onclick=()=>{pickFor='show';pickSheet(Lt('Womit widerlegst du das?'),Lt('Wähle den Beweis, der diese Aussage zu Fall bringt.'),SHOW[SH.ord[SH.round]].s)};
 $('#shPass').onclick=()=>{voEnd('show');shSay('me',Lt('Dazu habe ich keinen Beweis.'));SH.strikes++;SH.round++;shUi();snd('bad');shSay('sys',Lt('Der Verteidiger notiert etwas. Dieser Punkt geht an den Angeklagten.'),'fin.pass');shBtns('wait');voThen(shRound,1400)};
