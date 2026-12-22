@@ -46,7 +46,7 @@ SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/c
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
 GROUP_URL = '/g/'
-GRUPPE = (1, 2)   # Fälle mit Gruppenmodus
+GRUPPE = (1, 2, 3)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
