@@ -62,7 +62,7 @@ async function an(x){try{
   if(o.tot){f.ende();return}
   o.f=f;o.cv=cv;o.S=S;o.u={};
   x.img.insertAdjacentElement('afterend',cv);
-  o.mo=new MutationObserver(()=>{if(cv.parentElement.classList.contains('hit')&&!o.hit){o.hit=1;o.f.zucke();setTimeout(()=>o.hit=0,900)}});o.mo.observe(cv.parentElement,{attributes:true,attributeFilter:['class']});
+  o.mo=new MutationObserver(()=>{if(cv.parentElement&&cv.parentElement.classList.contains('hit')&&!o.hit){o.hit=1;o.f.zucke();setTimeout(()=>o.hit=0,900)}});o.mo.observe(cv.parentElement,{attributes:true,attributeFilter:['class']});
   passe(o,1);f.bild(null);cv.offsetWidth;cv.style.opacity=1;if(o.vor){const v=o.vor;o.vor=null;setTimeout(()=>{v.tot=true;if(v.mo)v.mo.disconnect();if(v.cv)v.cv.remove();if(v.f)v.f.ende()},350)}
   if(o.g)glade(o,d);start()}catch(e){const o=O[x.ort];if(o&&o.bild===x.bild&&!o.f)weg(x.ort)}}
 /* Ausschnitt vom Bild übernehmen und nur den sichtbaren Streifen zeichnen */
