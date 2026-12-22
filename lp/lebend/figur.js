@@ -31,8 +31,9 @@ const rausch=(t,s)=>Math.sin(t*.61+s)*.5+Math.sin(t*1.07+s*2.3)*.3+Math.sin(t*1.
 
 export class Figur{
  static async lade(cv,basis,name,opt={}){
+  const gr=bild(`${basis}${name}_grund.webp`).catch(()=>null); /* gleich mitladen, nicht erst nach den anderen */
   const [J,b,t]=await Promise.all([fetch(`${basis}${name}.json`).then(r=>r.json()),bild(`${basis}${name}.webp`),bild(`${basis}${name}_teile.webp`)]);
-  const h=J.gd?await bild(`${basis}${name}_grund.webp`).catch(()=>null):null;
+  const h=J.gd?await gr:null;
   return new Figur(cv,J,b,t,opt,h)}
  constructor(cv,J,b,t,opt,grund){
   this.cv=cv;this.J=J;this.o={kopf:1,...opt};this.t0=performance.now()/1000;this.lebt=true;
