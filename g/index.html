@@ -94,6 +94,7 @@ body.breit .blatt .in{min-height:0;margin:40px auto;border-radius:16px;border:1p
 .pkopf img,.prow img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--line);flex:none;background:#1d121b}
 .prow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#1d121b;border:1px solid var(--line);margin:8px 0;padding:10px 12px}
 .prow img{width:48px;height:48px}
+@media(max-width:340px){.prow{flex-wrap:wrap}.prow>span:not(.z){flex:1 1 calc(100% - 62px);min-width:0}.prow .z{order:3;margin-left:60px}}
 .prow .n{font-weight:600}.prow .r{color:var(--mute);font-size:13px;font-weight:400}
 .prow .z{margin-left:auto;font-size:12px;color:var(--paper);background:#3a1a1c;border-radius:10px;padding:3px 8px;flex:none}
 .sprech{margin:10px 0;max-width:88%;padding:10px 12px;border-radius:14px;font-size:15px;white-space:pre-line;overflow-wrap:normal}
@@ -133,6 +134,14 @@ details.frueher{margin:10px 0}details.frueher summary{cursor:pointer;color:var(-
 .morse b{color:var(--paper);display:inline-block;width:20px}
 .zeichen{font:700 19px/1.7 "Special Elite",monospace;letter-spacing:2px;background:var(--paper);color:#2a1d14;border-radius:6px;padding:12px 14px;margin:10px 0}
 .teile{list-style:none;display:grid;gap:6px;margin:10px 0}.teile li{background:#1d121b;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px}
+.rzv{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0;background:#1d121b}.rzv b{font-weight:600;font-size:15px;color:var(--mute)}.rzv svg{display:block;width:100%;max-width:200px;height:auto}
+.rzsvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.rzsvg button{background:#1d121b;border:1px solid var(--line);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.rzsvg svg{display:block;width:100%;height:auto}.rzsvg span{font-family:"Special Elite",monospace;font-size:16px;color:#e6b34a}
+.rzopt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0 10px}.rzopt button{background:#1d121b;border:1px solid var(--line);min-height:48px;font-size:15px;font-weight:500;padding:8px 10px}.rzopt button.an{border-color:#e6b34a;background:rgba(230,179,74,.18)}.rzopt button.weg{opacity:.5}
+.worte{display:grid;gap:8px;margin:6px 0 14px}.worte button{background:#160d15;border:1px solid var(--line);font-size:15px;font-weight:500;padding:11px 12px;text-align:left}.worte button.an{border-color:#e6b34a;background:rgba(230,179,74,.18)}
+.rzbel{margin:14px 0;border-left:2px solid var(--line);padding-left:12px;font-size:15px}.rzbel p{margin:6px 0}
+.tyb{background:var(--paper);color:#2a1d14;border-radius:6px;padding:14px 14px 16px;margin:12px 0}.tyb small{display:block;font:500 13px Inter;color:#6b5848}.tyb p{margin:6px 0 0;font:19px/2.1 "Special Elite",monospace;word-spacing:.12em}
+.tyw{display:inline-block;white-space:nowrap}.ty{display:inline-block;position:relative;cursor:pointer;min-width:.62em;padding:0 1px;line-height:1.05;text-align:center;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.ty.up{top:-.2em}.ty.dn{top:.14em}.ty.nk{clip-path:polygon(0 0,46% 0,57% 27%,68% 0,100% 0,100% 100%,0 100%)}.ty.bd{font-weight:700;text-shadow:.5px 0 currentColor}.ty.ft{opacity:.42}.ty.sel{background:rgba(233,185,73,.45);box-shadow:0 0 0 1px #9a7420}.tyz{font:18px "Special Elite",monospace;color:#e6b34a;letter-spacing:3px}
 .falsch{color:#ff9d8f;font-weight:600;margin:10px 0}
 .tatort{position:relative;border-radius:12px;overflow:hidden;margin:8px 0}
 .tatort img{width:100%;display:block}
@@ -516,7 +525,7 @@ Object.assign(T.de, {
   ergebnisT:'Das Ergebnis', zeitungK:'Silberberger Anzeiger · Mai 1907', stat:(e)=>`Indizien ${e.gefunden} von ${e.von} · Erkenntnisse ${e.ded} von ${e.dedVon} · Lügen entlarvt ${e.lies} von ${e.liesVon}`, eureAnkl:'Eure Anklageschrift', neuGruppe:'Neue Gruppe eröffnen', nachspielS:'Wegen der Nachspielzeit höchstens drei Sterne.',
   welcherFall:'Welchen Fall ermittelt ihr?', rundeN:(a,b)=>'Runde '+a+' von '+b, frueher:'Frühere Nachrichten', entscheiden:'Entscheidung', entschLeitung:'Das entscheidet die Leitung.', wahlOffen:'Eine Entscheidung steht noch aus.', nurProtokoll:'nur Protokoll', neuOrt:'Neuer Ort',
   mehrheit2:n=>'Die Mehrheit entscheidet. Bei Gleichstand zählt der Zettel aus der Mappe „'+n+'“.', einreichenWer2:n=>'Die Leitung oder die Mappe „'+n+'“ reicht die Anklage ein.', showWer2:n=>'Alle schlagen vor, die Leitung oder die Mappe „'+n+'“ legt vor.', besprWer2:n=>'Die Leitung oder die Mappe „'+n+'“ beendet die Besprechung.', anklAbN:n=>'Eine Anklage gegen eine Person ist erst ab Akt '+['','I','II','III'][n]+' möglich.',
-  mitlesen:'Zum Mitlesen', raetselH:'Ein Fehlversuch kostet keinen Schritt.', loesen:'Antwort prüfen', morseHoer:'Morsezeichen anhören', nahDran:'Nah dran', inDenSaal:'Weiter', gwS:'Er war vorgewarnt: höchstens vier Sterne.',
+  mitlesen:'Zum Mitlesen', gewaehlt:'Gewählt', raetselH:'Ein Fehlversuch kostet keinen Schritt.', loesen:'Antwort prüfen', morseHoer:'Morsezeichen anhören', nahDran:'Nah dran', inDenSaal:'Weiter', gwS:'Er war vorgewarnt: höchstens vier Sterne.',
   fehler2:{ raetsel_falsch:'Das stimmt noch nicht.', raetsel_fehlt:'Dafür müsst ihr erst das Rätsel an diesem Stück lösen.', nicht_da:'Diese Person ist nicht mehr zu erreichen.', vergleich_fehlt:'Dafür fehlt dir noch ein Stück zum Vergleichen.' },
   tonAn:'Ton an', tonAus:'Ton aus', lade:'Die Akte wird geholt …', schliessen:'Schließen', weiterlesen:'Weiter',
   ereignisJa:'1 Schritt',
@@ -551,7 +560,7 @@ Object.assign(T.en, {
   ergebnisT:'The result', zeitungK:'Silberberg Gazette · May 1907', stat:(e)=>`Evidence ${e.gefunden} of ${e.von} · deductions ${e.ded} of ${e.dedVon} · lies exposed ${e.lies} of ${e.liesVon}`, eureAnkl:'Your bill of indictment', neuGruppe:'Open a new group', nachspielS:'Three stars at most because of extra time.',
   welcherFall:'Which case are you investigating?', rundeN:(a,b)=>'Round '+a+' of '+b, frueher:'Earlier messages', entscheiden:'Decision', entschLeitung:'The host decides this.', wahlOffen:'One decision is still open.', nurProtokoll:'record only', neuOrt:'New place',
   mehrheit2:n=>'The majority decides. In a tie the sheet from the “'+n+'” file counts.', einreichenWer2:n=>'The host or the “'+n+'” file files the charge.', showWer2:n=>'Everyone suggests, the host or the “'+n+'” file presents.', besprWer2:n=>'The host or the “'+n+'” file ends the briefing.', anklAbN:n=>'You can only charge a person from Act '+['','I','II','III'][n]+' onwards.',
-  mitlesen:'Read along', raetselH:'A wrong try does not cost a step.', loesen:'Check the answer', morseHoer:'Listen to the Morse code', nahDran:'Close', inDenSaal:'Continue', gwS:'He was forewarned: four stars at most.',
+  mitlesen:'Read along', gewaehlt:'Selected', raetselH:'A wrong try does not cost a step.', loesen:'Check the answer', morseHoer:'Listen to the Morse code', nahDran:'Close', inDenSaal:'Continue', gwS:'He was forewarned: four stars at most.',
   fehler2:{ raetsel_falsch:'That is not right yet.', raetsel_fehlt:'You need to solve the puzzle on this piece first.', nicht_da:'This person can no longer be reached.', vergleich_fehlt:'You still need something to compare it with.' },
   tonAn:'Sound on', tonAus:'Sound off', lade:'Fetching the file …', schliessen:'Close', weiterlesen:'Continue',
   ereignisJa:'1 step',
@@ -650,7 +659,8 @@ function zeichnen() {
   wachBleiben();
   const alt = document.getElementById('pin');
   const merk = alt ? { v: alt.value, f: document.activeElement === alt, a: alt.selectionStart, e: alt.selectionEnd } : null;
-  const wahlen = {}; app.querySelectorAll('select[id]').forEach(s => wahlen[s.id] = s.value);
+  // Was in der Anklage schon gewählt ist, bleibt auch beim Wechsel zur Tafel stehen
+  const nrA = S.code + ':' + ((S.g && S.g.ank && S.g.ank.nr) || 0); if (wahlen.nr !== nrA) wahlen = { nr: nrA }; app.querySelectorAll('select[id]').forEach(s => { wahlen[s.id] = s.value; });
   const breit = window.innerWidth >= 900;
   document.body.classList.toggle('breit', breit);
   const haupt = S.runde === 'anklage' ? anklageSeite(i) : S.runde === 'show' ? showSeite(i) : S.runde === 'ende' ? endeSeite(i) : mappenSeite(i);
@@ -665,11 +675,14 @@ function zeichnen() {
   const neu = document.getElementById('pin');
   if (neu && merk && !geheftet) { neu.value = merk.v; if (merk.f) { neu.focus(); try { neu.setSelectionRange(merk.a, merk.e); } catch {} } }
   geheftet = false;
-  for (const k in wahlen) { const s = document.getElementById(k); if (s && [...s.options].some(o => o.value === wahlen[k])) s.value = wahlen[k]; }
+  for (const k in wahlen) { const s = document.getElementById(k); if (s && s.options && [...s.options].some(o => o.value === wahlen[k])) s.value = wahlen[k]; }
+  app.querySelectorAll('.worte').forEach(x => { const s = document.getElementById('a_' + x.dataset.k); s.onchange = () => wortAn(x.dataset.k); wortAn(x.dataset.k); });
   binden(app);
   zeichneBlatt();
 }
 
+let wahlen = {};
+function wortAn(k) { const v = document.getElementById('a_' + k).value; document.querySelectorAll(`.worte [data-k="${k}"]`).forEach(b => { b.classList.toggle('an', b.dataset.w === v); b.setAttribute('aria-pressed', b.dataset.w === v); }); }
 const wartetAuf = () => Array.isArray(S.erwartet) ? S.erwartet : S.spieler.filter(p => p.online).map(p => p.pid);
 function leitet(i) { return S.gastgeber === pid || !!(ICH && ICH.mappen.kommissar); }
 
@@ -848,10 +861,10 @@ function evBlatt(e) {
   if (E.img) h += `<img class="evbild" src="${bild(E.img)}" alt="">`;
   const zu = verdecktVon(e);   // verschlüsselte Wörter: erst nach dem Entziffern im Klartext und zum Anhören
   h += `<div class="evtext">${esc(zu ? zu(E.txt) : E.txt)}</div><p>${zu ? '' : hoer('ev.' + e)}</p>`;
-  if (E.hoer && (E.hoer.txt || E.hoer.datei)) h += `${E.hoer.datei ? `<button data-a="hoerindiz" data-d="${esc(E.hoer.datei)}">▶ ${esc(String(E.hoer.l || '').replace(/^▶\s*/, ''))}</button>` : ''}${E.hoer.txt ? `<details class="frueher" ${klapp('hoer_' + e)}><summary>${t.mitlesen}</summary><div class="evtext">${esc(E.hoer.txt)}</div></details>` : ''}`;
+  h += hoerTeil(e);
   h += `<p class="mut">${t.quelle}: ${esc(F.SRC[e] || '')}${bes ? ' · ' + t.gefundenVon + ': ' + [...new Set([rollenName(bes, 'm'), rollenName(bes, 'w')])].join(' / ') : ''}</p>`;
   const RZ = v2() && E.pz && F.RAETSEL[E.pz], exT = E.exa || (RZ && RZ.richtig) || '';
-  if (ICH.exDa.includes(e) && exT) h += `<div class="sprech sys" style="text-align:left"><b>${esc(E.exl)}</b>${hoer('ev.' + e + '.ex.a')}<br>${esc(exT)}</div>`;
+  if ((ICH.exDa.includes(e) || (E.pz && (S.g.pz || []).includes(E.pz))) && exT) h += `<div class="sprech sys" style="text-align:left"><b>${esc(E.exl)}</b>${hoer('ev.' + e + '.ex.a')}<br>${esc(exT)}</div>`;
   h += '<div style="height:10px"></div>';
   if (!schluss()) {
     if (mein && !haengt(e)) h += `<button class="pri" data-a="anheften" data-e="${e}">📌 ${t.anTafel}</button><div style="height:8px"></div>`;
@@ -871,15 +884,37 @@ function verdecktVon(e) {
 function raetselBlatt(e) {
   const E = F.EV[e], R = F.RAETSEL[E.pz], kann = kannSchritt();
   let h = `<div class="tw">${esc(E.t)}</div><h2 style="margin-top:4px">${esc(R.t)}</h2><p style="margin:8px 0">${esc(R.aufgabe)}</p>`;
+  if (R.bild) h = `<img class="evbild" src="${bild(R.bild)}" alt="">` + h;
+  if (R.vorlage) h += `<div class="rzv"><b>${esc(R.vorlage.l)}</b>${R.vorlage.svg}</div>`;
+  if (R.hoer) h += hoerTeil(R.hoer);
   if (Array.isArray(R.zeigt)) h += `<ul class="teile">${R.zeigt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   else if (R.zeigt) h += `<div class="zeichen">${esc(R.zeigt)}</div>${R.tafel ? `<button class="ghost klein" data-a="morsehoer" data-z="${esc(R.zeigt)}">▶ ${t.morseHoer}</button>` : ''}`;
   if (R.tafel) h += `<div class="morse">${Object.entries(R.tafel).map(([c, m]) => `<span><b>${c}</b>${esc(m)}</span>`).join('')}</div>`;
   if (R.frage) h += `<p style="font-weight:600;margin:12px 0 4px">${esc(R.frage)}</p>`;
-  if (blatt.falsch) h += `<p class="falsch" role="status">${esc(R.falsch || t.fehler2.raetsel_falsch)}</p>`;
-  h += `<p class="mut" style="margin:6px 0">${kann ? t.raetselH : warum()}</p>`;
+  const meldung = blatt.falsch ? `<p class="falsch" role="status">${esc(R.falsch || t.fehler2.raetsel_falsch)}</p>` : '', hin = `<p class="mut" style="margin:6px 0">${kann ? t.raetselH : warum()}</p>`;
+  const z = blatt.z || [], ab = voll => `${meldung}${hin}<button class="pri" data-a="rzfertig" data-e="${e}" ${kann && voll ? '' : 'disabled'}>${t.loesen} · ${t.ereignisJa}</button>`;
+  // Zuordnen: zu jeder Zeile gehört eine der Antworten
+  if (R.art === 'zuordnen') {
+    h += R.teile.map((T1, j) => `<div class="unter">${esc(T1.t)}</div><div class="rzopt" role="group" aria-label="${esc(T1.t)}">${R.optionen.map((o, k) => `<button data-a="rzteil" data-j="${j}" data-k="${k}" aria-pressed="${z[j] === k}" class="${z[j] === k ? 'an' : ''}${R.einmal && z[j] !== k && z.includes(k) ? ' weg' : ''}">${esc(o)}</button>`).join('')}</div>`).join('');
+    if (R.belege) h += `<div class="rzbel"><p class="mut">${esc(R.belegeT || '')}</p>${R.belege.map(([n, x]) => `<p><b>${esc(n)}:</b> ${esc(x)}</p>`).join('')}</div>`;
+    return h + ab(R.teile.every((x, j) => z[j] != null));
+  }
+  // Antippen: in zwei getippten Proben die Buchstaben finden, die beide gleich verformt sind
+  if (R.art === 'antippen') {
+    h += [R.vergleich, e].map((k, n) => `<div class="tyb"><small>${esc(F.EV[k].t)}</small><p>${R.proben[k].split(' ').map(w => `<span class="tyw">${[...w].map(c => `<span class="ty ${(R.verformt || {})[c] || (R.eigen || [])[n] && R.eigen[n][c] || ''}${z.includes(c) ? ' sel' : ''}" data-a="rztipp" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>`).join('');
+    h += `<p class="mut">${t.gewaehlt}: <b class="tyz">${z.length ? z.map(esc).join('  ') : '–'}</b></p>`;
+    return h + ab(z.length === R.anzahl);
+  }
+  h += meldung + hin;
   if (R.art === 'eingabe') h += R.felder.map((f, k) => `<label class="mut" for="rz${k}">${esc(f)}</label><input id="rz${k}" maxlength="24" autocomplete="off" autocapitalize="characters" style="margin:4px 0 12px">`).join('') + `<button class="pri" data-a="rzab" data-e="${e}" ${kann ? '' : 'disabled'}>${t.loesen} · ${t.ereignisJa}</button>`;
+  else if (R.optSvg) h += `<div class="rzsvg">${R.optSvg.map((o, k) => `<button data-a="rzwahl" data-e="${e}" data-k="${k}" aria-label="${esc(R.t)} ${'ABCDEFGH'[k]}" ${kann ? '' : 'disabled'}>${o}<span>${'ABCDEFGH'[k]}</span></button>`).join('')}</div>`;
   else h += (R.optionen || []).map((o, k) => `<button class="opt" data-a="rzwahl" data-e="${e}" data-k="${k}" ${kann ? '' : 'disabled'}>${esc(o)}</button>`).join('');
   return h;
+}
+// Aufnahme eines Hörindizes mit Text zum Mitlesen
+function hoerTeil(e) {
+  const H = F.EV[e] && F.EV[e].hoer; if (!H || !(H.txt || H.datei)) return '';
+  return `${H.datei ? `<button data-a="hoerindiz" data-d="${esc(H.datei)}">▶ ${esc(String(H.l || '').replace(/^▶\s*/, ''))}</button>` : ''}${H.txt ? `<details class="frueher" ${klapp('hoer_' + e)}><summary>${t.mitlesen}</summary><div class="evtext">${esc(H.txt)}</div></details>` : ''}`;
 }
 // Vorspann vor dem Finale: Blatt für Blatt, auf jedem Gerät einmal
 function vorBlatt(n) {
@@ -959,6 +994,8 @@ const wortL = (k, id) => v2() ? (id === 'none' ? F.FIN.ohneWahl || '' : (F.WORDS
 const satz = z => v2() ? (z.who === 'none' ? F.FIN.ohne : F.FIN.anklage.replace(/\{(\w+)\}/g, (_, k) => wortL(k, z[k]))) : z.who === 'none' ? t.satzKein : t.satz(wortL('who', z.who), wortL('how', z.how), wortL('why', z.why), wortL('help', z.help));
 function anklageSeite(i) {
   const a = S.g.ank, n = new Set([...wartetAuf(), ...a.abgegeben]).size;
+  // Lange Antworten passen nicht in ein Auswahlfeld (es schneidet mitten im Wort ab): dann als Knöpfe untereinander
+  const lange = k => k !== 'who' && ((S.g.worte || {})[k] || []).some(w => wortL(k, w).length > 24);
   let h = `<h2>${t.anklT}</h2>`;
   if (!a.offen) {
     const z = ICH.zettel, aendern = document.body.dataset.aendern === String(a.nr);
@@ -969,7 +1006,7 @@ function anklageSeite(i) {
       const pers = S.g.bekannt;
       if (v2()) {
         const darf = S.akt >= (S.g.ankAkt || 3);
-        h += `<p class="mut">${t.anklH}</p><div class="card">` + F.GAPS.map(k => `<div class="tw"><label for="a_${k}">${esc(F.GAPQ[k])}</label></div><select id="a_${k}"><option value="">…</option>${k === 'who' && !darf ? '' : ((S.g.worte || {})[k] || []).map(w => op(w, wortL(k, w))).join('')}${k === 'who' && S.g.ohne ? op('none', wortL('who', 'none')) : ''}</select>${k === 'who' && !darf ? `<p class="mut" style="margin:6px 0 10px">${t.anklAbN(S.g.ankAkt || 3)}</p>` : ''}${k === 'who' && darf && !S.g.leit3 && F.G.anklOffen ? `<p class="mut" style="margin:6px 0 10px">${esc(F.G.anklOffen)}</p>` : ''}`).join('') + `<button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
+        h += `<p class="mut">${t.anklH}</p><div class="card">` + F.GAPS.map(k => `<div class="tw"><label for="a_${k}">${esc(F.GAPQ[k])}</label></div>${lange(k) ? `<div class="worte" data-k="${k}" role="group" aria-label="${esc(F.GAPQ[k])}">${S.g.worte[k].map(w => `<button data-a="wort" data-k="${k}" data-w="${w}">${esc(wortL(k, w))}</button>`).join('')}</div>` : ''}<select id="a_${k}"${lange(k) ? ' hidden' : ''}><option value="">…</option>${k === 'who' && !darf ? '' : ((S.g.worte || {})[k] || []).map(w => op(w, wortL(k, w))).join('')}${k === 'who' && S.g.ohne ? op('none', wortL('who', 'none')) : ''}</select>${k === 'who' && !darf ? `<p class="mut" style="margin:6px 0 10px">${t.anklAbN(S.g.ankAkt || 3)}</p>` : ''}${k === 'who' && darf && !S.g.leit3 && F.G.anklOffen ? `<p class="mut" style="margin:6px 0 10px">${esc(F.G.anklOffen)}</p>` : ''}`).join('') + `<button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
       } else h += `<p class="mut">${t.anklH}</p><div class="card">
         <div class="tw">${esc(F.GAPQ.who)}</div><select id="a_who"><option value="">…</option>${S.akt >= 3 ? pers.map(p => op(p, F.P[p].n)).join('') : ''}${op('none', t.niemand)}</select>${S.akt >= 3 ? '' : `<p class="mut" style="margin:6px 0 10px">${t.anklAb3}</p>`}
         <div class="tw">${esc(F.GAPQ.how)}</div><select id="a_how"><option value="">…</option>${S.g.worte.how.map(w => op(w, F.WORDS.how[w])).join('')}</select>
@@ -1050,9 +1087,11 @@ function endeSeite2(i) {
   if (sh.alibi) {
     const A = F.ALIBI[e.acc];
     h += A ? `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc((F.P[e.acc] || {}).n || '')}</b></div></div><div class="sprech sie">${esc(A.s)}${hoer('alibi.' + e.acc + '.s')}</div><div class="sprech sys">${esc(A.r)}${hoer('alibi.' + e.acc + '.r')}</div>` : `<div class="sprech sys">${esc(F.ALIBIX)}${hoer('alibix')}</div>`;
+  } else if (sh.einer) {
+    h += `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc((F.P[e.acc] || {}).n || '')}</b></div></div>${F.FIN.einer ? `<div class="sprech sys">${esc(F.FIN.einer.replace('{who}', (F.P[e.acc] || {}).n || ''))}${hoer('only.' + e.acc)}</div>` : ''}${F.FIN.onlyb ? `<div class="sprech sys">${esc(F.FIN.onlyb)}${hoer('only.b')}</div>` : ''}`;
   } else if (sh.verlauf) {
     h += showZeilen(sh).h;
-    if (sieg) h += `<div class="sprech sys" style="text-align:left">${esc(F.FIN.verdikt)}${hoer('fin.verdikt')}</div><div style="text-align:center"><span class="stempel">${esc(F.FIN.stempel || '')}</span></div>${e.satz && F.FIN[e.satz] ? `<div class="sprech sys">${esc(F.FIN[e.satz])}</div>` : ''}${e.weak && F.FIN.weak ? `<div class="sprech sys">${esc(F.FIN.weak)}</div>` : ''}`;
+    if (sieg) h += `<div class="sprech sys" style="text-align:left">${esc(F.FIN.verdikt)}${hoer('fin.verdikt')}</div><div style="text-align:center"><span class="stempel">${esc(F.FIN.stempel || '')}</span></div>${e.satz && F.FIN[e.satz] ? `<div class="sprech sys">${esc(F.FIN[e.satz])}${hoer('fin.' + e.satz)}</div>` : ''}${e.weak && F.FIN.weak && e.satz !== 'weak' ? `<div class="sprech sys">${esc(F.FIN.weak)}${hoer('fin.weak')}</div>` : ''}`;
     else h += `<div class="sprech sys">${esc(F.FIN.frei)}${hoer('fin.frei')}</div>`;
   }
   const N = F.NEWS[e.nk] || F.NEWS[e.out] || F.NEWS.wrong_x;
@@ -1160,6 +1199,9 @@ function binden(root) {
     else if (a === 'raetsel') oeffne({ typ:'raetsel', e:d.e, zurueck:{ typ:'ev', e:d.e } });
     else if (a === 'rzwahl') senden({ t:'untersuchen', e:d.e, antwort:+d.k });
     else if (a === 'rzab') { const w = [...root.querySelectorAll('input[id^="rz"]')].map(x => x.value.trim()); if (w.some(x => !x)) return toast(t.fehler.leer); senden({ t:'untersuchen', e:d.e, antwort:w }); }
+    else if (a === 'rzteil') { const z = (blatt.z || []).slice(), k = +d.k, R1 = F.RAETSEL[F.EV[blatt.e].pz]; if (R1.einmal) z.forEach((v, n) => { if (v === k) z[n] = undefined; }); z[+d.j] = k; blatt.z = z; blatt.falsch = false; zeichneBlatt(); }
+    else if (a === 'rztipp') { const z = blatt.z || [], R1 = F.RAETSEL[F.EV[blatt.e].pz]; blatt.z = z.includes(d.c) ? z.filter(x => x !== d.c) : z.length < R1.anzahl ? z.concat(d.c) : z.slice(1).concat(d.c); blatt.falsch = false; zeichneBlatt(); }
+    else if (a === 'rzfertig') senden({ t:'untersuchen', e:d.e, antwort:blatt.z });
     else if (a === 'morsehoer') morseSpiel(d.z);
     else if (a === 'hoerindiz') hoerSpiel(d.d);
     else if (a === 'vorweiter') { if (blatt.n + 1 < F.VOR.length) { const n = blatt.n + 1; oeffne({ typ:'vor', n }); if (leitetStand(S)) vorTon(n); } else vorEnde(); }
@@ -1171,6 +1213,7 @@ function binden(root) {
     else if (a === 'leit') { if (S.frei) senden({ t:'leit' }); else { geklaert = false; mitKauf(t.kaufT, t.kaufX, leitStellen); } }
     else if (a === 'anklstart') { const jetzt = S.akt >= (S.g.ankAkt || 3); if (confirm(((S.g.wahlAlle || []).length && jetzt ? t.wahlOffen + ' ' : '') + (jetzt ? t.anklFrage : g1('ohneFrage') || t.suizidFrage))) senden({ t:'anklage_start' }); }
     else if (a === 'anklab') senden({ t:'anklage_ab' });
+    else if (a === 'wort') { document.getElementById('a_' + d.k).value = d.w; wortAn(d.k); }
     else if (a === 'anklabgeben') {
       const v = k => (document.getElementById('a_' + k) || {}).value || '';
       const z = Object.fromEntries(luecken().map(k => [k, v(k)]));
