@@ -227,8 +227,8 @@ html.big .goon b{font-size:20px}html.big .goon .p{font-size:15px}.logo b{color:v
 .rv.go .r{opacity:1;transform:none}
 .rv.was .f,.rv.was .r{transition:none}
 /* toast */
-.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140px);z-index:60;background:var(--gold);color:#1d130a;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px #0009;transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:90vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}.toast.r{background:var(--red);color:#fff}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140px);z-index:60;background:var(--gold);color:#1d130a;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px #0009;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-sizing:border-box;width:max-content;max-width:min(92vw,460px);line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none}
+.toast.on{transform:translate(-50%,0);pointer-events:auto}.toast.r{background:var(--red);color:#fff}
 /* solve */
 .q{margin-bottom:20px}.q h3{font-size:19px;margin-bottom:10px}
 .opts{display:grid;gap:8px}
@@ -1654,7 +1654,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.46';
+const TFVER='8.47';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -1688,7 +1688,7 @@ function audioOn(){if(AC||!S.snd)return;try{AC=new (window.AudioContext||window.
   [55,82.6,110.4].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;g.gain.value=i?.5:.8;o.connect(g);g.connect(DG);o.start()});
   setInterval(()=>{if(AC&&S.snd&&!document.hidden&&(ambMode==='case'||ambMode==='show')&&tonG('a')>.001&&!szGrund()){try{AMUL=tonG('a');aNoise(.02,ambMode==='show'?.022:.012,0,'bandpass',tk?2500:2050,9)}catch(e){}AMUL=tonG('f');tk=!tk}},1000);
   ambSet(ambMode)}catch(e){AC=null}}
-function ambSet(m,fast){ambMode=m;if(!AC||!WG)return;const t=AC.currentTime,g=szGrund()?0:tonG('a'),w={title:.05,case:.014,show:.01,film:.03}[m]||0,d={show:.03,film:.018,title:.008}[m]||0;
+function ambSet(m,fast){ambMode=m;if(!AC||!WG)return;const t=AC.currentTime,g=szGrund()?0:tonG('a'),w={show:.01,film:.03}[m]||0,d={show:.03,film:.018,title:.008}[m]||0;
   WG.gain.setTargetAtTime(w*g,t,fast?.12:1.2);DG.gain.setTargetAtTime(d*g,t,fast?.12:1.5)}
 function aTone(f,d,w,v,at,f2,rv){v=Math.max(v*AMUL,.0002);const t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=w||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);if(rv)g.connect(RV);o.start(t);o.stop(t+d+.05)}
@@ -1917,7 +1917,7 @@ function fxNext(){clearTimeout(fxH);voEnd('fx');const it=FXQ.shift(),el=$('#fx')
   fxBusy=true;const [type,d]=it;let ms=1500;el.className='fx on t-'+type;
   const th=k=>{const v=EV[k];return v&&v.img?`<img src="${IMG(v.img)}" alt="">`:`<span>${esc(v?v.t:'')}</span>`};
   if(type==='ev'){el.innerHTML=Lh`<div class="fxc">${d.img?`<img src="${IMG(d.img)}" alt="">`:`<div class="doc">${esc(d.t)}</div>`}<small>Neues Indiz · +10</small><b>${esc(d.t)}</b></div>`;snd('ev')}
-  if(type==='ded'){ms=5200;el.innerHTML=Lh`<div class="fxd"><div class="pair"><div class="c a">${th(d.a)}</div><i class="thr"></i><div class="c b">${th(d.c)}</div></div><div class="rs"><small>Erkenntnis · +25</small><h3>${esc(d.d.t)}</h3><p>${esc(d.d.x)}</p>${d.pz?Lt('<em class="fxz">+30 Minuten gewonnen</em>'):''}${d.tip?Lt('<em class="fxz tip">Tipp: Spann diese Schnur auch an der Pinnwand. Dort bringt dir jede richtige Schnur 30 Minuten zurück.</em>'):''}</div><div class="tap">Tippen zum Fortfahren</div></div>`;snd('ded');{const t=dedVo(d.d);if(t)ms=Math.max(ms,t*1000+900)}}
+  if(type==='ded'){ms=5200;el.innerHTML=Lh`<div class="fxd"><div class="pair"><div class="c a">${th(d.a)}</div><i class="thr"></i><div class="c b">${th(d.c)}</div></div><div class="rs"><small>Erkenntnis · +25</small><h3>${esc(d.d.t)}</h3><p>${esc(d.d.x)}</p>${d.pz?Lt('<em class="fxz">+30 Minuten gewonnen</em>'):''}${d.tip?Lt('<em class="fxz tip">Tipp: Spann diese Schnur auch an der Pinnwand. Dort bringt dir jede richtige Schnur 30 Minuten zurück.</em>'):''}</div><div class="tap">Tippen zum Fortfahren</div></div>`;snd('ded');{const t=dedVo(d.d);ms=t?Math.max(ms,t*1000+900+(d.tip?5000:0)):lesZeit(el.querySelector('.rs').textContent,ms)}}
   if(type==='medal'){ms=2600;el.innerHTML=Lh`<div class="fxm">${mdIcon(d,1)}<div><small>Auszeichnung</small><b>${esc(d.t)}</b></div></div>`;snd('medal')}
   if(type==='rank'){ms=4200;el.innerHTML=Lh`<div class="fxr"><small>Beförderung</small>${mdIcon({i:'krone'},1,'big')}<h3>${esc(d)}</h3><p>Dein Ansehen in Silberberg wächst.</p><div class="tap">Tippen zum Fortfahren</div></div>`;snd('rank')}
   fxH=setTimeout(fxNext,ms)}
@@ -1943,7 +1943,7 @@ function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');if(!fKann()){ambSe
 function fNext(){clearTimeout(fH);fI++;if(fI>=FILM.length)return fEnd();const [im,t,p]=FILM[fI],el=$('#fImg'),c=$('#fCap');
   el.style.backgroundImage=`url(${IMG(im)})`;el.classList.remove('go');c.classList.remove('go');void el.offsetWidth;el.classList.add('go');c.classList.add('go');
   $('#fT').textContent=t;$('#fP').textContent=p;$('#fBar').style.width=((fI+1)/FILM.length*100)+'%';
-  snd(fI===FILM.length-1?'stamp':'whoosh');if(fI===2)setTimeout(()=>snd('beat'),900);if(fI===4)snd('toll');const my=++fSeq;if(voSay('film.'+fI,{ctx:'film'}))voThen(()=>{if(my===fSeq&&$('#film').classList.contains('on'))fNext()},5600,900);else fH=setTimeout(fNext,5600)}
+  snd(fI===FILM.length-1?'stamp':'whoosh');if(fI===2)setTimeout(()=>snd('beat'),900);if(fI===4)snd('toll');const my=++fSeq;if(voSay('film.'+fI,{ctx:'film'}))voThen(()=>{if(my===fSeq&&$('#film').classList.contains('on'))fNext()},5600,900);else fH=setTimeout(fNext,lesZeit(t+p,5600))}
 function fEnd(){clearTimeout(fH);fSeq++;voEnd('film');$('#film').classList.remove('on');ambSet('case');const cb=fCb;fCb=null;if(cb)cb()}
 $('#film').addEventListener('click',e=>{if(e.target.id==='fSkip')fEnd();else fNext()});
 
@@ -1958,13 +1958,24 @@ const EVENTS=[
 let evWait=false,evVo=false,aktW=0,aktP=false;
 /* Nichts bricht eine Antwort ab (22.12.2026): Aktende, Kaufschranke und Nachspielzeit warten hier, bis das letzte Wort gesprochen oder (ohne Stimme) gelesen ist,
    kein Blatt offen liegt und keine Fundkarte und keine Szene läuft. Wer das Verhör selbst verlässt, kommt sofort weiter. Solange aktW zählt, warten auch neue Meldungen. */
+/* Lesezeit (22.12.2026): 1,5 Sekunden zum Hinsehen und 55 ms je Zeichen. Ohne Stimme bleibt alles so lange stehen, was von selbst verschwindet oder verdeckt wird. */
+function lesZeit(t,min){return Math.max(min||0,1500+55*String(t||'').length)}
+/* Gelesen wird nur, was man sieht: Solange eine Karte, ein Blatt oder eine Szene davor liegt, läuft die Lesezeit nicht weiter. */
+let lesD=null,lesZ=0,lesN=0,lesH=0;
+function lesDeckt(){return fxBusy||szLauf()||['#sheet','#show','#film','#chap','#tonSh'].some(q=>$(q).classList.contains('on'))}
+function lesNeu(d){lesD=d;lesZ=lesN=0;let v=Date.now();clearInterval(lesH);lesH=setInterval(()=>{const t=Date.now();if(!lesDeckt())lesZ+=t-v;v=t;if(lesZ>3e4||!d.isConnected)clearInterval(lesH)},200);return d}
+/* Die letzte Antwort (oder der erste Satz beim Eintreten) ist noch unterwegs, wird gerade live gesprochen oder ist ohne Aufnahme noch nicht gelesen. */
+function ungelesen(){if(!$('#chat').classList.contains('on'))return false;if(chatPend||tfBusy||$('#msgs .typing')||szLive&&!szLive.paused&&!szLive.ended)return true;
+  return!!lesD&&lesD.isConnected&&!(S.snd&&S.vo!==false&&VK[lesD.dataset.vk])&&lesZ<Math.min(26000,lesZeit(lesD.textContent))}
+/* Zwei Hinweise kurz hintereinander: Der zweite wartet, bis der erste weg ist. */
+function nachHinweis(fn,ms){setTimeout(function los(){if($('#toast').classList.contains('on'))return void setTimeout(los,500);fn()},ms)}
 function evHalt(){return szLauf()||aktW>0||gateBusy}
 function evNach(){if(evWait&&!aktW){evWait=false;setTimeout(tryEvent,900)}}
-function inRuhe(fn){aktW++;const on=q=>$(q).classList.contains('on');let ruhe=0,zahl=-1,neu=Date.now(),fort=neu,lesen=0,sprach=0,stelle=-1;
-  const go=()=>{const t=Date.now(),chat=on('#chat');
+function inRuhe(fn){aktW++;const on=q=>$(q).classList.contains('on');let ruhe=0,zahl=-1,neu=Date.now(),vor=neu,fort=neu,lesen=0,sprach=0,stelle=-1;
+  const go=()=>{const t=Date.now(),seit=t-vor,chat=on('#chat');vor=t;   // seit: so lange lag gerade etwas davor, das zählt nicht als gelesen
     let still=on('#case')&&!fxBusy&&!szLauf()&&!gateBusy&&!['#sheet','#show','#film','#chap','#tonSh'].some(on);
     if(chat){const m=$('#msgs').querySelectorAll('.m.them');
-      if(m.length!==zahl){zahl=m.length;neu=t;sprach=0;lesen=zahl?Math.min(18000,1500+55*m[zahl-1].textContent.length):0}
+      const l=m[m.length-1]||$('#msgs .m.sys')||0,r=l?Math.min(26000,lesZeit(l.textContent)):0;if(l!==zahl||r>lesen){zahl=l;neu=t;sprach=0;lesen=r}else if(!still)neu+=seit;
       if(t-neu<lesen&&sprach<lesen*.35||chatPend||tfBusy||$('#msgs .typing')||MIC.st!=='idle'||MIC.tGo||document.activeElement===$('#q')&&$('#q').value.trim())still=false}
     const live=!!szLive&&!szLive.paused&&!szLive.ended,z=voA?voA.currentTime:0;if(live||z!==stelle){stelle=z;fort=t;sprach+=120}   // eine Aufnahme, die nicht lädt, hält niemanden auf
     if(t-neu<9e4&&(live||vxCur&&vxCur!=='prolog'||t-fort<4000&&(voC&&voC.ctx!=='guide'||voQ.some(x=>x[1].ctx!=='guide'))))still=false;
@@ -1981,6 +1992,7 @@ function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;con
  /* 8.15: Eine Meldung unterbricht niemanden. Sie kommt erst, wenn die Stimme zu Ende gesprochen hat (zwischen zwei Fragen). */
  if(voC||voQ.length){if(!evVo){evVo=true;voThen(()=>{evVo=false;tryEvent()},700,700)}return}
  if(vxCur&&vxCur!=='prolog'){if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},1500)}return}
+ if(ungelesen()&&lesN<90){if(!evVo){evVo=true;lesN++;setTimeout(()=>{evVo=false;tryEvent()},600)}return}lesN=0;
  if(i===4&&szDa('stadt')){if($('#chat').classList.contains('on')||ttAuf()||S.min-S.szm<90)return;return szExtra()}
  const e=EVENTS[i];S.evs.push(i);save();
   /* Fassung 7.1: Nacht nur zwischen 20 und 5 Uhr, sonst die Tagfassung. Die Frist rechnet von der Uhr. Hat man den Bogen schon, entfällt der Aschekasten. */
@@ -2024,8 +2036,8 @@ let szLive=null;function szGrund(){return!!(window.tfSzene&&tfSzene.grundAn&&tfS
 const szRedet=()=>!!(voC||vxCur||szLive&&!szLive.paused&&!szLive.ended);
 /* Fällt eine Lüge, setzt im Verhör für anderthalb Minuten leise die Spannungsmusik ein. Beim vorletzten Fehlgriff der Gegenüberstellung schlägt das Herz. */
 let szLz=-1e9;const szVerh=z=>Date.now()-szLz<9e4?{...z,m:'m_sp',mv:.2,mk:1}:z,szPuls=()=>SH&&SH.strikes===2&&!SH.done?66:0;
-/* Fall 1: Regen am Fenster und die Wanduhr. Im Verhör schweigt die Musik. Bei der Gegenüberstellung und in den letzten sechs Stunden zieht sie an. */
-const szFern=['x_donner','x_hund','x_kirche'],szOrt=()=>{const m=ambMode,a='a_haus';if(m==='szene'||MIC.st!=='idle')return null;
+/* Fall 1: nur die Wanduhr, dazu ab und zu ein fernes Geräusch. Kein Regen und kein Rauschen in den Menüs, beides stört beim Lesen (Bernd, 22.12.2026): Regen gehört nur dorthin, wo man ihn sieht. Im Verhör schweigt die Musik. Bei der Gegenüberstellung und in den letzten sechs Stunden zieht sie an. */
+const szFern=['x_donner','x_hund','x_kirche'],szOrt=()=>{const m=ambMode,a='a_stube';if(m==='szene'||MIC.st!=='idle')return null;
  if(m==='show')return{a,av:.85,m:'m_sp',mv:.26,mk:1,h:szPuls()};if(m!=='case')return{a,av:1,m:'m_f1',mv:.27,mp:25,f:szFern};
  if($('#chat').classList.contains('on'))return szVerh({a,av:1.1});if(!S.solved&&LIM()-S.min<=360)return{a,av:1,m:'m_sp',mv:.2,mp:35,f:szFern};
  return{a,av:1,m:'m_f1',mv:.22,mp:[60,60,50,40][S.act]||60,f:szFern}};
@@ -2185,7 +2197,8 @@ $('#shBody').addEventListener('focusin',e=>{if(e.target.id!=='pn')return;let c=f
 $('#shBody').addEventListener('keydown',e=>{if(e.target.id==='pn'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 
 /* =========== Helfer =========== */
-function toast(t,red,g){const el=$('#toast');if(VTOAST[t])voSay(VTOAST[t],{ctx:'toast',q:true});el.textContent=t;el.classList.toggle('r',!!red);el.classList.toggle('g',!!g);el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)}
+function toast(t,red,g){const el=$('#toast');if(VTOAST[t])voSay(VTOAST[t],{ctx:'toast',q:true});el.textContent=String(t).replace(/ (?=\d+\.)/g,'\u00a0');el.classList.toggle('r',!!red);el.classList.toggle('g',!!g);el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),Math.min(7000,lesZeit(t,3100)-500))}
+$('#toast').addEventListener('click',()=>$('#toast').classList.remove('on'));
 const canSay='speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
 function stopSay(){try{if(canSay)speechSynthesis.cancel()}catch(e){}}
 function openSheet(h){if(vxCur&&vxCur!=='prolog')voxStop();voEnd('sheet');$('#shBody').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.toggle('ttr',h.startsWith('<i class="ttm">'));$('#sheet').classList.add('on')}
@@ -2234,7 +2247,7 @@ function unlock(ids,inChat){
    Die Meldung wartet, bis kein Blatt und kein Kapitel mehr offen ist. */
 function rosaChk(){if(S.rosa||S.act<2||!(has('trauerbrief')||has('anzeiger')))return;S.rosa=1;save();
   if(curTab==='per')renderPer();else $('#dotP').hidden=false;
-  const go=()=>{if(!S.rosa||S.solved)return;if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||evHalt())return setTimeout(go,900);toast(Lt('Die Frau in Schwarz hat einen Namen: Rosa Teuber, Witwe, Töpfergasse 9. Du findest sie unter „Personen“.'))};setTimeout(go,900)}
+  const go=()=>{if(!S.rosa||S.solved)return;if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||evHalt()||$('#toast').classList.contains('on'))return setTimeout(go,900);toast(Lt('Die Frau in Schwarz hat einen Namen: Rosa Teuber, Witwe, Töpfergasse 9. Du findest sie unter „Personen“.'))};setTimeout(go,900)}
 /* 8.18: Stücke der falschen Fährte „Die Frau in Schwarz“ */
 const FSP=['trauerbrief','anzeiger','unglueck','besuchsbuch','atelier','d_rosa','d_rosaalibi','d_plan'];
 function checkAct(now){
@@ -2819,12 +2832,12 @@ function shareSheet(copyOut){if(!S.solved)return;
 /* =========== Verhör =========== */
 function addMsg(who,t){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const vp=curP||voP;if(vp&&(who==='them'||who==='sys')){const vk=voKeyOf(vp,t);if(vk)d.dataset.vk=vk}$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;
   if(curP){(S.log[curP]=S.log[curP]||[]).push([who,t]);if(S.log[curP].length>60)S.log[curP]=S.log[curP].slice(-60);save()}return d}
-function say(k,who,t){if(curP===k)return addMsg(who,t);(S.log[k]=S.log[k]||[]).push([who,t]);save()}
+function say(k,who,t){if(curP===k){const d=addMsg(who,t);return who==='them'?lesNeu(d):d}(S.log[k]=S.log[k]||[]).push([who,t]);save()}
 function typing(p){lebTu('denkt');const ty=document.createElement('div');ty.className='typing';ty.textContent=p.n.split(' ').pop()+Lt(' überlegt …');$('#msgs').appendChild(ty);$('#msgs').scrollTop=1e9;return ty}
 function note(t){const c=curP;curP=null;addMsg('sys',t);curP=c}
 function openChat(k){const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide');
   $('#chImg').src=IMG(k);$('#chName').textContent=p.n;$('#chRole').textContent=p.r+' · '+p.d;assOpen=false;assUi(k);$('#msgs').innerHTML='';
-  if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;voBub(addMsg('sys',p.open))}
+  if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;voBub(lesNeu(addMsg('sys',p.open)))}
   if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
   $('#inp').classList.toggle('off',!ai);renderChips();micUi();$('#chat').classList.add('on');chatTop();lebAn('chat',k);$('#msgs').scrollTop=1e9;szVor()}
 /* 8.15: Das Verhör liegt unter dem Fallkopf, damit Menü, Uhr und Ton immer erreichbar bleiben. */
