@@ -5,8 +5,8 @@
   "play_url": "spiel.html?lang=de",
   "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
-  "title": "Krimispiel online nach wahren Fällen – gratis anspielen | Truth Files",
-  "description": "Truth Files ist ein Krimispiel für Erwachsene nach echten historischen Kriminalfällen, allein oder als Gruppe mit bis zu sechs Geräten. Sichere Spuren, verhöre Zeugen, überführe den Täter. Akt I jedes Falls gratis im Browser, ohne App und ohne Konto.",
+  "title": "Krimi-Spiel nach wahren Fällen – True Crime online lösen | Truth Files",
+  "description": "Löse echte Kriminalfälle als Krimi-Spiel: allein, zu zweit oder als Gruppe, voll vertont, auf Handy, Tablet und Laptop. Akt I jedes Falls gratis, ohne Konto.",
   "og_title": "Truth Files – Der Bräutigam von Silberberg",
   "og_description": "Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?",
   "search": "Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.",
@@ -196,8 +196,8 @@
   "snd_off": "Ton aus",
   "play_free": "Gratis anspielen",
   "case_slug": "der-braeutigam-von-silberberg",
-  "case_title": "Der Bräutigam von Silberberg – Krimifall nach einer wahren Geschichte | Truth Files",
-  "case_description": "Sachsen 1907: Am Morgen seiner Hochzeit sitzt der Bräutigam tot in seinem Sessel. Ein Krimispiel nach einem wahren Fall. Spuren sichern, Zeugen verhören, Anklage erheben. Akt I gratis im Browser.",
+  "case_title": "Der Bräutigam von Silberberg – Krimispiel nach wahrem Fall | Truth Files",
+  "case_description": "Sachsen 1907: Am Hochzeitsmorgen sitzt der Bräutigam tot im Sessel. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis im Browser.",
   "all_cases": "Alle Fälle",
   "hero_kicker": "Krimispiel nach wahren Fällen",
   "hero_h": "Echte Kriminalfälle.<br><em>Du ermittelst.</em>",
@@ -356,5 +356,9 @@
   "akten_tip": "Unser Vorschlag für dich",
   "akten_other": "Andere Akte wählen",
   "akten_start": "Akte öffnen",
-  "akten_cont": "Weiterspielen"
+  "akten_cont": "Weiterspielen",
+  "gplay": "Android-App bei Google Play",
+  "facebook": "Truth Files auf Facebook",
+  "paket": "Alle drei Fälle",
+  "orte_kicker": "Schauplätze"
 }

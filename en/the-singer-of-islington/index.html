@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Singer of Islington – Murder Mystery Game, London 1910 | Truth Files</title>
+<meta name="claude:search" content="Page introducing the second case of Truth Files, a murder mystery game based on true historical cases. A singer vanishes in the London of 1910. Visitors search her dressing room with a lamp, then see the people, the places, how the game works, a voice sample and questions about the case.">
+<meta name="description" content="London, 1910: a music-hall singer has been missing for five months. A murder mystery game based on a true case, fully voiced. Play Act I free in your browser.">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="https://truthfiles.app/en/the-singer-of-islington/">
+<link rel="alternate" hreflang="de" href="https://truthfiles.app/de/die-saengerin-von-islington/">
+<link rel="alternate" hreflang="en" href="https://truthfiles.app/en/the-singer-of-islington/">
+<link rel="alternate" hreflang="x-default" href="https://truthfiles.app/en/the-singer-of-islington/">
+<meta property="og:title" content="Truth Files – The Singer of Islington">
+<meta property="og:description" content="The curtain is down, the dressing room is ready, only the singer is missing. A true case, London 1910. Can you find out what happened?">
+<meta property="og:image" content="https://truthfiles.app/lp/f2/og.jpg">
+<meta property="og:url" content="https://truthfiles.app/en/the-singer-of-islington/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../lp/f2/garderobe-london-1910-hoch.webp" as="image" fetchpriority="high" media="(max-width:820px),(max-aspect-ratio:4/5)">
+<link rel="preload" href="../../lp/f2/garderobe-london-1910.webp" as="image" fetchpriority="high" media="(min-width:821px) and (min-aspect-ratio:801/1000)">
+<link rel="preload" href="../../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Truth Files">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../lp/fonts.css">
+<link rel="stylesheet" href="../../lp/site.css?v=20">
+</head>
+<body>
+
+<!-- 1 · Der Raum im Dunkeln -->
+<section id="scene" class="quer" style="--bild-x:30%" aria-label="Stella&#x27;s dressing room">
+  <div class="stage" id="stage">
+    <picture><source media="(max-width:820px),(max-aspect-ratio:4/5)" srcset="../../lp/f2/garderobe-london-1910-hoch.webp" width="1000" height="1333"><img class="dark" src="../../lp/f2/garderobe-london-1910.webp" width="2240" height="1260" alt="" aria-hidden="true"></picture>
+    <picture><source media="(max-width:820px),(max-aspect-ratio:4/5)" srcset="../../lp/f2/garderobe-london-1910-hoch.webp" width="1000" height="1333"><img class="lit" id="lit" src="../../lp/f2/garderobe-london-1910.webp" width="2240" height="1260" alt="A theatre dressing room in London around 1910. A sealed letter is tucked into the lit mirror, in front of it lie a feathered hat, a powder box and long gloves, and a red stage dress hangs over the chair."></picture>
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+
+  <h1 class="vh">The Singer of Islington: a murder mystery game based on a true case, London 1910</h1>
+  <header class="brand"><a class="home" href="../" title="All cases"><span>Truth</span> <b>Files</b><small>Murder mystery game based on true crimes</small></a></header>
+  <nav class="langs" aria-label="Language"><a href="../../de/die-saengerin-von-islington/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/the-singer-of-islington/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
+
+  <button class="snd" id="snd" type="button" aria-pressed="true" title="Sound off"><span class="ico" aria-hidden="true"></span><span class="lbl">Sound off</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>Open the file</b><small>Best with sound – speakers on</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">continue without sound</button>
+  </div>
+  <div class="cold" id="cold">
+    <span class="based">Based on a true case · London 1910</span>
+    <p class="tw" data-t="A music hall in London, summer 1910."></p>
+    <p class="tw" data-t="The curtain is down, the house is empty."></p>
+    <p class="tw" data-t="Her dressing room is just as she left it."></p>
+    <p class="big hide" id="big">Only Stella Marlowe is missing.</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">Take the lamp. Look around her dressing room.</span></p>
+      <div class="count" id="cnt">0 of 4 clues</div>
+      <button class="lightbtn" id="lightOn">Lights on</button>
+    </div>
+  </div>
+
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../../fall2/img/briggs.webp" alt="Superintendent Briggs, Scotland Yard" fetchpriority="low">
+    <div>
+      <h2 id="vh">Scotland Yard says there is no case.</h2>
+      <q>A grown woman, a stage performer, an American at that. They leave when it suits them. The husband&#x27;s a doctor, has a reputation, mourns properly. Where&#x27;s the case in that?</q>
+      <small>Superintendent Briggs, Scotland Yard <button class="momplay" id="momPlay" type="button" aria-label="Listen">▶ Listen</button></small>
+      <audio id="mom" src="../../lp/audio/f2_en_briggs.mp3" preload="auto"></audio>
+      <div class="acts">
+        <a class="btn" href="../../fall2/?lang=en" data-weiter>Investigate anyway</a>
+        <a class="btn ghost" href="#wahr">Tell me more first</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scrollhint" href="#wahr" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- 2 · Wahr -->
+<section id="wahr" class="band town">
+  <div class="bg" data-bg="../../fall2/img/stadt.webp"></div>
+  <div class="inner rv">
+    <p class="kicker">A true case · London 1910</p>
+    <h2>Gone for five months,<br>and nobody is looking.</h2>
+    <p class="lead">Stella Marlowe sings in the music halls of London, with a big voice and even bigger hats. In the winter of 1910 she is suddenly gone. Her husband, a respected doctor, accepts condolences. The police have closed the file. Only one friend refuses to let it rest. The story behind it really happened. Names and streets have been changed so you can&#x27;t simply look up how it ends.</p>
+  </div>
+</section>
+
+<!-- 3 · Die Verdächtigen -->
+<section id="board" class="band">
+  <div class="inner">
+    <p class="kicker rv">The evidence board</p>
+    <h2 class="rv">Everyone knew Stella.<br><em>Each knew a different one.</em></h2>
+    <div class="cork" id="cork">
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+      <button class="card" style="--rot:-4deg" aria-label="Stella Marlowe, the missing woman, 35. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../fall2/img/stella.webp" alt="Stella Marlowe, the missing woman, 35" loading="lazy" width="720" height="960"><span>Stella Marlowe</span><small>the missing woman, 35</small></div><div class="back"><b>Note</b>A singer from New York. You could hear her laugh from the street.</div></div></button>
+      <button class="card" style="--rot:3deg" aria-label="Maud Harcourt, acrobat, 46. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../fall2/img/maud.webp" alt="Maud Harcourt, acrobat, 46" loading="lazy" width="720" height="960"><span>Maud Harcourt</span><small>acrobat, 46</small></div><div class="back"><b>Note</b>Stella&#x27;s friend. She made the report and will not be brushed off.</div></div></button>
+      <button class="card" style="--rot:-2deg" aria-label="Dr Alden Prewitt, doctor and husband, 48. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../fall2/img/prewitt.webp" alt="Dr Alden Prewitt, doctor and husband, 48" loading="lazy" width="720" height="960"><span>Dr Alden Prewitt</span><small>doctor and husband, 48</small></div><div class="back"><b>Note</b>A quiet voice, the best of manners. He has worn mourning since the spring.</div></div></button>
+      <button class="card" style="--rot:2.5deg" aria-label="Nora Hale, typist, 27. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../fall2/img/nora.webp" alt="Nora Hale, typist, 27" loading="lazy" width="720" height="960"><span>Nora Hale</span><small>typist, 27</small></div><div class="back"><b>Note</b>Has typed the doctor&#x27;s letters for years. Weighs every word.</div></div></button>
+      <button class="card" style="--rot:-3deg" aria-label="Agnes Dobbs, charwoman, 58. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../fall2/img/dobbs.webp" alt="Agnes Dobbs, charwoman, 58" loading="lazy" width="720" height="960"><span>Agnes Dobbs</span><small>charwoman, 58</small></div><div class="back"><b>Note</b>Knows every corner of the house. And knows when to keep quiet.</div></div></button>
+      <button class="card" style="--rot:4deg" aria-label="Arthur Briggs, Scotland Yard, 55. Turn the note over"><span class="pin"></span><div class="flip"><div class="face"><img src="../../fall2/img/briggs.webp" alt="Arthur Briggs, Scotland Yard, 55" loading="lazy" width="720" height="960"><span>Arthur Briggs</span><small>Scotland Yard, 55</small></div><div class="back"><b>Note</b>Has more important things to do. Or so he says.</div></div></button>
+    </div>
+    <p class="hint rv">Tap a photo.</p>
+  </div>
+</section>
+
+<!-- 3b · Schauplätze -->
+<section id="orte" class="band">
+  <div class="inner">
+    <p class="kicker rv">The places</p>
+    <h2 class="rv">A house, a stage, a desk.</h2>
+    <div class="orte">
+      <figure class="ort rv"><img src="../../fall2/img/salon.webp" alt="A parlour in Islington around 1910 with a piano, an armchair and many picture frames" loading="lazy" width="1280" height="720"><figcaption><h3>The house in Islington</h3><p>A piano, dozens of picture frames, heavy curtains. This is where they dined and sang on Stella&#x27;s last evening.</p></figcaption></figure>
+      <figure class="ort rv"><img src="../../fall2/img/varietee.webp" alt="View from the wings of a music hall onto the stage and the packed house" loading="lazy" width="1280" height="720"><figcaption><h3>The music hall</h3><p>Ropes, spotlights, a room full of smoke. Backstage they knew a different Stella from the one at home.</p></figcaption></figure>
+      <figure class="ort rv"><img src="../../fall2/img/yard.webp" alt="An office at Scotland Yard with a desk and a view of the Thames" loading="lazy" width="1280" height="720"><figcaption><h3>Scotland Yard</h3><p>A desk by the window, a lamp, your file. From here you plan every step.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · So ermittelst du -->
+<section id="how" class="band paper">
+  <div class="inner">
+    <p class="kicker rv">How you investigate</p>
+    <h2 class="rv">Until Sunday morning. Then it&#x27;s over.</h2>
+    <ol class="steps">
+      <li class="rv"><img src="../../fall2/img/ev_hut.webp" alt="A black feathered hat and boa on a red armchair" loading="lazy"><span class="no">I</span><h3>Read the clues</h3><p>35 clues, from the feathered hat to the telegram. Connect the right two and a whole story falls apart.</p></li>
+      <li class="rv"><img src="../../fall2/img/ev_foto.webp" alt="A photograph in a silver frame beside a red rose" loading="lazy"><span class="no">II</span><h3>Question the witnesses</h3><p>Ten people and 15 lies. You ask, you put evidence on the table, and you remember who looks away.</p></li>
+      <li class="rv"><img src="../../fall2/img/ev_akte.webp" alt="A bundle of files tied with ribbon under a desk lamp" loading="lazy"><span class="no">III</span><h3>Make your accusation</h3><p>You say what happened, who did it and why. After the verdict you read how the real case ended.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Hör hin -->
+<section id="voice" class="band">
+  <div class="inner voicebox rv">
+    <button class="play" id="play" aria-label="Play the prologue"><span class="ico"></span></button>
+    <div>
+      <p class="kicker">Listen closely</p>
+      <h2>Mrs Dobbs says nothing. And then she does.</h2>
+      <p class="lead">Every character has a voice of their own, in English and in German. Here the charwoman talks about the lady of the house. <span class="dim">Voice sample from Act I ·&nbsp;0:07</span></p>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+    </div>
+    <audio id="aud" src="../../lp/audio/f2_en_dobbs.mp3" preload="none"></audio>
+  </div>
+</section>
+
+<!-- 6 · Der Fall -->
+<section id="case" class="band final">
+  <div class="bg" data-bg="../../fall2/img/praxis.webp"></div>
+  <div class="inner">
+    <div class="file rv" data-fall="fall2">
+      <div class="tab">File 2</div>
+      <div class="stamp" data-owned="Unlocked">Act I free</div>
+      <p class="meta">London 1910 · 1.5 to 2.5 hours · solo or for two · 16+</p>
+      <h2>The Singer of Islington</h2>
+      <p>A woman everybody knew disappears, and for months nobody wonders why. You have until Sunday morning to change that.</p>
+      <a class="btn big" href="../../fall2/?lang=en" data-weiter>Play Act I free</a>
+      
+      <p class="fine">Unlock the rest once for €4.99. No account, no ads, no subscription. Best with sound on.</p>
+    </div>
+    <div class="soon rv">
+      <p class="kicker">More files</p>
+      <div class="covers">
+        <a class="open" href="../the-bridegroom-of-silberberg/" data-fall="fall1"><figure><img src="../../lp/covers/cover_silberberg.webp" alt="" loading="lazy"><figcaption><b>Case 1</b>The Bridegroom of Silberberg<small data-owned="Unlocked">Act I free</small></figcaption></figure></a>
+        <a class="open" href="../the-kenwood-ransom/" data-fall="fall3"><figure><img src="../../lp/covers/cover_chicago.webp" alt="" loading="lazy"><figcaption><b>Case 3</b>The Kenwood Ransom<small data-owned="Unlocked">Act I free</small></figcaption></figure></a>
+      </div>
+      <div class="tfpostw" data-tfpost="fallseite" data-lang="en" data-privacy="../privacy/" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Der Fall in Kürze und Fragen dazu -->
+<section id="fragen" class="band faq">
+  <div class="inner">
+    <p class="kicker rv">Questions</p>
+    <h2 class="rv">Questions about this murder mystery.</h2>
+    <dl class="fakten rv"><div><dt>Place and time</dt><dd>London, July 1910</dd></div><div><dt>Playing time</dt><dd>1.5 to 2.5 hours, pause whenever you like</dd></div><div><dt>Players</dt><dd>solo or together at one screen</dd></div><div><dt>Age</dt><dd>16+</dd></div><div><dt>Languages</dt><dd>English and German, fully voiced</dd></div><div><dt>Devices</dt><dd>phone, tablet, laptop</dd></div></dl>
+    <div class="qa">
+      <details class="rv"><summary><h3>Is “The Singer of Islington” a true story?</h3></summary><p>At its core is a solved criminal case from London in 1910. Names, streets and some minor characters have been changed. Which case it is, you only learn after you have made your accusation.</p></details>
+      <details class="rv"><summary><h3>Do I have to play Case 1 first?</h3></summary><p>No, every case stands on its own. Only in the archive between the files is there a small story that moves on with every case you solve.</p></details>
+      <details class="rv"><summary><h3>Can we play this murder mystery as a couple?</h3></summary><p>Yes, side by side at one screen. One of you reads aloud, the other listens for contradictions. Group mode with separate roles on several devices is available for Case 1, “The Bridegroom of Silberberg”, so far.</p></details>
+      <details class="rv"><summary><h3>What if I get stuck?</h3></summary><p>In every act a guiding question tells you what matters right now. If you get stuck, there is help in three steps, from a gentle nudge to a clear answer. The clock only runs when you do something. Think for as long as you like.</p></details>
+      <details class="rv"><summary><h3>How much does the case cost?</h3></summary><p>The first act is free. You unlock the rest once for €4.99, or all three cases together for €9.99. There is no subscription and there are no ads.</p></details>
+    </div>
+    <p class="rv schluss"><a class="btn big" href="../../fall2/?lang=en" data-weiter>Play Act I free</a> <a class="btn ghost gplay" href="https://play.google.com/store/apps/details?id=app.truthfiles" rel="noopener">Android app on Google Play</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>True cases. Your investigation.</p>
+  <p class="dim">All voices are AI voices. All pictures are painted and do not show the real people.</p>
+  <p><a class="back" href="../">← All cases</a></p>
+  <p class="fusslinks"><a class="gplay" href="https://play.google.com/store/apps/details?id=app.truthfiles" rel="noopener">Android app on Google Play</a> <a href="https://www.facebook.com/truthfiles.truecrime" rel="noopener">Truth Files on Facebook</a></p>
+  <nav><a href="https://truthfiles.app/en/legal-notice/">Legal notice</a> · <a href="https://truthfiles.app/en/privacy/">Privacy</a></nav>
+  <nav class="langs foot" aria-label="Language"><a href="../../de/die-saengerin-von-islington/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/the-singer-of-islington/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a></nav>
+</footer>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://truthfiles.app/#org", "name": "Truth Files", "url": "https://truthfiles.app/", "logo": {"@type": "ImageObject", "url": "https://truthfiles.app/icons/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://play.google.com/store/apps/details?id=app.truthfiles", "https://www.facebook.com/truthfiles.krimispiele", "https://www.facebook.com/truthfiles.truecrime"]}, {"@type": "WebSite", "@id": "https://truthfiles.app/#website", "url": "https://truthfiles.app/", "name": "Truth Files", "inLanguage": ["de", "en"], "publisher": {"@id": "https://truthfiles.app/#org"}}, {"@type": "WebPage", "@id": "https://truthfiles.app/en/the-singer-of-islington/", "url": "https://truthfiles.app/en/the-singer-of-islington/", "name": "The Singer of Islington – Murder Mystery Game, London 1910 | Truth Files", "description": "London, 1910: a music-hall singer has been missing for five months. A murder mystery game based on a true case, fully voiced. Play Act I free in your browser.", "inLanguage": "en", "isPartOf": {"@id": "https://truthfiles.app/#website"}, "about": {"@id": "https://truthfiles.app/en/the-singer-of-islington/#case"}, "primaryImageOfPage": "https://truthfiles.app/lp/f2/og.jpg", "breadcrumb": {"@id": "https://truthfiles.app/en/the-singer-of-islington/#pfad"}}, {"@type": "BreadcrumbList", "@id": "https://truthfiles.app/en/the-singer-of-islington/#pfad", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Truth Files", "item": "https://truthfiles.app/en/"}, {"@type": "ListItem", "position": 2, "name": "The Singer of Islington", "item": "https://truthfiles.app/en/the-singer-of-islington/"}]}, {"@type": ["VideoGame", "WebApplication"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "Android, iOS, Windows, macOS", "inLanguage": ["de", "en"], "typicalAgeRange": "16-", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 16}, "installUrl": "https://play.google.com/store/apps/details?id=app.truthfiles", "@id": "https://truthfiles.app/en/the-singer-of-islington/#case", "name": "The Singer of Islington", "url": "https://truthfiles.app/en/the-singer-of-islington/", "description": "London, 1910: a music-hall singer has been missing for five months. A murder mystery game based on a true case, fully voiced. Play Act I free in your browser.", "image": "https://truthfiles.app/lp/f2/og.jpg", "genre": ["Murder mystery game", "Detective game", "Puzzle game", "True crime"], "playMode": "SinglePlayer", "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1}, "timeRequired": "PT2H", "isPartOf": {"@id": "https://truthfiles.app/#game"}, "publisher": {"@id": "https://truthfiles.app/#org"}, "offers": [{"@type": "Offer", "name": "Act I free", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/the-singer-of-islington/"}, {"@type": "Offer", "name": "The Singer of Islington", "price": "4.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/the-singer-of-islington/"}], "contentLocation": {"@type": "Place", "name": "London"}, "temporalCoverage": "1910-07"}, {"@type": "FAQPage", "@id": "https://truthfiles.app/en/the-singer-of-islington/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is “The Singer of Islington” a true story?", "acceptedAnswer": {"@type": "Answer", "text": "At its core is a solved criminal case from London in 1910. Names, streets and some minor characters have been changed. Which case it is, you only learn after you have made your accusation."}}, {"@type": "Question", "name": "Do I have to play Case 1 first?", "acceptedAnswer": {"@type": "Answer", "text": "No, every case stands on its own. Only in the archive between the files is there a small story that moves on with every case you solve."}}, {"@type": "Question", "name": "Can we play this murder mystery as a couple?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, side by side at one screen. One of you reads aloud, the other listens for contradictions. Group mode with separate roles on several devices is available for Case 1, “The Bridegroom of Silberberg”, so far."}}, {"@type": "Question", "name": "What if I get stuck?", "acceptedAnswer": {"@type": "Answer", "text": "In every act a guiding question tells you what matters right now. If you get stuck, there is help in three steps, from a gentle nudge to a clear answer. The clock only runs when you do something. Think for as long as you like."}}, {"@type": "Question", "name": "How much does the case cost?", "acceptedAnswer": {"@type": "Answer", "text": "The first act is free. You unlock the rest once for €4.99, or all three cases together for €9.99. There is no subscription and there are no ads."}}]}]}</script>
+<script type="application/json" id="i18n">{"clues": [{"t": "On the mirror", "s": "A sealed envelope. Nobody has opened it."}, {"t": "The powder box", "s": "Open, as if she had stepped out for a moment."}, {"t": "The gloves", "s": "Pulled off and left behind. Long ones, for the big entrance."}, {"t": "The hat", "s": "Black feathers. The second row never saw a thing."}], "people": [{"id": "stella", "n": "Stella Marlowe", "r": "the missing woman, 35", "b": "A singer from New York. You could hear her laugh from the street."}, {"id": "maud", "n": "Maud Harcourt", "r": "acrobat, 46", "b": "Stella's friend. She made the report and will not be brushed off."}, {"id": "prewitt", "n": "Dr Alden Prewitt", "r": "doctor and husband, 48", "b": "A quiet voice, the best of manners. He has worn mourning since the spring."}, {"id": "nora", "n": "Nora Hale", "r": "typist, 27", "b": "Has typed the doctor's letters for years. Weighs every word."}, {"id": "dobbs", "n": "Agnes Dobbs", "r": "charwoman, 58", "b": "Knows every corner of the house. And knows when to keep quiet."}, {"id": "briggs", "n": "Arthur Briggs", "r": "Scotland Yard, 55", "b": "Has more important things to do. Or so he says."}], "task": "Take the lamp. Look around her dressing room.", "task_touch": "Move your finger across the picture. Look around.", "task2": "Keep looking. Something doesn't fit.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "note": "Note", "flip": "Turn the note over", "snd_on": "Sound on", "snd_off": "Sound off", "pos": [[0.225, 0.435, -3], [0.32, 0.66, 2], [0.34, 0.79, -2], [0.5, 0.58, 3]], "pos_hoch": [[0.14, 0.435, -3], [0.36, 0.66, 2], [0.17, 0.725, -2], [0.77, 0.575, 3]], "start": [0.4, 0.25]}</script>
+<script type="application/json" id="alt">{"de": {"url": "../../de/die-saengerin-von-islington/", "hint": "Diese Seite gibt es auch auf Deutsch.", "go": "Auf Deutsch lesen", "stay": "Schließen"}}</script>
+<script src="../../lp/lang.js"></script>
+<script src="../../lp/pwa.js?v=6" defer></script>
+<script src="../../lp/site.js?v=3"></script>
+<script src="../../lp/post.js" defer></script>
+<script src="../../lp/frei.js?v=5" defer></script>
+<script src="../../lp/zaehl.js" defer></script>
+<script src="../../lp/weiter.js?v=5" defer data-weiter data-hier="fall2" data-f2="The Singer of Islington" data-f3="The Kenwood Ransom" data-play="../../spiel.html?lang=en" data-cont="Continue:" data-case="The Bridegroom of Silberberg" data-akt="Act" data-arch="To the archive" data-btn="Continue playing"></script>
+</body>
+</html>

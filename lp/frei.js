@@ -37,8 +37,9 @@
     for (var i = 0; i < els.length; i++){
       var fa = els[i].getAttribute('data-fall');
       if (f.indexOf(fa) < 0 || warten.indexOf(fa) >= 0) continue;
-      /* Wer Fall 1 besitzt, kommt von der Karte direkt ins Spiel statt auf die Vorstellungsseite. */
-      if (fa === 'fall1' && els[i].tagName === 'A' && /silberberg/.test(els[i].getAttribute('href') || '')) els[i].setAttribute('href', '/spiel.html?lang=' + ((document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de'));
+      /* Wer einen Fall besitzt, kommt von der Karte direkt ins Spiel statt auf die Vorstellungsseite. */
+      var spiel = {fall1: '/spiel.html', fall2: '/fall2/', fall3: '/fall3/'}[fa];
+      if (spiel && els[i].tagName === 'A' && /silberberg|islington|kenwood/.test(els[i].getAttribute('href') || '')) els[i].setAttribute('href', spiel + '?lang=' + ((document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de'));
       els[i].classList.add('frei');
       var o = els[i].querySelectorAll('[data-owned]');
       for (var k = 0; k < o.length; k++) o[k].textContent = o[k].getAttribute('data-owned');

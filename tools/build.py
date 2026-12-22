@@ -6,8 +6,12 @@ die Liste der veröffentlichten Sprachen in src/site.json.
 Neue Sprache: src/i18n/de.json kopieren, übersetzen, Kürzel in site.json eintragen,
 dann `python3 tools/build.py`. Ausgabe: /xx/index.html je Sprache, /index.html
 (Sprachweiche), /sitemap.xml.
+
+Fallseiten: Fall 1 steht in src/i18n/xx.json. Jeder weitere Fall hat eine Datei
+src/faelle/fallN.json (Bilder, Spuren, Texte je Sprache); sie überschreibt die
+Texte von Fall 1, die Vorlage src/case.html bleibt dieselbe.
 """
-import html, json, os, re, sys
+import glob, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = lambda *p: os.path.join(ROOT, 'src', *p)
@@ -24,6 +28,15 @@ for l, t in T.items():
     for k, v in ref.items():
         if k not in t: problems.append(f'{l}: fehlt {k}')
         elif isinstance(v, list) and len(v) != len(t[k]): problems.append(f'{l}: {k} hat {len(t[k])} statt {len(v)} Einträge')
+# Weitere Fälle: je Fall eine Datei, jede Sprache mit denselben Schlüsseln
+F = {}
+for p in sorted(glob.glob(src('faelle', 'fall*.json'))):
+    d = json.load(open(p, encoding='utf-8')); F[d['nr']] = d
+    vor = d[LANGS[0]]
+    for l in LANGS:
+        for k in vor:
+            if k not in d.get(l, {}): problems.append(f'Fall {d["nr"]} {l}: fehlt {k}')
+            elif isinstance(vor[k], list) and len(vor[k]) != len(d[l][k]): problems.append(f'Fall {d["nr"]} {l}: {k} hat {len(d[l][k])} statt {len(vor[k])} Einträge')
 if problems: sys.exit('\n'.join(problems))
 
 HTML_KEYS = {'true_h', 'board_h', 'hero_h'}
@@ -33,17 +46,24 @@ SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/c
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
 GROUP_URL = '/g/'
+PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
+FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, o) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
 # Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
 MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/')}
+FAELLE = [1] + sorted(F)
+def txt(l, n=1):
+    """Texte einer Fallseite: Grundtexte der Sprache, darüber die des Falls."""
+    return T[l] if n == 1 else {**T[l], **F[n][l], 'play_url': f'{F[n]["spiel"]}?lang={l}'}
+slug = lambda l, n=1: txt(l, n)['case_slug']
 def more(l, R, cls='case2 rv'):
     t = T[l]; out = []
     for i, n in enumerate(sorted(MORE)):
         c, u = MORE[n]; m = t['more_cases'][i]
-        out.append(f'<a class="{cls}" href="{R}{u}?lang={l}" data-fall="fall{n}"><img src="{R}{c}.webp" alt="{e(m["h"])}" loading="lazy">'
+        out.append(f'<a class="{cls}" href="{slug(l, n)}/" data-fall="fall{n}"><img src="{R}{c}.webp" alt="{e(m["h"])}" loading="lazy">'
                    f'<div class="c2t"><span class="stamp" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span>'
                    f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
                    f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span><span class="kbtn" role="button" tabindex="0" data-kauf="fall{n}">{e(t["buy_btn"])}</span></div></a>')
@@ -52,40 +72,64 @@ def heim(l, n):
     land = next(x[3] for x in SOON_ALL if x[1] == n)
     return HEIM_TXT.get(l, {}).get(land, '') if land in HEIMAT.get(l, []) else ''
 home_url = lambda l: f'{BASE}/{l}/'
-case_url = lambda l: f'{BASE}/{l}/{T[l]["case_slug"]}/'
+case_url = lambda l, n=1: f'{BASE}/{l}/{slug(l, n)}/'
 plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
 
+PREIS = {1: '2.99', **{n: F[n]['preis'] for n in F}}
+PAKET = '9.99'
+OG = {1: 'lp/og.jpg', **{n: F[n]['og'] for n in F}}
+def angebot(name, preis, url): return {'@type': 'Offer', 'name': name, 'price': preis, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': url}
+SPIELTYP = {'@type': ['VideoGame', 'WebApplication'], 'gamePlatform': ['Web browser', 'Android'], 'applicationCategory': 'GameApplication',
+            'operatingSystem': 'Android, iOS, Windows, macOS', 'inLanguage': ['de', 'en'], 'typicalAgeRange': '16-',
+            'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16}, 'installUrl': PLAY_URL}
+
+def org(): return {'@type': 'Organization', '@id': f'{BASE}/#org', 'name': 'Truth Files', 'url': f'{BASE}/',
+                   'logo': {'@type': 'ImageObject', 'url': f'{BASE}/icons/icon-512.png', 'width': 512, 'height': 512}, 'sameAs': [PLAY_URL] + [FACEBOOK[l] for l in LANGS if l in FACEBOOK]}
+def website(): return {'@type': 'WebSite', '@id': f'{BASE}/#website', 'url': f'{BASE}/', 'name': 'Truth Files', 'inLanguage': LANGS, 'publisher': {'@id': f'{BASE}/#org'}}
+
 def game(l):
+    """Das Spiel als Ganzes, für die Startseite."""
     t = T[l]
-    return {'@type': 'VideoGame', '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': home_url(l), 'description': t['description'],
-            'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'gamePlatform': 'Web browser',
-            'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12}, 'typicalAgeRange': '16-',
-            'inLanguage': ['de', 'en'], 'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16},
-            'hasPart': {'@type': 'CreativeWork', '@id': case_url(l) + '#case', 'name': t['case_h'], 'url': case_url(l), 'description': t['case_p'], 'inLanguage': ['de', 'en'], 'timeRequired': 'PT2H'},
-            'offers': [{'@type': 'Offer', 'name': t['buy_tag'], 'price': '0', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'},
-                       {'@type': 'Offer', 'name': t['case_h'], 'price': '2.99', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/spiel.html'},
-                       {'@type': 'Offer', 'name': t['more_cases'][0]['h'], 'price': '4.99', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/fall2/'},
-                       {'@type': 'Offer', 'name': t['more_cases'][1]['h'], 'price': '4.99', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': f'{BASE}/fall3/'}]}
+    return {**SPIELTYP, '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': home_url(l), 'description': t['description'],
+            'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12},
+            'publisher': {'@id': f'{BASE}/#org'},
+            'hasPart': [{'@type': 'VideoGame', '@id': case_url(l, n) + '#case', 'name': txt(l, n)['case_h'], 'url': case_url(l, n)} for n in FAELLE],
+            'offers': [angebot(t['buy_tag'], '0', case_url(l))] + [angebot(txt(l, n)['case_h'], PREIS[n], case_url(l, n)) for n in FAELLE] + [angebot(t['paket'], PAKET, home_url(l) + '#faelle')]}
+
+def fallspiel(l, n):
+    """Ein Fall als eigenes Spiel, für die Fallseite."""
+    t = txt(l, n); url = case_url(l, n)
+    g = {**SPIELTYP, '@id': url + '#case', 'name': t['case_h'], 'url': url, 'description': t['case_description'], 'image': f'{BASE}/{OG[n]}', 'genre': t['genre'],
+         'playMode': ['SinglePlayer', 'MultiPlayer'] if n == 1 else 'SinglePlayer',   # Gruppenmodus gibt es nur für Fall 1
+         'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, **({'maxValue': 12} if n == 1 else {})},
+         'timeRequired': 'PT2H', 'isPartOf': {'@id': f'{BASE}/#game'}, 'publisher': {'@id': f'{BASE}/#org'},
+         'offers': [angebot(t['buy_tag'], '0', url), angebot(t['case_h'], PREIS[n], url)]}
+    if n > 1: g['contentLocation'] = {'@type': 'Place', 'name': t['ort']}; g['temporalCoverage'] = F[n]['zeit']
+    return g
+
+ld = lambda g: json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 
 def jsonld_home(l):
     t = T[l]; url = home_url(l)
-    g = [{'@type': 'WebSite', '@id': f'{BASE}/#website', 'url': f'{BASE}/', 'name': 'Truth Files', 'inLanguage': LANGS},
+    return ld([org(), website(),
          {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['description'], 'inLanguage': l,
           'isPartOf': {'@id': f'{BASE}/#website'}, 'about': {'@id': f'{BASE}/#game'}, 'primaryImageOfPage': f'{BASE}/lp/og.jpg'},
          game(l),
          {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [
-             {'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}]
-    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
+             {'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}])
 
-def jsonld_case(l):
-    t = T[l]; url = case_url(l)
-    g = [{'@type': 'WebPage', '@id': url, 'url': url, 'name': t['case_title'], 'description': t['case_description'], 'inLanguage': l,
-          'isPartOf': {'@id': f'{BASE}/#website'}, 'about': {'@id': url + '#case'}, 'primaryImageOfPage': f'{BASE}/lp/og.jpg',
-          'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
+def jsonld_case(l, n):
+    t = txt(l, n); url = case_url(l, n)
+    g = [org(), website(),
+         {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['case_title'], 'description': t['case_description'], 'inLanguage': l,
+          'isPartOf': {'@id': f'{BASE}/#website'}, 'about': {'@id': url + '#case'}, 'primaryImageOfPage': f'{BASE}/{OG[n]}', 'breadcrumb': {'@id': url + '#pfad'}},
+         {'@type': 'BreadcrumbList', '@id': url + '#pfad', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': 'Truth Files', 'item': home_url(l)},
-              {'@type': 'ListItem', 'position': 2, 'name': t['case_h'], 'item': url}]}},
-         game(l)]
-    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
+              {'@type': 'ListItem', 'position': 2, 'name': t['case_h'], 'item': url}]},
+         fallspiel(l, n)]
+    if t.get('fragen'): g.append({'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [
+        {'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['fragen']]})
+    return ld(g)
 
 def langs_nav(cur, cls, href):
     if len(LANGS) < 2: return ''
@@ -96,8 +140,8 @@ def alt_json(l, rel):
     d = {x: {'url': rel(x), 'hint': T[x]['lang_hint'], 'go': T[x]['lang_go'], 'stay': T[x]['lang_stay']} for x in LANGS if x != l}
     return '<script type="application/json" id="alt">' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
-def fill(tpl, l, blocks):
-    t = T[l]
+def fill(tpl, l, blocks, t=None):
+    t = t or T[l]
     def sub(m):
         k = m.group(1)
         if k in blocks: return blocks[k]
@@ -109,6 +153,12 @@ def fill(tpl, l, blocks):
     if left: sys.exit(f'{l}: nicht ersetzt {left}')
     return out
 
+def fuss(l):
+    """Fußzeile: Android-App (blendet lp/pwa.js in der App selbst aus) und Facebook-Seite der Sprache."""
+    t = T[l]
+    return (f'<p class="fusslinks"><a class="gplay" href="{PLAY_URL}" rel="noopener">{e(t["gplay"])}</a>'
+            + (f' <a href="{FACEBOOK[l]}" rel="noopener">{e(t["facebook"])}</a>' if l in FACEBOOK else '') + '</p>')
+
 def common(l, url_of, rel):
     t = T[l]
     return {
@@ -117,6 +167,7 @@ def common(l, url_of, rel):
         'LANGS': langs_nav(l, 'langs', rel), 'LANGS_FOOT': langs_nav(l, 'langs foot', rel),
         'OGALT': '\n'.join(f'<meta property="og:locale:alternate" content="{T[x]["og_locale"]}">' for x in LANGS if x != l),
         'LANGNOTE': f'<p class="langnote">{e(t["case_lang_note"])}</p>' if t['case_lang_note'] else '',
+        'FUSS_LINKS': fuss(l),
         'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
     }
 
@@ -127,8 +178,8 @@ def home(l):
         'R': R, 'case_url': f'{t["case_slug"]}/',
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
-        'STACK': f'<figure class="s0"><img src="{R}img/titel_paar_a.webp" alt="" width="900" height="1600"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
-            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock">{e(t["buy_tag"] if n in MORE else t["soon_p"])}</span></figure>' for i, (c, n, o) in enumerate(soon(l))),
+        'STACK': f'<figure class="s0"><img src="{R}img/titel_paar_a.webp" alt="" width="900" height="1600" loading="lazy"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
+            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock" data-l="{e(t["buy_tag"] if n in MORE else t["soon_p"])}"></span></figure>' for i, (c, n, o) in enumerate(soon(l))),
         'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
         'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l) if n not in MORE),
@@ -144,22 +195,82 @@ def home(l):
     out = fill(TPL['home'], l, b)
     return out.replace('<script src="../lp/lang.js">', alt_json(l, lambda x: f'../{x}/') + '\n<script src="../lp/lang.js">')
 
-def case(l):
-    t = T[l]; R = '../../'
-    rel = lambda x: f'../../{x}/{T[x]["case_slug"]}/'
-    b = common(l, case_url, rel)
+HOCH = '(max-width:820px),(max-aspect-ratio:4/5)'   # wie in lp/site.css: Handy und Hochformat
+QUER = '(min-width:821px) and (min-aspect-ratio:801/1000)'
+def szene(l, n, R):
+    """Bilder und Zahlen der Szene mit der Lampe. Fall 1: ein Hochformat-Bild. Weitere Fälle: Querformat, am Handy ein eigener Ausschnitt."""
+    t = txt(l, n)
+    if n == 1:
+        b = {'HERO_PRELOAD': f'<link rel="preload" href="{R}lp/hero.webp" as="image" fetchpriority="high">', 'SCENE_CLS': '',
+             'HERO_DARK': f'<img class="dark" src="{R}lp/hero.webp" alt="" aria-hidden="true">',
+             'HERO_LIT': f'<img class="lit" id="lit" src="{R}lp/hero.webp" alt="{e(t["hero_alt"])}">',
+             'VERDICT_IMG': f'{R}lp/auguste.webp', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
+        return b, {}
+    f = F[n]; q, h = f'{R}{f["bild"]}.webp', f'{R}{f["bild"]}-hoch.webp'
+    pic = lambda attr: f'<picture><source media="{HOCH}" srcset="{h}" width="1000" height="1333"><img {attr} src="{q}" width="2240" height="1260"'
+    b = {'HERO_PRELOAD': f'<link rel="preload" href="{h}" as="image" fetchpriority="high" media="{HOCH}">\n<link rel="preload" href="{q}" as="image" fetchpriority="high" media="{QUER}">',
+         'SCENE_CLS': f' class="quer" style="--bild-x:{f["bild_x"]}"',
+         'HERO_DARK': pic('class="dark"') + ' alt="" aria-hidden="true"></picture>',
+         'HERO_LIT': pic('class="lit" id="lit"') + f' alt="{e(t["hero_alt"])}"></picture>',
+         'VERDICT_IMG': R + f['stimme_bild'], 'BG_WAHR': R + f['bg_wahr'], 'BG_AKTE': R + f['bg_akte']}
+    return b, {k: f[k] for k in ('pos', 'pos_hoch', 'start')}
+
+COVER = {1: 'lp/covers/cover_silberberg', **{n: MORE[n][0] for n in MORE}}
+def case(l, n=1):
+    t = txt(l, n); R = '../../'
+    rel = lambda x: f'../../{x}/{slug(x, n)}/'
+    b = common(l, lambda x: case_url(x, n), rel)
+    bilder, zahlen = szene(l, n, R)
+    # Fall 1: Bilder unter lp/, weitere Fälle: die Bilder des Spiels
+    bild = lambda i: f'{R}lp/{i}.webp' if n == 1 else f'{R}{F[n]["spiel"]}img/{i}.webp'
+    b.update(bilder)
     b.update({
-        'R': R,
+        'R': R, 'FALL': f'fall{n}', 'OGIMG': f'{BASE}/{OG[n]}', 'H1': e(t.get('h1', t['case_h'])),
+        'F1_H': e(T[l]['case_h']), 'F1_PLAY': R + T[l]['play_url'],
         'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
         'COUNT0': e(t['count'].replace('{n}', '0')),
-        'STEPS': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
-        'COVERS': '\n        '.join(f'<a class="open" href="{R}{MORE[n][1]}?lang={l}" data-fall="fall{n}"><figure><img src="{R}{MORE[n][0]}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(t["more_cases"][i]["h"])}<small data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</small></figcaption></figure></a>' for i, n in enumerate(sorted(MORE))),
-        'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{R}lp/{p["id"]}.webp" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="560" height="746"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
-        'JSONLD': jsonld_case(l),
-        'I18N': json.dumps({k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/'),
+        'STEPS': '\n      '.join(f'<li class="rv"><img src="{bild(s["img"])}" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
+        'COVERS': '\n        '.join(f'<a class="open" href="../{slug(l, m)}/" data-fall="fall{m}"><figure><img src="{R}{COVER[m]}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(m)))}</b>{e(txt(l, m)["case_h"])}<small data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</small></figcaption></figure></a>' for m in FAELLE if m != n),
+        'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{bild(p["id"])}" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="{560 if n == 1 else 720}" height="{746 if n == 1 else 960}"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
+        'ORTE': orte(t, bild) if t.get('orte') else '', 'FRAGEN': fragen(t, R) if t.get('fragen') else '',
+        'JSONLD': jsonld_case(l, n),
+        'I18N': json.dumps({**{k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, **zahlen}, ensure_ascii=False).replace('</', '<\\/'),
     })
-    out = fill(TPL['case'], l, b)
+    out = fill(TPL['case'], l, b, t)
     return out.replace('<script src="../../lp/lang.js">', alt_json(l, rel) + '\n<script src="../../lp/lang.js">')
+
+def orte(t, bild):
+    fig = '\n      '.join(f'<figure class="ort rv"><img src="{bild(o["img"])}" alt="{e(o["alt"])}" loading="lazy" width="1280" height="720"><figcaption><h3>{e(o["t"])}</h3><p>{e(o["p"])}</p></figcaption></figure>' for o in t['orte'])
+    return f'''
+<!-- 3b · Schauplätze -->
+<section id="orte" class="band">
+  <div class="inner">
+    <p class="kicker rv">{e(t['orte_kicker'])}</p>
+    <h2 class="rv">{e(t['orte_h'])}</h2>
+    <div class="orte">
+      {fig}
+    </div>
+  </div>
+</section>
+'''
+
+def fragen(t, R):
+    dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['fakten'])
+    qa = '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['fragen'])
+    return f'''
+<!-- 7 · Der Fall in Kürze und Fragen dazu -->
+<section id="fragen" class="band faq">
+  <div class="inner">
+    <p class="kicker rv">{e(t['faq_kicker'])}</p>
+    <h2 class="rv">{e(t['fragen_h'])}</h2>
+    <dl class="fakten rv">{dl}</dl>
+    <div class="qa">
+      {qa}
+    </div>
+    <p class="rv schluss"><a class="btn big" href="{R}{e(t['play_url'])}" data-weiter>{e(t['play_free'])}</a> <a class="btn ghost gplay" href="{PLAY_URL}" rel="noopener">{e(t['gplay'])}</a></p>
+  </div>
+</section>
+'''
 
 def akten(l, R):
     """Auswahl im App-Eingang: alle spielbaren Fälle; lp/app.js stellt den Fall aus dem eigenen Land groß nach oben."""
@@ -185,11 +296,13 @@ def app(l):
     return fill(TPL['app'], l, b)
 
 for l in LANGS:
-    d = os.path.join(ROOT, l); os.makedirs(os.path.join(d, T[l]['case_slug']), exist_ok=True)
+    d = os.path.join(ROOT, l)
     os.makedirs(os.path.join(d, 'app'), exist_ok=True)
     open(os.path.join(d, 'app', 'index.html'), 'w', encoding='utf-8').write(app(l))
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(home(l))
-    open(os.path.join(d, T[l]['case_slug'], 'index.html'), 'w', encoding='utf-8').write(case(l))
+    for n in FAELLE:
+        os.makedirs(os.path.join(d, slug(l, n)), exist_ok=True)
+        open(os.path.join(d, slug(l, n), 'index.html'), 'w', encoding='utf-8').write(case(l, n))
 
 # Sprachweiche: gespeicherte Wahl, sonst Browsersprache, sonst Standard
 links = ''.join(f'<a href="{l}/" hreflang="{l}" lang="{l}">{e(T[l]["name"])}</a>' for l in LANGS)
@@ -252,12 +365,12 @@ nf = f'''<!DOCTYPE html>
 '''
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for f in (home_url, case_url):
+# Sitemap: Startseiten und Fallseiten mit Sprachpaaren und Hauptbild. Die Spiele selbst (spiel.html, fall2/, fall3/) stehen auf noindex.
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for f, bilder in [(home_url, ['lp/og.jpg'])] + [((lambda l, n=n: case_url(l, n)), [OG[n]] + ([F[n]['bild'] + '.webp'] if n > 1 else [])) for n in FAELLE]:
     for l in LANGS:
-        sm.append(f'<url><loc>{f(l)}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS) + '</url>')
-for n in sorted(MORE):
-    sm.append(f'<url><loc>{BASE}/{MORE[n][1]}</loc></url>')
+        sm.append(f'<url><loc>{f(l)}</loc><lastmod>{site["lastmod"]}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS)
+                  + f'<xhtml:link rel="alternate" hreflang="x-default" href="{f(site["default"])}"/>' + ''.join(f'<image:image><image:loc>{BASE}/{i}</image:loc></image:image>' for i in bilder) + '</url>')
 sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

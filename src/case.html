@@ -11,7 +11,7 @@
 {{HREFLANG}}
 <meta property="og:title" content="{{og_title}}">
 <meta property="og:description" content="{{og_description}}">
-<meta property="og:image" content="{{base}}/lp/og.jpg">
+<meta property="og:image" content="{{OGIMG}}">
 <meta property="og:url" content="{{url}}">
 <meta property="og:locale" content="{{og_locale}}">
 {{OGALT}}
@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{{R}}lp/hero.webp" as="image" fetchpriority="high">
+{{HERO_PRELOAD}}
 <link rel="preload" href="{{R}}lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{R}}lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{{R}}favicon.svg" type="image/svg+xml">
@@ -32,20 +32,20 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
-<link rel="stylesheet" href="{{R}}lp/site.css?v=19">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=20">
 </head>
 <body>
 
 <!-- 1 · Der Raum im Dunkeln -->
-<section id="scene" aria-label="{{scene_label}}">
+<section id="scene"{{SCENE_CLS}} aria-label="{{scene_label}}">
   <div class="stage" id="stage">
-    <img class="dark" src="{{R}}lp/hero.webp" alt="" aria-hidden="true">
-    <img class="lit" id="lit" src="{{R}}lp/hero.webp" alt="{{hero_alt}}">
+    {{HERO_DARK}}
+    {{HERO_LIT}}
     <div class="spots" id="spots"></div>
     <div class="grain"></div>
   </div>
 
-  <h1 class="vh">{{case_h}}</h1>
+  <h1 class="vh">{{H1}}</h1>
   <header class="brand"><a class="home" href="../" title="{{all_cases}}"><span>Truth</span> <b>Files</b><small>{{h1_sub}}</small></a></header>
   {{LANGS}}
 
@@ -66,7 +66,7 @@
   </div>
 
   <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
-    <img src="{{R}}lp/auguste.webp" alt="{{verdict_who}}">
+    <img src="{{VERDICT_IMG}}" alt="{{verdict_who}}" fetchpriority="low">
     <div>
       <h2 id="vh">{{verdict_h}}</h2>
       <q>{{verdict_q}}</q>
@@ -84,7 +84,7 @@
 
 <!-- 2 · Wahr -->
 <section id="wahr" class="band town">
-  <div class="bg" style="background-image:url({{R}}lp/stadt.webp)"></div>
+  <div class="bg" data-bg="{{BG_WAHR}}"></div>
   <div class="inner rv">
     <p class="kicker">{{true_kicker}}</p>
     <h2>{{true_h}}</h2>
@@ -104,7 +104,7 @@
     <p class="hint rv">{{board_hint}}</p>
   </div>
 </section>
-
+{{ORTE}}
 <!-- 4 · So ermittelst du -->
 <section id="how" class="band paper">
   <div class="inner">
@@ -123,7 +123,7 @@
     <div>
       <p class="kicker">{{voice_kicker}}</p>
       <h2>{{voice_h}}</h2>
-      <p class="lead">{{voice_p}} <span class="dim">{{voice_tag}} · {{audio_len}}</span></p>
+      <p class="lead">{{voice_p}} <span class="dim">{{voice_tag}} ·&nbsp;{{audio_len}}</span></p>
       <div class="wave" id="wave" aria-hidden="true"></div>
     </div>
     <audio id="aud" src="{{R}}{{audio}}" preload="none"></audio>
@@ -132,9 +132,9 @@
 
 <!-- 6 · Der Fall -->
 <section id="case" class="band final">
-  <div class="bg" style="background-image:url({{R}}lp/friedhof.webp)"></div>
+  <div class="bg" data-bg="{{BG_AKTE}}"></div>
   <div class="inner">
-    <div class="file rv" data-fall="fall1">
+    <div class="file rv" data-fall="{{FALL}}">
       <div class="tab">{{file_tab}}</div>
       <div class="stamp" data-owned="{{owned}}">{{stamp}}</div>
       <p class="meta">{{case_meta}}</p>
@@ -153,12 +153,13 @@
     </div>
   </div>
 </section>
-
+{{FRAGEN}}
 <footer>
   <div class="brand small"><span>Truth</span> <b>Files</b></div>
   <p>{{tagline}}</p>
   <p class="dim">{{foot_note}}</p>
   <p><a class="back" href="../">← {{all_cases}}</a></p>
+  {{FUSS_LINKS}}
   <nav><a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a></nav>
   {{LANGS_FOOT}}
 </footer>
@@ -166,11 +167,11 @@
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
 <script src="{{R}}lp/lang.js"></script>
-<script src="{{R}}lp/pwa.js?v=5" defer></script>
-<script src="{{R}}lp/site.js?v=2"></script>
+<script src="{{R}}lp/pwa.js?v=6" defer></script>
+<script src="{{R}}lp/site.js?v=3"></script>
 <script src="{{R}}lp/post.js" defer></script>
-<script src="{{R}}lp/frei.js" defer></script>
+<script src="{{R}}lp/frei.js?v=5" defer></script>
 <script src="{{R}}lp/zaehl.js" defer></script>
-<script src="{{R}}lp/weiter.js?v=4" defer data-weiter data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
+<script src="{{R}}lp/weiter.js?v=5" defer data-weiter data-hier="{{FALL}}" data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-play="{{F1_PLAY}}" data-cont="{{cont_b}}" data-case="{{F1_H}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 </body>
 </html>

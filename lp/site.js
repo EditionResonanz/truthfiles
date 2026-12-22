@@ -2,16 +2,23 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const scene = $('#scene'), lit = $('#lit'), spotsEl = $('#spots');
-const IMG_W = 1530, IMG_H = 2720;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const I = JSON.parse($('#i18n').textContent);
 const touch = matchMedia('(hover: none)').matches;
 if (touch) $('#taskTxt').textContent = I.task_touch;
 /* Sprachwahl merken */
 
-/* Spuren im Bild (Anteile der Bildbreite/-höhe). Nichts davon verrät die Lösung. */
-const POS = [ {x:.68, y:.685, rot:-3}, {x:.73, y:.815, rot:2}, {x:.82, y:.43, rot:-2}, {x:.90, y:.575, rot:3} ];
-const CLUES = POS.map((p,i) => ({...p, t: I.clues[i].t, s: I.clues[i].s}));
+/* Spuren im Bild (Anteile der Bildbreite/-höhe). Nichts davon verrät die Lösung.
+   Fall 1 steht hier; weitere Fälle bringen pos (Querbild), pos_hoch (Ausschnitt fürs Handy) und start (erster Lichtfleck) in #i18n mit. */
+const POS = I.pos || [[.68, .685, -3], [.73, .815, 2], [.82, .43, -2], [.90, .575, 3]];
+const START = I.start || [.55, .62];
+const CLUES = POS.map((p,i) => ({x: p[0], y: p[1], rot: p[2], t: I.clues[i].t, s: I.clues[i].s}));
+/* Handy und Hochformat zeigen bei Querbildern einen eigenen Ausschnitt (<picture>): dann gelten dessen Anteile */
+function lage(){
+  if (!I.pos_hoch) return;
+  const p = lit.naturalHeight > lit.naturalWidth ? I.pos_hoch : I.pos;
+  CLUES.forEach((c,i) => { c.x = p[i][0]; c.y = p[i][1]; });
+}
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const found = new Set();
 let done = false, beamOn = false;
@@ -20,6 +27,7 @@ let done = false, beamOn = false;
 function imgRect(){
   const r = lit.getBoundingClientRect(), cs = getComputedStyle(lit);
   const fit = cs.objectFit, [px, py] = cs.objectPosition.split(' ').map(v => parseFloat(v)/100);
+  const IMG_W = I.pos ? lit.naturalWidth || 16 : 1530, IMG_H = I.pos ? lit.naturalHeight || 9 : 2720;
   const k = fit === 'cover' ? Math.max(r.width/IMG_W, r.height/IMG_H) : Math.min(r.width/IMG_W, r.height/IMG_H);
   const w = IMG_W*k, h = IMG_H*k;
   return {left: r.left + (r.width-w)*px, top: r.top + (r.height-h)*py, w, h, el: r};
@@ -63,7 +71,7 @@ function placeSpots(){
 }
 
 /* Lichtkegel */
-let tx = 0, ty = 0, cx = 0, cy = 0, radius = 0, targetR = 0, lastMove = 0, dwell = {};
+let tx = 0, ty = 0, cx = 0, cy = 0, radius = 0, targetR = 0, lastMove = 0, dwell = {}, ruhe = null; // ruhe: Zeiger seit dem Klick auf „Akte öffnen“ unbewegt, zählt nicht als Fund
 function setBeam(x, y){ const r = lit.getBoundingClientRect(); tx = x - r.left; ty = y - r.top; lastMove = performance.now(); if (!beamOn){ beamOn = true; cx = tx; cy = ty; } }
 function beamSize(){ const r = lit.getBoundingClientRect(); return Math.max(110, Math.min(r.width, r.height) * (innerWidth < 821 ? .2 : .17)); }
 
@@ -87,7 +95,8 @@ function tick(now){
     const fl = reduce ? 1 : (1 + Math.sin(now/90)*.012 + (Math.random() < .01 ? -.12 : 0));
     lit.style.setProperty('--x', cx+'px'); lit.style.setProperty('--y', cy+'px'); lit.style.setProperty('--r', (radius*fl)+'px');
     // Treffer prüfen
-    if (beamOn){
+    if (ruhe && Math.hypot(tx-ruhe.x, ty-ruhe.y) > 24) ruhe = null;
+    if (beamOn && !ruhe){
       const r = lit.getBoundingClientRect(), s = spotsEl.getBoundingClientRect();
       CLUES.forEach((c,i) => {
         if (found.has(i)) return;
@@ -197,7 +206,7 @@ async function typeLines(){
   $('#task').classList.remove('hide');
   scene.classList.add('hunting');
   // Erst jetzt geht die Lampe an: in der Mitte des Bildes, damit man sieht, was gemeint ist
-  if (!beamOn){ const R = imgRect(); setBeam(R.left + R.w*.55, R.top + R.h*.62); lastMove = performance.now() - 3500; }
+  if (!beamOn){ const R = imgRect(); setBeam(R.left + R.w*START[0], R.top + R.h*START[1]); lastMove = performance.now() - 3500; }
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -208,6 +217,7 @@ window.tfScene = {begin: () => begin(soundOn)};
 addEventListener('tf-snd', e => { soundOn = !!e.detail; if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); });
 function begin(withSound){
   if (started) return; started = true;
+  if (beamOn) ruhe = {x:tx, y:ty};
   if (!withSound){ soundOn = false; paintSnd(); } else { audio(); unlockMom(); }
   if (gate){ gate.classList.add('gone'); setTimeout(() => gate.remove(), 700); }
   if (ready) typeLines(); else wantStart = true;
@@ -215,13 +225,18 @@ function begin(withSound){
 if (gate){ $('#gateBtn').addEventListener('click', () => begin(soundOn));
 $('#gateQuiet').addEventListener('click', () => begin(false)); }
 addEventListener('keydown', e => { if (gate && !started && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); begin(soundOn); } });
-function init(){ placeSpots(); requestAnimationFrame(tick); ready = true; if (wantStart) typeLines(); }
-if (lit.complete) init(); else lit.addEventListener('load', init);
+function init(){ lage(); placeSpots(); requestAnimationFrame(tick); ready = true; if (wantStart) typeLines(); }
+if (lit.complete) init(); else lit.addEventListener('load', init, {once:true});
+if (I.pos_hoch) lit.addEventListener('load', () => { lage(); placeSpots(); });
 addEventListener('resize', placeSpots);
 
 /* ---------- Einblenden beim Scrollen ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.18});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* Große Hintergrundbilder weiter unten erst laden, wenn man in ihre Nähe kommt: das erste Bild hat Vorrang */
+const nah = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.style.backgroundImage = `url(${e.target.dataset.bg})`; nah.unobserve(e.target); } }), {rootMargin:'1400px 0px'});
+document.querySelectorAll('[data-bg]').forEach(el => nah.observe(el));
 
 /* Parallaxe der Hintergründe */
 const bgs = [...document.querySelectorAll('.bg')];

@@ -44,6 +44,9 @@ const TEXT = {
 };
 let ev = null;
 const show = on => btns.forEach(b => { b.hidden = !on; });
+// In der App selbst (installiert oder Play Store) verschwindet auch der Hinweis auf Google Play in der Fußzeile.
+let storeApp = false; try { storeApp = sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
+if (standalone || storeApp || ios) document.querySelectorAll('.gplay').forEach(a => { a.hidden = true; });
 if (standalone) { show(false); return; }
 show(true);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; const j = document.querySelector('.tfi .tfij'); if (j) j.hidden = false; });

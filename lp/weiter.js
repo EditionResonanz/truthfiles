@@ -23,6 +23,9 @@
   for (i = 0; i < da.length; i++) if (da[i].f === zuletzt) w = da[i];
   if (!w) for (i = 0; i < da.length; i++) if (!da[i].S.solved){ w = da[i]; break; }
   if (!w) w = da[0];
+  /* Auf der Seite eines Falls (data-hier) gehört der Balken zu diesem Fall, wenn er schon begonnen ist. */
+  var hier = d.hier || 'fall1';
+  if (d.hier) for (i = 0; i < da.length; i++) if (da[i].f === hier) w = da[i];
   var solved = !!w.S.solved;
   function go(){
     var bar = document.createElement('a');
@@ -33,7 +36,7 @@
     bar.appendChild(b); bar.appendChild(s); bar.appendChild(p);
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('hasweiter');
-    if (w.f !== 'fall1' || me.hasAttribute('data-nurbalken')) return;
+    if (w.f !== hier || me.hasAttribute('data-nurbalken')) return;
     var bs = document.querySelectorAll('a[data-weiter]');
     for (var i = 0; i < bs.length; i++) { bs[i].href = w.u; bs[i].textContent = solved ? d.arch : d.btn; }
   }

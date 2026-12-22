@@ -20,6 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{{R}}lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{R}}lp/stadt.webp" as="image" fetchpriority="high">
 <link rel="icon" href="{{R}}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{R}}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -29,8 +30,8 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
-<link rel="stylesheet" href="{{R}}lp/site.css?v=18">
-<link rel="stylesheet" href="{{R}}lp/home.css?v=18">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=20">
+<link rel="stylesheet" href="{{R}}lp/home.css?v=19">
 </head>
 <body class="home">
 
@@ -137,8 +138,8 @@
 
 <!-- 4 · Wahr -->
 <section class="band town lit">
-  <div class="bg" style="background-image:url({{R}}lp/friedhof.webp)"></div>
-  <div class="bglit" aria-hidden="true" style="background-image:url({{R}}lp/friedhof.webp)"></div>
+  <div class="bg" data-bg="{{R}}lp/friedhof.webp"></div>
+  <div class="bglit" aria-hidden="true" data-bg="{{R}}lp/friedhof.webp"></div>
   <div class="inner rv">
     <p class="kicker">{{true_kicker}}</p>
     <h2>{{true_h}}</h2>
@@ -176,6 +177,7 @@
   <div class="brand small"><span>Truth</span> <b>Files</b></div>
   <p>{{tagline}}</p>
   <p class="dim">{{foot_note}}</p>
+  {{FUSS_LINKS}}
   <nav><a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a></nav>
   {{LANGS_FOOT}}
 </footer>
@@ -183,16 +185,16 @@
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
 <script src="{{R}}lp/lang.js"></script>
-<script src="{{R}}lp/pwa.js?v=5" defer></script>
+<script src="{{R}}lp/pwa.js?v=6" defer></script>
 <button class="wsnd" type="button" hidden data-base="{{R}}lp/audio/" data-on="{{snd_on}}" data-off="{{snd_off}}"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">{{snd_on}}</span></button>
 <script src="{{R}}lp/wetter.js?v=2" defer></script>
 <script src="{{R}}lp/post.js" defer></script>
 <script src="{{R}}lp/zaehl.js" defer></script>
-<script src="{{R}}lp/weiter.js?v=4" defer data-weiter data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
+<script src="{{R}}lp/weiter.js?v=5" defer data-weiter data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-play="{{R}}{{play_url}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 <script src="{{R}}lp/szene.js?v=5" defer></script>
 <script src="{{R}}lp/katze.js?v=5" defer></script>
-<script src="{{R}}lp/home.js?v=2"></script>
+<script src="{{R}}lp/home.js?v=3"></script>
 <script src="/lp/kauf.js?v=6" defer></script>
-<script src="{{R}}lp/frei.js?v=4" defer></script>
+<script src="{{R}}lp/frei.js?v=5" defer></script>
 </body>
 </html>

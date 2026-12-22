@@ -23,6 +23,7 @@ body.home{background:var(--ink)}
 .hstack .s3{z-index:4;left:6%;bottom:6%;width:40%;aspect-ratio:16/10;transform:rotate(5deg)}
 .hstack .s4{z-index:4;right:2%;bottom:2%;width:40%;aspect-ratio:16/10;transform:rotate(-5deg)}
 .hstack .s1 img,.hstack .s2 img,.hstack .s3 img,.hstack .s4 img{filter:brightness(.9)}
+.hstack .lock::after{content:attr(data-l)}
 .hstack .lock{position:absolute;top:8px;right:8px;font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:rgba(11,9,8,.8);color:var(--brass);padding:4px 7px;border-radius:2px}
 .hstack:hover .s0{transform:rotate(0) scale(1.04)}
 .hstack:hover .s1{transform:rotate(-11deg) translateX(-10px)}
