@@ -164,7 +164,7 @@
       var p = document.createElement('p'); p.style.cssText = 'margin:' + (i ? '7px' : '0') + ' 0 0;font-size:15px;line-height:1.45;color:#f3ebe1';
       tx(lang, s).split('*').forEach(function (t, j) { var n = document.createElement(j % 2 ? 'b' : 'span'); n.textContent = t; if (j % 2) n.style.color = '#e9b949'; p.appendChild(n); });
       d.appendChild(p); });
-    nachEl.parentNode.insertBefore(d, nachEl.nextSibling);
+    nachEl.parentNode.appendChild(d);   // ans Ende, unter „Neues Indiz“
     // Die Antwort bleibt von Anfang an lesbar, die Karte folgt darunter
     var m = d.parentNode, oben = antwEl.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 10;
     m.scrollTop = Math.min(oben, m.scrollHeight);
@@ -186,7 +186,7 @@
     });
     el.parentNode.insertBefore(b, el.nextSibling);
     if (letzte && letzte.antwort === o.antwort) { hoerKnopf(b, letzte.a, lang); letzte = null; }
-    if (karte && karte.antwort === o.antwort) { zeigeKarte(el, b, karte, lang); karte = null; }
+    if (karte && karte.antwort === o.antwort) { var kk = karte; karte = null; setTimeout(function () { zeigeKarte(el, b, kk, lang); }, 0); }   // erst nach den Meldungen des Spiels
   }
   window.tfVerhoer = { frage: frage, stopp: stopp, meldeKnopf: meldeKnopf, hoerKnopf: hoerKnopf, geraet: geraet, kaufblatt: kaufblatt, server: true };
 })();

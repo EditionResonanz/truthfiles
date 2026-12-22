@@ -178,7 +178,7 @@
     },
     {
       "q": "Can I play with a partner or friends?",
-      "a": "Yes. As a pair you can investigate every case at one screen. Group mode with separate roles is available for Case 1, “The Bridegroom of Silberberg”. There you play with 2 to 6 devices, whether phone, tablet or laptop: each device gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a device, so up to twelve can play. Every device can use its own language. You don't need to be in the same room: everyone plays on their own device and you talk by phone or video call."
+      "a": "Yes. As a pair you can investigate every case at one screen. Group mode with separate roles is available for Case 1, “The Bridegroom of Silberberg”, and Case 2, “The Singer of Islington”. There you play with 2 to 6 devices, whether phone, tablet or laptop: each device gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a device, so up to twelve can play. Every device can use its own language. You don't need to be in the same room: everyone plays on their own device and you talk by phone or video call."
     },
     {
       "q": "Who is the game for?",
@@ -279,7 +279,7 @@
   "cta_group": "Play as a group",
   "grp_kicker": "Solo or together",
   "grp_h": "Investigate alone, as a pair or as a group with up to six devices.",
-  "grp_p": "Every case can be solved alone or together at one screen. Group mode with separate roles on several devices is available for Case 1, “The Bridegroom of Silberberg”: each device, whether phone, tablet or laptop, gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
+  "grp_p": "Every case can be solved alone or together at one screen. Group mode with separate roles on several devices is available for Case 1, “The Bridegroom of Silberberg”, and Case 2, “The Singer of Islington”. Each device, whether phone, tablet or laptop, gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
   "grp": [
     {
       "h": "Solo",
@@ -293,8 +293,8 @@
     },
     {
       "h": "As a group",
-      "n": "2 to 6 devices · Case 1",
-      "p": "Inspector, police surgeon, reporter, private detective, family confidant and handwriting expert: each role sees different files. Join with a code, no account needed. From seven people, two share a device, so up to twelve can play."
+      "n": "2 to 6 devices · Cases 1 and 2",
+      "p": "Each device holds a different part of the case file, and you learn the rest only from each other. Join with a code, no account needed. From seven people, two share a device, so up to twelve can play."
     }
   ],
   "grp_print": "For game nights, the case files are also available to print.",

@@ -46,6 +46,7 @@ SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/c
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
 GROUP_URL = '/g/'
+GRUPPE = (1, 2)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
@@ -101,8 +102,8 @@ def fallspiel(l, n):
     """Ein Fall als eigenes Spiel, für die Fallseite."""
     t = txt(l, n); url = case_url(l, n)
     g = {**SPIELTYP, '@id': url + '#case', 'name': t['case_h'], 'url': url, 'description': t['case_description'], 'image': f'{BASE}/{OG[n]}', 'genre': t['genre'],
-         'playMode': ['SinglePlayer', 'MultiPlayer'] if n == 1 else 'SinglePlayer',   # Gruppenmodus gibt es nur für Fall 1
-         'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, **({'maxValue': 12} if n == 1 else {})},
+         'playMode': ['SinglePlayer', 'MultiPlayer'] if n in GRUPPE else 'SinglePlayer',
+         'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, **({'maxValue': 12} if n in GRUPPE else {})},
          'timeRequired': 'PT2H', 'isPartOf': {'@id': f'{BASE}/#game'}, 'publisher': {'@id': f'{BASE}/#org'},
          'offers': [angebot(t['buy_tag'], '0', url), angebot(t['case_h'], PREIS[n], url)]}
     if n > 1: g['contentLocation'] = {'@type': 'Place', 'name': t['ort']}; g['temporalCoverage'] = F[n]['zeit']
@@ -256,8 +257,9 @@ def orte(t, bild):
 '''
 
 def fragen(t, R):
+    link = lambda q: f'<br><a href="{e(q["link"][0])}">{e(q["link"][1])}</a>' if q.get('link') else ''
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['fakten'])
-    qa = '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['fragen'])
+    qa = '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}{link(q)}</p></details>' for q in t['fragen'])
     return f'''
 <!-- 7 · Der Fall in Kürze und Fragen dazu -->
 <section id="fragen" class="band faq">
