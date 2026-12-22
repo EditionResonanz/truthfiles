@@ -418,6 +418,43 @@
           "Sie haben Zeit bis zu seiner Beerdigung."
         ]
       ]
+    },
+    "ruf": {
+      "wer": "Auguste Wendler, die Mutter des Toten",
+      "dunkel": "Eine Stimme im Dunkeln",
+      "anfang": "Du fragst den Wachtmeister nach dem Toten.",
+      "hoeren": "Seine Antwort anhören",
+      "licht": 2.1,
+      "dauer": 12.55,
+      "zeilen": [
+        [
+          0.6,
+          "Für mich nicht."
+        ],
+        [
+          2.1,
+          ""
+        ],
+        [
+          3.3,
+          "Er war mein Sohn."
+        ],
+        [
+          5.95,
+          "Bitte …"
+        ],
+        [
+          7.05,
+          "helfen Sie mir."
+        ],
+        [
+          9.2,
+          "Übernehmen Sie diesen Fall!"
+        ]
+      ],
+      "frage": "Sie wartet auf deine Antwort.",
+      "ja": "Ich übernehme den Fall",
+      "mehr": "Erst mehr erfahren"
     }
   },
   "fenster": {

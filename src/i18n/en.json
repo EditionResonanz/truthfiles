@@ -414,6 +414,43 @@
           "You have until his funeral."
         ]
       ]
+    },
+    "ruf": {
+      "wer": "Auguste Wendler, the dead man’s mother",
+      "dunkel": "A voice in the dark",
+      "anfang": "You ask the sergeant about the dead man.",
+      "hoeren": "Hear his answer",
+      "licht": 2.0,
+      "dauer": 12.65,
+      "zeilen": [
+        [
+          0.6,
+          "Not for me."
+        ],
+        [
+          2.0,
+          ""
+        ],
+        [
+          3.15,
+          "He was my son."
+        ],
+        [
+          5.75,
+          "Please …"
+        ],
+        [
+          7.0,
+          "help me."
+        ],
+        [
+          8.95,
+          "You must take this case!"
+        ]
+      ],
+      "frage": "She is waiting for your answer.",
+      "ja": "I’ll take the case",
+      "mehr": "Tell me more first"
     }
   },
   "fenster": {

@@ -281,7 +281,7 @@ function frame(now){
   gl.uniform1f(U.t, t % 600); gl.uniform1f(U.z, zges); gl.uniform1f(U.fl, fl); gl.uniform1f(U.dk, dark); gl.uniform1f(U.li, lamp.on);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   walk(t, zges, e); fensterLage(zges, e);
-  if (!still && vis) raf = requestAnimationFrame(frame);
+  if (!still && vis && !window.tfRuht) raf = requestAnimationFrame(frame);      // tfRuht: Eine Szene verdeckt die Straße (lp/auftritt.js)
 }
 // Ein Mann mit Schirm geht die Gasse hinunter in den Nebel. Sein Gang ist eine vorab gerechnete Bildfolge (lp/strasse/mann.webp),
 // Schrittlänge und Tempo passen zur Entfernung, seine Schritte hallen leiser, je weiter er weg ist.
@@ -389,12 +389,12 @@ async function oeffne(i){
   }
   if (l !== lauf) return; zurueck(); f.naechste = performance.now() + (n === 2 ? 60000 : 9000); sag(X.noch);
 }
-// Fahrt durch das Fenster in den Fall
+// Fahrt durch das Fenster: beim ersten Mal zu Wachtmeister und Mutter (lp/auftritt.js), danach gleich in den Fall
 function hinein(){
   if (ziehtHin) return; ziehtHin = true; const los = () => { location.href = ziel.href; }, seite = ziel && !/#/.test(ziel.getAttribute('href'));
   if (window.tfTon && tfTon.leise) tfTon.leise(0, .9); zeile.classList.remove('an'); wrap.classList.remove('fertig');
   lauf++; const z0 = schau.zz; const m0 = nahe.mass; weich(950, p => { schau.zz = z0 + p * p * 9; nahe.mass = m0 * (1 + p * p * 4); schau.schwarz = Math.max(0, (p - .45) / .55); });
-  setTimeout(() => { if (seite) los(); else { ziel.click(); setTimeout(() => { ziehtHin = false; schau.schwarz = 0; zurueck(); akt = 0; }, 900); } }, 980);
+  setTimeout(() => { if (window.tfAppell && !tfAppell.fertig()){ tfAppell.auf(); setTimeout(() => { ziehtHin = false; schau.schwarz = 0; zurueck(); akt = 0; }, 900); } else if (seite) los(); else { ziel.click(); setTimeout(() => { ziehtHin = false; schau.schwarz = 0; zurueck(); akt = 0; }, 900); } }, 980);
 }
 addEventListener('pageshow', e => { if (e.persisted && spielbar){ ziehtHin = false; schau.schwarz = 0; akt = 0; FEN.forEach(f => { f.war = false; }); zurueck(); sag(maus ? X.auf_maus : X.auf); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && schau.i >= 0 && !ziehtHin) zurueck(); });
@@ -441,7 +441,7 @@ addEventListener('deviceorientation', e => {
 }, {passive:true});
 
 addEventListener('resize', () => { size(); prog(); kick(); }, {passive:true});
-addEventListener('scroll', () => { prog(); kick(); }, {passive:true});
+addEventListener('scroll', () => { prog(); kick(); }, {passive:true}); addEventListener('tf-weiter', kick);
 new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }).observe(wrap);
 
 Promise.all([load(cv.dataset.img), load(cv.dataset.depth)]).then(([img, dep]) => {

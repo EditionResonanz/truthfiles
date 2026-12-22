@@ -26,7 +26,7 @@ function paint(){
   const an = on && laeuft();
   btn.setAttribute('aria-pressed', String(an));
   btn.classList.toggle('off', !an);
-  const wartet = on && !an && gewischt && L.ruf;          // gewischt, aber noch nie getippt: Der Knopf sagt, was fehlt
+  const wartet = on && !an && gewischt && L.ruf;          // angekommen, aber noch nie getippt: Der Knopf sagt groß, was fehlt
   btn.classList.toggle('ruf', !!wartet);
   const l = an ? L.off : wartet ? L.ruf : L.on;
   btn.title = l; btn.querySelector('.lbl').textContent = l;
@@ -77,7 +77,7 @@ function stop(){
 
 // Donner nach einem Blitz: nah = laut und gleich danach, fern = leiser und später
 function donner(kind){
-  if (!on || !started || !ac || document.hidden) return;
+  if (!on || !started || !ac || document.hidden || leise < .5) return;      // kein Donner, solange jemand spricht
   const r = wrap.getBoundingClientRect(); if (r.bottom < innerHeight * .2) return;
   const nah = kind === 'nah' || (kind !== 'fern' && Math.random() < .4);
   let i, list = nah ? NAH : FERN;
@@ -102,7 +102,7 @@ window.tfDonner = donner;
 // frühestens 45 Sekunden nach Beginn des Tons und nur, wenn die Szene im Bild ist.
 let schreiT = 0, schreiDone = false, lastDonner = 0;
 function schrei(){
-  if (schreiDone || !on || !started || !ac || document.hidden || !buf.schrei) return;
+  if (schreiDone || !on || !started || !ac || document.hidden || !buf.schrei || leise < .5) return;
   const r = wrap.getBoundingClientRect(); if (r.bottom < innerHeight * .5) return;
   if (ac.currentTime - lastDonner < 5) return;
   schreiDone = true;
@@ -141,7 +141,7 @@ document.addEventListener('visibilitychange', () => {
   if (!ac) return;
   if (document.hidden) ac.suspend(); else if (on && started){ ac.resume().catch(() => {}); setRain(); }
 });
-btn.hidden = false; paint();
+btn.hidden = false; paint(); setTimeout(() => { gewischt = true; paint(); }, 1200);
 // App: Ton gleich beim Öffnen versuchen (installierte Apps dürfen das meist). Bleibt er gesperrt, meldet die Seite das.
 window.tfTon = {start, on: () => on, laeuft,
   // Regen zurücknehmen, solange jemand spricht (0 bis 1)

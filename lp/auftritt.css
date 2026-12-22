@@ -1,4 +1,4 @@
-/* Truth Files · Auftritt am Tatort: der Wachtmeister geht, die Mutter bleibt */
+/* Truth Files · Auftritte: auf der Straße der Wachtmeister und die Mutter (.appell), am Tatort die Mutter (#scene) */
 .auftritt{position:absolute;inset:0 0 auto;height:100svh;z-index:6;overflow:hidden;visibility:hidden;color:var(--txt);cursor:auto;
   --gx:50%;--gy:34%;--r:0px;--hell:0}
 .auftritt.da{visibility:visible}
@@ -47,7 +47,7 @@
 .auftritt .ut{font:italic 400 clamp(23px,6.4vw,30px)/1.32 var(--serif);color:#fbf2e0;min-height:2.64em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
 .auftritt .ut span{animation:utein .35s ease-out both}
 @keyframes utein{from{opacity:0;transform:translateY(6px)}}
-.auftritt .wer{font:600 12.5px/1.4 var(--sans);color:var(--brass);letter-spacing:.03em;margin-bottom:8px}
+.auftritt .wer{font:600 12.5px/1.4 var(--sans);color:var(--brass);letter-spacing:.03em;margin-bottom:8px;text-wrap:balance}
 .auftritt .weg{position:absolute;z-index:4;right:14px;bottom:max(8px,env(safe-area-inset-bottom));background:none;border:0;color:var(--dim);font:500 13px var(--sans);text-decoration:underline;text-underline-offset:3px;padding:10px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s}
 .auftritt .weg.an{opacity:.9;visibility:visible}
 
@@ -65,10 +65,38 @@
 #scene.auf>.brand small{opacity:0;transition:opacity .6s}
 #scene.auf>.brand,#scene.auf>.langs,#scene.auf>.snd{z-index:8}
 
+/* Auf der Straße: eigene Bühne über der ganzen Seite, bis beide gesprochen haben */
+html.appell-an{overflow:hidden;overscroll-behavior:none}
+.appell{position:fixed;inset:0;z-index:70;background:#040303;opacity:0;transition:opacity .6s;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.appell[hidden]{display:none}
+.appell.an{opacity:1}
+.appell .auftritt{height:100%}
+.appell-an .wsnd,.appell-an .unten .wsnd{z-index:80;left:auto!important;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));bottom:auto}
+.appell-bittet .wsnd{opacity:0;pointer-events:none}
+.auftritt .aufgabe{transition:opacity .6s;text-wrap:balance}
+.auftritt.stimme .rede{bottom:auto;top:34%;padding:0 22px;background:none}
+/* Seine Antwort ist ein Knopf, solange der Browser den Ton noch sperrt */
+.auftritt .zuend.hoer{display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 36px);height:auto;min-height:72px;padding:14px 30px 14px 24px;border-radius:44px;background:#8e1f1c;border:1px solid #c4302b;color:#fff6e4;font:700 clamp(18px,5vw,21px)/1.25 var(--sans);text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.auftritt .zuend.hoer svg{width:34px;height:34px;margin:0;flex:none}
+.auftritt .zuend.hoer::after{inset:-1px;border-radius:inherit;border:2px solid rgba(226,84,76,.8);animation:rufe 1.9s ease-out infinite}
+@keyframes rufe{from{transform:scale(1);opacity:.9}to{transform:scale(1.14,1.4);opacity:0}}
+/* Danach: ihre Frage, darunter die Antworten */
+.auftritt .frage{position:absolute;z-index:7;left:0;right:0;bottom:0;padding:54px 20px calc(max(18px,env(safe-area-inset-bottom)) + 8px);text-align:center;background:linear-gradient(transparent,rgba(5,4,4,.86) 20%,rgba(5,4,4,.97));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,visibility 0s .8s}
+.auftritt .frage.an{opacity:1;visibility:visible;transform:none;transition:opacity .8s,transform .8s}
+.auftritt .frage h2{margin:0 0 18px;font:900 clamp(25px,7vw,32px)/1.18 var(--serif);color:#fbf3e2;text-wrap:balance}
+.auftritt .frage .acts{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:0}
+.auftritt .frage .btn{min-width:min(300px,100%);text-align:center;justify-content:center}
+.auftritt .frage .ja{font-size:clamp(17px,4.7vw,20px);padding:19px 28px}
+.auftritt .frage .momplay{margin:14px auto 0;display:inline-block}
+
 @media (min-width:560px) and (max-aspect-ratio:4/5){
   .auftritt .figur,.auftritt .figur.krause{margin-left:calc(min(84svh,152vw) * -.375);-webkit-mask-image:radial-gradient(ellipse 50% 64% at 50% 44%,#000 58%,rgba(0,0,0,.6) 80%,transparent 100%),var(--oben);mask-image:radial-gradient(ellipse 50% 64% at 50% 44%,#000 58%,rgba(0,0,0,.6) 80%,transparent 100%),var(--oben)}
   .auftritt .figur.mutter{margin-left:calc(min(84svh,152vw) * -.345)}
   .auftritt .ut{font-size:38px}.auftritt .wer{font-size:18px}.auftritt .weg{font-size:16px;right:22px;bottom:18px}
+  .auftritt .frage h2{font-size:38px}
+  .auftritt .frage .btn{font-size:20px;padding:20px 32px;min-width:380px}
+  .auftritt .zuend.hoer{font-size:24px}
+  .auftritt .aufgabe{font-size:30px}
   #scene.auf .verdict h2{font-size:34px}
   #scene.auf .verdict q{font-size:24px}
   #scene.auf .verdict small{font-size:16px}
@@ -85,6 +113,15 @@
   .auftritt .weg{right:24px;bottom:18px}
   .auftritt .aufgabe{top:20svh}
   .auftritt .zuend{bottom:24svh}
+  .auftritt.stimme .rede{left:50%;top:40%;transform:translate(-50%,-50%);text-align:center}.auftritt.stimme .ut{justify-content:center;min-height:0}
+  .appell .aufgabe{left:clamp(24px,6vw,110px);transform:none;width:min(38vw,560px);text-align:left;font-size:clamp(24px,2.5vw,38px);top:auto;bottom:calc(50% + 6.5em)}
+  .appell .stimme .aufgabe{left:50%;transform:translateX(-50%);text-align:center;width:min(640px,80vw);top:16svh;bottom:auto}
+  .auftritt .zuend.hoer{left:clamp(24px,6vw,110px);transform:none;bottom:auto;top:44svh;font-size:clamp(18px,1.5vw,22px)}
+  .auftritt .frage{left:clamp(24px,6vw,110px);right:auto;bottom:auto;top:50%;width:min(40vw,560px);transform:translateY(calc(-50% + 14px));padding:0;text-align:left;background:none}
+  .auftritt .frage.an{transform:translateY(-50%)}
+  .auftritt .frage h2{font-size:clamp(32px,3.7vw,56px);margin-bottom:28px}
+  .auftritt .frage .acts{align-items:flex-start}
+  .auftritt .frage .btn{font-size:clamp(16px,1.25vw,19px)}
   #scene.auf .verdict{left:clamp(24px,6vw,110px);right:auto;bottom:auto;top:50%;width:min(40vw,560px);transform:translateY(-50%);padding:0;text-align:left;background:none}
   #scene.auf .verdict.hide{transform:translateY(calc(-50% + 14px))}
   #scene.auf .verdict>div{margin:0}
@@ -104,5 +141,7 @@
   #scene.auf .verdict .acts{flex-direction:row;flex-wrap:nowrap;margin-top:10px;gap:8px}
   #scene.auf .verdict .acts .btn{font-size:14px;padding:11px 14px;white-space:nowrap}
   .auftritt .aufgabe{top:64px}.auftritt .zuend{bottom:16px}
+  .appell .aufgabe{bottom:calc(50% + 3.6em);font-size:22px}.appell .stimme .aufgabe{top:14px}.auftritt.stimme .rede{top:38%}
+  .auftritt .frage h2{font-size:26px;margin-bottom:14px}.auftritt .frage .btn{padding:13px 20px;min-width:240px}
 }
 @media (prefers-reduced-motion:reduce){.auftritt .naeher,.auftritt .zuend .docht,.auftritt .zuend::after,.auftritt .ut span{animation:none}}

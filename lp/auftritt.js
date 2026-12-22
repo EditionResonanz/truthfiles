@@ -1,179 +1,254 @@
-/* Truth Files · Auftritt am Tatort
-   Nach den vier Spuren: Der Wachtmeister winkt ab, löscht die Lampe und geht. Es ist dunkel.
-   Wer die Lampe wieder anzündet, sieht die Mutter. Sie hebt den Kopf und sagt ihren Satz. Dann erst kommen die Knöpfe.
+/* Truth Files · Auftritte: der Wachtmeister geht, die Mutter bleibt
+   1. Auf der Straße (Startseite und App-Eingang): Wer durch die Gasse wischt oder „Ersten Fall gratis anspielen“ antippt, steht vor dem
+      Wachtmeister. Er winkt ab, löscht die Lampe und geht. Aus dem Dunkel antwortet die Mutter. Die Lampe zündet man selbst an
+      (oder sie geht nach kurzem Warten von allein an), dann steht sie da: „Übernehmen Sie diesen Fall!“ Danach erst kommen die Knöpfe.
+      Solange hält die Seite an: Niemand wischt an den beiden vorbei. „Überspringen“ geht immer.
+   2. Am Tatort (Fallseite, nach den vier Spuren): Die Mutter sagt, was sie glaubt. lp/site.js ruft bereit() beim Öffnen der Akte, los() nach den Spuren.
    Figuren: vorab gerechnete Filme aus den Gemälden (lp/auftritt/), stumm; die Stimme läuft daneben und gibt den Takt vor.
    Fehlt ein Film (kein H.264, Datensparen, weniger Bewegung), bleibt das Gemälde stehen, die Stimme spricht trotzdem.
-   Texte und Zeiten stehen in src/i18n/xx.json unter "auftritt". lp/site.js ruft bereit() beim Öffnen der Akte und los() nach den Spuren. */
+   Texte und Zeiten stehen in src/i18n/xx.json unter "auftritt". */
 (() => {
 'use strict';
-const scene = document.getElementById('scene'), roh = document.getElementById('i18n');
-if (!scene || !roh) return;
-const A = (JSON.parse(roh.textContent) || {}).auftritt;
-if (!A) return;
+const roh = document.getElementById('i18n'); if (!roh) return;
+const A = (JSON.parse(roh.textContent) || {}).auftritt; if (!A) return;
 const me = document.currentScript || document.querySelector('script[src*="auftritt.js"]');
 const ORT = me.src.replace(/auftritt\.js.*$/, 'auftritt/'), SND = me.src.replace(/auftritt\.js.*$/, 'szenen/snd/');
-const L = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de', V = '?v=1';
+const L = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de', V = '?v=2';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sparen = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
 const film = !still && !sparen && !!document.createElement('video').canPlayType && document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') !== '';
 const $ = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
-const zoegern = ms => new Promise(r => setTimeout(r, ms));
+const warte = ms => new Promise(r => setTimeout(r, ms));
 
-// ---------- Aufbau ----------
-const box = $('div', 'auftritt'); box.setAttribute('aria-live', 'off');
-$('div', 'grund', box);
-function figur(name){
-  const f = $('div', 'figur ' + name, box), i = $('img', '', f); i.alt = ''; i.decoding = 'async'; i.dataset.src = ORT + name + '.webp' + V;
-  return {f, i, v: null, w: null};
-}
-const K = figur('krause'), M = figur('mutter');
-const nacht = $('div', 'nacht', box), schein = $('div', 'schein', box);
-const aufg = $('p', 'aufgabe', box); aufg.setAttribute('role', 'status');
-const zuend = $('button', 'zuend', box); zuend.type = 'button'; zuend.setAttribute('aria-label', A.licht);
-zuend.innerHTML = '<svg viewBox="0 0 64 92" aria-hidden="true"><path d="M22 40c-5 5-7 10-7 15 0 7 4 11 7 13h20c3-2 7-6 7-13 0-5-2-10-7-15V14c0-3-3-5-10-5s-10 2-10 5z" fill="rgba(255,220,180,.08)" stroke="rgba(214,178,120,.75)" stroke-width="1.6"/><path d="M20 68h24l3 8c-3 6-8 9-15 9s-12-3-15-9z" fill="#5b4120" stroke="#b98d4a" stroke-width="1.4"/><path class="docht" d="M32 66v-9" stroke="#ff7a2c" stroke-width="3.4" stroke-linecap="round"/><circle class="docht" cx="32" cy="56" r="7" fill="rgba(255,110,40,.35)"/></svg>';
-const rede = $('div', 'rede', box), wer = $('p', 'wer', rede), ut = $('p', 'ut', rede);
-const weg = $('button', 'weg', box); weg.type = 'button'; weg.textContent = A.skip;
-scene.appendChild(box);
-
-// ---------- Ton ----------
-let ton = () => true, ac = null, haupt = null, bett = null, bettG = null; const buf = {};
-const stimme = {k: new Audio(), m: new Audio()};
-stimme.k.preload = stimme.m.preload = 'none';
+// ---------- Ton: ein Ausgang für alle Auftritte ----------
+let ac = null, haupt = null, bett = null, bettG = null, bettZiel = 0, ton = () => true; const buf = {};
 function wach(){ if (!ac){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); haupt = ac.createGain(); haupt.connect(ac.destination); } if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; }
-const hol = (n, u) => fetch(u + n + '.mp3' + (u === ORT ? V : '')).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => (buf[n] = b)).catch(() => {});
+const hol = (n, u) => buf[n] ? Promise.resolve() : fetch(u + n + '.mp3' + (u === ORT ? V : '')).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => { buf[n] = b; }).catch(() => {});
 function klang(n, g = 1, d = 0){ if (!ton() || !ac || !buf[n]) return; const s = ac.createBufferSource(), a = ac.createGain(); s.buffer = buf[n]; a.gain.value = g; s.connect(a); a.connect(haupt); s.start(ac.currentTime + d); }
-function bettPegel(z, sek = 1){ if (!bettG) return; const t = ac.currentTime; bettG.gain.cancelScheduledValues(t); bettG.gain.setValueAtTime(bettG.gain.value, t); bettG.gain.linearRampToValueAtTime(ton() ? z : 0, t + sek); }
-let bettZiel = .75;
-function bettAn(){ if (bett || !buf.a_nacht || !ac) return; bettG = ac.createGain(); bettG.gain.value = 0; bettG.connect(haupt); bett = ac.createBufferSource(); bett.buffer = buf.a_nacht; bett.loop = true; bett.connect(bettG); bett.start(); bettPegel(bettZiel, 3); }
-const bettAuf = (z, s) => { bettZiel = z; bettPegel(z, s); if (window.tfTon && tfTon.leise) tfTon.leise(z < .5 ? .35 : 1, s); };
+function pegel(z, sek = 1){ if (!bettG) return; const t = ac.currentTime; bettG.gain.cancelScheduledValues(t); bettG.gain.setValueAtTime(bettG.gain.value, t); bettG.gain.linearRampToValueAtTime(ton() ? z : 0, t + sek); }
+function bettAn(){ if (bett || !buf.a_nacht || !ac) return; bettG = ac.createGain(); bettG.gain.value = 0; bettG.connect(haupt); bett = ac.createBufferSource(); bett.buffer = buf.a_nacht; bett.loop = true; bett.connect(bettG); bett.start(); pegel(bettZiel, 2); }
+const umgebung = (z, s) => { bettZiel = z; pegel(z, s); if (window.tfTon && tfTon.leise) tfTon.leise(z < .5 ? .12 : .6, s); };       // beim Sprechen Umgebung über 20 dB unter der Stimme
+let klaenge = null;
+const klaengeLaden = () => { if (klaenge || !wach()) return; klaenge = Promise.all([hol('a_nacht', SND).then(bettAn), hol('x_schritte_innen', SND), ...['lampe_aus', 'lampe_an', 'tuer_schloss'].map(n => hol(n, ORT))]); };
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (ton()) ac.resume(); });
 
-// ---------- Vorladen: die Filme erst, wenn die Akte offen ist ----------
-let geladen = 0;
-function neuFilm(f, n, schleife){ const v = $('video', '', f); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true; v.preload = 'auto'; v.loop = !!schleife; v.src = ORT + n + '.mp4' + V; v.load(); return v; }
-function bereit(mitTon, abfrage){
-  ton = abfrage || (() => mitTon);
-  for (const [s, n] of [[stimme.k, 'krause_'], [stimme.m, 'mutter_']]) if (!s.src){ s.preload = 'auto'; s.src = ORT + n + L + '.mp3' + V; }
-  if (mitTon){
-    // iPhone: jedes Tonelement muss einmal in einer Berührung angelaufen sein
-    for (const s of [stimme.k, stimme.m]){ s.muted = true; const p = s.play(); if (p) p.then(() => { s.pause(); s.currentTime = 0; s.muted = false; }).catch(() => { s.muted = false; }); }
-    wach();
-  }
-  if (!geladen){ geladen = 1;
-    if (wach()){ hol('a_nacht', SND).then(bettAn); hol('x_schritte_innen', SND); ['lampe_aus', 'lampe_an', 'tuer_schloss'].forEach(n => hol(n, ORT)); }
-    K.i.src = K.i.dataset.src; M.i.src = M.i.dataset.src;
-    if (film) K.v = neuFilm(K.f, 'krause_' + L);
-  }
-}
-function mutterLaden(){ if (film && !M.v){ M.v = neuFilm(M.f, 'mutter_' + L); M.w = neuFilm(M.f, 'mutter_wartet', true); } }
+// ---------- Bühne: Figuren, Licht, Untertitel ----------
+function buehne(ort){
+  const B = {}, box = B.box = $('div', 'auftritt'); box.setAttribute('aria-live', 'off');
+  $('div', 'grund', box);
+  const figur = name => { const f = $('div', 'figur ' + name, box), i = $('img', '', f); i.alt = ''; i.decoding = 'async'; i.dataset.src = ORT + name + '.webp' + V; return {f, i, v: null, w: null, spricht: false, s: Object.assign(new Audio(), {preload: 'none'})}; };
+  B.K = ort === 'strasse' ? figur('krause') : null; const M = B.M = figur('mutter');
+  $('div', 'nacht', box); const schein = $('div', 'schein', box);
+  const aufg = B.aufg = $('p', 'aufgabe', box); aufg.setAttribute('role', 'status');
+  const rede = B.rede = $('div', 'rede', box), wer = $('p', 'wer', rede), ut = B.ut = $('p', 'ut', rede);
+  const weg = B.weg = $('button', 'weg', box); weg.type = 'button'; weg.textContent = A.skip;
+  const kuenstler = [B.K, M].filter(Boolean);
 
-// ---------- Eine Figur spricht ----------
-let abbruch = null;
-function sprich(F, s, D){
-  return new Promise(fertig => {
+  const neuFilm = (F, n, schleife) => { const v = $('video', '', F.f); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true; v.preload = 'auto'; v.loop = !!schleife; v.src = ORT + n + '.mp4' + V; v.load(); return v; };
+  B.bilder = () => kuenstler.forEach(F => { if (!F.i.src) F.i.src = F.i.dataset.src; });
+  B.laden = (F, n) => { if (!F.s.src){ F.s.preload = 'auto'; F.s.src = ORT + n + L + '.mp3' + V; } if (film && !F.v){ F.v = neuFilm(F, n + L); if (F === M) F.w = neuFilm(F, 'mutter_wartet', true); } };
+  // iPhone: Jedes Tonelement muss einmal in einer Berührung angelaufen sein
+  B.frei = () => { if (einstieg) einstieg(); for (const F of kuenstler){ if (F.frei || F.spricht || !F.s.src || !F.s.paused) continue; F.frei = true; F.s.muted = true; const p = F.s.play(); if (p) p.then(() => { if (!F.spricht){ F.s.pause(); F.s.currentTime = 0; } F.s.muted = !ton(); }).catch(() => { F.frei = false; F.s.muted = false; }); } };
+
+  // Eine Figur spricht von Sekunde a bis Sekunde b ihrer Aufnahme
+  let abbruch = null, einstieg = null;
+  B.sprich = (F, D, a = 0, b = D.dauer) => new Promise(fertig => {
     let ende = false, zeile = -1, t0 = 0, mitBild = false, raf = 0;
-    const v = F.v, hoch = () => { if (ende) return; ende = true; cancelAnimationFrame(raf); abbruch = null; s.pause(); fertig(); };
-    abbruch = hoch;
-    const uhr = () => !s.paused && s.currentTime > 0 ? s.currentTime : mitBild ? v.currentTime : (performance.now() - t0) / 1000;
-    function lauf(){
+    const {v, s} = F, hoch = ganz => { if (ende) return; ende = true; cancelAnimationFrame(raf); abbruch = einstieg = null; F.spricht = false; s.pause(); if (mitBild && b < D.dauer) v.pause(); fertig(ganz === true); };
+    abbruch = () => hoch(false); F.spricht = true;
+    const uhr = () => !s.paused && s.currentTime > a ? s.currentTime : mitBild ? v.currentTime : a + (performance.now() - t0) / 1000;
+    let versuch = 0;
+    // Der Browser hat den Ton zuerst verweigert: Sobald getippt wurde, steigt die Stimme an der richtigen Stelle ein
+    einstieg = () => { const t = uhr(); if (!t0 || !s.paused || !ton() || t > b - .4) return; versuch = performance.now(); try { s.currentTime = t; s.muted = false; F.frei = true; s.play().catch(() => {}); } catch (e) {} };
+    function lauf(now){
       if (ende) return;
-      const t = uhr(); s.muted = !ton();
-      if (mitBild && !s.paused && s.currentTime > 0){ const d = v.currentTime - s.currentTime;
+      let t = uhr(); s.muted = !ton();
+      if (s.paused && now - versuch > 600) einstieg();
+      if (mitBild && !s.paused && s.currentTime > a){ const d = v.currentTime - s.currentTime;
         if (Math.abs(d) > .4) v.currentTime = s.currentTime; else v.playbackRate = Math.abs(d) > .04 ? Math.max(.8, Math.min(1.25, 1 - d * 1.2)) : 1; }
       let i = -1; D.zeilen.forEach((z, k) => { if (t >= z[0]) i = k; });
       if (i !== zeile){ zeile = i; ut.textContent = ''; if (i >= 0 && D.zeilen[i][1]) $('span', '', ut).textContent = D.zeilen[i][1]; }
-      if (t >= D.dauer - .06 || (mitBild && v.ended)) return hoch();
+      if (t >= b - .05 || (mitBild && v.ended)) return hoch(true);
       raf = requestAnimationFrame(lauf);
     }
-    async function los(){
+    (async () => {
       if (v && !v.error){ // kurz auf genug Bild warten, sonst mit dem stehenden Gemälde beginnen
-        const bis = performance.now() + 3500; while (v.readyState < 3 && !v.error && performance.now() < bis) await zoegern(60);
+        const bis = performance.now() + 3500; while (v.readyState < 3 && !v.error && performance.now() < bis) await warte(60);
         if (ende) return;
-        if (v.readyState >= 2 && !v.error){ try { v.currentTime = 0; v.playbackRate = 1; await v.play(); mitBild = true; v.classList.add('zeig'); } catch (e) {} }
+        if (v.readyState >= 2 && !v.error){ try { if (Math.abs(v.currentTime - a) > .3) v.currentTime = a; v.playbackRate = 1; await v.play(); mitBild = true; v.classList.add('zeig'); } catch (e) {} }
       }
       if (ende) return;
       t0 = performance.now();
-      try { s.currentTime = mitBild ? v.currentTime : 0; s.muted = !ton(); await s.play(); } catch (e) {}
-      wer.textContent = D.wer; rede.classList.add('an'); lauf();
-    }
-    los();
+      try { const z = mitBild ? v.currentTime : a; if (Math.abs(s.currentTime - z) > .3) s.currentTime = z; s.muted = !ton(); await s.play(); } catch (e) {}
+      if (ende){ s.pause(); return; }
+      wer.textContent = D.wer; rede.classList.add('an'); lauf(performance.now());
+    })();
   });
-}
+  B.stopp = () => { if (abbruch) abbruch(); };
+  B.laeuft = () => !!abbruch;
 
-// ---------- Licht ----------
-let rad = 0, radZiel = 0, lichtRaf = 0;
-function licht(now){
-  rad += (radZiel - rad) * .035;
-  const fl = still ? 1 : 1 + Math.sin(now / 83) * .012 + Math.sin(now / 191) * .018;
-  box.style.setProperty('--r', (rad * fl) + 'px'); schein.style.opacity = Math.min(1, rad / 500) * (.72 + (fl - 1) * 7);
-  lichtRaf = requestAnimationFrame(licht);
+  // Lampe: runde Fläche zum Antippen
+  B.lampe = (beschriftung, zeichen) => { const z = $('button', 'zuend', box); z.type = 'button'; z.setAttribute('aria-label', beschriftung); z.innerHTML = zeichen; return z; };
+  let rad = 0, radZiel = 0, raf = 0;
+  B.licht = (x, y) => { const r = box.getBoundingClientRect(); box.style.setProperty('--lx', x + 'px'); box.style.setProperty('--ly', y + 'px'); radZiel = Math.hypot(r.width, r.height) * 1.5; rad = still ? radZiel : 40;
+    cancelAnimationFrame(raf); const f = now => { rad += (radZiel - rad) * .035; const fl = still ? 1 : 1 + Math.sin(now / 83) * .012 + Math.sin(now / 191) * .018;
+      box.style.setProperty('--r', (rad * fl) + 'px'); schein.style.opacity = Math.min(1, rad / 500) * (.72 + (fl - 1) * 7); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  B.lichtAus = () => { cancelAnimationFrame(raf); rad = 0; schein.style.opacity = 0; };
+  // Nach dem letzten Wort atmet sie, blinzelt und wartet
+  B.wartet = async () => { rede.classList.remove('an'); weg.classList.remove('an'); if (M.w && !M.w.error){ try { M.w.currentTime = 0; await M.w.play(); M.w.classList.add('zeig'); await warte(60); if (M.v) M.v.classList.remove('zeig'); } catch (e) {} } };
+  B.redetWieder = () => { ut.textContent = ''; if (M.w){ M.w.pause(); setTimeout(() => M.w.classList.remove('zeig'), 120); } };
+  // Große Schrift auf kleinem Gerät: Die Überschrift darf ihr Gesicht nie verdecken. Dann rückt das Gemälde nach oben und wird etwas kleiner.
+  const HAAR = .056, KINN = .55, NAH = still ? 1 : 1.07, ANKER = .34;            // Höhen im Gemälde; NAH und ANKER wie .naeher im CSS
+  B.platz = h => { const f = M.f; f.style.scale = f.style.translate = ''; if (!h || getComputedStyle(h).textAlign !== 'center') return;
+    const H = f.offsetHeight, ziel = h.getBoundingClientRect().top - box.getBoundingClientRect().top - 12, y = (c, s) => f.offsetTop + H * (ANKER + NAH * s * (c - ANKER));
+    if (y(KINN, 1) <= ziel) return;
+    const oben = Math.min(y(HAAR, 1), 44), s = Math.max(.6, Math.min(1, (ziel - oben) / (H * NAH * (KINN - HAAR))));
+    f.style.scale = s.toFixed(3); f.style.translate = `0 ${(ziel - y(KINN, s)).toFixed(1)}px`; };
+  weg.addEventListener('click', e => { e.stopPropagation(); B.stopp(); });
+  return B;
 }
+const LAMPE = '<svg viewBox="0 0 64 92" aria-hidden="true"><path d="M22 40c-5 5-7 10-7 15 0 7 4 11 7 13h20c3-2 7-6 7-13 0-5-2-10-7-15V14c0-3-3-5-10-5s-10 2-10 5z" fill="rgba(255,220,180,.08)" stroke="rgba(214,178,120,.75)" stroke-width="1.6"/><path d="M20 68h24l3 8c-3 6-8 9-15 9s-12-3-15-9z" fill="#5b4120" stroke="#b98d4a" stroke-width="1.4"/><path class="docht" d="M32 66v-9" stroke="#ff7a2c" stroke-width="3.4" stroke-linecap="round"/><circle class="docht" cx="32" cy="56" r="7" fill="rgba(255,110,40,.35)"/></svg>';
+const OHR = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 24h12l16-13v42L20 40H8z" fill="#f6ecd8"/><path d="M43 23c5 5 5 13 0 18M50 16c9 9 9 23 0 32" fill="none" stroke="#f6ecd8" stroke-width="4" stroke-linecap="round"/></svg>';
 
-// ---------- Ablauf ----------
-let lief = false, fertigRuf = () => {};
-const D = {k: {...A.krause}, m: {...A.mutter}};
-const herzu = () => new Promise(ok => { zuend.addEventListener('click', ok, {once: true}); });
-async function los(o){
-  if (lief) return; lief = true; fertigRuf = o.fertig || fertigRuf;
-  if (!geladen) bereit(o.ton(), o.ton); ton = o.ton; bettAn(); mutterLaden();
-  scene.classList.add('auf'); box.classList.add('da', 'k');
-  klang('x_schritte_innen', .5); bettAuf(.4, 1);
-  await zoegern(still ? 200 : 700);
-  K.f.classList.add('an'); await zoegern(still ? 200 : 900);
-  weg.classList.add('an');
-  await sprich(K, stimme.k, D.k);
-  // Er löscht die Lampe und geht
-  rede.classList.remove('an'); weg.classList.remove('an'); ut.textContent = '';
-  klang('lampe_aus', 1); await zoegern(120);
-  box.classList.add('dunkel'); await zoegern(260);
+// ---------- 1. Auf der Straße ----------
+(() => {
+const wrap = document.querySelector('.hwrap'); if (!wrap || !A.ruf) return;
+const app = document.body.classList.contains('app'), wurzel = document.documentElement, T = A.ruf;
+const knopf = wrap.querySelector('.htitle .acts a.btn');
+const seite = $('section', 'appell', document.body); seite.setAttribute('role', 'dialog'); seite.setAttribute('aria-modal', 'true'); seite.setAttribute('aria-label', A.krause.wer + ', ' + T.wer); seite.hidden = true;
+const B = buehne('strasse'), {box, K, M, aufg, rede, weg} = B; seite.appendChild(box); box.classList.add('da');
+const hoer = B.lampe(T.hoeren, OHR + '<b></b>'), zuend = B.lampe(A.licht, LAMPE); hoer.classList.add('hoer'); hoer.querySelector('b').textContent = T.hoeren;
+const frage = $('div', 'frage', box), h2 = $('h2', '', frage), knoepfe = $('div', 'acts', frage), ja = $('a', 'btn ja', knoepfe), mehr = $('button', 'btn ghost', knoepfe), noch = $('button', 'momplay', frage);
+mehr.type = noch.type = 'button'; mehr.hidden = app;
+h2.textContent = T.frage; ja.textContent = T.ja; mehr.textContent = T.mehr; noch.textContent = '▶ ' + A.again; ja.href = knopf ? knopf.href : '#scene';
+
+let offen = false, lauf = 0, fertig = false, still0 = [];
+const tonAn = () => window.tfTon ? tfTon.on() : true, tonLaeuft = () => !!ac && ac.state === 'running';
+const klick = e => new Promise(ok => e.addEventListener('click', () => ok(1), {once: true}));
+const springe = y => { wurzel.style.scrollBehavior = 'auto'; scrollTo(0, y); wurzel.style.scrollBehavior = ''; };
+const ende = () => wrap.getBoundingClientRect().bottom + scrollY;
+const vorladen = () => { B.bilder(); B.laden(K, 'krause_'); };
+const wecken = () => { if (!ton()) return; wach(); klaengeLaden(); B.frei(); if (window.tfTon && !tfTon.laeuft()) tfTon.start(); };
+
+function auf(){
+  if (offen) return; offen = true; ton = tonAn; vorladen();
+  still0 = [...document.body.children].filter(e => e !== seite && !e.inert && !e.matches('.wsnd, script')); still0.forEach(e => { e.inert = true; });
+  seite.hidden = false; void seite.offsetWidth; seite.classList.add('an'); wurzel.classList.add('appell-an');
+  setTimeout(() => { if (offen) window.tfRuht = true; }, 900);                    // die verdeckte Straße rechnet nicht mit
+  wecken(); ablauf(++lauf);
+}
+function zu(weiter){
+  if (!offen) return; offen = false; lauf++; B.stopp();
+  still0.forEach(e => { e.inert = false; }); window.tfRuht = false; dispatchEvent(new Event('tf-weiter')); seite.classList.remove('an'); wurzel.classList.remove('appell-an', 'appell-bittet'); umgebung(0, 1); if (window.tfTon && tfTon.leise) tfTon.leise(1, 1.5);
+  if (weiter) springe(ende());                                                   // dahinter geht die Seite weiter
+  setTimeout(() => { if (offen) return; seite.hidden = true; box.className = 'auftritt da'; B.lichtAus(); M.f.style.scale = M.f.style.translate = '';
+    [K, M].forEach(F => { F.f.classList.remove('an', 'naeher'); [F.v, F.w].forEach(v => { if (v){ v.pause(); v.classList.remove('zeig'); } }); });
+    [aufg, zuend, hoer, weg, frage, rede].forEach(e => e.classList.remove('an')); }, 700);
+}
+// Die Zeile oben darf seinen Helm nie berühren: Bei großer Schrift rückt er tiefer
+function helmfrei(){
+  K.f.style.translate = ''; if (getComputedStyle(aufg).textAlign !== 'center') return;
+  const zu = aufg.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 8 - (K.f.offsetTop + K.f.offsetHeight * .03); if (zu > 0) K.f.style.translate = `0 ${zu.toFixed(1)}px`;
+}
+async function ablauf(l){
+  const da = () => l === lauf, kurz = (lang, wenig) => warte(still ? wenig : lang);
+  // Er kommt aus der Tür. Oben steht, worum es geht: Du fragst, er antwortet.
+  box.classList.add('k'); umgebung(.4, 1); await kurz(450, 80); if (!da()) return;
+  aufg.textContent = T.anfang; helmfrei(); K.f.classList.add('an'); klang('x_schritte_innen', .5); aufg.classList.add('an');
+  await kurz(1100, 200); if (!da()) return;
+  // Vor dem ersten Tippen verbietet der Browser jeden Ton: Dann ist die Antwort ein Knopf. Wer nicht tippt, liest nach kurzem Warten mit.
+  if (tonAn() && !tonLaeuft()){
+    hoer.classList.add('an'); wurzel.classList.add('appell-bittet'); await Promise.race([klick(seite), new Promise(ok => addEventListener('tf-snd', ok, {once: true})), warte(7000)]); wurzel.classList.remove('appell-bittet'); if (!da()) return; hoer.classList.remove('an');
+  }
+  wecken(); B.laden(M, 'ruf_'); weg.classList.add('an'); setTimeout(() => { if (da() && box.classList.contains('k')) aufg.classList.remove('an'); }, 4200);
+  const ganz = await B.sprich(K, A.krause); if (!da()) return;
+  rede.classList.remove('an'); weg.classList.remove('an'); aufg.classList.remove('an'); B.ut.textContent = '';
+  klang('lampe_aus', 1); await warte(ganz ? 120 : 0); box.classList.add('dunkel'); await warte(260); if (!da()) return;
   K.f.classList.remove('an'); if (K.v) K.v.pause();
-  klang('x_schritte_innen', .28, .3); klang('tuer_schloss', .9, 1.2); bettAuf(.75, 2);
-  await zoegern(still ? 500 : 2600);
-  aufg.textContent = A.aufgabe; aufg.classList.add('an'); zuend.classList.add('an'); zuend.focus({preventScroll: true});
-  await herzu(); wach();
-  mutter();
-}
-async function mutter(){
+  klang('x_schritte_innen', .28, .2); klang('tuer_schloss', .8, .9); umgebung(.3, 1.2);
+  await kurz(ganz ? 1700 : 800, 300); if (!da()) return;
+  // Aus dem Dunkel antwortet jemand, noch ohne Gesicht. Tippen macht Licht, sonst geht die Lampe nach kurzem Warten von allein an.
+  box.classList.add('stimme'); const licht = klick(seite); aufg.textContent = A.aufgabe;
+  setTimeout(() => { if (da() && box.classList.contains('stimme')){ aufg.classList.add('an'); zuend.classList.add('an'); } }, 1100);
+  await B.sprich(M, {...T, wer: T.dunkel}, 0, T.licht); if (!da()) return;
+  await Promise.race([licht, warte(still ? 800 : 3800)]); if (!da()) return;
+  // Licht: Sie hebt den Kopf
   const z = zuend.getBoundingClientRect(), b = box.getBoundingClientRect();
-  box.style.setProperty('--lx', (z.left + z.width / 2 - b.left) + 'px'); box.style.setProperty('--ly', (z.top + z.height * .4 - b.top) + 'px');
-  klang('lampe_an', 1); aufg.classList.remove('an'); zuend.classList.remove('an'); bettAuf(.3, 1.2);
-  M.f.classList.add('an'); if (M.v) M.v.classList.add('zeig');
-  box.classList.remove('k', 'dunkel'); box.classList.add('m');
-  radZiel = Math.hypot(b.width, b.height) * 1.5; rad = still ? radZiel : 40; cancelAnimationFrame(lichtRaf); lichtRaf = requestAnimationFrame(licht);
-  await zoegern(still ? 100 : 1500);
+  klang('lampe_an', 1); [aufg, zuend, rede].forEach(e => e.classList.remove('an')); B.ut.textContent = '';
+  box.classList.remove('k', 'dunkel', 'stimme'); box.classList.add('m'); M.f.classList.add('an'); B.licht(z.left + z.width / 2 - b.left, z.top + z.height * .4 - b.top);
   if (!still) M.f.classList.add('naeher');
-  setTimeout(() => { if (!scene.classList.contains('gesagt')) weg.classList.add('an'); }, 2500);
-  await sprich(M, stimme.m, D.m); danach();
+  await kurz(450, 80); if (!da()) return;
+  setTimeout(() => { if (da() && B.laeuft()) weg.classList.add('an'); }, 1500);
+  await B.sprich(M, T, T.licht); if (da()) danach();
 }
-async function danach(){
-  scene.classList.add('gesagt'); weg.classList.remove('an'); rede.classList.remove('an'); bettAuf(.6, 2);
-  if (M.w && !M.w.error){ try { M.w.currentTime = 0; await M.w.play(); M.w.classList.add('zeig'); await zoegern(60); M.v.classList.remove('zeig'); } catch (e) {} }
-  const k = document.getElementById('momPlay'); if (k){ k.textContent = '▶ ' + A.again; k.setAttribute('aria-label', A.again); }
-  fertigRuf(); platz();
-}
-// Große Schrift auf kleinem Gerät: Die Überschrift darf ihr Gesicht nie verdecken. Dann rückt das Gemälde nach oben und wird etwas kleiner.
-const HAAR = .056, KINN = .55, NAH = still ? 1 : 1.07, ANKER = .34;            // Höhen im Gemälde; NAH und ANKER wie .naeher im CSS
-function platz(){
-  const f = M.f; f.style.scale = f.style.translate = '';
-  const h = document.querySelector('#verdict h2'); if (!h || !scene.classList.contains('gesagt') || getComputedStyle(h).textAlign !== 'center') return;
-  const H = f.offsetHeight, ziel = h.getBoundingClientRect().top - box.getBoundingClientRect().top - 12, y = (c, s) => f.offsetTop + H * (ANKER + NAH * s * (c - ANKER));
-  if (y(KINN, 1) <= ziel) return;
-  const oben = Math.min(y(HAAR, 1), 44), s = Math.max(.6, Math.min(1, (ziel - oben) / (H * NAH * (KINN - HAAR))));
-  f.style.scale = s.toFixed(3); f.style.translate = `0 ${(ziel - y(KINN, s)).toFixed(1)}px`;
-}
-addEventListener('resize', platz);
-// Noch einmal hören
-async function nochmal(){
-  if (!scene.classList.contains('gesagt') || abbruch) return false;
-  const kasten = document.getElementById('verdict'); kasten.classList.add('hide'); scene.classList.remove('gesagt'); bettAuf(.3, .6);
-  if (M.w){ M.w.pause(); } ut.textContent = '';
-  const p = sprich(M, stimme.m, D.m); setTimeout(() => { if (M.w) M.w.classList.remove('zeig'); }, 120); weg.classList.add('an'); await p; danach(); return true;
-}
-weg.addEventListener('click', e => { e.stopPropagation(); if (abbruch) abbruch(); });
-// Außer Sicht: Bild und Ton halten an
-document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (ton()) ac.resume(); });
-let vis = true;
-new IntersectionObserver(e => { vis = e[0].isIntersecting; if (M.w && scene.classList.contains('gesagt')){ if (vis) M.w.play().catch(() => {}); else M.w.pause(); } bettPegel(vis ? bettZiel : .12, 1); }).observe(scene);
-addEventListener('tf-ton', () => { if (ton()) wach(); bettPegel(vis ? bettZiel : .12, .4); });
+function danach(){ fertig = true; B.wartet(); umgebung(.6, 2); frage.classList.add('an'); B.platz(h2); ja.focus({preventScroll: true, focusVisible: false}); }
+noch.addEventListener('click', async e => {
+  e.stopPropagation(); if (B.laeuft()) return; const l = lauf; wecken();
+  frage.classList.remove('an'); M.f.style.scale = M.f.style.translate = ''; umgebung(.3, .6); B.redetWieder(); weg.classList.add('an');
+  await B.sprich(M, T); if (l === lauf) danach();
+});
+mehr.addEventListener('click', () => zu(true));
+ja.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || ja.getAttribute('href') !== '#scene') return; e.preventDefault(); zu(true); });
+seite.addEventListener('click', wecken);
+addEventListener('resize', () => { if (fertig && offen) B.platz(h2); });
+// Weiterwischen nach dem letzten Wort führt auf die Seite, vorher hält sie an
+let ty = null; const durch = () => offen && frage.classList.contains('an');
+seite.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
+seite.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); if (durch() && ty !== null && ty - e.touches[0].clientY > 70){ ty = null; zu(true); } }, {passive: false});
+seite.addEventListener('wheel', e => { e.preventDefault(); if (durch() && e.deltaY > 20) zu(true); }, {passive: false});
+addEventListener('keydown', e => { if (offen && e.key === 'Escape'){ if (durch()) zu(true); else B.stopp(); } });
 
-window.tfAuftritt = {bereit, los, nochmal, laden: mutterLaden, laeuft: () => !!abbruch, _: {K, M, stimme, buf, ac: () => ac}};
+// Wege hierher: durch die Gasse wischen, den großen Knopf antippen, bei der weinenden Mutter hineingehen (lp/szene.js)
+let bereit = false; const wo = () => { const r = wrap.getBoundingClientRect(); return -r.top / Math.max(1, r.height - innerHeight); };
+// Nur wer wirklich oben in der Gasse steht, wird am Ende aufgehalten, nicht wer mit einem Sprungziel weiter unten ankommt
+['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (wo() < .6) bereit = !a || a.classList.contains('hint'); }, {passive: true, capture: true}));
+function schau(){
+  if (offen || fertig || !bereit) return; const p = wo();
+  if (p > .02) vorladen();
+  if (p >= .9){ if (p > 1) springe(ende() - innerHeight); auf(); }
+}
+addEventListener('scroll', schau, {passive: true});
+addEventListener('load', () => setTimeout(vorladen, 2500));
+if (knopf) knopf.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || fertig || offen) return; e.preventDefault(); if (window.tfTon) tfTon.start(); auf(); });
+addEventListener('pageshow', e => { if (e.persisted && offen) zu(false); });
+addEventListener('tf-snd', () => { if (offen) wecken(); pegel(bettZiel, .4); });
+window.tfAppell = {auf, zu, offen: () => offen, fertig: () => fertig, _: {B, K, M, seite, ac: () => ac, buf}};
+})();
+
+// ---------- 2. Am Tatort ----------
+(() => {
+const scene = document.getElementById('scene'); if (!scene) return;
+const B = buehne('tatort'), {box, M, rede, weg} = B; scene.appendChild(box);
+let lief = false, fertigRuf = () => {}, tonHier = () => true;
+const kopf = () => scene.classList.contains('gesagt') ? document.querySelector('#verdict h2') : null;
+function bereit(mitTon, abfrage){
+  tonHier = abfrage || (() => mitTon); ton = tonHier; B.bilder(); B.laden(M, 'mutter_');
+  if (mitTon){ wach(); klaengeLaden(); B.frei(); umgebung(.75, 3); }
+}
+async function los(o){
+  if (lief) return; lief = true; fertigRuf = o.fertig || fertigRuf; bereit(o.ton(), o.ton); bettAn();
+  const b = box.getBoundingClientRect();
+  scene.classList.add('auf'); klang('lampe_aus', 1); box.classList.add('da', 'dunkel'); umgebung(.4, 1);
+  await warte(still ? 200 : 1300);
+  if (M.v) M.v.classList.add('zeig'); M.f.classList.add('an'); klang('lampe_an', 1); umgebung(.3, 1);
+  box.classList.remove('dunkel'); box.classList.add('m'); B.licht(b.width / 2, b.height * .86);
+  await warte(still ? 100 : 1300); if (!still) M.f.classList.add('naeher');
+  setTimeout(() => { if (!scene.classList.contains('gesagt')) weg.classList.add('an'); }, 2500);
+  await B.sprich(M, A.mutter); danach();
+}
+function danach(){
+  scene.classList.add('gesagt'); B.wartet(); umgebung(.6, 2);
+  const k = document.getElementById('momPlay'); if (k){ k.textContent = '▶ ' + A.again; k.setAttribute('aria-label', A.again); }
+  fertigRuf(); B.platz(kopf());
+}
+async function nochmal(){
+  if (!scene.classList.contains('gesagt') || B.laeuft()) return false;
+  document.getElementById('verdict').classList.add('hide'); scene.classList.remove('gesagt'); umgebung(.3, .6); B.redetWieder(); M.f.style.scale = M.f.style.translate = '';
+  const p = B.sprich(M, A.mutter); weg.classList.add('an'); await p; danach(); return true;
+}
+addEventListener('resize', () => B.platz(kopf()));
+new IntersectionObserver(e => { const da = e[0].isIntersecting; if (M.w && scene.classList.contains('gesagt')){ if (da) M.w.play().catch(() => {}); else M.w.pause(); } if (lief) pegel(da ? bettZiel : .12, 1); }).observe(scene);
+addEventListener('tf-ton', () => { if (ton()) wach(); pegel(bettZiel, .4); });
+window.tfAuftritt = {bereit, los, nochmal, laden: () => B.laden(M, 'mutter_'), laeuft: B.laeuft, _: {M, stimme: {m: M.s}, buf, ac: () => ac}};
+})();
 })();

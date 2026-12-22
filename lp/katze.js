@@ -27,6 +27,7 @@ const sh = wrap.querySelector('.hshade'); wrap.insertBefore(el, sh ? sh.nextSibl
 
 let vis = true, raf = 0, t0 = 0, art = '', x = 0, ziel = 0, start = 0, m = .4, seite = 1, zuletzt = 0, geladen = null, wieder = 0, flucht = false, eile = 1;
 new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && art && !raf){ zuletzt = performance.now(); raf = requestAnimationFrame(lauf); } }).observe(wrap);
+addEventListener('tf-weiter', () => { if (vis && art && !raf){ zuletzt = performance.now(); raf = requestAnimationFrame(lauf); } });
 const bild = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = ORT + n + '.webp' + V; });
 function laden(){ const leg = k => bild(k).then(i => { for (const e of [lagen[k].d, lagen[k].r]) e.style.backgroundImage = `url("${i.src}")`; });
   return geladen = geladen || Promise.all([leg('geht'), leg('sitzt')]).then(() => { leg('flieht').then(() => { flucht = true; }).catch(() => {}); }); }
@@ -48,7 +49,7 @@ function wechsel(k){ if (art === k) return; art = k; t0 = performance.now(); for
 function zeig(k, i){ const L = lagen[k], B = BLATT[k]; if (L.i === i) return; L.i = i; const p = `${-(i % B.s) * B.b}px ${-Math.floor(i / B.s) * B.h}px`; L.d.style.backgroundPosition = p; L.r.style.backgroundPosition = p; }
 let rueck = false, sitzBis = 0, maunzt = false;
 function lauf(now){
-  raf = 0; if (!vis || !art) return;
+  raf = 0; if (!vis || !art || window.tfRuht) return;
   const dt = Math.min(.05, (now - zuletzt) / 1000), t = (now - t0) / 1000, B = BLATT[art]; zuletzt = now;
   let flip = seite;
   if (art === 'geht'){
