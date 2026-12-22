@@ -233,8 +233,10 @@ appgate = f'''<!DOCTYPE html>
 try{{c=localStorage.getItem("tf_lang")}}catch(e){{}}
 if(L.indexOf(c)<0){{c=null;var n=navigator.languages||[navigator.language||""];
 for(var i=0;i<n.length&&!c;i++){{var x=(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(x)>=0)c=x}}}}
-try{{if(/[?&]quelle=twa(&|$)/.test(location.search)||/^android-app:\\/\\/app\\.truthfiles/.test(document.referrer||"")){{sessionStorage.setItem("tf_twa","1");localStorage.setItem("tf_twa","1")}}}}catch(e){{}}
-location.replace("/"+(c||D)+"/app/")}})();
+var twa=/[?&]quelle=twa(&|$)/.test(location.search)||/^android-app:\\/\\/app\\.truthfiles/.test(document.referrer||"");
+try{{if(twa){{sessionStorage.setItem("tf_twa","1");localStorage.setItem("tf_twa","1")}}}}catch(e){{}}
+/* M29: das Startsignal der Play-App geht mit, auch wenn der Sitzungsspeicher fehlt */
+location.replace("/"+(c||D)+"/app/"+(twa?"?quelle=twa":""))}})();
 </script>
 <style>body{{margin:0;min-height:100vh;background:#0b0908}}</style>
 </head><body></body></html>

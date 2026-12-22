@@ -70,7 +70,9 @@ const T = {
     zKlein: 'Live-Stimme: Eine KI antwortet in der Rolle der Figur, die Antwort wird live vertont. Je Fall bis zu 80 gesprochene Antworten, danach antworten die Figuren schriftlich weiter.',
     zOk: 'Live-Stimme freigeschaltet. Viel Erfolg im Verhör!', zSpaeterApp: 'Der Fall ist freigeschaltet. Die Live-Stimme kannst du jederzeit dazukaufen.', zKnopf: 'Live-Stimme dazukaufen', zKnopfX: 'Eigene Fragen, gesprochene Antworten', zPruef: 'Deine Zahlung für die Live-Stimme wird noch geprüft. Du musst nicht noch einmal kaufen.',
     kennT: 'Kauf auf diesem Gerät bestätigen', kennX: 'Für eigene Fragen an die Figuren muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf ein, dann bekommst du einen Code. Das kostet nichts.',
-    kennXApp: 'Für eigene Fragen an die Figuren muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein. Das kostet nichts.', kennOk: 'Bestätigt. Du kannst jetzt eigene Fragen stellen.', kennNein: 'Zu {f} kennt die Kasse unter dieser Angabe keinen Kauf.', zKein: 'Zu diesem Kauf gehört keine Live-Stimme für {f}.',
+    kennXApp: 'Für eigene Fragen an die Figuren muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein. Das kostet nichts.', kennOk: 'Bestätigt. Du kannst jetzt eigene Fragen stellen.',
+    kennXG: 'Damit die Gruppe weiterspielen kann, muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf ein, dann bekommst du einen Code. Das kostet nichts.',
+    kennXGApp: 'Damit die Gruppe weiterspielen kann, muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein. Das kostet nichts.', kennOkG: 'Bestätigt. Die Gruppe kann weiterspielen.', kennNein: 'Zu {f} kennt die Kasse unter dieser Angabe keinen Kauf.', zKein: 'Zu diesem Kauf gehört keine Live-Stimme für {f}.',
   },
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
@@ -101,7 +103,9 @@ const T = {
     zKlein: 'Live Voice: an AI answers in the role of the character and the answer is voiced live. Up to 80 spoken answers per case; after that the characters keep answering in writing.',
     zOk: 'Live Voice unlocked. Good luck with the interrogation!', zSpaeterApp: 'The case is unlocked. You can add Live Voice at any time.', zKnopf: 'Add Live Voice', zKnopfX: 'Your own questions, spoken answers', zPruef: 'Your payment for Live Voice is still being checked. You do not need to buy again.',
     kennT: 'Confirm your purchase on this device', kennX: 'To ask the characters your own questions, the checkout needs to know your purchase on this device. Enter the email used for the purchase once and you will get a code. It costs nothing.',
-    kennXApp: 'To ask the characters your own questions, the checkout needs to know your purchase on this device. Enter the email used for the purchase or your access code once. It costs nothing.', kennOk: 'Confirmed. You can now ask your own questions.', kennNein: 'The checkout knows no purchase of {f} under these details.', zKein: 'This purchase does not include Live Voice for {f}.',
+    kennXApp: 'To ask the characters your own questions, the checkout needs to know your purchase on this device. Enter the email used for the purchase or your access code once. It costs nothing.', kennOk: 'Confirmed. You can now ask your own questions.',
+    kennXG: 'For the group to play on, the checkout needs to know your purchase on this device. Enter the email used for the purchase once and you will get a code. It costs nothing.',
+    kennXGApp: 'For the group to play on, the checkout needs to know your purchase on this device. Enter the email used for the purchase or your access code once. It costs nothing.', kennOkG: 'Confirmed. The group can play on.', kennNein: 'The checkout knows no purchase of {f} under these details.', zKein: 'This purchase does not include Live Voice for {f}.',
   },
 };
 
@@ -197,7 +201,7 @@ async function playPreise(){
 let playPr = null;   // zuletzt gelesene Preise aus Google Play (für die Knöpfe im Spiel und stimmePreis)
 const playSumme = (pr, a, b) => { const x = pr && pr['#'] && pr['#'][a], y = pr && pr['#'] && pr['#'][b]; if (!x || !y || x.c !== y.c || !isFinite(x.v + y.v)) return ''; return new Intl.NumberFormat(document.documentElement.lang || 'de', {style: 'currency', currency: x.c}).format(x.v + y.v); };
 async function playPruefen(sku, token){
-  const r = await fetch(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler()})});
+  const r = await mitFrist(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler()})}, 30000);
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.ok){ const f = new Error(d.grund || 'play'); f.endgueltig = r.status === 402; throw f; }   // 404 (Produkt unbekannt) ist ein Einstellungsfehler, kein Entzug (M01)
   merken(d.faelle || (PRODUKTE[sku] ? PRODUKTE[sku].faelle : []), null, 'play', d.stimme || []);
@@ -297,7 +301,8 @@ async function sitzungPruefen(id){
     if (d.klaerung) hinweis(T[sprache()].klaerS.replace('{id}', id), 20000);
     // Liegt die Freischaltung nicht sicher im Gerät, bleibt der Beleg erhalten: Der nächste Seitenaufruf holt sie damit erneut.
     const z = lesen();
-    if (fa.every(f => z.faelle.includes(f)) && st.every(f => z.stimme.includes(f))) offenSetzen(ohne()); else offenSetzen(ohne().concat([{...eintrag, ok: 1, f: fa, s: st}]));
+    // spaeter: Die Zahlung ist bestätigt, die Kasse konnte sie aber noch nicht speichern. Der Beleg bleibt und wird beim nächsten Aufruf erneut gezeigt.
+    if (!d.spaeter && fa.every(f => z.faelle.includes(f)) && st.every(f => z.stimme.includes(f))) offenSetzen(ohne()); else offenSetzen(ohne().concat([{...eintrag, ok: 1, f: fa, s: st}]));
     return 'ok';
   }
   // Bezahlt, aber ohne zugeordneten Fall (auch: Erfolg mit leerer Liste aus einer älteren Kasse): Klärfall, nie „Freigeschaltet“.
@@ -415,7 +420,7 @@ async function webRueckkehr(){
 }
 // Weitere Geräte: Schritt 1 schickt einen Code an die Kaufadresse, Schritt 2 löst ihn ein (höchstens drei Geräte je Käufer).
 async function webWiederherstellen(email){
-  const r = await fetch(KASSE + '/wiederherstellen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, lang: sprache()})});
+  const r = await mitFrist(KASSE + '/wiederherstellen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, lang: sprache()})}, 30000);
   const d = await r.json().catch(() => ({}));
   if (d.ok && d.code_gesendet) return {gesendet: true};
   if (d.ok){ merken(d.faelle || [], d.gutschriften, 'wieder', d.stimme || []); return {faelle: d.faelle || []}; }   // ältere Kasse ohne Code
@@ -423,7 +428,7 @@ async function webWiederherstellen(email){
   throw new Error(d.grund || 'fehler');
 }
 async function webCode(email, code, frei){
-  const r = await fetch(KASSE + '/wiederherstellen/code', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, code, spieler: spieler(), frei})});
+  const r = await mitFrist(KASSE + '/wiederherstellen/code', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, code, spieler: spieler(), frei})}, 30000);
   const d = await r.json().catch(() => ({}));
   if (d.ok){ try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {} passWeg(); merken(d.faelle || [], d.gutschriften, 'wieder', d.stimme || []); return {faelle: d.faelle || [], stimme: d.stimme || []}; }
   if (d.grund === 'geraete_voll') return {voll: d.geraete || []};
@@ -462,7 +467,7 @@ async function geraetPruefen(sofort){
 }
 // Freischaltcode (z. B. für die Prüfung durch Google Play): die Kasse prüft ihn, hier steht keiner.
 async function codeEinloesen(code){
-  const r = await fetch(KASSE + '/pruefer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({code, spieler: spieler()})});
+  const r = await mitFrist(KASSE + '/pruefer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({code, spieler: spieler()})}, 20000);
   const d = await r.json().catch(() => ({}));
   if (d.ok){ passWeg(); merken(d.faelle || [], 0, 'wieder', d.stimme || []); return d.faelle || []; }
   if (r.status === 404 || r.status === 400) return [];
@@ -615,7 +620,9 @@ async function schranke(o){
   const fall = o.fall || 'fall1', sp = sprache(o.lang), L = T[sp], en = sp === 'en';
   const frei = () => { if (o.onFrei) o.onFrei(); };
   // Aus dem Verhör heraus ist „schon gekauft“ kein Grund aufzuhören: Dann fehlt dem Gerät der Verhörpass (siehe 'kennen').
-  const will = !!o.stimme, ausVerhoer = o.quelle === 'verhoer', satt = () => !ausVerhoer && hat(fall) && (!will || hatStimme(fall));
+  // Ebenso aus der Gruppe (22.12.): Das Gerät hat den Fall, aber der Gruppen-Server bekam von der Kasse „nicht gekauft“.
+  const gruppe = o.quelle === 'gruppe', kennOk = gruppe ? L.kennOkG : L.kennOk;
+  const will = !!o.stimme, ausVerhoer = o.quelle === 'verhoer' || gruppe, satt = () => !ausVerhoer && hat(fall) && (!will || hatStimme(fall));
   if (satt()) return frei();
   // Eine bezahlte, noch ungeprüfte Bestellung zuerst prüfen: kein zweiter Kauf.
   if (offene().length){ await offenePruefen(); if (satt()) return frei(); }
@@ -637,7 +644,7 @@ async function schranke(o){
         if (hat(fall)) e = await passHolen(true);
       }
       if (hat(fall)){
-        if (kennt()){ hinweis(L.kennOk, 5000); return frei(); }
+        if (kennt()){ hinweis(kennOk, 5000); return frei(); }
         if (e.grund === 'netz'){ hinweis(L.fehler); return; }
         modus = 'kennen';
       }
@@ -662,7 +669,7 @@ async function schranke(o){
   const kauf = (p, erst, text, klein) => `<button class="tfkk${erst ? '' : ' zwei'}" data-p="${p}"><span>${text}${klein}${mitPreis(p) ? `<small class="tfkzm">${esc(L.zMit.replace('{a}', fest(preis(p))).replace('{b}', fest(p === 'paket3' ? zB : zA)))}</small>` : ''}</span><b data-ohne="${esc(preis(p))}" data-mit="${esc(mitPreis(p))}">${esc(preis(p))}</b></button>`;
   const haken = zs ? `<label class="tfkz${will ? ' vor' : ''}"><input type="checkbox" class="zs"><span><b>${esc(L.zDazu)}</b>${esc(L.zX)}<small>${esc(paket && zB ? L.zPlus.replace('{a}', zA).replace('{b}', zB) : L.zPlus1.replace('{a}', zA))}</small></span></label>` : '';
   let kopf = o.titel || L.titel, text = o.text || '', mitte = '', fuss = '';
-  if (modus === 'kennen'){ kopf = L.kennT; text = STORE ? L.kennXApp : L.kennX; }
+  if (modus === 'kennen'){ kopf = L.kennT; text = gruppe ? (STORE ? L.kennXGApp : L.kennXG) : STORE ? L.kennXApp : L.kennX; }
   else if (modus === 'stimme'){ kopf = L.zH; text = L.zX; }
   if (modus === 'kennen') mitte = '';
   else if (playWeg || (ohnePreis && modus === 'fall')) mitte = `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`;
@@ -717,7 +724,7 @@ async function schranke(o){
   };
   const fertig = async () => {
     if (!(await erreicht())) return false;
-    msg.textContent = ungespeichert ? L.voll : modus === 'fall' ? L.ok : modus === 'stimme' ? L.zOk : L.kennOk;
+    msg.textContent = ungespeichert ? L.voll : modus === 'fall' ? L.ok : modus === 'stimme' ? L.zOk : kennOk;
     setTimeout(() => { zu(); frei(); }, ungespeichert ? 5000 : 900); return true;
   };
   const fehlt = () => (modus === 'fall' ? L.whKein : modus === 'stimme' ? L.zKein : L.kennNein).replace('{f}', fallName(L, fall));

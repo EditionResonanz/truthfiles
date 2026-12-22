@@ -75,13 +75,14 @@
   }
   function hatStimme(p, fall) { return !!(p && p.stimme && p.stimme.indexOf(fall) >= 0); }
   var audio = null, letzte = null;   // letzte gesprochene Antwort: meldeKnopf setzt daneben „Antwort anhören“
-  function stopp() { if (audio) { try { audio.pause(); audio.src = ''; } catch (e) {} audio = null; } }
+  // tfAus: selbst angehalten. Das Leeren der Quelle löst beim Browser ein Fehlerereignis aus, das ist keine Störung (22.12.)
+  function stopp() { if (audio) { audio.tfAus = true; try { audio.pause(); audio.src = ''; } catch (e) {} audio = null; } }
   // a.tfFehler: true, wenn der Browser den Start blockiert hat oder der Ton nicht kam. Das Spiel kann dann tfVerhoer.hoerKnopf anbieten (H11).
   function spiele(ton) {
     stopp();
     try { audio = new Audio(API + ton); audio.preload = 'auto'; var a = audio; a.tfTon = ton; a.tfFehler = false;
-      a.addEventListener('error', function () { a.tfFehler = true; if (a.tfMeld) a.tfMeld(); });
-      a.play().catch(function () { a.tfFehler = true; if (a.tfMeld) a.tfMeld(); }); return a; } catch (e) { return null; }
+      var stoer = function () { if (a.tfAus) return; a.tfFehler = true; if (a.tfMeld) a.tfMeld(); };
+      a.addEventListener('error', stoer); a.play().catch(stoer); return a; } catch (e) { return null; }
   }
   // Kleiner Knopf „Antwort anhören“ unter einer gesprochenen Antwort. Spielt dieselbe Aufnahme noch einmal (kostet keine weitere Antwort).
   function hoerKnopf(el, a, lang) {
