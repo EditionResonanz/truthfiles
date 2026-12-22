@@ -1,6 +1,7 @@
 /* Truth Files · Regen und Donner zur Startszene
    Echte Aufnahmen (lp/audio/regen.mp3, donner_*.mp3), abgespielt mit WebAudio.
-   Ton erst nach der ersten Berührung oder dem Knopf (Browser erlauben es vorher nicht).
+   Ton erst nach dem ersten echten Tippen oder dem Knopf (Browser erlauben es vorher nicht). Ein Wischen zählt dort nicht als
+   Tippen: Deshalb wird bei jeder Berührung neu versucht, bis der Ton wirklich läuft, und der Knopf zeigt nur den wahren Zustand.
    Schalter tf_snd wie auf den Fallseiten: '0' = aus. */
 (() => {
 'use strict';
@@ -8,7 +9,7 @@ const btn = document.querySelector('.wsnd');
 const wrap = document.querySelector('.hwrap');
 if (!btn || !wrap) return;
 const base = btn.dataset.base || 'lp/audio/';
-const L = {on: btn.dataset.on, off: btn.dataset.off};
+const L = {on: btn.dataset.on, off: btn.dataset.off, ruf: btn.dataset.ruf};
 const AC = window.AudioContext || window.webkitAudioContext;
 if (!AC) { btn.hidden = true; return; }
 
@@ -16,12 +17,18 @@ let on = true; try { on = localStorage.getItem('tf_snd') !== '0'; } catch (e) {}
 let ac = null, master = null, rainG = null, rainSrc = null, started = false, loading = null;
 const buf = {};
 const NAH = ['donner_nah_1', 'donner_nah_2', 'donner_nah_3'], FERN = ['donner_fern_1', 'donner_fern_2', 'donner_fern_3'];
+let leise = 1;                 // 1 = voll, kleiner, solange jemand spricht
 let lastNah = -1, lastFern = -1, retry = false;
 
+let gewischt = false;
+const laeuft = () => !!ac && ac.state === 'running';
 function paint(){
-  btn.setAttribute('aria-pressed', String(on && started));
-  btn.classList.toggle('off', !(on && started));
-  const l = on && started ? L.off : L.on;
+  const an = on && laeuft();
+  btn.setAttribute('aria-pressed', String(an));
+  btn.classList.toggle('off', !an);
+  const wartet = on && !an && gewischt && L.ruf;          // gewischt, aber noch nie getippt: Der Knopf sagt, was fehlt
+  btn.classList.toggle('ruf', !!wartet);
+  const l = an ? L.off : wartet ? L.ruf : L.on;
   btn.title = l; btn.querySelector('.lbl').textContent = l;
 }
 const get = n => fetch(base + n + '.mp3').then(r => r.arrayBuffer())
@@ -31,7 +38,7 @@ const get = n => fetch(base + n + '.mp3').then(r => r.arrayBuffer())
 function level(){
   const r = wrap.getBoundingClientRect();
   const past = Math.min(1, Math.max(0, (-r.bottom + innerHeight) / innerHeight));
-  return .42 - .3 * past;
+  return (.42 - .3 * past) * leise;
 }
 function setRain(t = 1.2){
   if (!rainG) return;
@@ -52,12 +59,16 @@ function start(){
     if (!ac){
       ac = new AC(); master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
       rainG = ac.createGain(); rainG.gain.value = 0; rainG.connect(master);
+      ac.onstatechange = () => { if (laeuft() && on){ started = true; if (rainSrc) setRain(); } paint(); };
     }
-    if (ac.state === 'suspended') ac.resume();
+    // auf dem iPhone heißt der Zustand nach einem Anruf „interrupted“, sonst „suspended“
+    if (!laeuft()) ac.resume().catch(() => {});
   } catch (e) { return; }
-  started = true; paint();
+  if (laeuft()) started = true;
+  paint();
   if (!loading) loading = get('regen').then(startRain)
-    .then(() => Promise.all([...NAH, ...FERN, 'schrei'].map(n => get(n).catch(() => {}))));
+    .then(() => Promise.all([...NAH, ...FERN, 'schrei'].map(n => get(n).catch(() => {}))))
+    .catch(() => { loading = null; });      // kein Netz: beim nächsten Tippen noch einmal
   else setRain();
 }
 function stop(){
@@ -112,27 +123,36 @@ setInterval(() => {
 }, 1000);
 
 btn.addEventListener('click', () => {
-  if (on && started){ on = false; stop(); }
+  if (on && laeuft()){ on = false; stop(); }
   else { on = true; start(); setRain(); }
   try { localStorage.setItem('tf_snd', on ? '1' : '0'); } catch (e) {}
   paint();
   dispatchEvent(new CustomEvent('tf-snd', {detail: on}));
 });
-// Erste Berührung, erster Klick oder erste Taste startet die Atmosphäre
-const first = e => {
+// Tippen, Klick oder Taste startet die Atmosphäre. Die Hörer bleiben: Reicht eine Berührung nicht (Wischen), versucht es die nächste.
+const weck = e => {
+  if (!on || laeuft() || document.hidden) return;
   if (e.target.closest && e.target.closest('.wsnd')) return;
-  ['pointerdown', 'keydown', 'touchend'].forEach(t => removeEventListener(t, first, true));
   start();
 };
-['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, first, true));
-addEventListener('scroll', () => setRain(.4), {passive: true});
+['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, weck, {capture: true, passive: true}));
+addEventListener('scroll', () => { setRain(.4); if (!gewischt && scrollY > 60){ gewischt = true; setTimeout(paint, 700); } }, {passive: true});
 document.addEventListener('visibilitychange', () => {
   if (!ac) return;
-  if (document.hidden) ac.suspend(); else if (on && started){ ac.resume(); setRain(); }
+  if (document.hidden) ac.suspend(); else if (on && started){ ac.resume().catch(() => {}); setRain(); }
 });
 btn.hidden = false; paint();
 // App: Ton gleich beim Öffnen versuchen (installierte Apps dürfen das meist). Bleibt er gesperrt, meldet die Seite das.
-window.tfTon = {start, on: () => on, laeuft: () => !!ac && ac.state === 'running'};
+window.tfTon = {start, on: () => on, laeuft,
+  // Regen zurücknehmen, solange jemand spricht (0 bis 1)
+  leise(z, sek = .5){ leise = z; setRain(sek); },
+  // einzelnes Geräusch über denselben Ausgang; url ohne Endung wird einmal geladen
+  async spiele(url, laut = 1){
+    if (!on) return null; start(); if (!ac) return null;
+    if (!buf[url]) try { buf[url] = await fetch(url).then(r => r.arrayBuffer()).then(a => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))); } catch (e) { return null; }
+    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[url]; g.gain.value = laut; s.connect(g); g.connect(master); s.start();
+    return {dauer: s.buffer.duration, aus(sek = .4){ const t = ac.currentTime; g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + sek); }};
+  }};
 if (document.body.hasAttribute('data-autoton') && on){
   start();
   setTimeout(() => { if (!(ac && ac.state === 'running')) dispatchEvent(new Event('tf-tonblock')); }, 600);

@@ -16,8 +16,9 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../lp/fonts.css">
-<link rel="stylesheet" href="../../lp/site.css?v=20">
-<link rel="stylesheet" href="../../lp/home.css?v=19">
+<link rel="stylesheet" href="../../lp/site.css?v=22">
+<link rel="stylesheet" href="../../lp/home.css?v=21">
+<link rel="stylesheet" href="../../lp/auftritt.css?v=1">
 
 <link rel="stylesheet" href="../../lp/app.css?v=5">
 </head>
@@ -32,8 +33,8 @@
 <div class="hwrap">
 <div class="hsticky">
   <div class="hbg" aria-hidden="true" style="background-image:url(../../lp/stadt.webp)"></div>
-  <canvas class="scn" aria-hidden="true" data-img="../../lp/stadt.webp" data-depth="../../lp/stadt_tiefe.png"></canvas>
-  <img class="walker" src="../../lp/gestalt.webp" alt="" aria-hidden="true" width="360" height="745">
+  <canvas class="scn" aria-hidden="true" data-img="../../lp/stadt.webp" data-depth="../../lp/stadt_tiefe.png" data-klang="../../lp/strasse/"></canvas>
+  <div class="walker" aria-hidden="true"></div>
   <div class="hshade" aria-hidden="true"></div>
   <div class="crow" aria-hidden="true"><svg viewBox="0 0 46 20"><path d="M0 8 Q10 0 20 9 L23 11 L26 9 Q36 0 46 8 Q36 5 27 13 L23 15 L19 13 Q10 5 0 8Z" fill="#0b0908"/></svg></div>
   <div class="htitle">
@@ -98,14 +99,15 @@
 
 <nav class="applinks appfoot"><a href="../../en/">Website</a> · <a href="https://truthfiles.app/en/legal-notice/">Legal notice</a> · <a href="https://truthfiles.app/en/privacy/">Privacy</a></nav>
 
-<button class="wsnd" type="button" hidden data-base="../../lp/audio/" data-on="Sound on" data-off="Sound off"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">Sound on</span></button>
-<script type="application/json" id="i18n">{"clues": [{"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."}, {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."}, {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."}, {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}], "task": "Take the lamp. Search the room.", "task_touch": "Move your finger across the picture. Search the room.", "task2": "Keep going. Something is wrong here.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "snd_on": "Sound on", "snd_off": "Sound off"}</script>
-<script src="../../lp/wetter.js?v=2" defer></script>
+<button class="wsnd" type="button" hidden data-base="../../lp/audio/" data-on="Sound on" data-off="Sound off" data-ruf="Tap for sound"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">Sound on</span></button>
+<script type="application/json" id="i18n">{"clues": [{"t": "The dead man", "s": "Carl Wendler. He sits as if he had only dozed off."}, {"t": "On the floor", "s": "A revolver. The gendarmes say: suicide."}, {"t": "On the wardrobe", "s": "The wedding suit. Pressed and ready for today."}, {"t": "On the chest", "s": "A bridal bouquet. White roses, and one red."}], "task": "Take the lamp. Search the room.", "task_touch": "Move your finger across the picture. Search the room.", "task2": "Keep going. Something is wrong here.", "count": "{n} of 4 clues", "play": "Play the prologue", "pause": "Pause", "snd_on": "Sound on", "snd_off": "Sound off", "auftritt": {"licht": "Light the lamp", "aufgabe": "Light the lamp again.", "skip": "Skip", "again": "Hear it again", "krause": {"wer": "Sergeant Krause", "dauer": 11.9, "zeilen": [[0.95, "No."], [2.05, "That’s settled, as far as I’m concerned."], [5.85, "I’m putting out the lamp,"], [7.35, "locking up …"], [8.65, "and going to my breakfast."]]}, "mutter": {"wer": "Auguste Wendler, the dead man’s mother", "dauer": 10.4, "zeilen": [[0, ""], [2.15, "The gendarmes say my son shot himself."], [5.4, "I say he was murdered."], [7.5, "You have until his funeral."]]}}, "fenster": {"katze": "Cat", "auf": "Tap a window and see who is still awake.", "auf_maus": "Click a window and see who is still awake.", "s1": "Two voices. Then, suddenly, silence.", "s2": "The light goes out. You have been seen.", "s3": "Behind this curtain, a mother is weeping.", "noch": "There is a light on over there, too.", "fenster": "Window", "hinein": "Go inside", "zurueck": "Back to the street"}}</script>
+<script src="../../lp/wetter.js?v=3" defer></script>
 <script src="../../lp/zaehl.js" defer></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));/* M30: Offline-Vorrat auch vom App-Einstieg aus */</script>
-<script src="../../lp/szene.js?v=5" defer></script>
-<script src="../../lp/katze.js?v=5" defer></script>
-<script src="../../lp/site.js?v=3" defer></script>
+<script src="../../lp/szene.js?v=7" defer></script>
+<script src="../../lp/katze.js?v=8" defer></script>
+<script src="../../lp/auftritt.js?v=1" defer></script>
+<script src="../../lp/site.js?v=4" defer></script>
 <script src="../../lp/frei.js?v=5" defer></script>
 <script src="../../lp/app.js?v=5" defer data-f2="The Singer of Islington" data-f3="The Kenwood Ransom" data-play="../../spiel.html?lang=en&amp;quelle=app" data-cont="Continue:" data-case="The Bridegroom of Silberberg" data-akt="Act" data-arch="To the archive" data-btn="Continue playing"></script>
 </body>

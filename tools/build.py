@@ -53,6 +53,7 @@ def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, o) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
 # Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
+PLAKAT = {2: 'lp/f2/garderobe-london-1910-hoch', 3: 'lp/f3/telefon-chicago-1924-hoch'}   # Hochformat für die Fallkarten der Startseite
 MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/')}
 FAELLE = [1] + sorted(F)
 def txt(l, n=1):
@@ -63,7 +64,7 @@ def more(l, R, cls='case2 rv'):
     t = T[l]; out = []
     for i, n in enumerate(sorted(MORE)):
         c, u = MORE[n]; m = t['more_cases'][i]
-        out.append(f'<a class="{cls}" href="{slug(l, n)}/" data-fall="fall{n}"><img src="{R}{c}.webp" alt="{e(m["h"])}" loading="lazy">'
+        out.append(f'<a class="{cls}" href="{slug(l, n)}/" data-fall="fall{n}"><img src="{R}{PLAKAT.get(n, c)}.webp" alt="{e(m["h"])}" loading="lazy" width="1000" height="1333">'
                    f'<div class="c2t"><span class="stamp" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span>'
                    f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
                    f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span><span class="kbtn" role="button" tabindex="0" data-kauf="fall{n}">{e(t["buy_btn"])}</span></div></a>')
@@ -178,19 +179,19 @@ def home(l):
         'R': R, 'case_url': f'{t["case_slug"]}/',
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
-        'STACK': f'<figure class="s0"><img src="{R}img/titel_paar_a.webp" alt="" width="900" height="1600" loading="lazy"><figcaption>{e(t["case_h"])}</figcaption></figure>' + ''.join(
-            f'<figure class="s{i+1}"><img src="{R}{c}.webp" alt="" loading="lazy"><span class="lock" data-l="{e(t["buy_tag"] if n in MORE else t["soon_p"])}"></span></figure>' for i, (c, n, o) in enumerate(soon(l))),
-        'HOW': '\n      '.join(f'<li class="rv"><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
+        'HOW': '\n        '.join(f'<li><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
         'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l) if n not in MORE),
         'MORE': more(l, R),
-        'GRP': '\n      '.join(f'<div class="grp rv"><span class="grpn">{e(g["n"])}</span><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p></div>' for g in t['grp']),
+        'GRP': '\n        '.join(f'<div class="grp" data-fuer="{i + 1}"><h3>{e(g["h"])} <span>{e(g["n"])}</span></h3><p>{e(g["p"])}</p></div>' for i, g in enumerate(t['grp'])),
+        'MAPPEN': ''.join(f'<div class="mappe" data-m="{i}"><b>{e(x)}</b><i></i></div>' for i, x in enumerate(t['mappen'])),
+        'case_meta': e(' · '.join(x.replace(' ', '\u00a0') for x in t['case_meta'].split(' · '))),   # nur zwischen den Angaben umbrechen
         'GROUP_URL': GROUP_URL,
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
         'PRINT_URL': GROUP_URL + '?lang=' + l,
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
-        'I18N': '{}',
+        'I18N': json.dumps({'fenster': t['fenster']}, ensure_ascii=False).replace('</', '<\\/'),
     })
     out = fill(TPL['home'], l, b)
     return out.replace('<script src="../lp/lang.js">', alt_json(l, lambda x: f'../{x}/') + '\n<script src="../lp/lang.js">')
@@ -204,7 +205,7 @@ def szene(l, n, R):
         b = {'HERO_PRELOAD': f'<link rel="preload" href="{R}lp/hero.webp" as="image" fetchpriority="high">', 'SCENE_CLS': '',
              'HERO_DARK': f'<img class="dark" src="{R}lp/hero.webp" alt="" aria-hidden="true">',
              'HERO_LIT': f'<img class="lit" id="lit" src="{R}lp/hero.webp" alt="{e(t["hero_alt"])}">',
-             'VERDICT_IMG': f'{R}lp/auguste.webp', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
+             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=1">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=1"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
         return b, {}
     f = F[n]; q, h = f'{R}{f["bild"]}.webp', f'{R}{f["bild"]}-hoch.webp'
     pic = lambda attr: f'<picture><source media="{HOCH}" srcset="{h}" width="1000" height="1333"><img {attr} src="{q}" width="2240" height="1260"'
@@ -212,7 +213,7 @@ def szene(l, n, R):
          'SCENE_CLS': f' class="quer" style="--bild-x:{f["bild_x"]}"',
          'HERO_DARK': pic('class="dark"') + ' alt="" aria-hidden="true"></picture>',
          'HERO_LIT': pic('class="lit" id="lit"') + f' alt="{e(t["hero_alt"])}"></picture>',
-         'VERDICT_IMG': R + f['stimme_bild'], 'BG_WAHR': R + f['bg_wahr'], 'BG_AKTE': R + f['bg_akte']}
+         'VERDICT_IMG': R + f['stimme_bild'], 'AUFTRITT_CSS': '', 'AUFTRITT_JS': '', 'BG_WAHR': R + f['bg_wahr'], 'BG_AKTE': R + f['bg_akte']}
     return b, {k: f[k] for k in ('pos', 'pos_hoch', 'start')}
 
 COVER = {1: 'lp/covers/cover_silberberg', **{n: MORE[n][0] for n in MORE}}
@@ -234,7 +235,7 @@ def case(l, n=1):
         'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{bild(p["id"])}" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="{560 if n == 1 else 720}" height="{746 if n == 1 else 960}"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
         'ORTE': orte(t, bild) if t.get('orte') else '', 'FRAGEN': fragen(t, R) if t.get('fragen') else '',
         'JSONLD': jsonld_case(l, n),
-        'I18N': json.dumps({**{k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, **zahlen}, ensure_ascii=False).replace('</', '<\\/'),
+        'I18N': json.dumps({**{k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, **zahlen, **({'auftritt': t['auftritt']} if n == 1 else {})}, ensure_ascii=False).replace('</', '<\\/'),
     })
     out = fill(TPL['case'], l, b, t)
     return out.replace('<script src="../../lp/lang.js">', alt_json(l, rel) + '\n<script src="../../lp/lang.js">')
@@ -292,7 +293,7 @@ def app(l):
          'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
          'COUNT0': e(t['count'].replace('{n}', '0')),
          'AKTEN': akten(l, R),
-         'I18N': json.dumps({k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off')}, ensure_ascii=False).replace('</', '<\\/')}
+         'I18N': json.dumps({k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off', 'auftritt', 'fenster')}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 
 for l in LANGS:

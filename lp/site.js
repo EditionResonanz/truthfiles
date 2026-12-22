@@ -150,7 +150,7 @@ function paper(deep){ const c = audio(); if (!c) return; const t = c.currentTime
 const sndBtn = $('#snd');
 function paintSnd(){ sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.classList.toggle('off', !soundOn);
   const l = soundOn ? I.snd_off : I.snd_on; sndBtn.title = l; sndBtn.querySelector('.lbl').textContent = l; }
-sndBtn.addEventListener('click', () => { soundOn = !soundOn; try{ localStorage.setItem('tf_snd', soundOn ? '1' : '0') }catch(e){} if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); });
+sndBtn.addEventListener('click', () => { soundOn = !soundOn; try{ localStorage.setItem('tf_snd', soundOn ? '1' : '0') }catch(e){} if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); dispatchEvent(new Event('tf-ton')); });
 paintSnd();
 
 /* Handy: Fundstücke unten in einer Ablage statt über dem Bild, Einstiegstext macht Platz */
@@ -176,13 +176,15 @@ function discover(i){
   found.add(i); CLUES[i].el.style.zIndex = ++zTop; placeSpots(); CLUES[i].el.classList.add('found'); addTab(i); showDock(i); hunt(); paper(true);
   $('#cnt').textContent = I.count.replace('{n}', found.size);
   if (navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
-  if (found.size === 2) $('#taskTxt').textContent = I.task2;
+  if (found.size === 2){ $('#taskTxt').textContent = I.task2; if (window.tfAuftritt) tfAuftritt.laden(); }
   if (found.size === CLUES.length) setTimeout(reveal, 1600);
 }
 
 function reveal(){
   if (done) return; done = true; scene.classList.remove('hunting');
   scene.classList.add('done');
+  // Fall 1: Der Wachtmeister geht, die Mutter bleibt (lp/auftritt.js). Danach erscheinen Frage und Knöpfe.
+  if (window.tfAuftritt){ tfAuftritt.los({ton: () => soundOn, fertig: () => $('#verdict').classList.remove('hide')}); return; }
   setTimeout(() => $('#verdict').classList.remove('hide'), 900);
   if (soundOn) setTimeout(playMom, 1500);
 }
@@ -190,7 +192,7 @@ function reveal(){
 const mom = $('#mom');
 function playMom(){ if (!mom) return; try{ mom.muted = false; mom.currentTime = 0; const p = mom.play(); if (p) p.catch(() => {}); }catch(e){} }
 function unlockMom(){ if (!mom) return; try{ mom.muted = true; const p = mom.play(); if (p) p.then(() => { mom.pause(); mom.currentTime = 0; mom.muted = false; }).catch(() => { mom.muted = false; }); }catch(e){} }
-if ($('#momPlay')) $('#momPlay').addEventListener('click', playMom);
+if ($('#momPlay')) $('#momPlay').addEventListener('click', () => { if (window.tfAuftritt) tfAuftritt.nochmal(); else playMom(); });
 $('#lightOn').addEventListener('click', reveal);
 
 /* Schreibmaschine */
@@ -214,11 +216,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let started = false, ready = false, wantStart = false;
 const gate = $('#gate');
 window.tfScene = {begin: () => begin(soundOn)};
-addEventListener('tf-snd', e => { soundOn = !!e.detail; if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); });
+addEventListener('tf-snd', e => { soundOn = !!e.detail; if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); dispatchEvent(new Event('tf-ton')); });
 function begin(withSound){
   if (started) return; started = true;
   if (beamOn) ruhe = {x:tx, y:ty};
-  if (!withSound){ soundOn = false; paintSnd(); } else { audio(); unlockMom(); }
+  if (!withSound){ soundOn = false; paintSnd(); } else { audio(); if (!window.tfAuftritt) unlockMom(); }
+  if (window.tfAuftritt) tfAuftritt.bereit(withSound, () => soundOn);
   if (gate){ gate.classList.add('gone'); setTimeout(() => gate.remove(), 700); }
   if (ready) typeLines(); else wantStart = true;
 }

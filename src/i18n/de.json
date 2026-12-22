@@ -194,6 +194,7 @@
   "gate_quiet": "ohne Ton ansehen",
   "snd_on": "Ton an",
   "snd_off": "Ton aus",
+  "snd_tap": "Für den Ton tippen",
   "play_free": "Gratis anspielen",
   "case_slug": "der-braeutigam-von-silberberg",
   "case_title": "Der Bräutigam von Silberberg – Krimispiel nach wahrem Fall | Truth Files",
@@ -360,5 +361,86 @@
   "gplay": "Android-App bei Google Play",
   "facebook": "Truth Files auf Facebook",
   "paket": "Alle drei Fälle",
-  "orte_kicker": "Schauplätze"
+  "orte_kicker": "Schauplätze",
+  "auftritt": {
+    "licht": "Lampe anzünden",
+    "aufgabe": "Zünd die Lampe wieder an.",
+    "skip": "Überspringen",
+    "again": "Noch einmal hören",
+    "krause": {
+      "wer": "Wachtmeister Krause",
+      "dauer": 10.74,
+      "zeilen": [
+        [
+          1.15,
+          "Nein."
+        ],
+        [
+          2.05,
+          "Für mich hat sich das erledigt."
+        ],
+        [
+          5.35,
+          "Ich lösch jetzt die Lampe,"
+        ],
+        [
+          6.95,
+          "schließ ab …"
+        ],
+        [
+          8.0,
+          "und geh frühstücken."
+        ]
+      ]
+    },
+    "mutter": {
+      "wer": "Auguste Wendler, Mutter des Toten",
+      "dauer": 12.4,
+      "zeilen": [
+        [
+          0,
+          ""
+        ],
+        [
+          2.2,
+          "Die Gendarmerie sagt, mein Sohn hat sich erschossen."
+        ],
+        [
+          6.3,
+          "Ich sage:"
+        ],
+        [
+          7.45,
+          "Er wurde ermordet."
+        ],
+        [
+          9.05,
+          "Sie haben Zeit bis zu seiner Beerdigung."
+        ]
+      ]
+    }
+  },
+  "fenster": {
+    "katze": "Katze",
+    "auf": "Tipp auf ein Fenster und sieh, wer noch wach ist.",
+    "auf_maus": "Klick auf ein Fenster und sieh, wer noch wach ist.",
+    "s1": "Zwei Stimmen. Dann plötzlich Stille.",
+    "s2": "Das Licht geht aus. Man hat dich gesehen.",
+    "s3": "Hinter diesem Vorhang weint eine Mutter.",
+    "noch": "Da drüben brennt auch noch Licht.",
+    "fenster": "Fenster",
+    "hinein": "Hineingehen",
+    "zurueck": "Zurück auf die Straße"
+  },
+  "grp_frage": "Wie viele Geräte ermitteln mit?",
+  "grp_du": "Du",
+  "grp_geraet": "Gerät {n}",
+  "mappen": [
+    "Kommissar",
+    "Gerichtsarzt",
+    "Reporter",
+    "Detektiv",
+    "Familie",
+    "Handschrift"
+  ]
 }

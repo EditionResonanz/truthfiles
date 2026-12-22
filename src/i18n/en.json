@@ -194,6 +194,7 @@
   "gate_quiet": "continue without sound",
   "snd_on": "Sound on",
   "snd_off": "Sound off",
+  "snd_tap": "Tap for sound",
   "play_free": "Start for free",
   "case_slug": "the-bridegroom-of-silberberg",
   "case_title": "The Bridegroom of Silberberg – Murder Mystery Game, 1907 | Truth Files",
@@ -360,5 +361,82 @@
   "gplay": "Android app on Google Play",
   "facebook": "Truth Files on Facebook",
   "paket": "All three cases",
-  "orte_kicker": "The places"
+  "orte_kicker": "The places",
+  "auftritt": {
+    "licht": "Light the lamp",
+    "aufgabe": "Light the lamp again.",
+    "skip": "Skip",
+    "again": "Hear it again",
+    "krause": {
+      "wer": "Sergeant Krause",
+      "dauer": 11.9,
+      "zeilen": [
+        [
+          0.95,
+          "No."
+        ],
+        [
+          2.05,
+          "That’s settled, as far as I’m concerned."
+        ],
+        [
+          5.85,
+          "I’m putting out the lamp,"
+        ],
+        [
+          7.35,
+          "locking up …"
+        ],
+        [
+          8.65,
+          "and going to my breakfast."
+        ]
+      ]
+    },
+    "mutter": {
+      "wer": "Auguste Wendler, the dead man’s mother",
+      "dauer": 10.4,
+      "zeilen": [
+        [
+          0,
+          ""
+        ],
+        [
+          2.15,
+          "The gendarmes say my son shot himself."
+        ],
+        [
+          5.4,
+          "I say he was murdered."
+        ],
+        [
+          7.5,
+          "You have until his funeral."
+        ]
+      ]
+    }
+  },
+  "fenster": {
+    "katze": "Cat",
+    "auf": "Tap a window and see who is still awake.",
+    "auf_maus": "Click a window and see who is still awake.",
+    "s1": "Two voices. Then, suddenly, silence.",
+    "s2": "The light goes out. You have been seen.",
+    "s3": "Behind this curtain, a mother is weeping.",
+    "noch": "There is a light on over there, too.",
+    "fenster": "Window",
+    "hinein": "Go inside",
+    "zurueck": "Back to the street"
+  },
+  "grp_frage": "How many devices are investigating?",
+  "grp_du": "You",
+  "grp_geraet": "Device {n}",
+  "mappen": [
+    "Inspector",
+    "Surgeon",
+    "Reporter",
+    "Detective",
+    "Family",
+    "Handwriting"
+  ]
 }
