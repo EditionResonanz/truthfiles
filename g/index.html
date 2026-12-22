@@ -623,6 +623,11 @@ function morseSpiel(z) {
   for (const s of z) { if (s === '.' || s === '-') { const d = s === '.' ? e : e * 3; g.gain.setValueAtTime(0.25, x); g.gain.setValueAtTime(0, x + d); x += d + e; } else if (s === ' ') x += e * 3; else x += e; }
   o.start(); o.stop(x + 0.1);
 }
+// Antwort auf einen falschen Beweis im Schlussverhör, wie im Einzelspiel: eigener Satz zum Beweis, „nah dran“, sonst die Ausflucht der Person, die gerade spricht
+const fehlSatz = v => { const R = F.SHOW[v.r], P = R.who && F.P[R.who];
+  if (v2() && R.rk[v.e]) return [R.rk[v.e], 'show.' + v.r + '.r.' + v.e];
+  if (v.res === 'weak' && R.wr) return [R.wr, 'show.' + v.r + '.wr'];
+  return P && P.df && P.df[0] ? [P.df[0], 'p.' + R.who + '.dfl'] : [F.LDFL[v.n], 'ldfl.' + v.n]; };
 const hoer = k => F && F.VP.k[k] ? `<button class="hoer" data-ton="${esc(k)}" aria-label="▶">▶</button>` : '';
 
 /* ---------- Anzeige ---------- */
@@ -1034,7 +1039,7 @@ function showZeilen(sh) {
     else {
       h += `<div class="sprech ich">${esc(F.FIN.erkl)}${esc(titel(v.e))}</div>`;
       if (v.res === 'hit') h += `<div class="sprech sie">${esc(v.rk && R.rk[v.e] ? R.rk[v.e] : R.r)}${hoer(v.rk && R.rk[v.e] ? 'show.' + v.r + '.r.' + v.e : 'show.' + v.r + '.r')}</div><div style="text-align:center"><span class="stempel">${v2() && F.FIN.treffer ? esc(F.FIN.treffer) : t.treffer}</span></div><div class="sprech sys">${esc(F.FIN['hit' + v.hl] || F.FIN.hit)}</div>`;
-      else h += `<div class="sprech sie">${esc(v.res === 'weak' && R.wr ? R.wr : F.LDFL[v.n])}</div><div class="sprech sys">${esc(v2() ? F.FIN['miss' + Math.min(v.s, 3)] || F.FIN.miss1 : v.s >= 3 ? F.FIN.miss3 : v.s === 2 && F.FIN.miss1 ? F.FIN.miss1 : F.FIN.miss)}</div>`;
+      else h += `<div class="sprech sie">${esc(fehlSatz(v)[0])}${hoer(fehlSatz(v)[1])}</div><div class="sprech sys">${esc(v2() ? F.FIN['miss' + Math.min(v.s, 3)] || F.FIN.miss1 : v.s >= 3 ? F.FIN.miss3 : v.s === 2 && F.FIN.miss1 ? F.FIN.miss1 : F.FIN.miss)}</div>`;
     }
   }
   return { h, letzte };
@@ -1259,7 +1264,7 @@ function bemerke(alt, neu, altIch) {
       const v = sh.verlauf[sh.verlauf.length - 1];
       if (v.res === 'hit') keys.push(v.rk ? 'show.' + v.r + '.r.' + v.e : 'show.' + v.r + '.r', v2() ? 'fin.hit' + v.hl : v.hl && F.VP.k['fin.hit.' + v.hl] ? 'fin.hit.' + v.hl : 'fin.hit');
       else if (v.res === 'pass') keys.push('fin.pass');
-      else keys.push(v.res === 'weak' ? 'show.' + v.r + '.wr' : 'ldfl.' + v.n, v2() ? 'fin.miss' + Math.min(v.s, 3) : v.s >= 3 ? 'fin.miss3' : v.s === 2 && F.VP.k['fin.miss.1'] ? 'fin.miss.1' : 'fin.miss');
+      else keys.push(fehlSatz(v)[1], v2() ? 'fin.miss' + Math.min(v.s, 3) : v.s >= 3 ? 'fin.miss3' : v.s === 2 && F.VP.k['fin.miss.1'] ? 'fin.miss.1' : 'fin.miss');
     }
     if (neu.runde === 'show' && !vorspann && (!a || sh.round !== a.round) && sh.q != null) keys.push('show.' + sh.q + '.s');
     if (neu.runde === 'ende' && alt && alt.runde === 'show') keys.push(...(v2() ? (neu.g.erg.out === 'confess' ? ['fin.verdikt', 'epilog', 'epilog.dazu'] : ['fin.frei']) : [neu.g.erg.out === 'confess' ? 'fin.confess' : 'fin.free']));
