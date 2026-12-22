@@ -22,6 +22,8 @@ const spur={},O={};let AC=null,LV=null,breite=0;
 const ruhig=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
 const kann=(()=>{let k;return()=>{if(k==null){try{const c=document.createElement('canvas'),g=c.getContext('webgl');k=!!g&&g.getParameter(g.MAX_TEXTURE_SIZE)>=2048&&g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision>0;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){k=false}}return k}})();
 const spuren=(d,l)=>{const k=d+'spur_'+l+'.json';return spur[k]||(spur[k]=fetch(B+k).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete spur[k];return{}}))};
+/* Eine Aufnahme kann unter mehreren Namen im Spiel stehen: Dann steht statt der Lautspur der Name der Zeile, die sie hat. */
+const zeile=(S,k)=>{const s=S&&S[k];return typeof s==='string'?S[s]:s};
 function weg(ort){const o=O[ort];if(!o)return;delete O[ort];o.tot=true;if(o.mo)o.mo.disconnect();for(const x of[o,o.alt,o.g]){if(!x)continue;if(x.cv)x.cv.remove();if(x.f)x.f.ende()}if(o.g)gfertig(o.g)}
 const STIL='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity ';
 function leinwand(o,dauer){const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='leb';cv.style.cssText=STIL+dauer;cv.addEventListener('webglcontextlost',()=>{if(!o.tot&&o.cv===cv)weg(o.ort)});return cv}
@@ -39,7 +41,7 @@ function geste(o){const g=o.g;if(!g||g.an||g.fertig||!o.f)return;g.will=true;if(
   const v=g.v;if(v&&o.f.film){o.f.film(v,()=>gfertig(g));v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{o.f.vt=-1e9})}else setTimeout(()=>gfertig(g),250);
   o.f.bild(null);o.cv.offsetWidth;o.cv.style.transitionDelay='.07s';o.cv.style.opacity=1;setTimeout(()=>{alt.cv.remove();alt.f.ende();if(o.alt===alt)o.alt=null},420)}
 /* Vor jeder Aufnahme: Hat die Figur noch etwas im Mund, erst die Geste. Wartet höchstens drei Sekunden, und nur halb so lang, wenn das zweite Bild noch gar nicht da ist. */
-function bereit(k){for(const o of Object.values(O)){const g=o.g;if(!g||g.fertig||(o.S&&!(o.S[k+'-0']&&o.S[k+'-0'].f===o.wer))||(!o.S&&!k.includes('.'+o.wer+'.')))continue;
+function bereit(k){for(const o of Object.values(O)){const g=o.g;if(!g||g.fertig||(o.S&&(zeile(o.S,k+'-0')||{}).f!==o.wer)||(!o.S&&!k.includes('.'+o.wer+'.')))continue;
    if(o.f)geste(o);else g.will=true;return new Promise(f=>{g.wart.push(f);setTimeout(()=>g.an?setTimeout(f,1400):f(),g.da?3000:1600)})}return null}
 /* Solange noch etwas im Mund ist (Dateien nicht da), bleibt der Mund zu: lieber ein stilles Gemälde als Reden mit Zigarre. */
 const voll=o=>!!o.g&&!(o.g.an&&o.g.fertig);
@@ -79,7 +81,7 @@ function bild(ms){laeuft=0;const L=Object.values(O).filter(o=>o.f);if(!L.length&
   if(zuletzt&&d<400){bn++;lang+=d;if(bn>=60){if(lang/bn>45&&breite>480){breite=480;for(const o of L){o.f.groesse(480);if(o.g&&o.g.f)o.g.f.groesse(480)}}bn=lang=0}}zuletzt=ms;
   const n=ms/1000;for(const o of L){if(!o.cv.isConnected||!o.cv.clientWidth)continue;passe(o);let t=null;
     if(LV&&LV.ort===o.ort&&!voll(o)){if(LV.a.paused||LV.a.ended){if(LV.lief){LV.lief=0;o.f.still()}}else{if(!LV.lief){LV.lief=1;o.tu=0;o.f.spiele({dauer:1e9});o.f.haltung({mi:LV.mi})}o.f.live=LV.h.lies(n);t=1}}
-    if(t==null){let z=null;try{z=o.jetzt()}catch(e){}const s=z&&o.S[z.k];
+    if(t==null){let z=null;try{z=o.jetzt()}catch(e){}const s=z&&zeile(o.S,z.k);
       if(s&&s.f===o.wer&&!voll(o)){if(o.rk!==z.k||(z.t<.3&&o.rt>1)){o.rk=z.k;o.tu=0;o.f.spiele({dauer:s.d,spur:s.s,regie:(s.r||[]).map(r=>[r[0]/s.d,r[1]])})}t=uhr(o,z,n)+VOR;o.rt=z.t;o.aus=0;if(!z.l)t=null}
       else if(o.tu&&performance.now()>o.tu){o.tu=0;o.f.still()}
       else if(o.rk){if(!o.aus)o.aus=n;if(n-o.aus>.7){o.rk=null;o.f.still()}}}
