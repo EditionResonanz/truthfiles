@@ -14,7 +14,7 @@ const roh = document.getElementById('i18n'); if (!roh) return;
 const A = (JSON.parse(roh.textContent) || {}).auftritt; if (!A) return;
 const me = document.currentScript || document.querySelector('script[src*="auftritt.js"]');
 const ORT = me.src.replace(/auftritt\.js.*$/, 'auftritt/'), SND = me.src.replace(/auftritt\.js.*$/, 'szenen/snd/');
-const L = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de', V = '?v=3';
+const L = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de', V = '?v=4';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sparen = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
 const film = !still && !sparen && !!document.createElement('video').canPlayType && document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') !== '';
@@ -203,6 +203,7 @@ noch.addEventListener('click', async e => {
   await B.sprich(M, T); if (l === lauf) danach();
 });
 mehr.addEventListener('click', () => zu(true));
+ja.addEventListener('click', () => { try { const w = JSON.parse(localStorage.getItem('tf_weg') || '{}') || {}; if (!w.fall1){ w.fall1 = 'an'; localStorage.setItem('tf_weg', JSON.stringify(w)); } } catch (e) {} });   // angenommen: lp/weiter.js führt beim nächsten Besuch gleich weiter
 ja.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || ja.getAttribute('href') !== '#scene') return; e.preventDefault(); zu(true); });
 seite.addEventListener('click', wecken);
 addEventListener('resize', () => { if (fertig && offen) B.platz(h2); });

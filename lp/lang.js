@@ -25,6 +25,9 @@ bar.querySelector('span').textContent = a.hint;
 const go = bar.querySelector('a'); go.textContent = a.go; go.href = a.url;
 go.addEventListener('click', () => { try{ localStorage.setItem('tf_lang', want) }catch(e){} });
 const x = bar.querySelector('button'); x.textContent = '×'; x.title = a.stay; x.setAttribute('aria-label', a.stay);
-x.addEventListener('click', () => { bar.remove(); try{ sessionStorage.setItem('tf_hint_off', '1') }catch(e){} });
+// Solange das Schild da ist, rückt die Aufgabe in der Gasse (lp/home.css) darunter
+const platz = h => document.documentElement.style.setProperty('--sprachschild', h + 'px');
+x.addEventListener('click', () => { bar.remove(); platz(0); try{ sessionStorage.setItem('tf_hint_off', '1') }catch(e){} });
 document.body.appendChild(bar);
+if (window.ResizeObserver) new ResizeObserver(() => platz(bar.isConnected ? bar.offsetHeight + 6 : 0)).observe(bar);
 })();

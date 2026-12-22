@@ -1,6 +1,8 @@
 /* Rückkehrer: Wer einen Fall schon begonnen hat, sieht oben einen goldenen Balken
    „Weiterspielen“ für die zuletzt geöffnete Akte (Fall 1, 2 oder 3).
-   Läuft Fall 1, führen auch die Spielknöpfe direkt ins Spiel. */
+   Läuft Fall 1, führen auch die Spielknöpfe direkt ins Spiel.
+   Der Balken kommt auch schon, wenn ein Fall erst angenommen ist (tf_weg aus lp/auftritt.js und lp/site.js, S.weg aus dem Spiel):
+   Er führt immer zum nächsten offenen Schritt, niemand fängt von vorn an. */
 (function(){
   if (/[?&]neu=1/.test(location.search)) return;
   var me = document.currentScript || document.querySelector('script[data-weiter]');
@@ -12,11 +14,15 @@
     {f: 'fall2', k: 'truthfiles_fall2_v1', t: d.f2, u: '/fall2/?lang=' + lang},
     {f: 'fall3', k: 'truthfiles_fall3_v1', t: d.f3, u: '/fall3/?lang=' + lang}
   ];
-  var da = [], zuletzt = '';
+  /* Auch beim Zurückblättern aus dem Spiel: Der Browser zeigt die Seite dann aus dem Speicher, ohne sie neu zu laden. */
+  function lauf(){
+  var da = [], zuletzt = '', weg = {};
+  try { weg = JSON.parse(localStorage.getItem('tf_weg') || '{}') || {}; } catch (e) {}
   try { zuletzt = localStorage.getItem('tf_zuletzt') || ''; } catch (e) {}
   for (var i = 0; i < F.length; i++){
     var S = null; try { S = JSON.parse(localStorage.getItem(F[i].k) || 'null'); } catch (e) {}
-    if (S && (S.started || S.solved) && F[i].t){ F[i].S = S; da.push(F[i]); }
+    if (S && (S.started || S.solved || S.weg) && F[i].t){ F[i].S = S; da.push(F[i]); }
+    else if (weg[F[i].f] && F[i].t && (weg[F[i].f] === 'tat' || d[F[i].f + 'tat'])){ F[i].S = {act: 1}; F[i].nur = weg[F[i].f] !== 'tat'; if (F[i].nur) F[i].u = d[F[i].f + 'tat']; da.push(F[i]); }
   }
   if (!da.length) return;
   var w = null;
@@ -28,6 +34,7 @@
   if (d.hier) for (i = 0; i < da.length; i++) if (da[i].f === hier) w = da[i];
   var solved = !!w.S.solved;
   function go(){
+    var alt = document.querySelector('.weiterbar'); if (alt) alt.remove();
     var bar = document.createElement('a');
     bar.className = 'weiterbar'; bar.href = w.u;
     var b = document.createElement('b'), s = document.createElement('span'), p = document.createElement('i');
@@ -36,9 +43,13 @@
     bar.appendChild(b); bar.appendChild(s); bar.appendChild(p);
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('hasweiter');
-    if (w.f !== hier || me.hasAttribute('data-nurbalken')) return;
+    if (w.f !== hier || w.nur || me.hasAttribute('data-nurbalken')) return;
     var bs = document.querySelectorAll('a[data-weiter]');
     for (var i = 0; i < bs.length; i++) { bs[i].href = w.u; bs[i].textContent = solved ? d.arch : d.btn; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  }
+  lauf();
+  addEventListener('pageshow', function(e){ if (e.persisted) lauf(); });
+  window.tfWeiter = lauf;
 })();

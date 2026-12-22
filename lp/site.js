@@ -180,9 +180,11 @@ function discover(i){
   if (found.size === CLUES.length) setTimeout(reveal, 1600);
 }
 
+/* Wer die Szene gesehen hat, wird beim nächsten Besuch gleich ins Spiel geführt (goldener Balken, lp/weiter.js) */
+function merkeTatort(){ try{ const f = (document.querySelector('script[data-hier]') || {dataset:{}}).dataset.hier || 'fall1', w = JSON.parse(localStorage.getItem('tf_weg') || '{}') || {}; w[f] = 'tat'; localStorage.setItem('tf_weg', JSON.stringify(w)); }catch(e){} }
 function reveal(){
   if (done) return; done = true; scene.classList.remove('hunting');
-  scene.classList.add('done');
+  scene.classList.add('done'); merkeTatort();
   // Fall 1: Der Wachtmeister geht, die Mutter bleibt (lp/auftritt.js). Danach erscheinen Frage und Knöpfe.
   if (window.tfAuftritt){ tfAuftritt.los({ton: () => soundOn, fertig: () => $('#verdict').classList.remove('hide')}); return; }
   setTimeout(() => $('#verdict').classList.remove('hide'), 900);

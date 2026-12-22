@@ -331,14 +331,16 @@ async function profil(c) {
   if (!info.offen) return startseite(t.zu);
   if (info.anzahl >= info.max) return startseite(t.voll);
   zeigeSpiel(false);
-  let anrede = LS.get('tf_anrede') || 'm';
+  // Wer im Einzelspiel schon Name und Anrede eingetragen hat, muss es hier nicht noch einmal tun
+  let pr = {}; try { pr = JSON.parse(LS.get('tf_profile') || '{}') || {}; } catch {}
+  let anrede = LS.get('tf_anrede') || (pr.pg === 'w' ? 'w' : 'm');
   app.innerHTML = `
     <button class="lang" id="lang">${t.sprache}</button>
     <div style="height:30px"></div>
     <div class="brand">Truth Files · ${esc(code)}</div>
     <h1>${t.wer}</h1>
     <div style="height:20px"></div>
-    <input id="nm" maxlength="24" placeholder="${t.name}" value="${esc(LS.get('tf_name') || '')}">
+    <input id="nm" maxlength="24" placeholder="${t.name}" value="${esc(LS.get('tf_name') || String(pr.pn || '').slice(0, 24))}">
     <div style="height:12px"></div>
     <div class="wahl"><button id="am">${t.komm}</button><button id="aw">${t.kommin}</button></div>
     <div style="height:18px"></div>

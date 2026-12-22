@@ -15,10 +15,11 @@ const F = [
   {f: 'fall3', k: 'truthfiles_fall3_v1', t: d.f3, u: '/fall3/?lang=' + lang},
 ];
 // Zuletzt geöffnete Akte zuerst, sonst die erste noch offene.
-let da = [], zuletzt = '';
+let da = [], zuletzt = '', weg = {};
 if (!neu){
+  try { weg = JSON.parse(localStorage.getItem('tf_weg') || '{}') || {}; } catch (e) {}
   try { zuletzt = localStorage.getItem('tf_zuletzt') || ''; } catch (e) {}
-  for (const x of F){ let S = null; try { S = JSON.parse(localStorage.getItem(x.k) || 'null'); } catch (e) {} if (S && (S.started || S.solved) && x.t){ x.S = S; da.push(x); } }
+  for (const x of F){ let S = null; try { S = JSON.parse(localStorage.getItem(x.k) || 'null'); } catch (e) {} if (!(S && (S.started || S.solved || S.weg))) S = weg[x.f] === 'tat' ? {act: 1} : null; if (S && x.t){ x.S = S; da.push(x); } }
 }
 const w = da.find(x => x.f === zuletzt) || da.find(x => !x.S.solved) || da[0];
 if (w){
