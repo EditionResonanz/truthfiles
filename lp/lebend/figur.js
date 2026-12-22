@@ -35,9 +35,11 @@ export class Figur{
   const P=this.P=G.createProgram();G.attachShader(P,sh(G.VERTEX_SHADER,VS));G.attachShader(P,sh(G.FRAGMENT_SHADER,FS));G.linkProgram(P);G.useProgram(P);
   this.U={};for(let i=0,n=G.getProgramParameter(P,G.ACTIVE_UNIFORMS);i<n;i++){const x=G.getActiveUniform(P,i).name.replace('[0]','');this.U[x]=G.getUniformLocation(P,x)}
   /* Netz über das ganze Bild, Verschiebung aus dem Bewegungsgitter */
-  const X=54,Y=72,[cx,cy,cs]=J.crop,g=J.g,F=Int8Array.from(atob(J.fl),c=>c.charCodeAt(0)),V=[];
-  const fl=(a,px,py)=>{const x=(px-cx)/cs*(g-1),y=(py-cy)/cs*(g-1);if(x<=0||y<=0||x>=g-1||y>=g-1)return[0,0];const i=x|0,j=y|0,u=x-i,w=y-j;
-   return[0,1].map(d=>{const q=(i,j)=>F[(a*g*g+j*g+i)*2+d];return mix(mix(q(i,j),q(i+1,j),u),mix(q(i,j+1),q(i+1,j+1),u),w)/4*cs/512})};
+  /* kb = Lage und Teilung des Gitters, ks = Einheiten je Bildpunkt, kf = Werte: Kopf samt Haar, Hut und Helm bewegt sich als ein Stück.
+     Dateien ohne kb haben nur das ältere Gitter über dem Gesichtsausschnitt (g, fl) */
+  const X=54,Y=72,[cx,cy,cs]=J.crop,[bx,by,bw,bh,gw,gh]=J.kb||[cx,cy,cs,cs,J.g,J.g],ks=J.kb?J.ks:4*512/cs,F=Int8Array.from(atob(J.kb?J.kf:J.fl),c=>c.charCodeAt(0)),V=[];
+  const fl=(a,px,py)=>{const x=(px-bx)/bw*(gw-1),y=(py-by)/bh*(gh-1);if(x<=0||y<=0||x>=gw-1||y>=gh-1)return[0,0];const i=x|0,j=y|0,u=x-i,w=y-j;
+   return[0,1].map(d=>{const q=(i,j)=>F[(a*gw*gh+j*gw+i)*2+d];return mix(mix(q(i,j),q(i+1,j),u),mix(q(i,j+1),q(i+1,j+1),u),w)/ks})};
   for(let j=0;j<=Y;j++)for(let i=0;i<=X;i++){const x=i/X*720,y=j/Y*960;V.push(x,y,...fl(0,x,y),...fl(1,x,y),...fl(2,x,y))}
   const I=[];for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const a=j*(X+1)+i;I.push(a,a+1,a+X+1,a+1,a+X+2,a+X+1)}this.n=I.length;
   G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array(V),G.STATIC_DRAW);
