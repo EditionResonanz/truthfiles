@@ -7,19 +7,26 @@
      tfTatort.vor()       leise vorladen (rund 4 MB)
      tfTatort.oeffne(o)   → 'zu' (verlassen) | 'bild' (lieber das Bild) | 'fehler' (Raum geht hier nicht, dann zeigt das Spiel das Bild)
      tfTatort.zu(), auf() sofort schließen, ist er offen?
-   o = { lang, spuren:[{id,l}], kosten, da(), untersuche(id), blatt(), blattZu(), uhr(), minus(m), ton(), redet(), ruht(), tonBlatt() } */
+   o = { lang, spuren:[{id,l}], kosten, da(), untersuche(id), schrank:{l,auf(),oeffne()}, blatt(), blattZu(), uhr(), minus(m), ton(), redet(), ruht(), tonBlatt() }
+   Wer zum ersten Mal hier ist, sieht während des Ladens, womit man sich umsieht, geht und untersucht (danach nur noch über das Fragezeichen). */
 (() => {
 'use strict';
 const HIER = new URL('.', document.currentScript.src).href;
 const TEXT = {
   de: { titel: 'Carls Zimmer', laden: 'Der Raum entsteht …', bild: 'Lieber als Bild ansehen', raus: 'Tatort verlassen', ton: 'Ton und Lautstärke', pfeil: 'Zur nächsten Stelle drehen',
-    wischen: 'Wische, um dich umzusehen', ziehen: 'Ziehe mit der Maus, um dich umzusehen', tippLeuchten: 'Tippe auf ein Leuchten, um hinzugehen', klickLeuchten: 'Klicke auf ein Leuchten, um hinzugehen',
+    wischen: 'Wische, um dich umzusehen', ziehen: 'Halte die linke Maustaste gedrückt und zieh, um dich umzusehen', tippLeuchten: 'Tippe auf ein Leuchten, um hinzugehen', klickLeuchten: 'Klicke auf ein Leuchten, um hinzugehen',
     tippBoden: 'Tippe auf den Boden, um dorthin zu gehen', klickBoden: 'Klicke auf den Boden, um dorthin zu gehen. Die Pfeiltasten gehen auch.', alle: 'Alle Stellen untersucht', ruckel: 'Ruckelt es? Als Bild ansehen',
-    flaeche: 'Carls Zimmer. Wischen zum Umsehen, tippen zum Hingehen.', stand: (n, a) => `${n} von ${a} Stellen untersucht`, unterLab: (l) => `${l} untersuchen`, fertigLab: (l) => `${l}, untersucht` },
+    flaeche: 'Carls Zimmer. Wischen zum Umsehen, tippen zum Hingehen.', stand: (n, a) => `${n} von ${a} Stellen untersucht`, unterLab: (l) => `${l} untersuchen`, fertigLab: (l) => `${l}, untersucht`, oeffnen: 'öffnen', oeffnenLab: (l) => `${l} öffnen`,
+    hilfe: 'So bewegst du dich', frag: 'Steuerung anzeigen', los: 'Los geht’s', weiter: 'Weiter', links: 'Nach links drehen', rechts: 'Nach rechts drehen',
+    maus: [['Umsehen', 'Linke Maustaste gedrückt halten und ziehen'], ['Untersuchen', 'Auf ein Leuchten klicken'], ['Gehen', 'Auf den Boden klicken'], ['Mit Tasten', 'Pfeiltasten: drehen und gehen']],
+    finger: [['Umsehen', 'Mit dem Finger wischen'], ['Untersuchen', 'Auf ein Leuchten tippen'], ['Gehen', 'Auf den Boden tippen']] },
   en: { titel: 'Carl’s room', laden: 'The room is taking shape …', bild: 'View it as a picture instead', raus: 'Leave the scene', ton: 'Sound and volume', pfeil: 'Turn to the next spot',
-    wischen: 'Swipe to look around', ziehen: 'Drag with the mouse to look around', tippLeuchten: 'Tap a glow to walk over to it', klickLeuchten: 'Click a glow to walk over to it',
+    wischen: 'Swipe to look around', ziehen: 'Hold the left mouse button and drag to look around', tippLeuchten: 'Tap a glow to walk over to it', klickLeuchten: 'Click a glow to walk over to it',
     tippBoden: 'Tap the floor to walk there', klickBoden: 'Click the floor to walk there. The arrow keys work too.', alle: 'Every spot examined', ruckel: 'Not running smoothly? View it as a picture',
-    flaeche: 'Carl’s room. Swipe to look around, tap to walk over.', stand: (n, a) => `${n} of ${a} spots examined`, unterLab: (l) => `Examine: ${l}`, fertigLab: (l) => `${l}, examined` }
+    flaeche: 'Carl’s room. Swipe to look around, tap to walk over.', stand: (n, a) => `${n} of ${a} spots examined`, unterLab: (l) => `Examine: ${l}`, fertigLab: (l) => `${l}, examined`, oeffnen: 'open', oeffnenLab: (l) => `Open: ${l}`,
+    hilfe: 'How to move around', frag: 'Show the controls', los: 'Let’s go', weiter: 'Continue', links: 'Turn left', rechts: 'Turn right',
+    maus: [['Look around', 'Hold the left mouse button and drag'], ['Examine', 'Click a glow'], ['Walk', 'Click the floor'], ['By keyboard', 'Arrow keys: turn and walk']],
+    finger: [['Look around', 'Swipe with your finger'], ['Examine', 'Tap a glow'], ['Walk', 'Tap the floor']] }
 };
 
 /* ---------- Kann und soll dieses Gerät? ---------- */
@@ -48,7 +55,7 @@ const vor = () => { if (kann()) hole().then((m) => m.laden(klein())).catch(() =>
 const CSS = `:host{all:initial;position:fixed;inset:0;z-index:21;display:block;background:#080506;color:#f1e8d8;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;outline:none;animation:her .3s}
 @keyframes her{from{opacity:0}}
 :host(.geht){opacity:0;pointer-events:none;transition:opacity .45s}
-*{box-sizing:border-box}[hidden]{display:none!important}
+*{box-sizing:border-box}[hidden]{display:none!important}img{-webkit-user-drag:none}
 #h{position:absolute;inset:0;--gold:#e8c27a}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab;outline:none}#c.zieht{cursor:grabbing}
 #vig,#leuchten{position:absolute;inset:0;pointer-events:none}#vig{background:radial-gradient(ellipse at 50% 46%,transparent 52%,#05030499 100%)}#leuchten{overflow:hidden}
@@ -63,6 +70,20 @@ button{font:inherit;color:inherit;cursor:pointer;margin:0}:focus{outline:none}:f
 #balken{height:3px;width:min(260px,70vw);margin:0 auto 16px;border-radius:2px;background:#efe6d62e;overflow:hidden}#balken i{display:block;height:100%;width:0;background:#e8c27a;transition:width .35s}
 .leise{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #ffffff2b;background:#140c0ec7;font-size:15px;line-height:1.25}
 #lieber{visibility:hidden;opacity:0;transition:opacity .6s}#lieber.an{visibility:visible;opacity:1}
+/* Steuerung: beim ersten Mal während des Ladens unter dem Gemälde, später über das Fragezeichen */
+.neu #laedt{inset:auto 0 0 0;max-height:100%;overflow:auto;padding:130px 20px max(5vh,24px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#080506bf 84px,#080506eb 190px,#080506f5)}
+#tafel{width:min(1040px,100%);margin:0 auto}
+#tafel h2{margin:0 0 20px;font:700 27px/1.15 'Playfair Display',serif;text-align:center;text-shadow:0 2px 14px #000}
+#tafel ul{list-style:none;margin:0;padding:0;display:flex}
+#tafel li{flex:1 1 0;min-width:0;padding:2px 16px;display:flex;flex-direction:column;align-items:center;text-align:center}#tafel li+li{border-left:1px solid #e8c27a38}
+#tafel b{display:block;margin:12px 0 5px;font:700 20px/1.2 'Playfair Display',serif;color:#fff3dc}
+#tafel p{margin:0;font:400 16px/1.38 Inter,system-ui,sans-serif;color:#e0d3bd;text-wrap:balance}
+.bi{position:relative;flex:none;display:block;width:120px;height:72px}.bi svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.li{fill:none;stroke:#e8c27a;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.fu{fill:#e8c27a}.ze{fill:#f4ead8;stroke:#2a1a16;stroke-width:2.2;stroke-linejoin:round}.wa{animation:wiegt 2.8s ease-in-out infinite}
+@keyframes wiegt{0%,100%{transform:translateX(8px)}50%{transform:translateX(-8px)}}
+.neu #fuss{min-height:60px;margin:24px auto 0;display:grid;place-items:center}.neu #fuss p{margin-bottom:10px}.neu #fuss #balken{margin-bottom:0}
+.neu #lieber{margin-top:12px}.neu #lieber:not(.an){display:none}.da #lt,.da #balken{display:none}.da #los{animation:her .5s}
+#hilfe{position:absolute;inset:0;z-index:10;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:70px 20px max(22px,env(safe-area-inset-bottom));background:#080506d9;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#hilfe.an{opacity:1;visibility:visible}#hilfe #tafel{margin-top:auto}#gut{flex:none;margin:26px auto auto}.hilft #leuchten,.hilft #pfeil,.hilft .rand,.hilft #hand,.hilft #hinweis,.hilft #ruckel,.hilft #schluss{visibility:hidden}
 /* Anzeigen */
 #raus{position:absolute;z-index:11;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
 .rund{flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #ffffff2b;background:#140c0ec7;display:grid;place-items:center;pointer-events:auto}.rund svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -78,12 +99,15 @@ header{position:absolute;z-index:4;inset:0 0 auto 0;padding:max(12px,env(safe-ar
 #hand{position:absolute;z-index:4;left:50%;bottom:118px;width:64px;height:64px;margin-left:-32px;pointer-events:none;opacity:0;transition:opacity .5s}
 #hand.an{opacity:1;animation:wisch 2.6s ease-in-out infinite}#hand svg{width:64px;height:64px;filter:drop-shadow(0 3px 9px #000)}
 @keyframes wisch{0%,100%{transform:translateX(62px)}50%{transform:translateX(-62px)}}
+/* Rechner: Pfeile am Bildrand. Klick = ein Stück drehen, gedrückt halten = weiterdrehen */
+.rand{position:absolute;z-index:4;top:50%;width:68px;height:104px;margin-top:-52px;padding:0;border:0;background:none;display:grid;place-items:center;opacity:0;pointer-events:none;touch-action:none;transition:opacity .35s}.frei .rand{opacity:.5;pointer-events:auto}.frei .rand:hover,.frei .rand:focus-visible{opacity:1}.frei .rand.weg,.unters .rand{opacity:0;pointer-events:none}
+.rand svg{width:42px;height:42px;stroke:#ffdc9e;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #000) drop-shadow(0 0 10px #000)}#dl{left:8px}#dr{right:8px}#dl svg{transform:scaleX(-1)}
 /* Stellen */
 .sp{position:absolute;z-index:3;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;background:none;padding:0;opacity:0;pointer-events:none;will-change:transform;touch-action:none}
 .sp.an{pointer-events:auto}
-.sp i{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,#fff6de 0 9%,#ffd68c 13%,#ffb84c55 32%,transparent 70%);animation:glimm 2.3s ease-in-out infinite}
-.sp i:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #ffe3b0;opacity:0;animation:ring 2.3s ease-out infinite}
-@keyframes glimm{0%,100%{transform:scale(.82);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+.sp i,.gl i{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,#fff6de 0 9%,#ffd68c 13%,#ffb84c55 32%,transparent 70%);animation:glimm 2.3s ease-in-out infinite}
+.sp i:after,.gl i:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #ffe3b0;opacity:0;animation:ring 2.3s ease-out infinite}
+.gl i{inset:0 24px}@keyframes glimm{0%,100%{transform:scale(.82);opacity:.8}50%{transform:scale(1.12);opacity:1}}
 @keyframes ring{0%{transform:scale(.35);opacity:.85}80%,100%{transform:scale(1.35);opacity:0}}
 .sp b{position:absolute;left:50%;top:50px;transform:translateX(-50%) scale(var(--m,1));transform-origin:50% 0;white-space:nowrap;text-align:center;font:700 17px/1 'Playfair Display',serif;color:#fff3dc;text-shadow:0 1px 3px #000,0 0 12px #000,0 0 22px #000;opacity:0;transition:opacity .35s}
 .sp small{display:block;margin-top:6px;font:600 12.5px/1 Inter,sans-serif;color:#f0dcb6}
@@ -105,47 +129,70 @@ header{position:absolute;z-index:4;inset:0 0 auto 0;padding:max(12px,env(safe-ar
 .haupt{font:700 18px/1.2 Inter,sans-serif;color:#1d130a;background:linear-gradient(#f3d595,#d9a652);border:0;border-radius:14px;padding:0 30px;min-height:54px;min-width:230px;box-shadow:0 6px 30px #000a,0 0 40px #e8b45e40}
 #ruckel{position:absolute;z-index:5;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 74px);transform:translateX(-50%);width:max-content;max-width:88vw;display:none}#ruckel.an{display:block}.unters #ruckel{display:none}
 [lang=en] #uhr b{font-size:14.5px}
+@media (max-width:640px){#tafel h2{font-size:25px;margin-bottom:8px}#tafel ul{flex-direction:column;width:min(100%,348px);margin:0 auto}#tafel li{flex:none;flex-direction:row;gap:16px;padding:12px 0;text-align:left}#tafel li+li{border-left:0;border-top:1px solid #e8c27a38}#tafel b{margin:0 0 3px}.bi{width:95px;height:57px}.gl i{inset:0 19px}.neu #fuss,#gut{margin-top:16px}}
+@media (max-width:599px){#frag{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 55px)}#ruckel{top:calc(max(12px,env(safe-area-inset-top)) + 112px)}}
+@media (max-width:640px) and (max-height:700px){#tafel li{padding:8px 0}.neu #laedt{padding-top:84px;padding-bottom:16px;background:linear-gradient(transparent,#080506d9 60px,#080506f2 130px,#080506f5)}#hilfe{padding-top:62px}.neu #fuss,#gut{margin-top:10px}}
 @media (max-width:389px){header{gap:8px}#stand>b{font-size:17px;white-space:nowrap}}
 @media (max-width:359px){header{gap:7px}#stand>b{font-size:16px}#punkte{gap:4px}#punkte i{width:9px;height:9px}#uhr{font-size:12px}#uhr b{font-size:15px}[lang=en] #uhr b{font-size:13px}}
-@media (orientation:landscape) and (max-height:540px){#hand{bottom:84px}#hinweis{bottom:18px}#laedt{padding:60px 24px 16px}#schluss{bottom:14px}#schluss p{margin-bottom:8px}.haupt{min-height:46px}}
+@media (orientation:landscape) and (max-height:540px){#hand{bottom:84px}#hinweis{bottom:18px}#laedt{padding:60px 24px 16px}.neu #laedt{padding:70px 64px 14px;background:linear-gradient(transparent,#080506d0 56px,#080506f2 120px,#080506f5)}#hilfe{padding:14px 64px 12px}#tafel h2{font-size:22px;margin-bottom:10px}#tafel li{padding:0 12px}#tafel b{font-size:18px;margin:6px 0 3px}#tafel p{font-size:15px}.bi{width:100px;height:60px}.gl i{inset:0 20px}.neu #fuss,#gut{margin-top:12px}.neu #fuss{min-height:52px}#schluss{bottom:14px}#schluss p{margin-bottom:8px}.haupt{min-height:46px}}
 @media (min-width:1000px) and (min-height:541px){#stand>b{font-size:23px}#uhr{font-size:14px}#uhr b{font-size:19px}#hinweis{bottom:44px;max-width:640px}.sp b{font-size:19px}.sp small{font-size:13.5px}}
-:host(.gross) #hinweis,:host(.gross) #laedt p,:host(.gross) #schluss p{font-size:19px}:host(.gross) .sp b{font-size:20px}:host(.gross) .sp small{font-size:14.5px}:host(.gross) #karte b{font-size:19px}:host(.gross) .leise{font-size:17px}
-@media (prefers-reduced-motion:reduce){.sp i,.sp i:after,#pfeil svg,#hand.an,#uhr em,#stand em{animation:none}}`;
-const HTML = (t, titel, lang) => `<div id="h" lang="${lang}"><canvas id="c" tabindex="-1" aria-label="${t.flaeche}"></canvas><div id="vig"></div><div id="leuchten"></div>
-<header><div id="stand"><b>${titel}</b><div id="punkte" role="img"></div></div><div id="uhr"><b></b><span></span></div><button class="rund" id="tonb" aria-label="${t.ton}"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></header>
-<button id="pfeil" aria-label="${t.pfeil}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
-<div id="hand"><svg viewBox="0 0 64 64"><path d="M26 34V15a5 5 0 0 1 10 0v15l11 3c4 1 6 4 5 8l-3 13H28L16 40c-3-4 2-8 6-5z" fill="#f4ead8" stroke="#2a1a16" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+:host(.gross) #hinweis,:host(.gross) #laedt p,:host(.gross) #schluss p{font-size:19px}:host(.gross) .sp b{font-size:20px}:host(.gross) .sp small{font-size:14.5px}:host(.gross) #karte b{font-size:19px}:host(.gross) .leise{font-size:17px}:host(.gross) #tafel p{font-size:18px}:host(.gross) #tafel b{font-size:22px}
+@media (prefers-reduced-motion:reduce){.sp i,.sp i:after,#pfeil svg,#hand.an,#uhr em,#stand em,.gl i,.gl i:after,.wa,.da #los{animation:none}}`;
+/* Zeichen der Anleitung: dieselbe Hand, dasselbe Leuchten und derselbe Kreis am Boden wie im Raum */
+const HAND = '<path class="ze" d="M26 34V15a5 5 0 0 1 10 0v15l11 3c4 1 6 4 5 8l-3 13H28L16 40c-3-4 2-8 6-5z"/>', ZEIGER = '<path class="ze" d="M0 0v23l5.700-5 4 9 4.400-2-3.900-8.700 7.600-.6z"/>';
+const MAUS = '<path class="fu" d="M59 10.500C49.500 11 44 17 44 26.500v4.500h15z"/><path class="li" d="M60 9.500c-10 0-17 6.500-17 17v19c0 10.500 7 17 17 17s17-6.500 17-17v-19c0-10.500-7-17-17-17zM60 10v21.500M43 31.500h34"/>';
+const kasten = (x) => `<svg viewBox="0 0 120 72" aria-hidden="true">${x}</svg>`, SEITEN = '<path class="li" d="M30 36H8m8-8-8 8 8 8M90 36h22m-8-8 8 8-8 8"/>';
+const BODEN = '<path class="li" opacity=".5" d="M6 64 35 24h50l29 40M35 64 47 24M60 64V24M85 64 73 24"/><ellipse class="li" cx="60" cy="46" rx="24" ry="10"/>';
+const TASTENBILD = '<path class="li" d="M53 6h14a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H53a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5zM53 38h14a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H53a5 5 0 0 1-5-5V43a5 5 0 0 1 5-5zM21 38h14a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V43a5 5 0 0 1 5-5zM85 38h14a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H85a5 5 0 0 1-5-5V43a5 5 0 0 1 5-5zM60 23.500V12.500m-4.500 4.500 4.500-4.500 4.500 4.500M60 44.500v11m-4.500-4.500 4.500 4.500 4.500-4.500M33.500 50h-11m4.500-4.500L22.500 50l4.500 4.500M86.500 50h11m-4.500-4.500 4.500 4.500-4.500 4.500"/>';
+function anleitung(t, fein) {
+  const g = (x, y, k = .8) => fein ? `<g transform="translate(${x} ${y})">${ZEIGER}</g>` : `<g transform="translate(${x - 31 * k} ${y - 10 * k}) scale(${k})">${HAND}</g>`;
+  const z = [kasten(SEITEN + `<g class="wa">${fein ? MAUS : `<g transform="translate(27 5)">${HAND}</g>`}</g>`), `<i></i>${kasten(g(64, 38))}`, kasten(BODEN + g(61, 46, .62)), kasten(TASTENBILD)];
+  return `<div id="tafel"><h2>${t.hilfe}</h2><ul>${(fein ? t.maus : t.finger).map(([a, b], i) => `<li><span class="bi${i === 1 ? ' gl' : ''}">${z[i]}</span><div><b>${a}</b><p>${b}</p></div></li>`).join('')}</ul></div>`;
+}
+const HTML = (t, titel, lang, fein, neu) => `<div id="h" lang="${lang}"><canvas id="c" tabindex="-1" aria-label="${t.flaeche}"></canvas><div id="vig"></div><div id="leuchten"></div>
+<header><div id="stand"><b>${titel}</b><div id="punkte" role="img"></div></div><div id="uhr"><b></b><span></span></div><button class="rund" id="frag" aria-label="${t.frag}"><svg viewBox="0 0 24 24"><path d="M8.700 9.300a3.400 3.400 0 1 1 5 3c-1.100.6-1.700 1.300-1.700 2.500M12 18.300v.1"/></svg></button><button class="rund" id="tonb" aria-label="${t.ton}"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></header>
+${fein ? `<button class="rand" id="dl" aria-label="${t.links}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button class="rand" id="dr" aria-label="${t.rechts}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>` : ''}<button id="pfeil" aria-label="${t.pfeil}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+<div id="hand"><svg viewBox="${fein ? '24 0 72 72' : '0 0 64 64'}">${fein ? MAUS : HAND}</svg></div>
 <p id="hinweis" aria-live="polite"></p>
 <figure id="karte"><img id="kbild" alt=""><figcaption><small id="kneu"></small><b id="kname"></b></figcaption></figure>
 <button class="leise" id="ruckel">${t.ruckel}</button>
 <div id="schluss"><p>${t.alle}</p><button class="haupt" id="fertig">${t.raus}</button></div>
-<div id="auftakt"><img src="${HIER}raum/gemaelde.webp" alt=""><div id="laedt"><p id="lt" role="status">${t.laden}</p><div id="balken"><i></i></div><button class="leise" id="lieber">${t.bild}</button></div></div>
+<div id="auftakt"${neu ? ' class="neu"' : ''}><img src="${HIER}raum/gemaelde.webp" alt=""><div id="laedt">${neu ? anleitung(t, fein) : ''}<div id="fuss"><p id="lt" role="status">${t.laden}</p><div id="balken"><i></i></div><button class="haupt" id="los" hidden>${t.los}</button></div><button class="leise" id="lieber">${t.bild}</button></div></div>
+<div id="hilfe">${neu ? '' : anleitung(t, fein)}<button class="haupt" id="gut">${t.weiter}</button></div>
 <button class="rund" id="raus" aria-label="${t.raus}"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button></div>`;
 
 /* ---------- Öffnen und Schließen ---------- */
-const MERK = 'tf_tatort_lehre'; let offen = null, ac = null;
+const MERK = 'tf_tatort_lehre', MERK2 = 'tf_tatort_hilfe'; let offen = null, ac = null;
+const weiss = (k) => { try { return !!localStorage.getItem(k); } catch (e) { return false; } }, merke = (k) => { try { localStorage.setItem(k, '1'); } catch (e) {} };
 function tonwerk() { try { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; ac = A ? new A() : null; } if (ac && ac.state !== 'running') ac.resume().catch(() => {}); } catch (e) { ac = null; } return ac; }
 function oeffne(o) {
   if (offen) return offen.fertig; if (!kann()) return Promise.resolve('fehler');
   const t = TEXT[o.lang === 'en' ? 'en' : 'de'], w = document.createElement('div'), z = { zu: false, raum: null }, html = document.documentElement, alt = html.style.overflow, app = document.querySelector('.app');
+  const neu = !weiss(MERK2), fein = matchMedia('(pointer:fine)').matches; // neu: noch nie die Steuerung gesehen
   z.fertig = new Promise((r) => { z.r = r; }); offen = z; w.id = 'tfTatort'; w.tabIndex = -1; if (o.gross) w.className = 'gross'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', t.titel);
-  const s = w.attachShadow({ mode: 'open' }); s.innerHTML = `<style>${CSS}</style>${HTML(t, t.titel, o.lang === 'en' ? 'en' : 'de')}`; const $ = (q) => s.querySelector(q);
+  const s = w.attachShadow({ mode: 'open' }); s.innerHTML = `<style>${CSS}</style>${HTML(t, t.titel, o.lang === 'en' ? 'en' : 'de', fein, neu)}`; const $ = (q) => s.querySelector(q);
   if (o.vorschau) $('#auftakt').style.setProperty('--b', `url("${o.vorschau}")`);
   const vorher = document.activeElement; document.body.append(w); html.style.overflow = 'hidden'; if (app) app.inert = true; try { w.focus({ preventScroll: true }); } catch (e) {}
   tonwerk(); w.addEventListener('pointerdown', () => { if (ac && ac.state !== 'running' && !document.hidden) ac.resume().catch(() => {}); });
+  // rechte und mittlere Maustaste drehen auch, ohne Menü, Rollkreuz oder losgelöstes Bild
+  w.addEventListener('contextmenu', (e) => e.preventDefault()); w.addEventListener('dragstart', (e) => e.preventDefault()); w.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
   /* Zurück-Taste und Zurück-Geste führen aus dem Raum ins Spiel, nicht aus dem Spiel hinaus */
   let merk = false; try { history.pushState({ tfTatort: 1 }, ''); merk = true; } catch (e) {}
   const zurueck = () => { merk = false; ende('zu'); }; addEventListener('popstate', zurueck);
   let stumm = 0; const wache = () => { clearTimeout(stumm); stumm = setTimeout(() => ende('fehler'), 45000); }, spaet = setTimeout(() => { const b = $('#lieber'); if (b) b.classList.add('an'); }, 6000);
   function ende(grund) {
-    if (z.zu) return; z.zu = true; offen = null; clearTimeout(stumm); clearTimeout(spaet); removeEventListener('popstate', zurueck); if (merk) try { history.back(); } catch (e) {}
+    if (z.zu) return; z.zu = true; offen = null; if (z.los) z.los(); clearTimeout(stumm); clearTimeout(spaet); removeEventListener('popstate', zurueck); if (merk) try { history.back(); } catch (e) {}
     if (z.raum) try { z.raum.halt(); } catch (e) {} html.style.overflow = alt; if (app) app.inert = false; w.classList.add('geht'); w.setAttribute('aria-hidden', 'true');
     setTimeout(() => { if (z.raum) try { z.raum.weg(); } catch (e) {} w.remove(); if (!offen && ac) ac.suspend().catch(() => {}); }, 480);
     try { if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); } catch (e) {} z.r(grund);
   }
   z.ende = ende; $('#raus').onclick = $('#fertig').onclick = () => ende('zu'); $('#lieber').onclick = $('#ruckel').onclick = () => ende('bild'); $('#tonb').onclick = () => o.tonBlatt();
-  let gelernt = false; try { gelernt = !!localStorage.getItem(MERK); } catch (e) {}
-  const an = { ...o, zu: () => z.zu, raus: () => ende('zu'), verloren: () => ende('fehler'), neuling: () => !gelernt || !o.da().length, gelernt: () => { try { localStorage.setItem(MERK, '1'); } catch (e) {} } };
+  /* Fragezeichen: die Steuerung noch einmal zeigen */
+  const hilfe = $('#hilfe'), hilfeZu = () => { hilfe.classList.remove('an'); $('#h').classList.remove('hilft'); try { w.focus({ preventScroll: true }); } catch (e) {} };
+  $('#frag').onclick = () => { hilfe.prepend($('#tafel')); hilfe.classList.add('an'); $('#h').classList.add('hilft'); $('#gut').focus({ preventScroll: true }); }; hilfe.onclick = (e) => { if (e.target === hilfe || e.target.id === 'gut') hilfeZu(); };
+  /* Der Raum steht. Wer zum ersten Mal hier ist, liest erst zu Ende und geht dann selbst hinein */
+  const bereit = () => { clearTimeout(stumm); clearTimeout(spaet); $('#lieber').classList.remove('an'); if (!neu || z.zu) return Promise.resolve(); return new Promise((r) => { z.los = r; const b = $('#los'); b.hidden = false; $('#auftakt').classList.add('da'); b.onclick = () => { merke(MERK2); r(); }; try { b.focus({ preventScroll: true }); } catch (e) {} }); };
+  const gelernt = weiss(MERK), an = { ...o, zu: () => z.zu, raus: () => ende('zu'), verloren: () => ende('fehler'), bereit, hilfe: { auf: () => hilfe.classList.contains('an'), zu: hilfeZu }, neuling: () => !gelernt, gelernt: () => merke(MERK) };
   // solange das Programm selbst noch kommt (keine Zahlen vom Netz), kriecht der Balken bis 10 %, danach zeigt er echte Anteile
   const balken = $('#balken i'); balken.style.transition = 'width 9s cubic-bezier(.1,.6,.3,1)'; requestAnimationFrame(() => requestAnimationFrame(() => { if (!balken.dataset.echt) balken.style.width = '10%'; }));
   const fort = (x) => { wache(); if (z.zu) return; balken.dataset.echt = '1'; balken.style.transition = ''; balken.style.width = Math.min(99, Math.round(10 + x * .9)) + '%'; };
