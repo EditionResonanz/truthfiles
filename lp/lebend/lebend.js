@@ -1,37 +1,43 @@
 /* Truth Files · Lebende Porträts im Verhör und in der Gegenüberstellung
    Hängt sich an das Porträtbild (img bleibt als Grundlage und Rückfall stehen) und lässt die Figur zu den vorhandenen
    Aufnahmen sprechen. Ändert nichts am Spielstand. Fehlt etwas (kein WebGL, Datei nicht da, altes Gerät), bleibt das Gemälde.
+   Die Daten liegen je Fall in fall1/, fall2/, fall3/ (Bilder, Teile, Lautspuren DE und EN).
    Aufruf durch das Spiel:
      tfLebend.an({ort:'chat', img, bild:'lotte', lang:'de', jetzt:()=>({k:'p.lotte.q.1-0', t:1.23, l:true}) | null})
      tfLebend.aus('chat')
      tfLebend.live(audio)   gesprochene Live-Antwort: Der Mund folgt dem Klang */
 import{Figur,hoerer,VERZUG}from'./figur.js';
-const B=new URL('./',import.meta.url).href+'fall1/',BILDER=new Set('auguste wenzel hofmann krause lotte emil kraemer seidel minna paul rosa lotte_nervoes lotte_gebrochen'.split(' '));
+/* Je Fall ein Ordner; die Namen kommen über alle Fälle nur einmal vor, daraus ergibt sich der Ordner. */
+const B=new URL('./',import.meta.url).href,FALL=new Map();
+['auguste wenzel hofmann krause lotte emil kraemer seidel minna paul rosa lotte_nervoes lotte_gebrochen',
+ 'callahan dobbs nora reiss briggs maud prewitt ashby ferris pym prewitt_nervoes prewitt_gebrochen',
+ 'ames julius kitty olaf keough hollis elliot rex flora whitcomb elliot_nervoes elliot_gebrochen rex_nervoes rex_gebrochen'].forEach((x,i)=>x.split(' ').forEach(n=>FALL.set(n,'fall'+(i+1)+'/')));
 const VOR=.03;                       /* Mund ist dem Ton 30 ms voraus, so wirkt es natürlich und gleicht ein Bild Verzug aus */
 const spur={},O={};let AC=null,LV=null,breite=0;
 /* Wer am Gerät „Bewegung reduzieren“ eingestellt hat, sieht Mund und Miene, aber kaum Kopfbewegung */
 const ruhig=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
 const kann=(()=>{let k;return()=>{if(k==null){try{const c=document.createElement('canvas'),g=c.getContext('webgl');k=!!g&&g.getParameter(g.MAX_TEXTURE_SIZE)>=2048&&g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision>0;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){k=false}}return k}})();
-const spuren=l=>spur[l]||(spur[l]=fetch(B+'spur_'+l+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete spur[l];return{}}));
+const spuren=(d,l)=>{const k=d+'spur_'+l+'.json';return spur[k]||(spur[k]=fetch(B+k).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete spur[k];return{}}))};
 function weg(ort){const o=O[ort];if(!o)return;delete O[ort];o.tot=true;if(o.mo)o.mo.disconnect();if(o.cv)o.cv.remove();if(o.f)o.f.ende()}
 async function an(x){try{
   const alt=O[x.ort];if(alt&&alt.bild===x.bild&&alt.img===x.img){alt.jetzt=x.jetzt;return}
-  if(!BILDER.has(x.bild)||!kann())return weg(x.ort);
+  const d=FALL.get(x.bild);if(!d||!kann())return weg(x.ort);
   const o={...x,wer:x.bild.split('_')[0]};
   if(alt&&alt.wer===o.wer){o.vor=alt;alt.ersetzt=true;delete O[x.ort]}else weg(x.ort);   /* gleiche Figur, anderes Bild: altes stehen lassen, bis das neue da ist */
   O[x.ort]=o;
   const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='leb';
   if(!breite)breite=Math.min(900,Math.max(480,Math.round((x.img.clientWidth||400)*Math.min(2.2,devicePixelRatio||1))));
-  const[f,S]=await Promise.all([Figur.lade(cv,B,x.bild,{breite,kopf:ruhig()?.35:1}),spuren(x.lang)]);
+  const[f,S]=await Promise.all([Figur.lade(cv,B+d,x.bild,{breite,kopf:ruhig()?.35:1}),spuren(d,x.lang)]);
   if(o.tot){f.ende();return}
   o.f=f;o.cv=cv;o.S=S;o.u={};cv.addEventListener('webglcontextlost',()=>{if(!o.tot)weg(x.ort)});
-  cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .3s';
+  cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .3s';
   x.img.insertAdjacentElement('afterend',cv);
   o.mo=new MutationObserver(()=>{if(cv.parentElement.classList.contains('hit')&&!o.hit){o.hit=1;f.zucke();setTimeout(()=>o.hit=0,900)}});o.mo.observe(cv.parentElement,{attributes:true,attributeFilter:['class']});
   passe(o,1);f.bild(null);cv.offsetWidth;cv.style.opacity=1;if(o.vor){const v=o.vor;o.vor=null;setTimeout(()=>{v.tot=true;if(v.mo)v.mo.disconnect();if(v.cv)v.cv.remove();if(v.f)v.f.ende()},350)}
   start()}catch(e){const o=O[x.ort];if(o&&o.bild===x.bild&&!o.f)weg(x.ort)}}
 /* Ausschnitt vom Bild übernehmen und nur den sichtbaren Streifen zeichnen */
-function passe(o,neu){const c=getComputedStyle(o.img).objectPosition,w=o.cv.clientWidth,h=o.cv.clientHeight,k=c+w+'x'+h;if(k===o.pk&&!neu)return;o.pk=k;o.cv.style.objectPosition=c;if(!w||!h)return;
+function passe(o,neu){const I=o.img,b=I.offsetLeft+'px,'+I.offsetTop+'px,'+I.offsetWidth+'px,'+I.offsetHeight+'px';if(b!==o.bk&&I.offsetWidth){o.bk=b;[o.cv.style.left,o.cv.style.top,o.cv.style.width,o.cv.style.height]=b.split(',')}   /* liegt immer genau auf dem Bild, auch wenn es kleiner ist als sein Rahmen */
+  const c=getComputedStyle(I).objectPosition,w=o.cv.clientWidth,h=o.cv.clientHeight,k=c+w+'x'+h;if(k===o.pk&&!neu)return;o.pk=k;o.cv.style.objectPosition=c;if(!w||!h)return;
   const H=w*4/3;if(H<=h+1){o.f.sicht=null;return}const q=c.split(' ')[1]||'50%',y=q.endsWith('%')?(H-h)*parseFloat(q)/100:-parseFloat(q);o.f.sicht=[y/H-.01,(y+h)/H+.01]}
 /* Uhr der Aufnahme glätten: currentTime springt auf manchen Geräten in Stufen */
 function uhr(o,z,n){const u=o.u;if(u.k!==z.k||!z.l){u.k=z.k;u.t=z.t;u.n=n;return z.t}
@@ -61,5 +67,5 @@ async function live(a){try{if(!a||a.tfLeb||!O.chat)return;const mi=['ernst','ruh
 /* Zuhören und Überlegen: kleine Reaktionen zwischen Frage und Antwort. Für alle Figuren gleich, damit sie nichts verraten. */
 function tu(ort,was){const o=O[ort];if(!o||!o.f)return;const s=Math.random()<.5?1:-1;if(was==='ruhe'){if(o.tu){o.tu=0;if(!o.rk&&!(LV&&LV.lief))o.f.still()}return}
   o.f.rede=null;o.rk=null;o.tu=performance.now()+(was==='denkt'?9000:2600);o.f.haltung(was==='denkt'?{mi:'grueb',g:.75*s,y:.2*s,n:.12}:{mi:'ernst',gu:.9,n:.4,g:.2*s})}
-window.tfLebend={an,aus:weg,live,tu,vorladen:l=>spuren(l),stand:()=>Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{bild:o.bild,da:!!o.f,rede:o.rk||null,t:o.u&&o.u.t,mund:o.f?o.f.zuletzt:null}]))};
+window.tfLebend={an,aus:weg,live,tu,vorladen:(l,fall)=>spuren('fall'+(fall||1)+'/',l),stand:()=>Object.fromEntries(Object.entries(O).map(([k,o])=>[k,{bild:o.bild,da:!!o.f,rede:o.rk||null,t:o.u&&o.u.t,mund:o.f?o.f.zuletzt:null}]))};
 try{dispatchEvent(new Event('tflebend'))}catch(e){}
