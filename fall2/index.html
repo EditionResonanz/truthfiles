@@ -1364,7 +1364,7 @@ function pzGain(a,b){if(S.solved||LIM()-S.min<=0||pzLeft()<=0)return 0;const k=[
 function pzToast(z){if(!z)return;snd('ev');toast(pzLeft()>0?Lt('Richtige Schnur: 30 Minuten gewonnen.'):Lt('Richtige Schnur: 30 Minuten gewonnen. Der Zeitbonus ist jetzt ausgeschöpft.'),0,1)}
 function pzLine(){if(S.solved)return '';if(LIM()-S.min<=0)return Lt('<p class="pwz off">Nach Ablauf der Uhr bringt die Pinnwand keine Zeit mehr.</p>');if(pzLeft()<=0)return Lt('<p class="pwz">Zeitbonus ausgeschöpft: 3 Std. gewonnen.</p>');if(!S.zb)return Lt('<p class="pwz">Bis zu 3 Std. kannst du hier zurückgewinnen.</p>');return Lh`<p class="pwz">Schon gewonnen: ${hm(S.zb)} Std. · noch bis zu ${hm(pzLeft())} Std. möglich</p>`}
 function pzHint(){if(S.zbh!==1)return;if(S.solved||pzLeft()<=0||LIM()-S.min<=0){S.zbh=2;save();return}
-  if(!$('#case').classList.contains('on')||['#sheet','#chap','#show','#film','#chat'].some(x=>$(x)&&$(x).classList.contains('on'))||fxBusy||voC||voQ.length||(vxCur&&vxCur!=='prolog')){clearTimeout(pzHint.h);pzHint.h=setTimeout(pzHint,3000);return}
+  if(!$('#case').classList.contains('on')||['#sheet','#chap','#show','#film','#chat'].some(x=>$(x)&&$(x).classList.contains('on'))||fxBusy||evHalt()||voC||voQ.length||(vxCur&&vxCur!=='prolog')){clearTimeout(pzHint.h);pzHint.h=setTimeout(pzHint,3000);return}
   S.zbh=2;save();const left=LIM()-S.min;snd('tick');
   openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Die Zeit wird knapp</h2>${X}</div><p class="otx">Noch ${hm(left)} Std. auf der Uhr. An der Pinnwand holst du dir Zeit zurück: Jede richtige Schnur bringt 30 Minuten, insgesamt noch bis zu ${hm(pzLeft())} Std.</p>`+Lt('<div class="evchoice"><button class="btn" data-pzgo="1">Zur Pinnwand</button><button class="btn ghost" data-pzgo="0">Weiter ermitteln</button></div>'))}
 function aufSheet(){snd('bell');openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('deck')}" alt=""><div class="shx"><h2 style="font-size:24px">Aufschub</h2>${X}</div><div class="paper">Briggs hat bei der Reederei durchgesetzt, dass die Lothian mit voller Kraft fährt. „Sechs Stunden holt der Kapitän auf dem Atlantik heraus, sagt er. Mehr gibt die Maschine nicht her.“</div>`+Lt('<p class="otx">Du hast jetzt wieder sechs Stunden auf der Uhr. Wer den Aufschub braucht, bekommt höchstens vier Sterne.</p><div class="evchoice"><button class="btn" data-pzgo="0">Weiter ermitteln</button></div>'));voSay('aufschub',{ctx:'sheet'})}
@@ -1541,7 +1541,24 @@ $('#film').addEventListener('click',e=>{if(e.target.id==='fSkip')fEnd();else fNe
 /* =========== Ereignisse, Zeitleiste, Tafel =========== */
 const EVENTS=[{at:300,act:1,img:"yard",t:"Eine Notiz von Briggs",x:"„Ihr Doktor war heute Vormittag bei seiner Bank und hat nach seinem Guthaben gefragt. Kein Grund zur Sorge. Ein Witwer ordnet seine Angelegenheiten. B.“",vk:"event1.0"},{act:2,img:"ev_zeitung",t:"Die Abendzeitung",x:"Jemand bei Scotland Yard hat geredet. Auf der Titelseite, fett:\n\n„DER DEUTSCHE MIT DEM SCHWARZEN KASTEN. Grausiger Fund in Islington. Scotland Yard sucht einen jungen Ausländer.“\n\nVor Reiß' Pension stehen Leute und warten.",vk:"event2.0",when:()=>has('fund')&&has('kasten')&&has('drohbrief'),ch:[["Reiß in Schutzhaft nehmen lassen (1 Std.)","schutz"],["Keine Zeit. Weiter ermitteln","no"]]},{act:2,img:"yard",t:"Briggs persönlich",x:"Briggs steht im Kohlenkeller, den Hut in der Hand. „Ich habe diesen Mann bedauert“, sagt er. „Ich habe ihm Tee abgenommen und ihn bedauert.“\n\nDann setzt er den Hut auf. „Finden Sie heraus, wer das ist. Ohne Namen gibt mir kein Richter einen Haftbefehl.“",vk:"event2.1",after:"fund"},{at3:60,act:3,img:"praxis",t:"Der Laufbursche",x:"Der Laufbursche steht in der Tür von Scotland Yard, die Mütze in der Hand. „Ich hab in der Zeitung gelesen, was der Doktor gemacht hat. Ich muss Ihnen was sagen. Am Tag, wo er weg ist, hab ich für ihn einen Anzug gekauft. Für einen Jungen.“",vk:"event3.0",u:["anzug"]},{at3:240,act:3,img:"funkraum",t:"Funkspruch für Scotland Yard",x:"Die Marconi-Gesellschaft schickt einen Boten: Ein Kapitän auf dem Atlantik hat gefunkt. Die Verbindung war schlecht. Zwei Wörter kamen nur als Morsezeichen an.",vk:"event3.1",u:["funk"],pz:"morse"}];LXC('EVENTS',EVENTS);
 const SEEFUNK_I=-1;
-let evWait=false,evVo=false;
+let evWait=false,evVo=false,aktW=0,aktP=false;
+/* Nichts bricht eine Antwort ab (22.12.2026): Aktende, Kaufschranke und Nachspielzeit warten hier, bis das letzte Wort gesprochen oder (ohne Stimme) gelesen ist,
+   kein Blatt offen liegt und keine Fundkarte und keine Szene läuft. Wer das Verhör selbst verlässt, kommt sofort weiter. Solange aktW zählt, warten auch neue Meldungen. */
+function evHalt(){return szLauf()||aktW>0||kOpen}
+function evNach(){if(evWait&&!aktW){evWait=false;setTimeout(tryEvent,900)}}
+function inRuhe(fn){aktW++;const on=q=>$(q).classList.contains('on');let ruhe=0,zahl=-1,neu=Date.now(),fort=neu,lesen=0,sprach=0,stelle=-1;
+  const go=()=>{const t=Date.now(),chat=on('#chat');
+    let still=on('#case')&&!fxBusy&&!szLauf()&&!kOpen&&!['#sheet','#show','#film','#chap','#tonSh'].some(on);
+    if(chat){const m=$('#msgs').querySelectorAll('.m.them');
+      if(m.length!==zahl){zahl=m.length;neu=t;sprach=0;lesen=zahl?Math.min(18000,1500+55*m[zahl-1].textContent.length):0}
+      if(t-neu<lesen&&sprach<lesen*.35||chatPend||tfBusy||$('#msgs .typing')||MIC.st!=='idle'||MIC.tGo||document.activeElement===$('#q')&&$('#q').value.trim())still=false}
+    const live=!!szLive&&!szLive.paused&&!szLive.ended,z=voA?voA.currentTime:0;if(live||z!==stelle){stelle=z;fort=t;sprach+=120}   // eine Aufnahme, die nicht lädt, hält niemanden auf
+    if(t-neu<9e4&&(live||vxCur&&vxCur!=='prolog'||t-fort<4000&&(voC&&voC.ctx!=='guide'||voQ.some(x=>x[1].ctx!=='guide'))))still=false;
+    if(!still)ruhe=0;else if(!ruhe)ruhe=t;
+    if(!ruhe||t-ruhe<(chat?1000:400))return void setTimeout(go,120);
+    aktW--;try{fn()}finally{evNach()}};
+  setTimeout(go,120)}
+function aktDann(){if(!aktP){aktP=true;inRuhe(()=>{aktP=false;checkAct(1)})}}
 /* Fassung 7.1: Zahlwörter für die verbleibenden Stunden */
 const NUMW=LANG==='de'?['','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf']:['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const hLeft=h=>h===1?Lt('Noch eine Stunde'):Lh`Noch ${NUMW[h]||h} Stunden`;
@@ -1549,7 +1566,7 @@ function evDue(e,j){if(S.evs.includes(j)||S.act!==e.act)return false;
   if(e.at!=null)return S.min-(S.am[1]||0)>=e.at;if(e.at3!=null)return S.min-(S.am[3]||0)>=e.at3;if(e.when)return e.when();if(e.after)return has(e.after);return false}
 function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;
  const sf=S.jagd&&!S.sf&&S.min>=S.jagd+Math.max(60,Math.round((LIM()-S.jagd)*F2.SEEFUNK.jagd_anteil));
- const i=EVENTS.findIndex(evDue);if(i<0&&!sf)return;if(szLauf()){evWait=true;return}
+ const i=EVENTS.findIndex(evDue);if(i<0&&!sf)return;if(evHalt()){evWait=true;return}
  if(['#sheet','#chap','#show','#film'].some(s=>$(s).classList.contains('on'))||fxBusy){evWait=true;if(fxBusy)setTimeout(()=>{if(evWait){evWait=false;tryEvent()}},2500);return}
  if(voC||voQ.length){if(!evVo){evVo=true;voThen(()=>{evVo=false;tryEvent()},700,700)}return}
  if(vxCur&&vxCur!=='prolog'){if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},1500)}return}
@@ -1704,7 +1721,7 @@ const VTOAST={'Krause schickt zwei Gendarmen zum Bahnhof.':'toast.guard','Zwisch
 let gvT=null;
 function guideVo(n){clearTimeout(gvT);if(!S.guide||!voOn()||S.solved||!$('#case').classList.contains('on'))return;const g=document.querySelector('.pane.on .gn[data-g]');if(!g)return;
   const id=g.dataset.g;S.gv=S.gv||[];if(S.gv.includes(id))return;
-  if(voC||fxBusy||['#sheet','#chap','#show','#film','#chat'].some(s=>$(s).classList.contains('on'))){if((n||0)<8)gvT=setTimeout(()=>guideVo((n||0)+1),1300);return}
+  if(voC||fxBusy||evHalt()||['#sheet','#chap','#show','#film','#chat'].some(s=>$(s).classList.contains('on'))){if((n||0)<8)gvT=setTimeout(()=>guideVo((n||0)+1),1300);return}
   S.gv.push(id);save();const gq=GUIDE.find(x=>x.id===id);voSay(gq&&gq.vk||'guide.'+id,{ctx:'guide'})}
 
 let voP=null;
@@ -1761,10 +1778,10 @@ function fmt(m){let a=1;for(let n=2;n<=3;n++)if(S.act>=n&&S.am[n]&&m>=S.am[n])a=
 const fdate=m=>{let a=1;for(let n=2;n<=3;n++)if(S.act>=n&&S.am[n]&&m>=S.am[n])a=n;const d=Math.floor(calT(m,a)/1440);return LANG==='de'?(8+d)+'. Juli':(8+d)+' July'};
 function clock(){const left=LIM()-S.min;$('#clk').textContent=fmt(S.min);const ot=-left;const lh=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#left').textContent=left>0?(S.act===3?Lh`Kanada in ${lh}`:S.act===2?Lh`Spur kalt in ${lh}`:Lh`noch ${lh} Std.`):S.solved?Lt('Abgeschlossen'):Lh`Nachspielzeit +${Math.floor(ot/60)}:${String(ot%60).padStart(2,'0')}`;$('#tbar').style.width=Math.max(0,100-S.min/LIM()*100)+'%';$('#clock').classList.toggle('hot',left<=360&&left>0);$('#clock').classList.toggle('ot',left<=0&&!S.solved);const pb=$('#pzB');if(pb)pb.hidden=!(left>0&&left<=360&&!S.solved&&pzLeft()>0)}
 function spend(m){const was=S.min;S.min+=m;save();clock();tfloat(m);const left=LIM()-S.min;szVor();
-  if(S.min>=LIM()&&!S.solved&&S.guard&&!S.bonus){S.bonus=120;save();clock();snd('bell');setTimeout(()=>{evWait=false;openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('friedhof')}" alt=""><div class="shx"><h2 style="font-size:24px">Am Bahnhof aufgehalten</h2>${X}</div><div class="paper">Die Glocken läuten, der Sarg wird hinabgelassen. Doch am Bahnhof halten Krauses Gendarmen Fräulein Krämer fest: „Nur eine Formalität, gnädiges Fräulein.“\n\nIhre Vorsicht zahlt sich aus. Sie haben zwei Stunden gewonnen.</div>`);voSay('event.bonus',{ctx:'sheet'})},900);return}
+  if(S.min>=LIM()&&!S.solved&&S.guard&&!S.bonus){S.bonus=120;save();clock();snd('bell');inRuhe(()=>{openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('friedhof')}" alt=""><div class="shx"><h2 style="font-size:24px">Am Bahnhof aufgehalten</h2>${X}</div><div class="paper">Die Glocken läuten, der Sarg wird hinabgelassen. Doch am Bahnhof halten Krauses Gendarmen Fräulein Krämer fest: „Nur eine Formalität, gnädiges Fräulein.“\n\nIhre Vorsicht zahlt sich aus. Sie haben zwei Stunden gewonnen.</div>`);voSay('event.bonus',{ctx:'sheet'})});return}
   if(S.min>=LIM()&&!S.solved){const h0=was<LIM()?0:Math.floor((was-LIM())/60)+1,h1=Math.floor((S.min-LIM())/60)+1;
     if(h1>h0){const n=(h1-h0)*OTP;S.pts=Math.max(0,S.pts-n);save();ptsUi();ptLoss(n)}
-    if(was<LIM()){snd('bell');setTimeout(()=>{if($('#show').classList.contains('on'))return;closeChat();evWait=false;closeSheet();otSheet()},900);return}}
+    if(was<LIM()){snd('bell');inRuhe(()=>{if(S.solved||S.min<LIM())return;closeChat();otSheet()});return}}
   if(left<=180&&left>0)snd('beat');
   if(!S.zbh&&!S.solved&&left>0&&left<=360&&pzLeft()>0){S.zbh=1;save();setTimeout(pzHint,1500)}
   pendRun();setTimeout(tryEvent,1700)}
@@ -1823,7 +1840,7 @@ function kauf(auto,frei){if(kOpen||auto&&kNo)return;const k=KAUF();
     openSheet(`<div class="shx"><h2 style="font-size:24px">${Lt('Freischalten gerade nicht möglich')}</h2>${X}</div><p style="margin-top:0">${Lt('Die Verbindung zur Kasse kam nicht zustande. Dein Spielstand bleibt erhalten. Prüfe die Verbindung und versuche es noch einmal.')}</p><div class="evchoice"><button class="btn" data-kretry>${Lt('Erneut versuchen')}</button></div>`)}});return}
   kOpen=true;try{closeChat()}catch(e){}
   k.schranke({fall:'fall2',lang:LANG,titel:Lt('Die Spur wird heiß'),text:Lt('Du hast die erste Lüge durchschaut. Was jetzt in Islington geschieht, verändert alles. Schalte den ganzen Fall frei und ermittle weiter.'),
-    onFrei:()=>{kOpen=false;kNo=false;kBar();(frei||(()=>checkAct(1)))()},onSpaeter:()=>{kOpen=false;kNo=true;kBar();if(!frei&&window.tfBew)tfBew.akt1('fall2',LANG)}})}
+    onFrei:()=>{kOpen=false;kNo=false;kBar();(frei||(()=>checkAct(1)))();evNach()},onSpaeter:()=>{kOpen=false;kNo=true;kBar();evNach();if(!frei&&window.tfBew)tfBew.akt1('fall2',LANG)}})}
 $('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-kretry]'))return;closeSheet();const f=kPend;kPend=null;kauf(0,f||undefined)});
 function kBar(){let b=$('#kbar');const on=$('#case').classList.contains('on')&&S.act===1&&!kFrei()&&LEIT[1].done()&&S.found.length>=ACT2MIN;
   if(!on){if(b)b.hidden=true;return}
@@ -1833,19 +1850,19 @@ kHook();if(kOnl)document.documentElement.classList.add('tfk-on');
 function checkAct(now){
   let n=0;
   if(S.act===1&&LEIT[1].done()&&S.found.length>=ACT2MIN)n=2;
-  if(n===2&&!kFrei()){n=0;if(!S.solved)setTimeout(()=>{kBar();kauf(1)},now?0:1400)}
+  if(n===2&&!kFrei()){n=0;if(!S.solved){if(!now&&!kNo&&!kOpen)return aktDann();setTimeout(()=>{kBar();kauf(1)},0)}}
   else if(S.act===2&&(LEIT[2].done()||S.ded.length>=8&&has('fund')))n=3;
-  if(n){S.act=n;S.am[n]=S.min;if(n===3){Object.keys(EV).filter(k=>EV[k].start3&&!S.found.includes(k)).forEach(k=>S.found.push(k));if(!S.solved&&!S.auf&&LIM()-S.min<AUFMIN&&LIM()>S.min){S.auf=S.min+AUFMIN-LIM();S.aufs=1}}
-   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();actSheet(n)},now?0:S.found.length?1400:0)}
-  if(S.act===3&&!S.jagd&&!S.jq&&LEIT[3].done()){S.jq=1;save();setTimeout(()=>{closeChat();jagdSheet()},1600)}
+  if(n){if(!now)return aktDann();S.act=n;S.am[n]=S.min;if(n===3){Object.keys(EV).filter(k=>EV[k].start3&&!S.found.includes(k)).forEach(k=>S.found.push(k));if(!S.solved&&!S.auf&&LIM()-S.min<AUFMIN&&LIM()>S.min){S.auf=S.min+AUFMIN-LIM();S.aufs=1}}
+   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();actSheet(n)},0)}
+  if(S.act===3&&!S.jagd&&!S.jq&&LEIT[3].done()){if(!now)return aktDann();S.jq=1;save();setTimeout(()=>{closeChat();jagdSheet()},0)}
 }
 /* Fall 2: Vor Akt II die leere Praxis, vor Akt III der Haftbefehl. Danach das Kapitelbild. */
-function actSheet(n){if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy)return setTimeout(()=>actSheet(n),900);
+function actSheet(n){if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||szLauf())return setTimeout(()=>actSheet(n),900);
   const e=n===2?F2.FLUCHT:F2.HAFTBEFEHL;snd(n===2?'lie':'stamp');
   openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${e.t}</h2>${X}</div>${n===2?Lh`<p class="note" style="margin:0 0 8px">${fdate(S.min)}, ${fmt(S.min)} Uhr</p>`:''}<div class="paper">${esc(e.x)}</div>${e.uhr?`<p class="otx"><b>${esc(e.uhr)}</b></p>`:''}<div class="evchoice"><button class="btn" data-actgo="${n}">Weiter</button></div>`);
   voSay(n===2?'flucht':'haftbefehl',{ctx:'sheet'});if(n===2)voSay('flucht.uhr',{ctx:'sheet',q:true})}
 $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-actgo]');if(!b)return;closeSheet();chapter(+b.dataset.actgo)});
-function jagdSheet(){if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy)return setTimeout(jagdSheet,900);const e=F2.JAGD;snd('toll');
+function jagdSheet(){if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||szLauf())return setTimeout(jagdSheet,900);const e=F2.JAGD;snd('toll');
   openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${e.t}</h2></div><div class="paper">${esc(e.x)}</div><div class="evchoice"><button class="btn" data-evc="zeitung">${e.ch[0][0]}</button><button class="btn ghost" data-evc="jagdno">${e.ch[1][0]}</button></div>`);voSay('jagd',{ctx:'sheet'})}
 function chapter(n){const a=ACTS[n];$('#chapImg').style.backgroundImage=`url(${IMG(a.img)})`;$('#chapK').textContent=a.k;$('#chapT').textContent=a.t;$('#chapP').textContent=a.p;$('#chapF').textContent=Lt('Leitfrage: ')+LEIT[n].q;$('#chap').classList.toggle('st',n===2);if(n===2)setTimeout(()=>{if($('#chap').classList.contains('on'))snd('lie')},1750);$('#chap').classList.remove('on');void $('#chap').offsetWidth;$('#chap').classList.add('on');snd('toll');snd('whoosh');$('#dotP').hidden=n===1;voEnd('guide');voSay('act.'+n,{ctx:'chap',q:true})}
 $('#chapGo').onclick=()=>{voEnd('chap');$('#chap').classList.remove('on');tab(S.act===3?'akte':'ort');if(S.aufs===1){S.aufs=2;save();setTimeout(aufSheet,500)}if(S.act===2&&!S.hyp)return hypSheet();if(evWait){evWait=false;setTimeout(tryEvent,600)}};

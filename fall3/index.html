@@ -1376,7 +1376,7 @@ function pzGain(a,b){if(S.solved||LIM()-S.min<=0||pzLeft()<=0)return 0;const k=[
 function pzToast(z){if(!z)return;snd('ev');toast(pzLeft()>0?Lt('Richtige Schnur: 30 Minuten gewonnen.'):Lt('Richtige Schnur: 30 Minuten gewonnen. Der Zeitbonus ist jetzt ausgeschöpft.'),0,1)}
 function pzLine(){if(S.solved)return '';if(LIM()-S.min<=0)return Lt('<p class="pwz off">Nach Ablauf der Uhr bringt die Pinnwand keine Zeit mehr.</p>');if(pzLeft()<=0)return Lt('<p class="pwz">Zeitbonus ausgeschöpft: 3 Std. gewonnen.</p>');if(!S.zb)return Lt('<p class="pwz">Bis zu 3 Std. kannst du hier zurückgewinnen.</p>');return Lh`<p class="pwz">Schon gewonnen: ${hm(S.zb)} Std. · noch bis zu ${hm(pzLeft())} Std. möglich</p>`}
 function pzHint(){if(S.zbh!==1)return;if(S.solved||pzLeft()<=0||LIM()-S.min<=0){S.zbh=2;save();return}
-  if(!$('#case').classList.contains('on')||['#sheet','#chap','#show','#film','#chat'].some(x=>$(x)&&$(x).classList.contains('on'))||fxBusy||voC||voQ.length||(vxCur&&vxCur!=='prolog')){clearTimeout(pzHint.h);pzHint.h=setTimeout(pzHint,3000);return}
+  if(!$('#case').classList.contains('on')||['#sheet','#chap','#show','#film','#chat'].some(x=>$(x)&&$(x).classList.contains('on'))||fxBusy||evHalt()||voC||voQ.length||(vxCur&&vxCur!=='prolog')){clearTimeout(pzHint.h);pzHint.h=setTimeout(pzHint,3000);return}
   S.zbh=2;save();const left=LIM()-S.min;snd('tick');
   openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Die Zeit wird knapp</h2>${X}</div><p class="otx">Noch ${hm(left)} Std. bis zur Grand Jury. An der Pinnwand holst du dir Zeit zurück: Jede richtige Schnur bringt 30 Minuten, insgesamt noch bis zu ${hm(pzLeft())} Std.</p>`+Lt('<div class="evchoice"><button class="btn" data-pzgo="1">Zur Pinnwand</button><button class="btn ghost" data-pzgo="0">Weiter ermitteln</button></div>'))}
 function aufSheet(){snd('bell');openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('revier')}" alt=""><div class="shx"><h2 style="font-size:24px">Aufschub</h2>${X}</div><div class="paper">Staatsanwalt Hollis hat beim Richter Aufschub erwirkt. „Die Grand Jury wartet. Sechs Stunden, sagt der Richter, keine Minute länger.“</div>`+Lt('<p class="otx">Du hast jetzt wieder sechs Stunden auf der Uhr. Wer den Aufschub braucht, bekommt höchstens vier Sterne.</p><div class="evchoice"><button class="btn" data-pzgo="0">Weiter ermitteln</button></div>'));voSay('aufschub',{ctx:'sheet'})}
@@ -1571,13 +1571,30 @@ $('#film').addEventListener('click',e=>{if(e.target.id==='fSkip')fEnd();else fNe
 
 /* =========== Ereignisse, Zeitleiste, Tafel =========== */
 const EVENTS=[{at:90,act:1,img:"tatort",t:"Eine Meldung vom Wolf Lake",x:"Das Telefon im Revier klingelt, nicht das im Haus. Keough nimmt ab, hört zu und legt langsam auf.\n\n„Streckenarbeiter am Wolf Lake. Sie haben einen Jungen gefunden. Er lebt nicht mehr. Ob es Tommy ist, weiß noch keiner.“\n\nJulius' Bruder fährt sofort hin. Flora bleibt am Telefon sitzen.",vk:"event1.0",open:"wolf"},{at:120,act:1,img:"cover",t:"Der Draht",x:"Keough lässt einen Techniker kommen. Um elf ist Julius' Telegraphon an das Telefon angeschlossen. Wenn der Mann wieder anruft, hält der Draht jedes Wort fest.",vk:"event1.1"},{at:305,act:1,img:"ev_telegraphon",t:"Das Telefon klingelt",x:"Um 14:05 Uhr klingelt das Telefon. Julius nimmt ab. Der Draht beginnt sich zu drehen.\n\nNach einer halben Minute ist es vorbei. Julius steht mit dem Hörer in der Hand da und greift nach der Zigarrenkiste.",vk:"event1.2",u:["draht"]},{at:315,act:1,img:"schule_tor",t:"Eine Festnahme",x:"Staatsanwalt Hollis lässt Vernon Ames mitten im Unterricht aus der Greenwood School holen. Die Jungen stehen an den Fenstern. Ames trägt seinen Mantel über dem Arm, als ginge er nur kurz hinaus.",vk:"event1.3",person:"ames"},{at:360,act:1,img:"titel",t:"Drei Uhr",x:"Das Taxi wartet noch vor der Tür, als Julius' Bruder vom Wolf Lake zurückkommt. Er bleibt in der Haustür stehen und sagt nur einen Satz:\n\n„Es ist Tommy.“\n\nDie Zigarrenkiste bleibt auf dem Tisch.",vk:"event1.4"},{at:480,act:1,img:"presse",t:"Extrablatt",x:"Auf der Straße schreien die Zeitungsjungen. Rex kommt mit einem Packen Zeitungen herein und legt sie auf den Tisch, die Schlagzeile nach oben.",vk:"event1.5",u:["extrablatt"]},{at:1380,act:2,img:"presse",t:"Freitag, acht Uhr",x:"Ein Laufjunge bringt eine Nachricht von Kitty Quinn: „Kommen Sie in die Redaktion. Heute Nacht hat jemand etwas unter unserer Tür durchgeschoben.“",vk:"event2.0",u:["anonym"]},{at:1560,act:2,img:"titel",t:"Freitag, elf Uhr",x:"Vor dem Haus der Kesslers steigen drei Reporter in Rex Whitlows Wagen. Er hat versprochen, ihnen zu zeigen, wo die Übergabe hätte stattfinden sollen. Kitty Quinn sitzt vorne neben ihm, den Block auf dem Knie.",vk:"event2.1"},{at:1800,act:3,img:"lagune",t:"Ein Parkwächter meldet sich",x:"Ein Parkwächter vom Jackson Park steht im Revier, die Mütze in der Hand. In der Nacht zum Freitag, gegen zwei, hielt ein großer Packard auf der Brücke über die Lagune. Zwei junge Männer stiegen aus. Einer warf etwas Schweres ins Wasser, der andere lachte. Er habe es für Müll gehalten, bis er die Zeitung las.\n\nKeough schickt Taucher.",vk:"event3.0",open:"lagune"},{at:2160,act:3,img:"stadt",t:"Freitag, einundzwanzig Uhr",x:"Ein Schaffner der New York Central ruft im Revier an. Ein Elliot Crane hat für Samstagabend ein Schlafwagenabteil nach New York reserviert. Zwei Wochen vor seinem Dampfer.",vk:"event3.1"},{at:2460,act:1,img:"revier",t:"Samstag, zwei Uhr",x:"Hollis ruft an. „In sechs Stunden gehe ich vor die Grand Jury. Mit Ihrem Namen, oder mit dem, den ich habe.“",vk:"event3.2",warn:1}];LXC('EVENTS',EVENTS);
-let evWait=false,evVo=false;
+let evWait=false,evVo=false,aktW=0,aktP=false;
+/* Nichts bricht eine Antwort ab (22.12.2026): Aktende, Kaufschranke und Nachspielzeit warten hier, bis das letzte Wort gesprochen oder (ohne Stimme) gelesen ist,
+   kein Blatt offen liegt und keine Fundkarte und keine Szene läuft. Wer das Verhör selbst verlässt, kommt sofort weiter. Solange aktW zählt, warten auch neue Meldungen. */
+function evHalt(){return szLauf()||aktW>0||kfOpen}
+function evNach(){if(evWait&&!aktW){evWait=false;setTimeout(tryEvent,900)}}
+function inRuhe(fn){aktW++;const on=q=>$(q).classList.contains('on');let ruhe=0,zahl=-1,neu=Date.now(),fort=neu,lesen=0,sprach=0,stelle=-1;
+  const go=()=>{const t=Date.now(),chat=on('#chat');
+    let still=on('#case')&&!fxBusy&&!szLauf()&&!kfOpen&&!['#sheet','#show','#film','#chap','#tonSh'].some(on);
+    if(chat){const m=$('#msgs').querySelectorAll('.m.them');
+      if(m.length!==zahl){zahl=m.length;neu=t;sprach=0;lesen=zahl?Math.min(18000,1500+55*m[zahl-1].textContent.length):0}
+      if(t-neu<lesen&&sprach<lesen*.35||chatPend||tfBusy||$('#msgs .typing')||MIC.st!=='idle'||MIC.tGo||document.activeElement===$('#q')&&$('#q').value.trim())still=false}
+    const live=!!szLive&&!szLive.paused&&!szLive.ended,z=voA?voA.currentTime:0;if(live||z!==stelle){stelle=z;fort=t;sprach+=120}   // eine Aufnahme, die nicht lädt, hält niemanden auf
+    if(t-neu<9e4&&(live||vxCur&&vxCur!=='prolog'||t-fort<4000&&(voC&&voC.ctx!=='guide'||voQ.some(x=>x[1].ctx!=='guide'))))still=false;
+    if(!still)ruhe=0;else if(!ruhe)ruhe=t;
+    if(!ruhe||t-ruhe<(chat?1000:400))return void setTimeout(go,120);
+    aktW--;try{fn()}finally{evNach()}};
+  setTimeout(go,120)}
+function aktDann(){if(!aktP){aktP=true;inRuhe(()=>{aktP=false;checkAct(1)})}}
 /* Fassung 7.1: Zahlwörter für die verbleibenden Stunden */
 const NUMW=LANG==='de'?['','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf']:['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const hLeft=h=>h===1?Lt('Noch eine Stunde'):Lh`Noch ${NUMW[h]||h} Stunden`;
 function evDue(e,j){if(S.evs.includes(j)||(e.act||1)>S.act)return false;if(e.warn)return LIM()-S.min<=360;return S.min>=e.at}
 function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;
- const i=EVENTS.findIndex(evDue);if(i<0)return;if(szLauf()){evWait=true;return}
+ const i=EVENTS.findIndex(evDue);if(i<0)return;if(evHalt()){evWait=true;return}
  if(['#sheet','#chap','#show','#film'].some(s=>$(s).classList.contains('on'))||fxBusy){evWait=true;if(fxBusy)setTimeout(()=>{if(evWait){evWait=false;tryEvent()}},2500);return}
  if(voC||voQ.length){if(!evVo){evVo=true;voThen(()=>{evVo=false;tryEvent()},700,700)}return}
  if(vxCur&&vxCur!=='prolog'){if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},1500)}return}
@@ -1746,7 +1763,7 @@ const VTOAST={'Krause schickt zwei Gendarmen zum Bahnhof.':'toast.guard','Zwisch
 let gvT=null;
 function guideVo(n){clearTimeout(gvT);if(!S.guide||!voOn()||S.solved||!$('#case').classList.contains('on'))return;const g=document.querySelector('.pane.on .gn[data-g]');if(!g)return;
   const id=g.dataset.g;S.gv=S.gv||[];if(S.gv.includes(id))return;
-  if(voC||fxBusy||['#sheet','#chap','#show','#film','#chat'].some(s=>$(s).classList.contains('on'))){if((n||0)<8)gvT=setTimeout(()=>guideVo((n||0)+1),1300);return}
+  if(voC||fxBusy||evHalt()||['#sheet','#chap','#show','#film','#chat'].some(s=>$(s).classList.contains('on'))){if((n||0)<8)gvT=setTimeout(()=>guideVo((n||0)+1),1300);return}
   S.gv.push(id);save();const gq=GUIDE.find(x=>x.id===id);voSay(gq&&gq.vk||'guide.'+id,{ctx:'guide'})}
 
 let voP=null;
@@ -1802,10 +1819,10 @@ function fmt(m){const t=START+m,d=Math.floor(t/1440),h=Math.floor(t%1440/60),mi=
 const fdate=m=>{const d=Math.floor((START+m)/1440);return LANG==='de'?(22+d)+'. Mai':(22+d)+' May'};
 function clock(){const left=LIM()-S.min;$('#clk').textContent=fmt(S.min);const ot=-left;const lh=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#left').textContent=left>0?Lh`Grand Jury in ${lh}`:S.solved?Lt('Abgeschlossen'):Lh`Nachspielzeit +${Math.floor(ot/60)}:${String(ot%60).padStart(2,'0')}`;$('#tbar').style.width=Math.max(0,100-S.min/LIM()*100)+'%';$('#clock').classList.toggle('hot',left<=360&&left>0);$('#clock').classList.toggle('ot',left<=0&&!S.solved);const pb=$('#pzB');if(pb)pb.hidden=!(left>0&&left<=360&&!S.solved&&pzLeft()>0)}
 function spend(m){const was=S.min;S.min+=m;save();clock();tfloat(m);const left=LIM()-S.min;if(S.min>=180&&szTel()){tfSzene.vor('telefon',szVorOpt());szWach()}
-  if(S.min>=LIM()&&!S.solved&&S.guard&&!S.bonus){S.bonus=120;save();clock();snd('bell');setTimeout(()=>{evWait=false;openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('friedhof')}" alt=""><div class="shx"><h2 style="font-size:24px">Am Bahnhof aufgehalten</h2>${X}</div><div class="paper">Die Glocken läuten, der Sarg wird hinabgelassen. Doch am Bahnhof halten Krauses Gendarmen Fräulein Krämer fest: „Nur eine Formalität, gnädiges Fräulein.“\n\nIhre Vorsicht zahlt sich aus. Sie haben zwei Stunden gewonnen.</div>`);voSay('event.bonus',{ctx:'sheet'})},900);return}
+  if(S.min>=LIM()&&!S.solved&&S.guard&&!S.bonus){S.bonus=120;save();clock();snd('bell');inRuhe(()=>{openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('friedhof')}" alt=""><div class="shx"><h2 style="font-size:24px">Am Bahnhof aufgehalten</h2>${X}</div><div class="paper">Die Glocken läuten, der Sarg wird hinabgelassen. Doch am Bahnhof halten Krauses Gendarmen Fräulein Krämer fest: „Nur eine Formalität, gnädiges Fräulein.“\n\nIhre Vorsicht zahlt sich aus. Sie haben zwei Stunden gewonnen.</div>`);voSay('event.bonus',{ctx:'sheet'})});return}
   if(S.min>=LIM()&&!S.solved){const h0=was<LIM()?0:Math.floor((was-LIM())/60)+1,h1=Math.floor((S.min-LIM())/60)+1;
     if(h1>h0){const n=(h1-h0)*OTP;S.pts=Math.max(0,S.pts-n);save();ptsUi();ptLoss(n)}
-    if(was<LIM()){snd('bell');setTimeout(()=>{if($('#show').classList.contains('on'))return;closeChat();evWait=false;closeSheet();otSheet()},900);return}}
+    if(was<LIM()){snd('bell');inRuhe(()=>{if(S.solved||S.min<LIM())return;closeChat();otSheet()});return}}
   if(left<=180&&left>0)snd('beat');
   if(!S.zbh&&!S.solved&&left>0&&left<=360&&pzLeft()>0){S.zbh=1;save();setTimeout(pzHint,1500)}
   setTimeout(tryEvent,1700)}
@@ -1874,16 +1891,16 @@ function kaufGate(then,later,art){if(kfFrei()){if(then)then();kfBar();return}if(
   :{t:Lt('Akt I ist geschafft'),x:Lt('Du hast die ersten Fäden in der Hand. Doch in Akt II zeigt sich, dass in Kenwood kaum etwas so ist, wie es scheint: neue Personen, neue Orte und eine Spur, die niemand erwartet.')};
  tfz('Schranke gezeigt',art||'akt2');
  window.tfKauf.schranke({fall:KF,lang:LANG,titel:A.t,text:A.x,
-  onFrei:()=>{kfOpen=false;kfBar();tfz('Fall freigeschaltet');if(then)then()},
-  onSpaeter:()=>{kfOpen=false;kfBar();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG)}})}
+  onFrei:()=>{kfOpen=false;kfBar();tfz('Fall freigeschaltet');if(then)then();evNach()},
+  onSpaeter:()=>{kfOpen=false;kfBar();evNach();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG)}})}
 document.addEventListener('DOMContentLoaded',()=>{kfInit();if(kfOn()&&!window.tfKauf){kfBar();if($('#home').classList.contains('on'))renderHome()}});
 function checkAct(now){
   let n=0;
   if(S.act===1&&(has('d_theater')||has('d_frisch')&&has('extrablatt'))&&S.found.length>=ACT2MIN)n=2;
   else if(S.act===2&&(S.lies.includes('elliot:0')||has('d_alibi')&&(has('d_brille')||has('d_wer_haskell'))))n=3;
-  if(n===2&&!kfFrei()){kfBar();if(!kfAsk){kfAsk=true;setTimeout(()=>kaufGate(()=>checkAct(1)),now?0:S.found.length?1400:0)}return}
-  if(n){S.act=n;S.am=S.am||{};S.am[n]=S.min;if(n===3&&!S.solved&&!S.auf&&LIM()-S.min>0&&LIM()-S.min<AUFMIN){S.auf=S.min+AUFMIN-LIM();S.aufs=1}
-   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();chapter(n)},now?0:S.found.length?1400:0)}
+  if(n===2&&!kfFrei()){if(!kfAsk){if(!now)return aktDann();kfAsk=true;setTimeout(()=>kaufGate(()=>checkAct(1)),0)}kfBar();return}
+  if(n){if(!now)return aktDann();S.act=n;S.am=S.am||{};S.am[n]=S.min;if(n===3&&!S.solved&&!S.auf&&LIM()-S.min>0&&LIM()-S.min<AUFMIN){S.auf=S.min+AUFMIN-LIM();S.aufs=1}
+   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();chapter(n)},0)}
 }
 function chapter(n){const a=ACTS[n];$('#chapImg').style.backgroundImage=`url(${IMG(a.img)})`;$('#chapK').textContent=a.k;$('#chapT').textContent=a.t;$('#chapP').textContent=a.p;$('#chapF').textContent=Lt('Leitfrage: ')+LEIT[n].q;$('#chap').classList.toggle('st',n===2);if(n===2)setTimeout(()=>{if($('#chap').classList.contains('on'))snd('lie')},1750);$('#chap').classList.remove('on');void $('#chap').offsetWidth;$('#chap').classList.add('on');snd('toll');snd('whoosh');$('#dotP').hidden=n===1;voEnd('guide');voSay('act.'+n,{ctx:'chap',q:true})}
 $('#chapGo').onclick=()=>{voEnd('chap');$('#chap').classList.remove('on');tab(S.act===1?'ort':'per');if(S.aufs===1){S.aufs=2;save();setTimeout(aufSheet,500)}if(S.act===2&&!S.hyp)return hypSheet();if(evWait){evWait=false;setTimeout(tryEvent,600)}};
