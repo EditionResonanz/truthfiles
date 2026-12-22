@@ -16,7 +16,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
-<script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER -->
+<script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, eine kurze Sonderakte als Belohnung für den gelösten Fall, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -828,7 +828,7 @@ html.big .f0qs span,html.big .f0sp li{font-size:16.5px}
 html.big .legal{font-size:15px}
 .chat.sub{top:var(--chT,0px)}
 .chat.sub .chh{height:24vh;min-height:140px}
-@media(max-width:999px){.chat .chh,.chat.sub .chh{height:min(84vw,46vh,400px);min-height:230px}.chat .chh img{object-position:center 18%}.chat .chh::after{background:linear-gradient(#0000 62%,var(--bg))}}
+@media(max-width:999px){.chat .chh,.chat.sub .chh{height:min(84vw,46vh,400px);min-height:230px}.chat .chh img{object-position:center 18%}.chat .chh::after,.show .chh::after{background:linear-gradient(#0000 62%,var(--bg))}}
 .soon{margin:0 0 14px;padding-left:20px;line-height:1.7}
 .mini.home{box-shadow:inset 0 0 0 1.5px #e9b949b3}
 .mini .hm{display:inline-block;margin-top:7px;padding:2px 9px;border-radius:99px;background:var(--gold);color:#1a1016;font:700 11.5px Inter,sans-serif}
@@ -1639,7 +1639,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.37';
+const TFVER='8.38';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -2108,6 +2108,13 @@ function guideVo(n){clearTimeout(gvT);if(!S.guide||!voOn()||S.solved||!$('#case'
   S.gv.push(id);save();voSay('guide.'+id,{ctx:'guide'})}
 
 let voP=null;
+/* =========== Lebende Porträts (/lp/lebend/) ===========
+   Das Porträt spricht zu den vorhandenen Aufnahmen. Fehlt das Modul oder kann das Gerät es nicht, bleibt das Gemälde stehen. */
+const lebJetzt=()=>{if(!voC||!voA||!voC.i)return null;const i=voC.i-1,v=voSrc(voC.key,i),t=voA.currentTime-v.off;return t<-1?null:{k:voC.key+'-'+i,t,l:!voA.paused&&voA.readyState>2,r:voR()}};
+function lebAn(ort,bild){const f=()=>{try{window.tfLebend.an({ort,img:$(ort==='show'?'#shImg':'#chImg'),bild,lang:LANG,jetzt:lebJetzt})}catch(e){}};
+  if(window.tfLebend)f();else addEventListener('tflebend',()=>{if($(ort==='show'?'#show':'#chat').classList.contains('on'))f()},{once:true})}
+function lebAus(ort){try{window.tfLebend&&tfLebend.aus(ort)}catch(e){}}
+function lebTu(was,ort){try{window.tfLebend&&tfLebend.tu(ort||'chat',was)}catch(e){}}
 /* =========== Fassung 6.1: Wer ermittelt? ===========
    Name (freiwillig) und Anrede. Gesprochene Zeilen kommen ohne Anrede aus, damit jede Aufnahme für alle passt.
    Geschriebenes (Akte, Anklageschrift, Rang) und die freien KI-Verhöre nutzen die Angabe. */
@@ -2739,30 +2746,31 @@ function shareSheet(copyOut){if(!S.solved)return;
 function addMsg(who,t){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const vp=curP||voP;if(vp&&(who==='them'||who==='sys')){const vk=voKeyOf(vp,t);if(vk)d.dataset.vk=vk}$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;
   if(curP){(S.log[curP]=S.log[curP]||[]).push([who,t]);if(S.log[curP].length>60)S.log[curP]=S.log[curP].slice(-60);save()}return d}
 function say(k,who,t){if(curP===k)return addMsg(who,t);(S.log[k]=S.log[k]||[]).push([who,t]);save()}
-function typing(p){const ty=document.createElement('div');ty.className='typing';ty.textContent=p.n.split(' ').pop()+Lt(' überlegt …');$('#msgs').appendChild(ty);$('#msgs').scrollTop=1e9;return ty}
+function typing(p){lebTu('denkt');const ty=document.createElement('div');ty.className='typing';ty.textContent=p.n.split(' ').pop()+Lt(' überlegt …');$('#msgs').appendChild(ty);$('#msgs').scrollTop=1e9;return ty}
 function note(t){const c=curP;curP=null;addMsg('sys',t);curP=c}
 function openChat(k){const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide');
   $('#chImg').src=IMG(k);$('#chName').textContent=p.n;$('#chRole').textContent=p.r+' · '+p.d;assOpen=false;assUi(k);$('#msgs').innerHTML='';
   if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;voBub(addMsg('sys',p.open))}
   if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
-  $('#inp').classList.toggle('off',!ai);renderChips();micUi();$('#chat').classList.add('on');chatTop();$('#msgs').scrollTop=1e9;szVor()}
+  $('#inp').classList.toggle('off',!ai);renderChips();micUi();$('#chat').classList.add('on');chatTop();lebAn('chat',k);$('#msgs').scrollTop=1e9;szVor()}
 /* 8.15: Das Verhör liegt unter dem Fallkopf, damit Menü, Uhr und Ton immer erreichbar bleiben. */
 function chatTop(){const c=$('#chat');if(!c)return;const h=$('#case').classList.contains('on')?$('#case .chead'):null;const t=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;c.style.setProperty('--chT',t+'px');c.classList.toggle('sub',t>0);chhFit()}
 addEventListener('resize',()=>{if($('#chat').classList.contains('on'))chatTop()});
 /* 8.34: Gesicht im Verhör immer frei (Bernds Regel: Köpfe nie abschneiden oder verdecken). FACE = Kopf oben und Kinn als Anteil der Bildhöhe.
    Unter 1000 px wird der Ausschnitt je Person so gesetzt, dass der Kopf oben ganz drin ist und das Kinn über Name und Rolle liegt;
    reicht der Platz nicht (große Schrift, kleines Gerät), wird der Bildkopf höher, höchstens 60 % der Fensterhöhe. */
-const FACE={wenzel:[.06,.46],hofmann:[.07,.5],krause:[.06,.49],auguste:[.06,.47],lotte:[.06,.45],emil:[.05,.5],kraemer:[.08,.47],seidel:[.09,.49],minna:[.09,.45],paul:[.08,.53],rosa:[.06,.42]};
-function chhFit(){const c=$('#chat .chh'),im=$('#chImg'),wh=c&&c.querySelector('.who');if(!c||!im||!wh)return;
+const FACE={wenzel:[.06,.565],hofmann:[.07,.535],krause:[.04,.605],auguste:[.07,.565],lotte:[.07,.505],emil:[.06,.575],kraemer:[.1,.475],seidel:[.09,.525],minna:[.09,.555],paul:[.09,.595],rosa:[.08,.52]};
+function chhFit(wo){const sh=wo==='show',c=$(sh?'#show .chh':'#chat .chh'),im=$(sh?'#shImg':'#chImg'),wh=c&&c.querySelector('.who');if(!c||!im||!wh)return;
   c.style.height='';im.style.objectPosition='';
-  const f=FACE[curP||voP];if(!f||innerWidth>=1000||!$('#chat').classList.contains('on'))return;
+  const f=FACE[sh?SH&&SH.acc:curP||voP];if(!f||innerWidth>=1000||!$(sh?'#show':'#chat').classList.contains('on'))return;
   const W=c.clientWidth,IH=W*(im.naturalWidth?im.naturalHeight/im.naturalWidth:4/3);let H=c.clientHeight;if(!W||!H)return;
   const txt=H-wh.offsetTop,m=6,need=(f[1]-f[0])*IH+2*m+txt;
-  if(need>H){H=Math.max(H,Math.min(Math.ceil(need),Math.round(innerHeight*.6),Math.floor(IH)));c.style.height=H+'px'}
+  if(need>H){H=Math.max(H,Math.min(Math.ceil(need),Math.round(innerHeight*(innerHeight<600?.5:.6)),Math.floor(IH)));c.style.height=H+'px'}
   const N=H-txt,lo=f[1]*IH+m-N,hi=f[0]*IH-m;
   const o=Math.max(0,Math.min((lo+hi)/2,IH-H));im.style.objectPosition='50% '+(-Math.round(o))+'px'}
 $('#chImg').addEventListener('load',()=>{if($('#chat').classList.contains('on'))chhFit()});
-function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$('#chat').classList.remove('on');curP=null;voP=null;voEnd('chat');if($('#case').classList.contains('on'))renderCase();szWeg()}
+$('#shImg').addEventListener('load',()=>chhFit('show'));addEventListener('resize',()=>chhFit('show'));
+function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$('#chat').classList.remove('on');curP=null;voP=null;voEnd('chat');lebAus('chat');if($('#case').classList.contains('on'))renderCase();szWeg()}
 $('#chBack').onclick=closeChat;
 function renderChips(){if(!curP)return;const p=P[curP],asked=S.asked[curP]||[],pro=S.mode==='p'&&ai&&!ai.server;
   const list=pro?[]:p.qs.map((x,i)=>({...x,i})).filter(qOk);
@@ -2959,7 +2967,7 @@ async function tfFrage(k,p,q){if(tfBusy)return;tfBusy=true;
   const verlauf=(S.log[k]||[]).filter(([w])=>w==='me'||w==='them').slice(-12).map(([w,t])=>({w,t}));
   voEnd('chat');addMsg('me',q);const ty=typing(p);
   let r;try{r=await tfVerhoer.frage({fall:'fall1',figur:k,name:p.n,frage:q,lang:LANG,stand:tfStand(k),verlauf,ton:voOn()})}catch(e){r={fehler:Lt('Keine Antwort erhalten. Bitte nochmal fragen.')}}
-  ty.remove();tfBusy=false;if(r&&r.audio){if(curP!==k)try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}else{szLive=r.audio;try{tonVo(r.audio)}catch(e){}}}
+  ty.remove();tfBusy=false;lebTu('ruhe');if(r&&r.audio){if(curP!==k)try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}else{szLive=r.audio;try{tonVo(r.audio);window.tfLebend&&tfLebend.live(r.audio)}catch(e){}}}
   if(r&&r.sperre==='aus'){ai=null;$('#inp').classList.add('off');note(Lt('Freie Fragen sind hier nicht verfügbar. Nutze die vorgeschlagenen Fragen.'));renderChips();return}
   const sag=t=>curP===k?note(t):toast(p.n+': '+t,1);   // inzwischen bei einer anderen Person: nicht in deren Verhör schreiben
   if(!r||r.fehler){sag(r&&r.fehler||Lt('Keine Antwort erhalten. Bitte nochmal fragen.'));return}
@@ -3183,12 +3191,12 @@ function shSay(w,t,vk){const d=document.createElement('div');d.className='m '+w;
 $('#shSkip').onclick=()=>voStop();
 function shUi(){const lot=SH.acc==='lotte';$('#shF').style.width=(lot?100-SH.won/SH.ord.length*100:100)+'%';
   $('#shP').innerHTML=[0,1,2].map(i=>`<i class="${i<3-SH.strikes?'':'x'}"></i>`).join('');
-  if(lot)$('#shImg').src=IMG(SH.done?'lotte_gebrochen':SH.won>=2?'lotte_nervoes':'lotte')}
+  if(lot){const b=SH.done?'lotte_gebrochen':SH.won>=2?'lotte_nervoes':'lotte';$('#shImg').src=IMG(b);lebAn('show',b)}chhFit('show')}
 function shBtns(m){$('#show .sbtn').classList.toggle('w',m==='wait');$('#shGo').hidden=m!=='round';$('#shPass').hidden=m!=='round';$('#shNext').hidden=m!=='next';$('#shRec').hidden=m!=='recon';$('#shMsgs').scrollTop=1e9}
 function startShow(){const acc=ans.who;SH=null;if(acc==='none')return finish('suicide',0);
   SH={acc,round:0,strikes:0,won:0,done:false,out:null,rstep:0,rerr:0,rec:false,ord:shOrd()};ambSet('show');const p=P[acc];
   $('#shImg').src=IMG(acc);$('#shName').textContent=p.n;$('#shRole').textContent=Lt('Amtsgericht Silberberg · Zimmer des Staatsanwalts');$('#shFl').textContent=Lh`Fassung von ${p.g==='s'?p.n.split(' ')[0]:p.n}`;
-  $('#shMsgs').innerHTML='';$('#show').classList.add('on');snd('toll');shUi();shBtns('wait');
+  $('#shMsgs').innerHTML='';$('#show').classList.add('on');if(acc!=='lotte')lebAn('show',acc);snd('toll');shUi();shBtns('wait');
   voStop();shSay('sys',Lt('Staatsanwalt Dr. Reuter schließt die Tür. „Sie haben das Wort. Überzeugen Sie mich.“'),'fin.open');
   if(acc==='lotte')voThen(shRound,1300);
   else{const al=ALIBI[acc]||ALIBIX;voThen(()=>{if(al.s)shSay('them',al.s,'alibi.'+acc+'.s');voThen(()=>{shSay('sys',al.r,al.s?'alibi.'+acc+'.r':'alibix');snd('bad');SH.out=al.out;shBtns('next')},al.s?2000:700)},1300)}}
@@ -3199,7 +3207,7 @@ function shRound(){
   {const ri=SH.ord[SH.round];shSay('them',SHOW[ri].s,'show.'+ri+'.s')}shBtns('round')}
 $('#shGo').onclick=()=>{pickFor='show';pickSheet(Lt('Womit widerlegst du das?'),Lt('Wähle den Beweis, der diese Aussage zu Fall bringt.'),SHOW[SH.ord[SH.round]].s)};
 $('#shPass').onclick=()=>{voEnd('show');shSay('me',Lt('Dazu habe ich keinen Beweis.'));SH.strikes++;SH.round++;shUi();snd('bad');shSay('sys',Lt('Reuter notiert etwas. Dieser Punkt geht an die Beschuldigte.'),'fin.pass');shBtns('wait');voThen(shRound,1400)};
-$('#shNext').onclick=()=>{voEnd('show');$('#show').classList.remove('on');ambSet('case');if(SH.out==='confess')film(()=>finish(SH.out,SH.won));else finish(SH.out,SH.won)};
+$('#shNext').onclick=()=>{voEnd('show');$('#show').classList.remove('on');lebAus('show');ambSet('case');if(SH.out==='confess')film(()=>finish(SH.out,SH.won));else finish(SH.out,SH.won)};
 const RECON=[Lt('Lotte rührt Cyankali in Carls Kakao.'),Lt('Carl stirbt in seinem Sessel.'),Lt('Ein Schuss in den Mund des Toten soll Selbstmord vortäuschen.'),Lt('Lotte spült die Tasse und geht um 22 Uhr.'),Lt('An der Gartentür schickt sie Paul mit dem letzten Brief los.')],RSH=[3,0,4,2,1];
 function reconSheet(){openSheet(Lh`<div class="shx"><h2 style="font-size:22px">Die Tatnacht</h2>${X}</div><p style="margin-top:0;color:var(--mute);font-size:14px">Tippe die Ereignisse in der richtigen Reihenfolge an.</p><div class="rc">${RSH.map(i=>`<button class="rcb ${i<SH.rstep?'ok':''}" data-rc="${i}"><i>${i<SH.rstep?i+1:''}</i><span>${RECON[i]}</span></button>`).join('')}</div>`)}
 $('#shRec').onclick=reconSheet;
@@ -3207,7 +3215,7 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');
   if(i!==SH.rstep){SH.rerr++;hit(b);snd('bad');return}
   SH.rstep++;b.classList.add('ok');b.querySelector('i').textContent=i+1;snd('stamp');
   if(SH.rstep>=RECON.length)setTimeout(()=>{closeSheet();SH.rec=true;shSay('me',Lt('So war es: Gift im Kakao, der Schuss als Täuschung, die gespülte Tasse, der letzte Brief.'));gain(SH.rerr?20:50);shBtns('wait');voThen(shRound,1300)},600)});
-function showPick(id){voEnd('show');const ri=SH.ord[SH.round],r=SHOW[ri],name=(DED.find(d=>d.id===id)||EV[id]).t;shSay('me',Lt('Dann erklären Sie mir das: ')+name);shBtns('wait');
+function showPick(id){voEnd('show');lebTu('schaut','show');const ri=SH.ord[SH.round],r=SHOW[ri],name=(DED.find(d=>d.id===id)||EV[id]).t;shSay('me',Lt('Dann erklären Sie mir das: ')+name);shBtns('wait');
   setTimeout(()=>{
    if(r.ok.includes(id)){SH.won++;SH.round++;shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Treffer'),1);gain(40);const rk=r.rk&&r.rk[id];shSay('them',rk||r.r,rk?'show.'+ri+'.r.'+id:'show.'+ri+'.r');{const hl=SH.round>=SH.ord.length?5:Math.min(SH.won-1,4);shSay('sys',shHits()[hl],hl?'fin.hit.'+hl:'fin.hit')}try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}voThen(shRound,1900)}
    else{SH.strikes++;shUi();snd('bad');const wk=(r.weak||[]).includes(id),li=SH.strikes%LDFL.length;shSay('them',wk?r.wr:LDFL[li],wk?'show.'+ri+'.wr':'ldfl.'+li);shSay('sys',SH.strikes>=3?Lt('Reuter legt den Federhalter weg.'):SH.strikes==2?Lt('Reuter schüttelt kaum merklich den Kopf. Das reicht ihm nicht.'):Lt('Reuter runzelt die Stirn. Das überzeugt ihn nicht.'),SH.strikes>=3?'fin.miss3':SH.strikes==2?'fin.miss.1':'fin.miss');if(SH.strikes>=3)voThen(shRound,1400);else shBtns('round')}},800)}

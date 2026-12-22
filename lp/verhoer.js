@@ -80,7 +80,7 @@
   // a.tfFehler: true, wenn der Browser den Start blockiert hat oder der Ton nicht kam. Das Spiel kann dann tfVerhoer.hoerKnopf anbieten (H11).
   function spiele(ton) {
     stopp();
-    try { audio = new Audio(API + ton); audio.preload = 'auto'; var a = audio; a.tfTon = ton; a.tfFehler = false;
+    try { audio = new Audio(); if (window.tfLebend) audio.crossOrigin = 'anonymous'; audio.src = API + ton; audio.preload = 'auto'; var a = audio; a.tfTon = ton; a.tfFehler = false;
       var stoer = function () { if (a.tfAus) return; a.tfFehler = true; if (a.tfMeld) a.tfMeld(); };
       a.addEventListener('error', stoer); a.play().catch(stoer); return a; } catch (e) { return null; }
   }
