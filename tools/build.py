@@ -205,7 +205,7 @@ def szene(l, n, R):
         b = {'HERO_PRELOAD': f'<link rel="preload" href="{R}lp/hero.webp" as="image" fetchpriority="high">', 'SCENE_CLS': '',
              'HERO_DARK': f'<img class="dark" src="{R}lp/hero.webp" alt="" aria-hidden="true">',
              'HERO_LIT': f'<img class="lit" id="lit" src="{R}lp/hero.webp" alt="{e(t["hero_alt"])}">',
-             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=2">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=2"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
+             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=3">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=3"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
         return b, {}
     f = F[n]; q, h = f'{R}{f["bild"]}.webp', f'{R}{f["bild"]}-hoch.webp'
     pic = lambda attr: f'<picture><source media="{HOCH}" srcset="{h}" width="1000" height="1333"><img {attr} src="{q}" width="2240" height="1260"'
