@@ -15,6 +15,7 @@
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
+<script src="/lp/szenen/szenen.js?v=1" defer></script>
 <script src="/lp/kauf.js?v=1"></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER -->
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 2: Die Sängerin von Islington, London 1910. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1244,7 +1245,7 @@ const COST={q:30,conf:45,miss:15,spot:30,ex:15,bad:60,ai:30};
 
 /* =========== Zustand =========== */
 const KEY='truthfiles_fall2_v1',KEY1='kaltakte_fall1_v2';
-const fresh=()=>({found:Object.keys(EV).filter(k=>EV[k].start),loc:'salon',pend:[],funk:0,fq2:[],am:[0,0,0,0],jagd:null,sf:0,seen:[],ded:[],asked:{},lies:[],spots:[],ex:[],min:0,act:1,solved:null,started:false,log:{},sus:{},evs:[],v:5,mode:'n',snd:true,tl:[],pts:0,med:[],hints:0,guard:false,bonus:0,zb:0,zbp:[],zbh:0,zbk:0,near:[],auf:0,aufs:0,best:0,wm:false,rk:0,hyp:null,notes:'',big:false,hk:null,hl:0,hn:[0,0,0],bad:0,dec:{},rt:0,bs:0,guide:false,gs:[],tf:{},tn:{},pz:{},chk:0,chk1:null,chkR:null,ans:null,vo:true,gv:[],pn:'',pg:'',mt:0,fund:[],wk:{},run:'',lb:null});
+const fresh=()=>({found:Object.keys(EV).filter(k=>EV[k].start),loc:'salon',pend:[],funk:0,fq2:[],am:[0,0,0,0],jagd:null,sf:0,seen:[],ded:[],asked:{},lies:[],spots:[],ex:[],min:0,act:1,solved:null,started:false,log:{},sus:{},evs:[],v:5,mode:'n',snd:true,tl:[],pts:0,med:[],hints:0,guard:false,bonus:0,zb:0,zbp:[],zbh:0,zbk:0,near:[],auf:0,aufs:0,best:0,wm:false,rk:0,hyp:null,notes:'',big:false,hk:null,hl:0,hn:[0,0,0],bad:0,dec:{},rt:0,bs:0,guide:false,gs:[],tf:{},tn:{},pz:{},chk:0,chk1:null,chkR:null,ans:null,vo:true,gv:[],pn:'',pg:'',mt:0,fund:[],wk:{},run:'',lb:null,sz:{}});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){S=Object.assign(S,v);if(!v.v){S.v=5}}}catch(e){}
 /* Fassung 8: Wer den Fall schon gelöst hat, bekommt das Fundstück nachträglich */
@@ -1318,9 +1319,9 @@ function audioOn(){if(AC||!S.snd)return;try{AC=new (window.AudioContext||window.
   const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.08;lg.gain.value=150;lfo.connect(lg);lg.connect(wf.frequency);lfo.start();
   DG=AC.createGain();DG.gain.value=0;DG.connect(MG);DG.connect(RV);
   [55,82.6,110.4].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i?'sine':'triangle';o.frequency.value=f;g.gain.value=i?.5:.8;o.connect(g);g.connect(DG);o.start()});
-  setInterval(()=>{if(AC&&S.snd&&!document.hidden&&(ambMode==='case'||ambMode==='show')&&tonG('a')>.001){try{AMUL=tonG('a');aNoise(.02,ambMode==='show'?.022:.012,0,'bandpass',tk?2500:2050,9)}catch(e){}AMUL=tonG('f');tk=!tk}},1000);
+  setInterval(()=>{if(AC&&S.snd&&!document.hidden&&(ambMode==='case'||ambMode==='show')&&tonG('a')>.001&&!szGrund()){try{AMUL=tonG('a');aNoise(.02,ambMode==='show'?.022:.012,0,'bandpass',tk?2500:2050,9)}catch(e){}AMUL=tonG('f');tk=!tk}},1000);
   ambSet(ambMode)}catch(e){AC=null}}
-function ambSet(m,fast){ambMode=m;if(!AC||!WG)return;const t=AC.currentTime,g=tonG('a'),w={title:.05,case:.014,show:.01,film:.03}[m]||0,d={show:.03,film:.018,title:.008}[m]||0;
+function ambSet(m,fast){ambMode=m;if(!AC||!WG)return;const t=AC.currentTime,g=szGrund()?0:tonG('a'),w={title:.05,case:.014,show:.01,film:.03}[m]||0,d={show:.03,film:.018,title:.008}[m]||0;
   WG.gain.setTargetAtTime(w*g,t,fast?.12:1.2);DG.gain.setTargetAtTime(d*g,t,fast?.12:1.5)}
 function aTone(f,d,w,v,at,f2,rv){v=Math.max(v*AMUL,.0002);const t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=w||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);if(rv)g.connect(RV);o.start(t);o.stop(t+d+.05)}
@@ -1537,11 +1538,12 @@ function evDue(e,j){if(S.evs.includes(j)||S.act!==e.act)return false;
   if(e.at!=null)return S.min-(S.am[1]||0)>=e.at;if(e.at3!=null)return S.min-(S.am[3]||0)>=e.at3;if(e.when)return e.when();if(e.after)return has(e.after);return false}
 function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;
  const sf=S.jagd&&!S.sf&&S.min>=S.jagd+Math.max(60,Math.round((LIM()-S.jagd)*F2.SEEFUNK.jagd_anteil));
- const i=EVENTS.findIndex(evDue);if(i<0&&!sf)return;
+ const i=EVENTS.findIndex(evDue);if(i<0&&!sf)return;if(szLauf()){evWait=true;return}
  if(['#sheet','#chap','#show','#film'].some(s=>$(s).classList.contains('on'))||fxBusy){evWait=true;if(fxBusy)setTimeout(()=>{if(evWait){evWait=false;tryEvent()}},2500);return}
  if(voC||voQ.length){if(!evVo){evVo=true;voThen(()=>{evVo=false;tryEvent()},700,700)}return}
  if(vxCur&&vxCur!=='prolog'){if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},1500)}return}
  if(i<0)return sfSheet();
+ if(EVENTS[i].pz==='morse'&&szFunk()){if(!$('#chat').classList.contains('on'))szene('funkraum',{},()=>tryEvent());return}
  const e=EVENTS[i];S.evs.push(i);save();if(EVENTS.some(evDue))evWait=true;
  if(e.u&&e.u.every(k=>S.found.includes(k)))return tryEvent();
  snd(e.pz?'tele':'toll');
@@ -1550,6 +1552,34 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-evc]')
  if(v==='schutz'){S.dec.schutz=1;save();spend(60);toast(Lt('Briggs lässt Reiß abholen und in Sicherheit bringen.'))}
  if(v==='zeitung'){S.jagd=S.min+60;S.dec.zeitung=1;save();spend(60);toast(Lt('Ferris lässt alle Zeitungen an Bord einziehen.'));setTimeout(()=>tab('sol'),600)}
  if(v==='jagdno'){S.jagd=S.min;S.dec.zeitung=0;save();toast(Lt('Sie gehen an Bord der Lothian.'));setTimeout(()=>tab('sol'),600)}});
+/* =========== Spielszenen ===========
+   Kurze Szenen zum Mitspielen aus /lp/szenen/szenen.js. Sie ändern nie Regeln, Uhr oder Lösung:
+   Fehlt das Modul, ist der Schalter im Ton-Blatt aus oder geht etwas schief, läuft alles wie ohne Szene.
+   S.sz merkt sich die gesehenen Szenen und wie sie ausgingen. */
+const szFehl={},szAn=()=>{try{return localStorage.getItem('tf_szenen')!=='aus'}catch(e){return true}};
+const szLauf=()=>!!(window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
+const szVorOpt=()=>({lang:LANG==='de'?'de':'en',stumm:!S.snd}),szWach=()=>{try{tfSzene.wach()}catch(e){}};
+const szTon=()=>S.snd?{v:S.vo!==false?tonG('v'):0,a:Math.min(1.4,tonG('a')/.49),f:tonG('f')}:{v:0,a:0,f:0};
+const szFrei=()=>!['#sheet','#chap','#show','#film','#tonSh','#chat'].some(x=>$(x).classList.contains('on'))&&!fxBusy&&$('#case').classList.contains('on');
+function szene(id,opt,fn){const k=opt.teil||id;voStop();ambSet('szene',1);
+  tfSzene.spiele(id,{lang:LANG==='de'?'de':'en',uhr:fmt(S.min)+(LANG==='de'?' Uhr':''),ton:szTon(),...opt}).catch(()=>'fehler').then(r=>{
+    ambSet($('#case').classList.contains('on')?'case':'title');if(r==='fehler')szFehl[id]=1;else{S.sz[k]=r;save()}tfz('Szene '+k,LANG+' · '+r);
+    try{fn(r)}finally{if(evWait){evWait=false;setTimeout(tryEvent,1500)}}})}
+/* Grundton: leises Klangbett unter dem ganzen Fall (Regler „Atmosphäre“). Spricht jemand, tritt es zurück. */
+let szLive=null;function szGrund(){return!!(window.tfSzene&&tfSzene.grundAn&&tfSzene.grundAn())}
+const szRedet=()=>!!(voC||vxCur||szLive&&!szLive.paused&&!szLive.ended);
+/* Fällt eine Lüge, setzt im Verhör für anderthalb Minuten leise die Spannungsmusik ein. Beim vorletzten Fehlgriff der Gegenüberstellung schlägt das Herz. */
+let szLz=-1e9;const szVerh=z=>Date.now()-szLz<9e4?{...z,m:'m_sp',mv:.2,mk:1}:z,szPuls=()=>SH&&SH.strikes===2&&!SH.done?66:0;
+/* Fall 2: Kohlenfeuer, Niesel und eine alte Wanduhr, draußen Droschken und das Nebelhorn der Themse. Im Verhör schweigt die Musik, im Keller fast alles. Bei der Gegenüberstellung und in den letzten sechs Stunden zieht sie an. */
+const szFern=['x_nebelhorn','x_droschke','x_kirche'],szOrt=()=>{const m=ambMode,a='a_kamin';if(m==='szene'||MIC.st!=='idle')return null;
+ if(m==='show')return{a,av:.85,m:'m_sp',mv:.26,mk:1,h:szPuls()};if(m!=='case')return{a,av:1,m:'m_f2',mv:.27,mp:25,f:szFern};
+ if($('#chat').classList.contains('on'))return szVerh({a,av:1.1});if(curTab==='ort'&&ortL==='keller')return{a,av:.45};if(!S.solved&&LIM()-S.min<=360)return{a,av:1,m:'m_sp',mv:.2,mp:35,f:szFern};
+ return{a,av:1,m:'m_f2',mv:.22,mp:[60,60,50,40][S.act]||60,f:szFern}};
+document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfSzene&&tfSzene.grund)tfSzene.grund({ort:szOrt,redet:szRedet,ton:szTon,neu:()=>ambSet(ambMode)})}catch(e){}});
+/* Akt III: Vor dem Funkspruch sitzt der Spieler am Empfänger. Bilder und Klänge kommen, während die Uhr läuft; im Verhör wartet die Szene, bis es beendet ist. */
+const szFunk=()=>!S.solved&&S.act===3&&!S.sz.funkraum&&!has('funk')&&szDa('funkraum');
+const szVor=()=>{if(szFunk()){tfSzene.vor('funkraum',szVorOpt());szWach()}};
+function szWeg(){if(!szFunk())return;szVor();if(EVENTS.findIndex(evDue)>=0)setTimeout(()=>{if(szFrei())tryEvent()},650)}
 const TL=[
  {t:'Weihnachten 1909',x:'Stella setzt den Untermieter Konrad Reiß vor die Tür. Sein Cello behält sie.',c:()=>askedQ('reiss',0)||askedQ('dobbs',4)||askedQ('maud',5)},
  {t:'Januar 1910',x:'Dr. Prewitt bestellt beim Apotheker eine große Menge Hyoscin.',c:()=>askedQ('pym',0)},
@@ -1621,7 +1651,7 @@ function voDone(){const c=voC;voC=null;clearTimeout(voT);voTok++;if(c&&c.o.end){
   voMark();voFlush()}
 function voStart(key,o){if(vxCur)voxStop();stopSay();voC={key,o,i:0,d:VK[key],el:o.el||null,ctx:o.ctx||''};voMark();voPart()}
 /* Spricht eine Zeile. o.q: hinten anstellen statt unterbrechen. o.ctx: wozu die Zeile gehört. o.el: Sprechblase. */
-function voSay(key,o){o=o||{};if(key==='ev.funk'&&!(S.ex||[]).includes('funk'))return false;if(!VK[key]||!voOn()||!voEl())return false;
+function voSay(key,o){o=o||{};if(key==='ev.funk'&&!(S.ex||[]).includes('funk'))return false;if(!VK[key]||!voOn()||!voEl()||szLauf())return false;
   if(o.q&&voC){voQ.push([key,o]);return true}
   voHalt();voStart(key,o);return true}
 function voHalt(){/* TFV-TON */try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}clearTimeout(voT);voTok++;voQ=[];const c=voC;voC=null;
@@ -1710,7 +1740,7 @@ function fmt(m){let a=1;for(let n=2;n<=3;n++)if(S.act>=n&&S.am[n]&&m>=S.am[n])a=
   return Lt(WDAY[d%7])+' '+(LANG==='de'?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):((h%12)||12)+'.'+String(mi).padStart(2,'0')+(h<12?'\u00a0a.m.':'\u00a0p.m.'))}
 const fdate=m=>{let a=1;for(let n=2;n<=3;n++)if(S.act>=n&&S.am[n]&&m>=S.am[n])a=n;const d=Math.floor(calT(m,a)/1440);return LANG==='de'?(8+d)+'. Juli':(8+d)+' July'};
 function clock(){const left=LIM()-S.min;$('#clk').textContent=fmt(S.min);const ot=-left;const lh=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#left').textContent=left>0?(S.act===3?Lh`Kanada in ${lh}`:S.act===2?Lh`Spur kalt in ${lh}`:Lh`noch ${lh} Std.`):S.solved?Lt('Abgeschlossen'):Lh`Nachspielzeit +${Math.floor(ot/60)}:${String(ot%60).padStart(2,'0')}`;$('#tbar').style.width=Math.max(0,100-S.min/LIM()*100)+'%';$('#clock').classList.toggle('hot',left<=360&&left>0);$('#clock').classList.toggle('ot',left<=0&&!S.solved);const pb=$('#pzB');if(pb)pb.hidden=!(left>0&&left<=360&&!S.solved&&pzLeft()>0)}
-function spend(m){const was=S.min;S.min+=m;save();clock();tfloat(m);const left=LIM()-S.min;
+function spend(m){const was=S.min;S.min+=m;save();clock();tfloat(m);const left=LIM()-S.min;szVor();
   if(S.min>=LIM()&&!S.solved&&S.guard&&!S.bonus){S.bonus=120;save();clock();snd('bell');setTimeout(()=>{evWait=false;openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('friedhof')}" alt=""><div class="shx"><h2 style="font-size:24px">Am Bahnhof aufgehalten</h2>${X}</div><div class="paper">Die Glocken läuten, der Sarg wird hinabgelassen. Doch am Bahnhof halten Krauses Gendarmen Fräulein Krämer fest: „Nur eine Formalität, gnädiges Fräulein.“\n\nIhre Vorsicht zahlt sich aus. Sie haben zwei Stunden gewonnen.</div>`);voSay('event.bonus',{ctx:'sheet'})},900);return}
   if(S.min>=LIM()&&!S.solved){const h0=was<LIM()?0:Math.floor((was-LIM())/60)+1,h1=Math.floor((S.min-LIM())/60)+1;
     if(h1>h0){const n=(h1-h0)*OTP;S.pts=Math.max(0,S.pts-n);save();ptsUi();ptLoss(n)}
@@ -1923,6 +1953,7 @@ const tonPc=k=>tonOn(k)&&TON[k]>0?TON[k]+' %':Lt('aus');
 function tonHtml(){return Lh`<div class="grab"></div><div class="shx"><h2 style="font-size:24px">Ton und Lautstärke</h2>${X}</div>
  <div class="tonall"><div><b>Ton</b><small>Alles an oder aus</small></div><button class="sw ${S.snd?'on':''}" data-sw="all" aria-pressed="${!!S.snd}" aria-label="${Lt('Ton an oder aus')}"></button></div>
  <div class="tonrows ${S.snd?'':'mute'}">${TONROWS.map(([k,l,d])=>(k==='a'?tempoRow():'')+`<div class="tonrow ${tonOn(k)?'':'off'}" data-k="${k}"><div class="th"><div><b>${l}</b><small>${d}</small></div><button class="sw ${tonOn(k)?'on':''}" data-sw="${k}" aria-pressed="${tonOn(k)}" aria-label="${l}"></button></div><div class="tr"><input type="range" min="0" max="100" step="5" value="${TON[k]}" data-rg="${k}" aria-label="${l}"${k==='v'&&!VOLOK?' disabled':''}><output>${tonPc(k)}</output></div></div>`).join('')}</div>
+ ${window.tfSzene?`<div class="tonall" style="border-top:1px solid rgba(255,255,255,.12);padding:14px 0"><div><b>${LANG==='de'?'Spielszenen':'Playable scenes'}</b><small>${LANG==='de'?'Kurze Szenen zum Mitspielen, mitten im Fall':'Short scenes to play, right inside the case'}</small></div><button class="sw ${szAn()?'on':''}" data-sw="sz" aria-pressed="${szAn()}" aria-label="${LANG==='de'?'Spielszenen an oder aus':'Playable scenes on or off'}"></button></div>`:''}
  ${VOLOK?'':`<p class="note">${Lt('Auf iPhone und iPad regelst du die Stimmen mit den Lautstärketasten. Atmosphäre und Geräusche stellst du hier ein.')}</p>`}
  <p class="note">Gilt für alle Fälle auf diesem Gerät.</p><button class="tlink" id="tonRe">Standard wiederherstellen</button>`}
 const rateTxt=r=>String(r).replace('.',LANG==='de'?',':'.')+'×';
@@ -1933,9 +1964,10 @@ function tonApply(k,fast){if(k==='v')tonVoAll();else if(k==='a')ambSet(ambMode,f
 function tonRow(k){if(k==='v'){const t=document.querySelector('#tonBody .tonrow.tempo');if(t)t.classList.toggle('off',!tonOn('v'))}const r=document.querySelector('#tonBody .tonrow[data-k="'+k+'"]');if(!r)return;const on=tonOn(k);r.classList.toggle('off',!on);const b=r.querySelector('.sw');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);r.querySelector('output').textContent=tonPc(k)}
 function tonTry(k){if(!S.snd||!tonOn(k))return;if(k==='f')snd('ev');else if(k==='v'&&!voC&&!vxCur)voSay('p.briggs.dfl',{ctx:'ton'})}
 $('#tonSh').addEventListener('click',e=>{if(e.target.id==='tonSh'||e.target.closest('[data-close]'))return tonClose();
- if(e.target.id==='tonRe'){Object.assign(TON,TONDEF);tonSave();if(S.vo===false){S.vo=true;save()}if(!S.snd)sndAll(true);tonApply('v');tonApply('a',1);$('#tonBody').innerHTML=tonHtml();return}
+ if(e.target.id==='tonRe'){Object.assign(TON,TONDEF);tonSave();try{localStorage.removeItem('tf_szenen')}catch(e){}if(S.vo===false){S.vo=true;save()}if(!S.snd)sndAll(true);tonApply('v');tonApply('a',1);$('#tonBody').innerHTML=tonHtml();return}
  const rt=e.target.closest('[data-rt]');if(rt){TON.r=+rt.dataset.rt;tonSave();tonVoAll();document.querySelectorAll('#tonBody [data-rt]').forEach(b=>{const on=+b.dataset.rt===TON.r;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});tonTry('v');return}
  const sw=e.target.closest('[data-sw]');if(!sw)return;const k=sw.dataset.sw;
+ if(k==='sz'){const an=!szAn();try{localStorage.setItem('tf_szenen',an?'an':'aus')}catch(e){}sw.classList.toggle('on',an);sw.setAttribute('aria-pressed',an);return}
  if(k==='all'){sndAll(!S.snd);sw.classList.toggle('on',!!S.snd);sw.setAttribute('aria-pressed',!!S.snd);$('#tonBody .tonrows').classList.toggle('mute',!S.snd);return}
  if(k==='v'){S.vo=S.vo===false;save();if(S.vo===false)voStop()}else if(k==='a'){TON.ao=TON.ao===false;tonSave();tonApply('a',1)}else{TON.fo=TON.fo===false;tonSave()}
  tonRow(k);tonTry(k)});
@@ -2311,11 +2343,13 @@ function openChat(k){const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide')
   if(fled(k)){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',k==='prewitt'?Lt('Dr. Prewitt ist geflohen. Hier steht nur noch, was er vor seiner Flucht gesagt hat. Was du ihm nicht vorgehalten hast, hält ihm am Ende das Gericht vor.'):Lt('Nora Hale ist mit Dr. Prewitt verschwunden. Hier steht nur noch, was sie vorher gesagt hat.'));curP=k}
   else if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;voBub(addMsg('sys',p.open))}
   if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
-  $('#inp').classList.toggle('off',!ai||k==='ferris'||fled(k));renderChips();micUi();$('#chat').classList.add('on');chatTop();$('#msgs').scrollTop=1e9}
+  $('#inp').classList.toggle('off',!ai||k==='ferris'||fled(k));renderChips();micUi();$('#chat').classList.add('on');chatTop();$('#msgs').scrollTop=1e9;if(p.qs.some((x,i)=>szBall(k,x)&&!(S.asked[k]||[]).includes(i)))tfSzene.vor('varietee',szVorOpt())}
+/* Akt I: Bevor Maud vom Ball erzählt, erlebt der Spieler den Abend selbst. */
+const szBall=(k,x)=>k==='maud'&&!!x.u&&x.u.includes('ball')&&!S.sz.varietee&&szDa('varietee')
 /* 8.15: Das Verhör liegt unter dem Fallkopf, damit Menü, Uhr und Ton immer erreichbar bleiben. */
 function chatTop(){const c=$('#chat');if(!c)return;const h=$('#case').classList.contains('on')?$('#case .chead'):null;const t=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;c.style.setProperty('--chT',t+'px');c.classList.toggle('sub',t>0)}
 addEventListener('resize',()=>{if($('#chat').classList.contains('on'))chatTop()});
-function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$('#chat').classList.remove('on');curP=null;voP=null;voEnd('chat');if($('#case').classList.contains('on'))renderCase()}
+function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$('#chat').classList.remove('on');curP=null;voP=null;voEnd('chat');if($('#case').classList.contains('on'))renderCase();szWeg()}
 $('#chBack').onclick=closeChat;
 function renderChips(){if(!curP)return;const p=P[curP],asked=S.asked[curP]||[],pro=S.mode==='p'&&ai&&!ai.server;if(fled(curP)){$('#chips').innerHTML=Lh`<span class="fkl">Nicht mehr erreichbar · Protokoll</span>`;return}
   const fk=curP==='ferris',fl=fk?Math.max(0,p.funk-(S.funk||0)):0,list=pro&&!fk||fk&&!fl?[]:p.qs.map((x,i)=>({...x,i})).filter(qOk);
@@ -2327,9 +2361,11 @@ $('#chips').addEventListener('click',e=>{if(chatPend)return;
   const b=e.target.closest('[data-q]');if(!b)return;if(outOfTime())return toast(Lt('Keine Zeit mehr.'),1);
   const k=curP,p=P[k],i=+b.dataset.q,x=p.qs[i],again=(S.asked[k]||[]).includes(i),fk=k==='ferris';if(fk&&!again&&(S.funk||0)>=p.funk)return;
   voEnd('chat');addMsg('me',x.q);const ty=typing(p);chatPend=true;$('#chips').classList.add('wait');
-  setTimeout(()=>{chatPend=false;$('#chips').classList.remove('wait');ty.remove();voBub(say(k,'them',qAns(k,x)));
+  const ball=!again&&szBall(k,x);if(ball)szWach();
+  const los=()=>{chatPend=false;$('#chips').classList.remove('wait');ty.remove();voBub(say(k,'them',qAns(k,x)));
    if(!again){if(fk)S.funk=(S.funk||0)+1;S.asked[k]=[...(S.asked[k]||[]),i];if(fk&&S.funk>=p.funk&&['liste','nadeln'].some(z=>!has(z)))S.nach=2;spend(fk?60:COST.q);if(x.tm)pendAdd(S.min+x.tm,x.u)}save();if(!x.tm)unlock(x.u,curP===k);if(curP===k)renderChips();
-   if(fk&&!again&&S.funk>=p.funk)setTimeout(()=>{const miss=['liste','nadeln'].filter(z=>!has(z));if(miss.length){S.nach=1;save();voBub(say(k,'sys',p.nachreich));unlock(miss,curP===k);spend(240)}voBub(say(k,'sys',p.still));if(curP===k)renderChips()},1200)},650)});
+   if(fk&&!again&&S.funk>=p.funk)setTimeout(()=>{const miss=['liste','nadeln'].filter(z=>!has(z));if(miss.length){S.nach=1;save();voBub(say(k,'sys',p.nachreich));unlock(miss,curP===k);spend(240)}voBub(say(k,'sys',p.still));if(curP===k)renderChips()},1200)};
+  setTimeout(()=>ball?szene('varietee',{},los):los(),650)});
 /* =========== Fassung 6.3: Vorhalt ===========
    Wer einer Person etwas vorlegt, bekommt eine Antwort, die zum Vorgelegten passt:
    1. Trifft es eine Lüge (ev oder alt), fällt die Lüge. alt = weiterer Weg zur selben Lüge, mit eigenem Wortlaut.
@@ -2384,7 +2420,7 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');
   setTimeout(()=>{ty.remove();
    const key=k+':'+li,l=p.lies[li],al=(l.alt||[]).find(x=>x.ev.includes(id));voBub(say(k,'them',al?al.a:l.ax&&lie0(k)?l.ax:l.a));
    if(!S.lies.includes(key)&&l.flag){S.dec=S.dec||{};S.dec[l.flag]=1;if(l.flag==='keller')setTimeout(()=>toast(Lt('Der Kohlenkeller ist jetzt offen. Du findest ihn unter „Orte“.')),1600)}
-   if(!S.lies.includes(key)){S.lies.push(key);save();say(k,'lie',Lt('Lüge entlarvt!'));snd('lie');if(curP===k){hit($('#chat .chh'));lstamp($('#chat .chh'))}gain(30);try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}}
+   if(!S.lies.includes(key)){S.lies.push(key);szLz=Date.now();save();say(k,'lie',Lt('Lüge entlarvt!'));snd('lie');if(curP===k){hit($('#chat .chh'));lstamp($('#chat .chh'))}gain(30);try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}}
    unlock(l.u,curP===k);checkAct();if(curP===k)renderChips()},900)});
 /* =========== Fassung 6.2: Fragen einsprechen ===========
    Im Verhör kann man die eigene Frage sprechen statt tippen. Drei Wege, der beste verfügbare gewinnt:
@@ -2498,7 +2534,7 @@ async function tfFrage(k,p,q){if(tfBusy)return;tfBusy=true;
   const verlauf=(S.log[k]||[]).filter(([w])=>w==='me'||w==='them').slice(-12).map(([w,t])=>({w,t}));
   voEnd('chat');addMsg('me',q);const ty=typing(p);
   let r;try{r=await tfVerhoer.frage({fall:'fall2',figur:k,name:p.n,frage:q,lang:LANG,stand:tfStand(k),verlauf,ton:voOn()})}catch(e){r={fehler:Lt('Keine Antwort erhalten. Bitte nochmal fragen.')}}
-  ty.remove();tfBusy=false;if(r&&r.audio){if(curP!==k)try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}else{try{tonVo(r.audio)}catch(e){}}}
+  ty.remove();tfBusy=false;if(r&&r.audio){if(curP!==k)try{window.tfVerhoer&&tfVerhoer.stopp&&tfVerhoer.stopp()}catch(e){}else{szLive=r.audio;try{tonVo(r.audio)}catch(e){}}}
   if(r&&r.sperre==='aus'){ai=null;$('#inp').classList.add('off');note(Lt('Freie Fragen sind hier nicht verfügbar. Nutze die vorgeschlagenen Fragen.'));renderChips();return}
   const sag=t=>curP===k?note(t):toast(p.n+': '+t,1);   // inzwischen bei einer anderen Person: nicht in deren Verhör schreiben
   if(!r||r.fehler){sag(r&&r.fehler||Lt('Keine Antwort erhalten. Bitte nochmal fragen.'));return}

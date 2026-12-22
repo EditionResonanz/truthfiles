@@ -2,8 +2,8 @@
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
    Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-42';
-const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js'];
+const V = 'tf-43';
+const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js', '/lp/szenen/szenen.js'];
 // M30: auch der App-Einstieg (Startadresse der installierten App), die Sprachseiten, Fall 2 und 3 und der Kaufbaustein
 const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/de/app/', '/en/app/', '/fall2/', '/fall3/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
 // Adressen mit Kaufnummer, Prüfer-Code oder Bestätigungs-/Abmeldelink werden nie gespeichert (M13).
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || offline())));
     return;
   }
-  // Kaufbaustein, Verhör-Baustein und Anmeldung zur Fall-Benachrichtigung kommen immer frisch aus dem Netz (nur ohne Netz
+  // Kaufbaustein, Verhör-Baustein, Spielszenen und Anmeldung zur Fall-Benachrichtigung kommen immer frisch aus dem Netz (nur ohne Netz
   // aus dem Speicher): Nach einer Korrektur an Kasse oder Verhör-Server darf kein Gerät erst einmal die alte Fassung ausführen.
   // Alle Seiten laden dieselbe Datei, gleich mit welcher Versionsangabe.
   if (FRISCH.includes(u.pathname)){
