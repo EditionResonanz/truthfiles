@@ -43,6 +43,20 @@ const FAELLE = {
     { id: 'verhaftung', T: 10.8,
       de: { s: [[3, .9, 0, 2.92], [3, 5.2, 2.92, 5.29]], z: [.9, 'Sankt-Lorenz-Strom, 31. Juli 1910'], w: [[5.2, 'Der Lotse ist kein Lotse.']] },
       en: { s: [[3, .9, 0, 2.45], [3, 5.2, 2.45, 4.59]], z: [.9, 'The St Lawrence, 31 July 1910'], w: [[5.2, 'The pilot is no pilot.']] } }
+  ] },
+  3: { ordner: 'fall3/', szenen: [
+    { id: 'plan', T: 15.2,
+      de: { s: [[0, .9, 0, 2.1], [0, 3.3, 2.46, 5.7], [0, 7.3, 6.14, 8.92], [0, 11.4, 9.32, 11.37]], z: [.9, 'November 1923'], w: [[3.3, 'Zwei Freunde, eine Schreibmaschine, ein Stadtplan.'], [7.3, 'Einer sagt: Man müsste es einmal wirklich tun.'], [11.4, 'Der andere spannt schon ein Blatt ein.']] },
+      en: { s: [[0, .9, 0, 1.78], [0, 3.3, 2.34, 5.04], [0, 7.3, 5.56, 9.2], [0, 11.4, 9.72, 12.35]], z: [.9, 'November 1923'], w: [[3.3, 'Two friends, a typewriter, a city map.'], [7.3, 'One says: someone ought to really do it, just once.'], [11.4, 'The other is already feeding in a sheet of paper.']] } },
+    { id: 'hotel', T: 12.8,
+      de: { s: [[1, .8, 0, 2.92], [1, 4.2, 3.34, 5.26], [1, 7, 5.72, 9.72]], z: [.45, 'Donnerstag, 22. Mai 1924'], w: [[.8, 'Hotel Wabash, kurz nach zwei.'], [4.2, 'Ein Page ruft nach Mr. Haskell.'], [7, 'In der Zelle hinter ihm hält einer den Hörer, und der andere lacht.']] },
+      en: { s: [[1, .8, 0, 2.84], [1, 4.2, 3.34, 5.34], [1, 7, 5.82, 9.98]], z: [.45, 'Thursday, 22 May 1924'], w: [[.8, 'Hotel Wabash, just after two.'], [4.2, 'A bellboy is paging Mr. Haskell.'], [7, 'In the booth behind him one of them holds the receiver, and the other one laughs.']] } },
+    { id: 'lagune', T: 10.2,
+      de: { s: [[2, .8, 0, 2.06], [2, 4.1, 2.46, 4.12], [2, 7, 4.54, 6.07]], z: [.45, 'Nacht zum 23. Mai 1924'], w: [[.8, 'Jackson Park.'], [4.1, 'Etwas Schweres fällt ins Wasser.'], [7, 'Die Ringe vergehen schnell.']] },
+      en: { s: [[2, .8, 0, 1.86], [2, 4.1, 2.3, 4.28], [2, 7, 4.72, 6.36]], z: [.45, 'Night of 22 May 1924'], w: [[.8, 'Jackson Park.'], [4.1, 'Something heavy drops into the water.'], [7, 'The ripples fade fast.']] } },
+    { id: 'gestaendnis', T: 11.4,
+      de: { s: [[3, .9, 0, 1.88], [3, 3.3, 2.26, 4.38], [3, 6.4, 4.78, 7.14]], z: [.45, 'Samstag, 24. Mai 1924'], w: [[.9, 'Kurz nach Mitternacht.'], [3.3, 'Zwei Zimmer, zwei Geständnisse.'], [6.4, 'Jeder sagt: Der andere war es.']] },
+      en: { s: [[3, .9, 0, 1.84], [3, 3.3, 2.28, 4.26], [3, 6.4, 4.68, 6.79]], z: [.45, 'Saturday, 24 May 1924'], w: [[.9, 'Just after midnight.'], [3.3, 'Two rooms, two confessions.'], [6.4, 'Each one says: it was the other.']] } }
   ] }
 };
 const TEXTE = {

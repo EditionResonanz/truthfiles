@@ -16,6 +16,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/rueckblende/rueckblende.js" defer></script>
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 3: Das Lösegeld von Kenwood, Chicago 1924. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
@@ -1551,7 +1552,13 @@ $('#fx').addEventListener('click',fxNext);
 /* =========== Rückblende =========== */
 const FILM=F3.RB.map((r,i)=>[r.img,[Lt('November 1923'),Lt('Donnerstag, 22. Mai 1924'),Lt('Nacht zum 23. Mai 1924'),Lt('Samstag, 24. Mai 1924')][i],r.x]);
 let fI=0,fH=null,fCb=null,fSeq=0;
-function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');ambSet('film');fNext()}
+/* Die Rückblende als Film (/lp/rueckblende/): gemalte Szenen, die sich bewegen, mit Erzähler, Geräuschen und Musik. Kann ein Gerät sie nicht
+   zeigen oder bricht das Laden ab, geht es an derselben Stelle mit den Gemälden weiter. fVor holt die erste Szene, sobald das Geständnis fällt. */
+const fKann=()=>!!(window.tfFilm&&tfFilm.gibt(3)),fRuhe=v=>{try{window.tfSzene&&tfSzene.still&&tfSzene.still(v)}catch(e){}};
+function fVor(){try{if(fKann())tfFilm.vor(3,LANG)}catch(e){}}
+function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');if(!fKann()){ambSet('film');return fNext()}
+  voStop();fRuhe(true);ambSet('kino',1);tfFilm.spiele(3,{lang:LANG,ton:szTon()}).catch(()=>({r:'fehler',i:0})).then(e=>{fRuhe(false);tfz('Rückblende',LANG+' · '+e.r);
+    if(e.r!=='fehler')return fEnd();ambSet('film');fI=e.i-1;fNext()})}
 function fNext(){clearTimeout(fH);fI++;if(fI>=FILM.length)return fEnd();const [im,t,p]=FILM[fI],el=$('#fImg'),c=$('#fCap');
   el.style.backgroundImage=`url(${IMG(im)})`;el.classList.remove('go');c.classList.remove('go');void el.offsetWidth;el.classList.add('go');c.classList.add('go');
   $('#fT').textContent=t;$('#fP').textContent=p;$('#fBar').style.width=((fI+1)/FILM.length*100)+'%';
@@ -2816,7 +2823,7 @@ function startShow(){const acc=ans.who,hp=ans.help;SH=null;
   shSay('sys',Lt('Hollis schließt die Tür. „Sechs Ausreden hat die Verteidigung. Widerlegen Sie jede einzelne.“'),'fin.open');voThen(shRound,1300)}
 function shRound(){
   if(SH.strikes>=3){SH.out='free';SH.nk='frei';shSay('sys',F3.FREI,'frei');snd('bell');return shBtns('next')}
-  if(SH.round>=SH.ord.length){SH.done=true;SH.out='confess';SH.face={elliot:'gebrochen',rex:'gebrochen'};shWho('elliot');shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Angeklagt'),1);shSay('sys',F3.VERDIKT,'verdikt');
+  if(SH.round>=SH.ord.length){SH.done=true;SH.out='confess';fVor();SH.face={elliot:'gebrochen',rex:'gebrochen'};shWho('elliot');shUi();hit($('#shH'));snd('lie');lstamp($('#shH'),Lt('Angeklagt'),1);shSay('sys',F3.VERDIKT,'verdikt');
     if(chWeak())shSay('sys',Lt('Hollis legt deinen Entwurf beiseite. „Die Anklage steht. Aber Ihre Anklageschrift hätte ich so nicht unterschrieben.“'),'fin.weak');
     else if(gierWhy())shSay('sys',Lt('Hollis tippt auf eine Zeile deines Entwurfs. „Gier? Die beiden hatten mehr Geld, als sie ausgeben konnten. Das Motiv wird Whitcomb zerpflücken.“'),'fin.gier');
     return shBtns('next')}
