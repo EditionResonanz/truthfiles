@@ -6,8 +6,8 @@
    spur ist die Lautspur (siehe LAUT). Ohne spur folgt der Mund figur.live = {o, w, e} aus dem Klang (hoerer).
    b ist die Betonungsspur (siehe betont): Kopf, Brauen, Blick und Atem folgen der Sprachmelodie. Fehlt sie, wird sie aus der Lautspur geschätzt. */
 const RA=['r','m','b'], ST=[-.2,.03,.22,.42,.66,.96], MU=[...RA.flatMap(b=>ST.map((x,i)=>b+i)),'laech','bitter'], NM=8, MI=['ernst','hart','zorn','trauer','schreck','angst','kalt','spott','grueb'], AU=['lid1','lid2','gl','gr','gu',...MI,'hoch','skepl','skepr','freu','zug'], NA=8;
-const VS=`attribute vec2 p,y,n,r;uniform vec3 k,zo;uniform vec2 s,b;varying vec2 u,x;
-void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x,-b.y)*t;q=(q-zo.xy)*zo.z+zo.xy;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
+const VS=`attribute vec2 p,y,n,r;uniform vec3 k,zo;uniform vec2 s,b,w;varying vec2 u,x;
+void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x*t,-b.y*(.55+.45*t)*smoothstep(1.05,.55,u.y));float T=1.-smoothstep(.52,1.02,u.y);q+=vec2(w.x*1.1+w.y*1.333*(u.y-.6),-w.y*(u.x-.5))*T;q=(q-zo.xy)*zo.z+zo.xy;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
 const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V,E;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mz,mo[8],ao[8],lo[2];uniform float mw[8],mi[8],aw[8],ai[8],ef;uniform vec4 l;uniform float l2,li,le;
 float m(vec2 q,vec2 g){vec2 a=q/g,e=min(a,1.-a);vec2 f=smoothstep(0.,.17,e);return f.x*f.y;}
 vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
@@ -105,7 +105,7 @@ export class Figur{
   this.stoss+=((spr&&!R.E?Math.max(0,e-.45)*1.8:0)-this.stoss)*Math.min(1,dt*7);
   const X={y:0,n:0,r:0};let H=0,K=spr?.95:.8,luft=0,at=.5-.5*Math.cos(t*1.45),lach=0,seufz=0,wein=0;
   /* ---- Betonung ---- Vor der betonten Silbe hebt sich der Kopf ein wenig, auf ihr nickt er, bei hoher Stimme gehen die Brauen mit */
-  const gk=R&&R.K&&spr?R.K(ts):null;if(gk){const f=glatt(ts/.35)*(1-glatt((ts-R.dauer+.4)/.4));X.n+=gk.n*f;X.y+=gk.y*f}
+  const gk=R&&R.K&&spr?R.K(ts):null;if(gk){const f=glatt(ts/.35)*(1-glatt((ts-R.dauer+.4)/.4));X.n+=gk.n*f*1.35;X.y+=gk.y*f*2.6}
   if(R&&R.E&&ts!=null){const E=R.E;while(this.ei<E.length&&E[this.ei].t+4<ts)this.ei++;at=.25;
    for(let j=this.ei;j<E.length&&E[j].t<ts+.7;j++){const q=E[j],x=ts-q.t,v=q.v/9;
     if(q.k==='a'||q.k==='h'){if(x>.7)continue;const k=x<-.34?0:x<-.12?-.26*Math.sin((x+.34)/.22*Math.PI):x<0?glatt((x+.12)/.12):1-glatt(x/.42);if(gk)X.n+=k*v*.18;else{X.n+=k*v*.6;X.y+=k*v*.2*zuf(q.t,j)}X.r+=k*v*.16*zuf(j,q.t);
@@ -132,7 +132,7 @@ export class Figur{
   /* Blick springt, statt zu gleiten. Meist hält er die Ermittler fest und zittert nur ein wenig; dreht sich der Kopf, drehen die Augen dagegen */
   this.sak.t-=dt;if(this.sak.t<0)this.sak={g:(Math.random()-.5)*.14,gu:Math.random()*.08,t:.35+Math.random()*1.3};
   const S0=this.steif||this.vf,M_=S0?0:le;for(const k in X)this.x[k]+=((S0?0:X[k]*(k==='n'||!spr?1:le)*(spr?.35+.65*le:1))-this.x[k])*Math.min(1,dt*26);
-  const w=Z.g?.3:1,zi={y:Z.y+rausch(t,1)*.13+this.hal.y*M_+(spr&&!R.E?rausch(t*2.6,5)*.2:0),n:Z.n+mi[1]*this.kraft+rausch(t,7)*.09+this.hal.n*M_+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.11+this.hal.r*M_+(spr&&!R.E?rausch(t*2.1,9)*.14:0),g:Z.g*(this.zt<1.3?1:.45)+this.sak.g*w-(this.p.y-Z.y+this.x.y)*.34,gu:Z.gu*(this.zt<1.7?1:.35)+this.sak.gu*(Z.gu?.3:1)+Math.max(0,-this.x.n-this.p.n+Z.n)*.2+this.seufz_()};
+  const w=Z.g?.3:1,zi={y:Z.y+rausch(t,1)*.2+this.hal.y*M_+(spr&&!R.E?rausch(t*2.6,5)*.2:0),n:Z.n+mi[1]*this.kraft+rausch(t,7)*.14+this.hal.n*M_+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.2+this.hal.r*M_+(spr&&!R.E?rausch(t*2.1,9)*.14:0),g:Z.g*(this.zt<1.3?1:.45)+this.sak.g*w-(this.p.y-Z.y+this.x.y)*.34,gu:Z.gu*(this.zt<1.7?1:.35)+this.sak.gu*(Z.gu?.3:1)+Math.max(0,-this.x.n-this.p.n+Z.n)*.2+this.seufz_()};
   const S=this.steif||this.vf;if(S)for(const k in zi)zi[k]=0;   /* vor und während der Geste hält der Kopf still */
   for(const k in zi){const f=k[0]==='g'?1900:S?260:46,d=2*Math.sqrt(f);this.v[k]+=((zi[k]-this.p[k])*f-this.v[k]*d)*dt;this.p[k]+=this.v[k]*dt}
   /* Miene wechselt zügig, damit nie lange zwei Gesichter übereinander liegen */
@@ -163,8 +163,8 @@ export class Figur{
   G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));G.uniform1fv(U.mi,Array.from({length:NM},(_,i)=>M[i]?MU.indexOf(M[i][0]):0));G.uniform2f(U.mz,...(this.z||[0,0]));
   const N=this.au.map(x=>[x,A[x]||0]).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NA),nz=(f,o)=>Array.from({length:NA},(_,i)=>N[i]?f(N[i]):o);G.uniform2fv(U.ao,nz(x=>this.J.au[x[0]],[0,0]).flat());G.uniform1fv(U.aw,nz(x=>x[1],0));G.uniform1fv(U.ai,nz(x=>AU.indexOf(x[0]),0));
   G.uniform1f(U.l2,fest?0:1);G.uniform1f(U.vm,this.fm||0);G.uniform1f(U.li,L);G.uniform1f(U.le,this.J.auge);
-  if(fest){G.uniform3f(U.k,0,0,0);G.uniform3f(U.zo,360,700,1);G.uniform2f(U.b,0,0);G.uniform4f(U.l,.5,.4,1,0)}
-  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;G.uniform3f(U.k,so(p.y+x.y),so(p.n+x.n),so(p.r+x.r));G.uniform2f(U.b,a*3.2+1,a*2.8);
+  if(fest){G.uniform3f(U.k,0,0,0);G.uniform3f(U.zo,360,700,1);G.uniform2f(U.b,0,0);G.uniform2f(U.w,0,0);G.uniform4f(U.l,.5,.4,1,0)}
+  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;G.uniform3f(U.k,so(p.y+x.y),so(p.n+x.n),so(p.r+x.r));G.uniform2f(U.b,a*4+1,a*4.2);/* Der Oberkörper folgt dem Kopf verzögert und wiegt leicht */{const y=so(p.y+x.y),S=this.steif||this.vf,q=this.wi||(this.wi={x:0,r:0,t,z:S?0:1}),e=Math.min(.1,Math.max(0,t-q.t)),d=e*2.6;q.t=t;q.x+=(y*9-q.x)*d;q.r+=(so(p.r+x.r)*5-q.r)*d;/* vor und während der Geste still */q.z+=((S?0:1)-q.z)*Math.min(1,e*(S?12:1.6));G.uniform2f(U.w,(q.x+rausch(t*.55,11)*5*k)*q.z,(q.r+rausch(t*.4,13)*3*k)*q.z)}
    /* Wer mit Nachdruck spricht, kommt ein wenig näher */
    G.uniform3f(U.zo,360,700,this.o.nah===0||!this.gd?1:1.004+.03*klemm(this.kraft-.8,0,.4)*k);
    const f=Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.2;G.uniform4f(U.l,...(this.o.licht||[.48+Math.sin(t*.9)*.09,.3,.86,.2+.035*f]))}
