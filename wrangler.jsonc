@@ -14,7 +14,8 @@
     "not_found_handling": "404-page",
     // Alles andere läuft am Programm vorbei und zählt nicht auf die 100.000 freien Aufrufe am Tag.
     "run_worker_first": ["/*.mp3", "/*.mp4"]
-  }
-  // Erst beim Umschalten (Schritt 3) ergänzen, davor ein Komma hinter die Klammer oben:
-  // "routes": [{ "pattern": "truthfiles.app", "custom_domain": true }]
+  },
+  // Alle Adressen von truthfiles.app kommen von hier. Die A-Einträge zeigen weiter auf GitHub (Proxy an):
+  // Rückweg ist, sie im DNS wieder auf "Nur DNS" zu stellen.
+  "routes": [{ "pattern": "truthfiles.app/*", "zone_name": "truthfiles.app" }]
 }
