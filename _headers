@@ -1,0 +1,22 @@
+# Wie bisher bei GitHub: andere Adressen (Gruppenserver) dürfen Bilder und Töne laden.
+/*
+  Access-Control-Allow-Origin: *
+
+# Testadresse nie bei Google
+https://:name.:konto.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Töne, Filme, Bilder, Schriften zehn Minuten behalten, wie bisher bei GitHub.
+# Alles andere (Seiten, Skripte, sw.js) prüft der Browser jedes Mal auf eine neue Fassung.
+/*.mp3
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/*.mp4
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=600
+/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=600

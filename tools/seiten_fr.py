@@ -21,7 +21,7 @@ PRIV = {'fr': ('confidentialite', 'Confidentialité', _fr("Page d'accueil"), _fr
 <h2>Responsable du traitement</h2>
 <p>Bernhard Fabek, Holling 2, 48351 Everswinkel, Allemagne, e-mail : <a href="mailto:post@truthfiles.app">post@truthfiles.app</a> (voir les <a href="../mentions-legales/">mentions légales</a>).</p>
 <h2>Hébergement</h2>
-<p>Le site et le jeu sont hébergés par GitHub Pages (GitHub Inc., États-Unis, filiale de Microsoft). Lors de votre visite, GitHub traite les données techniquement nécessaires, comme l'adresse IP, l'heure et la page consultée, afin d'afficher les pages et de les protéger contre les attaques (art. 6, paragraphe 1, point f) du RGPD). GitHub est certifié au titre du cadre de protection des données UE-États-Unis (Data Privacy Framework).</p>
+<p>Le site et le jeu sont hébergés par Cloudflare, Inc. (États-Unis). Lors de votre visite, Cloudflare traite les données techniquement nécessaires, comme l'adresse IP, l'heure et la page consultée, afin d'afficher les pages et de les protéger contre les attaques (art. 6, paragraphe 1, point f) du RGPD). Cloudflare est certifié au titre du cadre de protection des données UE-États-Unis (Data Privacy Framework).</p>
 <p>Nos propres serveurs (compteur de visites, service de paiement, serveur de groupe avec classement et interrogatoires) fonctionnent chez Cloudflare, Inc. (États-Unis, certifié au titre du Data Privacy Framework). Cloudflare y conserve pendant sept jours au maximum des journaux techniques des requêtes : heure, adresse demandée, statut et données techniques de la requête, dont l'adresse IP. Ce que vous saisissez, par exemple une question pendant un interrogatoire, n'y figure pas. Nous n'utilisons ces journaux que pour trouver des erreurs et empêcher les abus (art. 6, paragraphe 1, point f) du RGPD).</p>
 <h2>Données enregistrées sur votre appareil</h2>
 <p>Votre progression, la langue choisie, le réglage du son, votre éventuelle inscription aux alertes et le fait que vous ayez déjà répondu ou non à notre demande d'évaluation sont enregistrés uniquement dans la mémoire de votre navigateur (localStorage). Ces données ne nous sont pas transmises ; les exceptions (groupe, classement, questions libres pendant un interrogatoire) sont décrites plus bas. Elles sont nécessaires aux fonctions que vous demandez (article 25, paragraphe 2, n° 2 de la loi allemande TDDDG). Vous pouvez les effacer à tout moment dans votre navigateur.</p>
@@ -64,7 +64,7 @@ IMP = {'fr': ('mentions-legales', 'Mentions légales', _fr("Page d'accueil"), _f
 <h2>Responsable du contenu (article 18, paragraphe 2 du traité allemand sur les médias, MStV)</h2>
 <p>Bernhard Fabek, adresse ci-dessus</p>
 <h2>Hébergement</h2>
-<p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages)</p>
+<p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis</p>
 <h2>À propos du jeu</h2>
 <p>Truth Files raconte sous forme de jeu des affaires criminelles historiques et élucidées. Les noms et les éléments secondaires ont été modifiés. Toutes les images sont peintes et ne représentent pas les personnes réelles ; toutes les voix sont générées par IA.</p>
 <p>Nous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme allemand de conciliation pour les consommateurs.</p>

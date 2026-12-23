@@ -1,0 +1,4 @@
+# Cloudflare würde diese Adressen sonst auf die Fassung ohne .html umleiten.
+# 200 heißt: Adresse bleibt stehen, Inhalt kommt direkt. Neue einzelne .html-Dateien hier ergänzen.
+/spiel.html /spiel 200
+/google39ce049deca66720.html /google39ce049deca66720 200
