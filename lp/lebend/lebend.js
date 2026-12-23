@@ -72,14 +72,15 @@ function passe(o,neu){const I=o.img,b=I.offsetLeft+'px,'+I.offsetTop+'px,'+I.off
 /* Uhr der Aufnahme glätten: currentTime springt auf manchen Geräten in Stufen */
 function uhr(o,z,n){const u=o.u;if(u.k!==z.k||!z.l){u.k=z.k;u.t=z.t;u.n=n;return z.t}
   const e=u.t+(n-u.n)*(z.r||1);u.t=Math.abs(e-z.t)>.09?z.t:e+(z.t-e)*.08;u.n=n;return u.t}
+const schwach=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;let sprach=0;
 let laeuft=0,zuletzt=0,lang=0,bn=0,takt=0,spricht=0,flott=1,fn=0,fl=0;
 function start(){if(!laeuft){laeuft=requestAnimationFrame(bild);zuletzt=0}}
 function bild(ms){laeuft=0;const L=Object.values(O).filter(o=>o.f);if(!L.length&&!Object.keys(O).length)return;laeuft=requestAnimationFrame(bild);
   if(document.hidden||(window.tfSzene&&tfSzene.laeuft&&tfSzene.laeuft()))return;
   /* Beim Sprechen bis 60 Bilder je Sekunde, wenn das Gerät mitkommt, sonst höchstens rund 40; ist es zu langsam, wird das Bild kleiner gerechnet */
-  const eil=spricht&&flott;if(ms-takt<(eil?15:22))return;const d=ms-takt;takt=ms;spricht=0;
+  const eil=spricht&&flott;if(spricht)sprach=ms;const ruht=(schwach||!flott)&&ms-sprach>1500;if(ms-takt<(eil?15:ruht?37:22))return;const d=ms-takt;takt=ms;spricht=0;
   if(eil&&d<400){fn++;fl+=d;if(fn>=45){if(fl/fn>21)flott=0;fn=fl=0}}
-  if(zuletzt&&d<400){bn++;lang+=d;if(bn>=60){if(lang/bn>45&&breite>480){breite=480;for(const o of L){o.f.groesse(480);if(o.g&&o.g.f)o.g.f.groesse(480)}}bn=lang=0}}zuletzt=ms;
+  if(zuletzt&&d<400&&!ruht){bn++;lang+=d;if(bn>=60){if(lang/bn>45&&breite>480){breite=480;for(const o of L){o.f.groesse(480);if(o.g&&o.g.f)o.g.f.groesse(480)}}bn=lang=0}}zuletzt=ms;
   const n=ms/1000;for(const o of L){if(!o.cv.isConnected||!o.cv.clientWidth)continue;passe(o);let t=null;
     if(LV&&LV.ort===o.ort&&!voll(o)){if(LV.a.paused||LV.a.ended){if(LV.lief){LV.lief=0;o.f.still()}}else{if(!LV.lief){LV.lief=1;o.tu=0;o.f.spiele({dauer:1e9});o.f.haltung({mi:LV.mi})}o.f.live=LV.h.lies(n);t=1}}
     if(t==null){let z=null;try{z=o.jetzt()}catch(e){}const s=z&&zeile(o.S,z.k);

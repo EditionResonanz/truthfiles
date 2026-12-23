@@ -1,23 +1,41 @@
 /* Truth Files · Service Worker
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
-   Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
+   Skripte und Formatvorlagen: aus dem Speicher, im Hintergrund aufgefrischt.
+   Bilder und Schriften: eigener Speicher, der neue Fassungen überlebt (spart auf dem Handy bei jedem Livegang viele Megabyte).
+     Geändertes Bild = neuer Dateiname. Wird ein Bild doch unter altem Namen ersetzt, seine Adresse in ERSETZT eintragen.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-84';
+const V = 'tf-85';
 const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js', '/lp/wende/wende.js', '/lp/szenen/szenen.js', '/lp/faden/faden.js', '/lp/bote/bote.js', '/lp/lebend/lebend.js', '/lp/lebend/figur.js', '/lp/rueckblende/rueckblende.js', '/lp/tatort/tatort.js', '/lp/tatort/raum.js', '/lp/karte/karte.js', '/lp/tatort/orte/apotheke.js'];
+const DAUER = 'tf-bilder-1', HOECHSTENS = 700, TAG = 864e5;
+const ERSETZT = [];
 // M30: auch der App-Einstieg (Startadresse der installierten App), die Sprachseiten, Fall 2 und 3 und der Kaufbaustein
-const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/de/app/', '/en/app/', '/fr/app/', '/fall2/', '/fall3/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
+const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
+// Rund 1 MB: nur vorab, wenn die Verbindung gut ist und niemand Daten spart, oder wenn das Gerät sie schon hatte.
+const WEITER = ['/de/app/', '/en/app/', '/fr/app/', '/fall2/', '/fall3/'];
+const frisch = (c, p) => c.add(new Request(p, {cache: 'no-cache'})).catch(() => {});
+const sparsam = () => { const n = self.navigator && self.navigator.connection; return !!n && (n.saveData || /2g|3g/.test(n.effectiveType || '')); };
 // Adressen mit Kaufnummer, Prüfer-Code oder Bestätigungs-/Abmeldelink werden nie gespeichert (M13).
 const PRIVAT = /[?&](kauf|pruefer|t|a|token|code|sitzung|session_id)=/i;
 const sauber = u => { const x = new URL(u); [...x.searchParams.keys()].forEach(k => { if (/^(kauf|pruefer|t|a|token|code|sitzung|session_id)$/i.test(k)) x.searchParams.delete(k); }); return x.toString(); };
 self.addEventListener('install', e => {
   // Jede Datei einzeln: fehlt eine, landen die anderen trotzdem im Speicher (addAll bräche sonst ganz ab).
-  e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(p => c.add(p).catch(() => {})))).catch(() => {}));
+  e.waitUntil(caches.open(V).then(async c => {
+    await Promise.all(SHELL.map(p => frisch(c, p)));
+    const spar = sparsam();
+    for (const p of WEITER) if (!spar || await caches.match(p)) await frisch(c, p);
+  }).catch(() => {}));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
   // Alte Speicher (mit womöglich gespeicherten Kauf- oder Bestätigungsadressen) werden beim Wechsel ganz gelöscht.
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== DAUER).map(k => caches.delete(k))))
+    .then(() => ERSETZT.length ? caches.open(DAUER).then(c => Promise.all(ERSETZT.map(p => c.delete(p, {ignoreSearch: true})))) : 0)
+    .then(() => self.clients.claim()));
 });
+// Nie mehr als HOECHSTENS Bilder behalten, die ältesten gehen zuerst.
+let seit = 0;
+const aufraeumen = async c => { if (++seit % 40 !== 1) return; const k = await c.keys(); for (const r of k.slice(0, Math.max(0, k.length - HOECHSTENS))) await c.delete(r); };
+const alt = m => { const t = Date.parse(m.headers.get('date') || ''); return !(Date.now() - t < TAG); };
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
@@ -38,7 +56,16 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(u.pathname).then(m => m || Response.error())));
     return;
   }
-  if (/\.(webp|png|jpe?g|svg|woff2|css|js|json|webmanifest)$/i.test(u.pathname)){
+  if (/\.(webp|png|jpe?g|svg|woff2)$/i.test(u.pathname)){
+    e.respondWith(caches.open(DAUER).then(c => c.match(r).then(m => {
+      if (m && !alt(m)) return m;
+      const net = fetch(r).then(res => { if (res.status === 200) e.waitUntil(c.put(r, res.clone()).then(() => aufraeumen(c)).catch(() => {})); return res; });
+      if (!m) return net;
+      e.waitUntil(net.catch(() => {})); return m;
+    })).catch(() => fetch(r)));
+    return;
+  }
+  if (/\.(css|js|json|webmanifest)$/i.test(u.pathname)){
     e.respondWith(caches.open(V).then(c => c.match(r).then(m => {
       const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => m);
       return m || net;

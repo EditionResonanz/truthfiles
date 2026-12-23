@@ -14,7 +14,8 @@ const CSS = `
 .ka-w img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .ka-l{transition:opacity 2.2s ease .5s}.ka-l.aus{opacity:0}
 .ka-b:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px 4px #05060aa6;border-radius:15px;z-index:3}
-.ka-g{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,110,.62),rgba(255,170,80,.24) 42%,transparent);mix-blend-mode:screen;pointer-events:none;animation:kaF 4.6s ease-in-out infinite;opacity:.8}
+.ka-g{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,110,.62),rgba(255,170,80,.24) 42%,transparent);pointer-events:none;animation:kaF 4.6s ease-in-out infinite;opacity:.8}
+.ka-s{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
 .ka-g.leise{background:radial-gradient(closest-side,rgba(170,195,235,.40),rgba(140,170,220,.16) 45%,transparent)}
 .ka-g.neu{animation:kaA 2.6s ease .4s both,kaF 4.6s ease-in-out 3s infinite}
 @keyframes kaF{0%,100%{opacity:.78}22%{opacity:.90}37%{opacity:.70}58%{opacity:.94}76%{opacity:.76}}
@@ -70,7 +71,7 @@ function zeige(ziel, o) {
   const zu = el('button', 'ka-z', t.ganz); zu.type = 'button'; zu.onclick = () => { waehle(null); };
   K.setAttribute('role', 'region'); B.append(w, titel, zu, K); W.append(B, hin); ziel.append(W);
   /* Bild für die passende Fassung (quer oder hoch), darüber Lichtbild, Nebel, Rauch, Lichter und Knöpfe */
-  const hell = el('div'), schein = el('div'), knoepfe = el('div'), stand = () => JSON.stringify(o.orte.map((p) => [p.id, !!p.neu, !!p.leise, p.marke, p.l]));
+  const hell = el('div'), schein = el('div', 'ka-s'), knoepfe = el('div'), stand = () => JSON.stringify(o.orte.map((p) => [p.id, !!p.neu, !!p.leise, p.marke, p.l]));
   const ort = (p) => p[hochkant ? 'h' : 'q']; let gemalt = '';
   function male() {
     const b = o.bild[hochkant ? 'hoch' : 'quer'], g = el('img'); g.src = b[0]; g.alt = ''; g.decoding = 'async'; w.replaceChildren(g, hell, el('div', 'ka-n'));
@@ -119,8 +120,8 @@ function zeige(ziel, o) {
     if (!p && !sofort) zu.blur();
   }
   function mass() {
-    const b = ziel.clientWidth || W.clientWidth; if (!b) return; const vh = window.innerHeight, q = b < 640 && vh > b * 1.05, breit = b >= 720; const r = W.getBoundingClientRect().top + window.scrollY, oben = klemm(r, 0, vh * .45);
-    leiste = q ? klemm(Math.min(b * 4 / 3, vh - oben - 62), 420, 760) : breit ? klemm(Math.min(b, 1160) * 9 / 16, 380, Math.max(430, vh - oben - 62)) : klemm(b * 9 / 16, 330, vh - 90);
+    const b = ziel.clientWidth || W.clientWidth; if (!b) return; const vh = window.innerHeight, q = b < 1000 && vh > b * (b < 640 ? 1.05 : 1.2), breit = b >= 720 && !q; const r = W.getBoundingClientRect().top + window.scrollY, oben = klemm(r, 0, vh * .45);
+    leiste = q ? klemm(Math.min(b * 4 / 3, vh - oben - 62), 420, b < 640 ? 760 : 1100) : breit ? klemm(Math.min(b, 1160) * 9 / 16, 380, Math.max(430, vh - oben - 62)) : klemm(b * 9 / 16, 330, vh - 90);
     B.style.setProperty('--kh', Math.round(leiste) + 'px'); W.classList.toggle('breit', breit); if (hochkant !== q || schmal !== b < 640) { hochkant = q; schmal = b < 640; male(); if (wahl) W.classList.toggle('links', (o.orte.find((x) => x.id === wahl)[q ? 'h' : 'q'][0]) > 55); } lage(true); schilder();
   }
   B.addEventListener('click', (e) => { if (wahl && !K.contains(e.target) && !e.target.closest('.ka-o,.ka-z')) waehle(null); });

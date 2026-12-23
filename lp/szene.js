@@ -200,6 +200,7 @@ function tex(unit, img){
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 // Zustand
+let fein = 1, zeiten = [];                        // fein: Anteil der vollen Auflösung, sinkt auf Geräten, die nicht mitkommen
 let W = 0, H = 0, aspect = 16/9, vis = true, raf = 0, t0 = performance.now();
 const par = {x:0, y:0, tx:0, ty:0};               // Tiefe (Maus, Finger, Neigung)
 const lamp = {x:.62, y:.55, tx:.62, ty:.55, on:0, ton:.0, last:0};
@@ -243,7 +244,7 @@ window.tfGasse = {
 function size(){
   const dpr = Math.min(devicePixelRatio || 1, W > 900 ? 1.25 : 1.5);
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.width = Math.round(W * dpr * fein); cv.height = Math.round(H * dpr * fein);
   gl.viewport(0, 0, cv.width, cv.height);
 }
 function prog(){
@@ -257,6 +258,8 @@ const BA = new Float32Array(11), ie0 = () => intro * intro;
 schau.schwarz = 0;
 function frame(now){
   raf = 0;
+  if (fein > .6 && now - last < 400 && !document.hidden){ zeiten.push(now - last);      // 40 Bilder messen: unter 30 je Sekunde wird etwas gröber gerechnet
+    if (zeiten.length >= 40){ const m = [...zeiten].sort((a, b) => a - b)[20]; zeiten = []; if (m > 34){ fein = Math.max(.6, fein * (m > 60 ? .6 : .78)); size(); } } }
   const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000) * 60; last = now;
   par.x += (par.tx - par.x) * .06; par.y += (par.ty - par.y) * .06;
   if (now - lamp.last > 3500){ // ohne Bewegung wandert das Licht von selbst durch die Gasse

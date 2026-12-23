@@ -11,7 +11,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="img/cover.webp" as="image" fetchpriority="high" data-tempo>
+<link rel="preload" href="../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/lp/pwa.js" defer></script>
+<script src="/lp/leicht/leicht.js?v=1" defer></script>
 <script src="/lp/buch/buch.js?v=1" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
@@ -25,17 +29,17 @@
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
 <meta name="claude:search" content="Spielbarer Prototyp einer Krimi-App nach wahren historischen Fällen. Man sucht den Tatort ab, sammelt und verknüpft Indizien, verhört gemalte Figuren im Chat (eigene Fragen lassen sich einsprechen statt tippen), entlarvt Lügen unter Zeitdruck und überführt am Ende den Täter oder die Täterin in einer Gegenüberstellung, Beweis für Beweis. Die Anklage ist ein Lückensatz aus selbst gesammelten Stichworten. Mit Zeitleiste der Mordnacht, Ermittlungstafel zum Abhaken, kleinen Rätseln, Begleitung für Einsteiger, teilbarer Ergebniskarte, Auszeichnungen zum Sammeln, Rückblende als Film, durchgehend gesprochenen Texten mit eigener Stimme je Figur und stimmungsvollem Ton. Dazu ein Archiv mit Rahmengeschichte und Fundstücken, ein Vergleich mit der echten Ermittlung von damals und Geschenkkarten, um eine Akte zu verschenken. Hinweise in drei Stufen, Schlussbericht mit Punkten und historische Auflösung mit Quellen. Gestaltet wie ein dunkles Ölgemälde im Noir-Stil, ähnlich einem Detektivspiel oder Krimidinner auf dem Handy. Fall 3: Das Lösegeld von Kenwood, Chicago 1924. Auf Deutsch und Englisch spielbar, mit englischen Stimmen und umschaltbarer Sprache.">
 <style>
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/playfair-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/playfair-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/playfair-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/playfair-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/specialelite-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/specialelite-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'UnifrakturCook';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/unifrakturcook-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Meddon';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/meddon-latin.woff2) format('woff2')}
-@font-face{font-family:'Mea Culpa';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/meaculpa-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/playfair-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/playfair-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(../fonts/playfair-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(../fonts/playfair-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/specialelite-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/specialelite-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'UnifrakturCook';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/unifrakturcook-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Meddon';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/meddon-latin.woff2) format('woff2')}
+@font-face{font-family:'Mea Culpa';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/meaculpa-latin.woff2) format('woff2')}
 
 .legal:lang(fr){flex-wrap:wrap}q:lang(fr){quotes:"«\00a0" "\00a0»"}
 </style>
@@ -314,7 +318,7 @@ details.old{margin-top:18px}details.old summary{color:var(--mute);font-size:14px
 @keyframes tkb2{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media(max-height:700px){.tbg{margin-top:-46%}}
 @keyframes tkb{from{transform:scale(1)}to{transform:scale(1.1) translateY(-2%)}}
-.tmoon{position:absolute;left:-20%;top:14%;width:90%;aspect-ratio:1;background:radial-gradient(circle,#b9c6ff38,transparent 62%);mix-blend-mode:screen;animation:moon 11s ease-in-out infinite;pointer-events:none}
+.tmoon{position:absolute;left:-20%;top:14%;width:90%;aspect-ratio:1;mix-blend-mode:screen;pointer-events:none}.tmoon::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#b9c6ff38,transparent 62%);animation:moon 11s ease-in-out infinite}
 @keyframes moon{0%,100%{opacity:.3}50%{opacity:1}}
 .fog{position:absolute;left:-60%;width:220%;height:46%;bottom:4%;background:radial-gradient(ellipse 30% 50% at 22% 60%,#cdbfd03b,transparent 70%),radial-gradient(ellipse 34% 46% at 60% 50%,#cdbfd030,transparent 70%),radial-gradient(ellipse 26% 40% at 86% 66%,#cdbfd02b,transparent 70%);filter:blur(14px);animation:fog 46s linear infinite alternate;pointer-events:none}
 .fog.f2{bottom:28%;height:38%;opacity:.55;animation-duration:70s;animation-direction:alternate-reverse}
@@ -333,8 +337,12 @@ details.old{margin-top:18px}details.old summary{color:var(--mute);font-size:14px
 .tcase small{display:inline-block;font-size:13px;color:var(--gold);border:1px solid #e9b94988;background:#0008;border-radius:99px;padding:3px 12px;margin-bottom:8px}
 .tcase h1{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:clamp(34px,10vw,44px);line-height:1.02;text-shadow:0 2px 20px #000}
 .tin .btn.ghost{animation:fadeUp .8s 2s both}
-#tGo{animation:fadeUp .8s 1.8s both,glowbtn 2.6s 3s infinite}
-@keyframes glowbtn{0%{box-shadow:0 0 0 0 #e3392f88,0 8px 24px #e3392f40}70%,100%{box-shadow:0 0 0 16px #e3392f00,0 8px 24px #e3392f40}}
+#tGo{animation:fadeUp .8s 1.8s both;position:relative;isolation:isolate}#tGo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#e3392f;opacity:0;pointer-events:none;animation:glowbtn 2.6s 3s infinite}
+[data-wfm],[data-wfm] *{overflow-wrap:anywhere!important}
+@media(prefers-reduced-motion:reduce){#tGo::before,.tmoon::before,.kw i::before{animation:none!important}}
+/* Kleine weiße Schrift auf Rot: ein Hauch dunkler, damit sie gut lesbar ist (4,6 statt 4,3 zu 1) */
+.tg.on,.evc.new::after,.per .lies,.m.me,.m.lie,.toast.r,.lvl.l2,.bds .li,.tag.l2{background-color:#db352b}
+@keyframes glowbtn{0%{opacity:.53;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.095,1.6)}}
 .lockq{border:1px dashed var(--line);border-radius:14px;padding:12px 14px}.lockq h3{color:var(--mute)}.lockq p{margin:0;color:var(--mute);font-size:14.5px}
 .tlink{background:none;border:0;color:var(--mute);font:600 14.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 14px;justify-self:center}
 .tlink[hidden]{display:none}.tin .tlink{animation:fadeUp .8s 2.1s both;margin:-4px 0 -6px}#hRe{display:block;margin:6px auto 0}#hRe[hidden]{display:none}
@@ -943,8 +951,8 @@ html.big .wkc .wkb2 .wkt{font-size:18px}
  #go{grid-column:2;grid-row:1/6;align-self:end}#go .btn{max-width:420px}
  /* Laternen flackern, Nebel zieht: Die Lichter liegen auf dem Gemälde und wandern mit ihm. */
  .kw{display:block;position:absolute;left:50%;top:50%;width:max(100%,177.78dvh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
- .kw i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--f),var(--a)),rgba(var(--f),0) 68%);mix-blend-mode:screen;animation:lampe 6s linear infinite}
- .kw i.fu{animation-name:funke;opacity:.35}
+ .kw i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen}.kw i::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(var(--f),var(--a)),rgba(var(--f),0) 68%);animation:lampe 6s linear infinite;animation-duration:inherit;animation-delay:inherit}
+ .kw i.fu::before{animation-name:funke;opacity:.35}
  .kw b{position:absolute;inset:18% -40% 0;background:radial-gradient(ellipse 34% 26% at 24% 62%,#b9b2c42e,#b9b2c400 100%),radial-gradient(ellipse 30% 20% at 58% 48%,#b9b2c426,#b9b2c400 100%),radial-gradient(ellipse 36% 24% at 84% 70%,#b9b2c42b,#b9b2c400 100%);animation:nebel 48s ease-in-out infinite alternate}
  /* Startseite: zwei Spalten */
  .top{padding:24px 40px 6px}.logo{font-size:30px}
@@ -1519,41 +1527,75 @@ html.big #shBody.fallblatt :is(.opt,.hwc button,.lss button){font-size:18px}html
 :is(#chat,#show) .chh::after{background:linear-gradient(#0000 55%,#120b12e6),linear-gradient(90deg,var(--bg),#0000 13%,#0000 75%,var(--bg))}}
 @media(max-width:599px) and (max-height:700px){.chh img[src*="/p_keough"]{--gb:calc(var(--gh)*1.08);--ml:40px}}
 </style>
-<script>
+<script id="wortfit">
 (function(){
-  var dirty=new Set(),all=1,q=0,busy=0,SKIP=/^(SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|OPTION|svg|IMG|CANVAS|VIDEO|AUDIO|BR)$/i;
+  /* Fassung 2 (23.12.2026): erst alles messen, dann nur die wenigen zu langen Wörter einzeln anpassen. Ergebnis wie vorher, Bruchteil der Rechenzeit. */
+  var dirty=new Set(),all=1,q=0,SKIP=/^(SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|OPTION|svg|IMG|CANVAS|VIDEO|AUDIO|BR)$/i,LANG=/[^ \t\n\r\u00AD\u2013\u2014-]{4,}/g,hK='',bK='';
   function texts(el){var out=[];for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3)out.push(n);
     else if(n.nodeType===1&&getComputedStyle(n).display==='inline')out=out.concat(texts(n))}return out}
   function longest(ts){var m=0,r=document.createRange();ts.forEach(function(n){var re=/[^ \t\n\r\u00AD\u2013\u2014-]{4,}/g,x;
     while(x=re.exec(n.nodeValue)){r.setStart(n,x.index);r.setEnd(n,x.index+x[0].length);var b=r.getBoundingClientRect();if(b.width>m)m=b.width}});return m}
   function avail(el,cs){el.style.setProperty('overflow-wrap','anywhere','important');
     var w=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.removeProperty('overflow-wrap');return w}
+  /* genau, für ein Element (wie bisher) */
   function one(el){
-    if(!el.clientWidth||el.id==='clk'||el.hasAttribute('data-nofit')||SKIP.test(el.tagName))return;
+    if(!el.clientWidth)return;
     var cs=getComputedStyle(el);
     if(cs.display==='inline'||/nowrap|pre/.test(cs.whiteSpace)||cs.textOverflow==='ellipsis')return;
     var ts=texts(el);if(!ts.some(function(n){return /[^\s]{4,}/.test(n.nodeValue)}))return;
     if(el.style.zoom)el.style.zoom='';
     var lw=longest(ts),aw=avail(el,cs);if(lw<=aw+0.5){if(el.dataset.wf)delete el.dataset.wf;return}
     el.style.zoom=Math.max(0.5,Math.floor((aw-2)/lw*100)/100);el.dataset.wf=1}
-  function scan(root){one(root);var els=root.querySelectorAll('*');for(var i=0;i<els.length;i++)one(els[i])}
+  /* sichtbare Elemente mit Text einsammeln, Unsichtbares ganz überspringen */
+  function sammle(el,out){if(SKIP.test(el.tagName)||el.id==='clk')return;var cs=null;
+    if(!el.offsetWidth&&!el.offsetHeight){cs=getComputedStyle(el);if(cs.display==='none')return}
+    if(el.clientWidth&&!el.hasAttribute('data-nofit'))out.push(el);
+    for(var c=el.firstElementChild;c;c=c.nextElementSibling)sammle(c,out)}
+  /* Kann hier überhaupt ein Wort zu lang sein? Großzügig geschätzt: je Zeichen 1,3 Schriftgrößen */
+  function kandidat(el){
+    var t=0;for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===1||/\S/.test(n.nodeValue||'')){t=1;break}if(!t)return null;
+    var cs=getComputedStyle(el);if(cs.display==='inline'||/nowrap|pre/.test(cs.whiteSpace)||cs.textOverflow==='ellipsis')return null;
+    var ts=texts(el),m=0;ts.forEach(function(n){var x,l=0;LANG.lastIndex=0;while(x=LANG.exec(n.nodeValue))if(x[0].length>l)l=x[0].length;
+      if(l){var c=n.parentElement===el?cs:getComputedStyle(n.parentElement),w=l*(parseFloat(c.fontSize)*1.3+(parseFloat(c.letterSpacing)||0));if(w>m)m=w}});
+    return m?{el:el,ts:ts,m:m,p:parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),w:el.clientWidth}:null}
+  function scan(roots){var els=[],i,k,L=[];
+    roots.forEach(function(r){sammle(r,els)});
+    for(i=0;i<els.length;i++)if(els[i].style.zoom)els[i].style.zoom='';
+    for(i=0;i<els.length;i++){k=kandidat(els[i]);if(k)L.push(k);else if(els[i].dataset.wf)delete els[i].dataset.wf}
+    roots.forEach(function(r){r.setAttribute('data-wfm','')});
+    for(i=0;i<L.length;i++){k=L[i];k.a=Math.min(k.w,k.el.clientWidth)-k.p}
+    roots.forEach(function(r){r.removeAttribute('data-wfm')});
+    L=L.filter(function(k){return k.m>k.a*.75||(k.el.dataset.wf&&delete k.el.dataset.wf,false)});
+    for(i=0;i<L.length;i++)L[i].l=longest(L[i].ts);
+    for(i=0;i<L.length;i++){k=L[i];if(k.l>k.a*.75)one(k.el);else if(k.el.dataset.wf)delete k.el.dataset.wf}}
   function box(n){var el=n.nodeType===1?n:n.parentElement,b=document.body;
     if(!el||!b)return null;if(el===document.documentElement||el===b)return b;if(!b.contains(el))return null;
     while(el!==b&&el.parentElement&&getComputedStyle(el).display==='inline')el=el.parentElement;
     var p=el.parentElement;if(p&&p!==b&&/flex|grid/.test(getComputedStyle(p).display))el=p;return el}
-  function run(){q=0;if(!document.body)return;busy=1;var t0=performance.now();
-    if(all||dirty.has(document.body)){all=0;dirty.clear();scan(document.body)}
+  function run(){q=0;if(!document.body)return;var t0=performance.now();
+    if(all||dirty.has(document.body)){all=0;dirty.clear();scan([document.body])}
     else{var l=[];dirty.forEach(function(e){if(e.isConnected)l.push(e)});dirty.clear();
-      if(l.length>150)scan(document.body);
-      else{l=l.filter(function(e){return !l.some(function(o){return o!==e&&o.contains(e)})});l.forEach(scan)}}
-    busy=0;fit.ms=performance.now()-t0}
+      if(l.length>150)scan([document.body]);
+      else{l=l.filter(function(e){return !l.some(function(o){return o!==e&&o.contains(e)})});if(l.length)scan(l)}}
+    fit.ms=performance.now()-t0}
   function plan(){if(!q)q=requestAnimationFrame(run)}
-  function onMut(ms){for(var i=0;i<ms.length;i++){var b=box(ms[i].target);if(b)dirty.add(b)}plan()}
+  /* Klassen an html und body: „vo-on“ (jemand spricht) ändert nur Knöpfe im offenen Blatt, alles andere wird ganz geprüft */
+  function ohne(k){return k.split(/\s+/).filter(function(x){return x&&x!=='vo-on'}).sort().join(' ')}
+  function wurzel(e){var h=e===document.documentElement,n=ohne(e.className||'');if(n===(h?hK:bK)){document.querySelectorAll('#sheet.on .sbtn').forEach(function(x){dirty.add(x)});return}
+    if(h)hK=n;else bK=n;dirty.add(document.body)}
+  function onMut(ms){var b,B=document.body,H=document.documentElement;for(var i=0;i<ms.length;i++){var m=ms[i],t=m.target;
+      if(m.type==='attributes'&&(t===B||t===H)){wurzel(t);continue}
+      if(m.type==='childList'&&t===B){for(var j=0;j<m.addedNodes.length;j++){var a=m.addedNodes[j];if(a.nodeType===1&&!SKIP.test(a.tagName))dirty.add(a);else if(a.nodeType===3&&/\S/.test(a.nodeValue))dirty.add(B)}continue}
+      if(t===H||!B||!B.contains(t))continue;
+      b=box(t);if(b)dirty.add(b)}
+    if(dirty.size)plan()}
   function full(){all=1;plan()}
   function fit(){all=1;run()}
   window.wortFit=fit;
   document.addEventListener('DOMContentLoaded',function(){
+    hK=ohne(document.documentElement.className);bK=ohne(document.body.className);
     new MutationObserver(onMut).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open']});
+    ['animationend','transitionend'].forEach(function(t){document.addEventListener(t,function(e){var b=box(e.target);if(b){dirty.add(b);plan()}},true)});
     addEventListener('resize',full);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(full);full()});
 })();
 </script>
@@ -1579,6 +1621,15 @@ body[data-licht=nacht] .pwlt{background:radial-gradient(ellipse 84% 520px at 42%
 #case .pane .pwsel span{font:400 16px/1.36 "Special Elite",monospace}#case .pane .pwsel .pwko{font:500 12.5px/1.4 Inter,sans-serif;color:#4f3b28}
 #case .pane .pwsel .tg{background:#1d1219;color:#f3ebe1;border-color:#1d1219;flex:none}
 html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwko{font-size:15px}
+
+/* Tablet im Hochformat (600 bis 999 px breit, mindestens 701 px hoch): volle Breite, große Gesichter, drei Personen nebeneinander */
+@media screen and (min-width:600px) and (max-width:999px) and (min-height:701px){
+.app,.chat,.show,.chap,.wk,.film{max-width:820px}
+.sh{max-width:640px}.fx{max-width:560px}
+.chat .chh img,.chat .chh::after{height:min(54vh,82vw,660px)}.show .chh img,.show .chh::after{height:min(42vh,70vw,540px)}.chat .chh img,.show .chh img{object-position:50% 0}
+#p-per .ppl{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+.tbg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+}
 </style>
 </head>
 <body>
@@ -1600,6 +1651,14 @@ html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwk
   </div>
 </section>
 
+<script>(function(){var $=function(s){return document.querySelector(s)},TKOPF={top:.14,kinn:.8,min:.48,zeig:.8};function titleFit(){const T=$('#title'),bg=T&&T.querySelector('.tbg'),th=T&&T.querySelector('.thead'),tin=T&&T.querySelector('.tin');if(!bg||!th||!tin)return;
+  if(matchMedia('(min-width:1000px)').matches){T.classList.remove('fit');T.style.paddingTop='';['left','right','top','width','marginTop'].forEach(k=>bg.style[k]='');return}
+  const W=T.clientWidth,H=window.innerHeight||T.clientHeight;if(!W)return;const tb=th.offsetHeight;
+  const ihMax=(H-(W>=600?Math.max(210,Math.min(430,tin.offsetHeight+6)):210)-tb)/(TKOPF.kinn-TKOPF.top),iw=TKOPF.min?W:Math.min(W,Math.max(ihMax*9/16,Math.min(W,360))),ih=iw*16/9,go=$('#tGo'),frei=H-18-(go?go.offsetTop+go.offsetHeight:0);
+  const top=Math.round(tb+12-TKOPF.top*ih),kinn=Math.round(TKOPF.min?Math.max(top+TKOPF.min*ih,Math.min(top+TKOPF.kinn*ih+10,frei)):top+TKOPF.kinn*ih+10);
+  Object.assign(bg.style,{left:Math.round((W-iw)/2)+'px',right:'auto',width:Math.round(iw)+'px',top:top-(TKOPF.zeig?Math.round(Math.max(0,Math.min(.2*ih,top+TKOPF.zeig*ih-kinn))):0)+'px',marginTop:'0px'});
+  T.style.paddingTop=kinn+'px';T.classList.add('fit');T.style.setProperty('--thb',tb+'px');T.style.setProperty('--tin',tin.offsetTop+'px')}
+try{titleFit()}catch(e){}})()</script>
 <section id="intro" class="scr">
   <div class="kb"><div class="kw" aria-hidden="true"><i style="left:40.6%;top:63.2%;width:12%;--f:255,205,130;--a:0.36;animation-duration:5.3s;animation-delay:-0.0s"></i><i style="left:54.4%;top:56.6%;width:10%;--f:255,205,130;--a:0.34;animation-duration:7.0s;animation-delay:-2.3s"></i><i style="left:8.6%;top:69%;width:12%;--f:255,195,120;--a:0.36;animation-duration:8.7s;animation-delay:-4.6s"></i><i style="left:30.8%;top:41.6%;width:9.0%;--f:190,215,255;--a:0.9;animation-duration:10.4s;animation-delay:-6.9s" class="fu"></i><b></b></div></div>
   <button class="snd tsnd" id="iSnd" data-ton aria-label="Ton und Lautstärke"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="sndw" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1609,7 +1668,7 @@ html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwk
     <p class="l" data-t="Gestern Nachmittag ist Tommy Kessler, vierzehn, nicht von der Schule nach Hause gekommen."></p>
     <p class="l" data-t="Heute früh lag ein Brief im Kasten. Zehntausend Dollar."></p>
     <div class="big fade" id="big">Der Vater zahlt. Die Polizei wartet. Und das Telefon schweigt.</div>
-    <div class="client fade" id="cli"><img src="img/flora.webp" alt="Flora Kessler"><div><q>Er hat gesagt, Tommy ist in Sicherheit. Bitte. Finden Sie heraus, wer das ist, bevor das Telefon wieder klingelt.</q><small>Flora Kessler, Tommys Mutter</small></div></div>
+    <div class="client fade" id="cli"><img loading="lazy" src="img/flora.webp" alt="Flora Kessler"><div><q>Er hat gesagt, Tommy ist in Sicherheit. Bitte. Finden Sie heraus, wer das ist, bevor das Telefon wieder klingelt.</q><small>Flora Kessler, Tommys Mutter</small></div></div>
     <div class="fade" id="go" style="display:grid;gap:10px">
       <button class="btn" id="startBtn">Nach Kenwood</button>
     </div>
@@ -1622,7 +1681,7 @@ html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwk
     <div id="goOn"></div><div class="hb hb-arch"><h2>Das Archiv</h2>
     <div id="arch"></div></div>
     <div class="hb hb-fall"><h2>Fall 3</h2>
-    <button class="case" id="case1"><img src="img/cover.webp" alt="" style="object-position:40% 50%"><span class="badge">Neu</span>
+    <button class="case" id="case1"><img loading="lazy" src="img/cover.webp" alt="" style="object-position:40% 50%"><span class="badge">Neu</span>
       <div class="cap"><div class="meta">Fall 3 · Chicago 1924 · 1,5 bis 2,5 Stunden · ab 16 · allein oder in der Gruppe</div><h3>Das Lösegeld von Kenwood</h3><div class="meta" id="c1prog"></div><div class="bar"><i id="c1bar"></i></div></div></button>
     <button class="tlink" id="hRe" hidden>↺ Fall neu beginnen</button>
     <p class="cap2" style="margin:8px 2px 0">Keine Werbung, kein Konto. Du kannst jederzeit unterbrechen, dein Stand bleibt auf diesem Gerät.</p>
@@ -2643,7 +2702,7 @@ function runIntro(force){
   },200);
 }
 if(S.started){document.querySelectorAll('.cold .l').forEach(l=>l.textContent=l.dataset.t);['#big','#cli','#go'].forEach(s=>$(s).classList.add('in'));startUi()}
-if(!S.started&&S.snd)voxGet('prolog');
+{const f=()=>{if(!S.started){document.querySelectorAll('#cli img').forEach(i=>i.loading='eager');if(S.snd&&!(navigator.connection&&navigator.connection.saveData))voxGet('prolog')}};document.readyState==='complete'?f():addEventListener('load',()=>setTimeout(f,300))}
 function titleUi(){const w=S.weg&&!S.started;$('#tGrp').classList.toggle('neben',!!(S.weg||S.started)&&!S.solved);$('#tGo').textContent=S.solved?Lt('Akte ansehen'):S.started||w?Lt('Weiter ermitteln'):Lt('Allein ermitteln');$('#tSt').textContent=w?Lt('Dein Stand ist gespeichert. Du machst genau dort weiter.'):S.started||S.med.length?Lh`${rank()} · ${carPts()} Ansehen · ${S.med.length} von ${MED.length} Auszeichnungen`:Lt('Mit Ton am schönsten');$('#tRe').hidden=!S.started}
 titleUi();
 $('#tGo').onclick=()=>{audioOn();snd('open');einstieg()};
@@ -2943,7 +3002,7 @@ const TKOPF={top:.14,kinn:.8,min:.48,zeig:.8};let tfitRaf=0;
 function titleFit(){const T=$('#title'),bg=T&&T.querySelector('.tbg'),th=T&&T.querySelector('.thead'),tin=T&&T.querySelector('.tin');if(!bg||!th||!tin)return;
   if(matchMedia('(min-width:1000px)').matches){T.classList.remove('fit');T.style.paddingTop='';['left','right','top','width','marginTop'].forEach(k=>bg.style[k]='');return}
   const W=T.clientWidth,H=window.innerHeight||T.clientHeight;if(!W)return;const tb=th.offsetHeight;
-  const ihMax=(H-210-tb)/(TKOPF.kinn-TKOPF.top),iw=TKOPF.min?W:Math.min(W,Math.max(ihMax*9/16,Math.min(W,360))),ih=iw*16/9,go=$('#tGo'),frei=H-18-(go?go.offsetTop+go.offsetHeight:0);
+  const ihMax=(H-(W>=600?Math.max(210,Math.min(430,tin.offsetHeight+6)):210)-tb)/(TKOPF.kinn-TKOPF.top),iw=TKOPF.min?W:Math.min(W,Math.max(ihMax*9/16,Math.min(W,360))),ih=iw*16/9,go=$('#tGo'),frei=H-18-(go?go.offsetTop+go.offsetHeight:0);
   const top=Math.round(tb+12-TKOPF.top*ih),kinn=Math.round(TKOPF.min?Math.max(top+TKOPF.min*ih,Math.min(top+TKOPF.kinn*ih+10,frei)):top+TKOPF.kinn*ih+10);
   Object.assign(bg.style,{left:Math.round((W-iw)/2)+'px',right:'auto',width:Math.round(iw)+'px',top:top-(TKOPF.zeig?Math.round(Math.max(0,Math.min(.2*ih,top+TKOPF.zeig*ih-kinn))):0)+'px',marginTop:'0px'});
   T.style.paddingTop=kinn+'px';T.classList.add('fit');T.style.setProperty('--thb',tb+'px');T.style.setProperty('--tin',tin.offsetTop+'px')}
