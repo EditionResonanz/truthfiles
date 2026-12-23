@@ -8,7 +8,7 @@
 const me = document.currentScript || document.querySelector('script[data-play]');
 const d = me.dataset;
 const neu = /[?&]neu=1/.test(location.search);
-const lang = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
+const seite = (document.documentElement.lang || 'de').slice(0, 2), lang = /^(en|fr)$/.test(seite) ? seite : 'de';
 const F = [
   {f: 'fall1', k: 'kaltakte_fall1_v2', t: d.case, u: d.play},
   {f: 'fall2', k: 'truthfiles_fall2_v1', t: d.f2, u: '/fall2/?lang=' + lang},

@@ -28,6 +28,7 @@
       angebot: 'Willst du die Antworten hören? Mit dem Zusatz „Freies Verhör mit Live-Stimme“ ({preis}) spricht jede Figur mit ihrer eigenen Stimme zu dir.',
       melden: 'Antwort melden', gemeldet: 'Danke, gemeldet.'
     },
+    fr: {"karteT": "Encore une question de ton cru à {n}", "karteFall": "Pour faire connaissance, tu en as deux par personne. Dans l’affaire complète, tu interroges tout le monde *presque sans limite*.", "karteStimme": "Et avec l’option *Voix en direct*, tu entends leurs réponses, chaque personnage avec sa propre voix.", "voll": "Dans l’affaire complète, tu continues d’interroger tout le monde, presque sans limite. Les questions proposées restent disponibles dès maintenant.", "vollBlatt": "Dans l’affaire complète, tu poses tes propres questions presque sans limite.", "geduld": "{n} en a assez et ne répond plus à tes questions libres. Les questions proposées restent possibles.", "genug": "Tes questions libres sont épuisées pour aujourd’hui. Elles reviennent demain ; les questions proposées restent disponibles.", "deckel": "Tes questions libres sont épuisées dans cette affaire. Les questions proposées restent possibles.", "stimmeTag": "La voix en direct fait une pause pour aujourd’hui. Jusqu’à demain, les réponses arrivent par écrit.", "stimmeWeg": "La voix en direct est injoignable pour le moment. La réponse arrive par écrit.", "nochmalHoeren": "Écouter la réponse", "meldenNein": "Signalement non envoyé. Réessayer", "meldenVoll": "Trop de signalements pour aujourd’hui. Réessaie demain.", "weg": "Les questions libres sont indisponibles pour le moment. Utilise les questions proposées.", "tempo": "Trop de questions à la fois. Patiente un instant.", "netz": "Beaucoup de questions gratuites sont déjà venues de ce réseau aujourd’hui. Elles reviennent demain ; les questions proposées restent disponibles.", "spaeter": "{n} n’en parlera que plus tard dans l’affaire.", "stimmeAus": "À partir de maintenant, les personnages de cette affaire répondent par écrit.", "angebot": "Envie d’entendre les réponses ? Avec l’option « Interrogatoire libre avec voix en direct » ({preis}), chaque personnage te parle de sa propre voix.", "melden": "Signaler la réponse", "gemeldet": "Merci, c’est signalé."},
     en: {
       karteT: 'One more question of your own for {n}',
       karteFall: 'To get you started, you have two for each person. In the full case you can question everyone *almost without limit*.',
@@ -90,14 +91,14 @@
   // Kleiner Knopf „Antwort anhören“ unter einer gesprochenen Antwort. Spielt dieselbe Aufnahme noch einmal (kostet keine weitere Antwort).
   function hoerKnopf(el, a, lang) {
     if (!el || !el.parentNode || !a || !a.tfTon) return;
-    lang = lang === 'en' ? 'en' : 'de';
+    lang = lang === 'en' || lang === 'fr' ? lang : 'de';
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tfv-hoeren'; b.textContent = '▶ ' + tx(lang, 'nochmalHoeren');
     b.style.cssText = 'display:block;margin:2px auto 4px 0;background:none;border:0;color:inherit;opacity:.7;font:12px system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 4px';
     b.addEventListener('click', function () { var n = spiele(a.tfTon); if (n) n.tfMeld = function () { b.textContent = tx(lang, 'stimmeWeg'); b.disabled = true; }; });
     el.parentNode.insertBefore(b, el.nextSibling);
   }
   // Kaufblatt mit hervorgehobener Zeile „Live-Stimme“ (Häkchen nie vorausgewählt) (kauf.js); ohne kauf.js passiert nichts
-  function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer', text: tx(lang === 'en' ? 'en' : 'de', 'vollBlatt') }); } catch (e) {} }, 500); }
+  function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer', text: tx(lang, 'vollBlatt') }); } catch (e) {} }, 500); }
   // M31: jede Frage trägt eine Vorgangsnummer. Wiederholt das Spiel dieselbe Frage nach einer Störung,
   // geht dieselbe Nummer mit, damit der Server die schon bezahlte Antwort liefert statt neu zu zählen.
   var vorgaenge = {};
@@ -110,7 +111,7 @@
   }
   async function frage(o) {
     // o: {fall, figur, name, frage, lang, stand, verlauf:[{w,t}], ton:true|false}
-    var lang = o.lang === 'en' ? 'en' : 'de', p = await pass(o.fall), r, d;
+    var lang = o.lang === 'en' || o.lang === 'fr' ? o.lang : 'de', p = await pass(o.fall), r, d;
     if (p && p.stoerung) { p = await pass(o.fall, true); if (p && p.stoerung) return { fehler: tx(lang, 'weg'), sperre: 'stoerung', nochmal: true }; }
     var vg = vorgang(o);
     var body = { fall: o.fall, figur: o.figur, frage: o.frage, lang: lang, geraet: geraet(), stand: o.stand || {}, verlauf: (o.verlauf || []).slice(-12), ton: o.ton !== false, vid: vg.vid };
@@ -172,7 +173,7 @@
   // Kleiner Knopf „Antwort melden“ unter einer KI-Antwort (Vorgabe von Google Play für KI-Inhalte)
   function meldeKnopf(el, o) {
     if (!el || !el.parentNode) return;
-    var lang = o.lang === 'en' ? 'en' : 'de', b = document.createElement('button');
+    var lang = o.lang === 'en' || o.lang === 'fr' ? o.lang : 'de', b = document.createElement('button');
     b.type = 'button'; b.className = 'tfv-melden'; b.textContent = tx(lang, 'melden');
     b.style.cssText = 'display:block;margin:2px 0 8px auto;background:none;border:0;color:inherit;opacity:.55;font:12px system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 4px';
     b.addEventListener('click', function () {

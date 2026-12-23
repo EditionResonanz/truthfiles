@@ -15,6 +15,7 @@ const STORE = 'https://play.google.com/store/apps/details?id=app.truthfiles';
 const ZIEL = 'intent://review#Intent;scheme=truthfiles;package=app.truthfiles;S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
 const T = {
   de: {h: 'Truth Files bewerten', p: 'Mit einer ehrlichen Bewertung hilfst du anderen Krimifans, Truth Files im Play Store zu finden.', b: 'Bei Google Play bewerten', n: 'Nicht jetzt'},
+  fr: {"h": "Noter Truth Files", "p": "Une note sincère aide d’autres passionnés d’affaires criminelles à trouver Truth Files sur Google Play.", "b": "Noter sur Google Play", "n": "Pas maintenant"},
   en: {h: 'Rate Truth Files', p: 'An honest rating helps other true crime fans find Truth Files on Google Play.', b: 'Rate on Google Play', n: 'Not now'}
 };
 let mem = null, css = false;
@@ -41,7 +42,7 @@ function stil(){
 }
 function karte(lang, wo){
   stil();
-  const t = T[lang === 'en' ? 'en' : 'de'], el = document.createElement('section');
+  const t = T[lang === 'en' || lang === 'fr' ? lang : 'de'], el = document.createElement('section');
   el.className = 'tfbew'; el.setAttribute('aria-label', t.h);
   el.innerHTML = '<h3></h3><p></p><a></a><button type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
   const a = el.querySelector('a'), n = el.querySelector('button');
@@ -58,7 +59,7 @@ function karte(lang, wo){
   return el;
 }
 const darf = () => inApp() && !ruht();
-const ort = (lang, fall, wo) => (lang === 'en' ? 'en' : 'de') + ' · ' + fall + ' · ' + wo;
+const ort = (lang, fall, wo) => (lang === 'en' || lang === 'fr' ? lang : 'de') + ' · ' + fall + ' · ' + wo;
 window.tfBew = {
   ende(fall, lang){
     const ph = document.querySelector('#bewE');

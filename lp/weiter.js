@@ -8,7 +8,7 @@
   var me = document.currentScript || document.querySelector('script[data-weiter]');
   if (!me) return;
   var d = me.dataset, R = ['', 'I', 'II', 'III'];
-  var lang = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
+  var seite = (document.documentElement.lang || 'de').slice(0, 2), lang = /^(en|fr)$/.test(seite) ? seite : 'de';
   var F = [
     {f: 'fall1', k: 'kaltakte_fall1_v2', t: d.case, u: d.play},
     {f: 'fall2', k: 'truthfiles_fall2_v1', t: d.f2, u: '/fall2/?lang=' + lang},

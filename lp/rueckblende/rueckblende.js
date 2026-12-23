@@ -13,54 +13,69 @@ const FAELLE = {
   1: { ordner: 'fall1/', szenen: [
     { id: 'apotheke', T: 10.8,
       de: { s: [[0, 1.1, 0, 7.96]], z: [1.1, '8. Mai 1907'], w: [[3.5, 'Im hellblauen Kostüm kauft Lotte Krämer Cyankali.'], [7.05, 'Angeblich für die Photographie.']] },
+      fr: { s: [[0, 1.1, 0, 8.48]], z: [1.1, "8 mai 1907"], w: [[3.38, "En costume bleu clair, Lotte Krämer achète du cyanure."], [7.36, "Pour la photographie, prétend-elle."]] },
       en: { s: [[0, 1.1, 0, 8.98]], z: [1.1, '8 May 1907'], w: [[4.05, 'Dressed in pale blue, Lotte Krämer buys cyanide.'], [8.1, 'For photography, she says.']] } },
     { id: 'kakao', T: 10.2,
       de: { s: [[1, .8, 0, 7.33]], z: [.8, '13. Mai, am Abend'], w: [[3.12, 'Sie rührt Cyankali in Carls Kakao.'], [5.7, 'Er trinkt, ohne etwas zu ahnen.']] },
+      fr: { s: [[1, 0.8, 0, 7.03]], z: [.8, "13 mai, le soir"], w: [[2.85, "Elle verse du cyanure dans le cacao de Carl."], [5.67, "Il boit sans se douter de rien."]] },
       en: { s: [[1, .8, 0, 7.87]], z: [.8, '13 May, evening'], w: [[3.3, 'She stirs cyanide into Carl\'s cocoa.'], [6.22, 'He drinks, suspecting nothing.']] } },
     { id: 'schuss', T: 11.2,
       de: { s: [[2, .8, 0, 5.46], [2, 8.4, 5.46, 7.43]], z: [.8, '21:45 Uhr'], w: [[3.12, 'Als er sich nicht mehr rührt, schießt sie mit Hartigs Revolver.'], [8.55, 'Es soll wie Selbstmord aussehen.']] },
+      fr: { s: [[2, 0.8, 0, 5.7], [2, 8.4, 5.7, 8.0]], z: [.8, "21 h 45"], w: [[2.83, "Quand il ne bouge plus, elle tire avec le revolver de Hartig."], [8.51, "Tout doit faire croire à un suicide."]] },
       en: { s: [[2, 1.25, 0, 5.05], [2, 8.35, 5.05, 7.2]], z: [1.25, '9.45 p.m.'], w: [[2.85, 'When he no longer stirs, she fires Hartig\'s revolver.'], [8.55, 'It is meant to look like suicide.']] } },
     { id: 'gartentor', T: 11, licht: 1,
       de: { s: [[3, 2.4, 0, 7.99]], z: [2.45, '22:30 Uhr'], w: [[4.4, 'An der Gartentür wartet Paul Hartig.'], [6.95, '„Es ist vorbei.'], [8.15, 'Wirf den letzten Brief noch heute ein.“']] },
+      fr: { s: [[3, 2.4, 0, 7.83]], z: [2.45, "22 h 30"], w: [[3.94, "À la porte du jardin, Paul Hartig attend."], [7.08, "« C’est fini."], [8.08, "Poste la dernière lettre dès ce soir. »"]] },
       en: { s: [[3, 2.4, 0, 7.14]], z: [2.45, '10.30 p.m.'], w: [[3.9, 'Paul Hartig is waiting at the garden gate.'], [6.65, '“It\'s over.'], [7.6, 'Post the last letter tonight.”']] } },
     { id: 'friedhof', T: 9.8,
       de: { s: [[4, 1, 0, 6.46]], z: [1, '15. Mai, 20 Uhr'], w: [[3.6, 'Um ein Haar wäre Carl Wendler als Selbstmörder begraben worden.']] },
+      fr: { s: [[4, 1, 0, 5.36]], z: [1, "15 mai, 20 h"], w: [[2.87, "Carl Wendler a bien failli être enterré comme un suicidé."]] },
       en: { s: [[4, 1, 0, 7.33]], z: [1, '15 May, 8 p.m.'], w: [[3.98, 'Carl Wendler came within a hair\'s breadth of being buried as a suicide.']] } },
     { id: 'verhaftung', T: 9.2,
       de: { s: [[5, .9, 0, 4.84]], z: [.9, 'Dank Ihrer Ermittlung'], w: [[2.45, 'Lotte Krämer wird abgeführt.'], [4.25, 'Der Fall ist gelöst.']] },
+      fr: { s: [[5, 0.9, 0, 5.03]], z: [.9, "Grâce à votre enquête"], w: [[2.57, "Lotte Krämer est emmenée."], [4.33, "L’affaire est résolue."]] },
       en: { s: [[5, .9, 0, 5.6]], z: [.9, 'Thanks to your investigation'], w: [[2.68, 'Lotte Krämer is led away.'], [4.8, 'The case is solved.']] } }
   ] },
   2: { ordner: 'fall2/', szenen: [
     { id: 'party', T: 10.6,
       de: { s: [[0, .9, 0, 1.98], [0, 5.4, 1.98, 4.6]], z: [.45, '1. Februar 1910, kurz nach eins'], w: [[.9, 'Die letzten Gäste lachen noch.'], [5.4, 'Er hat den ganzen Abend kaum gesprochen.']] },
+      fr: { s: [[0, 0.9, 0, 2.31], [0, 5.4, 2.31, 5.28]], z: [.45, "1er février 1910, peu après une heure"], w: [[0.9, "Les derniers invités rient encore."], [5.44, "De toute la soirée, il n’a presque pas parlé."]] },
       en: { s: [[0, .9, 0, 2.33], [0, 5.4, 2.33, 4.58]], z: [.45, '1 February 1910, just after one'], w: [[.9, 'The last guests are still laughing.'], [5.4, 'He has hardly spoken all evening.']] } },
     { id: 'keller', T: 9.8,
       de: { s: [[1, .9, 0, 1.39], [1, 5.6, 1.39, 4.52]], z: [.45, '2. Februar 1910'], w: [[.9, 'Zwei Nächte später.'], [5.6, 'Der Kalk war für den Garten, hat er dem Händler gesagt.']] },
+      fr: { s: [[1, 0.9, 0, 1.7], [1, 5.6, 1.7, 4.82]], z: [.45, "2 février 1910"], w: [[0.9, "Deux nuits plus tard."], [5.64, "La chaux était pour le jardin, a-t-il dit au marchand."]] },
       en: { s: [[1, .9, 0, 1.16], [1, 5.6, 1.16, 3.99]], z: [.45, '2 February 1910'], w: [[.9, 'Two nights later.'], [5.6, 'The lime was for the garden, he told the merchant.']] } },
     { id: 'flucht', T: 10.6,
       de: { s: [[2, .9, 0, 2.18], [2, 4.8, 2.18, 4.94]], z: [.9, 'Antwerpen, 20. Juli 1910'], w: [[4.8, 'Ein Kaufmann und sein Sohn gehen an Bord.']] },
+      fr: { s: [[2, 0.9, 0, 2.12], [2, 4.8, 2.12, 4.75]], z: [.9, "Anvers, 20 juillet 1910"], w: [[4.86, "Un négociant et son fils montent à bord."]] },
       en: { s: [[2, .9, 0, 1.95], [2, 4.8, 1.95, 4.24]], z: [.9, 'Antwerp, 20 July 1910'], w: [[4.8, 'A merchant and his son go aboard.']] } },
     { id: 'verhaftung', T: 10.8,
       de: { s: [[3, .9, 0, 2.92], [3, 5.2, 2.92, 5.29]], z: [.9, 'Sankt-Lorenz-Strom, 31. Juli 1910'], w: [[5.2, 'Der Lotse ist kein Lotse.']] },
+      fr: { s: [[3, 0.9, 0, 2.37], [3, 5.2, 2.37, 4.51]], z: [.9, "Le Saint-Laurent, 31 juillet 1910"], w: [[5.32, "Le pilote n’est pas un pilote."]] },
       en: { s: [[3, .9, 0, 2.45], [3, 5.2, 2.45, 4.59]], z: [.9, 'The St Lawrence, 31 July 1910'], w: [[5.2, 'The pilot is no pilot.']] } }
   ] },
   3: { ordner: 'fall3/', szenen: [
     { id: 'plan', T: 15.2,
       de: { s: [[0, .9, 0, 2.1], [0, 3.3, 2.46, 5.7], [0, 7.3, 6.14, 8.92], [0, 11.4, 9.32, 11.37]], z: [.9, 'November 1923'], w: [[3.3, 'Zwei Freunde, eine Schreibmaschine, ein Stadtplan.'], [7.3, 'Einer sagt: Man müsste es einmal wirklich tun.'], [11.4, 'Der andere spannt schon ein Blatt ein.']] },
+      fr: { s: [[0, 0.9, 0, 2.33], [0, 3.3, 2.33, 6.53], [0, 7.55, 6.53, 10.61], [0, 11.68, 10.61, 13.33]], z: [.9, "Novembre 1923"], w: [[3.33, "Deux amis, une machine à écrire, un plan de la ville."], [7.62, "L’un dit : Il faudrait le faire pour de vrai, une fois."], [11.77, "L’autre glisse déjà une feuille dans la machine."]] },
       en: { s: [[0, .9, 0, 1.78], [0, 3.3, 2.34, 5.04], [0, 7.3, 5.56, 9.2], [0, 11.4, 9.72, 12.35]], z: [.9, 'November 1923'], w: [[3.3, 'Two friends, a typewriter, a city map.'], [7.3, 'One says: someone ought to really do it, just once.'], [11.4, 'The other is already feeding in a sheet of paper.']] } },
     { id: 'hotel', T: 12.8,
       de: { s: [[1, .8, 0, 2.92], [1, 4.2, 3.34, 5.26], [1, 7, 5.72, 9.72]], z: [.45, 'Donnerstag, 22. Mai 1924'], w: [[.8, 'Hotel Wabash, kurz nach zwei.'], [4.2, 'Ein Page ruft nach Mr. Haskell.'], [7, 'In der Zelle hinter ihm hält einer den Hörer, und der andere lacht.']] },
+      fr: { s: [[1, 0.8, 0, 3.58], [1, 4.73, 3.58, 5.94], [1, 7.44, 5.94, 10.28]], z: [.45, "Jeudi 22 mai 1924"], w: [[0.8, "Hôtel Wabash, peu après deux heures."], [4.79, "Un groom appelle Mr Haskell."], [7.44, "Dans la cabine derrière lui, l’un tient l’écouteur, et l’autre rit."]] },
       en: { s: [[1, .8, 0, 2.84], [1, 4.2, 3.34, 5.34], [1, 7, 5.82, 9.98]], z: [.45, 'Thursday, 22 May 1924'], w: [[.8, 'Hotel Wabash, just after two.'], [4.2, 'A bellboy is paging Mr. Haskell.'], [7, 'In the booth behind him one of them holds the receiver, and the other one laughs.']] } },
     { id: 'lagune', T: 10.2,
       de: { s: [[2, .8, 0, 2.06], [2, 4.1, 2.46, 4.12], [2, 7, 4.54, 6.07]], z: [.45, 'Nacht zum 23. Mai 1924'], w: [[.8, 'Jackson Park.'], [4.1, 'Etwas Schweres fällt ins Wasser.'], [7, 'Die Ringe vergehen schnell.']] },
+      fr: { s: [[2, 0.8, 0, 3.43], [2, 4.58, 3.43, 5.78], [2, 7.28, 5.78, 7.59]], z: [.45, "Nuit du 22 au 23 mai 1924"], w: [[0.8, "Jackson Park."], [4.63, "Quelque chose de lourd tombe à l’eau."], [7.4, "Les ronds s’effacent vite."]] },
       en: { s: [[2, .8, 0, 1.86], [2, 4.1, 2.3, 4.28], [2, 7, 4.72, 6.36]], z: [.45, 'Night of 22 May 1924'], w: [[.8, 'Jackson Park.'], [4.1, 'Something heavy drops into the water.'], [7, 'The ripples fade fast.']] } },
     { id: 'gestaendnis', T: 11.4,
       de: { s: [[3, .9, 0, 1.88], [3, 3.3, 2.26, 4.38], [3, 6.4, 4.78, 7.14]], z: [.45, 'Samstag, 24. Mai 1924'], w: [[.9, 'Kurz nach Mitternacht.'], [3.3, 'Zwei Zimmer, zwei Geständnisse.'], [6.4, 'Jeder sagt: Der andere war es.']] },
+      fr: { s: [[3, 0.9, 0, 2.12], [3, 3.37, 2.12, 4.12], [3, 6.4, 4.12, 6.34]], z: [.45, "Samedi 24 mai 1924"], w: [[0.9, "Peu après minuit."], [3.43, "Deux pièces, deux aveux."], [6.5, "Chacun dit : C’était l’autre."]] },
       en: { s: [[3, .9, 0, 1.84], [3, 3.3, 2.28, 4.26], [3, 6.4, 4.68, 6.79]], z: [.45, 'Saturday, 24 May 1924'], w: [[.9, 'Just after midnight.'], [3.3, 'Two rooms, two confessions.'], [6.4, 'Each one says: it was the other.']] } }
   ] }
 };
 const TEXTE = {
   de: { film: 'Rückblende', weg: 'Überspringen', wink: 'Tippen: nächste Szene', lade: 'Die Rückblende lädt …', szene: 'Szene' },
+  fr: { film: 'Retour en arrière', weg: 'Passer', wink: 'Toucher : scène suivante', lade: 'Chargement du retour en arrière …', szene: 'Scène' },
   en: { film: 'Flashback', weg: 'Skip', wink: 'Tap: next scene', lade: 'Loading the flashback …', szene: 'Scene' }
 };
 const LEISE = .23, STIMME = 1.06, BLENDE = .42, GEDULD = 9000;          // Klangbett beim Sprechen, Stimme, Blende in Sekunden, Wartezeit beim Laden
@@ -77,13 +92,14 @@ function gibt(fall) {
   return !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"');
 }
 const pfad = (f, d) => HIER + FAELLE[f].ordner + d + V;
+const SP = l => l === 'en' || l === 'fr' ? l : 'de';
 const bett = s => 'bett_' + s.id + '.mp3', rede = (lang, k) => lang + k + '.mp3';
 const hole = (fall, d) => { const u = pfad(fall, d); return lager[u] || (lager[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(() => { delete lager[u]; return null; })); };
 const film = () => { const v = document.createElement('video'); v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.disablePictureInPicture = true; return v; };
 let vorab = null;
 function vor(fall, lang) {
   if (!gibt(fall) || vorab) return; const s = FAELLE[fall].szenen[0], v = film(), q = pfad(fall, `${s.id}_${formJetzt()}.mp4`);
-  v.dataset.q = q; v.src = q; v.load(); vorab = { fall, v }; hole(fall, bett(s)); s[lang === 'en' ? 'en' : 'de'].s.forEach(t => hole(fall, rede(lang === 'en' ? 'en' : 'de', t[0])));
+  v.dataset.q = q; v.src = q; v.load(); vorab = { fall, v }; hole(fall, bett(s)); s[SP(lang)].s.forEach(t => hole(fall, rede(SP(lang), t[0])));
 }
 
 /* ---------- Regen und Laterne am Gartentor ---------- */
@@ -155,7 +171,7 @@ function spiele(fall, opt) {
 }
 function zeige(fall, opt) {
   if (!gibt(fall)) return Promise.resolve({ r: 'fehler', i: 0 });
-  const SZ = FAELLE[fall].szenen, N = SZ.length, lang = opt.lang === 'en' ? 'en' : 'de', X = TEXTE[lang], ton = Object.assign({ v: 1, a: 1 }, opt.ton), stumm = !(ton.v > .001 || ton.a > .001);
+  const SZ = FAELLE[fall].szenen, N = SZ.length, lang = SP(opt.lang), X = TEXTE[lang], ton = Object.assign({ v: 1, a: 1 }, opt.ton), stumm = !(ton.v > .001 || ton.a > .001);
   const wirt = document.createElement('div'), W = wirt.attachShadow({ mode: 'open' }); wirt.id = 'tfFilm'; wirt.tabIndex = -1; wirt.setAttribute('role', 'dialog'); wirt.setAttribute('aria-modal', 'true'); wirt.setAttribute('aria-label', X.film);
   W.innerHTML = `<style>${CSS}</style><div class="buehne"><canvas></canvas><div class="unten"></div><div class="nacht zu"></div></div>
 <ol class="leiste">${SZ.map((s, i) => `<li><button data-i="${i}" aria-label="${X.szene} ${i + 1}: ${s[lang].z[1]}"><i><b></b></i></button></li>`).join('')}</ol><p class="lade">${X.lade}</p>

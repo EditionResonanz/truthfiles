@@ -49,10 +49,11 @@ GROUP_URL = '/g/'
 GRUPPE = (1, 2, 3)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
-HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}}
+HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}, 'fr': {'fr': 'Affaire française'}}
+ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bremen · 1828': 'Brême · 1828'}}   # Ortsnamen, die in einer Sprache anders heißen
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
-    return [(c, n, o) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
+    return [(c, n, ORT.get(l, {}).get(o, o)) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
 # Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
 PLAKAT = {2: 'lp/f2/garderobe-london-1910-hoch', 3: 'lp/f3/telefon-chicago-1924-hoch'}   # Hochformat für die Fallkarten der Startseite
 MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/')}
@@ -82,7 +83,7 @@ PAKET = '9.99'
 OG = {1: 'lp/og.jpg', **{n: F[n]['og'] for n in F}}
 def angebot(name, preis, url): return {'@type': 'Offer', 'name': name, 'price': preis, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': url}
 SPIELTYP = {'@type': ['VideoGame', 'WebApplication'], 'gamePlatform': ['Web browser', 'Android'], 'applicationCategory': 'GameApplication',
-            'operatingSystem': 'Android, iOS, Windows, macOS', 'inLanguage': ['de', 'en'], 'typicalAgeRange': '16-',
+            'operatingSystem': 'Android, iOS, Windows, macOS', 'inLanguage': LANGS, 'typicalAgeRange': '16-',
             'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 16}, 'installUrl': PLAY_URL}
 
 def org(): return {'@type': 'Organization', '@id': f'{BASE}/#org', 'name': 'Truth Files', 'url': f'{BASE}/',
@@ -161,6 +162,11 @@ def fuss(l):
     return (f'<p class="fusslinks"><a class="gplay" href="{PLAY_URL}" rel="noopener">{e(t["gplay"])}</a>'
             + (f' <a href="{FACEBOOK[l]}" rel="noopener">{e(t["facebook"])}</a>' if l in FACEBOOK else '') + '</p>')
 
+def verkauf(l):
+    """Link auf die Kaufbedingungen, wo es eine eigene Seite dafür gibt."""
+    t = T[l]
+    return f' · <a href="{e(t["sales_url"])}">{e(t["sales"])}</a>' if t.get('sales_url') else ''
+
 def common(l, url_of, rel):
     t = T[l]
     return {
@@ -169,7 +175,7 @@ def common(l, url_of, rel):
         'LANGS': langs_nav(l, 'langs', rel), 'LANGS_FOOT': langs_nav(l, 'langs foot', rel),
         'OGALT': '\n'.join(f'<meta property="og:locale:alternate" content="{T[x]["og_locale"]}">' for x in LANGS if x != l),
         'LANGNOTE': f'<p class="langnote">{e(t["case_lang_note"])}</p>' if t['case_lang_note'] else '',
-        'FUSS_LINKS': fuss(l),
+        'FUSS_LINKS': fuss(l), 'VERKAUF': verkauf(l),
         'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
     }
 
@@ -206,7 +212,7 @@ def szene(l, n, R):
         b = {'HERO_PRELOAD': f'<link rel="preload" href="{R}lp/hero.webp" as="image" fetchpriority="high">', 'SCENE_CLS': '',
              'HERO_DARK': f'<img class="dark" src="{R}lp/hero.webp" alt="" aria-hidden="true">',
              'HERO_LIT': f'<img class="lit" id="lit" src="{R}lp/hero.webp" alt="{e(t["hero_alt"])}">',
-             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=3">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=5"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
+             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=3">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=6"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
         return b, {'nur': 0}   # Derselbe Raum ist gleich der Tatort im Spiel: Hier findet die Lampe nur den Toten, keine Spuren (lp/site.js)
     f = F[n]; q, h = f'{R}{f["bild"]}.webp', f'{R}{f["bild"]}-hoch.webp'
     pic = lambda attr: f'<picture><source media="{HOCH}" srcset="{h}" width="1000" height="1333"><img {attr} src="{q}" width="2240" height="1260"'
@@ -294,7 +300,7 @@ def app(l):
          'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
          'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
          'COUNT0': e(t['count'].replace('{n}', '0')),
-         'AKTEN': akten(l, R),
+         'AKTEN': akten(l, R), 'VERKAUF': verkauf(l),
          'I18N': json.dumps({**{k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off', 'auftritt', 'fenster')}, 'nur': 0}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 
@@ -364,7 +370,7 @@ nf = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truth Files – 404</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0908;color:#eee4d2;font:18px Georgia,serif;text-align:center}}h1{{font-size:44px;margin:0 0 6px}}p{{color:#a99b86}}a{{color:#c9a25c;margin:0 10px}}</style></head>
-<body><div><h1>404</h1><p>Diese Akte gibt es nicht. · This file does not exist.</p><p>{''.join(f'<a href="/{l}/">{e(T[l]["name"])}</a>' for l in LANGS)}</p></div></body></html>
+<body><div><h1>404</h1><p>Diese Akte gibt es nicht. · This file does not exist. · Ce dossier n’existe pas.</p><p>{''.join(f'<a href="/{l}/">{e(T[l]["name"])}</a>' for l in LANGS)}</p></div></body></html>
 '''
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 

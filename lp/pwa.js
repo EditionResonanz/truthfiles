@@ -41,6 +41,18 @@ const TEXT = {
     },
     fuss: 'On the website, payment runs through Stripe: credit and debit card, Apple Pay, Google Pay. PayPal is only available in the app from the Google Play Store. A purchase counts on the route you bought it on.',
   },
+  fr: {
+    h: 'Truth Files en application', lead: 'Les mêmes affaires, la même progression sur cet appareil. Choisis la méthode qui convient au tien.', dein: 'Ton appareil', jetzt: 'Installer maintenant', zu: 'Fermer', bald: 'Bientôt disponible', zumStore: 'Ouvrir dans le Play Store',
+    inapp: 'Ce navigateur ne peut pas installer d’applications. Ouvre truthfiles.app dans Chrome (Android, ordinateur) ou Safari (iPhone, iPad).',
+    wege: {
+      play: ['Android : avec Google Play', 'Cherche « Truth Files » dans le Play Store et installe l’application.', 'Paiement par Google Play : tous les moyens de paiement de ton compte Google, par exemple PayPal, carte ou crédit Google Play.'],
+      android: ['Android : directement depuis Chrome', 'Dans Chrome, touche ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».', 'Paiement comme sur le site : carte, Google Pay ou Apple Pay.'],
+      desktop: ['Ordinateur : Chrome ou Edge', 'Clique sur l’icône d’installation à droite de la barre d’adresse, ou choisis « Installer Truth Files » dans le menu ⋮.', 'Paiement comme sur le site : carte, Google Pay ou Apple Pay.'],
+      mac: ['Mac : Safari ou Chrome', 'Dans Safari : menu « Fichier », puis « Ajouter au Dock ». Dans Chrome : l’icône d’installation à droite de la barre d’adresse.', 'Paiement comme sur le site : carte, Apple Pay ou Google Pay.'],
+      ios: ['iPhone et iPad : avec Safari', 'Ouvre truthfiles.app dans Safari, touche « Partager » en bas (le carré avec une flèche), puis « Sur l’écran d’accueil ». Truth Files n’est pas encore dans l’App Store.', 'Paiement par Apple Pay ou par carte.'],
+    },
+    fuss: 'Sur le site, le paiement passe par Stripe : carte de crédit ou de débit, Apple Pay, Google Pay. PayPal n’est proposé que dans l’application du Google Play Store. Un achat est valable là où tu l’as effectué.',
+  },
 };
 let ev = null;
 const show = on => btns.forEach(b => { b.hidden = !on; });
@@ -82,7 +94,7 @@ const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', 
 function blatt(){
   stil();
   const alt = document.querySelector('.tfi'); if (alt) alt.remove();
-  const L = TEXT[(document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'de'];
+  const L = TEXT[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || TEXT.de;
   const k = kind();
   // Der Weg für dieses Gerät zuerst; auf Android zusätzlich Google Play, auf dem Mac statt „Rechner“ der Mac-Text.
   const alle = ['play', 'android', mac ? 'mac' : 'desktop', 'ios'];

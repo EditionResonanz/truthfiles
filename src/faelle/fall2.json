@@ -66,7 +66,7 @@
       {"img": "ev_akte", "alt": "Ein verschnürtes Aktenbündel unter einer Schreibtischlampe", "no": "III", "h": "Anklage erheben", "p": "Du sagst, was geschah, wer es war und warum. Nach dem Urteil liest du, wie der echte Fall ausging."}
     ],
     "voice_h": "Mrs. Dobbs sagt nichts. Und dann doch.",
-    "voice_p": "Alle Figuren haben eigene Stimmen, auf Deutsch und auf Englisch. Hier spricht die Zugehfrau über die Dame des Hauses.",
+    "voice_p": "Alle Figuren haben eigene Stimmen, auf Deutsch, Englisch und Französisch. Hier spricht die Zugehfrau über die Dame des Hauses.",
     "voice_tag": "Hörprobe aus Akt I",
     "audio": "lp/audio/f2_de_dobbs.mp3",
     "audio_len": "0:07",
@@ -75,7 +75,7 @@
     "case_p": "Eine Frau, die jeder kannte, verschwindet, und monatelang wundert sich niemand. Bis Sonntag früh kannst du das ändern.",
     "play_free": "Akt I gratis spielen",
     "case_fine": "Den Rest schaltest du einmalig für 4,99 € frei. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
-    "fakten": [["Ort und Zeit", "London, Juli 1910"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch und Englisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
+    "fakten": [["Ort und Zeit", "London, Juli 1910"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
     "fragen_h": "Fragen zu diesem Krimispiel.",
     "fragen": [
       {"q": "Ist „Die Sängerin von Islington“ wirklich passiert?", "a": "Der Kern ist ein gelöster Kriminalfall aus dem London des Jahres 1910. Namen, Straßen und einige Nebenfiguren sind verändert. Welcher Fall dahintersteckt, erfährst du erst nach deiner Anklage."},
@@ -139,7 +139,7 @@
       {"img": "ev_akte", "alt": "A bundle of files tied with ribbon under a desk lamp", "no": "III", "h": "Make your accusation", "p": "You say what happened, who did it and why. After the verdict you read how the real case ended."}
     ],
     "voice_h": "Mrs Dobbs says nothing. And then she does.",
-    "voice_p": "Every character has a voice of their own, in English and in German. Here the charwoman talks about the lady of the house.",
+    "voice_p": "Every character has a voice of their own, in English, German and French. Here the charwoman talks about the lady of the house.",
     "voice_tag": "Voice sample from Act I",
     "audio": "lp/audio/f2_en_dobbs.mp3",
     "audio_len": "0:07",
@@ -148,7 +148,7 @@
     "case_p": "A woman everybody knew disappears, and for months nobody wonders why. You have until Sunday morning to change that.",
     "play_free": "Play Act I free",
     "case_fine": "Unlock the rest once for €4.99. No account, no ads, no subscription. Best with sound on.",
-    "fakten": [["Place and time", "London, July 1910"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English and German, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+    "fakten": [["Place and time", "London, July 1910"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
     "fragen_h": "Questions about this murder mystery.",
     "fragen": [
       {"q": "Is “The Singer of Islington” a true story?", "a": "At its core is a solved criminal case from London in 1910. Names, streets and some minor characters have been changed. Which case it is, you only learn after you have made your accusation."},
@@ -156,6 +156,90 @@
       {"q": "Can we play this murder mystery as a couple or a group?", "a": "Yes, both. For two, one screen is enough: one of you reads aloud, the other listens for contradictions. As a group you investigate with 2 to 6 devices, around the kitchen table or on a video call, and each one holds different folders of the case file. Up to twelve people can play. Act I is free for groups too. After that, it is enough if one person has unlocked the case.", "link": ["/g/?f=fall2&lang=en", "Start a group for Case 2"]},
       {"q": "What if I get stuck?", "a": "In every act a guiding question tells you what matters right now. If you get stuck, there is help in three steps, from a gentle nudge to a clear answer. The clock only runs when you do something. Think for as long as you like."},
       {"q": "How much does the case cost?", "a": "The first act is free. You unlock the rest once for €4.99, or all three cases together for €9.99. There is no subscription and there are no ads."}
+    ]
+  },
+  "fr": {
+    "case_slug": "la-chanteuse-d-islington",
+    "case_h": "La Chanteuse d’Islington",
+    "h1": "La Chanteuse d’Islington : jeu d’enquête d’après une histoire vraie, Londres 1910",
+    "case_title": "La Chanteuse d’Islington – Jeu d’enquête, Londres 1910 | Truth Files",
+    "case_description": "Londres, 1910 : une chanteuse de music-hall a disparu depuis cinq mois. Jeu d’enquête policière d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.",
+    "og_title": "Truth Files – La Chanteuse d’Islington",
+    "og_description": "Le rideau est tombé, tout est prêt dans la loge, seule la chanteuse manque. Une histoire vraie, Londres 1910. Découvriras-tu ce qui s’est passé ?",
+    "search": "Page de présentation de la deuxième affaire de Truth Files, un jeu d’enquête policière d’après de vraies affaires historiques. Une chanteuse disparaît dans le Londres de 1910. Une lampe à la main, on explore sa loge ; suivent les personnages, les lieux, le déroulement du jeu, un extrait audio et les questions sur l’affaire.",
+    "ort": "Londres",
+    "scene_label": "La loge de Stella",
+    "hero_alt": "Une loge de théâtre à Londres vers 1910. Une lettre scellée est glissée dans le cadre du miroir éclairé ; devant, un chapeau à plumes, un poudrier et de longs gants ; une robe de scène rouge pend sur la chaise.",
+    "based": "D’après une histoire vraie · Londres, 1910",
+    "lines": [
+      "Un music-hall de Londres, été 1910.",
+      "Le rideau est tombé, la salle est vide.",
+      "Dans sa loge, tout est encore prêt."
+    ],
+    "big": "Il ne manque que Stella Marlowe.",
+    "task": "Prends la lampe. Fais le tour de la loge.",
+    "task_touch": "Fais glisser ton doigt sur l’image. Regarde autour de toi.",
+    "task2": "Cherche encore. Quelque chose ne colle pas.",
+    "clues": [
+      {"t": "Sur le miroir", "s": "Une enveloppe cachetée. Personne ne l’a ouverte."},
+      {"t": "Le poudrier", "s": "Ouvert, comme si elle n’était sortie qu’un instant."},
+      {"t": "Les gants", "s": "Retirés, puis oubliés là. Longs, faits pour les grandes entrées en scène."},
+      {"t": "Le chapeau", "s": "Des plumes noires. Au deuxième rang, plus personne n’y voyait rien."}
+    ],
+    "verdict_h": "Pour Scotland Yard, il n’y a pas d’affaire.",
+    "verdict_q": "Une femme adulte, artiste de scène, américaine par-dessus le marché. Ces gens-là s’en vont quand ça leur chante. Le mari est médecin, il a une réputation, il porte le deuil comme il faut. Où voyez-vous une affaire ?",
+    "verdict_who": "Superintendant Briggs, Scotland Yard",
+    "mother_audio": "lp/audio/f2_fr_briggs.mp3",
+    "accept": "Enquêter quand même",
+    "true_kicker": "Affaire criminelle réelle · Londres, 1910",
+    "true_h": "Disparue depuis cinq mois,<br>et personne ne la cherche.",
+    "true_p": "Stella Marlowe chante dans les music-halls de Londres, avec une grande voix et des chapeaux plus grands encore. À l’hiver 1910, elle disparaît du jour au lendemain. Son mari, un médecin respecté, reçoit les condoléances. La police a refermé le dossier. Seule une amie refuse d’en rester là. L’histoire qui se cache derrière s’est vraiment produite. Les noms et les rues ont été changés pour que personne ne puisse en chercher le dénouement.",
+    "board_h": "Tous ont connu Stella.<br><em>Chacun la sienne.</em>",
+    "people": [
+      {"id": "stella", "n": "Stella Marlowe", "r": "la disparue, 35 ans", "b": "Chanteuse venue de New York. Son rire s’entendait jusque dans la rue."},
+      {"id": "maud", "n": "Maud Harcourt", "r": "artiste de music-hall, 46 ans", "b": "L’amie de Stella. C’est elle qui a signalé la disparition, et elle ne se laisse pas éconduire."},
+      {"id": "prewitt", "n": "Dr Alden Prewitt", "r": "médecin et mari, 48 ans", "b": "Voix douce, manières parfaites. Il porte le deuil depuis le printemps."},
+      {"id": "nora", "n": "Nora Hale", "r": "sténodactylo, 27 ans", "b": "Elle tape depuis des années le courrier du docteur. Elle pèse chacun de ses mots."},
+      {"id": "dobbs", "n": "Agnes Dobbs", "r": "femme de ménage, 58 ans", "b": "Elle connaît la maison dans ses moindres recoins. Et elle sait quand il vaut mieux se taire."},
+      {"id": "briggs", "n": "Arthur Briggs", "r": "Scotland Yard, 55 ans", "b": "Il a plus important à faire. À l’en croire."}
+    ],
+    "orte_h": "Une maison, une scène, un bureau.",
+    "orte": [
+      {"img": "salon", "t": "La maison d’Islington", "p": "Un piano, des dizaines de cadres, de lourds rideaux. C’est ici qu’on a dîné et chanté, le dernier soir de Stella.", "alt": "Un salon d’Islington vers 1910, avec un piano, un fauteuil et de nombreux cadres"},
+      {"img": "varietee", "t": "Le music-hall", "p": "Des cordages, des projecteurs, une salle pleine de fumée. En coulisses, on connaît une autre Stella qu’à la maison.", "alt": "Vue des coulisses d’un music-hall sur la scène et la salle comble"},
+      {"img": "yard", "t": "Scotland Yard", "p": "Un bureau près de la fenêtre, une lampe, ton dossier. C’est d’ici que tu prépares chacun de tes pas.", "alt": "Un bureau de Scotland Yard avec vue sur la Tamise"}
+    ],
+    "how_h": "Jusqu’à dimanche matin. Ensuite, c’est fini.",
+    "steps": [
+      {"img": "ev_hut", "alt": "Un chapeau à plumes noires et un boa sur un fauteuil rouge", "no": "I", "h": "Lire les indices", "p": "35 indices, du chapeau à plumes au télégramme. Deux d’entre eux, bien reliés, font basculer toute une histoire."},
+      {"img": "ev_foto", "alt": "Une photographie dans un cadre en argent, à côté d’une rose rouge", "no": "II", "h": "Interroger les témoins", "p": "Dix personnes et 15 mensonges. Tu poses tes questions, tu étales les preuves et tu retiens qui se dérobe."},
+      {"img": "ev_akte", "alt": "Une liasse de dossiers ficelée sous une lampe de bureau", "no": "III", "h": "Désigner le coupable", "p": "Tu dis ce qui s’est passé, qui l’a fait et pourquoi. Après le verdict, tu lis comment la véritable affaire s’est terminée."}
+    ],
+    "voice_h": "Mrs Dobbs ne dit rien. Et puis si.",
+    "voice_p": "Chaque personnage a sa propre voix, en français, en allemand et en anglais. Ici, la femme de ménage parle de la maîtresse de maison.",
+    "voice_tag": "Extrait de l’acte I",
+    "audio": "lp/audio/f2_fr_dobbs.mp3",
+    "audio_len": "0:07",
+    "file_tab": "Dossier 2",
+    "case_meta": "Londres, 1910 · 1 h 30 à 2 h 30 · 1 à 12 personnes · dès 16 ans",
+    "case_p": "Une femme que tout le monde connaissait disparaît, et pendant des mois, personne ne s’en étonne. Tu as jusqu’à dimanche matin pour changer cela.",
+    "play_free": "Jouer l’acte I gratuitement",
+    "case_fine": "Tu débloques la suite pour 4,99 €, en un seul paiement. Sans compte, sans publicité, sans abonnement. Encore mieux avec le son.",
+    "fakten": [
+      ["Lieu et date", "Londres, juillet 1910"],
+      ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"],
+      ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"],
+      ["Âge", "dès 16 ans"],
+      ["Langues", "français, allemand et anglais, doublage intégral"],
+      ["Appareils", "téléphone, tablette, ordinateur"]
+    ],
+    "fragen_h": "Questions sur ce jeu d’enquête.",
+    "fragen": [
+      {"q": "« La Chanteuse d’Islington » est-elle une histoire vraie ?", "a": "Le cœur du jeu est une affaire criminelle élucidée, survenue à Londres en 1910. Les noms, les rues et quelques personnages secondaires ont été changés. Tu ne sauras de quelle affaire il s’agit qu’après avoir porté ton accusation."},
+      {"q": "Faut-il avoir joué à l’affaire 1 avant ?", "a": "Non, chaque affaire est indépendante. Seules les archives, entre deux dossiers, racontent une petite histoire qui avance à chaque affaire résolue."},
+      {"q": "Peut-on jouer à cette affaire à deux ou en groupe ?", "a": "Oui, les deux. À deux, un seul écran suffit : l’un lit à voix haute, l’autre guette les contradictions. En groupe, vous enquêtez avec 2 à 6 appareils, autour d’une table ou en visio, et chacun détient d’autres pièces du dossier. Jusqu’à douze personnes peuvent participer. En groupe aussi, l’acte I est gratuit. Ensuite, il suffit qu’une seule personne ait débloqué l’affaire.", "link": ["/g/?f=fall2&lang=fr", "Créer un groupe pour l’affaire 2"]},
+      {"q": "Et si je suis dans une impasse ?", "a": "À chaque acte, une question directrice te rappelle ce que tu cherches. Si tu bloques, une aide en trois niveaux va du petit coup de pouce à la réponse claire. L’horloge n’avance que lorsque tu agis. Tu peux réfléchir aussi longtemps que tu veux."},
+      {"q": "Combien coûte cette affaire ?", "a": "Le premier acte est gratuit. Tu débloques la suite pour 4,99 € en un seul paiement ; les trois affaires ensemble coûtent 9,99 €. Il n’y a ni abonnement ni publicité."}
     ]
   }
 }

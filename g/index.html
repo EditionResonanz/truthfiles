@@ -66,7 +66,7 @@ input.code{font:700 30px "Special Elite",monospace;letter-spacing:10px;text-tran
 .zettel .x{position:absolute;top:4px;right:8px;background:none;border:0;color:#6d5545;width:auto;padding:4px;font-size:16px}
 .banner{border-radius:12px;padding:12px 14px;margin:12px 0;background:#3a1a1c;border:1px solid var(--red)}
 .banner b{font-family:"Playfair Display",serif;font-size:18px}
-.toast{position:fixed;z-index:40;left:50%;top:70px;transform:translateX(-50%);background:var(--paper);color:#2a1d14;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:20;max-width:90vw;transition:opacity .3s}
+.toast{position:fixed;z-index:40;left:50%;top:70px;transform:translateX(-50%);background:var(--paper);color:#2a1d14;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:20;width:max-content;max-width:min(90vw,520px);transition:opacity .3s}
 .netz{position:fixed;left:0;right:0;top:0;background:#7a2a20;color:#fff;text-align:center;font-size:13px;padding:6px;z-index:30}
 .schnell{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .schnell button{font-size:13px;padding:10px 6px;background:#1d121b;border:1px solid var(--line)}
@@ -85,7 +85,7 @@ body.breit main{max-width:1080px}
 body.breit .kopf .in{max-width:1080px}
 body.breit .tabs{display:none}
 body.breit main{padding-bottom:40px}
-.lang{position:absolute;top:14px;right:16px;width:auto;padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line)}
+.lang{position:absolute;top:14px;right:16px;display:flex;gap:6px}.lang button{width:auto;padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line)}
 .blatt{position:fixed;inset:0;z-index:15;background:rgba(10,6,10,.86);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .blatt .in{max-width:640px;min-height:100%;margin:0 auto;background:var(--bg2);padding:16px 16px 28px;position:relative}
 body.breit .blatt .in{min-height:0;margin:40px auto;border-radius:16px;border:1px solid var(--line)}
@@ -135,6 +135,8 @@ details.frueher{margin:10px 0}details.frueher summary{cursor:pointer;color:var(-
 .zeichen{font:700 19px/1.7 "Special Elite",monospace;letter-spacing:2px;background:var(--paper);color:#2a1d14;border-radius:6px;padding:12px 14px;margin:10px 0}
 .teile{list-style:none;display:grid;gap:6px;margin:10px 0}.teile li{background:#1d121b;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px}
 .rzv{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0;background:#1d121b}.rzv b{font-weight:600;font-size:15px;color:var(--mute)}.rzv svg{display:block;width:100%;max-width:200px;height:auto}
+.brl{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:8px 4px;margin:10px 0}.brl span{display:flex;flex-direction:column;align-items:center;gap:2px}.brl svg{width:22px;height:32px}.brl b{font-size:14px;color:var(--mute)}
+.tnz{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#1d121b}.tnk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.tnk button{width:auto;margin:0;min-height:44px}.tns{display:block;width:100%;height:auto;margin-top:4px}.tns path{stroke:#5b4a55;stroke-width:1}.tns rect{fill:transparent}.tns g{cursor:pointer}.tns g:focus-visible rect{stroke:#e6b34a;stroke-width:2}.tnp{fill:#efe3d3}.tns g.an rect{fill:rgba(230,179,74,.2)}.tns g.an .tnp{fill:#e6b34a}.tnp.kl{fill:#ff6b57}
 .rzsvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.rzsvg button{background:#1d121b;border:1px solid var(--line);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.rzsvg svg{display:block;width:100%;height:auto}.rzsvg span{font-family:"Special Elite",monospace;font-size:16px;color:#e6b34a}
 .rzopt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0 10px}.rzopt button{background:#1d121b;border:1px solid var(--line);min-height:48px;font-size:15px;font-weight:500;padding:8px 10px}.rzopt button.an{border-color:#e6b34a;background:rgba(230,179,74,.18)}.rzopt button.weg{opacity:.5}
 .worte{display:grid;gap:8px;margin:6px 0 14px}.worte button{background:#160d15;border:1px solid var(--line);font-size:15px;font-weight:500;padding:11px 12px;text-align:left}.worte button.an{border-color:#e6b34a;background:rgba(230,179,74,.18)}
@@ -176,7 +178,7 @@ details.frueher{margin:10px 0}details.frueher summary{cursor:pointer;color:var(-
 <script>
 (() => {
 'use strict';
-/* ---------- Texte DE / EN ---------- */
+/* ---------- Texte DE / EN / FR ---------- */
 const T = {
 de: {
   titel:'Gemeinsam ermitteln', unter:'Ein Fall. Mehrere Geräte: Handy, Tablet, Laptop oder PC. Jeder kennt einen Teil, nur gemeinsam findet ihr die Wahrheit.',
@@ -228,13 +230,71 @@ en: {
   log:{beigetreten:'joined',nachzuegler:'joined later',verlassen:'left the room',start:'started the investigation',weiter:'advanced the clock',besprechung:'Briefing begins',angeheftet:'pinned something',schnell:'',abstimmung:'started a vote',abgestimmt:'Vote decided',uebernommen:'took over files',zurueck:'is back',weg:'lost the connection',leitung:'is now the host',mappe_bekommen:'received a file',zeit_um:'Time is up',akt:'New act'},
   fehler:{rolle_belegt:'Someone already has this role.',zu_wenige:'You need at least 2 devices.',nur_leitung:'Only the host can do that.',haengt_schon:'Already on the board.',tafel_voll:'The board is full.',zu_frueh:'Possible after 3 minutes.',ist_online:'Is back online.',voll:'The room is full.',geschlossen:'Joining is no longer possible.',name:'Please enter a name.',nicht_gekauft:'The checkout has no unlock on record for this device. Tap “Restore purchases” on the purchase sheet.',kasse_weg:'The unlock could not be confirmed just now. Please tap again in a moment.',frei_zu_oft:'Too many attempts. Please let another device unlock the case.',nicht_frei:'For Act II the group needs the case unlocked.'},
 }};
+// Französisch kommt mit Fall 4. Fälle ohne französische Fassung zeigt die Seite dann auf Englisch.
+T.fr = {
+  titel:'Enquêter ensemble', unter:'Une affaire. Plusieurs appareils : téléphone, tablette, ordinateur portable ou fixe. Chacun connaît une partie, et c’est seulement ensemble que vous trouverez la vérité.',
+  neu:'Créer un nouveau groupe', oder:'ou rejoindre avec un code', beitreten:'Rejoindre', codeFalsch:'Cette salle n’existe pas.',
+  wer:'Qui mène l’enquête ?', name:'Ton nom', komm:'Commissaire (M.)', kommin:'Commissaire (Mme)', weiter:'Continuer',
+  warte:'Salle d’attente', ladeEin:'Invite les autres : montre le code, fais scanner le QR code ou envoie le lien.', teilen:'Partager le lien', kopiert:'Lien copié',
+  dabei:'Dans la salle', rolleW:'Choisis ton rôle', zufall:'Rôle au hasard', start:'Commencer l’enquête', ab2:'À partir de 2 personnes', wartAuf:'En attente du lancement par', verlassen:'Quitter la salle',
+  gast:'dirige', du:'toi', frei:'libre', voll:'La salle est pleine (6 appareils). Astuce : jouez à deux sur un appareil.', zu:'Le groupe est déjà trop avancé. On ne peut le rejoindre que jusqu’à la fin de l’acte I.',
+  tabM:'Mes dossiers', tabT:'Tableau', tabG:'Groupe', akt:'Acte',
+  runde:'Tour d’enquête', schritte:n=>n===1?'1 action restante':n+' actions restantes', fertig:'J’ai fini ce tour', nichtFertig:'Finalement, pas encore',
+  fertigS:'a fini', wartAndere:'En attente des autres…',
+  bespr:'Réunion', besprT:'Tout le monde au tableau. Racontez ce que vous avez trouvé et épinglez-le.', besprEnde:'Clore la réunion, avancer l’heure', besprWer:'La personne qui dirige ou celle qui joue le commissaire clôt la réunion.',
+  anklage:'Le temps est écoulé',
+  heften:'Épingler au tableau', heftenP:'Qu’as-tu trouvé ?', leer:'Le tableau est encore vide. Ce que vous y épinglez est visible par tous.',
+  von:'par', jetzt:'à l’instant', vor:m=>'il y a '+m+' min',
+  schnellT:'Message rapide à tous', sch:{tafel:'Venez au tableau !',fund:'J’ai trouvé quelque chose !',warte:'Attendez un instant',frage:'J’ai une question',ja:'D’accord',nein:'Je suis contre'},
+  abst:'Vote', abstStart:'Lancer un vote', leitfrage:'Suicide ou meurtre ?', eigene:'Votre propre question…',
+  abgegeben:(a,b)=>a+' sur '+b+' ont voté', auszaehlen:'Compter maintenant', ergebnis:'Résultat', gleich:'Égalité',
+  weg:'en pause', uebern:'Reprendre le dossier', vertr:'remplacement par', zurueckg:'Rendre', deineVertr:'Remplacement de',
+  verbindung:'Connexion perdue, reconnexion…', protokoll:'Ce qui vient de se passer', sprache:'Français',
+  nichtDa:'Cette salle n’existe plus.', platz:'Cette place appartient à un autre appareil.',
+  akte:'Dossier', mappenVon:'Dossiers de',
+  wieviele:'Pour 2 à 6 appareils : téléphone, tablette, ordinateur portable ou fixe. À partir de 7 personnes, jouez à deux par appareil.', druck:'Dossiers à imprimer (PDF)', druckH:'Pour la soirée jeux : un dossier par rôle et des feuilles de preuves scellées. On peut aussi s’en passer.', solo:'Plutôt enquêter en solo',
+  abschn:['Mardi matin','Mardi midi','Mardi après-midi','Mardi soir','Mardi, dans la nuit','Mercredi matin','Mercredi midi','Mercredi après-midi','Mercredi soir','Mercredi, dernière heure'],
+  nachspiel:'Prolongations', nachspielT:'Le temps est écoulé. Vous pouvez continuer l’enquête, mais vous n’aurez plus que trois étoiles au maximum.',
+  schrittInfo:'Interroger, présenter une preuve, fouiller et examiner coûtent chacun une action. Épingler et relier sont gratuits.',
+  verhoere:'Interrogatoires', tatort:'Lieux', indizien:'Indices de ce dossier', nachrichten:'Nouvelles', leerMappe:'Il n’y a rien à faire ici pour le moment. Donne tes actions ou aide au tableau.',
+  offeneFr:n=>n===1?'1 question':n+' questions', keineFr:'plus de questions', vertretungFuer:'en remplacement',
+  vorlegen:'Présenter une preuve', vorlegenT:'Que présentes-tu ?', vorlegenH:'Tu peux présenter tout ce qui se trouve dans tes dossiers ou au tableau.',
+  pend:n=>n+' n’a encore rien affirmé à ce sujet que tu puisses réfuter. Pose d’abord la question.',
+  neuMappe:'Nouveau dans ton dossier', neuErk:'Nouvelle déduction', quelle:'Source', gefundenVon:'Trouvé par',
+  anTafel:'Épingler au tableau', haengt:'Déjà au tableau', verkn:'Relier à un autre indice', verknT:'Avec quoi va cet indice ?', verknH:'Deux indices qui prouvent quelque chose ensemble donnent une déduction pour tout le monde.',
+  passtNicht:'Ces deux indices ne vont pas ensemble.', keinSchritt:'Plus aucune action', nurRunde:'Seulement au prochain tour d’enquête',
+  erkenntnisse:'Déductions', beweise:'Preuves', notizen:'Notes', tafelH:'Touche un indice pour le lire ou le relier.',
+  geben:'Donner une action', gegeben:'Action donnée',
+  leitBereit:'Vous pouvez maintenant répondre à la question directrice.', leitStart:'Soumettre la question directrice au vote', leitNein:'Regardez encore une fois les indices.',
+  optA:'Suicide', optB:'Meurtre', leit3:'Vous pouvez porter l’accusation.',
+  notizValetti:'Les aveux de Hartig le confirment : Enrico Valetti est inventé.', notizRosa:'Pour la nuit du crime, elle est hors de cause. Pourquoi Carl la connaissait, cela reste à éclaircir.', anklStart:'Porter l’accusation', kaufT:'Le premier acte est bouclé', kaufX:'Vous pouvez répondre à la première grande question. À partir d’ici, le groupe doit débloquer l’affaire. Un seul déblocage suffit pour toute la table, y compris pour les dossiers à imprimer.', kaufDruckT:'Les dossiers à imprimer', kaufDruckX:'Les dossiers imprimés contiennent toute l’affaire. Ils sont compris dans le déblocage de l’affaire.', kaufLaedt:'Le déblocage est en cours de chargement. Réessaie dans un instant.', druckLaedt:'Les dossiers arrivent…', druckFehler:'Impossible de charger les dossiers pour le moment. Réessaie.', gratis:'L’acte I est gratuit. À partir de l’acte II, une personne du groupe doit débloquer l’affaire.', suizidStart:'Classer l’affaire comme suicide', suizidFrage:'Voulez-vous vraiment voter pour classer l’affaire comme suicide ?', anklAb3:'On ne peut accuser quelqu’un qu’à partir de l’acte III.', anklZurueck:'Retour à la réunion', unbekannt:'Encore inconnu', spurFehlt:'Piste manquante', abAkt:n=>'Acte '+['','I','II','III'][n], anklFrage:'Porter vraiment l’accusation maintenant ? Ensuite, l’enquête est close.',
+  tabA:'Accusation', tabS:'Dernier interrogatoire', tabE:'Résultat',
+  anklT:'L’accusation', anklH:'Chacun remplit d’abord l’accusation de son côté. Personne ne voit les choix des autres tant que tous n’ont pas validé.',
+  niemand:'personne.', keinHelfer:'personne', abgeben:'Valider en secret', aendern:'Modifier mon choix', abgegebenN:(a,b)=>a+' sur '+b+' ont validé',
+  aufdecken:'Révéler maintenant', aufgedeckt:'Révélé', gruppeSagt:'L’accusation du groupe', mehrheit:'La majorité décide. En cas d’égalité, c’est le choix de la personne qui joue le commissaire qui compte.',
+  einreichen:'Déposer l’accusation', neuWaehlen:'Choisir à nouveau en secret', einreichenWer:'La personne qui dirige ou celle qui joue le commissaire dépose l’accusation.',
+  satz:(w,h,y,g)=>`Accusation : ${w}. ${h}. ${y}. ${g}.`, satzKein:'Aucune accusation.',
+  showOrt:'Tribunal de Silberberg · Bureau du procureur', treffer:'Touché', fehlv:'Erreurs', widerlegen:'Quelle preuve le réfute ?', vorschlagen:'Proposer une preuve', vorschlag:'propose', nehmen:'Présenter cette preuve', selbst:'Choisir une preuve toi-même', keinBeweis:'Nous n’avons aucune preuve contre cela', showWer:'Tout le monde propose, la personne qui dirige ou celle qui joue le commissaire présente.',
+  ergebnisT:'Le résultat', zeitungK:'Gazette de Silberberg · Mai 1907', stat:(e)=>`Indices ${e.gefunden} sur ${e.von} · Déductions ${e.ded} sur ${e.dedVon} · Mensonges démasqués ${e.lies} sur ${e.liesVon}`, eureAnkl:'Votre acte d’accusation', neuGruppe:'Créer un nouveau groupe', nachspielS:'Trois étoiles au maximum à cause des prolongations.',
+  welcherFall:'Sur quelle affaire enquêtez-vous ?', rundeN:(a,b)=>'Tour '+a+' sur '+b, frueher:'Nouvelles précédentes', entscheiden:'Décision', entschLeitung:'C’est la personne qui dirige qui décide.', wahlOffen:'Une décision est encore en attente.', nurProtokoll:'procès-verbal', neuOrt:'Nouveau lieu',
+  mehrheit2:n=>'La majorité décide. En cas d’égalité, c’est le choix du dossier « '+n+' » qui compte.', einreichenWer2:n=>'La personne qui dirige ou le dossier « '+n+' » dépose l’accusation.', showWer2:n=>'Tout le monde propose, la personne qui dirige ou le dossier « '+n+' » présente.', besprWer2:n=>'La personne qui dirige ou le dossier « '+n+' » clôt la réunion.', anklAbN:n=>'On ne peut accuser quelqu’un qu’à partir de l’acte '+['','I','II','III'][n]+'.',
+  mitlesen:'Lire le texte', gewaehlt:'Choisi', raetselH:'Un essai raté ne coûte pas d’action.', loesen:'Vérifier la réponse', morseHoer:'Écouter le morse', nahDran:'Tu y es presque', inDenSaal:'Continuer', gwS:'Il était prévenu : quatre étoiles au maximum.',
+  fehler2:{ raetsel_falsch:'Ce n’est pas encore ça.', raetsel_fehlt:'Il faut d’abord résoudre l’énigme de cette pièce.', nicht_da:'Cette personne n’est plus joignable.', vergleich_fehlt:'Il te manque encore une pièce à comparer.' },
+  tonAn:'Activer le son', tonAus:'Couper le son', lade:'Le dossier arrive…', schliessen:'Fermer', weiterlesen:'Continuer',
+  ereignisJa:'1 action', leit3Log:'La question directrice de l’acte III a trouvé sa réponse',
+  leitfrageT:'Question directrice', jaNein:'Oui, Non', optionenP:'Réponses possibles (séparées par des virgules)', nurEN:'en anglais', toeneAn:'Écouter', toene:'Note',
+  log:{beigetreten:'a rejoint le groupe',nachzuegler:'a rejoint plus tard',verlassen:'a quitté la salle',start:'a lancé l’enquête',weiter:'a avancé l’heure',besprechung:'La réunion commence',angeheftet:'a épinglé quelque chose',schnell:'',abstimmung:'a lancé un vote',abgestimmt:'Vote terminé',uebernommen:'a repris un dossier',zurueck:'est de retour',weg:'a perdu la connexion',leitung:'dirige désormais',mappe_bekommen:'a reçu un dossier',
+    anklage_ab:'Retour à la réunion', nachricht:'Une nouvelle est arrivée', raetsel:'a résolu une énigme', wahl:'a pris une décision', luege:'a démasqué un mensonge', erkenntnis:'a établi une déduction', leit_bereit:'Vous pouvez répondre à la question directrice', akt:'Un nouvel acte commence', leit3:'La question directrice de l’acte III a trouvé sa réponse', anklage:'L’accusation se prépare', aufgedeckt:'Les accusations sont révélées', eingereicht:'a déposé l’accusation', ende:'L’affaire est jugée', gegeben:'a donné une action', bahnhof:'fait surveiller la gare', aschekasten:'a regardé dans le bac à cendres', zeit_um:'Le temps est écoulé, les prolongations commencent'},
+  fehler:{rolle_belegt:'Quelqu’un a déjà ce rôle.',zu_wenige:'Il vous faut au moins 2 appareils.',nur_leitung:'Seule la personne qui dirige peut faire cela.',haengt_schon:'C’est déjà au tableau.',tafel_voll:'Le tableau est plein.',zu_frueh:'Possible seulement après 3 minutes.',ist_online:'Est de nouveau en ligne.',voll:'La salle est pleine.',geschlossen:'On ne peut plus rejoindre ce groupe.',name:'Entre un nom.',nicht_gekauft:'Aucun achat n’est enregistré pour cet appareil. Touche « Restaurer les achats » dans la fenêtre d’achat.',kasse_weg:'Le déblocage n’a pas pu être confirmé. Réessaie dans un instant.',frei_zu_oft:'Trop d’essais. Laisse un autre appareil débloquer l’affaire.',nicht_frei:'Pour l’acte II, le groupe doit débloquer l’affaire.',
+    nicht_deine_mappe:'Cela n’est pas dans ton dossier.', keine_schritte:'Tu n’as plus d’action.', keine_runde:'Aucun tour d’enquête n’est en cours.', schon_gefragt:'C’est déjà fait.', noch_nicht:'Il est encore trop tôt pour cela.', passt_nicht:'Ces deux indices ne vont pas ensemble.', schon_erkannt:'Vous avez déjà cette déduction.', vergleich_fehlt:'Il te manque une pièce à comparer.', keine_besprechung:'Possible seulement pendant la réunion.', eingabe:'Ce n’est pas possible pour le moment.', leer:'Entre quelque chose.', nicht_deins:'Tu ne peux pas retirer cela.'},
+};
 const ROLLEN = {
-  kommissar:{de:['Kommissar','Kommissarin','Leitet die Ermittlung, reicht die Anklage ein und entscheidet bei Gleichstand.'],en:['Inspector','Inspector','Leads the investigation, files the charge and breaks ties.']},
-  arzt:{de:['Gerichtsarzt','Gerichtsärztin','Untersucht Spuren und Todesursachen.'],en:['Police surgeon','Police surgeon','Examines traces and causes of death.']},
-  reporter:{de:['Reporter','Reporterin','Hört Gerüchte, kennt die Stadt und bekommt Nachrichten aus der Redaktion.'],en:['Reporter','Reporter','Hears rumours, knows the town and gets news from the editor.']},
-  detektiv:{de:['Privatdetektiv','Privatdetektivin','Beschattet Personen und folgt Spuren, die andere übersehen.'],en:['Private detective','Private detective','Shadows people and follows leads others miss.']},
-  familie:{de:['Vertrauter der Familie','Vertraute der Familie','Kommt an private Papiere und an die Menschen hinter verschlossenen Türen.'],en:['Family confidant','Family confidante','Gets at private papers and the people behind closed doors.']},
-  schrift:{de:['Schriftsachverständiger','Schriftsachverständige','Liest Handschriften, Papier und Stempel. Darf alles untersuchen, was an der Tafel hängt.'],en:['Handwriting expert','Handwriting expert','Reads handwriting, paper and stamps. May examine anything on the board.']},
+  kommissar:{de:['Kommissar','Kommissarin','Leitet die Ermittlung, reicht die Anklage ein und entscheidet bei Gleichstand.'],en:['Inspector','Inspector','Leads the investigation, files the charge and breaks ties.'],fr:['Commissaire','Commissaire','Dirige l’enquête, dépose l’accusation et tranche en cas d’égalité.']},
+  arzt:{de:['Gerichtsarzt','Gerichtsärztin','Untersucht Spuren und Todesursachen.'],en:['Police surgeon','Police surgeon','Examines traces and causes of death.'],fr:['Médecin légiste','Médecin légiste','Examine les traces et les causes du décès.']},
+  reporter:{de:['Reporter','Reporterin','Hört Gerüchte, kennt die Stadt und bekommt Nachrichten aus der Redaktion.'],en:['Reporter','Reporter','Hears rumours, knows the town and gets news from the editor.'],fr:['Reporter','Reporter','Entend les rumeurs, connaît la ville et reçoit des nouvelles de la rédaction.']},
+  detektiv:{de:['Privatdetektiv','Privatdetektivin','Beschattet Personen und folgt Spuren, die andere übersehen.'],en:['Private detective','Private detective','Shadows people and follows leads others miss.'],fr:['Détective privé','Détective privée','Prend des personnes en filature et suit les pistes que les autres négligent.']},
+  familie:{de:['Vertrauter der Familie','Vertraute der Familie','Kommt an private Papiere und an die Menschen hinter verschlossenen Türen.'],en:['Family confidant','Family confidante','Gets at private papers and the people behind closed doors.'],fr:['Proche de la famille','Proche de la famille','A accès aux papiers privés et aux gens derrière les portes closes.']},
+  schrift:{de:['Schriftsachverständiger','Schriftsachverständige','Liest Handschriften, Papier und Stempel. Darf alles untersuchen, was an der Tafel hängt.'],en:['Handwriting expert','Handwriting expert','Reads handwriting, paper and stamps. May examine anything on the board.'],fr:['Expert en écriture','Experte en écriture','Lit les écritures, le papier et les cachets. Peut examiner tout ce qui est épinglé au tableau.']},
 };
 const ROLLEN_REIHE = ['kommissar','arzt','reporter','detektiv','familie','schrift'];
 
@@ -243,7 +303,7 @@ const ROLLEN_REIHE = ['kommissar','arzt','reporter','detektiv','familie','schrif
 const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const SS = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } } };
 const qL = new URLSearchParams(location.search).get('lang');
-if (qL === 'de' || qL === 'en') { try { LS.set('tf_sprache', qL); } catch {} }
+if (T[qL]) { try { LS.set('tf_sprache', qL); } catch {} }
 // Fälle für die Gruppe: Die Liste kommt vom Server (GET /faelle); bis dahin gilt dieser eingebaute Eintrag.
 let FAELLE = [{ fall:'fall1', titel:{ de:'Der Bräutigam von Silberberg', en:'The Bridegroom of Silberberg' }, ort:{ de:'Sachsen, 1907', en:'Saxony, 1907' }, solo:'https://truthfiles.app/spiel.html', sprachen:['de','en'],
   druck:null }];   // die Druckakten nennt erst die Liste vom Server
@@ -255,9 +315,19 @@ let wahlFall = (() => {
   const g = LS.get('tf_gfall') || ''; return /^fall\d{1,2}$/.test(g) ? g : 'fall1';
 })();
 const aktFall = () => (S && S.fall) || wahlFall;
-let L = LS.get('tf_sprache') || ((navigator.language||'de').toLowerCase().startsWith('de') ? 'de' : 'en');
-let t = T[L];
+// Gewünschte Sprache und Sprache der Seite: Auf der Startseite gilt der Wunsch, sobald ihn ein Fall kennt, im Raum die Sprachen des Falls (sonst Englisch).
+const SPRN = { de:'Deutsch', en:'English', fr:'Français' };
+let wunsch = LS.get('tf_sprache'); if (!T[wunsch]) { const n = (navigator.language||'de').slice(0, 2).toLowerCase(); wunsch = T[n] ? n : 'en'; }
+const spracheFuer = l => l.includes(wunsch) ? wunsch : 'en';
+const sprachen = () => { const f = fallInfo((S && S.fall) || raumFall); return f ? f.sprachen || ['de','en'] : [...new Set(FAELLE.flatMap(x => x.sprachen || ['de','en']))]; };
+let raumFall = null;   // Fall des Raums, dem man gerade beitritt
+let L = wunsch === 'de' ? 'de' : 'en', t = T[L];   // Französisch erst, wenn die Fallliste da ist
+function sprachePruefen() { const n = spracheFuer(sprachen()); if (n === L) return false; L = n; t = T[L]; document.documentElement.lang = L; document.title = 'Truth Files – ' + t.titel; return true; }
+const andere = () => sprachen().filter(l => l !== L);
+const sprachKnoepfe = (id, k) => andere().map((l, n) => `<button class="${k}"${n ? '' : ` id="${id}"`} data-sprache="${l}">${SPRN[l]}</button>`).join(' ');
 const app = document.getElementById('app');
+document.addEventListener('keydown', e => { const g = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('g[role="button"]'); if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sprache]'); if (b) umschalten(b.dataset.sprache); });
 let geheftet = false;
 let code = null, pid = null, geheim = null, ws = null, S = null, tab = 'mappen', versuch = 0, zuletzt = 0, neuTafel = false, sahTafel = 0, abstimmungZu = false;
 const plaetze = (() => { try { const p = JSON.parse(LS.get('tf_plaetze') || '{}'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {}; } catch { return {}; } })();
@@ -321,9 +391,10 @@ function toast(txt) {
 
 /* ---------- Startseite ---------- */
 function startseite(fehler) {
+  if (!S) { raumFall = null; sprachePruefen(); }
   zeigeSpiel(false);
   app.innerHTML = `
-    <button class="lang" id="lang">${t.sprache}</button>
+    <div class="lang" id="langw">${sprachKnoepfe('lang', '')}</div>
     <div style="height:30px"></div>
     <div class="brand">Truth Files</div>
     <h1>${t.titel}</h1>
@@ -339,7 +410,6 @@ function startseite(fehler) {
     ${recht()}
     ${fehler ? `<p class="banner" style="margin-top:16px">${esc(fehler)}</p>` : ''}`;
   zeichneFaelle(); ladeFaelle();
-  document.getElementById('lang').onclick = umschalten;
   document.getElementById('neu').onclick = async e => {
     e.target.disabled = true;
     try {
@@ -366,23 +436,22 @@ function startseite(fehler) {
 function zeichneFaelle() {
   const el = document.getElementById('faelle'), w = document.getElementById('fallweg'); if (!el || !w) return;
   if (faelleDa && !fallInfo(wahlFall)) wahlFall = FAELLE[0].fall;   // erst mit der Liste vom Server entscheiden, sonst ginge die Vorauswahl verloren
-  el.innerHTML = FAELLE.length < 2 ? '' : `<p class="tw" style="margin:0 0 8px">${t.welcherFall}</p><div class="faelle" role="radiogroup" aria-label="${esc(t.welcherFall)}">` + FAELLE.map(f => `<button type="button" role="radio" aria-checked="${f.fall === wahlFall}" class="${f.fall === wahlFall ? 'an' : ''}" data-fall="${f.fall}"><b>${esc(f.titel[L] || f.titel.en)}</b><span>${esc(f.ort[L] || f.ort.en)}</span></button>`).join('') + '</div>';
+  el.innerHTML = FAELLE.length < 2 ? '' : `<p class="tw" style="margin:0 0 8px">${t.welcherFall}</p><div class="faelle" role="radiogroup" aria-label="${esc(t.welcherFall)}">` + FAELLE.map(f => `<button type="button" role="radio" aria-checked="${f.fall === wahlFall}" class="${f.fall === wahlFall ? 'an' : ''}" data-fall="${f.fall}"><b>${esc(f.titel[L] || f.titel.en)}</b><span>${esc(f.ort[L] || f.ort.en)}${(f.sprachen || ['de','en']).includes(L) ? '' : ' · ' + t.nurEN}</span></button>`).join('') + '</div>';
   el.querySelectorAll('[data-fall]').forEach(b => b.onclick = () => { wahlFall = b.dataset.fall; LS.set('tf_gfall', wahlFall); zeichneFaelle(); });
   const I = fallInfo(wahlFall);
-  w.innerHTML = druckKnopf('margin:8px 0 18px') + (I && I.solo ? `<p style="text-align:center"><a href="${esc(I.solo)}${L === 'en' ? '?lang=en' : ''}" style="color:var(--mute)">${t.solo}</a></p>` : '');
+  w.innerHTML = druckKnopf('margin:8px 0 18px') + (I && I.solo ? `<p style="text-align:center"><a href="${esc(I.solo)}${L === 'de' ? '' : '?lang=' + ((I.sprachen || []).includes(L) ? L : 'en')}" style="color:var(--mute)">${t.solo}</a></p>` : '');
 }
 let faelleDa = false;
 async function ladeFaelle() {
   if (faelleDa) return;
-  try { const r = await fetch(API + '/faelle'); const l = await r.json(); if (Array.isArray(l) && l.length && l.every(f => f.fall && f.titel && f.ort)) { FAELLE = l; faelleDa = true; zeichneFaelle(); const k = document.getElementById('fallname'); if (k && k.dataset.f) k.textContent = fallTitel(k.dataset.f); if (S && S.phase === 'warteraum') zeichnen(); } } catch {}
+  try { const r = await fetch(API + '/faelle'); const l = await r.json(); if (Array.isArray(l) && l.length && l.every(f => f.fall && f.titel && f.ort)) { FAELLE = l; faelleDa = true; if (sprachePruefen()) { if (!S && !code) return startseite(); const nm = document.getElementById('nm'); if (!S && nm) return profil(code); if (S) { senden({ t:'profil', sprache:L }); return zeichnen(); } } else if (!S && !code && document.getElementById('langw')) document.getElementById('langw').innerHTML = sprachKnoepfe('lang', ''); zeichneFaelle(); const k = document.getElementById('fallname'); if (k && k.dataset.f) k.textContent = fallTitel(k.dataset.f); if (S && S.phase === 'warteraum') zeichnen(); } } catch {}
 }
 const fallTitel = k => { const f = fallInfo(k); return f ? (f.titel[L] || f.titel.en) : ''; };
 const druckAkten = () => { const f = fallInfo(aktFall()), d = f && f.druck; return (d && (d[L] || d.en)) || null; };
 const druckKnopf = rand => druckAkten() ? `<a class="btn ghost" style="border:1px solid var(--line);background:transparent" href="#" role="button" data-druck>${t.druck}</a><p class="mut" style="text-align:center;${rand};font-size:13px">${t.druckH}</p>` : '';
 
-function umschalten() {
-  L = L === 'de' ? 'en' : 'de'; t = T[L]; LS.set('tf_sprache', L);
-  document.documentElement.lang = L; document.title = 'Truth Files – ' + t.titel;
+function umschalten(neu) {
+  wunsch = T[neu] ? neu : andere()[0] || 'en'; LS.set('tf_sprache', wunsch); sprachePruefen();
   if (S) { senden({ t:'profil', sprache:L }); zeichnen(); } else if (code) profil(code); else startseite();
 }
 
@@ -395,12 +464,15 @@ async function profil(c) {
   if (!info) return startseite(t.codeFalsch);
   if (!info.offen) return startseite(t.zu);
   if (info.anzahl >= info.max) return startseite(t.voll);
+  raumFall = info.fall || null; sprachePruefen();
   zeigeSpiel(false);
   // Wer im Einzelspiel schon Name und Anrede eingetragen hat, muss es hier nicht noch einmal tun
   let pr = {}; try { pr = JSON.parse(LS.get('tf_profile') || '{}') || {}; } catch {}
   let anrede = LS.get('tf_anrede') || (pr.pg === 'w' ? 'w' : 'm');
+  // Neu gezeichnet, während schon jemand tippt (Sprachwechsel): Eingaben behalten
+  const vor = document.getElementById('nm'), getippt = vor ? { n: vor.value, a: document.getElementById('aw').classList.contains('an') ? 'w' : 'm', f: document.activeElement === vor } : null;
   app.innerHTML = `
-    <button class="lang" id="lang">${t.sprache}</button>
+    <div class="lang" id="langw">${sprachKnoepfe('lang', '')}</div>
     <div style="height:30px"></div>
     <div class="brand">Truth Files · ${esc(code)}</div>
     <p class="tw" id="fallname" data-f="${esc(info.fall || '')}" style="margin-bottom:6px">${esc(fallTitel(info.fall))}</p>
@@ -411,9 +483,10 @@ async function profil(c) {
     <div class="wahl"><button id="am">${t.komm}</button><button id="aw">${t.kommin}</button></div>
     <div style="height:18px"></div>
     <button class="pri" id="los">${t.weiter}</button>`;
-  document.getElementById('lang').onclick = umschalten; ladeFaelle();
+  ladeFaelle();
   const setA = a => { anrede = a; document.getElementById('am').classList.toggle('an', a === 'm'); document.getElementById('aw').classList.toggle('an', a === 'w'); };
-  setA(anrede);
+  setA(getippt ? getippt.a : anrede);
+  if (getippt) { const nm = document.getElementById('nm'); nm.value = getippt.n; if (getippt.f) { nm.focus(); nm.setSelectionRange(nm.value.length, nm.value.length); } }
   document.getElementById('am').onclick = () => setA('m');
   document.getElementById('aw').onclick = () => setA('w');
   document.getElementById('los').onclick = () => {
@@ -451,9 +524,9 @@ function verbinden() {
     zuletzt = Date.now();
     const m = JSON.parse(e.data);
     if (m.t === 'pong') return;
-    if (m.t === 'stand') { const alt = S, altIch = ICH; ICH = m.ich || null; netz(false); bemerke(alt, m.s, altIch); S = m.s; if (S.frei) fragt = null; zeichnen(); freiMelden(); }
+    if (m.t === 'stand') { const alt = S, altIch = ICH; ICH = m.ich || null; netz(false); bemerke(alt, m.s, altIch); S = m.s; if (!faelleDa) ladeFaelle(); else if (sprachePruefen()) senden({ t:'profil', sprache:L }); if (S.frei) fragt = null; zeichnen(); freiMelden(); }
     else if (m.t === 'antwort') antwort(m);
-    else if (m.t === 'schnell') { if (m.von !== pid) { toast(name(m.von) + ': ' + t.sch[m.k]); if (navigator.vibrate) navigator.vibrate(80); } }
+    else if (m.t === 'schnell') { if (m.von !== pid) { toast(name(m.von) + dp() + ' ' + t.sch[m.k]); if (navigator.vibrate) navigator.vibrate(80); } }
     else if (m.t === 'fehler') {
       if (m.was === 'falscher_platz') { delete plaetze[code]; LS.set('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return profil(code); }
       if (['voll','geschlossen'].includes(m.was)) { delete plaetze[code]; LS.set('tf_plaetze', JSON.stringify(plaetze)); ws.onclose = null; S = null; return startseite(t.fehler[m.was] || t.platz); }
@@ -528,7 +601,7 @@ Object.assign(T.de, {
   mitlesen:'Zum Mitlesen', gewaehlt:'Gewählt', raetselH:'Ein Fehlversuch kostet keinen Schritt.', loesen:'Antwort prüfen', morseHoer:'Morsezeichen anhören', nahDran:'Nah dran', inDenSaal:'Weiter', gwS:'Er war vorgewarnt: höchstens vier Sterne.',
   fehler2:{ raetsel_falsch:'Das stimmt noch nicht.', raetsel_fehlt:'Dafür müsst ihr erst das Rätsel an diesem Stück lösen.', nicht_da:'Diese Person ist nicht mehr zu erreichen.', vergleich_fehlt:'Dafür fehlt dir noch ein Stück zum Vergleichen.' },
   tonAn:'Ton an', tonAus:'Ton aus', lade:'Die Akte wird geholt …', schliessen:'Schließen', weiterlesen:'Weiter',
-  ereignisJa:'1 Schritt',
+  ereignisJa:'1 Schritt', leitfrageT:'Leitfrage', jaNein:'Ja, Nein', optionenP:'Antworten (mit Komma getrennt)', nurEN:'auf Englisch', toeneAn:'Anhören', toene:'Ton',
 });
 T.de.leit3Log = 'Die Leitfrage des dritten Akts ist beantwortet'; T.en.leit3Log = 'The key question of Act III is answered';
 Object.assign(T.de.log, { anklage_ab:'Zurück zur Lagebesprechung', nachricht:'Eine Nachricht ist eingetroffen', raetsel:'hat ein Rätsel gelöst', wahl:'hat eine Entscheidung getroffen', luege:'hat eine Lüge entlarvt', erkenntnis:'hat eine Erkenntnis gewonnen', leit_bereit:'Die Leitfrage lässt sich beantworten', akt:'Ein neuer Akt beginnt', leit3:'Gift und Waffe sind geklärt', anklage:'Die Anklage wird vorbereitet', aufgedeckt:'Die Anklagen sind aufgedeckt', eingereicht:'hat die Anklage eingereicht', ende:'Der Fall ist entschieden', gegeben:'hat einen Schritt abgegeben', bahnhof:'lässt den Bahnhof überwachen', aschekasten:'hat im Aschekasten nachgesehen', zeit_um:'Die Zeit ist um, es beginnt die Nachspielzeit' });
@@ -563,14 +636,14 @@ Object.assign(T.en, {
   mitlesen:'Read along', gewaehlt:'Selected', raetselH:'A wrong try does not cost a step.', loesen:'Check the answer', morseHoer:'Listen to the Morse code', nahDran:'Close', inDenSaal:'Continue', gwS:'He was forewarned: four stars at most.',
   fehler2:{ raetsel_falsch:'That is not right yet.', raetsel_fehlt:'You need to solve the puzzle on this piece first.', nicht_da:'This person can no longer be reached.', vergleich_fehlt:'You still need something to compare it with.' },
   tonAn:'Sound on', tonAus:'Sound off', lade:'Fetching the file …', schliessen:'Close', weiterlesen:'Continue',
-  ereignisJa:'1 step',
+  ereignisJa:'1 step', leitfrageT:'Key question', jaNein:'Yes, No', optionenP:'Options (comma separated)', nurEN:'in English', toeneAn:'Listen', toene:'Note',
 });
 Object.assign(T.en.log, { anklage_ab:'Back to the briefing', nachricht:'A message has arrived', raetsel:'solved a puzzle', wahl:'made a decision', luege:'exposed a lie', erkenntnis:'made a deduction', leit_bereit:'The key question can be answered', akt:'A new act begins', leit3:'Poison and weapon are cleared up', anklage:'The charge is being prepared', aufgedeckt:'The charges are revealed', eingereicht:'filed the charge', ende:'The case is decided', gegeben:'gave a step away', bahnhof:'has the station watched', aschekasten:'looked into the ash bin', zeit_um:'Time is up, extra time begins' });
 Object.assign(T.en.fehler, { nicht_deine_mappe:'That is not in your file.', keine_schritte:'You have no steps left.', keine_runde:'No investigation round is running.', schon_gefragt:'That is already done.', noch_nicht:'It is too early for that.', passt_nicht:'These do not fit together.', schon_erkannt:'You already have this deduction.', vergleich_fehlt:'You need a sample of Carl\'s handwriting to compare.', keine_besprechung:'Only possible during the briefing.', eingabe:'That is not possible right now.', leer:'Please enter something.', nicht_deins:'You cannot take that down.' });
 
 /* ---------- Fallpaket, Bilder, Ton ---------- */
 const medien = () => (F && F.medien) || 'https://truthfiles.app/';
-const bild = n => medien() + 'img/' + n + '.webp';
+const bild = n => { const B = (F && F.BILD) || null; if (B) { if (B.vor && F.P[String(n).split('_')[0]]) n = B.vor + n; n = (B.ers || {})[n] || n; } return medien() + 'img/' + n + '.webp'; };
 let F = null, Fl = null, ICH = null, blatt = null, wahlAuf = null, blattLen = 0, aktGesehen = 0, evt3Gesehen = false, neuEv = {};
 async function ladeFall() {
   const key = aktFall() + '/' + L;
@@ -584,11 +657,12 @@ async function ladeFall() {
 }
 const istErk = x => !!(F && F.DED[x]);
 const mitAz = x => titel(x) + (F && F.AZ[x] ? ' · ' + F.AZ[x] : '');
-const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz','https://truthfiles.app/de/widerruf/','Vertrag widerrufen'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy','https://truthfiles.app/en/withdrawal/','Withdraw from contract here'] };
-const recht = () => { const r = RECHT[L]; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a> · <a href="${r[4]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[5]}</a></p>`; };
+const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz','https://truthfiles.app/de/widerruf/','Vertrag widerrufen'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy','https://truthfiles.app/en/withdrawal/','Withdraw from contract here'], fr:['https://truthfiles.app/fr/mentions-legales/','Mentions légales','https://truthfiles.app/fr/confidentialite/','Confidentialité','https://truthfiles.app/fr/retractation/','Renoncer au contrat ici'] };
+const recht = () => { const r = RECHT[L] || RECHT.en; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a> · <a href="${r[4]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[5]}</a></p>`; };
 const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
 let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0;
-function tonStop() { tonQ = []; if (typeof hoerSpiel === 'function' && hoerSpiel.a) { try { hoerSpiel.a.pause(); } catch {} } if (tonEl) { try { tonEl.pause(); } catch {} } }
+let melCtx = null, melZeit = [];   // laufende Melodie eines Tonrätsels
+function tonStop() { tonQ = []; if (melCtx) melodieStop(); if (typeof hoerSpiel === 'function' && hoerSpiel.a) { try { hoerSpiel.a.pause(); } catch {} } if (tonEl) { try { tonEl.pause(); } catch {} } }
 function ton(keys) {
   tonStop();
   if (!tonAn || !F) return;
@@ -628,6 +702,7 @@ const fehlSatz = v => { const R = F.SHOW[v.r], P = R.who && F.P[R.who];
   if (v2() && R.rk[v.e]) return [R.rk[v.e], 'show.' + v.r + '.r.' + v.e];
   if (v.res === 'weak' && R.wr) return [R.wr, 'show.' + v.r + '.wr'];
   return P && P.df && P.df[0] ? [P.df[0], 'p.' + R.who + '.dfl'] : [F.LDFL[v.n], 'ldfl.' + v.n]; };
+const dp = () => L === 'fr' ? '\u00a0:' : ':';   // im Französischen steht vor dem Doppelpunkt ein festes Leerzeichen
 const hoer = k => F && F.VP.k[k] ? `<button class="hoer" data-ton="${esc(k)}" aria-label="▶">▶</button>` : '';
 
 /* ---------- Anzeige ---------- */
@@ -779,7 +854,7 @@ function mappeKarte(r, i) {
     h += `<div class="unter">${t.verhoere}</div>`;
     for (const p of m.personen) {
       const P = F.P[p.k], n = p.offen.length, gebr = p.lies.filter(Boolean).length;
-      h += `<button class="prow" data-a="verhoer" data-p="${p.k}"><img src="${bild(p.k)}" alt="" loading="lazy"><span><span class="n">${esc(P.n)}</span><br><span class="r">${esc(P.r)}${gebr ? ' · ' + '✗'.repeat(gebr) : ''}</span></span><span class="z">${p.weg ? t.nurProtokoll : n ? t.offeneFr(n) : t.keineFr}</span></button>`;
+      h += `<button class="prow" data-a="verhoer" data-p="${p.k}"><img src="${pBild(p)}" alt="" loading="lazy"><span><span class="n">${esc(P.n)}</span><br><span class="r">${esc(P.r)}${gebr ? ' · ' + '✗'.repeat(gebr) : ''}</span></span><span class="z">${p.weg ? t.nurProtokoll : n ? t.offeneFr(n) : t.keineFr}</span></button>`;
     }
     for (const v of (m.verdeckt || [])) h += `<div class="prow" style="opacity:.55"><span style="width:48px;height:48px;border-radius:50%;border:2px dashed var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--mute)">?</span><span><span class="n">${t.unbekannt}</span></span><span class="z">${v ? t.abAkt(v) : t.spurFehlt}</span></div>`;
   }
@@ -833,12 +908,18 @@ function antwortTon(k, e) {
   if (e.r === 'dfa' || e.r === 'dfx') return 'p.' + k + '.' + e.r;
   return 'p.' + k + '.' + e.r + '.' + e.e;
 }
-const neuZeile = l => l && l.length ? `<div class="sprech sys">${t.neuMappe}: ${l.map(x => `<b>${esc(mitAz(x))}</b>`).join(', ')}</div>` : '';
+const neuZeile = l => l && l.length ? `<div class="sprech sys">${t.neuMappe}${dp()} ${l.map(x => `<b>${esc(mitAz(x))}</b>`).join(', ')}</div>` : '';
+// Porträt je nach Stand: im Verhör ein eigenes Bild (bilder.kopf), nach einer aufgedeckten Lüge ein anderes (bilder.nach)
+function pBild(p, kopf) {
+  const B = F.P[p.k].bilder; if (!B) return bild(p.k);
+  const n = (B.nach || []).filter(x => p.lies[x.luege]).pop();
+  return bild(n ? n.img : kopf && B.kopf || p.k);
+}
 function verhoerBlatt(k) {
   const r = rolleVon(k); if (!r) return null;
   const m = ICH.mappen[r], p = m.personen.find(x => x.k === k), P = F.P[k];
   const ein = m.prot.filter(e => e.p === k);
-  let h = `<div class="pkopf"><img src="${bild(k)}" alt=""><div><h2 style="margin:0">${esc(P.n)}</h2><div class="mut">${esc(P.r)}</div></div></div>`;
+  let h = `<div class="pkopf"><img src="${pBild(p, true)}" alt=""><div><h2 style="margin:0">${esc(P.n)}</h2><div class="mut">${esc(P.r)}</div></div></div>`;
   h += `<p class="mut" style="font-style:italic;margin-bottom:8px">${esc(P.open)} ${hoer('p.' + k + '.open')}</p>`;
   for (const e of ein) {
     if (e.a === 'q') h += `<div class="sprech ich">${esc(P.qs[e.i][0])}</div><div class="sprech sie">${esc(e.nl != null ? P.lies[e.nl].a : P.qs[e.i][1])}${hoer(e.nl != null ? 'p.' + k + '.lie.' + e.nl : 'p.' + k + '.q.' + e.i)}</div>` + neuZeile(e.neu);
@@ -867,7 +948,7 @@ function evBlatt(e) {
   const zu = verdecktVon(e);   // verschlüsselte Wörter: erst nach dem Entziffern im Klartext und zum Anhören
   h += `<div class="evtext">${esc(zu ? zu(E.txt) : E.txt)}</div><p>${zu ? '' : hoer('ev.' + e)}</p>`;
   h += hoerTeil(e);
-  h += `<p class="mut">${t.quelle}: ${esc(F.SRC[e] || '')}${bes ? ' · ' + t.gefundenVon + ': ' + [...new Set([rollenName(bes, 'm'), rollenName(bes, 'w')])].join(' / ') : ''}</p>`;
+  h += `<p class="mut">${t.quelle}${dp()} ${esc(F.SRC[e] || '')}${bes ? ' · ' + t.gefundenVon + dp() + ' ' + [...new Set([rollenName(bes, 'm'), rollenName(bes, 'w')])].join(' / ') : ''}</p>`;
   const RZ = v2() && E.pz && F.RAETSEL[E.pz], exT = E.exa || (RZ && RZ.richtig) || '';
   if ((ICH.exDa.includes(e) || (E.pz && (S.g.pz || []).includes(E.pz))) && exT) h += `<div class="sprech sys" style="text-align:left"><b>${esc(E.exl)}</b>${hoer('ev.' + e + '.ex.a')}<br>${esc(exT)}</div>`;
   h += '<div style="height:10px"></div>';
@@ -891,6 +972,7 @@ function raetselBlatt(e) {
   let h = `<div class="tw">${esc(E.t)}</div><h2 style="margin-top:4px">${esc(R.t)}</h2><p style="margin:8px 0">${esc(R.aufgabe)}</p>`;
   if (R.bild) h = `<img class="evbild" src="${bild(R.bild)}" alt="">` + h;
   if (R.vorlage) h += `<div class="rzv"><b>${esc(R.vorlage.l)}</b>${R.vorlage.svg}</div>`;
+  if (R.zeichen) h += `<div class="brl">${Object.entries(R.zeichen).map(([c, g]) => `<span>${g}<b>${c}</b></span>`).join('')}</div>`;
   if (R.hoer) h += hoerTeil(R.hoer);
   if (Array.isArray(R.zeigt)) h += `<ul class="teile">${R.zeigt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   else if (R.zeigt) h += `<div class="zeichen">${esc(R.zeigt)}</div>${R.tafel ? `<button class="ghost klein" data-a="morsehoer" data-z="${esc(R.zeigt)}">▶ ${t.morseHoer}</button>` : ''}`;
@@ -904,10 +986,16 @@ function raetselBlatt(e) {
     if (R.belege) h += `<div class="rzbel"><p class="mut">${esc(R.belegeT || '')}</p>${R.belege.map(([n, x]) => `<p><b>${esc(n)}:</b> ${esc(x)}</p>`).join('')}</div>`;
     return h + ab(R.teile.every((x, j) => z[j] != null));
   }
+  // Töne: oben die richtige Melodie, darunter je Zeile der eine Ton, der nicht stimmt. Punkte auf Linien, also auch ohne Ton lösbar
+  if (R.art === 'toene') {
+    const zeile = (l, n, j) => `<div class="tnz"><div class="tnk"><b>${esc(l)}</b><button class="ghost klein" data-a="melodie" data-j="${j}" aria-label="${esc(l)}: ${t.toeneAn}">▶ ${t.toeneAn}</button></div>${tonLinien(n, j, z[j])}</div>`;
+    h += zeile(R.melodie.l, R.melodie.n, -1) + R.teile.map((T1, j) => zeile(T1.t, R.noten[j], j)).join('');
+    return h + ab(R.teile.every((x, j) => z[j] != null));
+  }
   // Antippen: in zwei getippten Proben die Buchstaben finden, die beide gleich verformt sind
   if (R.art === 'antippen') {
     h += [R.vergleich, e].map((k, n) => `<div class="tyb"><small>${esc(F.EV[k].t)}</small><p>${R.proben[k].split(' ').map(w => `<span class="tyw">${[...w].map(c => `<span class="ty ${(R.verformt || {})[c] || (R.eigen || [])[n] && R.eigen[n][c] || ''}${z.includes(c) ? ' sel' : ''}" data-a="rztipp" data-c="${esc(c)}">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>`).join('');
-    h += `<p class="mut">${t.gewaehlt}: <b class="tyz">${z.length ? z.map(esc).join('  ') : '–'}</b></p>`;
+    h += `<p class="mut">${t.gewaehlt}${dp()} <b class="tyz">${z.length ? z.map(esc).join('  ') : '–'}</b></p>`;
     return h + ab(z.length === R.anzahl);
   }
   h += meldung + hin;
@@ -915,6 +1003,26 @@ function raetselBlatt(e) {
   else if (R.optSvg) h += `<div class="rzsvg">${R.optSvg.map((o, k) => `<button data-a="rzwahl" data-e="${e}" data-k="${k}" aria-label="${esc(R.t)} ${'ABCDEFGH'[k]}" ${kann ? '' : 'disabled'}>${o}<span>${'ABCDEFGH'[k]}</span></button>`).join('')}</div>`;
   else h += (R.optionen || []).map((o, k) => `<button class="opt" data-a="rzwahl" data-e="${e}" data-k="${k}" ${kann ? '' : 'disabled'}>${esc(o)}</button>`).join('');
   return h;
+}
+// Acht Töne auf fünf Linien; die Höhe des Punktes ist die Tonhöhe in Halbtönen
+function tonLinien(noten, j, wahl) {
+  const tief = Math.min(...noten, ...F.RAETSEL[F.EV[blatt.e].pz].melodie.n) - 1, y = n => 58 - (n - tief) * 5.6, x = i => 20 + i * 37.5;
+  return `<svg viewBox="0 0 302 72" class="tns"${j < 0 ? ' aria-hidden="true"' : ` role="group"`}>${[12, 23, 34, 45, 56].map(v => `<path d="M2 ${v}H300"/>`).join('')}${noten.map((n, i) => j < 0 ? `<circle class="tnp" data-tp="${j}:${i}" cx="${x(i)}" cy="${y(n)}" r="7"/>` : `<g role="button" tabindex="0" data-a="rzton" data-j="${j}" data-k="${i}" aria-pressed="${wahl === i}" aria-label="${t.toene} ${i + 1}" class="${wahl === i ? 'an' : ''}"><rect x="${x(i) - 18}" y="0" width="36" height="72"/><circle class="tnp" data-tp="${j}:${i}" cx="${x(i)}" cy="${y(n)}" r="7"/></g>`).join('')}</svg>`;
+}
+// Melodie eines Tonrätsels: oben Klavier, darunter gepfiffen; der klingende Punkt leuchtet
+function melodieStop() { melZeit.forEach(clearTimeout); melZeit = []; try { if (melCtx) melCtx.close(); } catch {} melCtx = null; document.querySelectorAll('.tnp.kl').forEach(p => p.classList.remove('kl')); }
+function melodieSpiel(e, j) {
+  const lief = melCtx && melCtx.zeile === j; tonStop(); if (lief) return;
+  const R = F.RAETSEL[F.EV[e].pz], N = j < 0 ? R.melodie.n : R.noten[j], AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const c = melCtx = new AC(); c.zeile = j; let x = 0.12;
+  N.forEach((n, i) => {
+    const d = R.melodie.d[i], o = c.createOscillator(), g = c.createGain(), T0 = c.currentTime + x, fr = 440 * 2 ** ((n + (j < 0 ? 0 : 12) - 69) / 12);
+    o.type = j < 0 ? 'triangle' : 'sine'; o.frequency.setValueAtTime(fr, T0); g.gain.setValueAtTime(0.0001, T0); g.gain.exponentialRampToValueAtTime(0.28, T0 + (j < 0 ? 0.01 : 0.05));
+    if (j < 0) g.gain.exponentialRampToValueAtTime(0.02, T0 + d); else g.gain.setValueAtTime(0.28, T0 + d - 0.07);
+    g.gain.exponentialRampToValueAtTime(0.0001, T0 + d + 0.03); o.connect(g); g.connect(c.destination); o.start(T0); o.stop(T0 + d + 0.05);
+    const zeig = an => { document.querySelectorAll('.tnp.kl').forEach(p => p.classList.remove('kl')); const p = an && document.querySelector(`.tnp[data-tp="${j}:${i}"]`); if (p) p.classList.add('kl'); };
+    melZeit.push(setTimeout(() => zeig(true), x * 1000)); x += d + 0.05; if (i === N.length - 1) melZeit.push(setTimeout(() => melodieStop(), x * 1000 + 80));
+  });
 }
 // Aufnahme eines Hörindizes mit Text zum Mitlesen
 function hoerTeil(e) {
@@ -942,7 +1050,7 @@ function aktBlatt(a) {
   const kopf = `<div class="tw">${esc(A.k)}</div><h1 style="margin:4px 0 10px">${esc(A.t)}</h1><img class="aktbild" src="${bild(A.img)}" alt="">`;
   // Sonderblatt zwischen den Akten (z. B. eine Flucht oder ein Haftbefehl) steht vor dem neuen Akt
   let h = B ? antw + `${B.img ? `<img class="aktbild" src="${bild(B.img)}" alt="">` : ''}<h2 style="margin-top:4px">${esc(B.t)}</h2><div class="evtext">${esc(B.x)}</div><p style="margin-bottom:22px">${hoer('aktblatt.' + a)}</p>` + kopf : kopf + antw;
-  h += `<p style="margin:10px 0">${esc(A.p)} ${hoer('act.' + a)}</p><div class="card"><div class="tw">${L === 'de' ? 'Leitfrage' : 'Key question'}</div><p style="margin-top:6px;font-weight:600">${esc(F.LEIT[a].q)}</p></div><button class="pri" data-a="zu">${t.weiterlesen}</button>`;
+  h += `<p style="margin:10px 0">${esc(A.p)} ${hoer('act.' + a)}</p><div class="card"><div class="tw">${t.leitfrageT}</div><p style="margin-top:6px;font-weight:600">${esc(F.LEIT[a].q)}</p></div><button class="pri" data-a="zu">${t.weiterlesen}</button>`;
   return h;
 }
 
@@ -987,9 +1095,9 @@ function gruppenSeite(i) {
   if (leitet(i) && !(S.abstimmung && S.abstimmung.offen) && !schluss()) h += `<h2>${t.abst}</h2><button class="ghost" data-a="eigene">${t.eigene}</button>`;
   h += `<h2>${t.protokoll}</h2><div class="card log">` + S.log.slice().reverse().filter(e => e.w !== 'schnell' && t.log[e.w]).slice(0, 15).map(e => {
     const min = Math.floor((jetzt - e.z) / 60000);
-    return `<div>${min < 1 ? t.jetzt : t.vor(min)}: ${e.p ? '<b>' + esc(name(e.p) || '?') + '</b> ' : ''}${v2() && e.w === 'leit3' ? t.leit3Log : t.log[e.w]}${e.rolle ? ' (' + rollenName(e.rolle, 'm') + ')' : ''}${e.person && F.P[e.person] ? ': ' + esc(F.P[e.person].n) : ''}${e.ded && F.DED[e.ded] ? ': ' + esc(F.DED[e.ded].t) : ''}${e.an ? ' → ' + esc(name(e.an)) : ''}${e.text ? ': „' + esc(e.text) + '“' : ''}</div>`;
+    return `<div>${min < 1 ? t.jetzt : t.vor(min)}${dp()} ${e.p ? '<b>' + esc(name(e.p) || '?') + '</b> ' : ''}${v2() && e.w === 'leit3' ? t.leit3Log : t.log[e.w]}${e.rolle ? ' (' + rollenName(e.rolle, 'm') + ')' : ''}${e.person && F.P[e.person] ? dp() + ' ' + esc(F.P[e.person].n) : ''}${e.ded && F.DED[e.ded] ? dp() + ' ' + esc(F.DED[e.ded].t) : ''}${e.an ? ' → ' + esc(name(e.an)) : ''}${e.text ? ': „' + esc(e.text) + '“' : ''}</div>`;
   }).join('') + '</div>';
-  h += `<div style="height:16px"></div><button class="ghost klein" id="lang2">${t.sprache}</button>${recht()}`;
+  h += `<div style="height:16px"></div>${sprachKnoepfe('lang2', 'ghost klein')}${recht()}`;
   return h;
 }
 
@@ -1060,7 +1168,7 @@ function showSeite2(sh, i) {
   if (sh.q != null) {
     if (z.letzte !== sh.q) h += `<div class="sprech sie">${esc(F.SHOW[sh.q].s)}${hoer('show.' + sh.q + '.s')}</div>`;
     h += `<div class="card"><div class="tw">${t.widerlegen}</div><p class="mut" style="margin:6px 0 10px">${t.showWer2(rm)}</p>`;
-    for (const [p, e] of Object.entries(sh.vor)) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}: ${esc(titel(e))}</span>${leitet(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
+    for (const [p, e] of Object.entries(sh.vor)) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}${dp()} ${esc(titel(e))}</span>${leitet(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
     h += `<button data-a="showvor">${t.vorschlagen}</button>`;
     if (leitet(i)) h += `<div style="height:8px"></div><button class="pri" data-a="showselbst">${t.selbst}</button><div style="height:8px"></div><button class="ghost" data-a="showpass">${t.keinBeweis}</button>`;
     h += '</div>';
@@ -1077,7 +1185,7 @@ function showSeite(i) {
     if (z.letzte !== sh.q) h += `<div class="sprech sie">${esc(F.SHOW[sh.q].s)}${hoer('show.' + sh.q + '.s')}</div>`;
     h += `<div class="card"><div class="tw">${t.widerlegen}</div><p class="mut" style="margin:6px 0 10px">${t.showWer}</p>`;
     const vor = Object.entries(sh.vor);
-    for (const [p, e] of vor) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}: ${esc(titel(e))}</span>${leitet(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
+    for (const [p, e] of vor) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}${dp()} ${esc(titel(e))}</span>${leitet(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
     h += `<button data-a="showvor">${t.vorschlagen}</button>`;
     if (leitet(i)) h += `<div style="height:8px"></div><button class="pri" data-a="showselbst">${t.selbst}</button><div style="height:8px"></div><button class="ghost" data-a="showpass">${t.keinBeweis}</button>`;
     h += '</div>';
@@ -1094,6 +1202,8 @@ function endeSeite2(i) {
     h += A ? `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc((F.P[e.acc] || {}).n || '')}</b></div></div><div class="sprech sie">${esc(A.s)}${hoer('alibi.' + e.acc + '.s')}</div><div class="sprech sys">${esc(A.r)}${hoer('alibi.' + e.acc + '.r')}</div>` : `<div class="sprech sys">${esc(F.ALIBIX)}${hoer('alibix')}</div>`;
   } else if (sh.einer) {
     h += `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc((F.P[e.acc] || {}).n || '')}</b></div></div>${F.FIN.einer ? `<div class="sprech sys">${esc(F.FIN.einer.replace('{who}', (F.P[e.acc] || {}).n || ''))}${hoer('only.' + e.acc)}</div>` : ''}${F.FIN.onlyb ? `<div class="sprech sys">${esc(F.FIN.onlyb)}${hoer('only.b')}</div>` : ''}`;
+  } else if (sh.vorher && F.VORF && F.VORF[sh.vorher]) {
+    const V = F.VORF[sh.vorher], q = e.gruppe[V.k]; if (V.x[q]) h += `<div class="evtext">${esc(V.x[q])}${hoer('vorf.' + sh.vorher + '.' + q)}</div>`;
   } else if (sh.verlauf) {
     h += showZeilen(sh).h;
     if (sieg) h += `<div class="sprech sys" style="text-align:left">${esc(F.FIN.verdikt)}${hoer('fin.verdikt')}</div><div style="text-align:center"><span class="stempel">${esc(F.FIN.stempel || '')}</span></div>${e.satz && F.FIN[e.satz] ? `<div class="sprech sys">${esc(F.FIN[e.satz])}${hoer('fin.' + e.satz)}</div>` : ''}${e.weak && F.FIN.weak && e.satz !== 'weak' ? `<div class="sprech sys">${esc(F.FIN.weak)}${hoer('fin.weak')}</div>` : ''}`;
@@ -1105,7 +1215,7 @@ function endeSeite2(i) {
   if (e.stat.ueber && sieg) h += `<p class="mut" style="text-align:center">${t.nachspielS}</p>`;
   if (e.gw && sieg) h += `<p class="mut" style="text-align:center">${esc(F.G.gwS || t.gwS)}</p>`;
   h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
-  if (sieg && F.EPILOG) h += `${F.EPILOG.img ? `<img class="aktbild" src="${bild(F.EPILOG.img)}" alt="" loading="lazy">` : ''}<div class="evtext">${esc(F.EPILOG.x)}${hoer('epilog')}</div>${F.EPILOG.dazu ? `<div class="sprech sie">${esc(F.EPILOG.dazu)}${hoer('epilog.dazu')}</div>` : ''}`;
+  if (sieg && F.EPILOG) h += `${F.EPILOG.img ? `<img class="aktbild" src="${bild(F.EPILOG.img)}" alt="" loading="lazy">` : ''}<div class="evtext">${esc(F.EPILOG.x)}${hoer('epilog')}</div>${F.EPILOG.dazu ? `<div class="sprech sie">${esc(F.EPILOG.dazu)}${hoer('epilog.dazu')}</div>` : ''}${(e.epi || []).map(k => (F.EPILOGZ || [])[k] ? `<div class="evtext">${esc(F.EPILOGZ[k])}${hoer('epilogz.' + k)}</div>` : '').join('')}`;
   if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${F.GAPS.map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortL(k, e.gruppe[k]))}${sieg ? (e.richtig[k] ? ' ✓' : ' ✗') : ''}</td></tr>`).join('')}</table></div>`;
   h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
   return h;
@@ -1120,7 +1230,7 @@ function endeSeite(i) {
     else h += `<div class="sprech sys">${esc(F.ALIBIX)}${hoer('alibix')}</div>`;
   } else if (sh.verlauf) {
     h += showZeilen(sh).h;
-    if (e.out === 'confess') h += `<div class="sprech sie">${esc(F.FIN.confess)}${hoer('fin.confess')}</div><div style="text-align:center"><span class="stempel">${L === 'de' ? 'Geständnis' : 'Confession'}</span></div><div class="sprech sys">${esc(F.FIN.led)}</div>${e.weak ? `<div class="sprech sys">${esc(F.FIN.weak)}</div>` : ''}`;
+    if (e.out === 'confess') h += `<div class="sprech sie">${esc(F.FIN.confess)}${hoer('fin.confess')}</div><div style="text-align:center"><span class="stempel">${{ de: 'Geständnis', en: 'Confession', fr: 'Aveux' }[L]}</span></div><div class="sprech sys">${esc(F.FIN.led)}</div>${e.weak ? `<div class="sprech sys">${esc(F.FIN.weak)}</div>` : ''}`;
     else h += `<div class="sprech sys">${esc(F.FIN.free)}${hoer('fin.free')}</div>`;
   }
   const N = F.NEWS[e.out] || F.NEWS.wrong_x;
@@ -1156,7 +1266,7 @@ function warteraum() {
     }).join('') + `</div><div style="height:10px"></div><button class="ghost" data-a="rolle" data-r="">${t.zufall}</button><div style="height:22px"></div>`;
   if (leitung) h += `<button class="pri" data-a="start" ${S.spieler.length < S.min ? 'disabled' : ''}>${t.start}</button><p class="mut" style="text-align:center;margin-top:6px">${t.ab2}</p>`;
   else h += `<p class="tw" style="text-align:center">${t.wartAuf} ${esc(name(S.gastgeber))} …</p>`;
-  h += `<div style="height:22px"></div><button class="ghost klein" data-a="verlassen">${t.verlassen}</button> <button class="ghost klein" id="lang2">${t.sprache}</button>${recht()}`;
+  h += `<div style="height:22px"></div><button class="ghost klein" data-a="verlassen">${t.verlassen}</button> ${sprachKnoepfe('lang2', 'ghost klein')}${recht()}`;
   app.innerHTML = h;
   document.getElementById('teilen').onclick = async () => {
     if (navigator.share) { try { await navigator.share({ title:'Truth Files', text:t.titel + ': ' + S.code, url:link }); return; } catch {} }
@@ -1171,7 +1281,6 @@ let paar = '';   // zuletzt verknüpftes Paar, für „Nah dran“
 function waehle(titelT, hinweis, liste, auf, zurueck) { wahlAuf = auf; oeffne({ typ:'wahl', titel:titelT, hinweis, liste, zurueck }); }
 function binden(root) {
   const pin = document.getElementById('pin'); if (pin) pin.onkeydown = e => { if (e.key === 'Enter') { const b = app.querySelector('[data-a="heften"]'); if (b) b.click(); } };
-  const l2 = document.getElementById('lang2'); if (l2) l2.onclick = umschalten;
   root.querySelectorAll('details[data-klapp]').forEach(x => x.ontoggle = () => { if (x.open) offenKlapp.add(x.dataset.klapp); else offenKlapp.delete(x.dataset.klapp); });
   root.querySelectorAll('[data-ton]').forEach(b => b.onclick = e => { e.stopPropagation(); ton(tonKeys(b.dataset.ton)); });
   root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
@@ -1189,7 +1298,7 @@ function binden(root) {
     else if (a === 'stimme') senden({ t:'stimme', wahl:+d.w });
     else if (a === 'auszaehlen') senden({ t:'auszaehlen' });
     else if (a === 'abstzu') { abstimmungZu = true; zeichnen(); }
-    else if (a === 'eigene') { const f = prompt(t.eigene); if (!f) return; const o = prompt('Optionen (mit Komma) / options (comma separated)', L === 'de' ? 'Ja, Nein' : 'Yes, No'); if (!o) return; senden({ t:'abstimmung', frage:f, optionen:o.split(',').map(s => s.trim()).filter(Boolean) }); }
+    else if (a === 'eigene') { const f = prompt(t.eigene); if (!f) return; const o = prompt(t.optionenP, t.jaNein); if (!o) return; senden({ t:'abstimmung', frage:f, optionen:o.split(',').map(s => s.trim()).filter(Boolean) }); }
     else if (a === 'uebern') senden({ t:'uebernehmen', von:d.p });
     else if (a === 'zurueck') senden({ t:'zurueckgeben', von:d.p });
     else if (a === 'geben') { senden({ t:'geben', an:d.p }); toast('✓ ' + t.gegeben); }
@@ -1208,6 +1317,8 @@ function binden(root) {
     else if (a === 'rztipp') { const z = blatt.z || [], R1 = F.RAETSEL[F.EV[blatt.e].pz]; blatt.z = z.includes(d.c) ? z.filter(x => x !== d.c) : z.length < R1.anzahl ? z.concat(d.c) : z.slice(1).concat(d.c); blatt.falsch = false; zeichneBlatt(); }
     else if (a === 'rzfertig') senden({ t:'untersuchen', e:d.e, antwort:blatt.z });
     else if (a === 'morsehoer') morseSpiel(d.z);
+    else if (a === 'melodie') melodieSpiel(blatt.e, +d.j);
+    else if (a === 'rzton') { const z = (blatt.z || []).slice(); z[+d.j] = +d.k; blatt.z = z; blatt.falsch = false; zeichneBlatt(); }
     else if (a === 'hoerindiz') hoerSpiel(d.d);
     else if (a === 'vorweiter') { if (blatt.n + 1 < F.VOR.length) { const n = blatt.n + 1; oeffne({ typ:'vor', n }); if (leitetStand(S)) vorTon(n); } else vorEnde(); }
     else if (a === 'ev') { delete neuEv[d.e]; oeffne({ typ:'ev', e:d.e }); }
@@ -1249,7 +1360,7 @@ function bemerke(alt, neu, altIch) {
   const key = 'tf_akt_' + neu.code, gesehen = +(SS.get(key) || LS.get(key) || 0);
   if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { LS.set(key, neu.akt); } catch {} oeffne({ typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a', 'aktblatt.' + neu.akt] : []).concat('act.' + neu.akt)), 400); }
   // Neue Orte in meinen Mappen: kurz melden, weil sie oft durch den Fund eines anderen aufgehen
-  if (alt && alt.g && v2() && altIch && ICH) { const orte = I => new Set(Object.values(I.mappen).flatMap(m => m.spots.map(s => (F.SPOTS[s.id] || {}).loc))); const vor = orte(altIch), da = [...orte(ICH)].filter(x => x && !vor.has(x)); if (da.length) toast(t.neuOrt + ': ' + da.map(x => F.LOCN[x] || x).join(', ')); }
+  if (alt && alt.g && v2() && altIch && ICH) { const orte = I => new Set(Object.values(I.mappen).flatMap(m => m.spots.map(s => (F.SPOTS[s.id] || {}).loc))); const vor = orte(altIch), da = [...orte(ICH)].filter(x => x && !vor.has(x)); if (da.length) toast(t.neuOrt + dp() + ' ' + da.map(x => F.LOCN[x] || x).join(', ')); }
   // Vorspann des Finales: auf jedem Gerät einmal, solange noch nichts vorgelegt ist
   let vorspann = false;
   if (v2() && neu.runde === 'show' && F.VOR && F.VOR.length && neu.g.show.round === 0 && !neu.g.show.verlauf.length) {
@@ -1275,9 +1386,9 @@ function bemerke(alt, neu, altIch) {
 function leitetStand(n) { return n.gastgeber === pid || !!(ICH && ICH.mappen.kommissar); }
 function antwort(m) {
   if (blatt && blatt.typ === 'raetsel') oeffne({ typ:'ev', e:blatt.e });   // gelöst: zurück zum Stück
-  if (m.neu && m.neu.length) { m.neu.forEach(e => neuEv[e] = 1); toast(t.neuMappe + ': ' + m.neu.map(mitAz).join(', ')); if (navigator.vibrate) navigator.vibrate(60); }
+  if (m.neu && m.neu.length) { m.neu.forEach(e => neuEv[e] = 1); toast(t.neuMappe + dp() + ' ' + m.neu.map(mitAz).join(', ')); if (navigator.vibrate) navigator.vibrate(60); }
   if (m.treffer) { if (navigator.vibrate) navigator.vibrate([80,50,80]); }
-  if (m.ded) { toast(t.neuErk + ': ' + titel(m.ded)); oeffne({ typ:'ev', e:m.ded }); if (navigator.vibrate) navigator.vibrate([80,50,80]); }
+  if (m.ded) { toast(t.neuErk + dp() + ' ' + titel(m.ded)); oeffne({ typ:'ev', e:m.ded }); if (navigator.vibrate) navigator.vibrate([80,50,80]); }
   if (m.ton) setTimeout(() => ton(tonKeys(m.ton)), 200);
 }
 

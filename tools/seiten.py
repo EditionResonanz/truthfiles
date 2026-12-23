@@ -148,6 +148,11 @@ IMP = {
 <p>This legal notice applies to truthfiles.app and all related pages. See our <a href="../privacy/">privacy policy</a>.</p>'''),
 }
 
+# Weitere Sprachen stehen in eigenen Dateien; VENTE sind die Kaufbedingungen (nur wo vorhanden)
+import seiten_fr
+VENTE = {}
+for alt, neu in ((POST, seiten_fr.POST), (PRIV, seiten_fr.PRIV), (IMP, seiten_fr.IMP), (VENTE, seiten_fr.VENTE)): alt.update(neu)
+
 def build(root, langs):
     from widerruf_seiten import WIDERRUF
     for l in langs:
@@ -158,7 +163,7 @@ def build(root, langs):
     for l in langs:
         if l not in POST: continue
         t, wait, back = POST[l]
-        body = f'<div data-tfpost-link data-lang="{l}"><p class="kicker">Truth Files</p><h1>{t}</h1><p class="lead">{wait}</p></div>\n<script src="../../lp/post.js" defer></script>'
+        body = f'<div data-tfpost-link data-lang="{l}"><p class="kicker">Truth Files</p><h1>{t}</h1><p class="lead">{wait}</p></div>\n<script src="../../lp/post.js?v=2" defer></script>'
         d = os.path.join(root, l, 'post'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, t, body, back))
         slug, title, back, body = PRIV[l]
@@ -167,3 +172,7 @@ def build(root, langs):
         slug, title, back, body = IMP[l]
         d = os.path.join(root, l, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, title, body, back, 'noindex, follow'))
+        if l in VENTE:
+            slug, title, back, body = VENTE[l]
+            d = os.path.join(root, l, slug); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, title, body, back, 'noindex, follow'))

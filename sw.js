@@ -2,10 +2,10 @@
    Seiten: erst Netz, bei Funkloch aus dem Speicher.
    Bilder, Schriften, Skripte: aus dem Speicher, im Hintergrund aufgefrischt.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-78';
+const V = 'tf-79';
 const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js', '/lp/wende/wende.js', '/lp/szenen/szenen.js', '/lp/bote/bote.js', '/lp/lebend/lebend.js', '/lp/lebend/figur.js', '/lp/rueckblende/rueckblende.js', '/lp/tatort/tatort.js', '/lp/tatort/raum.js', '/lp/karte/karte.js', '/lp/tatort/orte/apotheke.js'];
 // M30: auch der App-Einstieg (Startadresse der installierten App), die Sprachseiten, Fall 2 und 3 und der Kaufbaustein
-const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/de/app/', '/en/app/', '/fall2/', '/fall3/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
+const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/de/app/', '/en/app/', '/fr/app/', '/fall2/', '/fall3/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
 // Adressen mit Kaufnummer, Prüfer-Code oder Bestätigungs-/Abmeldelink werden nie gespeichert (M13).
 const PRIVAT = /[?&](kauf|pruefer|t|a|token|code|sitzung|session_id)=/i;
 const sauber = u => { const x = new URL(u); [...x.searchParams.keys()].forEach(k => { if (/^(kauf|pruefer|t|a|token|code|sitzung|session_id)$/i.test(k)) x.searchParams.delete(k); }); return x.toString(); };
@@ -48,9 +48,11 @@ self.addEventListener('fetch', e => {
 
 // Hinweis ohne Netz: erklärt, was los ist, und lädt auf Wunsch dieselbe Adresse neu.
 function offline(){
-  const en = !/^de/i.test((self.navigator && self.navigator.language) || 'de');
-  const t = en ? ['No connection', 'This page is not stored on your device yet. As soon as you are online again, it will open here.', 'Try again']
-    : ['Keine Verbindung', 'Diese Seite ist auf deinem Gerät noch nicht gespeichert. Sobald du wieder online bist, öffnet sie sich hier.', 'Erneut versuchen'];
-  return new Response(`<!DOCTYPE html><html lang="${en ? 'en' : 'de'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Truth Files</title><meta name="theme-color" content="#0b0908"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0908;color:#efe6d4;font:17px/1.55 Georgia,serif;text-align:center}main{max-width:26em;padding:28px}h1{font-size:28px;margin:0 0 12px}p{color:#d9ccb6;margin:0 0 22px}a{display:inline-block;background:#b01f1f;color:#fff;text-decoration:none;font:700 16px system-ui,sans-serif;padding:14px 22px;border-radius:10px}</style></head><body><main><h1>${t[0]}</h1><p>${t[1]}</p><a href="">${t[2]}</a></main></body></html>`,
+  const n = ((self.navigator && self.navigator.language) || 'de').slice(0, 2).toLowerCase(), l = n === 'de' || n === 'fr' ? n : 'en';
+  const t = {
+    de: ['Keine Verbindung', 'Diese Seite ist auf deinem Gerät noch nicht gespeichert. Sobald du wieder online bist, öffnet sie sich hier.', 'Erneut versuchen'],
+    en: ['No connection', 'This page is not stored on your device yet. As soon as you are online again, it will open here.', 'Try again'],
+    fr: ['Pas de connexion', 'Cette page n’est pas encore enregistrée sur ton appareil. Dès que tu seras de nouveau en ligne, elle s’ouvrira ici.', 'Réessayer']}[l];
+  return new Response(`<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Truth Files</title><meta name="theme-color" content="#0b0908"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0908;color:#efe6d4;font:17px/1.55 Georgia,serif;text-align:center}main{max-width:26em;padding:28px}h1{font-size:28px;margin:0 0 12px}p{color:#d9ccb6;margin:0 0 22px}a{display:inline-block;background:#b01f1f;color:#fff;text-decoration:none;font:700 16px system-ui,sans-serif;padding:14px 22px;border-radius:10px}</style></head><body><main><h1>${t[0]}</h1><p>${t[1]}</p><a href="">${t[2]}</a></main></body></html>`,
     {status: 503, headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
 }

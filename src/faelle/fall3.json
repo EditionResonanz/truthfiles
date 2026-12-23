@@ -66,7 +66,7 @@
       {"img": "ev_zeitung", "alt": "Ein verschnürter Stapel Zeitungen", "no": "III", "h": "Anklage erheben", "p": "Am Samstag um acht braucht das Gericht einen Namen. Danach liest du, was 1924 wirklich geschah."}
     ],
     "voice_h": "Lieutenant Keough hat schon viel gesehen.",
-    "voice_p": "Der Fall ist komplett vertont, auf Deutsch und auf Englisch. So klingt es, wenn du den Lieutenant fragst, was er in der Hand hat.",
+    "voice_p": "Der Fall ist komplett vertont, auf Deutsch, Englisch und Französisch. So klingt es, wenn du den Lieutenant fragst, was er in der Hand hat.",
     "voice_tag": "Hörprobe aus Akt I",
     "audio": "lp/audio/f3_de_keough.mp3",
     "audio_len": "0:11",
@@ -75,7 +75,7 @@
     "case_p": "Ein reiches Viertel, ein höflicher Erpresser und ein Verdächtiger, der allen ein wenig zu gut passt. Du hast Zeit bis Samstag um acht.",
     "play_free": "Akt I gratis spielen",
     "case_fine": "Der Rest kostet einmalig 4,99 €. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
-    "fakten": [["Ort und Zeit", "Chicago, Mai 1924"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch und Englisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
+    "fakten": [["Ort und Zeit", "Chicago, Mai 1924"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
     "fragen_h": "Fragen zu diesem True-Crime-Spiel.",
     "fragen": [
       {"q": "Beruht „Das Lösegeld von Kenwood“ auf einem wahren Fall?", "a": "Ja. Vorlage ist ein gelöster Kriminalfall aus Chicago im Jahr 1924. Namen und Nebenhandlungen sind verändert. Hast du Anklage erhoben, erfährst du, was damals wirklich geschah."},
@@ -139,7 +139,7 @@
       {"img": "ev_zeitung", "alt": "A bundle of newspapers tied with string", "no": "III", "h": "Make your accusation", "p": "At eight on Saturday the court needs a name. Then you read what really happened in 1924."}
     ],
     "voice_h": "Lieutenant Keough has seen a lot.",
-    "voice_p": "The whole case is voiced, in English and in German. This is what it sounds like when you ask the lieutenant what he has got.",
+    "voice_p": "The whole case is voiced, in English, German and French. This is what it sounds like when you ask the lieutenant what he has got.",
     "voice_tag": "Voice sample from Act I",
     "audio": "lp/audio/f3_en_keough.mp3",
     "audio_len": "0:10",
@@ -148,7 +148,7 @@
     "case_p": "A wealthy neighborhood, a polite extortionist and a suspect who suits everyone a little too well. You have until eight on Saturday morning.",
     "play_free": "Play Act I free",
     "case_fine": "The rest is a one-off €4.99. No account, no ads, no subscription. Best with sound on.",
-    "fakten": [["Place and time", "Chicago, May 1924"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English and German, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+    "fakten": [["Place and time", "Chicago, May 1924"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
     "fragen_h": "Questions about this true crime game.",
     "fragen": [
       {"q": "Is “The Kenwood Ransom” based on a real case?", "a": "Yes. It is modeled on a solved criminal case from Chicago in 1924. Names and side plots have been changed. Once you have made your accusation, you find out what really happened."},
@@ -156,6 +156,90 @@
       {"q": "Can I start with this case?", "a": "Yes. The cases do not depend on each other, so you can begin with any of them. If you solve more than one, you also discover a story in the archive that connects them."},
       {"q": "How many people can play?", "a": "One to twelve. On your own you run the whole investigation, and for two, one screen is enough to argue about who is lying. As a group you split the case file across 2 to 6 devices, at one table or from home on a video call. Act I costs a group nothing either; from Act II on, one person needs to have unlocked the case.", "link": ["/g/?f=fall3&lang=en", "Start a group for Case 3"]},
       {"q": "How much does the game cost?", "a": "Act I is free. The rest of the case is a one-off €4.99, or €9.99 for all three cases together. There is no subscription and there are no ads."}
+    ]
+  },
+  "fr": {
+    "case_slug": "la-rancon-de-kenwood",
+    "case_h": "La Rançon de Kenwood",
+    "h1": "La Rançon de Kenwood : jeu d’enquête true crime d’après une histoire vraie, Chicago 1924",
+    "case_title": "La Rançon de Kenwood – Jeu true crime, Chicago 1924 | Truth Files",
+    "case_description": "Chicago, 1924 : un garçon de 14 ans a disparu, une lettre réclame 10 000 dollars. Jeu d’enquête true crime d’après une histoire vraie. Acte I gratuit.",
+    "og_title": "Truth Files – La Rançon de Kenwood",
+    "og_description": "Un garçon n’est pas rentré chez lui, et tous attendent que le téléphone sonne. Une histoire vraie, Chicago 1924. La résoudras-tu à temps ?",
+    "search": "Page de présentation de la troisième affaire de Truth Files, un jeu d’enquête policière d’après de vraies affaires historiques. Chicago, 1924 : un garçon a disparu, une lettre exige une rançon. Une lampe à la main, on explore la table où se trouvent le téléphone et la lettre ; suivent les personnages, les lieux, le déroulement du jeu, un extrait audio et les questions sur l’affaire.",
+    "ort": "Chicago",
+    "scene_label": "Chez les Kessler",
+    "hero_alt": "Une pièce sombre à Chicago en 1924. Sur la table, devant la fenêtre, un vieux téléphone et une lampe allumée ; à côté, une lettre décachetée et une boîte en bois ouverte.",
+    "based": "D’après une histoire vraie · Chicago, 1924",
+    "lines": [
+      "Chicago, mai 1924.",
+      "Kenwood, la meilleure adresse de la ville.",
+      "Depuis hier, un garçon a disparu."
+    ],
+    "big": "Et tous attendent que le téléphone sonne.",
+    "task": "Éclaire la table.",
+    "task_touch": "Éclaire la table avec le doigt.",
+    "task2": "Continue. Quelqu’un a tout prévu dans les moindres détails.",
+    "clues": [
+      {"t": "Le téléphone", "s": "Quelqu’un doit rappeler. D’ici là, il ne reste qu’à attendre."},
+      {"t": "La lettre", "s": "Tapée à la machine, polie, pas un mot de trop. Elle réclame dix mille dollars."},
+      {"t": "La boîte", "s": "Elle contenait des cigares. À présent, elle est destinée à l’argent."},
+      {"t": "La lampe", "s": "Elle brûle toute la nuit, pour que le garçon retrouve la maison."}
+    ],
+    "verdict_h": "Pour son garçon, il est prêt à tout payer.",
+    "verdict_q": "Jusqu’au dernier cent. L’argent est dans la boîte à cigares, en vieux billets, exactement comme demandé. J’ai fait ouvrir la banque à sept heures. Je veux mon garçon, rien d’autre.",
+    "verdict_who": "Julius Kessler, père du garçon",
+    "mother_audio": "lp/audio/f3_fr_julius.mp3",
+    "accept": "Commencer l’enquête",
+    "true_kicker": "Affaire criminelle réelle · Chicago, 1924",
+    "true_h": "Dix mille dollars.<br>Et presque plus une minute.",
+    "true_p": "Tommy Kessler, 14 ans, prend le chemin de la maison après l’école et n’y arrive jamais. Le lendemain matin, une demande de rançon est là. Le père va chercher l’argent, les reporters se pressent devant la porte, et le procureur a trouvé son suspect depuis longtemps. Trop vite, peut-être. Derrière cette affaire se cache un crime qui a bouleversé toute l’Amérique. Les noms ont été changés, l’essentiel est vrai.",
+    "board_h": "Tous parlent de mercredi.<br><em>Personne ne dit tout.</em>",
+    "people": [
+      {"id": "julius", "n": "Julius Kessler", "r": "industriel et père, 50 ans", "b": "Il fabrique des bracelets de montre. À présent, il compte les minutes."},
+      {"id": "flora", "n": "Flora Kessler", "r": "mère, 45 ans", "b": "C’est elle qui a pris le premier appel. Depuis, elle ne dort plus."},
+      {"id": "keough", "n": "Dan Keough", "r": "lieutenant de police, 45 ans", "b": "Fatigué, minutieux, méfiant envers les réponses faciles."},
+      {"id": "hollis", "n": "Martin Hollis", "r": "procureur, 40 ans", "b": "Samedi, il veut présenter un coupable. De préférence celui qu’il tient déjà."},
+      {"id": "ames", "n": "Vernon Ames", "r": "professeur, 35 ans", "b": "Il enseignait le latin à Tommy. Il vient de tout perdre."},
+      {"id": "rex", "n": "Rex Whitlow", "r": "voisin et étudiant, 18 ans", "b": "Il habite juste à côté. Il connaît la famille depuis des années."}
+    ],
+    "orte_h": "Une ville qui ne dort pas.",
+    "orte": [
+      {"img": "schule_tor", "t": "L’école", "p": "Une grille en fer, un escalier, quelques rues à peine. Quelque part entre ici et la porte de la maison, on perd la trace de Tommy.", "alt": "La grille d’une école privée de Chicago vers 1924, une voiture ancienne devant"},
+      {"img": "presse", "t": "La rédaction", "p": "Des machines à écrire jusque tard dans la nuit. Le journal sait parfois les choses avant la police, et il les imprime.", "alt": "Une salle de rédaction des années vingt, avec des machines à écrire et des reporters"},
+      {"img": "revier", "t": "Le commissariat", "p": "Des plans au mur, du papier sur chaque bureau. En cellule, un homme que beaucoup croient déjà coupable.", "alt": "Un commissariat de Chicago vers 1924, avec des bureaux et un plan de la ville"}
+    ],
+    "how_h": "De jeudi à samedi matin.",
+    "steps": [
+      {"img": "ev_brief", "alt": "Une lettre froissée à côté d’un vieux téléphone", "no": "I", "h": "Relever les indices", "p": "26 indices : des lettres, des reçus, des notes. Souvent, un détail suffit à faire tenir une histoire, ou à la faire tomber."},
+      {"img": "ev_notizen", "alt": "Des feuilles de notes et une loupe sous une lampe de bureau", "no": "II", "h": "Interroger les suspects", "p": "Dix personnes, 17 mensonges. Ceux qui s’embrouillent dans les horaires ont droit à la question suivante."},
+      {"img": "ev_zeitung", "alt": "Une pile de journaux ficelée", "no": "III", "h": "Désigner le coupable", "p": "Samedi à huit heures, le tribunal veut un nom. Ensuite, tu lis ce qui s’est réellement passé en 1924."}
+    ],
+    "voice_h": "Le lieutenant Keough en a vu d’autres.",
+    "voice_p": "L’affaire est entièrement doublée, en français, en allemand et en anglais. Voici ce qu’il répond quand tu demandes au lieutenant ce qu’il a entre les mains.",
+    "voice_tag": "Extrait de l’acte I",
+    "audio": "lp/audio/f3_fr_keough.mp3",
+    "audio_len": "0:10",
+    "file_tab": "Dossier 3",
+    "case_meta": "Chicago, 1924 · 1 h 30 à 2 h 30 · 1 à 12 personnes · dès 16 ans",
+    "case_p": "Un quartier riche, un maître chanteur poli et un suspect qui arrange un peu trop tout le monde. Tu as jusqu’à samedi, huit heures.",
+    "play_free": "Jouer l’acte I gratuitement",
+    "case_fine": "La suite coûte 4,99 €, en un seul paiement. Sans compte, sans publicité, sans abonnement. Encore mieux avec le son.",
+    "fakten": [
+      ["Lieu et date", "Chicago, mai 1924"],
+      ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"],
+      ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"],
+      ["Âge", "dès 16 ans"],
+      ["Langues", "français, allemand et anglais, doublage intégral"],
+      ["Appareils", "téléphone, tablette, ordinateur"]
+    ],
+    "fragen_h": "Questions sur ce jeu true crime.",
+    "fragen": [
+      {"q": "« La Rançon de Kenwood » est-elle tirée d’une histoire vraie ?", "a": "Oui. Le jeu s’inspire d’une affaire criminelle élucidée, survenue à Chicago en 1924. Les noms et les intrigues secondaires ont été changés. Une fois ton accusation portée, tu apprends ce qui s’est réellement passé."},
+      {"q": "À partir de quel âge peut-on jouer ?", "a": "Dès 16 ans. Il est question d’un garçon enlevé, ce n’est pas une histoire pour les enfants. Aucune violence n’est montrée."},
+      {"q": "Puis-je commencer par cette affaire ?", "a": "Oui. Les affaires ne dépendent pas les unes des autres, tu peux commencer par celle que tu veux. En en résolvant plusieurs, on découvre aux archives une histoire qui les relie."},
+      {"q": "Combien de personnes peuvent jouer ?", "a": "D’une à douze. En solo, tu mènes toi-même l’enquête ; à deux, un seul écran suffit pour décider ensemble qui ment. En groupe, vous répartissez le dossier sur 2 à 6 appareils, autour d’une même table ou chacun chez soi en visio. L’acte I est gratuit en groupe aussi ; à partir de l’acte II, il faut qu’une personne ait débloqué l’affaire.", "link": ["/g/?f=fall3&lang=fr", "Créer un groupe pour l’affaire 3"]},
+      {"q": "Combien coûte le jeu ?", "a": "L’acte I est gratuit. La suite de l’affaire coûte 4,99 € en un seul paiement, les trois affaires ensemble 9,99 €. Il n’y a ni abonnement ni publicité."}
     ]
   }
 }

@@ -1,0 +1,487 @@
+{
+  "lang": "fr",
+  "name": "Français",
+  "short": "FR",
+  "play_url": "spiel.html?lang=fr",
+  "audio": "lp/audio/fr_prolog.mp3",
+  "audio_len": "0:27",
+  "title": "Jeu d’enquête policière en ligne – Affaires vraies | Truth Files",
+  "description": "Résous de vraies affaires criminelles dans un jeu d’enquête : en solo, à deux ou en groupe, sur téléphone, tablette et ordinateur. Acte I gratuit, sans compte.",
+  "og_title": "Truth Files – Le Fiancé de Silberberg",
+  "og_description": "Aujourd’hui, on devait célébrer un mariage. Mais le fiancé est assis dans son fauteuil, mort. Une histoire vraie. Sauras-tu la résoudre ?",
+  "search": "Page d’accueil d’un jeu d’enquête policière d’après de vraies affaires historiques. Une lampe à la main, on explore une scène de crime plongée dans le noir et on y relève des indices. Suivent le panneau d’enquête, le déroulement du jeu, un extrait audio et le dossier de la première affaire. Style noir peint, brun sombre, papier et rouge sang.",
+  "lang_label": "Langue",
+  "scene_label": "La scène de crime",
+  "hero_alt": "Une chambre à l’aube. Un mort est assis dans un fauteuil à oreilles, un revolver gît sur le sol, un costume de marié est accroché à l’armoire.",
+  "based": "D’après une histoire vraie · Saxe, 1907",
+  "lines": [
+    "Le brigadier est parti.",
+    "La lampe est éteinte, l’affaire est classée.",
+    "Ici, plus personne ne cherche la vérité."
+  ],
+  "big": "Sauf toi.",
+  "task": "Prends la lampe. Éclaire la pièce.",
+  "task_touch": "Éclaire la pièce avec le doigt.",
+  "task2": "Continue. Quelque chose cloche ici.",
+  "count": "{n} indices sur 4",
+  "light_on": "Allumer la lumière",
+  "clues": [
+    {
+      "t": "Le mort",
+      "s": "Carl Wendler. On dirait qu’il vient juste de s’assoupir."
+    },
+    {
+      "t": "Sur le sol",
+      "s": "Un revolver. La gendarmerie conclut au suicide."
+    },
+    {
+      "t": "Sur l’armoire",
+      "s": "Le costume de marié. Repassé, prêt pour aujourd’hui."
+    },
+    {
+      "t": "Sur la commode",
+      "s": "Un bouquet de mariée. Des roses blanches, et une rouge."
+    }
+  ],
+  "verdict_h": "Une affaire dont plus personne ne veut.",
+  "verdict_q": "La gendarmerie dit que mon fils s’est tué. Moi, je vous dis qu’on l’a assassiné. Vous avez jusqu’à son enterrement.",
+  "verdict_who": "Auguste Wendler, mère du mort",
+  "accept": "Commencer l’enquête",
+  "more": "En savoir plus d’abord",
+  "scroll_label": "Descendre dans la page",
+  "true_kicker": "Du true crime à résoudre toi-même",
+  "true_h": "Chaque affaire de Truth&nbsp;Files<br>s’est vraiment produite.",
+  "true_p": "Nous racontons des affaires criminelles élucidées, tirées de l’histoire. Les noms et certains détails ont été changés, l’essentiel est vrai. Ce qui s’est réellement passé à l’époque, tu ne l’apprendras qu’après avoir porté ton accusation.",
+  "board_kicker": "Le panneau d’enquête",
+  "board_h": "L’un d’eux ment.<br><em>Au moins un.</em>",
+  "board_hint": "Touche une photo.",
+  "note": "Note",
+  "flip": "Retourner la note",
+  "people": [
+    {
+      "id": "lotte",
+      "n": "Lotte Krämer",
+      "r": "la fiancée, 22 ans",
+      "b": "Elle devait se marier le 14 mai. Aujourd’hui."
+    },
+    {
+      "id": "emil",
+      "n": "Emil Wendler",
+      "r": "frère du mort, 29 ans",
+      "b": "Une nuit blanche derrière lui. Il sent le tabac froid. Et il doit beaucoup d’argent à son frère."
+    },
+    {
+      "id": "kraemer",
+      "n": "Theodor Krämer",
+      "r": "maire, 55 ans",
+      "b": "Le premier personnage de la ville. Il reste debout et ne propose pas de chaise."
+    },
+    {
+      "id": "paul",
+      "n": "Paul Hartig",
+      "r": "commis, 25 ans",
+      "b": "Il triture sa casquette. Après-rasage bon marché, sueur froide."
+    },
+    {
+      "id": "minna",
+      "n": "Minna Lehmann",
+      "r": "bonne, 19 ans",
+      "b": "On l’a accusée de vol. Elle regarde sans cesse vers la porte."
+    },
+    {
+      "id": "wenzel",
+      "n": "Ottilie Wenzel",
+      "r": "logeuse, 61 ans",
+      "b": "C’est elle qui a trouvé le mort. « Un monsieur si distingué. Si ponctuel pour le loyer. »"
+    }
+  ],
+  "how_kicker": "Comment tu enquêtes",
+  "how_h": "Trois actes. Une accusation.",
+  "steps": [
+    {
+      "img": "ev_briefe",
+      "alt": "Des lettres et des enveloppes",
+      "no": "I",
+      "h": "Relever les indices",
+      "p": "29 indices : des lettres, des billets de train, des coupures de presse. Certains disent la vérité. D’autres, non."
+    },
+    {
+      "img": "ev_telegramm",
+      "alt": "Un télégramme",
+      "no": "II",
+      "h": "Interroger les témoins",
+      "p": "Onze personnes, quinze mensonges. Insiste, mets-leur les preuves sous les yeux et prête attention à ce qu’elles taisent."
+    },
+    {
+      "img": "ev_zeitung",
+      "alt": "Un journal de 1907",
+      "no": "III",
+      "h": "Désigner le coupable",
+      "p": "Qui, comment et pourquoi. Ton accusation est vérifiée point par point. Ensuite, tu apprends ce qui s’est réellement passé."
+    }
+  ],
+  "voice_kicker": "Tends l’oreille",
+  "voice_h": "Chaque personnage a sa propre voix.",
+  "voice_p": "Toute l’affaire est doublée en français, du prologue au verdict.",
+  "voice_tag": "Prologue",
+  "play": "Écouter le prologue",
+  "pause": "Pause",
+  "file_tab": "Dossier 1",
+  "stamp": "Acte I gratuit",
+  "case_meta": "Saxe, 1907 · 1 h 30 à 2 h 30 · 1 à 12 personnes · dès 16 ans",
+  "case_h": "Le Fiancé de Silberberg",
+  "case_p": "Un mort dans son fauteuil, une fiancée sans larmes, toute une petite ville pleine de secrets. Et les heures filent jusqu’à l’enterrement.",
+  "case_fine": "Sans compte, sans publicité. Dans le navigateur, sur téléphone comme sur ordinateur. Encore plus prenant avec le son.",
+  "case_lang_note": "",
+  "soon": "D’autres dossiers se préparent",
+  "locked": "Sous scellés",
+  "tagline": "Des affaires vraies. Ton enquête.",
+  "foot_note": "Toutes les voix sont générées par IA. Toutes les images sont peintes et ne montrent pas les vraies personnes.",
+  "imprint": "Mentions légales",
+  "privacy": "Confidentialité",
+  "imprint_url": "https://truthfiles.app/fr/mentions-legales/",
+  "privacy_url": "https://truthfiles.app/fr/confidentialite/",
+  "withdraw": "Renoncer au contrat ici",
+  "withdraw_url": "https://truthfiles.app/fr/retractation/",
+  "sales": "Conditions de vente",
+  "sales_url": "https://truthfiles.app/fr/conditions-de-vente/",
+  "og_locale": "fr_FR",
+  "h1_sub": "Jeu d’enquête · histoire vraie",
+  "genre": [
+    "Jeu d’enquête",
+    "Jeu de détective",
+    "Jeu d’énigmes",
+    "True crime"
+  ],
+  "faq_kicker": "Questions fréquentes",
+  "faq_h": "Bon à savoir avant d’enquêter.",
+  "faq": [
+    {
+      "q": "Qu’est-ce que Truth Files ?",
+      "a": "Truth Files est un jeu d’enquête policière pour adultes, dans lequel tu résous toi-même de vraies affaires criminelles historiques. Tu relèves des indices, tu interroges témoins et suspects, et tu portes ton accusation à la fin. Ce n’est qu’après que tu apprends ce qui s’est réellement passé."
+    },
+    {
+      "q": "Les affaires se sont-elles vraiment produites ?",
+      "a": "Oui. Chacune repose sur une affaire criminelle élucidée. Les noms et certaines intrigues secondaires ont été changés pour que tu ne puisses pas simplement chercher la réponse. L’essentiel de l’affaire est vrai."
+    },
+    {
+      "q": "Ce jeu de détective est-il gratuit ?",
+      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les trois affaires ensemble pour 9,99 €. Il n’y a pas d’abonnement."
+    },
+    {
+      "q": "Puis-je jouer à une affaire achetée sur plusieurs appareils ?",
+      "a": "Oui, un achat est valable sur 3 appareils au maximum (téléphone, tablette, ordinateur). Ouvre Truth Files sur l’autre appareil, touche « Déjà acheté ? Débloquer ici » dans l’affaire et saisis l’adresse e-mail de l’achat. Tu reçois par e-mail un code à six chiffres qui débloque l’affaire sur cet appareil. S’il t’en faut un quatrième, tu libères au passage l’un des anciens. Les achats effectués dans l’application du Play Store sont liés à ton compte Google."
+    },
+    {
+      "q": "Faut-il installer une application ?",
+      "a": "Non. Truth Files se joue directement dans le navigateur, sur téléphone, tablette ou ordinateur. C’est encore mieux avec le son, car tous les personnages parlent. Mais il n’est pas indispensable : chaque phrase prononcée s’affiche aussi à l’écran."
+    },
+    {
+      "q": "Combien de temps dure une affaire ?",
+      "a": "De 1 h 30 à 2 h 30, selon la minutie de ton enquête. Tu peux t’arrêter à tout moment, ta progression reste enregistrée dans ton navigateur."
+    },
+    {
+      "q": "Peut-on jouer à deux ou entre amis ?",
+      "a": "Oui. À deux, vous pouvez mener chaque enquête sur un seul écran. Le mode groupe, avec des rôles distincts, existe pour les trois affaires. Vous y jouez avec 2 à 6 appareils, que ce soit un téléphone, une tablette ou un ordinateur : chaque appareil reçoit son propre rôle et ses propres pièces, vous rejoignez la partie avec un code et vous mettez vos découvertes en commun lors de points d’enquête. À partir de sept personnes, on partage un appareil à deux, si bien que douze personnes peuvent jouer. Chaque appareil peut avoir sa propre langue. Pas besoin d’être dans la même pièce : chacun joue sur son appareil et vous vous parlez par téléphone ou en visio."
+    },
+    {
+      "q": "À qui s’adresse ce jeu d’enquête ?",
+      "a": "À tous ceux qui aiment le true crime, les énigmes policières et les histoires de détectives, dès 16 ans."
+    },
+    {
+      "q": "Dans quelles langues Truth Files est-il disponible ?",
+      "a": "Truth Files existe intégralement en français, en allemand et en anglais : le site, le jeu, toutes les voix et les dossiers à imprimer."
+    }
+  ],
+  "gate_btn": "Ouvrir le dossier",
+  "gate_sound": "À vivre avec le son : monte le volume",
+  "gate_quiet": "regarder sans le son",
+  "snd_on": "Son activé",
+  "snd_off": "Son coupé",
+  "snd_tap": "Toucher pour activer le son",
+  "play_free": "Essayer gratuitement",
+  "case_slug": "le-fiance-de-silberberg",
+  "case_title": "Le Fiancé de Silberberg – Jeu d’enquête, histoire vraie | Truth Files",
+  "case_description": "Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.",
+  "all_cases": "Toutes les affaires",
+  "hero_kicker": "Jeu d’enquête · Histoires vraies",
+  "hero_h": "De vrais crimes.<br><em>À toi d’enquêter.</em>",
+  "hero_p": "Truth Files transforme des affaires criminelles élucidées en jeu d’enquête. Tu relèves des indices, tu interroges témoins et suspects, et tu portes ton accusation à la fin. Ensuite, tu apprends ce qui s’est réellement passé.",
+  "cta_play": "Essayer la première affaire",
+  "cta_how": "Comment ça marche",
+  "trust": [
+    "Acte I gratuit",
+    "En solo ou en groupe avec 2 à 6 appareils",
+    "Sans compte, sans publicité",
+    "Dans le navigateur, sur téléphone et ordinateur",
+    "Voix intégrales en français"
+  ],
+  "how2_kicker": "Comment fonctionne Truth Files",
+  "how2_h": "Quatre étapes jusqu’à la vérité.",
+  "how2": [
+    {
+      "img": "hero",
+      "h": "Ouvrir l’affaire",
+      "p": "Chaque affaire commence sur les lieux du drame. On te confie le dossier, et un délai."
+    },
+    {
+      "img": "ev_briefe",
+      "h": "Relever les indices",
+      "p": "Des lettres, des billets de train, des coupures de presse. Tu rassembles les indices et tu les épingles sur ton panneau d’enquête."
+    },
+    {
+      "img": "zeugen2",
+      "h": "Interroger les témoins",
+      "p": "Chaque personnage a sa propre voix et ses propres secrets. Mets-lui les preuves sous les yeux et guette le moindre mensonge."
+    },
+    {
+      "img": "ev_zeitung",
+      "h": "Désigner le coupable",
+      "p": "Qui, comment et pourquoi ? Ton accusation est vérifiée. Ensuite, tu lis ce qui s’est réellement passé."
+    }
+  ],
+  "cases_kicker": "Les affaires",
+  "cases_h": "Choisis ton dossier.",
+  "case_no": "Affaire {n}",
+  "open_case": "Voir l’affaire",
+  "soon_p": "En préparation",
+  "feat_kicker": "Ce qui rend Truth Files différent",
+  "feat_h": "Pas un polar inventé.",
+  "feats": [
+    {
+      "h": "Des faits réels",
+      "p": "Chaque histoire repose sur une affaire criminelle élucidée. Les noms ont été changés, l’essentiel est vrai."
+    },
+    {
+      "h": "À écouter",
+      "p": "Le narrateur et les personnages ont chacun leur voix. L’idéal est de jouer au casque, mais chaque phrase s’affiche aussi à l’écran."
+    },
+    {
+      "h": "Des images peintes",
+      "p": "Chaque scène est peinte à la manière des tableaux anciens, du premier indice au verdict."
+    },
+    {
+      "h": "Prêt à jouer",
+      "p": "Rien à télécharger, aucun compte à créer. Ouvre ton navigateur et enquête."
+    }
+  ],
+  "lang_hint": "Cette page existe aussi en français.",
+  "lang_go": "Lire en français",
+  "lang_stay": "Fermer",
+  "story": [
+    "Chaque dossier commence par une nuit comme celle-ci.",
+    "Quelque part derrière ces fenêtres, quelqu’un ment.",
+    "Et personne d’autre que toi ne peut le prouver."
+  ],
+  "mother_audio": "lp/audio/fr_mutter.mp3",
+  "mother_play": "Écouter",
+  "scroll_hint": "Descends dans la nuit",
+  "install": "Installer l’application",
+  "install_ios": "Dans Safari, touche « Partager » en bas (le carré avec une flèche), puis « Sur l’écran d’accueil ».",
+  "post_privacy": "confidentialite/",
+  "post_nav": "Nouvelles affaires par e-mail",
+  "cta_group": "Jouer en groupe",
+  "grp_kicker": "En solo ou ensemble",
+  "grp_h": "Enquête en solo, à deux ou en groupe, avec jusqu’à six appareils.",
+  "grp_p": "Chaque affaire peut se résoudre en solo ou ensemble sur un même écran. Le mode groupe, avec des rôles distincts sur plusieurs appareils, existe pour les trois affaires. Chaque appareil, que ce soit un téléphone, une tablette ou un ordinateur, reçoit son propre rôle et son propre dossier. C’est seulement en réunissant ce que vous savez que tout s’éclaire.",
+  "grp": [
+    {
+      "h": "En solo",
+      "n": "1 personne",
+      "p": "Tu mènes l’enquête, tu relèves toi-même chaque indice et tu portes l’accusation à la fin."
+    },
+    {
+      "h": "À deux",
+      "n": "2 personnes",
+      "p": "Ensemble sur un même écran, ou chacun sur son appareil. À vous de décider qui ment."
+    },
+    {
+      "h": "En groupe",
+      "n": "2 à 6 appareils · affaires 1 à 3",
+      "p": "Chaque appareil détient une partie différente du dossier ; le reste, seuls les autres peuvent vous l’apprendre. On rejoint la partie avec un code, sans compte. À partir de sept, on partage un appareil à deux, et on peut ainsi jouer jusqu’à douze."
+    }
+  ],
+  "grp_print": "Pour une soirée jeux, les dossiers existent aussi en version à imprimer.",
+  "grp_btn_solo": "Jouer en solo",
+  "grp_btn_group": "Créer un groupe",
+  "grp_print_link": "Dossiers à imprimer (sur la page du groupe)",
+  "stats_h": "Ce qui t’attend dans la première affaire",
+  "stats": [
+    {
+      "n": 29,
+      "t": "indices"
+    },
+    {
+      "n": 11,
+      "t": "personnes"
+    },
+    {
+      "n": 15,
+      "t": "mensonges"
+    },
+    {
+      "n": 3,
+      "t": "actes"
+    }
+  ],
+  "lamp_hint": "Promène la lampe sur l’image.",
+  "cont_b": "Reprendre :",
+  "cont_akt": "Acte",
+  "cont_arch": "Aux archives",
+  "cont_btn": "Reprendre",
+  "app_play": "spiel.html?lang=fr&quelle=app",
+  "app_open": "Ouvrir le dossier",
+  "app_case_no": "Affaire 1 · Saxe, 1907",
+  "app_p": "Le matin de ses noces, le fiancé est assis dans son fauteuil, mort. Qui, dans cette maison, dit la vérité ?",
+  "app_meta": "Acte I gratuit · 1 h 30 à 2 h 30 · encore mieux avec le son",
+  "app_site": "Voir le site",
+  "app_skip": "Passer",
+  "more_cases": [
+    {
+      "h": "La Chanteuse d’Islington",
+      "ort": "Londres · 1910",
+      "p": "Une chanteuse disparaît de sa maison d’Islington. Pendant cinq mois, personne ne pose de questions. Puis le dossier arrive sur ton bureau."
+    },
+    {
+      "h": "La Rançon de Kenwood",
+      "ort": "Chicago · 1924",
+      "p": "Un garçon de quatorze ans disparaît sur le chemin du retour. Puis arrive une demande de rançon, et chaque heure compte."
+    }
+  ],
+  "buy_tag": "Acte I gratuit",
+  "buy_line": "Affaire complète à débloquer",
+  "owned": "Débloquée",
+  "prices_note": "L’acte I de chaque affaire est gratuit. Tu débloques la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les trois ensemble pour 9,99 €. Un seul paiement, sans abonnement.",
+  "more_kicker": "Autres dossiers",
+  "f2_h": "La Chanteuse d’Islington",
+  "f3_h": "La Rançon de Kenwood",
+  "buy_btn": "Débloquer l’affaire complète",
+  "akten_h": "Un autre dossier",
+  "akten_p": "Là aussi, le premier acte est gratuit. Tu retrouveras le Fiancé de Silberberg plus tard, aux archives.",
+  "akten_tip": "Notre suggestion pour toi",
+  "akten_other": "Choisir un autre dossier",
+  "akten_start": "Ouvrir le dossier",
+  "akten_cont": "Reprendre",
+  "gplay": "Application Android sur Google Play",
+  "facebook": "Truth Files sur Facebook",
+  "paket": "Les trois affaires",
+  "orte_kicker": "Les lieux",
+  "auftritt": {
+    "licht": "Allumer la lampe",
+    "aufgabe": "Rallume la lampe.",
+    "skip": "Passer",
+    "again": "Réécouter",
+    "krause": {
+      "wer": "Brigadier Krause",
+      "dauer": 12.47,
+      "zeilen": [
+        [
+          1.15,
+          "Non."
+        ],
+        [
+          2.34,
+          "Pour moi, l’affaire est classée."
+        ],
+        [
+          5.14,
+          "J’éteins la lampe,"
+        ],
+        [
+          7.43,
+          "je ferme à clé…"
+        ],
+        [
+          8.85,
+          "et je vais prendre mon petit déjeuner."
+        ]
+      ]
+    },
+    "mutter": {
+      "wer": "Auguste Wendler, mère du mort",
+      "dauer": 12.53,
+      "zeilen": [
+        [
+          0,
+          ""
+        ],
+        [
+          2.2,
+          "La gendarmerie dit que mon fils s’est tué."
+        ],
+        [
+          5.49,
+          "Moi, je vous dis"
+        ],
+        [
+          7.63,
+          "qu’on l’a assassiné."
+        ],
+        [
+          9.69,
+          "Vous avez jusqu’à son enterrement."
+        ]
+      ]
+    },
+    "ruf": {
+      "wer": "Auguste Wendler, la mère du mort",
+      "dunkel": "Une voix dans le noir",
+      "anfang": "Tu interroges le brigadier au sujet du mort.",
+      "hoeren": "Écouter sa réponse",
+      "licht": 1.9,
+      "dauer": 11.73,
+      "zeilen": [
+        [
+          0.6,
+          "Pas pour moi."
+        ],
+        [
+          1.9,
+          ""
+        ],
+        [
+          2.98,
+          "C’était mon fils."
+        ],
+        [
+          5.19,
+          "Je vous en prie…"
+        ],
+        [
+          6.93,
+          "aidez-moi."
+        ],
+        [
+          8.68,
+          "Prenez cette affaire !"
+        ]
+      ],
+      "frage": "Elle attend ta réponse.",
+      "ja": "Je prends l’affaire",
+      "mehr": "En savoir plus d’abord"
+    }
+  },
+  "fenster": {
+    "katze": "Chat",
+    "auf": "Touche une fenêtre et vois qui veille encore.",
+    "auf_maus": "Clique sur une fenêtre et vois qui veille encore.",
+    "s1": "Deux voix. Puis, soudain, le silence.",
+    "s2": "La lumière s’éteint. Quelqu’un sait que tu es là.",
+    "s3": "Derrière ce rideau, une mère pleure.",
+    "noch": "En face aussi, une lumière brûle encore.",
+    "fenster": "Fenêtre",
+    "hinein": "Entrer",
+    "zurueck": "Retour dans la rue"
+  },
+  "grp_frage": "Combien d’appareils mènent l’enquête ?",
+  "grp_du": "Toi",
+  "grp_geraet": "Appareil {n}",
+  "mappen": [
+    "Commissaire",
+    "Médecin légiste",
+    "Reporter",
+    "Détective",
+    "Famille",
+    "Écriture"
+  ]
+}

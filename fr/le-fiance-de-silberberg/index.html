@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Fiancé de Silberberg – Jeu d’enquête, histoire vraie | Truth Files</title>
+<meta name="claude:search" content="Page d’accueil d’un jeu d’enquête policière d’après de vraies affaires historiques. Une lampe à la main, on explore une scène de crime plongée dans le noir et on y relève des indices. Suivent le panneau d’enquête, le déroulement du jeu, un extrait audio et le dossier de la première affaire. Style noir peint, brun sombre, papier et rouge sang.">
+<meta name="description" content="Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="https://truthfiles.app/fr/le-fiance-de-silberberg/">
+<link rel="alternate" hreflang="de" href="https://truthfiles.app/de/der-braeutigam-von-silberberg/">
+<link rel="alternate" hreflang="en" href="https://truthfiles.app/en/the-bridegroom-of-silberberg/">
+<link rel="alternate" hreflang="fr" href="https://truthfiles.app/fr/le-fiance-de-silberberg/">
+<link rel="alternate" hreflang="x-default" href="https://truthfiles.app/en/the-bridegroom-of-silberberg/">
+<meta property="og:title" content="Truth Files – Le Fiancé de Silberberg">
+<meta property="og:description" content="Aujourd’hui, on devait célébrer un mariage. Mais le fiancé est assis dans son fauteuil, mort. Une histoire vraie. Sauras-tu la résoudre ?">
+<meta property="og:image" content="https://truthfiles.app/lp/og.jpg">
+<meta property="og:url" content="https://truthfiles.app/fr/le-fiance-de-silberberg/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../lp/hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="../../lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../lp/fonts/SpecialElite-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Truth Files">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../lp/fonts.css">
+<link rel="stylesheet" href="../../lp/site.css?v=24">
+<link rel="stylesheet" href="../../lp/auftritt.css?v=3">
+</head>
+<body>
+<script>try{if([sessionStorage.getItem('tf_an'),sessionStorage.getItem('tf_auf')].includes('fall1'))document.documentElement.classList.add('an')}catch(e){}</script>
+<!-- 1 · Der Raum im Dunkeln -->
+<section id="scene" aria-label="La scène de crime">
+  <div class="stage" id="stage">
+    <img class="dark" src="../../lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="../../lp/hero.webp" alt="Une chambre à l’aube. Un mort est assis dans un fauteuil à oreilles, un revolver gît sur le sol, un costume de marié est accroché à l’armoire.">
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+
+  <h1 class="vh">Le Fiancé de Silberberg</h1>
+  <header class="brand"><a class="home" href="../" title="Toutes les affaires"><span>Truth</span> <b>Files</b><small>Jeu d’enquête · histoire vraie</small></a></header>
+  <nav class="langs" aria-label="Langue"><a href="../../de/der-braeutigam-von-silberberg/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/the-bridegroom-of-silberberg/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="../../fr/le-fiance-de-silberberg/" hreflang="fr" lang="fr" data-lang="fr" aria-current="true" title="Français">FR</a></nav>
+
+  <button class="snd" id="snd" type="button" aria-pressed="true" title="Son coupé"><span class="ico" aria-hidden="true"></span><span class="lbl">Son coupé</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>Ouvrir le dossier</b><small>À vivre avec le son : monte le volume</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">regarder sans le son</button>
+  </div>
+  <div class="cold" id="cold">
+    <span class="based">D’après une histoire vraie · Saxe, 1907</span>
+    <p class="tw" data-t="Le brigadier est parti."></p>
+    <p class="tw" data-t="La lampe est éteinte, l’affaire est classée."></p>
+    <p class="tw" data-t="Ici, plus personne ne cherche la vérité."></p>
+    <p class="big hide" id="big">Sauf toi.</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">Prends la lampe. Éclaire la pièce.</span></p>
+      <div class="count" id="cnt">0 indices sur 4</div>
+      <button class="lightbtn" id="lightOn">Allumer la lumière</button>
+    </div>
+  </div>
+
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../../lp/auguste.webp" alt="Auguste Wendler, mère du mort" fetchpriority="low">
+    <div>
+      <h2 id="vh">Une affaire dont plus personne ne veut.</h2>
+      <q>La gendarmerie dit que mon fils s’est tué. Moi, je vous dis qu’on l’a assassiné. Vous avez jusqu’à son enterrement.</q>
+      <small>Auguste Wendler, mère du mort <button class="momplay" id="momPlay" type="button" aria-label="Écouter">▶ Écouter</button></small>
+      <audio id="mom" src="../../lp/audio/fr_mutter.mp3" preload="auto"></audio>
+      <div class="acts">
+        <a class="btn" href="../../spiel.html?lang=fr&amp;los=1" data-weiter>Commencer l’enquête</a>
+        <a class="btn ghost" href="#wahr">En savoir plus d’abord</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scrollhint" href="#wahr" aria-label="Descendre dans la page"><span></span></a>
+</section>
+
+<!-- 2 · Wahr -->
+<section id="wahr" class="band town">
+  <div class="bg" data-bg="../../lp/stadt.webp"></div>
+  <div class="inner rv">
+    <p class="kicker">Du true crime à résoudre toi-même</p>
+    <h2>Chaque affaire de Truth&nbsp;Files<br>s’est vraiment produite.</h2>
+    <p class="lead">Nous racontons des affaires criminelles élucidées, tirées de l’histoire. Les noms et certains détails ont été changés, l’essentiel est vrai. Ce qui s’est réellement passé à l’époque, tu ne l’apprendras qu’après avoir porté ton accusation.</p>
+  </div>
+</section>
+
+<!-- 3 · Die Verdächtigen -->
+<section id="board" class="band">
+  <div class="inner">
+    <p class="kicker rv">Le panneau d’enquête</p>
+    <h2 class="rv">L’un d’eux ment.<br><em>Au moins un.</em></h2>
+    <div class="cork" id="cork">
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+      <button class="card" style="--rot:-4deg" aria-label="Lotte Krämer, la fiancée, 22 ans. Retourner la note"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/lotte.webp" alt="Lotte Krämer, la fiancée, 22 ans" loading="lazy" width="560" height="746"><span>Lotte Krämer</span><small>la fiancée, 22 ans</small></div><div class="back"><b>Note</b>Elle devait se marier le 14 mai. Aujourd’hui.</div></div></button>
+      <button class="card" style="--rot:3deg" aria-label="Emil Wendler, frère du mort, 29 ans. Retourner la note"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/emil.webp" alt="Emil Wendler, frère du mort, 29 ans" loading="lazy" width="560" height="746"><span>Emil Wendler</span><small>frère du mort, 29 ans</small></div><div class="back"><b>Note</b>Une nuit blanche derrière lui. Il sent le tabac froid. Et il doit beaucoup d’argent à son frère.</div></div></button>
+      <button class="card" style="--rot:-2deg" aria-label="Theodor Krämer, maire, 55 ans. Retourner la note"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/kraemer.webp" alt="Theodor Krämer, maire, 55 ans" loading="lazy" width="560" height="746"><span>Theodor Krämer</span><small>maire, 55 ans</small></div><div class="back"><b>Note</b>Le premier personnage de la ville. Il reste debout et ne propose pas de chaise.</div></div></button>
+      <button class="card" style="--rot:2.5deg" aria-label="Paul Hartig, commis, 25 ans. Retourner la note"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/paul.webp" alt="Paul Hartig, commis, 25 ans" loading="lazy" width="560" height="746"><span>Paul Hartig</span><small>commis, 25 ans</small></div><div class="back"><b>Note</b>Il triture sa casquette. Après-rasage bon marché, sueur froide.</div></div></button>
+      <button class="card" style="--rot:-3deg" aria-label="Minna Lehmann, bonne, 19 ans. Retourner la note"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/minna.webp" alt="Minna Lehmann, bonne, 19 ans" loading="lazy" width="560" height="746"><span>Minna Lehmann</span><small>bonne, 19 ans</small></div><div class="back"><b>Note</b>On l’a accusée de vol. Elle regarde sans cesse vers la porte.</div></div></button>
+      <button class="card" style="--rot:4deg" aria-label="Ottilie Wenzel, logeuse, 61 ans. Retourner la note"><span class="pin"></span><div class="flip"><div class="face"><img src="../../lp/wenzel.webp" alt="Ottilie Wenzel, logeuse, 61 ans" loading="lazy" width="560" height="746"><span>Ottilie Wenzel</span><small>logeuse, 61 ans</small></div><div class="back"><b>Note</b>C’est elle qui a trouvé le mort. « Un monsieur si distingué. Si ponctuel pour le loyer. »</div></div></button>
+    </div>
+    <p class="hint rv">Touche une photo.</p>
+  </div>
+</section>
+
+<!-- 4 · So ermittelst du -->
+<section id="how" class="band paper">
+  <div class="inner">
+    <p class="kicker rv">Comment tu enquêtes</p>
+    <h2 class="rv">Trois actes. Une accusation.</h2>
+    <ol class="steps">
+      <li class="rv"><img src="../../lp/ev_briefe.webp" alt="Des lettres et des enveloppes" loading="lazy"><span class="no">I</span><h3>Relever les indices</h3><p>29 indices : des lettres, des billets de train, des coupures de presse. Certains disent la vérité. D’autres, non.</p></li>
+      <li class="rv"><img src="../../lp/ev_telegramm.webp" alt="Un télégramme" loading="lazy"><span class="no">II</span><h3>Interroger les témoins</h3><p>Onze personnes, quinze mensonges. Insiste, mets-leur les preuves sous les yeux et prête attention à ce qu’elles taisent.</p></li>
+      <li class="rv"><img src="../../lp/ev_zeitung.webp" alt="Un journal de 1907" loading="lazy"><span class="no">III</span><h3>Désigner le coupable</h3><p>Qui, comment et pourquoi. Ton accusation est vérifiée point par point. Ensuite, tu apprends ce qui s’est réellement passé.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · Hör hin -->
+<section id="voice" class="band">
+  <div class="inner voicebox rv">
+    <button class="play" id="play" aria-label="Écouter le prologue"><span class="ico"></span></button>
+    <div>
+      <p class="kicker">Tends l’oreille</p>
+      <h2>Chaque personnage a sa propre voix.</h2>
+      <p class="lead">Toute l’affaire est doublée en français, du prologue au verdict. <span class="dim">Prologue ·&nbsp;0:27</span></p>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+    </div>
+    <audio id="aud" src="../../lp/audio/fr_prolog.mp3" preload="none"></audio>
+  </div>
+</section>
+
+<!-- 6 · Der Fall -->
+<section id="case" class="band final">
+  <div class="bg" data-bg="../../lp/friedhof.webp"></div>
+  <div class="inner">
+    <div class="file rv" data-fall="fall1">
+      <div class="tab">Dossier 1</div>
+      <div class="stamp" data-owned="Débloquée">Acte I gratuit</div>
+      <p class="meta">Saxe, 1907 · 1 h 30 à 2 h 30 · 1 à 12 personnes · dès 16 ans</p>
+      <h2>Le Fiancé de Silberberg</h2>
+      <p>Un mort dans son fauteuil, une fiancée sans larmes, toute une petite ville pleine de secrets. Et les heures filent jusqu’à l’enterrement.</p>
+      <a class="btn big" href="../../spiel.html?lang=fr" data-weiter>Essayer gratuitement</a>
+      
+      <p class="fine">Sans compte, sans publicité. Dans le navigateur, sur téléphone comme sur ordinateur. Encore plus prenant avec le son.</p>
+    </div>
+    <div class="soon rv">
+      <p class="kicker">Autres dossiers</p>
+      <div class="covers">
+        <a class="open" href="../la-chanteuse-d-islington/" data-fall="fall2"><figure><img src="../../lp/covers/cover_london.webp" alt="" loading="lazy"><figcaption><b>Affaire 2</b>La Chanteuse d’Islington<small data-owned="Débloquée">Acte I gratuit</small></figcaption></figure></a>
+        <a class="open" href="../la-rancon-de-kenwood/" data-fall="fall3"><figure><img src="../../lp/covers/cover_chicago.webp" alt="" loading="lazy"><figcaption><b>Affaire 3</b>La Rançon de Kenwood<small data-owned="Débloquée">Acte I gratuit</small></figcaption></figure></a>
+      </div>
+      <div class="tfpostw" data-tfpost="fallseite" data-lang="fr" data-privacy="../confidentialite/" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>Des affaires vraies. Ton enquête.</p>
+  <p class="dim">Toutes les voix sont générées par IA. Toutes les images sont peintes et ne montrent pas les vraies personnes.</p>
+  <p><a class="back" href="../">← Toutes les affaires</a></p>
+  <p class="fusslinks"><a class="gplay" href="https://play.google.com/store/apps/details?id=app.truthfiles" rel="noopener">Application Android sur Google Play</a></p>
+  <nav><a href="https://truthfiles.app/fr/mentions-legales/">Mentions légales</a> · <a href="https://truthfiles.app/fr/confidentialite/">Confidentialité</a> · <a href="https://truthfiles.app/fr/conditions-de-vente/">Conditions de vente</a> · <a href="https://truthfiles.app/fr/retractation/">Renoncer au contrat ici</a></nav>
+  <nav class="langs foot" aria-label="Langue"><a href="../../de/der-braeutigam-von-silberberg/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/the-bridegroom-of-silberberg/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="../../fr/le-fiance-de-silberberg/" hreflang="fr" lang="fr" data-lang="fr" aria-current="true" title="Français">FR</a></nav>
+</footer>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://truthfiles.app/#org", "name": "Truth Files", "url": "https://truthfiles.app/", "logo": {"@type": "ImageObject", "url": "https://truthfiles.app/icons/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://play.google.com/store/apps/details?id=app.truthfiles", "https://www.facebook.com/truthfiles.krimispiele", "https://www.facebook.com/truthfiles.truecrime"]}, {"@type": "WebSite", "@id": "https://truthfiles.app/#website", "url": "https://truthfiles.app/", "name": "Truth Files", "inLanguage": ["de", "en", "fr"], "publisher": {"@id": "https://truthfiles.app/#org"}}, {"@type": "WebPage", "@id": "https://truthfiles.app/fr/le-fiance-de-silberberg/", "url": "https://truthfiles.app/fr/le-fiance-de-silberberg/", "name": "Le Fiancé de Silberberg – Jeu d’enquête, histoire vraie | Truth Files", "description": "Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.", "inLanguage": "fr", "isPartOf": {"@id": "https://truthfiles.app/#website"}, "about": {"@id": "https://truthfiles.app/fr/le-fiance-de-silberberg/#case"}, "primaryImageOfPage": "https://truthfiles.app/lp/og.jpg", "breadcrumb": {"@id": "https://truthfiles.app/fr/le-fiance-de-silberberg/#pfad"}}, {"@type": "BreadcrumbList", "@id": "https://truthfiles.app/fr/le-fiance-de-silberberg/#pfad", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Truth Files", "item": "https://truthfiles.app/fr/"}, {"@type": "ListItem", "position": 2, "name": "Le Fiancé de Silberberg", "item": "https://truthfiles.app/fr/le-fiance-de-silberberg/"}]}, {"@type": ["VideoGame", "WebApplication"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "Android, iOS, Windows, macOS", "inLanguage": ["de", "en", "fr"], "typicalAgeRange": "16-", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 16}, "installUrl": "https://play.google.com/store/apps/details?id=app.truthfiles", "@id": "https://truthfiles.app/fr/le-fiance-de-silberberg/#case", "name": "Le Fiancé de Silberberg", "url": "https://truthfiles.app/fr/le-fiance-de-silberberg/", "description": "Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.", "image": "https://truthfiles.app/lp/og.jpg", "genre": ["Jeu d’enquête", "Jeu de détective", "Jeu d’énigmes", "True crime"], "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 12}, "timeRequired": "PT2H", "isPartOf": {"@id": "https://truthfiles.app/#game"}, "publisher": {"@id": "https://truthfiles.app/#org"}, "offers": [{"@type": "Offer", "name": "Acte I gratuit", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/fr/le-fiance-de-silberberg/"}, {"@type": "Offer", "name": "Le Fiancé de Silberberg", "price": "2.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/fr/le-fiance-de-silberberg/"}]}]}</script>
+<script type="application/json" id="i18n">{"clues": [{"t": "Le mort", "s": "Carl Wendler. On dirait qu’il vient juste de s’assoupir."}, {"t": "Sur le sol", "s": "Un revolver. La gendarmerie conclut au suicide."}, {"t": "Sur l’armoire", "s": "Le costume de marié. Repassé, prêt pour aujourd’hui."}, {"t": "Sur la commode", "s": "Un bouquet de mariée. Des roses blanches, et une rouge."}], "people": [{"id": "lotte", "n": "Lotte Krämer", "r": "la fiancée, 22 ans", "b": "Elle devait se marier le 14 mai. Aujourd’hui."}, {"id": "emil", "n": "Emil Wendler", "r": "frère du mort, 29 ans", "b": "Une nuit blanche derrière lui. Il sent le tabac froid. Et il doit beaucoup d’argent à son frère."}, {"id": "kraemer", "n": "Theodor Krämer", "r": "maire, 55 ans", "b": "Le premier personnage de la ville. Il reste debout et ne propose pas de chaise."}, {"id": "paul", "n": "Paul Hartig", "r": "commis, 25 ans", "b": "Il triture sa casquette. Après-rasage bon marché, sueur froide."}, {"id": "minna", "n": "Minna Lehmann", "r": "bonne, 19 ans", "b": "On l’a accusée de vol. Elle regarde sans cesse vers la porte."}, {"id": "wenzel", "n": "Ottilie Wenzel", "r": "logeuse, 61 ans", "b": "C’est elle qui a trouvé le mort. « Un monsieur si distingué. Si ponctuel pour le loyer. »"}], "task": "Prends la lampe. Éclaire la pièce.", "task_touch": "Éclaire la pièce avec le doigt.", "task2": "Continue. Quelque chose cloche ici.", "count": "{n} indices sur 4", "play": "Écouter le prologue", "pause": "Pause", "note": "Note", "flip": "Retourner la note", "snd_on": "Son activé", "snd_off": "Son coupé", "nur": 0, "auftritt": {"licht": "Allumer la lampe", "aufgabe": "Rallume la lampe.", "skip": "Passer", "again": "Réécouter", "krause": {"wer": "Brigadier Krause", "dauer": 12.47, "zeilen": [[1.15, "Non."], [2.34, "Pour moi, l’affaire est classée."], [5.14, "J’éteins la lampe,"], [7.43, "je ferme à clé…"], [8.85, "et je vais prendre mon petit déjeuner."]]}, "mutter": {"wer": "Auguste Wendler, mère du mort", "dauer": 12.53, "zeilen": [[0, ""], [2.2, "La gendarmerie dit que mon fils s’est tué."], [5.49, "Moi, je vous dis"], [7.63, "qu’on l’a assassiné."], [9.69, "Vous avez jusqu’à son enterrement."]]}, "ruf": {"wer": "Auguste Wendler, la mère du mort", "dunkel": "Une voix dans le noir", "anfang": "Tu interroges le brigadier au sujet du mort.", "hoeren": "Écouter sa réponse", "licht": 1.9, "dauer": 11.73, "zeilen": [[0.6, "Pas pour moi."], [1.9, ""], [2.98, "C’était mon fils."], [5.19, "Je vous en prie…"], [6.93, "aidez-moi."], [8.68, "Prenez cette affaire !"]], "frage": "Elle attend ta réponse.", "ja": "Je prends l’affaire", "mehr": "En savoir plus d’abord"}}}</script>
+<script type="application/json" id="alt">{"de": {"url": "../../de/der-braeutigam-von-silberberg/", "hint": "Diese Seite gibt es auch auf Deutsch.", "go": "Auf Deutsch lesen", "stay": "Schließen"}, "en": {"url": "../../en/the-bridegroom-of-silberberg/", "hint": "This page is also available in English.", "go": "Read in English", "stay": "Close"}}</script>
+<script src="../../lp/lang.js"></script>
+<script src="../../lp/pwa.js?v=7" defer></script>
+<script src="../../lp/auftritt.js?v=6"></script>
+<script src="../../lp/site.js?v=6"></script>
+<script src="../../lp/post.js?v=2" defer></script>
+<script src="../../lp/frei.js?v=6" defer></script>
+<script src="../../lp/zaehl.js" defer></script>
+<script src="../../lp/weiter.js?v=8" defer data-weiter data-hier="fall1" data-f2="La Chanteuse d’Islington" data-f3="La Rançon de Kenwood" data-play="../../spiel.html?lang=fr" data-cont="Reprendre :" data-case="Le Fiancé de Silberberg" data-akt="Acte" data-arch="Aux archives" data-btn="Reprendre"></script>
+</body>
+</html>

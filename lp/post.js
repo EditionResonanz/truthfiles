@@ -17,6 +17,7 @@ const T = {
        done: 'Du stehst auf der Liste. Wir melden uns, sobald die nächste Akte freigegeben ist.',
        bad: 'Diese Adresse sieht nicht richtig aus.', err: 'Das hat gerade nicht geklappt. Bitte versuche es später noch einmal.',
        schon: 'Auf diesem Gerät ist schon eine Adresse eingetragen. Du kannst hier eine weitere eintragen.'},
+  fr: {k: "Le prochain dossier", h: "Préviens-moi quand une nouvelle affaire sort.", p: "Un court e-mail à la sortie de la prochaine affaire vraie. Rien d’autre.", ph: "ton@email.fr", b: "Me prévenir", no: "Non merci", legal: "Tu recevras d’abord un e-mail de confirmation. Tu peux te désinscrire à tout moment grâce au lien présent dans chaque e-mail. ", priv: "Confidentialité", sent: "C’est presque fini. Clique sur le lien dans l’e-mail que nous venons de t’envoyer (regarde aussi dans les spams).", done: "Tu es sur la liste. Nous te préviendrons dès la sortie du prochain dossier.", bad: "Cette adresse ne semble pas correcte.", err: "Cela n’a pas fonctionné. Réessaie plus tard.", schon: "Une adresse est déjà inscrite sur cet appareil. Tu peux en ajouter une autre ici."},
   en: {k: 'The next file', h: 'Tell me when a new case is released.',
        p: 'One short email when the next true case is released. Nothing else.',
        ph: 'you@email.com', b: 'Notify me', no: 'No thanks',
@@ -53,14 +54,14 @@ function style(){
 }
 function mount(el, o = {}){
   if (!el) return null;
-  const lang = o.lang === 'en' ? 'en' : 'de', t = T[lang], st = get();
+  const lang = o.lang === 'en' || o.lang === 'fr' ? o.lang : 'de', t = T[lang], st = get();
   if ((st === 'nein' || st === 'wartet') && o.nein) { el.hidden = true; return null; }
   style();
   const box = document.createElement('div'); box.className = 'tfpost';
   if (st === 'an' && o.nein) { el.hidden = true; return null; }    // im Spiel nicht nochmal zeigen
   // Auf der Website immer das Formular (Bernd 21.12.: das Briefsymbol darf nie ins Leere führen, vielleicht will jemand
   // eine andere Adresse eintragen). Ist auf dem Gerät schon jemand eingetragen, steht nur ein Hinweis darüber.
-  const priv = o.privacy || (lang === 'en' ? '/en/privacy/' : '/de/datenschutz/');
+  const priv = o.privacy || ({en: '/en/privacy/', fr: '/fr/confidentialite/'}[lang] || '/de/datenschutz/');
   box.innerHTML = `<p class="k"></p><h3></h3><p class="p"></p>
 <form novalidate><input type="email" name="email" autocomplete="email" inputmode="email" required>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -100,7 +101,7 @@ function mount(el, o = {}){
 // Bestätigen oder abmelden auf /xx/post/?a=ok|ab&t=…
 function link(el, lang){
   const u = new URLSearchParams(location.search), a = u.get('a'), tk = u.get('t') || '';
-  const L = lang === 'en' ? {
+  const L = lang === 'fr' ? {ok: ["C’est confirmé.", "Nous te préviendrons dès la sortie de la prochaine affaire."], ab: ["Désinscription terminée.", "Ton adresse a été supprimée. Tu ne recevras plus d’e-mails."], bad: ["Ce lien n’est plus valable.", "Il a peut-être déjà été utilisé. Tu peux t’inscrire de nouveau sur la page d’accueil."], err: ["Cela n’a pas fonctionné.", "Rouvre le lien dans un instant."], wait: "Un instant …", frage: {ok: ["Confirmer l’inscription", "Touche le bouton pour confirmer que tu veux recevoir un e-mail à la sortie d’une nouvelle affaire.", "Oui, préviens-moi"], ab: ["Se désinscrire", "Touche le bouton et ton adresse sera supprimée. Tu ne recevras plus d’e-mails.", "Se désinscrire"]}} : lang === 'en' ? {
     ok: ['Confirmed.', 'You will hear from us when the next case is released.'],
     ab: ['Unsubscribed.', 'Your address has been deleted. No more emails.'],
     bad: ['This link is no longer valid.', 'Perhaps it was already used. You can sign up again on the start page.'],

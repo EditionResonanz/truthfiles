@@ -1,6 +1,7 @@
 /* Zeigt auf Übersicht und Fallseite „Freigeschaltet“, wo ein Fall auf diesem Gerät gekauft ist (tf_kauf von lp/kauf.js).
    Der Knopf „Ganzen Fall freischalten“ auf den Fallkarten öffnet das Kaufblatt (lp/kauf.js). */
 (function(){
+  var seite = (document.documentElement.lang || 'de').slice(0, 2), lang = /^(en|fr)$/.test(seite) ? seite : 'de';
   /* Direkt nach einem Kauf (lp/kauf.js legt tf_stempel ab): Die Karte kommt ins Bild, dann wird „Freigeschaltet“ daraufgestempelt. */
   var warten = [];
   try { warten = JSON.parse(sessionStorage.getItem('tf_stempel') || '[]') || []; sessionStorage.removeItem('tf_stempel'); } catch (e) {}
@@ -8,7 +9,6 @@
     var karten = [];
     for (var i = 0; i < warten.length; i++){ var k = document.querySelector('a[data-fall="' + warten[i] + '"]'); if (k) karten.push(k); }
     if (!karten.length){ warten = []; zeigen(); return; }
-    var en = (document.documentElement.lang || 'de').slice(0, 2) === 'en';
     var ruhig = false; try { ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     for (i = 0; i < karten.length; i++) karten[i].classList.add('in');
     var ziel = karten[0].querySelector('.stamp') || karten[0];
@@ -25,7 +25,7 @@
       warten = warten.filter(function(x){ return x !== f; }); zeigen();
       k.classList.add('gestempelt'); if (ruhig) k.classList.add('ruhig');
       var st = k.querySelector('.stamp'); if (st) st.setAttribute('role', 'status');
-      var b = k.querySelector('.btn'); if (b) b.textContent = en ? 'Start investigating' : 'Jetzt ermitteln';
+      var b = k.querySelector('.btn'); if (b) b.textContent = {de: 'Jetzt ermitteln', en: 'Start investigating', fr: 'Commencer l’enquête'}[lang];
       setTimeout(function(){ einer(n + 1); }, ruhig ? 0 : 650);
     }
     setTimeout(function(){ einer(0); }, ruhig ? 0 : 1100);
@@ -39,7 +39,7 @@
       if (f.indexOf(fa) < 0 || warten.indexOf(fa) >= 0) continue;
       /* Wer einen Fall besitzt, kommt von der Karte direkt ins Spiel statt auf die Vorstellungsseite. */
       var spiel = {fall1: '/spiel.html', fall2: '/fall2/', fall3: '/fall3/'}[fa];
-      if (spiel && els[i].tagName === 'A' && /silberberg|islington|kenwood/.test(els[i].getAttribute('href') || '')) els[i].setAttribute('href', spiel + '?lang=' + ((document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de'));
+      if (spiel && els[i].tagName === 'A' && /silberberg|islington|kenwood/.test(els[i].getAttribute('href') || '')) els[i].setAttribute('href', spiel + '?lang=' + lang);
       els[i].classList.add('frei');
       var o = els[i].querySelectorAll('[data-owned]');
       for (var k = 0; k < o.length; k++) o[k].textContent = o[k].getAttribute('data-owned');
@@ -52,13 +52,12 @@
     var f = []; try { f = (JSON.parse(localStorage.getItem('tf_kauf') || '{}').faelle) || []; } catch (e) {}
     if (window.tfKauf) f = window.tfKauf.faelle();
     if (!f.length) return;
-    var lang = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
     var z = ''; try { z = localStorage.getItem('tf_zuletzt') || ''; } catch (e) {}
     var w = f.indexOf(z) >= 0 ? z : f.slice().sort()[0];
     var K = {fall1: 'kaltakte_fall1_v2', fall2: 'truthfiles_fall2_v1', fall3: 'truthfiles_fall3_v1'}, S = null;
     try { S = JSON.parse(localStorage.getItem(K[w]) || 'null'); } catch (e) {}
     var lief = !!(S && (S.started || S.solved));
-    var t = lang === 'en' ? (lief ? 'Continue your case' : 'Play your case') : (lief ? 'Deinen Fall weiterspielen' : 'Deinen Fall spielen');
+    var t = {de: ['Deinen Fall spielen', 'Deinen Fall weiterspielen'], en: ['Play your case', 'Continue your case'], fr: ['Jouer ton affaire', 'Reprendre ton affaire']}[lang][lief ? 1 : 0];
     var u = (w === 'fall1' ? '/spiel.html' : '/' + w + '/') + '?lang=' + lang;
     var bs = document.querySelectorAll('a.btn[data-weiter]');
     for (var i = 0; i < bs.length; i++){
@@ -72,10 +71,9 @@
     if (!b) return;
     if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
     ev.preventDefault(); ev.stopPropagation();
-    var lang = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
     function los(){ window.tfKauf.wennFrei(zeigen); window.tfKauf.wennFrei(knopf); window.tfKauf.schranke({fall: b.getAttribute('data-kauf'), lang: lang, quelle: 'karte', onFrei: zeigen}); }
     if (window.tfKauf) return los();
-    var s = document.createElement('script'); s.src = '/lp/kauf.js?v=2'; s.onload = function(){ if (window.tfKauf) los(); }; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/lp/kauf.js?v=7'; s.onload = function(){ if (window.tfKauf) los(); }; document.head.appendChild(s);
   }
   document.addEventListener('click', auf, true);
   document.addEventListener('keydown', auf, true);

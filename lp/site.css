@@ -226,12 +226,14 @@ footer nav{margin-top:14px}
 .gatebtn:hover .seal,.gatebtn:focus-visible .seal{background:rgba(201,162,92,.12)}
 .gatequiet{background:none;border:0;color:var(--dim);font:12px var(--sans);letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
 @keyframes sealpulse{0%{box-shadow:0 0 0 0 rgba(201,162,92,.45)}80%,100%{box-shadow:0 0 0 22px rgba(201,162,92,0)}}
-.snd{position:absolute;z-index:8;top:max(16px,env(safe-area-inset-top));right:118px;display:flex;align-items:center;gap:6px;background:rgba(11,9,8,.55);border:1px solid rgba(238,228,210,.18);border-radius:30px;padding:8px 12px;color:var(--dim);font:600 12px var(--sans);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.snd{position:absolute;z-index:8;top:max(16px,env(safe-area-inset-top));right:158px;display:flex;align-items:center;gap:6px;background:rgba(11,9,8,.55);border:1px solid rgba(238,228,210,.18);border-radius:30px;padding:8px 12px;color:var(--dim);font:600 12px var(--sans);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .snd:hover{color:var(--txt)}
 .snd .ico{width:14px;height:12px;background:currentColor;clip-path:polygon(0 30%,30% 30%,65% 0,65% 100%,30% 70%,0 70%);position:relative}
 .snd.off .ico{opacity:.5}
 .snd.off .lbl{color:var(--brass)}
 @media (max-width:820px){.snd .lbl{display:none}.snd{padding:8px 10px}}
+@media (max-width:430px){.langs:not(.foot) a{min-width:34px;padding:7px 6px}.snd{right:138px}}
+@media (max-width:350px){.brand h1 small,.brand a.home small{font-size:9.5px;letter-spacing:.02em}}
 @media (prefers-reduced-motion:reduce){.gatebtn .seal{animation:none}}
 
 /* Handy: Ablage für Fundstücke */

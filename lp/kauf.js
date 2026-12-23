@@ -75,6 +75,7 @@ const T = {
     kennXG: 'Damit die Gruppe weiterspielen kann, muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf ein, dann bekommst du einen Code. Das kostet nichts.',
     kennXGApp: 'Damit die Gruppe weiterspielen kann, muss die Kasse deinen Kauf auf diesem Gerät kennen. Gib einmal die E-Mail-Adresse vom Kauf oder deinen Freischaltcode ein. Das kostet nichts.', kennOkG: 'Bestätigt. Die Gruppe kann weiterspielen.', kennNein: 'Zu {f} kennt die Kasse unter dieser Angabe keinen Kauf.', zKein: 'Zu diesem Kauf gehört keine Live-Stimme für {f}.',
   },
+  fr: {bed: "Conditions de vente et droit de rétractation", titel: "L’affaire continue", frei1: "Débloquer la suite de l’affaire", frei: "Débloquer cette affaire", alle: "Les trois affaires", alleKl: "Affaires 1 à 3", statt: "prix normal {p}", spar: "−33 %", spar1: "−40 %", einf: "Prix de lancement · prix normal 4,99 € par affaire", nur: "Cette affaire seulement", einmal: "Paiement unique, sans abonnement ni publicité. Ta progression est conservée.", spaeter: "Plus tard", wieder: "Déjà acheté ? Restaurer les achats", mail: "Adresse e-mail de l’achat", holen: "Envoyer le code", code: "Code de déblocage", codeDa: "Si un achat correspond à {m}, un code à six chiffres vient d’y être envoyé. Il est valable 15 minutes. Regarde aussi dans les spams. Si rien n’arrive, vérifie l’adresse : ce doit être celle de l’achat.", code6: "Code reçu par e-mail", code6K: "Débloquer", codeFalsch: "Ce code n’est pas le bon. Vérifie-le encore une fois.", codeAlt: "Ce code a expiré. Demandes-en un nouveau.", zuOft: "Trop de tentatives. Réessaie dans une heure.", gvoll: "Cet achat est déjà actif sur 3 appareils. Libères-en un pour continuer ici. L’appareil libéré perdra son accès.", gfrei: "Libérer l’appareil {n} (actif depuis le {d})", gfreiVoll: "L’appareil a déjà été changé plusieurs fois au cours des 30 derniers jours. Écris-nous à post@truthfiles.app, nous t’aiderons.", versand: "L’e-mail n’a pas pu être envoyé. Réessaie dans un instant.", geraete: "Valable sur 3 appareils au maximum (téléphone, tablette, ordinateur) : choisis-y « Restaurer les achats ».", gesperrt: "Ton accès a été transféré sur un autre appareil. « Restaurer les achats » te permet de le récupérer ici.", mailApp: "Adresse e-mail ou code de déblocage", wiederK: "Déjà acheté ? Débloquer ici", codeK: "Débloquer", codeNein: "Ce code n’est pas valable.", codeFrage: "Acheté ailleurs ? Saisis l’adresse e-mail de l’achat ou ton code de déblocage.", playNicht: "Impossible d’interroger Google Play pour le moment.", codeFrageAlt: "As-tu un code de déblocage ?", spaeterK: "Le service de paiement ne répond pas pour le moment. Réessaie dans quelques minutes. Ton achat n’est pas perdu.", neinT: "Aucun paiement valable pour cet achat", neinX: "Aucun paiement abouti ne correspond à ce numéro : il a été annulé, a expiré ou a été remboursé. Rien n’a été débloqué. Si une somme a tout de même été prélevée, écris à post@truthfiles.app, numéro d’achat : {id}", leerT: "Aucun achat en attente ici", leerX: "Aucun paiement n’est en cours sur cet appareil. Sur la page d’accueil, les affaires achetées portent le tampon « Débloqué ».", netzT: "Le service de paiement ne répond pas pour le moment", netzX: "Le service de paiement est injoignable pour le moment. Ton paiement n’est pas perdu et tu n’as pas besoin de racheter. Vérifie de nouveau dans quelques minutes. Numéro d’achat : {id}", klaerT: "Ton paiement est bien arrivé", klaerK: "Vérifier de nouveau", klaerM: "Écrire à post@truthfiles.app", wartT: "Ton paiement n’est pas encore confirmé", wartX: "Le paiement n’est pas encore signalé comme terminé. Tu n’as pas besoin de racheter. Vérifie de nouveau dans quelques minutes. Si une somme a été prélevée et que cela ne fonctionne toujours pas, écris à post@truthfiles.app, numéro d’achat : {id}", gruppe: "Retour à ton groupe", dialog: "Acheter et débloquer", keine: "Aucun achat n’est enregistré à cette adresse.", fehler: "Cela n’a pas fonctionné. Réessaie dans un instant.", ok: "C’est débloqué. Bonne enquête !", warte: "Un instant …", play: "Paiement via Google Play", web: "Paiement sécurisé par Stripe : carte, Apple Pay, Google Pay", schon: "Déjà débloqué", offen: "Le paiement n’est pas encore terminé. L’affaire sera débloquée dès qu’il aura abouti.", fallN: "Affaire {n}", und: " et ", wh: "{f} : achat restauré.", whKein: "Aucun achat trouvé pour {f}.", pruef: "Ton paiement est en cours de vérification. Tu n’as pas besoin de racheter.", pruefK: "Vérifier le paiement", netz: "Connexion au service de paiement impossible. Ton paiement n’est pas perdu, nous allons le vérifier de nouveau dans un instant.", voll: "Paiement confirmé. Il n’a pas pu être enregistré sur cet appareil, car la mémoire est pleine ou bloquée. L’affaire est maintenant ouverte. Pour plus tard : « Restaurer les achats ».", klaerS: "L’affaire est débloquée. Nous vérifions encore à la main la voix en direct comprise dans ce paiement ; merci de ne pas racheter. Questions à post@truthfiles.app, numéro d’achat : {id}", zJetzt: "L’affaire est débloquée. Pour la voix en direct, touche maintenant le bouton : Google Play demande une confirmation à part.", klaer: "Paiement confirmé, mais nous n’avons pu le rattacher à aucune affaire. Merci de ne pas racheter. Écris à post@truthfiles.app, numéro d’achat : {id}", vollS: "Le paiement est confirmé et l’affaire est maintenant ouverte. Cet appareil ne peut toutefois pas enregistrer l’accès (mémoire pleine ou bloquée, par exemple en navigation privée). Si tu rouvres l’affaire plus tard, choisis « Déjà acheté ? Débloquer ici » et saisis l’adresse e-mail de l’achat. Tu n’as pas besoin de racheter.", playWeg: "Google Play est injoignable pour le moment. Vérifie ta connexion et réessaie.", nochmal: "Réessayer", zH: "Interrogatoire libre avec voix en direct", zDazu: "Ajouter : Interrogatoire libre avec voix en direct", zX: "Tes propres questions, avec des réponses parlées en direct : chaque personnage a sa propre voix.", zPlus: "+ {a} par affaire, + {b} pour les trois affaires.", zPlus1: "+ {a} pour cette affaire.", zMit: "avec voix en direct : {a} + {b}", zFall: "Pour cette affaire", zAlle: "Pour les trois affaires", zEinmal: "Paiement unique, sans abonnement.", fragen: "Poser tes propres questions fait partie de l’affaire : jusqu’à 150 par affaire, et autant par personnage que sa patience le permet. Une IA répond par écrit, dans le rôle du personnage.", zKlein: "Voix en direct : une IA répond dans le rôle du personnage et sa réponse est dite à voix haute en direct. Jusqu’à 80 réponses parlées par affaire ; ensuite, les personnages continuent de répondre par écrit.", zOk: "Voix en direct débloquée. Bon interrogatoire !", zSpaeterApp: "L’affaire est débloquée. Tu peux ajouter la voix en direct à tout moment.", zKnopf: "Ajouter la voix en direct", zKnopfX: "Tes questions, des réponses parlées", zPruef: "Ton paiement pour la voix en direct est en cours de vérification. Tu n’as pas besoin de racheter.", kennT: "Confirmer ton achat sur cet appareil", kennX: "Pour que tu puisses poser tes propres questions aux personnages, ton achat doit être reconnu sur cet appareil. Saisis une seule fois l’adresse e-mail de l’achat et tu recevras un code. C’est gratuit.", kennXApp: "Pour que tu puisses poser tes propres questions aux personnages, ton achat doit être reconnu sur cet appareil. Saisis une seule fois l’adresse e-mail de l’achat ou ton code de déblocage. C’est gratuit.", kennOk: "C’est confirmé. Tu peux maintenant poser tes propres questions.", kennXG: "Pour que le groupe puisse continuer, ton achat doit être reconnu sur cet appareil. Saisis une seule fois l’adresse e-mail de l’achat et tu recevras un code. C’est gratuit.", kennXGApp: "Pour que le groupe puisse continuer, ton achat doit être reconnu sur cet appareil. Saisis une seule fois l’adresse e-mail de l’achat ou ton code de déblocage. C’est gratuit.", kennOkG: "C’est confirmé. Le groupe peut continuer.", kennNein: "Aucun achat de {f} ne correspond à ces informations.", zKein: "Cet achat ne comprend pas la voix en direct pour {f}."},
   en: {
     titel: 'The case goes on', frei1: 'Unlock the rest of the case', frei: 'Unlock this case', alle: 'All three cases',
     alleKl: 'Cases 1 to 3', statt: 'regular price {p}', spar: '−33%', spar1: '−40%', einf: 'Introductory price · regular price €4.99 per case', nur: 'This case only', einmal: 'One-off, no subscription, no ads. Your progress is kept.',
@@ -162,7 +163,7 @@ function spieler(){
   try { sessionStorage.setItem('tf_spieler', id); } catch (e) {}
   return spielerMem = id;
 }
-const sprache = l => (l || document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de';
+const sprache = l => { const s = (l || document.documentElement.lang || 'de').slice(0, 2); return s === 'en' || s === 'fr' ? s : 'de'; };
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 // ---------- Google Play (nur in der Store-App) ----------
@@ -325,14 +326,15 @@ function offenePruefen(){
 // Nach dem Kauf: eine klare Bestätigung auf der Rückkehrseite /kauf/, mit Knopf direkt in den freigeschalteten Fall.
 let bezahlt = [], bezahltS = [];
 const NAMEN = {
-  fall1: {de: 'Der Bräutigam von Silberberg', en: 'The Bridegroom of Silberberg'},
-  fall2: {de: 'Die Sängerin von Islington', en: 'The Singer of Islington'},
-  fall3: {de: 'Das Lösegeld von Kenwood', en: 'The Kenwood Ransom'},
+  fall1: {de: 'Der Bräutigam von Silberberg', en: 'The Bridegroom of Silberberg', fr: 'Le Fiancé de Silberberg'},
+  fall2: {de: 'Die Sängerin von Islington', en: 'The Singer of Islington', fr: "La Chanteuse d’Islington"},
+  fall3: {de: 'Das Lösegeld von Kenwood', en: 'The Kenwood Ransom', fr: 'La Rançon de Kenwood'},
 };
 const B = {
   de: {eins: '„{n}“ ist jetzt vollständig freigeschaltet.', alle: 'Alle drei Fälle sind jetzt vollständig freigeschaltet.', mehr: 'Deine Fälle sind jetzt vollständig freigeschaltet.',
     zEins: 'Freies Verhör mit Live-Stimme ist jetzt freigeschaltet für „{n}“.', zAlle: 'Freies Verhör mit Live-Stimme ist jetzt für alle drei Fälle freigeschaltet.', zMehr: 'Freies Verhör mit Live-Stimme ist jetzt freigeschaltet.', zDazu: 'Dazu: Freies Verhör mit Live-Stimme.', zLos: 'Zurück in den Fall',
     dank: 'Danke für deinen Kauf. Die Zahlung ist bestätigt, die Freischaltung liegt auf diesem Gerät.', mehrG: 'Auf einem weiteren Gerät spielen? Wähle dort „Schon gekauft? Hier freischalten“ und gib die E-Mail-Adresse vom Kauf ein. Du bekommst einen Code per E-Mail. Ein Kauf gilt auf bis zu 3 Geräten.', los: 'Jetzt ermitteln', losN: 'Fall {z} öffnen: {n}', heim: 'Zur Startseite', dankFl: 'Danke für deinen Kauf.'},
+  fr: {eins: "Tu as maintenant accès à toute l’affaire « {n} ».", alle: "Les trois affaires sont maintenant entièrement débloquées.", mehr: "Tes affaires sont maintenant entièrement débloquées.", zEins: "L’interrogatoire libre avec voix en direct est maintenant débloqué pour « {n} ».", zAlle: "L’interrogatoire libre avec voix en direct est maintenant débloqué pour les trois affaires.", zMehr: "L’interrogatoire libre avec voix en direct est maintenant débloqué.", zDazu: "Inclus : Interrogatoire libre avec voix en direct.", zLos: "Retour à l’affaire", dank: "Merci pour ton achat. Le paiement est confirmé et l’accès est enregistré sur cet appareil.", mehrG: "Tu veux jouer sur un autre appareil ? Choisis-y « Déjà acheté ? Débloquer ici » et saisis l’adresse e-mail de l’achat. Tu recevras un code par e-mail. Un achat est valable sur 3 appareils au maximum.", los: "Commencer l’enquête", losN: "Ouvrir l’affaire {z} : {n}", heim: "Page d’accueil", dankFl: "Merci pour ton achat."},
   en: {eins: '“{n}” is now fully unlocked.', alle: 'All three cases are now fully unlocked.', mehr: 'Your cases are now fully unlocked.',
     zEins: 'Open Interrogation with Live Voice is now unlocked for “{n}”.', zAlle: 'Open Interrogation with Live Voice is now unlocked for all three cases.', zMehr: 'Open Interrogation with Live Voice is now unlocked.', zDazu: 'Included: Open Interrogation with Live Voice.', zLos: 'Back to the case',
     dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', mehrG: 'Playing on another device? Choose “Already bought? Unlock here” there and enter the email used for the purchase. You will get a code by email. One purchase works on up to 3 devices.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home', dankFl: 'Thank you for your purchase.'},
@@ -381,7 +383,7 @@ function standSeite(art, id){
   const pruefbar = art === 'klaerung' || art === 'wartet' || art === 'netz';
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><h1>${esc(kopf)}</h1><p class="kfw" role="alert">${esc(text)}</p>`
     + (pruefbar ? `<p><button type="button" class="kfb" data-nochmal>${esc(L.klaerK)}</button></p>` : '')
-    + (art === 'leer' ? '' : `<p><a class="kfb zwei" href="mailto:post@truthfiles.app?subject=${encodeURIComponent((sp === 'en' ? 'Purchase ' : 'Kauf ') + (id || ''))}">${esc(L.klaerM)}</a></p>`)
+    + (art === 'leer' ? '' : `<p><a class="kfb zwei" href="mailto:post@truthfiles.app?subject=${encodeURIComponent((sp === 'en' ? 'Purchase ' : sp === 'fr' ? 'Achat ' : 'Kauf ') + (id || ''))}">${esc(L.klaerM)}</a></p>`)
     + `<p><a class="kfh" href="/${sp}/">${esc(B[sp].heim)}</a></p>`;
   ganz(main);
   if (pruefbar) main.querySelector('[data-nochmal]').addEventListener('click', async ev => {
@@ -671,6 +673,7 @@ async function schranke(o){
   const kauf = (p, erst, text, klein) => `<button class="tfkk${erst ? '' : ' zwei'}" data-p="${p}"><span>${text}${klein}${mitPreis(p) ? `<small class="tfkzm">${esc(L.zMit.replace('{a}', fest(preis(p))).replace('{b}', fest(p === 'paket3' ? zB : zA)))}</small>` : ''}</span><b data-ohne="${esc(preis(p))}" data-mit="${esc(mitPreis(p))}">${esc(preis(p))}</b></button>`;
   const haken = zs ? `<label class="tfkz${will ? ' vor' : ''}"><input type="checkbox" class="zs"><span><b>${esc(L.zDazu)}</b>${esc(L.zX)}<small>${esc(paket && zB ? L.zPlus.replace('{a}', zA).replace('{b}', zB) : L.zPlus1.replace('{a}', zA))}</small></span></label>` : '';
   let kopf = o.titel || L.titel, text = o.text || '', mitte = '', fuss = '';
+  const bed = sp === 'fr' && !imApp ? ` <a href="https://truthfiles.app/fr/conditions-de-vente/" target="_blank" rel="noopener" style="color:inherit">${esc(L.bed)}</a>` : '';   // Kaufbedingungen: bisher nur auf Französisch vorhanden
   if (modus === 'kennen'){ kopf = L.kennT; text = gruppe ? (STORE ? L.kennXGApp : L.kennXG) : STORE ? L.kennXApp : L.kennX; }
   else if (modus === 'stimme'){ kopf = L.zH; text = L.zX; }
   if (modus === 'kennen') mitte = '';
@@ -681,13 +684,13 @@ async function schranke(o){
     const alleS = !!zB && ALLE.every(hat) && !ALLE.some(hatStimme);
     mitte = `<button class="tfkk" data-s="fall"><span>${esc(L.zFall)}<small>${esc(NAMEN[fall][sp])}</small></span><b>${esc(zA)}</b></button>`
       + (alleS ? `<button class="tfkk zwei" data-s="alle"><span>${esc(L.zAlle)}</span><b>${esc(zB)}</b></button>` : '');
-    fuss = `<p class="tfkf">${esc(L.zEinmal)} ${esc(imApp ? L.play : L.web)}. ${esc(L.zKlein)}</p>`;
+    fuss = `<p class="tfkf">${esc(L.zEinmal)} ${esc(imApp ? L.play : L.web)}. ${esc(L.zKlein)}${bed}</p>`;
   } else {
     mitte = haken + (paket
       && (!imApp || pr.paket3) ? kauf('paket3', true, `${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar)}</i>`}`, `<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', en ? '€14.97' : '14,97 €'))}</small>`)
         + kauf(eigen, false, esc(fall === 'fall1' ? L.frei1 : L.nur), einf)
       : kauf(eigen, true, esc(fall === 'fall1' ? L.frei1 : L.frei), einf));
-    fuss = `<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}</p><p class="tfkf">${esc(L.fragen)}</p>` + (zs ? `<p class="tfkf tfkzm">${esc(L.zKlein)}</p>` : '');
+    fuss = `<p class="tfkf">${esc(L.einmal)} ${esc(imApp ? L.play : L.web)}.${imApp ? '' : ' ' + esc(L.geraete)}${bed}</p><p class="tfkf">${esc(L.fragen)}</p>` + (zs ? `<p class="tfkf tfkzm">${esc(L.zKlein)}</p>` : '');
   }
   const zeile = `<div class="tfkl">${playWeg || modus === 'kennen' ? '<span></span>' : `<button type="button" class="wd">${esc(L.wieder)}</button>`}<button type="button" class="sp">${esc(L.spaeter)}</button></div>`;
   const feldH = `<div class="tfkw"><input type="email" autocomplete="email" placeholder="${esc(L.mail)}" aria-label="${esc(L.mail)}"><button type="button">${esc(L.holen)}</button></div>
@@ -742,7 +745,7 @@ async function schranke(o){
   w.querySelectorAll('.tfkk[data-p]').forEach(b => b.addEventListener('click', async () => {
     const p = b.dataset.p, mit = !!(hk && hk.checked && b.querySelector('b').dataset.mit);
     msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · ' + p + (mit ? ' · mit Live-Stimme' : ''));
-    if (!imApp) return webKaufen(p, en ? 'en' : 'de', mit);
+    if (!imApp) return webKaufen(p, sp, mit);
     try { await playKaufen(p); } catch (e) { msg.textContent = playFehler(e); return; }
     // In der Store-App sind Fall und Live-Stimme zwei Käufe bei Google Play. Bricht der zweite ab, bleibt der Fall gekauft.
     // Scheitert der zweite, bleibt der Fall gekauft. Der Hinweis nennt den eigenen Knopf „Live-Stimme dazukaufen“ im Spiel (Preis aus Google Play);
@@ -755,7 +758,7 @@ async function schranke(o){
   w.querySelectorAll('.tfkk[data-s]').forEach(b => b.addEventListener('click', async () => {
     const art = b.dataset.s === 'alle' ? 'alle' : 'fall';
     msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · Live-Stimme ' + (art === 'alle' ? 'für alle drei' : 'für diesen Fall'));
-    if (!imApp) return stimmeKaufen(fall, art, en ? 'en' : 'de');
+    if (!imApp) return stimmeKaufen(fall, art, sp);
     try { await playKaufen(PLAY_STIMME[art === 'alle' ? 'alle' : fall]); await fertig(); } catch (e) { msg.textContent = playFehler(e); }
   }));
   const nm = w.querySelector('.nm'); if (nm) nm.addEventListener('click', async () => { msg.textContent = L.warte; if (await play()) neuAuf(); else msg.textContent = L.playWeg; });
@@ -784,7 +787,7 @@ async function schranke(o){
       const e = await webCode(adresse, feld.value.trim(), frei);
       if (e.voll){
         msg.textContent = L.gvoll;
-        gl.innerHTML = e.voll.map(x => `<button type="button" data-nr="${x.nr}">${esc(L.gfrei.replace('{n}', x.nr).replace('{d}', new Date(x.seit * 1000).toLocaleDateString(en ? 'en-GB' : 'de-DE', en ? {day: 'numeric', month: 'short'} : {day: 'numeric', month: 'numeric'})))}</button>`).join('');
+        gl.innerHTML = e.voll.map(x => `<button type="button" data-nr="${x.nr}">${esc(L.gfrei.replace('{n}', x.nr).replace('{d}', new Date(x.seit * 1000).toLocaleDateString(en ? 'en-GB' : sp === 'fr' ? 'fr-FR' : 'de-DE', en || sp === 'fr' ? {day: 'numeric', month: 'short'} : {day: 'numeric', month: 'numeric'})))}</button>`).join('');
         gl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => einloesen(parseInt(b.dataset.nr, 10))));
         try { gl.scrollIntoView({block: 'end', behavior: 'smooth'}); } catch (x) {}
         return;
@@ -832,6 +835,7 @@ async function schranke(o){
 const SEITE = (() => { const z = /^\/fall([23])\//.exec(location.pathname); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; })();
 const DIREKT = {
   de: {k: 'Ganzen Fall freischalten', t: 'Ganzen Fall freischalten', x: 'Akt I spielst du gratis. Mit der Freischaltung gehört dir der Fall bis zur Auflösung, ohne Unterbrechung.', drei: 'alle drei Fälle {p} · −33 %', spar1: 'Einführungspreis · −40 %', heim: 'Startseite'},
+  fr: {k: "Débloquer toute l’affaire", t: "Débloquer toute l’affaire", x: "L’acte I est gratuit. Une fois débloquée, l’affaire est à toi jusqu’au dénouement, sans interruption.", drei: "les trois affaires {p} · −33 %", spar1: "Prix de lancement · −40 %", heim: "Accueil"},
   en: {k: 'Unlock the full case', t: 'Unlock the full case', x: 'Act I is free to play. Unlock the case and it is yours through to the solution, without interruption.', drei: 'all three cases {p} · −33%', spar1: 'Introductory price · −40%', heim: 'Home'},
 };
 function knoepfe(){
@@ -852,11 +856,11 @@ function knoepfe(){
   // Im Archiv: Ist der Fall gekauft, liegt ein Stempel schräg oben rechts auf der Fallkarte (statt des gelben Schildchens).
   const karte = document.querySelector('#home #case1');
   if (karte){
-    let st = karte.querySelector('[data-tfk-stempel]'); const bd = karte.querySelector('.badge'), wort = sp === 'en' ? 'Unlocked' : 'Freigeschaltet';
+    let st = karte.querySelector('[data-tfk-stempel]'); const bd = karte.querySelector('.badge'), wort = sp === 'en' ? 'Unlocked' : sp === 'fr' ? 'Débloqué' : 'Freigeschaltet';
     if (hat(SEITE)){
       if (!st){ st = document.createElement('span'); st.setAttribute('data-tfk-stempel', ''); st.style.cssText = 'position:absolute;top:20px;right:12px;z-index:2;pointer-events:none;white-space:nowrap;font:900 14px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2f8a47;border:3px double #2f8a47;border-radius:4px;padding:7px 10px 6px;background:rgba(243,234,216,.93);box-shadow:0 6px 18px rgba(0,0,0,.45);transform:rotate(9deg)'; karte.appendChild(st); }
       if (st.textContent !== wort) st.textContent = wort;
-      if (bd && /^(Freigeschaltet|Unlocked)$/.test(bd.textContent.trim()) && bd.style.display !== 'none') bd.style.display = 'none';
+      if (bd && /^(Freigeschaltet|Unlocked|Débloquée?)$/.test(bd.textContent.trim()) && bd.style.display !== 'none') bd.style.display = 'none';
     } else { if (st) st.remove(); if (bd && bd.style.display === 'none') bd.style.display = ''; }
   }
   const da = document.querySelectorAll('[data-tfk-direkt],[data-tfk-wieder]'), dz = document.querySelectorAll('[data-tfk-stimme]');

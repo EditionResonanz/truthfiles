@@ -14,7 +14,7 @@ const roh = document.getElementById('i18n'); if (!roh) return;
 const A = (JSON.parse(roh.textContent) || {}).auftritt; if (!A) return;
 const me = document.currentScript || document.querySelector('script[src*="auftritt.js"]');
 const ORT = me.src.replace(/auftritt\.js.*$/, 'auftritt/'), SND = me.src.replace(/auftritt\.js.*$/, 'szenen/snd/');
-const L = (document.documentElement.lang || 'de').slice(0, 2) === 'en' ? 'en' : 'de', V = '?v=4';
+const S = (document.documentElement.lang || 'de').slice(0, 2), L = /^(en|fr)$/.test(S) ? S : 'de', V = '?v=6';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sparen = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
 const film = !still && !sparen && !!document.createElement('video').canPlayType && document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') !== '';
