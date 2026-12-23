@@ -16,6 +16,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/pfote/pfote.js?v=1" defer></script>
 <script src="/lp/rueckblende/rueckblende.js" defer></script>
 <script src="/lp/tatort/tatort.js" defer></script>
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
@@ -1639,7 +1640,7 @@ const COST={q:30,conf:45,miss:15,spot:30,ex:15,bad:60,ai:30};
 
 /* =========== Zustand =========== */
 const KEY='kaltakte_fall1_v2';
-const fresh=()=>({found:Object.keys(EV).filter(k=>EV[k].start),seen:[],ded:[],asked:{},lies:[],spots:[],ex:[],min:0,act:1,solved:null,started:false,log:{},sus:{},evs:[],v:5,kv:1,mode:'n',snd:true,tl:[],pts:0,med:[],hints:0,guard:false,bonus:0,zb:0,zbp:[],zbh:0,zbk:0,near:[],auf:0,aufs:0,best:0,wm:false,rk:0,hyp:null,notes:'',big:false,hk:null,hl:0,hn:[0,0,0],bad:0,dec:{},rt:0,bs:0,guide:false,gs:[],tf:{},tn:{},pz:{},chk:0,chk1:null,chkR:null,ans:null,vo:true,gv:[],pn:'',pg:'',weg:'',mt:0,fund:[],wk:{},run:'',lb:null,sz:{},szm:-999,szp:'',szv:[]});
+const fresh=()=>({found:Object.keys(EV).filter(k=>EV[k].start),seen:[],ded:[],asked:{},lies:[],spots:[],ex:[],min:0,act:1,solved:null,started:false,log:{},sus:{},evs:[],v:5,kv:1,mode:'n',snd:true,tl:[],pts:0,med:[],hints:0,guard:false,bonus:0,zb:0,zbp:[],zbh:0,zbk:0,near:[],auf:0,aufs:0,best:0,wm:false,rk:0,hyp:null,notes:'',big:false,hk:null,hl:0,hn:[0,0,0],bad:0,dec:{},rt:0,bs:0,guide:false,gs:[],tf:{},tn:{},pz:{},chk:0,chk1:null,chkR:null,ans:null,vo:true,gv:[],pn:'',pg:'',weg:'',mt:0,fund:[],vst:[],wk:{},run:'',lb:null,sz:{},szm:-999,szp:'',szv:[]});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){S=Object.assign(S,v);if(!v.kv&&v.started&&v.act>=2&&!v.solved)S.alt=1;if(!v.v){if(S.found.includes('wirtin')&&!S.found.includes('knall'))S.found.push('knall');S.v=5}}}catch(e){}
 if(S.solved&&!S.solved.out)S.solved=Object.assign({out:S.solved.stars>=4?'confess':'free',acc:'lotte',won:null},S.solved);
@@ -1696,7 +1697,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.49';
+const TFVER='8.50';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -2542,7 +2543,7 @@ Seine Mutter glaubt nicht daran. Morgen um 20 Uhr wird Carl beerdigt. Danach ist
 /* Neu beginnen: Der Fall startet mit dem Prolog. Auszeichnungen, höchster Rang, bestes Ansehen und bestes Ergebnis bleiben. */
 function restartAsk(){openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Fall neu beginnen?</h2>${X}</div><p style="margin-top:0">Indizien, Verhöre, Notizen und die Uhr werden zurückgesetzt. Der Fall beginnt wieder mit dem Prolog, zum Beispiel wenn jemand Neues mitspielt.</p><div class="keep"><b>Das bleibt dir erhalten</b><span>${S.med.length} von ${MED.length} Auszeichnungen</span><span>Rang: ${rank()} (${carPts()} Ansehen)</span>${S.bs?Lh`<span>Bestes Ergebnis: ${'★'.repeat(S.bs)}${'☆'.repeat(5-S.bs)}</span>`:''}</div><div style="display:grid;gap:10px"><button class="btn" data-restart>Ja, von vorn beginnen</button><button class="btn ghost" data-close>Abbrechen</button></div>`)}
 $('#tRe').onclick=()=>{audioOn();restartAsk()};$('#hRe').onclick=()=>{audioOn();restartAsk()};
-$('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-restart]'))return;S=Object.assign(fresh(),{snd:S.snd,med:S.med,best:Math.max(S.best||0,S.pts||0),big:S.big,rk:S.rk||0,bs:S.bs||0,vo:S.vo!==false,pn:S.pn||'',pg:S.pg||'',fund:S.fund||[],wk:S.wk||{},weg:'a'});ans={};SH=null;hist=[];combine=false;pick=[];regF='';pinSel=null;voStop();save();closeSheet();clock();tab('akte');introReset();show('title');whoSheet(einstieg)});
+$('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-restart]'))return;S=Object.assign(fresh(),{snd:S.snd,med:S.med,best:Math.max(S.best||0,S.pts||0),big:S.big,rk:S.rk||0,bs:S.bs||0,vo:S.vo!==false,pn:S.pn||'',pg:S.pg||'',fund:S.fund||[],vst:S.vst||[],wk:S.wk||{},weg:'a'});ans={};SH=null;hist=[];combine=false;pick=[];regF='';pinSel=null;voStop();save();closeSheet();clock();tab('akte');introReset();show('title');whoSheet(einstieg)});
 $('#p-akte').addEventListener('input',e=>{if(e.target.id==='notes'){S.notes=e.target.value;save()}});
 $('#p-akte').addEventListener('click',e=>{if(e.target.id==='prologBtn'){audioOn();introReset();show('intro');return runIntro(1)}
   if(e.target.id==='langBtn')return setLang(LANG==='de'?'en':'de');
@@ -3779,6 +3780,8 @@ setInterval(()=>{if(document.hidden||S.solved||!S.started||!$('#case').classList
 document.querySelectorAll('#tLang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===LANG);b.setAttribute('aria-pressed',b.dataset.lang===LANG);b.onclick=()=>{if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}});
 if(S.started||S.solved)show('home');
 try{document.title='Truth Files – '+Lt('Der Bräutigam von Silberberg')}catch(e){}
+/* Katze: das Modul kann vor oder nach dem Spiel geladen sein */
+{const g={fall:'f1',S:()=>S,save,lang:()=>LANG,laut:()=>S.snd===false?0:tonG('f')*1.6};if(window.tfPfote)tfPfote.an(g);else window.tfPfoteWartet=g}
 renderHome();
 }
 </script>

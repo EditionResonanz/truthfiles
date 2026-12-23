@@ -1,0 +1,54 @@
+{
+ "f1": {
+  "t": {
+   "de": "Die Katze von Silberberg",
+   "en": "The Cat of Silberberg",
+   "fr": "La chatte de Silberberg"
+  },
+  "s": {
+   "de": "In dieser Nacht hat einer ans Fenster geklopft, und alle reden nur von ihm. Die auf dem Sims hat niemand befragt.",
+   "en": "Someone knocked at the window that night, and he is all anyone talks about. Nobody questioned the one on the sill.",
+   "fr": "Cette nuit-là, quelqu’un a frappé à la fenêtre, et on ne parle que de lui. Celle qui était assise sur le rebord, personne ne l’a interrogée."
+  },
+  "img": "/lp/pfote/foto_f1.webp"
+ },
+ "f2": {
+  "t": {
+   "de": "Die Katze von Islington",
+   "en": "The Cat of Islington",
+   "fr": "La chatte d’Islington"
+  },
+  "s": {
+   "de": "Mrs. Dobbs sagt, die Sängerin habe mit Schuhen nach dem Kater geworfen. Es war kein Kater. Und getroffen hat sie nie. Ich glaube, mit Absicht.",
+   "en": "Mrs Dobbs says the singer used to throw shoes at the cat. She never hit her once. I believe that was on purpose.",
+   "fr": "Mrs Dobbs raconte que la chanteuse lançait des chaussures sur le chat. C’était une chatte. Et elle ne l’a jamais touchée. Je crois qu’elle le faisait exprès."
+  },
+  "img": "/lp/pfote/foto_f2.webp"
+ },
+ "f3": {
+  "t": {
+   "de": "Die Katze von Kenwood",
+   "en": "The Cat of Kenwood",
+   "fr": "La chatte de Kenwood"
+  },
+  "s": {
+   "de": "Jeden Nachmittag sitzt sie am Schultor und lässt sich von allen Kindern streicheln. An diesem Tag ist sie sitzen geblieben, bis es dunkel war.",
+   "en": "Every afternoon she sits by the school gate and lets all the children pet her. That day she stayed until it was dark.",
+   "fr": "Chaque après-midi, elle s’assoit devant la grille de l’école et se laisse caresser par tous les enfants. Ce jour-là, elle est restée jusqu’à la nuit."
+  },
+  "img": "/lp/pfote/foto_f3.webp"
+ },
+ "f4": {
+  "t": {
+   "de": "Die Katze von Montmartre",
+   "en": "The Cat of Montmartre",
+   "fr": "La chatte de Montmartre"
+  },
+  "s": {
+   "de": "Frischer Lack auf der Tischplatte. Sie ist einmal darum herumgegangen und hat sich danebengesetzt. So klug war hier nicht jeder.",
+   "en": "Fresh varnish on the tabletop. She walked around it once and sat down beside it. Not everyone here was that clever.",
+   "fr": "Du vernis frais sur le plateau de la table. Elle en a fait le tour, puis s’est assise à côté. Tout le monde ici n’a pas été aussi malin."
+  },
+  "img": "/lp/pfote/foto_f4.webp"
+ }
+}
