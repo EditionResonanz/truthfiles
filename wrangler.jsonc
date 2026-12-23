@@ -1,5 +1,7 @@
 {
   // Truth Files bei Cloudflare: feste Dateien, dazu ein kleines Programm nur für Töne und Filme.
+  // Gebaut wird bei Cloudflare aus dem Zweig "cloudflare", Befehl: npx wrangler@4.177.0 deploy -c wrangler.jsonc
+  // Nie "truthfiles" als Namen eintragen, so heißt der Server der Gruppe.
   "name": "truthfiles-web",
   "main": "cloudflare/medien.js",
   "compatibility_date": "2026-12-01",
