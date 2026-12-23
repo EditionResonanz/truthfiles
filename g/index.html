@@ -1145,12 +1145,17 @@ function gruppenSeite(i) {
 
 /* ---------- Anklage ---------- */
 const luecken = () => v2() ? F.GAPS : ['who','how','why','help'];
-const wortL = (k, id) => v2() ? (id === 'none' ? F.FIN.ohneWahl || '' : (F.WORDS[k] || {})[id] || '') : k === 'who' || k === 'help' ? (id === 'none' ? t.niemand : id === 'nohelp' ? t.keinHelfer : (F.P[id] || {}).n || '') : (F.WORDS[k][id] || '');
-const satz = z => v2() ? (z.who === 'none' ? F.FIN.ohne : F.FIN.anklage.replace(/\{(\w+)\}/g, (_, k) => wortL(k, z[k]))) : z.who === 'none' ? t.satzKein : t.satz(wortL('who', z.who), wortL('how', z.how), wortL('why', z.why), wortL('help', z.help));
+// Ab Akt III heißt der Abschluss ohne Anklage anders (Fall 2: Dann ist klar, dass niemand verreist ist)
+const ohneF = n => (S.akt >= 3 && F.FIN[n + '3']) || F.FIN[n] || '';
+const rueck = () => F.RUECK && S.akt >= 3 && (S.g.pool || {})[F.RUECK.hat] ? `<p class="mut" style="margin:12px 0;font-style:italic">${esc(F.RUECK.x)}</p>` : '';
+const wortL = (k, id) => v2() ? (id === 'none' ? ohneF('ohneWahl') : (F.WORDS[k] || {})[id] || '') : k === 'who' || k === 'help' ? (id === 'none' ? t.niemand : id === 'nohelp' ? t.keinHelfer : (F.P[id] || {}).n || '') : (F.WORDS[k][id] || '');
+// Als Antwort auf eine einzelne Frage braucht ein Wort manchmal eine andere Form als im Anklagesatz
+const wortF = (k, id) => ((F.WORTE || {})[k] || {})[id] || wortL(k, id);
+const satz = z => v2() ? (z.who === 'none' ? ohneF('ohne') : F.FIN.anklage.replace(/\{(\w+)\}/g, (_, k) => wortL(k, z[k]))) : z.who === 'none' ? t.satzKein : t.satz(wortL('who', z.who), wortL('how', z.how), wortL('why', z.why), wortL('help', z.help));
 function anklageSeite(i) {
   const a = S.g.ank, n = new Set([...wartetAuf(), ...a.abgegeben]).size;
   // Lange Antworten passen nicht in ein Auswahlfeld (es schneidet mitten im Wort ab): dann als Knöpfe untereinander
-  const lange = k => k !== 'who' && ((S.g.worte || {})[k] || []).some(w => wortL(k, w).length > 24);
+  const lange = k => k !== 'who' && ((S.g.worte || {})[k] || []).some(w => wortF(k, w).length > 24);
   let h = `<h2>${t.anklT}</h2>`;
   if (!a.offen) {
     const z = ICH.zettel, aendern = document.body.dataset.aendern === String(a.nr);
@@ -1161,13 +1166,13 @@ function anklageSeite(i) {
       const pers = S.g.bekannt;
       if (v2()) {
         const darf = S.akt >= (S.g.ankAkt || 3);
-        h += `<p class="mut">${t.anklH}</p><div class="card">` + F.GAPS.map(k => `<div class="tw"><label for="a_${k}">${esc(F.GAPQ[k])}</label></div>${lange(k) ? `<div class="worte" data-k="${k}" role="group" aria-label="${esc(F.GAPQ[k])}">${S.g.worte[k].map(w => `<button data-a="wort" data-k="${k}" data-w="${w}">${esc(wortL(k, w))}</button>`).join('')}</div>` : ''}<select id="a_${k}"${lange(k) ? ' hidden' : ''}><option value="">…</option>${k === 'who' && !darf ? '' : ((S.g.worte || {})[k] || []).map(w => op(w, wortL(k, w))).join('')}${k === 'who' && S.g.ohne ? op('none', wortL('who', 'none')) : ''}</select>${k === 'who' && !darf ? `<p class="mut" style="margin:6px 0 10px">${t.anklAbN(S.g.ankAkt || 3)}</p>` : ''}${k === 'who' && darf && !S.g.leit3 && F.G.anklOffen ? `<p class="mut" style="margin:6px 0 10px">${esc(F.G.anklOffen)}</p>` : ''}`).join('') + `<button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
+        h += `<p class="mut">${t.anklH}</p><div class="card">` + F.GAPS.map(k => `<div class="tw"><label for="a_${k}">${esc(F.GAPQ[k])}</label></div>${lange(k) ? `<div class="worte" data-k="${k}" role="group" aria-label="${esc(F.GAPQ[k])}">${S.g.worte[k].map(w => `<button data-a="wort" data-k="${k}" data-w="${w}">${esc(wortF(k, w))}</button>`).join('')}</div>` : ''}<select id="a_${k}"${lange(k) ? ' hidden' : ''}><option value="">…</option>${k === 'who' && !darf ? '' : ((S.g.worte || {})[k] || []).map(w => op(w, wortF(k, w))).join('')}${k === 'who' && S.g.ohne ? op('none', wortL('who', 'none')) : ''}</select>${k === 'who' && !darf ? `<p class="mut" style="margin:6px 0 10px">${t.anklAbN(S.g.ankAkt || 3)}</p>` : ''}${k === 'who' && darf && !S.g.leit3 && F.G.anklOffen ? `<p class="mut" style="margin:6px 0 10px">${esc(F.G.anklOffen)}</p>` : ''}`).join('') + `${rueck()}<button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
       } else h += `<p class="mut">${t.anklH}</p><div class="card">
         <div class="tw">${esc(F.GAPQ.who)}</div><select id="a_who"><option value="">…</option>${S.akt >= 3 ? pers.map(p => op(p, F.P[p].n)).join('') : ''}${op('none', t.niemand)}</select>${S.akt >= 3 ? '' : `<p class="mut" style="margin:6px 0 10px">${t.anklAb3}</p>`}
         <div class="tw">${esc(F.GAPQ.how)}</div><select id="a_how"><option value="">…</option>${S.g.worte.how.map(w => op(w, F.WORDS.how[w])).join('')}</select>
         <div class="tw">${esc(F.GAPQ.why)}</div><select id="a_why"><option value="">…</option>${S.g.worte.why.map(w => op(w, F.WORDS.why[w])).join('')}</select>
         <div class="tw">${esc(F.GAPQ.help)}</div><select id="a_help"><option value="">…</option>${op('nohelp', t.keinHelfer)}${pers.map(p => op(p, F.P[p].n)).join('')}</select>
-        <button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
+        ${rueck()}<button class="pri" data-a="anklabgeben">${t.abgeben}</button></div>`;
     }
     if (leitet(i)) h += `<button class="ghost" data-a="anklab">${t.anklZurueck}</button><div style="height:8px"></div>`;
     if (leitet(i) && a.abgegeben.length) h += `<button class="ghost" data-a="aufdecken">${t.aufdecken} (${a.abgegeben.length}/${n})</button>`;
@@ -1267,7 +1272,7 @@ function endeSeite2(i) {
   if (e.gw && sieg) h += `<p class="mut" style="text-align:center">${esc(F.G.gwS || t.gwS)}</p>`;
   h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
   if (sieg && F.EPILOG) h += `${F.EPILOG.img ? `<img class="aktbild" src="${bild(F.EPILOG.img)}" alt="" loading="lazy">` : ''}<div class="evtext">${esc(F.EPILOG.x)}${hoer('epilog')}</div>${F.EPILOG.dazu ? `<div class="sprech sie">${esc(F.EPILOG.dazu)}${hoer('epilog.dazu')}</div>` : ''}${(e.epi || []).map(k => (F.EPILOGZ || [])[k] ? `<div class="evtext">${esc(F.EPILOGZ[k])}${hoer('epilogz.' + k)}</div>` : '').join('')}`;
-  if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${F.GAPS.map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortL(k, e.gruppe[k]))}${sieg ? (e.richtig[k] ? ' ✓' : ' ✗') : ''}</td></tr>`).join('')}</table></div>`;
+  if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${F.GAPS.map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortF(k, e.gruppe[k]))}${sieg ? (e.richtig[k] ? ' ✓' : ' ✗') : ''}</td></tr>`).join('')}</table></div>`;
   h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
   return h;
 }
@@ -1291,6 +1296,7 @@ function endeSeite(i) {
   h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
   const ok = k => e.out === 'confess' ? (e.richtig[k] ? ' ✓' : ' ✗') : '';
   if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${['who','how','why','help'].map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortL(k, e.gruppe[k]))}${ok(k)}</td></tr>`).join('')}</table></div>`;
+  if (e.out === 'confess' && F.FIN.nachA) h += `<div class="card"><div class="tw">${esc(F.FIN.nachT)}</div>${e.asche >= 0 ? `<div class="evtext">${esc(F.FIN['nach' + e.asche])}${hoer('fin.nach' + e.asche)}</div>` : ''}<div class="evtext">${esc(F.FIN.nachA)}${hoer('fin.nachA')}</div></div>`;
   h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
   return h;
 }
