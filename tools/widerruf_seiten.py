@@ -1,0 +1,95 @@
+"""Widerrufsseiten für tools/seiten.py, je Sprache: /de/widerruf/, /en/withdrawal/, /fr/retractation/.
+WIDERRUF[l] = (slug, Titel, Zurück-Text, HTML), gleiche Form wie IMP; body() liefert das HTML. FUSS = Beschriftung des Knopfs in der Fußzeile.
+DATENSCHUTZ = ein Absatz je Sprache, gehört in den Abschnitt „Fälle freischalten (Kauf)“."""
+import json, html
+
+STIL = '''<style>
+.wr{margin-top:28px}.wr[hidden],.wr [hidden]{display:none}
+.wr label{display:block;margin:0 0 18px;font:600 15px system-ui,sans-serif;color:#efe6d4}
+.wr label small{font-weight:400;color:#b5a892}
+.wr input,.wr select{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 12px;font:16px system-ui,sans-serif;color:#efe6d4;background:#17110e;border:1px solid #7d6a50;border-radius:3px}
+.wr select option{background:#17110e;color:#efe6d4}
+.wr [aria-invalid=true]{border-color:#ff8a7a}
+.wr :focus-visible{outline:3px solid #e7c98d;outline-offset:2px}
+.wr .btn{border:0;cursor:pointer;margin:6px 12px 0 0;border-radius:3px}.wr .btn:disabled{opacity:.6;cursor:default}
+.wr .leise{background:none;border:0;color:#c9a25c;text-decoration:underline;font:16px system-ui,sans-serif;padding:13px 0;cursor:pointer}
+.wr dl{margin:0 0 18px;border-top:1px solid #3a2c22}.wr dt{margin-top:12px;font:13px system-ui,sans-serif;color:#b5a892}.wr dd{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #3a2c22;overflow-wrap:anywhere;color:#efe6d4}
+.wr h2{outline:0}.wr .meldung{min-height:1.6em;color:#ffb3a6;font-weight:600}
+</style>'''
+
+W = {
+'de': dict(slug='widerruf', zurueck='Zur Startseite', titel='Vertrag widerrufen',
+  lead='Einen Kauf im Browser kannst du 14 Tage lang ab dem Kauftag widerrufen. Einen Grund brauchst du nicht zu nennen.',
+  was='Was möchtest du widerrufen?', wahl='Bitte wählen', wasKurz='Kauf', angabe='Kaufdatum oder Bestellnummer', frei='(freiwillig)', name='Dein Name', email='E-Mail-Adresse', emailX='An diese Adresse geht die Eingangsbestätigung. Nimm am besten die vom Kauf.',
+  opt=['Fall 1: Der Bräutigam von Silberberg', 'Fall 2: Die Sängerin von Islington', 'Fall 3: Das Lösegeld von Kenwood', 'Alle drei Fälle (Paket)', 'Freies Verhör mit Live-Stimme', 'Anderer Kauf'],
+  weiter='Weiter', pruef='Angaben prüfen', satz='Hiermit widerrufe ich den Vertrag über den folgenden Kauf bei Truth Files.', ja='Widerruf bestätigen', nein='Angaben ändern', fertig='Dein Widerruf ist eingegangen',
+  play='Hast du in der Android-App gekauft, lief der Kauf über Google Play. Dort bekommst du die Erstattung am schnellsten. Wir nehmen deine Erklärung aber auch hier an.',
+  ohne='Lieber ohne Formular? Schreib an <a href="mailto:post@truthfiles.app?subject=Widerruf">post@truthfiles.app</a> oder an Bernhard Fabek, Holling 2, 48351 Everswinkel, Deutschland.',
+  daten='Was mit deinen Angaben geschieht, steht im <a href="../datenschutz/">Datenschutz</a>.',
+  js=dict(fehlt=dict(was='Bitte wähle den Kauf aus.', name='Bitte gib deinen Namen ein.', email='Bitte prüfe die E-Mail-Adresse.'), wartet='Wird gesendet …',
+    stoerung='Das hat gerade nicht geklappt. Versuch es gleich noch einmal oder schreib an post@truthfiles.app.', eingang='Eingegangen am {t} (deutsche Zeit).',
+    mail='Die Eingangsbestätigung ist unterwegs an {e}. Sieh auch im Spam-Ordner nach.', mailSpaeter='Deine Erklärung ist gespeichert. Die Eingangsbestätigung an {e} verzögert sich gerade und kommt nach.', gebiet='de-DE')),
+'en': dict(slug='withdrawal', zurueck='To the start page', titel='Withdraw from contract here',
+  lead='You can withdraw from a purchase made in the browser for 14 days from the day of purchase. You do not need to give a reason.',
+  was='Which purchase do you want to withdraw from?', wahl='Please choose', wasKurz='Purchase', angabe='Purchase date or order number', frei='(optional)', name='Your name', email='Email address', emailX='We will send the acknowledgement of receipt here. Ideally use the address from your purchase.',
+  opt=['Case 1: The Bridegroom of Silberberg', 'Case 2: The Singer of Islington', 'Case 3: The Kenwood Ransom', 'All three cases (bundle)', 'Open Interrogation with Live Voice', 'Other purchase'],
+  weiter='Continue', pruef='Check your details', satz='I hereby withdraw from the contract for the following purchase from Truth Files.', ja='Confirm withdrawal', nein='Change details', fertig='We have received your withdrawal',
+  play='If you bought in the Android app, your purchase went through Google Play. You will get your refund fastest there, but we also accept your statement here.',
+  ohne='Prefer not to use the form? Write to <a href="mailto:post@truthfiles.app?subject=Withdrawal">post@truthfiles.app</a> or to Bernhard Fabek, Holling 2, 48351 Everswinkel, Germany.',
+  daten='See our <a href="../privacy/">privacy policy</a> for what happens to your details.',
+  js=dict(fehlt=dict(was='Please choose the purchase.', name='Please enter your name.', email='Please check the email address.'), wartet='Sending …',
+    stoerung='That did not work just now. Try again in a moment or write to post@truthfiles.app.', eingang='Received on {t} (German time).',
+    mail='The acknowledgement of receipt is on its way to {e}. Check your spam folder too.', mailSpaeter='Your statement has been saved. The acknowledgement to {e} is delayed and will follow.', gebiet='en-GB')),
+'fr': dict(slug='retractation', zurueck='Page d’accueil', titel='Renoncer au contrat ici',
+  lead='Tu peux te rétracter d’un achat fait dans le navigateur pendant 14 jours à compter du jour de l’achat, sans donner de motif.',
+  was='Quel achat veux-tu annuler ?', wahl='Choisis un achat', wasKurz='Achat', angabe='Date d’achat ou numéro de commande', frei='(facultatif)', name='Ton nom', email='Adresse e-mail', emailX='L’accusé de réception sera envoyé à cette adresse. Utilise de préférence celle de l’achat.',
+  opt=['Affaire 1 : Le Fiancé de Silberberg', 'Affaire 2 : La Chanteuse d’Islington', 'Affaire 3 : La Rançon de Kenwood', 'Les trois affaires (lot)', 'Interrogatoire libre avec voix en direct', 'Autre achat'],
+  weiter='Continuer', pruef='Vérifie tes informations', satz='Je me rétracte par la présente du contrat portant sur l’achat suivant auprès de Truth Files.', ja='Confirmer la rétractation', nein='Modifier', fertig='Ta rétractation nous est parvenue',
+  play='Si tu as acheté dans l’application Android, l’achat est passé par Google Play. C’est là que le remboursement est le plus rapide, mais nous acceptons aussi ta déclaration ici.',
+  ohne='Tu préfères te passer du formulaire ? Écris à <a href="mailto:post@truthfiles.app?subject=R%C3%A9tractation">post@truthfiles.app</a> ou à Bernhard Fabek, Holling 2, 48351 Everswinkel, Allemagne.',
+  daten='Le traitement de tes données est décrit dans la <a href="../confidentialite/">politique de confidentialité</a>.',
+  js=dict(fehlt=dict(was='Choisis l’achat concerné.', name='Saisis ton nom.', email='Vérifie l’adresse e-mail.'), wartet='Envoi en cours …',
+    stoerung='Cela n’a pas fonctionné. Réessaie dans un instant ou écris à post@truthfiles.app.', eingang='Reçue le {t} (heure allemande).',
+    mail='L’accusé de réception est en route vers {e}. Regarde aussi dans les spams.', mailSpaeter='Ta déclaration est enregistrée. L’accusé de réception à {e} a pris du retard et suivra.', gebiet='fr-FR')),
+}
+
+def _fr(x):
+    """Geschützte Leerzeichen vor : ; ? ! » und nach «, auch in Listen und Tabellen."""
+    if isinstance(x, dict): return {k: _fr(v) for k, v in x.items()}
+    if isinstance(x, list): return [_fr(v) for v in x]
+    return x.replace(' :', '\u00a0:').replace(' »', '\u00a0»').replace('« ', '«\u00a0').replace(' ;', '\u202f;').replace(' ?', '\u202f?').replace(' !', '\u202f!')
+W['fr'] = _fr(W['fr'])
+FUSS = {l: (w['slug'], w['titel']) for l, w in W.items()}
+DATENSCHUTZ = {
+'de': '<p>Wenn du einen Vertrag über unsere Seite „Vertrag widerrufen“ widerrufst, speichert unsere Kasse deinen Namen, deine E-Mail-Adresse, den genannten Kauf, deine freiwilligen Angaben, die Sprache und den Zeitpunkt. Damit bestätigen wir dir den Eingang per E-Mail und bearbeiten den Widerruf. Rechtsgrundlage ist unsere gesetzliche Pflicht (Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 356a BGB). In der Kasse löschen wir diese Angaben nach 400 Tagen; E-Mails dazu bewahren wir so lange auf, wie gesetzliche Fristen es verlangen.</p>',
+'en': '<p>If you withdraw from a contract using our page “Withdraw from contract here”, our checkout service stores your name, your email address, the purchase you named, any optional details, the language and the time. We use this to acknowledge receipt by email and to process the withdrawal. The legal basis is our legal obligation (Art. 6(1)(c) GDPR in conjunction with Section 356a of the German Civil Code). We delete these details from the checkout service after 400 days; related emails are kept for as long as statutory periods require.</p>',
+'fr': '<p>Si vous vous rétractez d’un contrat au moyen de notre page « Renoncer au contrat ici », notre service de paiement enregistre votre nom, votre adresse e-mail, l’achat indiqué, vos précisions facultatives, la langue et l’heure. Ces données nous servent à accuser réception par e-mail et à traiter la rétractation. La base juridique est notre obligation légale (art. 6, paragraphe 1, point c) du RGPD, en lien avec le § 356a du code civil allemand). Nous les supprimons du service de paiement au bout de 400 jours ; les e-mails correspondants sont conservés aussi longtemps que les délais légaux l’exigent.</p>',
+}
+DATENSCHUTZ['fr'] = _fr(DATENSCHUTZ['fr'])
+
+def body(l):
+    w = W[l]; e = html.escape
+    opt = ''.join(f'<option value="{k}">{e(t)}</option>' for k, t in zip(('fall1', 'fall2', 'fall3', 'paket3', 'stimme', 'anderer'), w['opt']))
+    js = json.dumps({**w['js'], 'was': w['wasKurz'], 'angabe': w['angabe'], 'name': w['name'], 'email': w['email']}, ensure_ascii=False).replace('<', '\\u003c')
+    return f'''{STIL}
+<p class="kicker">Truth Files</p>
+<h1>{w['titel']}</h1>
+<p class="lead">{w['lead']}</p>
+<div class="wr" data-widerruf>
+<script type="application/json">{js}</script>
+<form novalidate hidden>
+<label>{w['was']}<select name="was" required><option value="">{w['wahl']}</option>{opt}</select></label>
+<label>{w['angabe']} <small>{w['frei']}</small><input name="angabe" maxlength="120" autocomplete="off"></label>
+<label>{w['name']}<input name="name" maxlength="80" autocomplete="name" required></label>
+<label>{w['email']}<input name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" required><small>{w['emailX']}</small></label>
+<button class="btn" type="submit">{w['weiter']}</button>
+</form>
+<div class="pruefen" hidden><h2>{w['pruef']}</h2><p>{w['satz']}</p><dl></dl><button class="btn bestaetigen" type="button">{w['ja']}</button><button class="leise zurueck" type="button">{w['nein']}</button></div>
+<div class="fertig" hidden><h2>{w['fertig']}</h2><p class="wann"></p><p class="mail"></p></div>
+<p class="meldung" role="status"></p>
+</div>
+<p class="dim">{w['play']}</p>
+<p class="dim">{w['ohne']} {w['daten']}</p>
+<script src="../../lp/widerruf.js" defer></script>'''
+
+WIDERRUF = {l: (w['slug'], w['titel'], w['zurueck'], body(l)) for l, w in W.items()}

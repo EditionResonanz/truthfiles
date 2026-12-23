@@ -141,6 +141,8 @@
   "privacy": "Datenschutz",
   "imprint_url": "https://truthfiles.app/de/impressum/",
   "privacy_url": "https://truthfiles.app/de/datenschutz/",
+  "withdraw": "Vertrag widerrufen",
+  "withdraw_url": "https://truthfiles.app/de/widerruf/",
   "og_locale": "de_DE",
   "h1_sub": "Krimispiel nach wahren Fällen",
   "genre": [

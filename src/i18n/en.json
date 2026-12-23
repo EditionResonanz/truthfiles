@@ -141,6 +141,8 @@
   "privacy": "Privacy",
   "imprint_url": "https://truthfiles.app/en/legal-notice/",
   "privacy_url": "https://truthfiles.app/en/privacy/",
+  "withdraw": "Withdraw from contract here",
+  "withdraw_url": "https://truthfiles.app/en/withdrawal/",
   "og_locale": "en_GB",
   "h1_sub": "Murder mystery game based on true crimes",
   "genre": [

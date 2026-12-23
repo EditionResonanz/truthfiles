@@ -584,8 +584,8 @@ async function ladeFall() {
 }
 const istErk = x => !!(F && F.DED[x]);
 const mitAz = x => titel(x) + (F && F.AZ[x] ? ' · ' + F.AZ[x] : '');
-const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy'] };
-const recht = () => { const r = RECHT[L]; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a></p>`; };
+const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz','https://truthfiles.app/de/widerruf/','Vertrag widerrufen'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy','https://truthfiles.app/en/withdrawal/','Withdraw from contract here'] };
+const recht = () => { const r = RECHT[L]; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a> · <a href="${r[4]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[5]}</a></p>`; };
 const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
 let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0;
 function tonStop() { tonQ = []; if (typeof hoerSpiel === 'function' && hoerSpiel.a) { try { hoerSpiel.a.pause(); } catch {} } if (tonEl) { try { tonEl.pause(); } catch {} } }

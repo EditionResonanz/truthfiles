@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withdraw from contract here · Truth Files</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>body{margin:0;background:#0b0908;color:#efe6d4;font:17px/1.6 Georgia,'Times New Roman',serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.brand{color:#efe6d4;text-decoration:none;font:italic 700 22px Georgia,serif}.brand b{color:#b3261e}
+main{max-width:720px;margin:0 auto;padding:24px 22px 70px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:.4em 0 .3em}
+h2{font-size:22px;margin:1.8em 0 .4em;color:#e7c98d}
+p,li{color:#d8cdb8;overflow-wrap:anywhere}a{color:#c9a25c}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25c;margin:0}
+.lead{font-size:20px}.btn{display:inline-block;margin-top:18px;background:#9b1c1c;color:#fff;text-decoration:none;padding:13px 22px;font:600 16px system-ui,sans-serif}
+.dim{color:#9d917c;font-size:15px}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><span>Truth</span> <b>Files</b></a></header>
+<main>
+<style>
+.wr{margin-top:28px}.wr[hidden],.wr [hidden]{display:none}
+.wr label{display:block;margin:0 0 18px;font:600 15px system-ui,sans-serif;color:#efe6d4}
+.wr label small{font-weight:400;color:#b5a892}
+.wr input,.wr select{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 12px;font:16px system-ui,sans-serif;color:#efe6d4;background:#17110e;border:1px solid #7d6a50;border-radius:3px}
+.wr select option{background:#17110e;color:#efe6d4}
+.wr [aria-invalid=true]{border-color:#ff8a7a}
+.wr :focus-visible{outline:3px solid #e7c98d;outline-offset:2px}
+.wr .btn{border:0;cursor:pointer;margin:6px 12px 0 0;border-radius:3px}.wr .btn:disabled{opacity:.6;cursor:default}
+.wr .leise{background:none;border:0;color:#c9a25c;text-decoration:underline;font:16px system-ui,sans-serif;padding:13px 0;cursor:pointer}
+.wr dl{margin:0 0 18px;border-top:1px solid #3a2c22}.wr dt{margin-top:12px;font:13px system-ui,sans-serif;color:#b5a892}.wr dd{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #3a2c22;overflow-wrap:anywhere;color:#efe6d4}
+.wr h2{outline:0}.wr .meldung{min-height:1.6em;color:#ffb3a6;font-weight:600}
+</style>
+<p class="kicker">Truth Files</p>
+<h1>Withdraw from contract here</h1>
+<p class="lead">You can withdraw from a purchase made in the browser for 14 days from the day of purchase. You do not need to give a reason.</p>
+<div class="wr" data-widerruf>
+<script type="application/json">{"fehlt": {"was": "Please choose the purchase.", "name": "Please enter your name.", "email": "Please check the email address."}, "wartet": "Sending …", "stoerung": "That did not work just now. Try again in a moment or write to post@truthfiles.app.", "eingang": "Received on {t} (German time).", "mail": "The acknowledgement of receipt is on its way to {e}. Check your spam folder too.", "mailSpaeter": "Your statement has been saved. The acknowledgement to {e} is delayed and will follow.", "gebiet": "en-GB", "was": "Purchase", "angabe": "Purchase date or order number", "name": "Your name", "email": "Email address"}</script>
+<form novalidate hidden>
+<label>Which purchase do you want to withdraw from?<select name="was" required><option value="">Please choose</option><option value="fall1">Case 1: The Bridegroom of Silberberg</option><option value="fall2">Case 2: The Singer of Islington</option><option value="fall3">Case 3: The Kenwood Ransom</option><option value="paket3">All three cases (bundle)</option><option value="stimme">Open Interrogation with Live Voice</option><option value="anderer">Other purchase</option></select></label>
+<label>Purchase date or order number <small>(optional)</small><input name="angabe" maxlength="120" autocomplete="off"></label>
+<label>Your name<input name="name" maxlength="80" autocomplete="name" required></label>
+<label>Email address<input name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" required><small>We will send the acknowledgement of receipt here. Ideally use the address from your purchase.</small></label>
+<button class="btn" type="submit">Continue</button>
+</form>
+<div class="pruefen" hidden><h2>Check your details</h2><p>I hereby withdraw from the contract for the following purchase from Truth Files.</p><dl></dl><button class="btn bestaetigen" type="button">Confirm withdrawal</button><button class="leise zurueck" type="button">Change details</button></div>
+<div class="fertig" hidden><h2>We have received your withdrawal</h2><p class="wann"></p><p class="mail"></p></div>
+<p class="meldung" role="status"></p>
+</div>
+<p class="dim">If you bought in the Android app, your purchase went through Google Play. You will get your refund fastest there, but we also accept your statement here.</p>
+<p class="dim">Prefer not to use the form? Write to <a href="mailto:post@truthfiles.app?subject=Withdrawal">post@truthfiles.app</a> or to Bernhard Fabek, Holling 2, 48351 Everswinkel, Germany. See our <a href="../privacy/">privacy policy</a> for what happens to your details.</p>
+<script src="../../lp/widerruf.js" defer></script>
+<p><a class="btn" href="../">To the start page</a></p>
+</main>
+</body>
+</html>
