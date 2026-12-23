@@ -27,6 +27,7 @@
 <script src="/lp/ort/ort.js?v=1" defer></script>
 <script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/sturz/sturz.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
 <script src="/lp/rueckblende/rueckblende.js" defer></script>
@@ -2362,7 +2363,7 @@ function tryEvent(){boteHol();if(S.solved||!$('#case').classList.contains('on'))
    Fehlt das Modul, ist der Schalter im Ton-Blatt aus oder geht etwas schief, läuft alles wie ohne Szene.
    S.sz merkt sich die gesehenen Szenen und wie sie ausgingen. */
 const szFehl={},szAn=()=>{try{return localStorage.getItem('tf_szenen')!=='aus'}catch(e){return true}};
-const szLauf=()=>!!(window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
+const szLauf=()=>!!(window.tfSturz&&tfSturz.laeuft()||window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
 const szVorOpt=()=>({lang:LANG,stumm:!S.snd}),szWach=()=>{try{tfSzene.wach()}catch(e){}};
 const szTon=()=>S.snd?{v:S.vo!==false?tonG('v'):0,a:Math.min(1.4,tonG('a')/.49),f:tonG('f')}:{v:0,a:0,f:0};
 const szFrei=()=>!['#sheet','#chap','#show','#film','#tonSh','#chat'].some(x=>$(x).classList.contains('on'))&&!fxBusy&&$('#case').classList.contains('on');
@@ -3075,7 +3076,7 @@ function evOpen(k){
   const nu=!S.seen.includes(k);
   const v=EV[k],ex=v.ex&&(!v.ex.need||v.ex.need.some(n=>S.found.includes(n)))?v.ex:null,exd=S.ex.includes(k)||!!(v.ex&&v.ex.pz&&S.pz&&S.pz[v.ex.pz]);
   openSheet(Lh`${v.img?`<img class="shimg zoomable" data-zoom src="${IMG(v.img)}" alt="">`:''}<div class="shx"><h2 style="font-size:24px">${v.t}</h2>${X}</div><div class="az"><span><b>Akte 1924/521 · ${AZ[k]}</b> · ${REG[REGOF[k]][0]}<br>Herkunft: ${esc(SRC[k]||Lt('unbekannt'))}</span>${VK[evK(k)]?Lh`<button class="tg vob" data-vo="${evK(k)}" data-vc="sheet">Vorlesen</button>`:canSay?Lh`<button class="tg" data-say="${k}">Vorlesen</button>`:''}</div><div class="paper">${esc(v.txt)}</div>${wordNote(k)+(k==='befund'&&S.min<360?Lt('<p class="note">Vorläufig: Der Junge ist noch nicht förmlich identifiziert. Der Arzt schreibt den Namen, den ihm die Polizei genannt hat.</p>'):'')}
-  ${v.hoer?hoerHtml(k):''}${ex?`<button class="btn ${exd?'ghost':'gold'}" style="margin-top:14px" data-ex="${k}">${exd?Lt('Bereits untersucht'):ex.l+(ex.min||ex.pz?'':Lt(' (15 Min.)'))}</button><p id="exOut" style="margin:10px 0 0">${exd&&ex.a?esc(ex.a):''}</p>`:''}`);
+  ${v.hoer?hoerHtml(k):k==='versuch'?'<div id="stZ">'+sturzHtml()+'</div>':''}${ex?`<button class="btn ${exd?'ghost':'gold'}" style="margin-top:14px" data-ex="${k}">${exd?Lt('Bereits untersucht'):ex.l+(ex.min||ex.pz?'':Lt(' (15 Min.)'))}</button><p id="exOut" style="margin:10px 0 0">${exd&&ex.a?esc(ex.a):''}</p>`:''}`);
   if(nu){S.seen.push(k);save();if(!S.szv.includes(k))voSay(evK(k),{ctx:'sheet'})}
   if(ex&&ex.u&&exd)exFoto(ex.u);
   renderInd();
@@ -3100,6 +3101,26 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-vox]')
     ps.forEach((p,j)=>p.classList.toggle('on',j===i));if(g)g.style.width=Math.min(100,t/d*100)+'%';if(a.ended)voxStop()},100);
 });
 function lensOpen(){}
+/* „Der siebte Sturz“ als eigene Szene (/lp/sturz/sturz.js): Elliot stürzt sechsmal, die Brille bleibt in der Tasche. Jetzt nimmt der Spieler das
+   Jackett selbst in die Hand, und sie rutscht erst beim Aufheben heraus. Nur Bühne: keine Zeit, keine Punkte, kein neues Indiz.
+   Fehlt das Modul, kann das Gerät es nicht zeichnen oder sind „Spielszenen“ im Ton-Blatt aus, bleibt das Blatt, wie es ist. */
+const STURZ={de:['Das Jackett selbst in die Hand nehmen','Noch einmal versuchen','Nachtrag: dein eigener Versuch','Auch beim siebten Sturz bleibt die Brille in der Tasche. Sie rutscht erst heraus, als du das Jackett am Saum vom Boden aufhebst.\n\nWer sie am Wolf Lake verlor, hatte das Jackett also ausgezogen. Wozu?'],
+ en:['Try it yourself with the jacket','Try it once more','Addendum: your own attempt','Even on the seventh fall, the glasses stay in the pocket. They only slip out when you pick the jacket up off the floor by its hem.\n\nSo whoever lost them at Wolf Lake had taken the jacket off. What for?'],
+ fr:['Refaire toi-même l’essai avec la veste','Essayer encore une fois','Ajout au dossier\u00a0: ton propre essai','Même à la septième chute, les lunettes restent dans la poche. Elles n’en glissent qu’au moment où tu ramasses la veste par le bas.\n\nLa personne qui les a perdues à Wolf Lake avait donc enlevé sa veste. Pour quoi faire\u202f?']};
+const sturzGeht=()=>!!window.tfSturz&&szAn()&&tfSturz.geht();
+function sturzHtml(){const t=STURZ[LANG]||STURZ.en,da=S.sz.sturz,geht=sturzGeht();if(geht)try{tfSturz.vor(AC)}catch(e){}
+  return(da?`<div class="paper" style="margin-top:14px"><b>${t[2]}</b>\n${t[3]}</div>`:'')+(geht?`<button class="btn ${da?'ghost':'gold'}" style="margin-top:14px" data-sturz>${t[da?1:0]}</button>`:'')}
+let sturzW=0;
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-sturz]');if(!b||sturzW||szLauf())return;
+  const nein=()=>toast(Lt('Gerade nicht erreichbar. Bitte versuche es später noch einmal.'),1);
+  const los=()=>{voStop();ambSet('szene',1);szWach();
+    tfSturz.spiele({lang:LANG,uhr:fmt(S.min)+(LANG==='de'?'\u00a0Uhr':''),titel:EV.versuch.t,gross:document.documentElement.classList.contains('big'),ac:AC,ton:szTon}).catch(()=>'fehler').then(r=>{
+      ambSet($('#case').classList.contains('on')?'case':'title');tfz('Szene sturz',LANG+' · '+r);
+      try{if(r==='fehler')nein();else if(r!=='weg'){S.sz.sturz=r;save();const c=$('#stZ');if(c){c.innerHTML=sturzHtml();const p=c.querySelector('.paper');p.style.scrollMarginTop='64px';p.scrollIntoView({block:'start'})}}}
+      finally{if(evWait){evWait=false;setTimeout(tryEvent,1500)}}})};
+  if(tfSturz.bereit())return los();
+  try{tfSturz.vor(AC)}catch(x){}b.disabled=true;const t0=Date.now();   // Bilder noch unterwegs: höchstens sechs Sekunden warten
+  sturzW=setInterval(()=>{const da=tfSturz.bereit(),zu=!b.isConnected||!$('#sheet').classList.contains('on');if(!da&&!zu&&Date.now()-t0<6000)return;clearInterval(sturzW);sturzW=0;b.disabled=false;if(zu)return;da?los():nein()},120)});
 
 /* 8.19: Startbild so setzen, dass beide Köpfe ganz zu sehen sind und keine Schrift darauf liegt (nur Handy und Tablet). */
 const TKOPF={top:.14,kinn:.8,min:.48,zeig:.8};let tfitRaf=0;

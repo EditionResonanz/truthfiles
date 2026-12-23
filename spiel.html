@@ -2337,7 +2337,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.70';
+const TFVER='8.71';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
