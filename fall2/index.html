@@ -16,6 +16,7 @@
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
+<script src="/lp/faden/faden.js?v=1" defer></script>
 <script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
@@ -1553,7 +1554,26 @@ html.big #shBody.fallblatt :is(.opt,.hwc button,.lss button){font-size:18px}html
     addEventListener('resize',full);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(full);full()});
 })();
 </script>
-<style>/* Finale am Handy: Gesicht ganz zeigen, Name darunter */@media(max-width:999px){.show .chh{height:auto;min-height:0;display:flex;flex-direction:column}.show .chh img{position:relative;inset:auto;flex:none;height:min(max(67vw,33vh),74vw,380px);object-position:center 15%}.show .chh::after{inset:0 0 auto 0;height:min(max(67vw,33vh),74vw,380px);background:linear-gradient(#0000 80%,var(--bg))}#show .chh .who{position:relative;left:auto;right:auto;bottom:auto;margin-top:-4px;padding:0 16px 6px}}</style>
+<style>/* Finale am Handy: Gesicht ganz zeigen, Name darunter */@media(max-width:999px){.show .chh{height:auto;min-height:0;display:flex;flex-direction:column}.show .chh img{position:relative;inset:auto;flex:none;height:min(max(67vw,33vh),74vw,380px);object-position:center 15%}.show .chh::after{inset:0 0 auto 0;height:min(max(67vw,33vh),74vw,380px);background:linear-gradient(#0000 80%,var(--bg))}#show .chh .who{position:relative;left:auto;right:auto;bottom:auto;margin-top:-4px;padding:0 16px 6px}}
+/* ===== Pinnwand: gemalter Kork im gemalten Holzrahmen, nach den Korkwänden in den Gemälden der Fälle ===== */
+.pw{padding:0;border:11px solid #4a2a14;border-image:url(/lp/faden/img/rahmen.webp) 54/11px/0 round;border-radius:1px;background:none;box-shadow:0 2px 3px #000b,0 16px 34px -4px #000d}
+@media(min-width:1000px){.pw{padding:0;border-width:17px;border-image-width:17px}}
+.pwk{border-radius:0;background:#80603c url(/lp/faden/img/kork.webp) 50% 0/520px;box-shadow:none}
+.pwk::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;box-shadow:inset 0 7px 10px -3px #170a08d9,inset 6px 0 9px -4px #170a08b3,inset -3px 0 7px -4px #170a0880,inset 0 0 60px #1c0c1440}
+/* Licht der Lampe; der Rand versinkt in Pflaume, nicht in Schwarz */
+.pwlt{background:radial-gradient(ellipse 80% 420px at 42% 0,#ffd58a42,#ffcf7d1a 48%,#0000 74%),radial-gradient(ellipse 104% 96% at 48% 34%,#0000 48%,#1a0a18a8 100%)}
+body[data-licht=tag] .pwlt{background:linear-gradient(112deg,#bcd2ea47,#bcd2ea1f 26%,#0000 52%),radial-gradient(ellipse 80% 420px at 60% 0,#ffd58a24,#0000 72%),radial-gradient(ellipse 104% 96% at 48% 34%,#0000 52%,#1a0a188a 100%)}
+body[data-licht=nacht] .pwlt{background:radial-gradient(ellipse 84% 520px at 42% 0,#ffc86a4d,#ffbf5c1f 46%,#0000 76%),radial-gradient(ellipse 100% 92% at 46% 28%,#0000 38%,#14071399 78%,#120612c7 100%)}
+.pwl{width:max-content}
+/* Beim Neuzeichnen darf der Browser die Ansicht nicht selbst nachrücken, sonst springt sie ans Ende */
+#p-pin{overflow-anchor:none}
+.pwe{border-color:#f6e7c8a6;background:#2a140a30;color:#fbf0da}
+/* Die Hinweisleiste ist ein Zettel wie die Kurzmeldungen */
+#case .pane .pwsel{background:var(--pap,#e8dbbe);color:#24170d;border:0;border-radius:2px;padding:13px 14px 10px 21px;box-shadow:inset 5px 0 0 #b07d1c,inset 0 0 0 1px #fff3d047,0 1px 2px #000c,0 14px 34px #000e;text-shadow:none}
+#case .pane .pwsel span{font:400 16px/1.36 "Special Elite",monospace}#case .pane .pwsel .pwko{font:500 12.5px/1.4 Inter,sans-serif;color:#4f3b28}
+#case .pane .pwsel .tg{background:#1d1219;color:#f3ebe1;border-color:#1d1219;flex:none}
+html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwko{font-size:15px}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3406,7 +3426,7 @@ function pinSvg(G,pins,links){const hr=G.hr,L=hr*2.05,vx=-.4*L,vy=-.92*L,f=n=>n.
     ps+=`<ellipse cx="${f(hx+4)}" cy="${f(hy+7)}" rx="${f(hr*1.05)}" ry="${f(hr*.75)}" class="pwps"/><line x1="${f(x+1)}" y1="${f(y+1)}" x2="${f(hx+4)}" y2="${f(hy+7)}" class="pwns"/>`;
     pn+=`<circle cx="${f(x)}" cy="${f(y)}" r="1.4" class="pwho"/><line x1="${f(x)}" y1="${f(y)}" x2="${f(hx)}" y2="${f(hy)}" class="pwne"/><line x1="${f(x-.6)}" y1="${f(y)}" x2="${f(hx-.6)}" y2="${f(hy)}" class="pwnh"/>${sel?`<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(hr+4)}" class="pwgl"/>`:''}<circle cx="${f(hx)}" cy="${f(hy)}" r="${hr}" fill="url(#pwh${c})" class="pwhd"/><ellipse cx="${f(hx-hr*.32)}" cy="${f(hy-hr*.36)}" rx="${f(hr*.34)}" ry="${f(hr*.22)}" class="pwsp"/>`});
   return {svg:h+`<g filter="url(#pwbl)">${sh}${ps}</g>${st}${pn}`,lab}}
-function renderPin(){const B=pinB(),pane=$('#p-pin');if(!pane)return;
+function renderPin(){const B=pinB(),pane=$('#p-pin');if(!pane)return;pane.style.minHeight=pane.offsetHeight+'px';
   pane.innerHTML=Lh`<p class="cap2 pwcap">Deine Pinnwand. Tippe auf einen freien Platz und hefte an, wen oder was du willst. Mit „Schnur spannen“ verbindest du zwei Dinge. Die Schnur hält nur, wenn sie wirklich zusammengehören. Ein falscher Faden kostet Zeit, jede neue richtige Schnur bringt dir 30 Minuten zurück.</p>${pzLine()}
   <div class="pw" id="pw"><div class="pwk" id="pwk"></div></div>
   <div class="pwfoot">${B.s.length<PINMAX?Lh`<button class="tg" id="pwMore">Mehr Platz</button>`:''}<span>${B.l.length?Lh`${B.l.length} ${B.l.length>1?Lt('Schnüre'):Lt('Schnur')} gespannt`:Lt('Noch keine Schnur gespannt')}</span></div>
@@ -3426,7 +3446,9 @@ function renderPin(){const B=pinB(),pane=$('#p-pin');if(!pane)return;
   const V=pinSvg(G,pins,links);
   K.style.height=G.H+'px';
   K.innerHTML=`<div class="pwdx">${deco}</div><div class="pwv">${pinCard('p:stella',G,pc)}</div><div class="pwg">${cards}</div>
-  <svg class="pwsv" id="pwsv" width="${W}" height="${G.H}" viewBox="0 0 ${W} ${G.H}" aria-hidden="true">${V.svg}</svg><div class="pwls" id="pwls">${V.lab}</div><div class="pwlt"></div>`}
+  <svg class="pwsv" id="pwsv" width="${W}" height="${G.H}" viewBox="0 0 ${W} ${G.H}" aria-hidden="true">${V.svg}</svg><div class="pwls" id="pwls">${V.lab}</div><div class="pwlt"></div>`;pane.style.minHeight='';
+  window.tfFaden&&tfFaden.an({k:K,p:pane,pt,pins,links,hr:G.hr,l:B.l,s:B.s,sel:pinSel,lang:LANG,name:pinName,kost:pzCost,link:pinLink,um:pinUm,neu:renderPin,ton:szTon,ac:()=>AC})}
+function pinUm(i,j){const s=pinB().s;[s[i],s[j]]=[s[j],s[i]];save();snd('paper');renderPin()}
 addEventListener('resize',()=>{if(curTab!=='pin')return;clearTimeout(pinRT);pinRT=setTimeout(()=>{const k=$('#pwk');if(k&&Math.abs(k.clientWidth-pinW0)>4)renderPin()},150)});
 $('#hintTop').onclick=()=>hint();
 function pinLink(a,b){const B=pinB();pinSel=null;
@@ -3462,7 +3484,7 @@ $('#p-pin').addEventListener('click',e=>{
   if(e.target.closest('#pwMore')){const B=pinB();B.s.push(null,null,null);save();return renderPin()}
   const em=e.target.closest('[data-pe]');if(em){if(pinSel){pinSel=null;return renderPin()}return pinPick(+em.dataset.pe)}
   const c=e.target.closest('[data-pc]');if(!c)return;const id=c.dataset.pc;
-  if(pinSel){if(pinSel===id){pinSel=null;return renderPin()}return pinLink(pinSel,id)}
+  if(pinSel){if(pinSel===id){pinSel=null;return renderPin()}return window.tfFaden?tfFaden.zug(pinSel,id,pinLink):pinLink(pinSel,id)}
   pinMenu(id)});
 $('#shBody').addEventListener('click',e=>{const a=e.target.closest('[data-pa]');
   if(a){const [i,id]=a.dataset.pa.split('|');const B=pinB();if(!B.s.includes(id))B.s[+i]=id;save();closeSheet();snd('paper');return renderPin()}
