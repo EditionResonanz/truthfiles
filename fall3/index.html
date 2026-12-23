@@ -1048,6 +1048,447 @@ html.big .wkc .wkb2 .wkt{font-size:18px}
 .duo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
 [hidden]{display:none!important}
 .hb-wk,.group{display:none!important}
+/* ===== Der Schreibtisch: Akte, Indizien, Personen und Anklage liegen als Papiere und Fotos auf dem gemalten Tisch im Lampenlicht. Ohne :has() bleibt alles wie vorher. ===== */
+body{--papb:#e8dbbe;--ton:#0000;--pap:linear-gradient(var(--ton),var(--ton)),#e8dbbe url(img/papier.webp) 50% 30%/cover;--pap2:linear-gradient(var(--ton),var(--ton)),#d8c193 url(img/karton.webp) 50% 60%/cover;--lieg:inset 0 0 26px #8a5f2a40,0 1px 1px #0009,0 10px 22px -4px #000b;--auf:0 1px 2px #000,0 0 5px #000c,0 0 13px #000}
+/* Das Papier nimmt die Lichtfarbe der Stunde an: tags kühl, nachts bernsteinfarben */
+body[data-licht=tag]{--ton:#c6cfdc2e}
+body[data-licht=abend]{--ton:#ff9d4a1c}
+body[data-licht=nacht]{--ton:#9a540f2e}
+/* Hintergrund: der Tisch füllt das ganze Fenster, der Kopf ist eine dunkle Leiste darüber. Feste Höhe statt inset:0, sonst springt das Bild am Handy, wenn die Adresszeile verschwindet */
+body:has(#case.on)::before{content:"";position:fixed;inset:0 0 auto;height:100vh;z-index:-2;filter:none;background:#120b12 url(img/tisch_h.webp) 50% 0/cover no-repeat}
+.app:has(#case.on){background:none;box-shadow:none}
+.app:has(#case.on)::before,.app:has(#case.on)::after{content:"";position:fixed;inset:0 0 auto;height:100vh;z-index:-1;pointer-events:none;transition:opacity 5s}
+/* Licht: die Lampe von oben rechts, am Tag dazu kaltes Fensterlicht von links; nachts wird der Rand dunkler, in den letzten sechs Stunden flackert es */
+.app:has(#case.on)::before{background:radial-gradient(ellipse 95% 80% at 74% 4%,#ffca7a38,#ffb95a14 45%,#0000 70%);opacity:.8}
+.app:has(#case.on)::after{background:radial-gradient(ellipse 88% 96% at 64% 20%,#0000 34%,#07030799 82%,#070307cc)}
+body[data-licht=tag] .app:has(#case.on)::before{background:linear-gradient(112deg,#b4cbe65e,#b4cbe62b 24%,#0000 50%),radial-gradient(ellipse 95% 80% at 74% 4%,#ffca7a22,#0000 60%)}
+body[data-licht=tag] .app:has(#case.on)::after{opacity:.55}
+body:is([data-licht=nacht],[data-eile="1"]) .app:has(#case.on)::before{opacity:1}
+body[data-eile="1"] .app:has(#case.on)::before{animation:tlampe 7s infinite}
+body[data-eile="1"] .app:has(#case.on)::after{opacity:1;background:radial-gradient(ellipse 80% 88% at 64% 22%,#0000 28%,#12030699 76%,#170204d9)}
+/* Im Verhör gehört das Licht dem Gesicht: Der Tisch daneben wird dunkel */
+body:has(#case.on):has(:is(#chat,#show).on)::before{filter:brightness(.38)}
+.app:has(:is(#chat,#show).on)::before{opacity:0!important;animation:none!important}
+@keyframes tlampe{0%,38%,44%,71%,76%,100%{opacity:1}40%{opacity:.45}42%{opacity:.9}73%{opacity:.6}}
+#case .chead{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:#0000}
+#case .chead::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:linear-gradient(#170f16,#110a11);box-shadow:0 1px 0 #000,0 2px 0 #e9b94938,0 10px 22px #000a}
+/* Tablet hochkant und Handy quer: Die Kopfleiste läuft über die ganze Breite, die Höhe kommt aus dem Spiel */
+@media screen and (min-width:481px) and (max-width:999px){#case .chead{background:linear-gradient(#170f16,#110a11)}#case .chead::before{position:fixed;inset:0 0 auto;height:var(--kopf,0px)}}
+@media(min-width:1000px) and (min-height:541px){body:has(#case.on)::before{background-image:url(img/tisch_g.webp)}}
+@media screen and (min-width:1241px){.app:has(#case.on){max-width:none}#case .chead,#case .pane:not(#p-sol){padding-left:max(40px,calc(50% - 580px));padding-right:max(40px,calc(50% - 580px))}}
+/* Papier: eigene Tintenfarben für alles, was darauf steht; Knöpfe behalten ihre Farben */
+#case .pane :is(.task,.leit,.tl,.su,.stats,.ded,.act,.paper,.gbar,.rep,.cmp,.truth,.lb){--ink:#24170d;--mute:#4f3b28;--gold:#5e3a02;--red:#871f16;--line:#6a543f66;--card:#0000;--paper:#3a2a1b;border:0;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);color:var(--ink)}
+#case .pane :is(.btn,.tg,.hint,.opt,input,.fund1,.arch){--ink:#f3ebe1;--mute:#b5a3a9;--gold:#e9b949;--red:#e3392f;--line:#6b5360;--card:#1d1219ed}
+#case .pane :is(.btn.ghost,.hint){background:#150c12e6}
+#case .pane .hint{box-shadow:0 8px 18px #0008}
+#case .pane .task>img{border-radius:1px!important;border:4px solid #f4ead6;box-shadow:0 2px 6px #0008;transform:rotate(-2deg)}
+#case .pane .stamp{color:#7a1a12;border-color:#7a1a12}
+#sheet .paper{background:var(--pap);box-shadow:var(--lieg);border-radius:2px}
+/* Schrift direkt auf dem Holz */
+#case .pane :is(.cap2,.wnote,.vxn,.note,.old>summary),#case .pane>.mode p,#case .pane .q>h3{color:#fbf3e4;text-shadow:var(--auf)}
+#case .pane .res>p:not(.rp){color:#fbf3e4!important;text-shadow:var(--auf)}
+#case .pane .pwz{color:#b9f0c2;text-shadow:var(--auf)}#case .pane .pwz.off{color:#e6d9c4}
+#case .pane .res>.rp{color:#f8d485}
+#case .pane :is(.tg:not(.on),.fund1,.arch){color:var(--ink)}
+/* Das Fundstück lag links in der sonst mittigen Karte */
+.fund1 img{margin-left:auto;margin-right:auto}
+#case .pane .rv.go .f{opacity:.75}
+#case .pane :is(.cap2,.note){position:relative}
+#case .pane :is(.task,.truth,.rep,.cmp,.lb) :is(.cap2,.note){color:var(--mute);text-shadow:none}
+#case .pane :is(.stars,.res>h2,.rp){text-shadow:var(--auf)}
+/* Ergebnis: Vergleich, Schlussbericht und wahrer Fall sind Blätter auf dem Tisch */
+#case .pane :is(.rvr,.lbs div,.lbl li:not(.me,.hd,.gap)){background:#6a543f1f}
+#case .pane :is(.rb,.lbp i){background:#24170d38}
+#case .pane .duo img{border:4px solid #e6d8bb;border-radius:2px;box-shadow:0 10px 20px #000a}
+#case .pane .res>img{border-radius:2px!important;box-shadow:0 0 0 5px #e6d8bb,0 14px 26px 2px #000b}
+/* Zahlen: ein Laufzettel */
+#p-akte .stats{margin:0 0 12px;transform:rotate(-.35deg)}
+#case .pane .stats{gap:0}
+#case .pane .stats div{background:none;border-radius:0;font:13px/1.25 "Special Elite",monospace;padding:12px 4px 10px}
+#case .pane .stats div+div{border-left:1px dashed #6a543f66}
+#case .pane .stats b{font:400 25px/1.1 "Special Elite",monospace;margin-bottom:3px}
+/* Leitfrage: Karteikarte, mit einer Messingnadel festgesteckt */
+#p-akte .leit{position:relative;margin:20px 0 22px;padding:20px 20px 18px;background:linear-gradient(#0000 0 45px,#96281f80 45px 46px,#0000 46px),var(--pap);transform:rotate(.35deg)}
+#p-akte .leit::before{content:"";position:absolute;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe9a8 0 8%,#d9a73e 26%,#8a5f17 68%,#4c3208);box-shadow:3px 9px 7px -1px #0008}
+#p-akte .leit small{display:block;color:var(--red);font:400 14px/1 "Special Elite",monospace;letter-spacing:.06em}
+#p-akte .leit h3{margin:18px 0 7px}
+#p-akte .leit.dn h3::after{color:#35703a}
+#p-akte .leit ul{border-top:1px dashed #6a543f80}
+/* Überschriften: Registerreiter am Blatt darunter */
+#case :is(#p-akte,#p-ind) .grp{display:table;margin:20px 0 0 12px!important;padding:7px 16px 5px;border-radius:7px 7px 0 0;background:#c9b283;color:#2c1d10;font:400 14.5px/1.2 "Special Elite",monospace;box-shadow:0 -3px 8px #0005;break-after:avoid}
+#p-akte .tl{margin:0!important;padding:18px 18px 6px 40px!important;background:linear-gradient(#6a543f55,#6a543f55) 25px 18px/2px calc(100% - 34px) no-repeat,var(--pap)!important}
+#p-akte .tl li{padding:0 0 13px 4px}
+#p-akte .tl li::before{left:-20px;border:2px solid var(--papb)}
+#p-akte .tl li.un{color:#4c3925}
+#p-akte .tl li.un::before{background:#a8937a}
+#p-akte .tl time{color:#7a1a12}
+/* Ermittlungstafel: Karteikarten mit Foto und Stempel */
+#p-akte .sus{gap:9px}
+#p-akte .su{padding:9px 12px 9px 10px}
+#p-akte .su img{width:50px;height:58px;border-radius:1px;border:3px solid #f4ead6;box-shadow:0 1px 4px #0008;transform:rotate(-2deg)}
+#p-akte .su b{font:400 16.5px/1.25 "Special Elite",monospace;color:var(--ink)}
+#p-akte .su em{color:var(--red)}
+#p-akte .lvl{border:2px solid #7d6a55;border-radius:4px;background:none;color:#4f3b28;font:800 12px Inter,sans-serif;letter-spacing:.04em;transform:rotate(-3deg)}
+#p-akte .lvl.l1{color:#6a4304;border-color:#6a4304}
+#p-akte .lvl.l2{color:var(--red);border-color:var(--red)}
+#p-akte .lvl.l3{color:#1f5129;border-color:#1f5129}
+#p-akte .notes{border:0;border-radius:2px;background:repeating-linear-gradient(#0000 0 26px,#6a543f33 26px 27px) 0 11px,var(--pap2);line-height:27px;box-shadow:var(--lieg)}
+#p-akte .notes::placeholder{color:#59452f;opacity:1}
+#p-akte .act{background:var(--pap2)}
+#p-akte .act.off{opacity:.75}
+#p-akte .act.on{box-shadow:inset 0 -3px 0 var(--red),var(--lieg)}
+#p-akte .mann path{stroke:#24170d1f}#p-akte .mann .gr{stroke:#24170d85}#p-akte .mann .an{stroke:#96281f;filter:none}
+/* Indizien: Fotos mit Rand, offene Plätze nur als Fotoecken am Ende, Erkenntnisse mit Wachssiegel */
+#p-ind .mode #cmb{background:#1a1016f2;border:1.5px solid #e9b949;color:#e9b949}
+#p-ind #cmb.on{background:#e3392f;border-color:#e3392f;color:#fff}
+/* Der große Knopf „Indizien verknüpfen“ liegt auf einem Zettel, die Erklärung steht darauf; beim Wählen läuft der Zettel oben mit */
+#p-ind .vkb{--ink:#24170d;--mute:#4f3b28;--gold:#5e3a02;border:0;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);color:var(--ink)}
+#p-ind .vkb .btn.gold{border-radius:10px;box-shadow:inset 0 1px 0 #fff3c9b3,0 2px 3px #0006,0 8px 16px -4px #0008}
+#p-ind .vkb.an{top:calc(var(--vkt,6px) - 7px);box-shadow:inset 0 0 26px #8a5f2a40,inset 0 -3px 0 #96281f,0 12px 26px #000c}
+#p-ind .vkz{color:#fbf3e4;text-shadow:var(--auf)}
+@media(min-width:760px){#p-ind .vkb:not(.an){display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:0 26px;align-items:center}#p-ind .vkb:not(.an) details{margin:0}}
+#case .pane .regs{padding-top:2px}
+#case .pane .regs button{border:0;border-radius:8px 8px 3px 3px;background:#94805a;color:#160d06;font:400 14px/1.2 "Special Elite",monospace;box-shadow:0 4px 10px #0007}
+#case .pane .regs button.on{background:var(--papb);color:#24170d;box-shadow:inset 0 -3px 0 #96281f,0 4px 10px #0007;font-weight:400}
+#p-ind .dlist{margin-bottom:22px;gap:10px}
+#p-ind .ded{padding:14px 18px}
+#p-ind .ded::before{content:"";float:right;width:42px;height:31px;margin:-5px -9px 3px 8px;background:url(img/siegel.webp) center/contain no-repeat;filter:drop-shadow(1px 3px 3px #0007);transform:rotate(7deg)}
+#p-ind .ded span{color:#46341f}
+#p-ind .evc{container-type:inline-size;border-radius:2px;background:var(--pap);padding:8px 8px 0;box-shadow:var(--lieg)}
+#p-ind .evc .t{padding:9px 3px 12px;hyphens:none!important;-webkit-hyphens:none!important;font-size:min(var(--tg,14px),calc((100cqw - 8px)/var(--w,8)/.6))}
+#p-ind .evc img{box-shadow:0 0 0 1px #0003}
+html.big #p-ind .evc{--tg:16px}
+@media(min-width:700px){#p-ind .evc,html.big #p-ind .evc{--tg:17px}}
+#p-ind .evc.locked{container-type:normal;order:1;padding:0;min-height:104px;border:0;box-shadow:none;color:#e6d3b07a;font:400 19px "Special Elite",monospace;background:linear-gradient(135deg,#d9c39a5c 9px,#0000 9.5px) 0 0/50% 50%,linear-gradient(225deg,#d9c39a5c 9px,#0000 9.5px) 100% 0/50% 50%,linear-gradient(45deg,#d9c39a5c 9px,#0000 9.5px) 0 100%/50% 50%,linear-gradient(315deg,#d9c39a5c 9px,#0000 9.5px) 100% 100%/50% 50%,#0a050a2e;background-repeat:no-repeat}
+@media(max-width:600px){#p-ind .evc.locked{min-height:84px}}
+#p-ind.frisch .evc.new{animation:wurfab .5s cubic-bezier(.2,.8,.3,1.12) backwards}
+@keyframes wurfab{0%{opacity:0;transform:translateY(-34px) rotate(calc(var(--r,0deg)*5 + 6deg)) scale(1.2)}}
+/* Personen: Fotos auf Karton. Name, Rolle und Stempel stehen darunter, auf dem Gesicht steht nichts mehr */
+#p-per .ppl{gap:14px 12px;padding:2px 1px 0}
+#p-per .per{container-type:inline-size;display:flex;flex-flow:row wrap;align-items:center;align-content:flex-start;gap:5px 8px;padding:8px 8px 11px;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);color:#24170d}
+#p-per .per:nth-child(3n+1){transform:rotate(-.7deg)}
+#p-per .per:nth-child(4n){transform:rotate(.6deg)}
+#p-per .per img{flex:0 0 100%;aspect-ratio:.94;object-position:50% 0;box-shadow:0 0 0 1px #0003;clip-path:inset(0)}
+#p-per .per .nm{position:static;flex:0 0 100%;order:1;padding:5px 3px 0;background:none}
+#p-per .per h3{font:400 min(var(--ng,16.5px),calc((100cqw - 8px)/var(--w,9)/.61))/1.22 "Special Elite",monospace;color:#24170d;hyphens:none!important;-webkit-hyphens:none!important}
+#p-per .per p{color:#4f3b28}
+#p-per .per .tag{position:static;order:2;margin-left:2px;padding:3px 7px;border:2px solid #4f3b28;border-radius:4px;background:none;color:#4f3b28;font:800 11.5px Inter,sans-serif;letter-spacing:.03em;transform:rotate(-3deg)}
+#p-per .per .tag.l1{color:#5e3a02;border-color:#5e3a02}
+#p-per .per .tag.l2{color:#871f16;border-color:#871f16}
+#p-per .per .tag.l3{color:#1f5129;border-color:#1f5129}
+#p-per .per .bds{position:static;order:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 8px;margin:0 3px 0 auto}
+#p-per .per .bds span{padding:0;background:none;color:#4f3b28;font:400 13px/1.35 "Special Elite",monospace;text-align:right}
+#p-per .per .bds .li{color:#1f5129}
+#p-per .per .bds:empty{display:none}
+#p-per .per.lock{background:linear-gradient(#24170d59,#24170d59),var(--pap)}
+#p-per .per.lock .tag{color:#24170d;border-color:#24170d}
+#p-per .per.lock p{color:#24170d}
+@media(min-width:1000px){#p-per .ppl{gap:20px 18px}#p-per .per{--ng:18px}}
+html.big #p-per .per{--ng:19px}html.big #p-per .per p,html.big #p-per .bds span{font-size:15px}
+/* Orte und das Zimmer des Staatsanwalts: Fotos mit Rand */
+#case :is(#p-sol,#p-ort) .scene{border-radius:2px;box-shadow:0 0 0 5px #e6d8bb,0 14px 26px 2px #000b}
+#case .pane .gap:not(.f,.gz){color:#6d1f17;border-bottom-color:#6d1f17}
+#case .pane .gap.gz{color:#4c3925;border-bottom-color:#4c3925}
+html.big #case .pane .stats div{font-size:15px}html.big #case :is(#p-akte,#p-ind) .grp{font-size:17px}html.big #p-akte .su b{font-size:19px}html.big #case .pane .regs button{font-size:16px}html.big #p-akte .lvl{font-size:13.5px}
+@media(prefers-reduced-motion:reduce){.app:has(#case.on)::before,#p-ind.frisch .evc.new{animation:none!important}}
+/* Knopf „Verdächtig“ auf der Personentafel stand links statt in der Mitte (Klasse .l1 gehört zur Kopfzeile) */
+#sheet .lvr button{display:block;text-align:center}
+/* Ein Indiz in der Hand oder eine Meldung, die hereingereicht wird: Das Fenster ist eine aufgeklappte Aktenmappe, das Bild ein Foto darin. Fenster der App selbst (Ton, Kauf, Hilfe) bleiben, wie sie sind */
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child){--ink:#24170d;--mute:#2f1f10;--gold:#402400;--red:#871f16;--line:#6a543f8c;background:var(--pap2);color:var(--ink);border-radius:12px 12px 0 0;box-shadow:inset 0 0 46px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 -10px 44px #000c}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child)>.grab{background:#4a352080}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child)>:is(.shimg,.pfw){border:8px solid #efe5cf;border-radius:2px;box-shadow:0 0 0 1px #0004,0 2px 3px #0006,0 14px 24px -8px #000a;transform:rotate(-.5deg);margin-bottom:18px}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child)>:is(.shimg.zoom,.pfw:has(>.zoom)){transform:none}
+/* Sitzt die Katze im Bild, liegt es in einer eigenen Hülle (.pfw). Rahmen und Lage gehören dann der Hülle, sonst verriete das fehlende Fotopapier ihr Versteck */
+#sheet .pfw{display:block}#sheet .pfw>.shimg{border-radius:0}#sheet .pfw>.shimg:not(.zoom){max-height:284px}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child)>.paper{box-shadow:var(--lieg);transform:rotate(.25deg)}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .x{color:var(--ink);border-color:#4a3520a6}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) :is(.btn.ghost,.tg){--ink:#f3ebe1;--mute:#d9c9c0;--gold:#e9b949;--line:#6b5360;background:#1d1219ed;color:#f3ebe1}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .btn{--red:#c8281f;padding:9px 10px;line-height:1.25;text-wrap:balance}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .btn.gold{--gold:#e9b949;box-shadow:0 6px 16px -4px #0009}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child)>.wnote{margin:16px 0 4px;padding:10px 14px;background:#f4ead3;box-shadow:0 1px 2px #0006,0 8px 14px -8px #0008;transform:rotate(-.35deg);font-size:14.5px;color:#3a2816}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child)>.wnote b{color:#7a1a12}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .hbx p{opacity:.86}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .hbx p.on{opacity:1;color:#7a1a12}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .vxw p{opacity:.86}
+#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child) .vxw p.on{opacity:1;color:#000}
+/* Personentafel: Karteiblatt mit Passfoto, die Aussagen liegen als Streifen darauf */
+#sheet .tfh img{width:60px;height:80px;border-radius:2px;border:4px solid #efe5cf;box-shadow:0 0 0 1px #0004,0 6px 12px -4px #000a;transform:rotate(-1.6deg)}
+#sheet .tfi{border-radius:2px;box-shadow:0 1px 2px #0006,0 6px 12px -8px #0009}
+#sheet .tfi.pv{--ink:#f3ebe1;--gold:#e9b949}
+#sheet .tfi small{color:#5b4430}
+#sheet .tfi.pv small{color:#efd9d6}
+#sheet .tfi:not(.s1) button:nth-of-type(1),#sheet .tfi:not(.s2) button:nth-of-type(2){color:#5b4430;border-color:#6b5540a6}
+#sheet .sh:has(>.tfh) .lvr button.on.l3{color:#1c5630;border-color:#1c5630}
+#sheet .sh:has(>.tfh) .tfe,#sheet .sh:has(>.tfh)>.note{color:var(--mute)}
+@media(min-width:1000px){#sheet .sh:has(>.az,>.tfh,>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk,>.shx+.paper:last-child){border-radius:6px;box-shadow:inset 0 0 60px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 30px 80px #000d}}
+#sheet .shimg[src*="dobbs"]{object-position:50% 0}
+/* Am Rechner liegt die Mappe aufgeschlagen: links das ganze Foto, nichts mehr abgeschnitten, rechts Titel und Blatt. Ein Klick aufs Foto zeigt es groß */
+@media(min-width:1000px){
+#sheet .sh:has(>.az):has(>.shimg,>.pfw){max-width:min(1040px,94vw);padding:30px 34px 34px}
+#sheet .sh:has(>.az):has(>.shimg:not(.zoom),>:where(.pfw)>.shimg:not(.zoom)){display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);grid-template-rows:repeat(14,auto) 1fr;column-gap:44px;align-content:start;background:linear-gradient(90deg,#0000 39%,#3a210d30 41.6%,#2a16076e 42.35%,#f8e6bf59 42.6%,#0000 46%),var(--pap2)}
+#sheet .sh:has(>.az):has(>.shimg:not(.zoom),>:where(.pfw)>.shimg:not(.zoom))>*{grid-column:2;min-width:0}
+#sheet .sh:has(>.az)>.shimg.zoom{display:block;width:auto;height:calc(88vh - 62px);max-width:100%;margin:0 auto 20px;object-fit:contain}
+#sheet .sh:has(>.az)>.shimg:not(.zoom){grid-column:1;grid-row:1/span 15;align-self:start;position:sticky;top:0;aspect-ratio:1;max-height:min(460px,calc(88vh - 70px));margin:2px 0 0;transform:rotate(-1.1deg)}
+#sheet .sh:has(>.az)>.pfw:has(>.shimg:not(.zoom)){grid-column:1;grid-row:1/span 15;align-self:start;position:sticky;top:0;margin-top:2px}
+#sheet .sh:has(>.az)>.pfw>.shimg:not(.zoom){max-height:min(444px,calc(88vh - 86px))}
+#sheet .sh:has(>.az)>.pfw:has(>.zoom){width:fit-content;max-width:100%;margin:0 auto 20px}
+#sheet .sh:has(>.az)>.pfw>.shimg.zoom{width:auto;height:calc(88vh - 78px);max-width:100%;object-fit:contain}
+}
+/* Meldungen und Geschichtsfenster am Rechner genauso: Foto links, Blatt rechts, der Knopf ohne Scrollen im Bild. Köpfe bleiben ganz */
+#sheet .shimg[src*="auguste"]{aspect-ratio:6/5!important;object-position:50% 11%!important}
+@media(min-width:1000px){
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az)){max-width:min(1100px,94vw);padding:30px 34px 34px;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);grid-template-rows:repeat(14,auto) 1fr;column-gap:44px;align-content:start;background:linear-gradient(90deg,#0000 48.4%,#3a210d30 51%,#2a16076e 51.75%,#f8e6bf59 52%,#0000 55.4%),var(--pap2)}
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az))>*{grid-column:2;min-width:0}
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az))>.shimg{grid-column:1;grid-row:1/span 15;align-self:start;position:sticky;top:0;aspect-ratio:16/9!important;max-height:min(480px,calc(88vh - 70px));margin:2px 0 0;transform:rotate(-.8deg)}
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az))>.pfw{grid-column:1;grid-row:1/span 15;align-self:start;position:sticky;top:0;margin:2px 0 0;transform:rotate(-.8deg)}
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az))>.pfw>.shimg{aspect-ratio:16/9!important;max-height:min(464px,calc(88vh - 86px))}
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az))>.shimg[src*="ev_"]{aspect-ratio:1!important}
+#sheet .sh:has(>:is(.shimg,.pfw)~.paper,>:is(.shimg,.pfw)~.chk):not(:has(>.az))>.shimg[src*="auguste"]{aspect-ratio:3/4!important;width:auto;height:min(480px,calc(88vh - 70px));justify-self:center}
+}
+/* Eine Erkenntnis: zwei Fotos, dazwischen der rote Faden, darauf legt sich ein Blatt, und das Wachssiegel wird aufgedrückt */
+.fxd .c{box-sizing:border-box;border:6px solid #efe5cf;border-radius:2px;background:var(--papb);box-shadow:0 0 0 1px #0005,0 12px 26px #000}
+.fxd .rs{--ink:#24170d;--mute:#4f3b28;--gold:#5e3a02;border:0;border-radius:2px;background:var(--pap);color:var(--ink);box-shadow:var(--lieg),0 24px 60px #000;padding:24px 20px 20px}
+.fxd .rs small{color:#871f16}
+.fxd .rs p{color:#3a2816}
+.fxd .rs .fxz{color:#1f5129}
+.fxd .rs .fxz.tip{color:#5e3a02}
+.fxd .rs::after{content:"";position:absolute;right:-8px;top:-24px;width:80px;height:60px;background:url(img/siegel.webp) center/contain no-repeat;filter:drop-shadow(1px 4px 4px #0008);animation:tfSiegel .5s 2.05s cubic-bezier(.3,0,.4,1) both}
+@keyframes tfSiegel{0%{opacity:0;transform:scale(2.7) rotate(-26deg)}55%{opacity:1;transform:scale(.9) rotate(9deg)}75%{transform:scale(1.06) rotate(6deg)}100%{opacity:1;transform:rotate(7deg)}}
+.fxc small{color:#871f16}
+.fxc{border-radius:2px;background:var(--pap);box-shadow:0 0 0 1px #0005,0 0 60px #e9b94966,0 20px 50px #000;padding:8px 8px 12px}
+@media(prefers-reduced-motion:reduce){.fxd .rs::after{animation:none}}
+/* ===== Das Verhör: das Gesicht im Dunkeln, davor auf dem Tisch das Protokoll und die Fragezettel ===== */
+html{--pz:12.2;--vf:"F.";--va:"A.";--vn:"VERNEHMUNGSPROTOKOLL";--vg:"GEGENÜBERSTELLUNG"}
+html[lang=en]{--pz:12.85;--vf:"Q.";--va:"A.";--vn:"RECORD OF QUESTIONING";--vg:"CONFRONTATION"}
+html[lang=fr]{--pz:13.9;--vf:"D.";--va:"R.";--vn:"PROCÈS-VERBAL D’INTERROGATOIRE";--vg:"CONFRONTATION"}
+#chat,#show{background:linear-gradient(var(--bg) 40%,#120b12b3 72%,#120b124d),var(--bg) url(img/tisch_h.webp) 50% 100%/cover no-repeat}
+/* Das Blatt kommt oben aus dem Dunkel, die Lampe leuchtet die Mitte aus. Papier und Randlinie laufen beim Blättern mit, das Licht bleibt stehen */
+.msgs{--ink:#20140b;--mute:#4f3b28;--gold:#6b4304;--red:#76110a;--line:#6a543f66;--rl:32px;margin:0 8px;padding:24px 14px 14px 42px;gap:10px;color:var(--ink);background:radial-gradient(ellipse 112% 112% at 58% 48%,#2a160812 34%,#2a160866 100%),linear-gradient(var(--ton),var(--ton)),linear-gradient(90deg,#0000 var(--rl),#96281f66 var(--rl) calc(var(--rl) + 1px),#0000 calc(var(--rl) + 1px)) local,#e8dbbe url(img/papier.webp) 50% 0/100% auto repeat-y local;-webkit-mask:linear-gradient(#0000,#000 26px);mask:linear-gradient(#0000,#000 26px);scrollbar-width:thin;scrollbar-color:#8a6a4366 #0000}
+.msgs::before{content:var(--vn);flex:none;margin:0 0 3px;padding-bottom:5px;border-bottom:3px double #6a543f8c;color:#4a3520;font:400 13px/1.35 "Special Elite",monospace;letter-spacing:.05em;white-space:pre-line}
+#shMsgs::before{content:var(--vg)}
+.msgs>*{flex:none}
+.msgs .m{position:relative;align-self:stretch;max-width:none;padding:0;border-radius:0;background:none;color:var(--ink);font:400 16px/1.5 "Special Elite",monospace;overflow-wrap:break-word}
+.msgs .m:is(.me,.them)::before{content:var(--va);position:absolute;left:-34px;width:22px;text-align:center;opacity:.72}
+.msgs .m.me{margin-top:7px;color:var(--red)}
+.msgs .m.me::before{content:var(--vf)}
+.msgs .m.sys{text-align:left;font:italic 400 16px/1.42 "Playfair Display",Georgia,serif;color:#422608}
+.msgs .m[data-vk]::after{color:#8a1a12;opacity:.66}
+.msgs .m.spk{box-shadow:none;border-radius:0;padding:0;background:linear-gradient(#ffc95c80,#ffc95c80) no-repeat 0 50%/100% calc(100% - 2px)}
+.msgs .m.spk::after{color:#8a1a12;opacity:1}
+/* Vorgelegtes liegt als Foto neben der Frage, eine Erkenntnis mit ihrem Wachssiegel */
+.msgs .m.vh{min-height:78px}
+.msgs .vhf{float:right;width:76px;height:76px;margin:-3px 0 4px 12px;object-fit:cover;object-position:50% 0;border:4px solid #f4ead6;border-radius:1px;box-shadow:0 0 0 1px #0003,0 3px 8px #0009;transform:rotate(2.4deg)}
+.msgs .vhf.sg{width:66px;height:50px;border:0;object-fit:contain;box-shadow:none;filter:drop-shadow(1px 3px 3px #0007)}.msgs .m.vh:has(>.sg){min-height:52px}
+/* Entlarvte Lüge: ein aufgedrückter roter Stempel */
+.msgs .m.lie{align-self:center;margin:6px 0 8px -20px;padding:5px 14px 6px;border:3px solid #8c170f;border-radius:5px;color:#8c170f;font:900 19px/1.1 "Playfair Display",serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px #e0d2b2,inset 0 0 0 3px #8c170f99}
+.msgs .typing{align-self:stretch;color:#422608;font:italic 400 16px/1.42 "Playfair Display",Georgia,serif}
+.msgs .typing::after{content:"";display:inline-block;width:9px;height:1em;margin-left:5px;vertical-align:-.14em;background:#24170db3;animation:vcur 1s steps(2) infinite}
+@keyframes vcur{0%{opacity:1}100%{opacity:0}}
+/* Jede neue Zeile setzt sich kurz auf das Blatt, der Stempel schlägt auf; lesbar ist sie sofort */
+.msgs .m:last-child:not(.lie){animation:vzeile .26s ease-out backwards}
+.msgs .m.lie:nth-last-child(-n+3){animation:vstempel .4s .12s cubic-bezier(.3,0,.3,1) backwards}
+@keyframes vzeile{0%{opacity:.25;transform:translateY(5px)}}
+@keyframes vstempel{0%{opacity:0;transform:rotate(-14deg) scale(2.3)}60%{opacity:1;transform:rotate(-2deg) scale(.94)}}
+/* Weiter unten geht es weiter: kleiner Pfeil auf der Unterkante des Blatts */
+.vpf{position:relative;z-index:3;flex:none;align-self:flex-end;display:grid;place-items:center;width:46px;height:24px;margin:-12px 26px -12px 0;padding:0;border:1px solid #8a6a2c;border-radius:12px;background:linear-gradient(#33221c,#1c110e);color:#f1d48a;box-shadow:0 1px 2px #000a,0 4px 10px -2px #000c;cursor:pointer}
+.vpf[hidden]{display:none}.vpf::before{content:"";position:absolute;inset:-14px -18px -8px}
+/* Fragezettel auf dem Holz; „Indiz vorlegen“ ist der rote Aktenreiter, gestellte Fragen sind abgehakt */
+#chips{gap:9px;padding:13px 12px 9px;align-items:stretch}
+#chips button{max-width:min(300px,calc(100vw - 44px));white-space:normal;text-align:left;text-wrap:balance;border:0;border-radius:2px;background:#e0d0a9 url(img/papier.webp) 50% 40%/420px;color:#20140b;font:400 15px/1.25 "Special Elite",monospace;min-height:44px;padding:9px 13px 7px;box-shadow:inset 0 0 14px #7a4a1a4d,0 1px 1px #0009,0 6px 12px -3px #000c}
+#chips button:nth-child(3n){transform:rotate(.6deg)}
+#chips button:nth-child(3n+2){transform:rotate(-.5deg)}
+#chips .conf{background:linear-gradient(#b3271d,#8a1a12);color:#fff1dc;font:700 15px/1.25 Inter,sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 #ff9d8a66,0 1px 1px #0009,0 6px 14px -2px #000}
+#chips button.done{opacity:1;background:linear-gradient(#7a5c3480,#7a5c3480),#b59c6c url(img/papier.webp) 50% 40%/420px;color:#20140b}
+#chips .fest{white-space:nowrap}
+/* Offene Fragen liegen vorn, erledigte rutschen ans Ende: Am Handy lagen sie sonst außerhalb des Bilds hinter den schon gestellten */
+#chips .done{order:1}
+#chips button.done::before{content:"✓ ";font:700 .86em Inter,sans-serif}
+.inp{border-top:0;padding:4px 12px 14px}
+.inp input{border:0;border-radius:2px;background:#e8dbbe url(img/papier.webp) 50% 30%/cover;color:#20140b;font-family:"Special Elite",monospace;box-shadow:inset 0 0 14px #7a4a1a40,0 1px 1px #0009,0 6px 12px -3px #000c}
+.inp input::placeholder{color:#5b4430;opacity:1}@media(max-width:599px){.inp input::placeholder{font-size:max(11px,min(1em,calc((100vw - 202px)/var(--pz))))}}
+.inp button{border-radius:4px;box-shadow:0 1px 1px #0009,0 6px 12px -3px #000c}
+.inp #qGo{background:linear-gradient(#b3271d,#8a1a12);box-shadow:inset 0 1px 0 #ff9d8a66,0 1px 1px #0009,0 6px 12px -3px #000c}
+.inp .mic:not(.on){background:linear-gradient(#33221c,#1c110e);border-color:#8a6a2c;color:#f1d48a}
+.inp .mic.on::after{border-radius:4px}
+.inp :is(.mst,.mhint){color:#fbf3e4;text-shadow:var(--auf)}
+/* Gegenüberstellung: Der rote Reiter und der Zettel liegen auch hier, die Kopfleiste des Falls verschwindet hinter dem Zimmer des Staatsanwalts */
+#show .sbtn{border-top:0;gap:10px}
+#show .sbtn .btn:not(.gold){border-radius:4px;background:linear-gradient(#b3271d,#8a1a12);color:#fff1dc;box-shadow:inset 0 1px 0 #ff9d8a66,0 1px 1px #0009,0 6px 14px -2px #000}
+#show .sbtn #shPass,#show .sbtn #shSkip{border:0;border-radius:2px;background:#e0d0a9 url(img/papier.webp) 50% 40%/420px;color:#20140b;font:400 15.5px/1.25 "Special Elite",monospace;box-shadow:inset 0 0 14px #7a4a1a4d,0 1px 1px #0009,0 6px 12px -3px #000c}
+body:has(#show.on) #case .chead::before{opacity:0}
+/* Hinweise des freien Verhörs, die auf dem Blatt stehen */
+.msgs .tfv-karte{border:0!important;border-radius:2px!important;background:#f6ecd4!important;box-shadow:0 1px 2px #0006,0 8px 16px -6px #000a;transform:rotate(-.4deg)}
+.msgs .tfv-karte div{color:#7a1a12!important}.msgs .tfv-karte p{color:#24170d!important}.msgs .tfv-karte b{color:#6b3f02!important}
+.msgs :is(.tfv-melden,.tfv-hoeren){opacity:.85!important;color:#4a3520!important;font-size:13px!important}
+/* Handy: Alter und Beruf stehen wie in einem echten Protokoll oben auf dem Blatt statt unter dem Gesicht. So bleibt mehr Platz für die Antworten, der Kopf bleibt ganz */
+@media(max-width:999px){#chat .who p{display:none}#msgs::before{content:var(--vn) "\A" attr(data-rolle)}}
+@media(max-width:999px) and (max-height:760px){.msgs{padding-top:16px;padding-bottom:10px;-webkit-mask-image:linear-gradient(#0000,#000 17px);mask-image:linear-gradient(#0000,#000 17px)}#chips{padding:9px 12px 6px}#chips button{min-height:40px;padding:7px 12px 5px}.inp{padding:3px 12px 9px}.inp input,.inp .mic{min-height:44px}}
+/* Niedrige Handys, etwa im Browser mit Adressleiste: Das Gesicht wird etwas kleiner und bleibt dabei ganz, dafür ist die Antwort zu lesen, auch mit großer Schrift.
+   --gb und --gh sind Breite und Höhe des Gesichts, --go hält es unter den Knöpfen „Zurück“ und „Einschätzen“, --H ist die sichtbare Höhe ohne Adressleiste */
+:root{--H:100vh}@supports(height:1dvh){:root{--H:100dvh}}
+@media(max-width:999px) and (max-height:700px){
+#chat .chh{height:auto!important;min-height:0!important;display:flex;flex-direction:column}
+#chat .chh img{position:relative;inset:auto;flex:none;align-self:center;width:var(--gb);height:var(--gh);min-height:0;margin:var(--go,0px) var(--ml,0px) 0 0}
+#chat .chh :is(img,.leb){-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
+#chat .chh::after{inset:var(--go,0px) 0 auto;height:calc(var(--gh) + 1px);min-height:0;background:linear-gradient(#0000 82%,var(--bg))}
+#chat .chh .who{position:relative;left:auto;right:auto;bottom:auto;margin-top:-5px;padding:0 16px 3px}
+}
+@media(max-width:599px) and (max-height:610px),(min-width:600px) and (max-width:999px) and (max-height:700px){
+#show .chh{height:auto!important;min-height:0!important;display:flex;flex-direction:column}
+#show .chh img{position:relative;inset:auto;flex:none;align-self:center;width:var(--gb);height:var(--gh);min-height:0;margin:var(--go,0px) var(--ml,0px) 0 0}
+#show .chh :is(img,.leb){-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
+#show .chh::after{inset:var(--go,0px) 0 auto;height:calc(var(--gh) + 1px);min-height:0;background:linear-gradient(#0000 82%,var(--bg))}
+#show .chh .who{position:relative;left:auto;right:auto;bottom:auto;margin-top:-5px;padding:0 16px 3px}
+}
+@media(max-width:599px) and (max-height:700px){#chat{--ml:28px;--gh:clamp(133px,calc(var(--H)*.72 - 262px),257px);--gb:calc(var(--gh)*var(--gv,1.4))}#show{--gh:133px;--gb:calc(var(--gh)*var(--gv,1.4))}}
+@media(max-width:599px) and (max-height:610px){#show .chh .who p{display:none}}
+/* Handy quer: das Gesicht links, das Blatt rechts daneben. In einer Spalte blieb für Antworten, Fragen und Knöpfe kein Platz */
+@media(min-width:600px) and (max-width:999px) and (max-height:700px){
+:is(#chat,#show){--sp:clamp(230px,32vw,300px);--gb:var(--sp);max-width:940px}
+#chat{--go:38px;--gh:min(calc(var(--sp)*1.25),calc(var(--H) - 186px))}#show{--gh:min(calc(var(--sp)*1.3),calc(var(--H) - 96px))}
+#chat.on,#show.on{display:grid;grid-template-columns:var(--sp) minmax(0,1fr)}
+#chat.on{grid-template-rows:minmax(0,1fr) auto auto}#show.on{grid-template-rows:auto minmax(0,1fr) auto}
+:is(#chat,#show) .chh{grid-column:1;grid-row:1/-1;display:grid;grid-template:minmax(0,var(--gh)) auto/minmax(0,1fr);align-content:start;padding-top:var(--go,0px)}
+/* Braucht ein Name zwei Zeilen („Superintendent Arthur Briggs“), gibt das Bild unten nach, nie der Name */
+:is(#chat,#show) .chh img{grid-area:1/1;justify-self:center;align-self:stretch;height:100%;margin:0 var(--ml,0px) 0 0}
+:is(#chat,#show) .chh::after{grid-area:1/1/2/2;inset:0;height:auto}
+:is(#chat,#show) .chh .who{grid-row:2}:is(#chat,#show) .chh h3{font-size:clamp(17px,calc(var(--sp)*.074),20px);line-height:1.15}html.big :is(#chat,#show) .chh h3{font-size:clamp(19px,calc(var(--sp)*.08),22px)}
+:is(#chat,#show)>:is(.meters,.msgs,.chips,.inp,.sbtn,.vpf){grid-column:2}
+#chat>.msgs,#chat>.vpf,#show>.meters{grid-row:1}#chat>.chips,#show>.msgs,#show>.vpf{grid-row:2}#chat>.inp,#show>.sbtn{grid-row:3}
+.vpf{align-self:end;justify-self:end;margin:0 40px -12px 0}
+#show .sbtn{padding:9px 12px 10px;min-height:0}
+.fx{max-width:none}
+}
+html.big .msgs .m.sys,html.big .msgs .typing{font-size:18px}html.big .msgs::before{font-size:15px}html.big #chips button,html.big #chips .conf{font-size:17px}
+@media(min-width:1000px){
+#chat,#show{background:linear-gradient(90deg,var(--bg) 41%,#120b12a6 50%,#120b1259 72%,#120b129e),var(--bg) url(img/tisch_g.webp) 50% 0/cover no-repeat fixed}
+.msgs{--rl:52px}
+.chat .msgs,.show .msgs{margin:0 34px;padding:38px 40px 22px 70px}
+.msgs .m{font-size:17px}.msgs .m.sys,.msgs .typing{font-size:17.5px}
+.msgs .m:is(.me,.them)::before{left:-46px;width:26px}
+.msgs .vhf{width:104px;height:104px;margin-left:20px;border-width:5px}.msgs .m.vh{min-height:106px}.msgs .vhf.sg{width:80px;height:60px;border:0}.msgs .m.vh:has(>.sg){min-height:58px}
+#chips button{max-width:100%}.vpf{grid-column:2;grid-row:1;align-self:end;justify-self:end;margin:0 64px -12px 0}.show .vpf{grid-row:2}
+/* Unter dem Protokoll liegt das Blatt davor */
+#chat.on::after{content:"";position:absolute;z-index:-1;grid-column:2/3;grid-row:1/2;inset:12px 27px -6px 41px;transform:rotate(.6deg);transform-origin:50% 100%;background:linear-gradient(#2a160859,#2a160859),#d9c89f url(img/papier.webp) 50% 0/cover;-webkit-mask:linear-gradient(#0000 6px,#000 44px);mask:linear-gradient(#0000 6px,#000 44px)}
+}
+@media(prefers-reduced-motion:reduce){.msgs .m:last-child,.msgs .m.lie:nth-last-child(-n+3),.msgs .typing::after{animation:none}}
+/* „Was legst du vor?“: die aufgeklappte Mappe mit allen Fotos */
+#sheet .sh:has(>.pks,>.rc){--ink:#24170d;--mute:#2f1f10;--gold:#402400;--red:#871f16;--line:#6a543f8c;background:var(--pap2);color:var(--ink);border-radius:12px 12px 0 0;box-shadow:inset 0 0 46px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 -10px 44px #000c}
+#sheet .sh:has(>.pks,>.rc)>.grab{background:#4a352080}
+#sheet .sh:has(>.pks,>.rc) .x{color:var(--ink);border-color:#4a3520a6}
+#sheet .pkq{margin:2px 0 14px;padding:10px 14px 11px;border:0;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);transform:rotate(-.35deg);font:400 16px/1.45 "Special Elite",monospace;color:#24170d}
+#sheet .pkq small{color:#871f16;font:400 13px/1.3 "Special Elite",monospace;letter-spacing:.04em}
+#sheet .sh:has(>.pks) .pks .grp{color:#24170d}#sheet .pks .grp{font:400 15px/1.2 "Special Elite",monospace;margin:18px 0 9px}
+#sheet .pkf button{border:0;border-radius:8px 8px 3px 3px;background:#94805a;color:#160d06;font:400 14px/1.2 "Special Elite",monospace;box-shadow:0 3px 7px #0006}
+#sheet .pkf button.on{background:var(--papb);color:#24170d;box-shadow:inset 0 -3px 0 #96281f,0 3px 7px #0006;font-weight:400}
+#sheet .pickgrid{gap:11px 9px}
+#sheet .pk{container-type:inline-size;border:0;border-radius:2px;background:var(--pap);padding:5px 5px 0;box-shadow:0 1px 1px #0008,0 7px 14px -4px #000a}
+#sheet .pk:nth-child(3n+1){transform:rotate(-.6deg)}#sheet .pk:nth-child(4n){transform:rotate(.7deg)}
+#sheet .pk img{object-position:50% 0;box-shadow:0 0 0 1px #0003}
+#sheet .pk span{padding:7px 0 9px;text-align:center;color:#24170d;font:400 min(var(--tg,13px),calc((100cqw - 4px)/var(--w,9)/.6))/1.22 "Special Elite",monospace;hyphens:none!important;-webkit-hyphens:none!important}
+#sheet .pk .doc{min-height:0;aspect-ratio:auto;padding:34px 2px 12px;background:url(img/siegel.webp) 50% 4px/36px 27px no-repeat;box-shadow:none;color:#24170d;font:400 min(var(--tg,13px),calc((100cqw - 4px)/var(--w,9)/.6))/1.25 "Special Elite",monospace;hyphens:none!important;-webkit-hyphens:none!important}
+@media(max-width:379px){.pickgrid{--pc:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.big #sheet .pk{--tg:16px}
+@media(min-width:1000px){#sheet .sh:has(>.rc){border-radius:6px;box-shadow:inset 0 0 60px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 30px 80px #000d}#sheet .sh:has(>.pks){max-width:min(940px,94vw);border-radius:6px;padding:26px 34px 34px;box-shadow:inset 0 0 60px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 30px 80px #000d}#sheet .pickgrid{grid-template-columns:repeat(6,minmax(0,1fr))}#sheet .pk{--tg:14px}html.big #sheet .pickgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* „Die Tatnacht“: Jedes Ereignis liegt als Papierstreifen in der Mappe, die Reihenfolge wird daraufgestempelt */
+#sheet .rc{gap:10px;padding-bottom:6px}
+#sheet .rcb{border:0;border-radius:2px;background:var(--pap);box-shadow:0 1px 1px #0008,0 7px 14px -6px #000a;color:#24170d;font:400 16px/1.35 "Special Elite",monospace;hyphens:none!important;-webkit-hyphens:none!important}
+#sheet .rcb:nth-child(3n+1){transform:rotate(-.4deg)}#sheet .rcb:nth-child(4n){transform:rotate(.4deg)}
+#sheet .rcb i{border:2px dashed #6a543f99;color:#8c170f;font:900 16px/1 "Playfair Display",serif;font-variant-numeric:lining-nums}
+#sheet .rcb.ok i{background:none;border:2px solid #8c170f;transform:rotate(-9deg)}
+#sheet .rcb.ok{box-shadow:inset 4px 0 0 #8c170fcc,0 1px 1px #0008,0 7px 14px -6px #000a}
+#sheet .rcb.hit{box-shadow:inset 0 0 0 2px #8c170f,0 1px 1px #0008,0 7px 14px -6px #000a}
+html.big #sheet .rcb{font-size:18px}
+@media(min-width:600px) and (max-width:999px) and (max-height:700px){#sheet .sh:has(>.pks,>.rc){max-width:min(780px,94vw)}#sheet .pickgrid{grid-template-columns:repeat(5,minmax(0,1fr))}html.big #sheet .pickgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#sheet .rc{gap:7px}#sheet .rcb{min-height:42px;padding:6px 12px}#sheet .sh:has(>.rc)>.shx{margin-bottom:4px}#sheet .sh:has(>.rc)>p{margin-bottom:8px}}
+/* ===== Die kleinen Fenster des Falls: Fund am Tatort, Tipp, Rätsel, Auswahl für die Anklage, Anheften, erste Theorie. Was zur Ermittlung gehört, liegt auf Papier; die Klasse .fallblatt setzt das Skript beim Öffnen. Fenster der App (Kauf, Ton, Archiv, Bestenliste) und die Fenster im begehbaren Zimmer (.ttr) bleiben, wie sie sind ===== */
+#sheet .lvr{margin-top:14px}
+/* Randnotiz der Begleitung und Antwortzettel in den Reitern: dasselbe Papier wie der Rest des Tischs */
+#case .pane .gn{border-radius:2px;background:linear-gradient(#fbf0ccd9,#f1dfadb3),var(--pap);box-shadow:inset 0 0 26px #8a5f2a2e,0 1px 1px #0009,0 10px 22px -4px #000b}
+#case .pane .opt{border:0;border-radius:2px;background:var(--pap);box-shadow:0 1px 1px #0009,0 8px 16px -4px #000b;color:#24170d;font:400 16px/1.32 "Special Elite",monospace;padding:14px 16px 11px;hyphens:none!important;-webkit-hyphens:none!important}
+#case .pane .opt.on{box-shadow:inset 0 0 0 2px #8c170f,0 1px 1px #0009,0 8px 16px -4px #000b}
+html.big #case .pane .opt{font-size:18px}
+/* „Gegen das Licht“: Beim ersten Berühren schrumpfte das Bild ringsum um 11 Pixel, weil .act auch die Aktkarte heißt */
+.lens.act{padding:0;border:0;background:none}
+/* Hinweisleiste: ein getippter Papierstreifen, der von oben auf den Tisch fällt. Der Tintenstrich links sagt, ob es gut oder schlecht ist */
+.toast,.toast.r,.toast.g{border-radius:2px;background:var(--pap);color:#24170d;padding:14px 18px 11px 23px;font:400 17px/1.4 "Special Elite",monospace;text-align:left;text-shadow:none;--ti:#b07d1c;box-shadow:inset 5px 0 0 var(--ti),inset 0 0 0 1px #fff3d047,0 1px 2px #000c,0 18px 40px #000f}
+.toast.r{color:#7a150d;--ti:#a3221a}.toast.g{color:#1f4d27;--ti:#2c6b35}
+.toast.on{transform:translate(-50%,0) rotate(-.35deg)}
+html.big .toast{font-size:20px}
+@supports selector(:has(*)){
+#shBody.fallblatt{--ink:#24170d;--mute:#2f1f10;--gold:#402400;--red:#871f16;--line:#6a543f8c;--zet:0 1px 1px #0008,0 7px 14px -6px #000a;background:var(--pap2);color:var(--ink);border-radius:12px 12px 0 0;box-shadow:inset 0 0 46px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 -10px 44px #000c}
+#shBody.fallblatt>.grab{background:#4a352080}
+#shBody.fallblatt .x{color:var(--ink);border-color:#4a3520a6}
+#shBody.fallblatt .btn{--red:#c8281f;padding:9px 10px;line-height:1.25;text-wrap:balance}
+#shBody.fallblatt .btn.gold{--gold:#e9b949;box-shadow:0 6px 16px -4px #0009}
+#shBody.fallblatt :is(.btn.ghost,.tg){--ink:#f3ebe1;--mute:#d9c9c0;--gold:#e9b949;--line:#6b5360;background:#1d1219ed;color:#f3ebe1}
+/* Was man vor Ort sieht und was einem dabei auffällt: ein getippter Zettel in der Mappe */
+#shBody.fallblatt>.shx+:is(.otx,.fallzettel){margin:4px 0 18px;padding:15px 17px 13px;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);color:#24170d;font:400 17px/1.5 "Special Elite",monospace;transform:rotate(-.25deg)}
+/* Spürsinn: jeder Hinweis ein eigener Zettel, die Nummer mit rotem Stift eingekreist */
+#shBody.fallblatt .hl{margin-bottom:13px;border:0;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);color:#24170d}
+#shBody.fallblatt .hl:nth-child(odd){transform:rotate(-.3deg)}#shBody.fallblatt .hl:nth-child(even){transform:rotate(.3deg)}
+#shBody.fallblatt .hl i{box-sizing:border-box;width:28px;height:28px;border:2px solid #8c170f;background:none;color:#640d07;font:900 16px/23px "Playfair Display",serif;font-variant-numeric:lining-nums;transform:rotate(-8deg)}
+#shBody.fallblatt .hl small{margin-bottom:2px;color:#871f16;font:400 13px/1.35 "Special Elite",monospace;letter-spacing:.05em}
+/* Auswahl für die Anklage und erste Theorie: Karteistreifen, Personen mit Passfoto. (.wl heißt auch die Beschriftung in „Wer ermittelt?“, deren Regel nahm der Liste Abstand, Farbe und Deckkraft) */
+#shBody.fallblatt div.wl{display:grid;gap:10px;margin:0;color:#24170d}#shBody.fallblatt div.wl span{opacity:1}
+#shBody.fallblatt :is(.wd,.opt,.hwc button,.lss button,.hopt,.bra button){border:0;border-radius:2px;background:var(--pap);box-shadow:var(--zet);color:#24170d;hyphens:none!important;-webkit-hyphens:none!important}
+#shBody.fallblatt :is(.opt,.hwc button,.lss button){font:400 16px/1.32 "Special Elite",monospace;padding-bottom:10px}
+#shBody.fallblatt :is(.wd,.opt,.hwc button):nth-child(3n+1){transform:rotate(-.3deg)}#shBody.fallblatt :is(.wd,.opt,.hwc button):nth-child(4n){transform:rotate(.3deg)}
+#shBody.fallblatt .wd img{width:50px;height:60px;border-radius:1px;border:3px solid #f4ead6;box-shadow:0 1px 4px #0008;transform:rotate(-2deg)}
+#shBody.fallblatt .wd b{font:400 17px/1.3 "Special Elite",monospace;color:#24170d}
+#shBody.fallblatt .wd small{color:#4f3b28}
+#shBody.fallblatt :is(.wd,.opt).on{box-shadow:inset 0 0 0 2px #8c170f,var(--zet)}
+/* Anheften: Fotos zum Aussuchen, Name darunter, kein Wort wird getrennt */
+#shBody.fallblatt>.grp{color:#24170d;font:400 15px/1.2 "Special Elite",monospace}
+#shBody.fallblatt .pwpg{gap:13px 10px}
+#shBody.fallblatt .pwpk{container-type:inline-size;gap:0;border:0;border-radius:2px;background:var(--pap);padding:6px 6px 0;box-shadow:var(--zet);color:#24170d}
+#shBody.fallblatt .pwpk:nth-child(3n+1){transform:rotate(-.6deg)}#shBody.fallblatt .pwpk:nth-child(4n){transform:rotate(.7deg)}
+#shBody.fallblatt .pwpk img{border-radius:0;box-shadow:0 0 0 1px #0003}
+#shBody.fallblatt .pwpk b{padding:7px 0 8px;overflow-wrap:normal;font:400 min(var(--tg,13px),calc((100cqw - 4px)/var(--w,9)/.6))/1.22 "Special Elite",monospace;hyphens:none!important;-webkit-hyphens:none!important}
+#shBody.fallblatt .pwpk .pwd{display:block;padding:36px 2px 12px;background:url(img/siegel.webp) 50% 5px/36px 27px no-repeat;color:#24170d;font:400 min(var(--tg,13px),calc((100cqw - 4px)/var(--w,9)/.6))/1.25 "Special Elite",monospace;hyphens:none!important;-webkit-hyphens:none!important}
+/* Rätsel: Bilder sind Fotos mit Rand (als Schatten, damit die Stelle unter dem Finger dieselbe bleibt), Bücher, Tafeln und Muster liegen als Blätter in der Mappe */
+#shBody.fallblatt .pzo{color:#24170d;padding-bottom:12px}#shBody :is(.pzo,.pzo+div,#lensOut){scroll-margin:18px}
+#shBody.fallblatt :is(.gh,.gh span,.hw small,.paper.typ small){color:#3d2b1b}#shBody.fallblatt .ty.ft{opacity:.5}#shBody.fallblatt .stp{opacity:1}#shBody.fallblatt .stp.v{margin-right:auto}#shBody.fallblatt .stp.e:not(.ok){color:#741a11}
+#shBody.fallblatt :is(.lens,.dz){margin:14px 8px 22px;border-radius:1px;box-shadow:0 0 0 8px #efe5cf,0 0 0 9px #0004,0 18px 28px #000a}
+#shBody.fallblatt>:is(.shimg,.pfw){border:8px solid #efe5cf;border-radius:2px;box-shadow:0 0 0 1px #0004,0 2px 3px #0006,0 14px 24px -8px #000a;transform:rotate(-.5deg);margin-bottom:18px}
+#shBody.fallblatt>:is(.gb,.hw,.mtab,.href,.tzw){border:0;border-radius:2px;background:var(--pap);box-shadow:var(--lieg);color:#24170d}
+#shBody.fallblatt .hw.a{transform:rotate(-.3deg)}#shBody.fallblatt .hw.b{background:linear-gradient(#fff6e24d,#fff6e24d),var(--pap);transform:rotate(.35deg)}
+#shBody.fallblatt .hwc{gap:10px;margin-top:16px}#shBody.fallblatt .hwc button b{font-weight:400}#shBody.fallblatt .hwc button small{color:#4f3b28;font:400 14px/1.35 Inter,sans-serif}
+#shBody.fallblatt .hwc button.ok{box-shadow:inset 5px 0 0 #2c6233,var(--zet)}#shBody.fallblatt .hwc button.ok small{color:#1f5129}
+#shBody.fallblatt .pj{border:0;border-radius:2px;background:#f4ead3;box-shadow:var(--zet);color:#24170d;font:400 15.5px/1.2 "Special Elite",monospace;padding:6px 13px 6px 6px}
+#shBody.fallblatt .pj i{width:34px;height:34px;border-radius:1px}
+#shBody.fallblatt .pyj~.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#shBody.fallblatt .mtab{padding:14px 14px 9px;color:#4a3520}#shBody.fallblatt .mtab b{color:#24170d}
+#shBody.fallblatt .mfld input{border:0;border-bottom:2px solid #5b4430;border-radius:1px;background:#f4ead3;box-shadow:var(--zet);color:#24170d;font-family:"Special Elite",monospace}
+#shBody.fallblatt .mfld input::placeholder{color:#6b5540;opacity:1}
+#shBody.fallblatt .href b{color:#871f16;font:400 15px/1.3 "Special Elite",monospace}
+#shBody.fallblatt .hopt span{color:#871f16}
+#shBody.fallblatt .hopt.ok{box-shadow:inset 0 0 0 3px #2c6233,var(--zet)}
+#shBody.fallblatt .stmb{border-left-color:#8c170f8c}
+#shBody.fallblatt .bra b{color:#871f16}
+#shBody.fallblatt .brw{border-radius:2px;box-shadow:0 0 0 1px #0006,var(--zet)}
+#shBody.fallblatt .fpp button.on{outline-color:#8c170f}
+#shBody.fallblatt .tnt.jz circle{fill:#c07a0c}
+html.big #shBody.fallblatt>.shx+:is(.otx,.fallzettel){font-size:19px!important}
+html.big #shBody.fallblatt :is(.opt,.hwc button,.lss button){font-size:18px}html.big #shBody.fallblatt .hl small{font-size:15px}html.big #shBody.fallblatt .wd b{font-size:19px}html.big #shBody.fallblatt .hwc button small{font-size:16px}html.big #shBody.fallblatt :is(.pj,.grp){font-size:17px}html.big #shBody.fallblatt .pwpk{--tg:16px}
+@media(min-width:1000px){
+#shBody.fallblatt{border-radius:6px;box-shadow:inset 0 0 60px #7a4a1a59,inset 0 1px 0 #f1dcae99,0 30px 80px #000d}
+#shBody.fallblatt>div.wl{grid-template-columns:repeat(2,minmax(0,1fr))}
+#shBody.fallblatt .pwpk{--tg:14px}
+#shBody.fallblatt:has(>.pwpg,>div.wl>:nth-child(7)){max-width:min(940px,94vw);padding:26px 34px 34px}
+#shBody.fallblatt .pwpg{grid-template-columns:repeat(6,minmax(0,1fr))}html.big #shBody.fallblatt .pwpg{grid-template-columns:repeat(4,minmax(0,1fr))}
+#shBody.fallblatt>div.wl:has(>:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}html.big #shBody.fallblatt>div.wl:has(>:nth-child(7)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Rätsel mit Foto: Am Rechner und am quer gehaltenen Handy liegt die Mappe aufgeschlagen, links das ganze Bild, rechts Aufgabe und Knöpfe. Vorher ragte das Bild unten aus dem Fenster */
+@media(min-width:1000px),(min-width:600px) and (max-height:700px){
+#shBody.fallblatt:has(>.lens,>.shimg,>.pfw){max-width:min(1040px,94vw);display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);grid-template-rows:repeat(14,auto) 1fr;column-gap:44px;align-content:start;background:linear-gradient(90deg,#0000 48.4%,#3a210d30 51%,#2a16076e 51.75%,#f8e6bf59 52%,#0000 55.4%),var(--pap2)}
+#shBody.fallblatt:has(>.lens,>.shimg,>.pfw)>*{grid-column:2;min-width:0}
+#shBody.fallblatt:has(>.lens,>.shimg,>.pfw)>:is(.lens,.shimg,.pfw){grid-column:1;grid-row:1/span 15;align-self:start;position:sticky;top:8px;margin:8px}
+#shBody.fallblatt>.lens{width:calc(100% - 16px);max-width:calc(88vh - 76px);justify-self:center}
+#shBody.fallblatt>.shimg{width:calc(100% - 8px);margin:4px}
+}
+@media(min-width:1000px){#shBody.fallblatt:has(>.lens,>.shimg,>.pfw){padding:30px 34px 34px}}
+@media(min-width:600px) and (max-width:999px) and (max-height:700px){#shBody.fallblatt:has(>.lens,>.shimg,>.pfw){column-gap:30px}#shBody.fallblatt:has(>.lens,>.shimg,>.pfw)>.grab{display:none}#shBody.fallblatt:has(>.pwpg,>div.wl){max-width:min(780px,94vw)}#shBody.fallblatt .pwpg{grid-template-columns:repeat(5,minmax(0,1fr))}#shBody.fallblatt>div.wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
 </style>
 <script>
 (function(){
@@ -1401,7 +1842,7 @@ const SND={
  key(){aNoise(.03,.045,0,'highpass',2200,1);aTone(120,.05,'sine',.045,0,70)},
  paper(){aNoise(.14,.045,0,'bandpass',3800,.8);aNoise(.18,.035,.1,'bandpass',2600,.8)},
  ev(){SND.paper();aNote(659,.05,.08);aNote(988,.045,.22)},
- ded(){aNoise(.5,.05,0,'bandpass',300,1,1,1800);aNote(523,.055,.25);aNote(659,.055,.5);aNote(784,.055,.75);SND.stamp(1.5);aNote(1047,.065,1.55,2.4)},
+ ded(){aNoise(.5,.05,0,'bandpass',300,1,1,1800);aNote(523,.055,.25);aNote(659,.055,.5);aNote(784,.055,.75);SND.stamp(1.5);SND.stamp(2.32);aNote(1047,.065,1.55,2.4)},
  stamp(at){aTone(95,.22,'sine',.28,at||0,40);aNoise(.09,.11,at||0,'lowpass',900,1)},
  lie(){SND.stamp();aTone(110,.9,'sawtooth',.04,.05,52,1);aTone(116,.9,'sawtooth',.028,.05,55,1)},
  bad(){aTone(160,.3,'triangle',.06,0,95)},
@@ -1421,7 +1862,7 @@ const SND={
 function snd(k,a){if(!S.snd||!AC||!tonG('f'))return;try{if(AC.state==='suspended')AC.resume();AMUL=tonG('f');SND[k]&&SND[k](a)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;try{if(document.hidden)AC.suspend();else if(S.snd)AC.resume()}catch(e){}});
 function hit(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}
-function lstamp(el,txt,g){const d=document.createElement('div');d.className='lstamp'+(g?' g':'');d.textContent=txt||Lt('Lüge!');el.appendChild(d);setTimeout(()=>d.remove(),1500)}
+function lstamp(el,txt,g){const d=document.createElement('div');d.className='lstamp'+(g?' g':'');d.textContent=txt||Lt('Lüge!');el.appendChild(d);{const z=(el.clientWidth-14)/(d.offsetWidth+26);if(z<1)d.style.fontSize=42*z+'px'}setTimeout(()=>d.remove(),1500)}
 function tgain(m){const c=$('#clock');if(!c||!$('#case').classList.contains('on'))return;const f=document.createElement('span');f.className='tmf g';f.textContent='+'+m+Lt(' Min.');c.appendChild(f);c.classList.remove('gain');void c.offsetWidth;c.classList.add('gain');setTimeout(()=>{f.remove();c.classList.remove('gain')},1800)}
 function pzGain(a,b){if(S.solved||LIM()-S.min<=0||pzLeft()<=0)return 0;const k=[a,b].sort().join('|');S.zbp=S.zbp||[];if(S.zbp.includes(k))return 0;const m=Math.min(PZ,pzLeft());S.zbp.push(k);S.zb=(S.zb||0)+m;save();clock();tgain(m);return m}
 function pzToast(z){if(!z)return;snd('ev');toast(pzLeft()>0?Lt('Richtige Schnur: 30 Minuten gewonnen.'):Lt('Richtige Schnur: 30 Minuten gewonnen. Der Zeitbonus ist jetzt ausgeschöpft.'),0,1)}
@@ -1881,7 +2322,16 @@ const WDAY=['Do','Fr','Sa','So','Mo'];
 function fmt(m){const t=START+m,d=Math.floor(t/1440),h=Math.floor(t%1440/60),mi=t%60;
   return Lt(WDAY[Math.min(d,4)])+' '+(LANG==='de'?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):((h%12)||12)+'.'+String(mi).padStart(2,'0')+(h<12?'\u00a0a.m.':'\u00a0p.m.'))}
 const fdate=m=>{const d=Math.floor((START+m)/1440);return LANG==='de'?(22+d)+'. Mai':(22+d)+' May'};
-function clock(){const left=LIM()-S.min;$('#clk').textContent=fmt(S.min);const ot=-left;const lh=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#left').textContent=left>0?Lh`Grand Jury in ${lh}`:S.solved?Lt('Abgeschlossen'):Lh`Nachspielzeit +${Math.floor(ot/60)}:${String(ot%60).padStart(2,'0')}`;$('#tbar').style.width=Math.max(0,100-S.min/LIM()*100)+'%';$('#clock').classList.toggle('hot',left<=360&&left>0);$('#clock').classList.toggle('ot',left<=0&&!S.solved);const pb=$('#pzB');if(pb)pb.hidden=!(left>0&&left<=360&&!S.solved&&pzLeft()>0)}
+/* Licht auf dem Schreibtisch: Tag, Abend und Nacht nach der Spieluhr, in den letzten sechs Stunden und in der Nachspielzeit flackert die Lampe */
+function tischLicht(left){const h=(START+S.min)%1440/60,d=document.body.dataset;d.licht=h>=6.5&&h<18.5?'tag':h>=18.5&&h<21.5?'abend':'nacht';d.eile=left<=360&&!S.solved?1:0}
+{const k=document.querySelector('.chead');if(k&&window.ResizeObserver)new ResizeObserver(()=>document.body.style.setProperty('--kopf',k.offsetHeight+'px')).observe(k)}
+addEventListener('load',()=>setTimeout(()=>{for(const n of[innerWidth>999&&innerHeight>540?'tisch_g':'tisch_h','papier','karton','siegel'])new Image().src='img/'+n+'.webp'},1500));
+/* Kleine Fenster des Falls (Fund am Tatort, Tipp, Rätsel, Auswahl für die Anklage, Anheften, erste Theorie) sind Papier, Fenster der App und des begehbaren Zimmers bleiben dunkel */
+{const b=document.querySelector('#shBody');new MutationObserver(()=>{const p=b.querySelector(':scope>.shx+p'),f=!!p&&p.style.fontSize==='17px';if(f)p.classList.add('fallzettel');b.classList.toggle('fallblatt',!b.parentNode.classList.contains('ttr')&&(f||!!b.querySelector(':scope>:is(.hl,div.wl,.pwpg,.pzo,.lens,.otx),:scope>.opts>[data-hyp]')))}).observe(b,{childList:true});
+/* Rückmeldung im Rätsel: Steht sie (oder der Knopf „Weiter“) unter dem sichtbaren Rand, rollt das Blatt so weit, dass man sie sieht */
+new MutationObserver(l=>{const o=l.map(x=>x.target).find(e=>e.matches&&e.matches('.pzo,#lensOut')&&e.textContent.trim());if(o)setTimeout(()=>{if(!o.isConnected)return;const n=o.nextElementSibling,e=n&&n.querySelector&&n.querySelector('.gold')?n:o,r=e.getBoundingClientRect(),k=b.getBoundingClientRect();if(r.bottom>Math.min(k.bottom,innerHeight)-6||r.top<k.top+6)e.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},120)}).observe(b,{childList:true,subtree:true})}
+const tfBreit=t=>Math.max(...String(t).split(/[\s-]+/).map(x=>x.length));let tfWurf=0;
+function clock(){const left=LIM()-S.min;tischLicht(left);$('#clk').textContent=fmt(S.min);const ot=-left;const lh=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('#left').textContent=left>0?Lh`Grand Jury in ${lh}`:S.solved?Lt('Abgeschlossen'):Lh`Nachspielzeit +${Math.floor(ot/60)}:${String(ot%60).padStart(2,'0')}`;$('#tbar').style.width=Math.max(0,100-S.min/LIM()*100)+'%';$('#clock').classList.toggle('hot',left<=360&&left>0);$('#clock').classList.toggle('ot',left<=0&&!S.solved);const pb=$('#pzB');if(pb)pb.hidden=!(left>0&&left<=360&&!S.solved&&pzLeft()>0)}
 function spend(m){const was=S.min;S.min+=m;save();clock();tfloat(m);const left=LIM()-S.min;if(S.min>=180&&szTel()){tfSzene.vor('telefon',szVorOpt());szWach()}
   if(S.min>=LIM()&&!S.solved&&S.guard&&!S.bonus){S.bonus=120;save();clock();snd('bell');inRuhe(()=>{openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG('friedhof')}" alt=""><div class="shx"><h2 style="font-size:24px">Am Bahnhof aufgehalten</h2>${X}</div><div class="paper">Die Glocken läuten, der Sarg wird hinabgelassen. Doch am Bahnhof halten Krauses Gendarmen Fräulein Krämer fest: „Nur eine Formalität, gnädiges Fräulein.“\n\nIhre Vorsicht zahlt sich aus. Sie haben zwei Stunden gewonnen.</div>`);voSay('event.bonus',{ctx:'sheet'})});return}
   if(S.min>=LIM()&&!S.solved){const h0=was<LIM()?0:Math.floor((was-LIM())/60)+1,h1=Math.floor((S.min-LIM())/60)+1;
@@ -1988,7 +2438,7 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hyp]')
 function show(id){if(id==='case'&&S.act>=2&&!kfFrei()){const g=()=>kaufGate(()=>show('case'));setTimeout(g,0);id='home'}if(id==='case')kfAsk=false;if(id!=='intro'&&vxCur==='prolog')voxStop();if(id!=='case')voStop();else voEnd('arch');document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='home')renderHome();if(id==='case'){clock();renderCase();checkAct(1);kfBar();if(S.szp&&!S.solved)setTimeout(()=>{if(S.szp&&!szLauf()&&!$('#sheet').classList.contains('on'))szNimm()},900)}if(id==='title')titleUi();ambSet(id==='case'?'case':'title')}
 let curTab='akte';
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if($('#chat').classList.contains('on'))closeChat();tab(b.dataset.p)});
-function tab(p){if(S.zbh===1)setTimeout(pzHint,900);voEnd('res');voEnd('guide');curTab=p;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='ind')$('#dotI').hidden=true;if(p==='per')$('#dotP').hidden=true;if(p==='ort')$('#dotO').hidden=true;renderCase();window.scrollTo(0,0);tabVis()}
+function tab(p){if(S.zbh===1)setTimeout(pzHint,900);voEnd('res');voEnd('guide');curTab=p;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='ind')$('#dotI').hidden=true;if(p==='per')$('#dotP').hidden=true;if(p==='ort')$('#dotO').hidden=true;renderCase();window.scrollTo(0,0);tabVis();if(p==='ind'){const i=$('#p-ind');if(i.querySelector('.evc.new')){i.classList.add('frisch');snd('paper');clearTimeout(tfWurf);tfWurf=setTimeout(()=>i.classList.remove('frisch'),1500)}}}
 function tabVis(){const t=$('#tabs'),b=t&&t.querySelector('button.on');if(!b||t.scrollWidth<=t.clientWidth)return;const l=b.offsetLeft-t.offsetLeft,r=l+b.offsetWidth;if(r>t.scrollLeft+t.clientWidth)t.scrollLeft=r-t.clientWidth+12;else if(l<t.scrollLeft)t.scrollLeft=Math.max(0,l-12)}
 $('#kaufBar').onclick=()=>kaufGate(()=>checkAct(1));
 {const a=document.querySelector('[data-all]');if(a)a.onclick=()=>{const own=/(^|\.)truthfiles\.app$/.test(location.hostname),u='/spiel.html?lang='+LANG;try{window.open(own?u:'https://truthfiles.app'+u,own?'_self':'_blank','noopener')}catch(e){}}}
@@ -2324,7 +2774,7 @@ function renderInd(){
   <div class="regs">${[['',Lt('Alle')],...Object.keys(REG).map(r=>[r,REG[r][0]])].map(([r,l])=>`<button class="${regF===r?'on':''}" data-reg="${r}">${l} ${(r?S.found.filter(k=>REGOF[k]===r):S.found).length}</button>`).join('')}</div>
   ${ded.length&&!regF?Lh`<div class="grp" style="margin-top:0">Erkenntnisse</div><div class="dlist">${ded.map(d=>`<div class="ded"><b>${d.t}</b><span>${d.x}</span>${dNote(d)}</div>`).join('')}</div>`:''}
   <div class="ev">${Object.keys(EV).filter(k=>!regF||REGOF[k]===regF).map((k,i)=>{const f=S.found.includes(k),r=((i*37)%7-3)*.5;
-   return f?`<button class="evc ${S.seen.includes(k)?'':'new'} ${pick.includes(k)?'pick':''}" data-e="${k}" style="--r:${r}deg">${evThumb(k)}<div class="t">${shy(EV[k].t)}</div></button>`:`<div class="evc locked">?</div>`}).join('')}</div>`;
+   return f?`<button class="evc ${S.seen.includes(k)?'':'new'} ${pick.includes(k)?'pick':''}" data-e="${k}" style="--r:${r}deg">${evThumb(k)}<div class="t" style="--w:${tfBreit(EV[k].t)}">${shy(EV[k].t)}</div></button>`:`<div class="evc locked">?</div>`}).join('')}</div>`;
   $('#cmb').onclick=()=>{combine=!combine;pick=[];renderInd();if(combine)vkHin()};
   const vd=$('#p-ind .vkb details');if(vd)vd.querySelector('summary').onclick=()=>{vkAuf=!vd.open};
 }
@@ -2384,7 +2834,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(titleFitSoon);
 titleFitSoon();
 function renderPer(){
   const card=k=>{const p=P[k],hid=!!p.cnd&&!p.cnd(),lock=p.act>S.act||hid,nl=(p.lies||[]).filter((l,i)=>S.lies.includes(k+':'+i)).length,as=S.asked[k]||[],op=lock||(S.mode==='p'&&ai&&!ai.server)?0:p.qs.filter((x,i)=>qOk(x)&&(!as.includes(i)||flNeu(k,i))).length;
-   return `<button class="per ${lock?'lock':''}" data-pp="${k}" ${lock?'aria-disabled="true"':''}><img src="${IMG(k)}" alt="" loading="lazy">${lock?`<span class="tag">${p.act>S.act?ACTS[p.act].k:Lt('Spur fehlt')}</span>`:S.sus[k]?`<span class="tag l${S.sus[k]}">${LVL[S.sus[k]]}</span>`:p.cnd&&!(S.log[k]||[]).length?Lh`<span class="tag l1">Neu</span>`:''}<span class="bds">${nl?Lh`<span class="li">✓ ${nl} ${Lpl(nl,'Lüge','Lügen')} entlarvt</span>`:''}${op?Lh`<span>${op} offen</span>`:''}</span><div class="nm"><h3>${lock?'???':p.n}</h3><p>${lock?Lt('Noch unbekannt'):p.r}</p></div></button>`};
+   return `<button class="per ${lock?'lock':''}" data-pp="${k}" ${lock?'aria-disabled="true"':''}><img src="${IMG(k)}" alt="" loading="lazy">${lock?`<span class="tag">${p.act>S.act?ACTS[p.act].k:Lt('Spur fehlt')}</span>`:S.sus[k]?`<span class="tag l${S.sus[k]}">${LVL[S.sus[k]]}</span>`:p.cnd&&!(S.log[k]||[]).length?Lh`<span class="tag l1">Neu</span>`:''}<span class="bds">${nl?Lh`<span class="li">✓ ${nl} ${Lpl(nl,'Lüge','Lügen')} entlarvt</span>`:''}${op?Lh`<span>${op} offen</span>`:''}</span><div class="nm"><h3 style="--w:${lock?3:tfBreit(p.n)}">${lock?'???':p.n}</h3><p>${lock?Lt('Noch unbekannt'):p.r}</p></div></button>`};
   $('#p-per').innerHTML=Lh`${guideNote('per')}<p class="cap2 pcap">Wen du für verdächtig hältst, entscheidest du selbst: im Verhör oben rechts oder auf der Pinnwand.</p><div class="ppl">${ORDER.map(card).join('')}</div>`;
 }
 $('#p-per').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const k=b.dataset.pp;if(P[k].act>S.act)return toast(Lh`Diese Person tritt erst in ${ACTS[P[k].act].k} auf.`);if(P[k].cnd&&!P[k].cnd())return toast(Lt('Wer das ist, musst du erst herausfinden.'));openChat(k)});
@@ -2536,13 +2986,51 @@ function shareSheet(copyOut){if(!S.solved)return;
     if(h)h.textContent=Lt('Falls nichts passiert ist: Halte die Karte gedrückt und wähle „Bild speichern“ oder „Teilen“.')}}
 
 /* =========== Verhör =========== */
-function addMsg(who,t){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const vp=curP||voP;if(vp&&(who==='them'||who==='sys')){const vk=voKeyOf(vp,t);if(vk)d.dataset.vk=vk}$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;
+/* Vorgelegtes Indiz: das Foto liegt neben der Frage auf dem Blatt. Erkannt wird es am Satzanfang und am Titel, der Spielstand bleibt, wie er ist */
+function vhFoto(d,w,t){if(w!=='me')return;const v=[Lt('Erklären Sie mir das: '),Lt('Dann erklären Sie mir das: ')].find(x=>t.startsWith(x));if(!v)return;const n=t.slice(v.length),e=Object.values(EV).find(x=>x.t===n),z=!e&&DED.some(x=>x.t===n);if(!z&&!(e&&e.img))return;const i=new Image();i.alt='';i.className='vhf'+(z?' sg':'');i.src=z?'img/siegel.webp':IMG(e.img);d.prepend(i);d.classList.add('vh')}
+/* Das Blatt läuft mit (23.12.2026): Passt eine Antwort nicht auf einmal ins Bild, steht zuerst ihr Anfang da, und das Blatt rückt mit der Stimme Zeile für Zeile nach.
+   Wer selbst blättert, behält seine Stelle bis zur nächsten Antwort. Ohne Stimme bleibt der Anfang stehen, der Pfeil am unteren Rand blättert weiter.
+   Gilt für Verhör und Gegenüberstellung. Ändert weder Texte noch Spielstand, nur die Stelle, an der das Blatt steht. */
+{const BL=new Map(),ruhig=matchMedia('(prefers-reduced-motion:reduce)'),strich=document.createRange();let laeuft=null,wer=null,teil=-1,von=0,vor=0;
+const rand=m=>parseFloat(getComputedStyle(m).paddingTop)||16,frei=m=>m.clientHeight-rand(m)-6,
+ rolle=(m,y)=>{if(Math.abs(y-m.scrollTop)>2)m.scrollTo({top:y,behavior:ruhig.matches?'auto':'smooth'})},
+ pfeil=m=>{BL.get(m).pf.hidden=!m.clientHeight||m.scrollHeight-m.scrollTop-m.clientHeight<18},
+ /* gerade gesprochene Zeile und wie weit sie ist: eigene Aufnahmen und die live gesprochene freie Antwort */
+ jetzt=()=>{const c=voC,a=voA;if(c&&c.el){if(!a||a.paused)return{d:c.el,p:-1};if(c!==wer||c.i!==teil){wer=c;teil=c.i;von=vor=a.currentTime}
+   const t=a.currentTime,k=VK[c.key]||[],sum=n=>k.slice(0,n).reduce((x,y)=>x+y,0);if(t<von||Math.abs(t-vor)>3)von=t;vor=t;return{d:c.el,p:Math.min(1,(sum(c.i-1)+t-von)/(sum(k.length)||1))}}
+  if(szLive&&!szLive.paused&&!szLive.ended&&curP){const l=$('#msgs').querySelectorAll('.m.them'),d=l[l.length-1];if(d)return{d,p:Math.min(1,szLive.currentTime/(isFinite(szLive.duration)&&szLive.duration||d.textContent.length/15))}}return null},
+ /* Anfang der neuen Antwort nach oben, wenn nicht alles Neue zusammen ins Bild passt, sonst wie bisher ans Ende */
+ stell=m=>{const b=BL.get(m),a=b.an,l=m.lastElementChild;if(!m.clientHeight)return;
+  if(!a||!a.isConnected||l.offsetTop+l.offsetHeight-a.offsetTop<=frei(m))m.scrollTop=1e9;else m.scrollTop=a.offsetTop-m.offsetTop-rand(m)+2;b.y=m.scrollTop;pfeil(m)},
+ takt=()=>{const j=jetzt(),d=j&&j.d,m=d&&d.isConnected?d.parentNode:null,b=m&&BL.get(m);
+  if(!b){if(laeuft){const x=BL.get(laeuft);if(!x.frei&&!voQ.length){x.an=null;rolle(laeuft,laeuft.scrollHeight)}laeuft=null}return}
+  laeuft=m;if(b.frei||!m.clientHeight)return;
+  const o=m.offsetTop+m.scrollTop+rand(m),u=m.offsetTop+m.scrollTop+m.clientHeight,hoch=d.offsetHeight;
+  if(hoch<=frei(m)){if(d.offsetTop<o-4)rolle(m,d.offsetTop-m.offsetTop-rand(m)+2);else if(d.offsetTop+hoch>u-2)rolle(m,d.offsetTop+hoch-m.offsetTop-m.clientHeight+8);return}
+  const n=[...d.childNodes].filter(x=>x.nodeType===3).sort((x,y)=>y.length-x.length)[0];if(!n||!n.length||j.p<0)return;
+  const z=Math.min(n.length-1,Math.floor(n.length*j.p));strich.setStart(n,z);strich.setEnd(n,z+1);const r=strich.getBoundingClientRect(),k=m.getBoundingClientRect();
+  if(r.top<k.top+rand(m)-6||r.bottom>k.bottom-r.height*1.1)rolle(m,m.scrollTop+r.top-k.top-rand(m)-1)};
+for(const m of[$('#msgs'),$('#shMsgs')]){const pf=document.createElement('button');pf.type='button';pf.className='vpf';pf.hidden=true;pf.tabIndex=-1;pf.setAttribute('aria-hidden','true');
+ pf.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';m.after(pf);
+ const b={an:null,neu:true,frei:false,y:0,pf};BL.set(m,b);
+ pf.onclick=()=>{b.frei=true;rolle(m,m.scrollTop+Math.max(40,frei(m)-30))};
+ for(const e of['wheel','touchmove'])m.addEventListener(e,()=>{b.frei=true},{passive:true});
+ m.addEventListener('mousedown',e=>{if(e.target===m)b.frei=true});
+ m.addEventListener('scroll',()=>{b.y=m.scrollTop;pfeil(m)},{passive:true});
+ m.addEventListener('click',e=>{if(e.target.closest('.m[data-vk]'))b.frei=false});
+ new MutationObserver(r=>{const neu=r.flatMap(x=>[...x.addedNodes]).filter(x=>x.nodeType===1&&x.parentNode===m&&!x.classList.contains('typing'));if(!neu.length)return;
+  if(neu.length===m.children.length&&neu.length>2){b.an=null;b.neu=true;b.frei=false;return stell(m)}   // altes Protokoll wieder aufgeschlagen: letzte Zeilen zeigen
+  for(const d of neu){if(d.classList.contains('me')){b.an=null;b.neu=true;b.frei=false}else if(b.neu||!b.an||!b.an.isConnected){b.an=d;b.neu=false;b.frei=false}}
+  const c=voC&&voC.el;if(c&&c.parentNode===m&&!neu.includes(c)&&!b.neu){m.scrollTop=b.y;pfeil(m)}else stell(m)}).observe(m,{childList:true});
+ new ResizeObserver(()=>{if(!m.clientHeight)return;if(b.frei)pfeil(m);else if(voC&&voC.el&&voC.el.parentNode===m)takt();else stell(m)}).observe(m)}
+document.addEventListener('click',()=>{for(const b of BL.values())b.neu=true},true);setInterval(takt,240)}
+function addMsg(who,t){const d=document.createElement('div');d.className='m '+who;d.textContent=t;vhFoto(d,who,t);const vp=curP||voP;if(vp&&(who==='them'||who==='sys')){const vk=voKeyOf(vp,t);if(vk)d.dataset.vk=vk}$('#msgs').appendChild(d);$('#msgs').scrollTop=1e9;
   if(curP){(S.log[curP]=S.log[curP]||[]).push([who,t]);if(S.log[curP].length>60)S.log[curP]=S.log[curP].slice(-60);save()}return d}
 function say(k,who,t){if(curP===k){const d=addMsg(who,t);return who==='them'?lesNeu(d):d}(S.log[k]=S.log[k]||[]).push([who,t]);save()}
 function typing(p){lebTu('denkt');const ty=document.createElement('div');ty.className='typing';ty.textContent=p.n.split(' ').pop()+Lt(' überlegt …');$('#msgs').appendChild(ty);$('#msgs').scrollTop=1e9;return ty}
 function note(t){const c=curP;curP=null;addMsg('sys',t);curP=c}
 function openChat(k){const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide');
-  $('#chImg').src=IMG(k);$('#chName').textContent=p.n;$('#chRole').textContent=p.r+' · '+p.d;assOpen=false;assUi(k);$('#msgs').innerHTML='';
+  $('#chImg').src=IMG(k);$('#chName').textContent=p.n;$('#chRole').textContent=p.r+' · '+p.d;assOpen=false;assUi(k);$('#msgs').innerHTML='';$('#msgs').dataset.rolle=$('#chRole').textContent;
   if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;voBub(lesNeu(addMsg('sys',p.open)))}
   if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
   $('#inp').classList.toggle('off',!ai);renderChips();micUi();$('#chat').classList.add('on');chatTop();lebAn('chat',k);$('#msgs').scrollTop=1e9}
@@ -2553,7 +3041,7 @@ function closeChat(){if(MIC.st!=='idle'||MIC.tGo){micCancel();$('#q').value=''}$
 $('#chBack').onclick=closeChat;
 function renderChips(){if(!curP)return;const p=P[curP],asked=S.asked[curP]||[],pro=S.mode==='p'&&ai&&!ai.server;
   const list=pro?[]:p.qs.map((x,i)=>({...x,i})).filter(qOk);
-  $('#chips').innerHTML=Lh`<button class="conf" data-conf>Indiz vorlegen</button>`+list.map(x=>`<button data-q="${x.i}" class="${asked.includes(x.i)&&!flNeu(curP,x.i)?'done':''}">${esc(x.q)}</button>`).join('');
+  $('#chips').innerHTML=Lh`<button class="conf" data-conf>Indiz vorlegen</button>`+list.map(x=>`<button data-q="${x.i}" class="${asked.includes(x.i)&&!flNeu(curP,x.i)?'done':''}">${esc(x.q).replace(/\S*-\S+/g,'<span class="fest">$&</span>')}</button>`).join('');{const c=$('#chips'),n=curP+asked.length;if(c.dataset.n!==n){c.dataset.n=n;c.scrollLeft=0}}
   $('#q').placeholder=pro?Lh`Deine Frage an ${p.n.split(' ').pop()} …`:Lt('Eigene Frage stellen …')}
 let chatPend=false;
 $('#chips').addEventListener('click',e=>{if(chatPend)return;
@@ -2596,7 +3084,7 @@ Antworte nur mit JSON: {"antwort":"…"}`;
 let pickFor='chat';
 function pickSheet(title,sub,q){
   const secs=[['d',Lt('Erkenntnisse'),DED.filter(d=>S.ded.includes(d.id)).map(d=>({id:d.id,t:d.t,dd:1}))],...Object.keys(REG).map(r=>[r,REG[r][0],S.found.filter(k=>EV[k]&&(REGOF[k]||'B')===r).map(k=>({id:k,t:EV[k].t,img:EV[k].img}))])].filter(x=>x[2].length);
-  const tile=x=>`<button class="pk ${x.dd?'dd':''}" data-pk="${x.id}">${x.img?`<img src="${IMG(x.img)}" alt=""><span>${shy(esc(x.t))}</span>`:`<div class="doc">${shy(esc(x.t))}</div>`}</button>`;
+  const tile=x=>`<button class="pk ${x.dd?'dd':''}" style="--w:${tfBreit(x.t)}" data-pk="${x.id}">${x.img?`<img src="${IMG(x.img)}" alt=""><span>${shy(esc(x.t))}</span>`:`<div class="doc">${shy(esc(x.t))}</div>`}</button>`;
   openSheet(`<div class="shx"><h2 style="font-size:22px">${esc(title)}</h2>${X}</div>${q?Lh`<div class="pkq"><small>Die Behauptung</small>„${esc(q)}“</div>`:''}<p style="margin-top:0;color:var(--mute);font-size:14px">${esc(sub)}</p>
   ${secs.length>1?Lh`<div class="regs pkf"><button class="on" data-pkf="">Alle</button>${secs.map(x=>`<button data-pkf="${x[0]}">${x[1]} ${x[2].length}</button>`).join('')}</div>`:''}
   ${secs.map(x=>`<div class="pks" data-pks="${x[0]}"><div class="grp">${x[1]} · ${x[2].length}</div><div class="pickgrid">${x[2].map(tile).join('')}</div></div>`).join('')}`);
@@ -2885,7 +3373,7 @@ function pinLink(a,b){const B=pinB();pinSel=null;
   renderPin()}
 function pinPick(i){const B=pinB(),on=new Set(B.s.filter(Boolean));
   const per=ORDER.filter(k=>pOn(k)&&!on.has('p:'+k)),ev=S.found.filter(k=>EV[k]&&!on.has('e:'+k)),dd=DED.filter(d=>S.ded.includes(d.id)&&!on.has('d:'+d.id));
-  const tile=(id,pic,n)=>`<button class="pwpk" data-pa="${i}|${id}">${pic}${n?`<b>${esc(n)}</b>`:''}</button>`;
+  const tile=(id,pic,n)=>`<button class="pwpk" style="--w:${tfBreit(n||pic.replace(/<[^>]*>/g,''))}" data-pa="${i}|${id}">${pic}${n?`<b>${esc(n)}</b>`:''}</button>`;
   openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Anheften</h2>${X}</div><p style="margin-top:0;color:var(--mute)">Was soll auf diesen Platz?</p>
   ${per.length?Lh`<div class="grp">Personen</div><div class="pwpg">${per.map(k=>tile('p:'+k,`<img src="${IMG(k)}" alt="" loading="lazy">`,P[k].n)).join('')}</div>`:''}
   ${ev.length?Lh`<div class="grp">Indizien</div><div class="pwpg">${ev.map(k=>tile('e:'+k,`<span class="pwi">${evThumb(k,'pwdoc')}</span>`,EV[k].t)).join('')}</div>`:''}
@@ -2941,7 +3429,7 @@ function renderSolve(){
   ${A>=3?Lh`<button class="btn ghost" id="chk" ${full&&!same?'':'disabled'}>Hollis den Entwurf vorlegen (45 Min.)</button><p class="note" style="margin:8px 0 16px">${S.chkR?Lh`<b style="color:var(--gold)">Hollis${same?'':Lt(' zu deinem vorigen Entwurf')}: ${S.chkR[0]} von 4 Angaben stimmen.</b> `:''}Er sagt nur, wie viele Angaben stimmen. Welche, musst du selbst herausfinden.</p>`:''}
   <button class="btn" id="accuse" ${canAccuse()?'':'disabled'}>Anklage erheben</button>`;
 }
-function shSay(w,t,vk){const d=document.createElement('div');d.className='m '+w;d.textContent=t;$('#shMsgs').appendChild(d);$('#shMsgs').scrollTop=1e9;if(vk&&VK[vk]){d.dataset.vk=vk;voSay(vk,{el:d,ctx:'show',q:true})}}
+function shSay(w,t,vk){const d=document.createElement('div');d.className='m '+w;d.textContent=t;vhFoto(d,w,t);$('#shMsgs').appendChild(d);$('#shMsgs').scrollTop=1e9;if(vk&&VK[vk]){d.dataset.vk=vk;voSay(vk,{el:d,ctx:'show',q:true})}}
 $('#shSkip').onclick=()=>voStop();
 function shUi(){$('#shF').style.width=(100-SH.won/SH.ord.length*100)+'%';
   $('#shP').innerHTML=[0,1,2].map(i=>`<i class="${i<3-SH.strikes?'':'x'}"></i>`).join('')}
