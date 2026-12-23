@@ -17,6 +17,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
 <script src="/lp/rueckblende/rueckblende.js" defer></script>
 <script src="/lp/kauf.js?v=1"></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
@@ -2067,7 +2068,24 @@ const NUMW=LANG==='de'?['','eine','zwei','drei','vier','fünf','sechs','sieben',
 const hLeft=h=>h===1?Lt('Noch eine Stunde'):Lh`Noch ${NUMW[h]||h} Stunden`;
 function evDue(e,j){if(S.evs.includes(j)||S.act!==e.act)return false;
   if(e.at!=null)return S.min-(S.am[1]||0)>=e.at;if(e.at3!=null)return S.min-(S.am[3]||0)>=e.at3;if(e.when)return e.when();if(e.after)return has(e.after);return false}
-function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;
+/* =========== Etwas kommt auf den Tisch ===========
+   Eine Meldung kündigt sich an, bevor sie aufgeht (/lp/bote/bote.js): Es klopft, ein Brief liegt unter der Tür, das Telefon klingelt.
+   Nur Bühne: Text, Regeln, Uhr und Spielstand bleiben. Fehlt das Modul oder ein Bild oder ist „Spielszenen“ im Ton-Blatt aus,
+   geht die Meldung auf wie bisher. In S.evs steht sie erst, wenn sie wirklich offen ist; wer mittendrin neu lädt, verliert nichts. */
+let boteI=-1,boteAn=false,boteA=0;const boteN={};
+const boteK=i=>i;
+function boteHol(){if(!window.tfBote||S.solved||!S.min||boteA===S.act||!szAn())return;boteA=S.act;EVENTS.forEach((e,i)=>{if(e.act===S.act&&!S.evs.includes(i)&&tfBote.gibt(2,boteK(i)))tfBote.vor(2,boteK(i),AC)})}
+function boteVor(i){   // true: Die Ankündigung läuft (oder wartet kurz auf ihre Bilder), tryEvent kommt danach wieder
+  const e=EVENTS[i],k=boteK(i);if(boteI===i||!window.tfBote||!tfBote.gibt(2,k)||!szAn())return false;
+  if(e.u&&e.u.every(x=>S.found.includes(x)))return false;
+  const spaeter=ms=>{if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},ms)}return true};
+  if($('#tonSh').classList.contains('on'))return spaeter(1200);
+  if(!tfBote.bereit(2,k)){if((boteN[i]=(boteN[i]||0)+1)>8)return false;if(boteN[i]===1)tfBote.vor(2,k,AC);return spaeter(220)}
+  fxBusy=boteAn=true;
+  const ok=tfBote.zeige(2,k,{lang:LANG,uhr:fmt(S.min)+(LANG==='de'?' Uhr':''),titel:S.pg?pTitle():'',wer:S.pn||'',gross:document.documentElement.classList.contains('big'),ton:szTon,ac:AC},()=>{fxBusy=boteAn=false;boteI=i;tryEvent();if(FXQ.length&&!fxBusy)fxNext()});
+  if(!ok)fxBusy=boteAn=false;return ok}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{try{boteHol()}catch(e){}},3000));
+function tryEvent(){boteHol();if(S.solved||!$('#case').classList.contains('on'))return;
  const sf=S.jagd&&!S.sf&&S.min>=S.jagd+Math.max(60,Math.round((LIM()-S.jagd)*F2.SEEFUNK.jagd_anteil));
  const i=EVENTS.findIndex(evDue);if(i<0&&!sf)return;if(evHalt()){evWait=true;return}
  if(['#sheet','#chap','#show','#film'].some(s=>$(s).classList.contains('on'))||fxBusy){evWait=true;if(fxBusy)setTimeout(()=>{if(evWait){evWait=false;tryEvent()}},2500);return}
@@ -2076,9 +2094,10 @@ function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;
  if(ungelesen()&&lesN<90){if(!evVo){evVo=true;lesN++;setTimeout(()=>{evVo=false;tryEvent()},600)}return}lesN=0;
  if(i<0)return sfSheet();
  if(EVENTS[i].pz==='morse'&&szFunk()){if(!$('#chat').classList.contains('on'))szene('funkraum',{},()=>tryEvent());return}
+ if(boteVor(i))return;
  const e=EVENTS[i];S.evs.push(i);save();if(EVENTS.some(evDue))evWait=true;
  if(e.u&&e.u.every(k=>S.found.includes(k)))return tryEvent();
- snd(e.pz?'tele':'toll');
+ if(boteI===i)boteI=-1;else snd(e.pz?'tele':'toll');
  openSheet(Lh`${e.img?`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt="">`:''}<div class="shx"><h2 style="font-size:24px">${e.t}</h2>${X}</div><div class="paper">${esc(e.x)}</div>${e.ch?`<div class="evchoice">${e.ch.map(([l,v],j)=>`<button class="btn ${j?'ghost':''}" data-evc="${v}">${l}</button>`).join('')}</div>`:''}<p class="note">${fmt(S.min)} Uhr</p>${e.u?Lh`<p class="otx">Das Blatt liegt jetzt bei deinen Indizien.</p>`:''}`);voSay(e.vk,{ctx:'sheet'});if(e.u)setTimeout(()=>unlock(e.u),900)}
 $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-evc]');if(!b)return;closeSheet();const v=b.dataset.evc;S.dec=S.dec||{};
  if(v==='schutz'){S.dec.schutz=1;save();spend(60);toast(Lt('Briggs lässt Reiß abholen und in Sicherheit bringen.'))}
@@ -2107,7 +2126,7 @@ const szFern=['x_nebelhorn','x_droschke','x_kirche'],szOrt=()=>{const m=ambMode,
  if(m==='show')return{a,av:.85,m:'m_sp',mv:.26,mk:1,h:szPuls()};if(m!=='case')return{a,av:1,m:'m_f2',mv:.27,mp:25,f:szFern};
  if($('#chat').classList.contains('on'))return szVerh({a,av:1.1});if(curTab==='ort'&&ortL==='keller')return{a,av:.45};if(!S.solved&&LIM()-S.min<=360)return{a,av:1,m:'m_sp',mv:.2,mp:35,f:szFern};
  return{a,av:1,m:'m_f2',mv:.22,mp:[60,60,50,40][S.act]||60,f:szFern}};
-document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfSzene&&tfSzene.grund)tfSzene.grund({ort:szOrt,redet:szRedet,ton:szTon,neu:()=>ambSet(ambMode)})}catch(e){}});
+document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfSzene&&tfSzene.grund)tfSzene.grund({ort:()=>{const z=szOrt();return z&&boteAn?{...z,m:'',f:null}:z},redet:szRedet,ton:szTon,neu:()=>ambSet(ambMode)})}catch(e){}});
 /* Akt III: Vor dem Funkspruch sitzt der Spieler am Empfänger. Bilder und Klänge kommen, während die Uhr läuft; im Verhör wartet die Szene, bis es beendet ist. */
 const szFunk=()=>!S.solved&&S.act===3&&!S.sz.funkraum&&!has('funk')&&szDa('funkraum');
 const szVor=()=>{if(szFunk()){tfSzene.vor('funkraum',szVorOpt());szWach()}};

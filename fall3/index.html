@@ -17,6 +17,7 @@
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
 <script src="/lp/rueckblende/rueckblende.js" defer></script>
 <script src="/lp/kauf.js?v=1" defer></script><script src="/lp/verhoer.js?v=1"></script><!-- TFV-SERVER --><script type="module" src="/lp/lebend/lebend.js"></script>
@@ -2096,19 +2097,37 @@ function aktDann(){if(!aktP){aktP=true;inRuhe(()=>{aktP=false;checkAct(1)})}}
 const NUMW=LANG==='de'?['','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf']:['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const hLeft=h=>h===1?Lt('Noch eine Stunde'):Lh`Noch ${NUMW[h]||h} Stunden`;
 function evDue(e,j){if(S.evs.includes(j)||(e.act||1)>S.act)return false;if(e.warn)return LIM()-S.min<=360;return S.min>=e.at}
-function tryEvent(){if(S.solved||!$('#case').classList.contains('on'))return;
+/* =========== Etwas kommt auf den Tisch ===========
+   Eine Meldung kündigt sich an, bevor sie aufgeht (/lp/bote/bote.js): Es klopft, ein Brief liegt unter der Tür, das Telefon klingelt.
+   Nur Bühne: Text, Regeln, Uhr und Spielstand bleiben. Fehlt das Modul oder ein Bild oder ist „Spielszenen“ im Ton-Blatt aus,
+   geht die Meldung auf wie bisher. In S.evs steht sie erst, wenn sie wirklich offen ist; wer mittendrin neu lädt, verliert nichts. */
+let boteI=-1,boteAn=false,boteA=0;const boteN={};
+const boteK=i=>i;
+function boteHol(){if(!window.tfBote||S.solved||!S.min||boteA===S.act||!szAn())return;boteA=S.act;EVENTS.forEach((e,i)=>{if((e.act||1)<=S.act&&!S.evs.includes(i)&&tfBote.gibt(3,boteK(i)))tfBote.vor(3,boteK(i),AC)})}
+function boteVor(i){   // true: Die Ankündigung läuft (oder wartet kurz auf ihre Bilder), tryEvent kommt danach wieder
+  const e=EVENTS[i],k=boteK(i);if(boteI===i||!window.tfBote||!tfBote.gibt(3,k)||!szAn())return false;
+  if(e.warn&&LIM()-S.min<240)return false;if(e.u&&e.u.every(x=>S.found.includes(x)))return false;
+  const spaeter=ms=>{if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},ms)}return true};
+  if($('#tonSh').classList.contains('on'))return spaeter(1200);
+  if(!tfBote.bereit(3,k)){if((boteN[i]=(boteN[i]||0)+1)>8)return false;if(boteN[i]===1)tfBote.vor(3,k,AC);return spaeter(220)}
+  fxBusy=boteAn=true;
+  const ok=tfBote.zeige(3,k,{lang:LANG,uhr:fmt(S.min)+(LANG==='de'?' Uhr':''),titel:S.pg?pTitle():'',wer:S.pn||'',gross:document.documentElement.classList.contains('big'),ton:szTon,ac:AC},()=>{fxBusy=boteAn=false;boteI=i;tryEvent();if(FXQ.length&&!fxBusy)fxNext()});
+  if(!ok)fxBusy=boteAn=false;return ok}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{try{boteHol()}catch(e){}},3000));
+function tryEvent(){boteHol();if(S.solved||!$('#case').classList.contains('on'))return;
  const i=EVENTS.findIndex(evDue);if(i<0)return;if(evHalt()){evWait=true;return}
  if(['#sheet','#chap','#show','#film'].some(s=>$(s).classList.contains('on'))||fxBusy){evWait=true;if(fxBusy)setTimeout(()=>{if(evWait){evWait=false;tryEvent()}},2500);return}
  if(voC||voQ.length){if(!evVo){evVo=true;voThen(()=>{evVo=false;tryEvent()},700,700)}return}
  if(vxCur&&vxCur!=='prolog'){if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},1500)}return}
  if(ungelesen()&&lesN<90){if(!evVo){evVo=true;lesN++;setTimeout(()=>{evVo=false;tryEvent()},600)}return}lesN=0;
  if(EVENTS[i].u&&EVENTS[i].u[0]==='draht'&&szTel()){if(tfBusy){if(!evVo){evVo=true;setTimeout(()=>{evVo=false;tryEvent()},1500)}return}return szAnruf(i)}
+ if(boteVor(i))return;
  const e=EVENTS[i];S.evs.push(i);if(e.open&&!S.locs.includes(e.open))S.locs.push(e.open);save();if(EVENTS.some(evDue))evWait=true;
  if(e.u&&e.u.every(k=>S.found.includes(k)))return tryEvent();
  if(e.warn&&LIM()-S.min<240)return tryEvent();
  const late=!e.warn&&S.min-e.at>=60,et=e.warn&&(S.auf||S.min<e.at||S.min-e.at>=60)?Lt('Noch sechs Stunden'):e.t;
  const gang=!!e.u&&e.u[0]==='anonym'&&szDa('presse');if(gang){S.szp='anonym';save();tfSzene.vor('presse',szVorOpt())}if(e.open==='lagune')szLag();
- snd(e.u?'tele':'toll');
+ if(boteI===i)boteI=-1;else snd(e.u?'tele':'toll');
  openSheet(Lh`${e.img?`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt="">`:''}<div class="shx"><h2 style="font-size:24px">${et}</h2>${X}</div><div class="paper">${esc(e.x)}</div><p class="note">${late?Lh`Gemeldet ${fmt(e.at)} Uhr · jetzt ${fmt(S.min)} Uhr`:fmt(S.min)+Lt(' Uhr')}</p>${gang?`<button class="btn gold" data-close style="width:100%;margin-top:4px">${LANG==='de'?'In die Redaktion gehen':'Go to the newsroom'}</button>`:e.u?Lh`<p class="otx">Das Blatt liegt jetzt bei deinen Indizien.</p>`:''}${e.open?Lh`<p class="otx">Neuer Ort: ${LOCN[e.open]}</p>`:''}${e.person?Lh`<p class="otx">Neue Person: ${P[e.person].n}</p>`:''}`);
  voSay(e.vk,{ctx:'sheet'});if(e.u&&!gang)setTimeout(()=>unlock(e.u),900);
  if(e.open||e.person){if(curTab==='ort')renderOrt();else if(curTab==='per')renderPer();if(e.open)$('#dotO')&&($('#dotO').hidden=false)}}
@@ -2137,7 +2156,7 @@ const szFern=['x_zug','x_tram'],szRev=[...szFern,'x_masch'],szOrt=()=>{const m=a
  if($('#chat').classList.contains('on'))return szVerh({a:'a_vernehmung',av:.95});
  const o=curTab==='ort'?ortL:'',haus=o||S.act===1,a=haus?'a_standuhr':'a_vernehmung',av=haus?.8:.7,f=haus?szFern:szRev;if(o==='wolf'||o==='lagune')return{a:'a_see',av:.45};
  if(!S.solved&&LIM()-S.min<=360)return{a,av,m:'m_sp',mv:.2,mp:35,f};return{a,av,m:'m_f3',mv:.22,mp:[60,60,50,40][S.act]||60,f}};
-document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfSzene&&tfSzene.grund)tfSzene.grund({ort:szOrt,redet:szRedet,ton:szTon,neu:()=>ambSet(ambMode)})}catch(e){}});
+document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfSzene&&tfSzene.grund)tfSzene.grund({ort:()=>{const z=szOrt();return z&&boteAn?{...z,m:'',f:null}:z},redet:szRedet,ton:szTon,neu:()=>ambSet(ambMode)})}catch(e){}});
 /* S.szp = offene Belohnung (falls mitten in der Szene neu geladen wird), S.szv = Indizien, die in der Szene schon vorgelesen wurden. */
 const szNacht=()=>{const h=(START+S.min)%1440;return h>=1200||h<300};
 const szNimm=()=>{if(!S.szp)return;const k=S.szp;S.szp='';save();unlock([k])};
