@@ -15,13 +15,13 @@
   "hero_alt": "Ein Zimmer im Morgengrauen. Im Ohrensessel sitzt ein Toter, am Boden liegt ein Revolver, am Schrank hängt der Hochzeitsanzug.",
   "based": "Nach einem wahren Fall · Sachsen 1907",
   "lines": [
-    "Silberberg im Erzgebirge.",
-    "Dienstag, 14. Mai 1907, 7:10 Uhr.",
-    "Heute sollte Hochzeit gefeiert werden."
+    "Der Wachtmeister ist gegangen.",
+    "Die Lampe ist aus, der Fall erledigt.",
+    "Niemand sucht hier noch nach der Wahrheit."
   ],
-  "big": "Doch der Bräutigam sitzt tot in seinem Sessel.",
-  "task": "Nimm die Lampe. Such den Raum ab.",
-  "task_touch": "Fahr mit dem Finger über das Bild. Such den Raum ab.",
+  "big": "Außer dir.",
+  "task": "Nimm die Lampe. Leuchte in den Raum.",
+  "task_touch": "Leuchte mit dem Finger in den Raum.",
   "task2": "Weiter. Hier stimmt etwas nicht.",
   "count": "{n} von 4 Spuren",
   "light_on": "Licht an",

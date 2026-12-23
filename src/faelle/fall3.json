@@ -11,7 +11,7 @@
   "pos": [[0.47, 0.42, -3], [0.62, 0.73, 2], [0.29, 0.66, -2], [0.64, 0.27, 3]],
   "pos_hoch": [[0.4, 0.5, -3], [0.74, 0.725, 2], [0.1, 0.7, -2], [0.8, 0.275, 3]],
   "bild_x": "64%",
-  "start": [0.36, 0.3],
+  "nur": 3, "start": [0.36, 0.3],
   "de": {
     "case_slug": "das-loesegeld-von-kenwood",
     "case_h": "Das Lösegeld von Kenwood",
@@ -27,8 +27,8 @@
     "based": "Nach einem wahren Fall · Chicago 1924",
     "lines": ["Chicago, im Mai 1924.", "Kenwood, die beste Adresse der Stadt.", "Seit gestern fehlt hier ein Junge."],
     "big": "Und alle warten auf das Telefon.",
-    "task": "Nimm die Lampe. Sieh dir den Tisch an.",
-    "task_touch": "Fahr mit dem Finger über das Bild. Sieh dir den Tisch an.",
+    "task": "Leuchte über den Tisch.",
+    "task_touch": "Leuchte mit dem Finger über den Tisch.",
     "task2": "Weiter. Jemand hat das genau geplant.",
     "clues": [
       {"t": "Das Telefon", "s": "Jemand will sich wieder melden. Bis dahin bleibt nur das Warten."},
@@ -100,8 +100,8 @@
     "based": "Based on a true case · Chicago 1924",
     "lines": ["Chicago, May 1924.", "Kenwood, where the finest houses stand.", "A boy has been missing since yesterday."],
     "big": "And everyone is waiting for the telephone.",
-    "task": "Take the lamp. Look at the table.",
-    "task_touch": "Move your finger across the picture. Look at the table.",
+    "task": "Shine the light across the table.",
+    "task_touch": "Shine the light across the table with your finger.",
     "task2": "Keep going. Somebody planned this carefully.",
     "clues": [
       {"t": "The telephone", "s": "Someone is going to call again. Until then, all they can do is wait."},

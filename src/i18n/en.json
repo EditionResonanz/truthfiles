@@ -15,13 +15,13 @@
   "hero_alt": "A room at dawn. A dead man sits in a wing chair, a revolver lies on the floor, a wedding suit hangs on the wardrobe.",
   "based": "Based on a true case · Saxony 1907",
   "lines": [
-    "Silberberg, in the Ore Mountains.",
-    "Tuesday, 14 May 1907, 7:10 a.m.",
-    "Today was meant to be his wedding day."
+    "The constable has gone.",
+    "The lamp is out, the case is closed.",
+    "No one here is looking for the truth any more."
   ],
-  "big": "Instead, the bridegroom sits dead in his armchair.",
-  "task": "Take the lamp. Search the room.",
-  "task_touch": "Move your finger across the picture. Search the room.",
+  "big": "Except you.",
+  "task": "Take the lamp. Shine it around the room.",
+  "task_touch": "Shine the lamp around the room with your finger.",
   "task2": "Keep going. Something is wrong here.",
   "count": "{n} of 4 clues",
   "light_on": "Lights on",

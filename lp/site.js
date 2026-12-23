@@ -10,13 +10,17 @@ if (touch) $('#taskTxt').textContent = I.task_touch;
 
 /* Spuren im Bild (Anteile der Bildbreite/-höhe). Nichts davon verrät die Lösung.
    Fall 1 steht hier; weitere Fälle bringen pos (Querbild), pos_hoch (Ausschnitt fürs Handy) und start (erster Lichtfleck) in #i18n mit. */
-const POS = I.pos || [[.68, .685, -3], [.73, .815, 2], [.82, .43, -2], [.90, .575, 3]];
-const START = I.start || [.55, .62];
-const CLUES = POS.map((p,i) => ({x: p[0], y: p[1], rot: p[2], t: I.clues[i].t, s: I.clues[i].s}));
+/* nur (in #i18n): Zeigt das Bild denselben Raum wie der Tatort im Spiel, findet die Lampe hier nur eine Stelle, die im Spiel kein Indiz ist
+   (Bernd, 23.12.: sonst sucht man „wieder genau die gleichen Indizien“). Fehlt nur, gelten alle vier. */
+const eine = a => I.nur == null ? a : [a[I.nur]];
+const POS = eine(I.pos || [[.68, .685, -3], [.73, .815, 2], [.82, .43, -2], [.90, .575, 3]]), TEXTE = eine(I.clues);
+const START = I.start || [.42, .56];
+const CLUES = POS.map((p,i) => ({x: p[0], y: p[1], rot: p[2], t: TEXTE[i].t, s: TEXTE[i].s}));
+if (CLUES.length === 1) scene.classList.add('eine');
 /* Handy und Hochformat zeigen bei Querbildern einen eigenen Ausschnitt (<picture>): dann gelten dessen Anteile */
 function lage(){
   if (!I.pos_hoch) return;
-  const p = lit.naturalHeight > lit.naturalWidth ? I.pos_hoch : I.pos;
+  const p = eine(lit.naturalHeight > lit.naturalWidth ? I.pos_hoch : I.pos);
   CLUES.forEach((c,i) => { c.x = p[i][0]; c.y = p[i][1]; });
 }
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -114,10 +118,11 @@ function tick(now){
 let ac = null, soundOn = true;
 try{ soundOn = localStorage.getItem('tf_snd') !== '0' }catch(e){}
 function audio(){ if (!soundOn) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==='suspended') ac.resume(); return ac }catch(e){ return null } }
+const frei = () => { const c = audio(); return c && c.state === 'running' ? c : null; };   // ohne Freigabe nichts vormerken, sonst käme später alles auf einmal
 let noiseBuf = null;
 function noise(c){ if (noiseBuf) return noiseBuf; const n = c.sampleRate*.25|0; noiseBuf = c.createBuffer(1, n, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i=0;i<n;i++) d[i] = Math.random()*2-1; return noiseBuf; }
 /* Schreibmaschinen-Anschlag: Metallklick + dumpfer Typenhebel, jedes Mal etwas anders */
-function key(ch){ const c = audio(); if (!c) return; const t = c.currentTime + .002, soft = ch === ' ';
+function key(ch){ const c = frei(); if (!c) return; const t = c.currentTime + .002, soft = ch === ' ';
   const v = (soft ? .45 : 1) * (.8 + Math.random()*.4);
   const src = c.createBufferSource(); src.buffer = noise(c); src.playbackRate.value = .9 + Math.random()*.3;
   const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random()*1800; bp.Q.value = 1.4;
@@ -127,7 +132,7 @@ function key(ch){ const c = audio(); if (!c) return; const t = c.currentTime + .
   g2.gain.setValueAtTime(.0001, t); g2.gain.exponentialRampToValueAtTime(.32*v, t+.003); g2.gain.exponentialRampToValueAtTime(.0001, t+.07);
   o.connect(g2); g2.connect(c.destination); o.start(t); o.stop(t+.08); }
 /* Zeilenende: Glöckchen und Wagenrücklauf */
-function bell(){ const c = audio(); if (!c) return; const t = c.currentTime;
+function bell(){ const c = frei(); if (!c) return; const t = c.currentTime;
   [2093, 4186*1.01].forEach((f,i) => { const o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.value=f;
     g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(i? .03 : .09, t+.004); g.gain.exponentialRampToValueAtTime(.0001, t+1.1);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+1.2); });
@@ -148,9 +153,10 @@ function paper(deep){ const c = audio(); if (!c) return; const t = c.currentTime
     o.connect(g2); g2.connect(c.destination); o.start(tt); o.stop(tt+.4); }); }
 /* Schalter Ton an/aus */
 const sndBtn = $('#snd');
+const still = laut => { try{ laut ? sessionStorage.removeItem('tf_still') : sessionStorage.setItem('tf_still', '1') }catch(e){} };   // „ohne Ton“ gilt auch gleich danach im Spiel
 function paintSnd(){ sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.classList.toggle('off', !soundOn);
   const l = soundOn ? I.snd_off : I.snd_on; sndBtn.title = l; sndBtn.querySelector('.lbl').textContent = l; }
-sndBtn.addEventListener('click', () => { soundOn = !soundOn; try{ localStorage.setItem('tf_snd', soundOn ? '1' : '0') }catch(e){} if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); dispatchEvent(new Event('tf-ton')); });
+sndBtn.addEventListener('click', () => { soundOn = !soundOn; still(soundOn); try{ localStorage.setItem('tf_snd', soundOn ? '1' : '0') }catch(e){} if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); dispatchEvent(new Event('tf-ton')); });
 paintSnd();
 
 /* Handy: Fundstücke unten in einer Ablage statt über dem Bild, Einstiegstext macht Platz */
@@ -176,8 +182,8 @@ function discover(i){
   found.add(i); CLUES[i].el.style.zIndex = ++zTop; placeSpots(); CLUES[i].el.classList.add('found'); addTab(i); showDock(i); hunt(); paper(true);
   $('#cnt').textContent = I.count.replace('{n}', found.size);
   if (navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
-  if (found.size === 2){ $('#taskTxt').textContent = I.task2; if (window.tfAuftritt) tfAuftritt.laden(); }
-  if (found.size === CLUES.length) setTimeout(reveal, 1600);
+  if (found.size === 2 && CLUES.length > 2){ $('#taskTxt').textContent = I.task2; if (window.tfAuftritt) tfAuftritt.laden(); }
+  if (found.size === CLUES.length) setTimeout(reveal, 1500 + 55 * CLUES[i].s.length);   // den letzten Zettel noch zu Ende lesen lassen
 }
 
 /* Wer die Szene gesehen hat, wird beim nächsten Besuch gleich ins Spiel geführt (goldener Balken, lp/weiter.js) */
@@ -186,10 +192,15 @@ function reveal(){
   if (done) return; done = true; scene.classList.remove('hunting');
   scene.classList.add('done'); merkeTatort();
   // Fall 1: Der Wachtmeister geht, die Mutter bleibt (lp/auftritt.js). Danach erscheinen Frage und Knöpfe.
-  if (window.tfAuftritt){ tfAuftritt.los({ton: () => soundOn, fertig: () => $('#verdict').classList.remove('hide')}); return; }
+  if (window.tfAuftritt){ tfAuftritt.los({ton: () => soundOn, fertig: () => $('#verdict').classList.remove('hide'), weiter: angenommen() ? insSpiel : null, dunkel: angenommen()}); return; }
   setTimeout(() => $('#verdict').classList.remove('hide'), 900);
   if (soundOn) setTimeout(playMom, 1500);
 }
+/* Wer den Fall schon auf der Straße angenommen hat (lp/auftritt.js), wird hier nicht noch einmal gefragt: Der Raum öffnet sich von selbst,
+   und nach dem Flehen der Mutter liegt gleich die Akte da. Alle anderen (etwa von einer Suchmaschine) sehen „Akte öffnen“ und „Ermittlung starten“. */
+function angenommen(){ try{ return sessionStorage.getItem('tf_an') === ((document.querySelector('script[data-hier]') || {dataset:{}}).dataset.hier || 'fall1') }catch(e){ return false } }
+function insSpiel(){ const a = $('#verdict a[data-weiter]'); try{ sessionStorage.removeItem('tf_an') }catch(e){} gegangen = true; const u = new URL(a.href); u.searchParams.set('los', '1'); (window.tfGeh || (h => { location.href = h; }))(u.href); }
+let gegangen = false; addEventListener('pageshow', e => { if (e.persisted && gegangen) location.reload(); });
 /* Die Mutter spricht ihren Satz */
 const mom = $('#mom');
 function playMom(){ if (!mom) return; try{ mom.muted = false; mom.currentTime = 0; const p = mom.play(); if (p) p.catch(() => {}); }catch(e){} }
@@ -206,7 +217,8 @@ async function typeLines(){
     else for (let k=1; k<=t.length; k++){ const ch = t[k-1]; p.textContent = t.slice(0,k); key(ch); await sleep(ch==='.'||ch===','||ch==='…' ? 210 : 52 + Math.random()*38); }
     p.classList.remove('cur'); if (!reduce) bell(); await sleep(reduce ? 420 : 900);
   }
-  $('#big').classList.remove('hide'); await sleep(1400);
+  $('#big').classList.remove('hide'); if (angenommen()){ const l = document.createElement('link'); l.rel = 'prefetch'; l.href = $('#verdict a[data-weiter]').href; document.head.appendChild(l); } await sleep(1400);
+  if (angenommen()){ await sleep(reduce ? 1200 : 500); return reveal(); }   // Fall schon angenommen: hier nichts suchen, der Tatort kommt gleich im Spiel. Im Dunkeln kommt die Mutter.
   $('#task').classList.remove('hide');
   scene.classList.add('hunting');
   // Erst jetzt geht die Lampe an: in der Mitte des Bildes, damit man sieht, was gemeint ist
@@ -218,9 +230,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let started = false, ready = false, wantStart = false;
 const gate = $('#gate');
 window.tfScene = {begin: () => begin(soundOn)};
-addEventListener('tf-snd', e => { soundOn = !!e.detail; if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); dispatchEvent(new Event('tf-ton')); });
+addEventListener('tf-snd', e => { soundOn = !!e.detail; still(soundOn); if (!soundOn && ac) ac.suspend(); else audio(); paintSnd(); dispatchEvent(new Event('tf-ton')); });
 function begin(withSound){
-  if (started) return; started = true;
+  if (started) return; started = true; still(withSound);
   if (beamOn) ruhe = {x:tx, y:ty};
   if (!withSound){ soundOn = false; paintSnd(); } else { audio(); if (!window.tfAuftritt) unlockMom(); }
   if (window.tfAuftritt) tfAuftritt.bereit(withSound, () => soundOn);
@@ -230,6 +242,9 @@ function begin(withSound){
 if (gate){ $('#gateBtn').addEventListener('click', () => begin(soundOn));
 $('#gateQuiet').addEventListener('click', () => begin(false)); }
 addEventListener('keydown', e => { if (gate && !started && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); begin(soundOn); } });
+/* Wer auf der Startseite „Zum Fall“ angetippt hat, hat die Akte schon geöffnet (tf_auf aus lp/home.js): kein zweites „Akte öffnen“. Gefragt wird er erst nach der Szene. */
+try{ sessionStorage.removeItem('tf_auf') }catch(e){}
+if (gate && document.documentElement.classList.contains('an')) setTimeout(() => begin(soundOn), 0);   // „an“ setzt der Kopf der Fallseite aus tf_an oder tf_auf
 function init(){ lage(); placeSpots(); requestAnimationFrame(tick); ready = true; if (wantStart) typeLines(); }
 if (lit.complete) init(); else lit.addEventListener('load', init, {once:true});
 if (I.pos_hoch) lit.addEventListener('load', () => { lage(); placeSpots(); });

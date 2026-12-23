@@ -139,3 +139,6 @@ if (bg && !bg.closest('.hsticky') && !matchMedia('(prefers-reduced-motion: reduc
   const h = document.querySelector('.hwrap'); if (!h || !window.IntersectionObserver) return;
   new IntersectionObserver(es => document.body.classList.toggle('unten', !es[0].isIntersecting && es[0].boundingClientRect.bottom < innerHeight), {rootMargin: '-50% 0px 0px 0px'}).observe(h);
 })();
+
+/* „Zum Fall“ öffnet die Akte gleich: Die Fallseite beginnt von selbst, ohne noch einmal „Akte öffnen“ zu fragen (lp/site.js) */
+document.querySelectorAll('.akten a[data-fall]').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('[data-kauf]')) return; try { sessionStorage.setItem('tf_auf', a.dataset.fall); } catch (x) {} }));

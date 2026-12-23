@@ -33,6 +33,7 @@
   var hier = d.hier || 'fall1';
   if (d.hier) for (i = 0; i < da.length; i++) if (da[i].f === hier) w = da[i];
   var solved = !!w.S.solved;
+  if (!solved && !w.S.started && !w.nur && !/[?&]los=1/.test(w.u)) w.u += '&los=1';   // angenommen, aber noch nicht begonnen: ohne Umweg über das Titelbild
   function go(){
     var alt = document.querySelector('.weiterbar'); if (alt) alt.remove();
     var bar = document.createElement('a');

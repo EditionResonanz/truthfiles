@@ -206,8 +206,8 @@ def szene(l, n, R):
         b = {'HERO_PRELOAD': f'<link rel="preload" href="{R}lp/hero.webp" as="image" fetchpriority="high">', 'SCENE_CLS': '',
              'HERO_DARK': f'<img class="dark" src="{R}lp/hero.webp" alt="" aria-hidden="true">',
              'HERO_LIT': f'<img class="lit" id="lit" src="{R}lp/hero.webp" alt="{e(t["hero_alt"])}">',
-             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=3">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=4"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
-        return b, {}
+             'VERDICT_IMG': f'{R}lp/auguste.webp', 'AUFTRITT_CSS': f'\n<link rel="stylesheet" href="{R}lp/auftritt.css?v=3">', 'AUFTRITT_JS': f'<script src="{R}lp/auftritt.js?v=5"></script>\n', 'BG_WAHR': f'{R}lp/stadt.webp', 'BG_AKTE': f'{R}lp/friedhof.webp'}
+        return b, {'nur': 0}   # Derselbe Raum ist gleich der Tatort im Spiel: Hier findet die Lampe nur den Toten, keine Spuren (lp/site.js)
     f = F[n]; q, h = f'{R}{f["bild"]}.webp', f'{R}{f["bild"]}-hoch.webp'
     pic = lambda attr: f'<picture><source media="{HOCH}" srcset="{h}" width="1000" height="1333"><img {attr} src="{q}" width="2240" height="1260"'
     b = {'HERO_PRELOAD': f'<link rel="preload" href="{h}" as="image" fetchpriority="high" media="{HOCH}">\n<link rel="preload" href="{q}" as="image" fetchpriority="high" media="{QUER}">',
@@ -215,7 +215,7 @@ def szene(l, n, R):
          'HERO_DARK': pic('class="dark"') + ' alt="" aria-hidden="true"></picture>',
          'HERO_LIT': pic('class="lit" id="lit"') + f' alt="{e(t["hero_alt"])}"></picture>',
          'VERDICT_IMG': R + f['stimme_bild'], 'AUFTRITT_CSS': '', 'AUFTRITT_JS': '', 'BG_WAHR': R + f['bg_wahr'], 'BG_AKTE': R + f['bg_akte']}
-    return b, {k: f[k] for k in ('pos', 'pos_hoch', 'start')}
+    return b, {k: f[k] for k in ('pos', 'pos_hoch', 'start', 'nur') if k in f}   # nur: siehe lp/site.js, Fall 3 zeigt den Tisch aus Akt I, Fall 2 einen eigenen Ort
 
 COVER = {1: 'lp/covers/cover_silberberg', **{n: MORE[n][0] for n in MORE}}
 def case(l, n=1):
@@ -295,7 +295,7 @@ def app(l):
          'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
          'COUNT0': e(t['count'].replace('{n}', '0')),
          'AKTEN': akten(l, R),
-         'I18N': json.dumps({k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off', 'auftritt', 'fenster')}, ensure_ascii=False).replace('</', '<\\/')}
+         'I18N': json.dumps({**{k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off', 'auftritt', 'fenster')}, 'nur': 0}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 
 for l in LANGS:

@@ -217,7 +217,7 @@ footer nav{margin-top:14px}
 
 /* Eingang mit Ton */
 .gate{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 60% 55%,rgba(11,9,8,.35),rgba(11,9,8,.92) 70%);transition:opacity .7s}
-.gate.gone{opacity:0;pointer-events:none}
+.gate.gone{opacity:0;pointer-events:none}.an .gate{display:none}.eine .count,.eine .dtabs{display:none}
 .gatebtn{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:var(--txt);cursor:pointer;font:inherit;padding:18px 26px}
 .gatebtn .seal{width:74px;height:74px;border-radius:50%;border:1px solid rgba(201,162,92,.7);position:relative;box-shadow:0 0 0 0 rgba(201,162,92,.45);animation:sealpulse 2.4s ease-out infinite}
 .gatebtn .seal::after{content:"";position:absolute;left:29px;top:23px;border-left:20px solid var(--brass);border-top:14px solid transparent;border-bottom:14px solid transparent}

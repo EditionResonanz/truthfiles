@@ -110,7 +110,7 @@ function buehne(ort){
   B.lichtAus = () => { cancelAnimationFrame(raf); rad = 0; schein.style.opacity = 0; };
   // Nach dem letzten Wort atmet sie, blinzelt und wartet
   B.schleife = () => { if (film && !M.w) M.w = neuFilm(M, 'mutter_wartet', true); };
-  B.wartet = async () => { B.schleife(); rede.classList.remove('an'); weg.classList.remove('an'); if (M.w && !M.w.error){ try { M.w.currentTime = 0; await M.w.play(); M.w.classList.add('zeig'); await warte(60); if (M.v) M.v.classList.remove('zeig'); } catch (e) {} } };
+  B.wartet = async satz => { B.schleife(); if (!satz) rede.classList.remove('an'); weg.classList.remove('an'); if (M.w && !M.w.error){ try { M.w.currentTime = 0; await M.w.play(); M.w.classList.add('zeig'); await warte(60); if (M.v) M.v.classList.remove('zeig'); } catch (e) {} } };
   B.redetWieder = () => { ut.textContent = ''; if (M.w){ M.w.pause(); setTimeout(() => M.w.classList.remove('zeig'), 120); } };
   // Große Schrift auf kleinem Gerät: Die Überschrift darf ihr Gesicht nie verdecken. Dann rückt das Gemälde nach oben und wird etwas kleiner.
   const HAAR = .056, KINN = .55, NAH = still ? 1 : 1.07, ANKER = .34;            // Höhen im Gemälde; NAH und ANKER wie .naeher im CSS
@@ -203,8 +203,8 @@ noch.addEventListener('click', async e => {
   await B.sprich(M, T); if (l === lauf) danach();
 });
 mehr.addEventListener('click', () => zu(true));
-ja.addEventListener('click', () => { try { const w = JSON.parse(localStorage.getItem('tf_weg') || '{}') || {}; if (!w.fall1){ w.fall1 = 'an'; localStorage.setItem('tf_weg', JSON.stringify(w)); } } catch (e) {} });   // angenommen: lp/weiter.js führt beim nächsten Besuch gleich weiter
-ja.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || ja.getAttribute('href') !== '#scene') return; e.preventDefault(); zu(true); });
+ja.addEventListener('click', () => { try { const w = JSON.parse(localStorage.getItem('tf_weg') || '{}') || {}; if (!w.fall1){ w.fall1 = 'an'; localStorage.setItem('tf_weg', JSON.stringify(w)); } sessionStorage.setItem('tf_an', 'fall1'); } catch (e) {} });   // angenommen: lp/weiter.js führt beim nächsten Besuch gleich weiter
+ja.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || ja.getAttribute('href') !== '#scene') return; e.preventDefault(); zu(true); if (window.tfScene) tfScene.begin(); });
 seite.addEventListener('click', wecken);
 addEventListener('resize', () => { if (fertig && offen) B.platz(h2); });
 // Weiterwischen nach dem letzten Wort führt auf die Seite, vorher hält sie an
@@ -235,22 +235,32 @@ window.tfAppell = {auf, zu, offen: () => offen, fertig: () => fertig, _: {B, K, 
 (() => {
 const scene = document.getElementById('scene'); if (!scene) return;
 const B = buehne('tatort'), {box, M, rede, weg} = B; scene.appendChild(box);
-let lief = false, fertigRuf = () => {}, tonHier = () => true;
+let lief = false, fertigRuf = () => {}, tonHier = () => true, offen = false;
 const kopf = () => scene.classList.contains('gesagt') ? document.querySelector('#verdict h2') : null;
 function bereit(mitTon, abfrage){
-  tonHier = abfrage || (() => mitTon); ton = tonHier; B.bilder(); B.laden(M, 'mutter_');
+  offen = true; tonHier = abfrage || (() => mitTon); ton = tonHier; B.bilder(); B.laden(M, 'mutter_');
   if (mitTon){ wach(); klaengeLaden(); B.frei(); umgebung(.75, 3); }
 }
+// Beginnt die Szene von selbst (Fall schon angenommen), gibt manches Gerät den Ton erst mit der ersten Berührung hier frei
+['touchend', 'click'].forEach(t => scene.addEventListener(t, () => { if (!offen || !ton() || (ac && ac.state === 'running')) return; wach(); klaengeLaden(); M.frei = false; B.frei(); umgebung(bettZiel || .75, 2); }, {passive: true}));
 async function los(o){
   if (lief) return; lief = true; fertigRuf = o.fertig || fertigRuf; bereit(o.ton(), o.ton); bettAn();
   const b = box.getBoundingClientRect();
-  scene.classList.add('auf'); klang('lampe_aus', 1); box.classList.add('da', 'dunkel'); umgebung(.4, 1);
-  await warte(still ? 200 : 1300);
+  scene.classList.add('auf'); if (!o.dunkel) klang('lampe_aus', 1); else klang('x_schritte_innen', .4); box.classList.add('da', 'dunkel'); umgebung(.4, 1);   // dunkel: Der Raum war nie hell, jemand kommt herein und macht Licht
+  await warte(still ? 200 : o.dunkel ? 2200 : 1300);
   if (M.v) M.v.classList.add('zeig'); M.f.classList.add('an'); klang('lampe_an', 1); umgebung(.3, 1);
   box.classList.remove('dunkel'); box.classList.add('m'); B.licht(b.width / 2, b.height * .86);
   await warte(still ? 100 : 1300); if (!still) M.f.classList.add('naeher');
   setTimeout(() => { if (!scene.classList.contains('gesagt')) weg.classList.add('an'); }, 2500);
-  await B.sprich(M, A.mutter); danach();
+  const ganz = await B.sprich(M, A.mutter);
+  if (!o.weiter || !await gehtWeiter(ganz)) return danach();
+  // Angenommen ist der Fall schon: Ihr letzter Satz steht noch einen Atemzug lang da, dann geht das Licht aus, und die Akte liegt auf dem Tisch
+  klang('lampe_aus', 1); umgebung(0, .8); rede.classList.remove('an'); box.classList.add('dunkel'); await warte(still ? 80 : 650); o.weiter();
+}
+async function gehtWeiter(ganz){
+  const da = () => scene.getBoundingClientRect().bottom > innerHeight * .6; if (!da()) return false;
+  B.wartet(ganz); if (ganz) for (let ms = 0; ms < 1700; ms += 100){ await warte(100); if (document.hidden) ms -= 100; }
+  return da();                                                                   // wer inzwischen weiterliest, wird nicht weggeholt
 }
 function danach(){
   scene.classList.add('gesagt'); B.wartet(); umgebung(.6, 2);

@@ -23,6 +23,7 @@ if (!neu){
 }
 const w = da.find(x => x.f === zuletzt) || da.find(x => !x.S.solved) || da[0];
 if (w){
+  if (!w.S.solved && !w.S.started) w.u += '&los=1';   // angenommen, aber noch nicht begonnen: ohne Umweg über das Titelbild
   const R = ['', 'I', 'II', 'III'], bar = document.createElement('a'), b = document.createElement('b'), sp = document.createElement('span'), p = document.createElement('i');
   bar.className = 'weiterbar'; bar.href = w.u;
   b.textContent = w.S.solved ? w.t : d.cont; sp.textContent = w.S.solved ? d.arch : w.t + ' · ' + d.akt + ' ' + (R[w.S.act] || 'I');
@@ -33,7 +34,7 @@ if (w){
 }
 // Store-App merken (die Hülle startet mit ?quelle=twa), damit dort nie die Browser-Kasse erscheint.
 try { if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')) { sessionStorage.setItem('tf_twa', '1'); localStorage.setItem('tf_twa', '1'); } } catch (e) {}
-document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = d.play; });
+document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = d.play + '&los=1'; });
 
 // ---------- Welche Akte? Der Fall aus dem eigenen Land steht groß oben ----------
 // Erkennung ohne Standortabfrage: Zeitzone des Geräts, dann Region der Sprache, sonst die Sprache.
