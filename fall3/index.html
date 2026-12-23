@@ -4221,7 +4221,7 @@ window.tfBuchCtx=()=>({fall:3,lang:LANG,w:S.pg==='w',name:S.pn||'',snd});
    Kein Name, keine Kennung, nichts wird dafür im Gerät gespeichert: Verglichen wird mit dem Stand beim Öffnen der Seite.
    Dazu das Angebot: Wer vier Minuten nicht vorankommt oder dreimal danebenliegt, wird einmal auf den Gratis-Tipp hingewiesen. */
 const TFF='Fall 3';
-function tfStand(){const n=x=>(x||[]).length;try{return [
+function tfZStand(){const n=x=>(x||[]).length;try{return [
   Object.values(S.asked||{}).some(n)&&'01 Erste Frage gestellt',
   (n(S.ex)||n(S.spots))&&'02 Erste Spur untersucht',
   (n(S.ded)||S.bad)&&'03 Erste Verknüpfung versucht',
@@ -4234,8 +4234,8 @@ function tfStand(){const n=x=>(x||[]).length;try{return [
   GAPS.every(k=>ans[k])&&'10 Anklageschrift ausgefüllt',
   SH&&'11 Gegenüberstellung begonnen',
   S.solved&&'12 Fall abgeschlossen'].filter(Boolean)}catch(e){return []}}
-let tfDa=new Set(tfStand()),tfPs=new Set(),tfSt={s:'',t:0,b:0,r:0};
-function tfWeg(){const st=tfStand();if(!st.length){tfDa=new Set();return}st.forEach(x=>{if(!tfDa.has(x)){tfDa.add(x);tfz(TFF+' Weg',x)}})}
+let tfDa=new Set(tfZStand()),tfPs=new Set(),tfSt={s:'',t:0,b:0,r:0};
+function tfWeg(){const st=tfZStand();if(!st.length){tfDa=new Set();return}st.forEach(x=>{if(!tfDa.has(x)){tfDa.add(x);tfz(TFF+' Weg',x)}})}
 const tfWo=()=>{try{const t=hintTarget();return 'Akt '+S.act+' · '+(t?t.key:'nichts offen')}catch(e){return 'Akt '+S.act}};
 const tfOffen=()=>S.started&&!S.solved&&$('#case').classList.contains('on');
 /* Liegt etwas über dem Tippknopf (Raum, Film, Kapitelkarte, Verhör, Blatt), ruht die Zeit. */
