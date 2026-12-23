@@ -119,10 +119,12 @@ body.home{background:var(--ink)}
   .htitle h1{animation:tin 1.2s 1.4s both}
   .htitle h1 em{display:inline-block;animation:tin2 1.2s 2.1s both}
   .htitle .acts{animation:tin 1s 2.6s both}
-  .hint{animation:tin 1s 3.2s both}
+  .hint{animation:tinmitte 1s 3.2s both}
   .top{animation:fadein 1s 2.4s both}
 }
 @keyframes tin{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* der Hinweis steht in der Mitte, die Verschiebung muss die Bewegung überdauern */
+@keyframes tinmitte{from{opacity:0;transform:translate(-50%,24px);filter:blur(8px)}to{opacity:1;transform:translateX(-50%);filter:none}}
 @keyframes tin2{from{opacity:0;transform:translateX(-30px) skewX(-8deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 /* Krähe über dem Mond */
