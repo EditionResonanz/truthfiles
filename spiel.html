@@ -749,7 +749,7 @@ html.big .pickgrid{--pc:2}
 .pwm{display:grid;gap:10px;margin-top:14px}
 @media(min-width:351px) and (max-width:600px){.tabs button{padding:10px 4px 11px;font-size:14px}}
 @media(min-width:700px){.pwpg{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1000px){.pwpg{grid-template-columns:repeat(5,minmax(0,1fr))}#p-pin.on{max-width:1200px;margin:0 auto}.pwm{grid-template-columns:repeat(3,auto);justify-content:start}}
+@media(min-width:1000px){.pwpg{grid-template-columns:repeat(5,minmax(0,1fr))}#p-pin.on{max-width:none;margin:0}.pwm{grid-template-columns:repeat(3,auto);justify-content:start}}
 
 /* Fassung 8.17: Karten ohne Bild als Aktenblatt, kräftigere Schrift */
 .evc .t{color:#1d130b}
@@ -2263,7 +2263,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.61';
+const TFVER='8.62';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
