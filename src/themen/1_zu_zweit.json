@@ -1,0 +1,86 @@
+{
+"id": "zuzweit", "bild": "fall3/img/verhoer", "bild_x": "50%",
+"de": {
+ "slug": "krimispiel-zu-zweit", "fuss": "Krimispiel zu zweit",
+ "title": "Krimispiel zu zweit: Löst einen wahren Fall | Truth Files",
+ "description": "Krimispiel für zwei im Browser: Ihr verhört Zeugen, prüft Alibis und klagt an. Drei wahre historische Fälle, voll vertont, der erste Akt ist gratis.",
+ "h1": "Krimispiel zu zweit",
+ "lead": "Zwei Stühle, eine Akte und jemand, der lügt. Truth Files ist ein Krimispiel für Paare und Freunde, das ihr sofort im Browser beginnt. Ein Fall füllt einen Abend, der erste Akt kostet nichts.",
+ "btn": "Gratis zu zweit anfangen",
+ "probe": {"h": "Glaubt ihr dieser Frau?", "p": "Hört euch an, was Auguste Wendler sagt. Dann tippt jeder für sich, ohne es dem anderen zu verraten.", "p1": "Erste Person", "p2": "Zweite Person", "ja": "Ich glaube ihr", "nein": "Ich habe Zweifel", "fertig": "Entschieden", "ee": "Ihr glaubt ihr beide. Dann fehlt nur noch der Beweis.", "zz": "Ihr zweifelt beide. Dann findet heraus, was sie weglässt.", "ez": "Ihr seid euch nicht einig. So fangen die besten Abende an.", "play": "Anhören", "pause": "Anhalten", "neu": "Noch einmal", "spiel": "Den Fall aufnehmen"},
+ "wege_h": "Zwei Arten, zusammen zu ermitteln",
+ "wege": [
+  {"h": "Ein Bildschirm", "p": "Ihr sitzt nebeneinander vor Laptop oder Tablet. Einer führt das Gespräch mit den Zeugen, der andere achtet auf Widersprüche. Was ihr fragt, welches Beweisstück ihr auf den Tisch legt und wem ihr misstraut, entscheidet ihr gemeinsam.", "gut": "Passt, wenn ihr es ruhig mögt und zusammen auf dem Sofa sitzt."},
+  {"h": "Zwei Geräte", "p": "Im Gruppenmodus nimmt jeder sein eigenes Handy. Die sechs Rollen des Falls verteilen sich auf euch beide, und jeder hat Akten, die der andere nicht kennt. Weiter kommt ihr nur, wenn ihr euch erzählt, was ihr gefunden habt.", "gut": "Passt auch, wenn ihr an zwei Orten seid und telefoniert."}],
+ "abend_h": "So läuft der Abend",
+ "abend": [
+  {"h": "Fall aussuchen", "p": "Sachsen 1907, London 1910 oder Chicago 1924. Es gibt nichts aufzubauen und keine Anleitung zu lesen."},
+  {"h": "Akt I spielen", "p": "Ihr seht euch am Tatort um und sprecht mit den ersten Zeugen. Jede Figur hat eine Stimme. Bis hierher ist alles gratis."},
+  {"h": "Streiten, wer lügt", "p": "In jedem Fall stecken mindestens 15 Lügen. Beweisstücke und Aussagen verknüpft ihr an der Pinnwand. Die Uhr des Falls läuft nur weiter, wenn ihr etwas tut, für Gespräche ist also immer Zeit."},
+  {"h": "Anklage erheben", "p": "Am Ende legt ihr euch auf Täter, Motiv und Beweise fest. Danach erfahrt ihr, was damals wirklich geschah."}],
+ "fakten_h": "Das Wichtigste für zwei",
+ "fakten": [["Dauer", "1,5 bis 2,5 Stunden je Fall, Pause jederzeit"], ["Preis", "Akt I gratis, dann einmalig 2,99 € für Fall 1 oder 4,99 € für Fall 2 und 3, alle drei 9,99 €"], ["Geräte", "Handy, Tablet oder Laptop, ein Kauf reicht für euch beide"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch"], ["Anmeldung", "keine, auch keine Werbung und kein Abo"]],
+ "faq_h": "Fragen zum Spielen zu zweit",
+ "faq": [
+  {"q": "Müssen wir beide etwas kaufen?", "a": "Nein. Akt I ist für alle gratis. Wollt ihr weiterspielen, genügt eine Freischaltung für den Fall, auch wenn ihr mit zwei Geräten im Gruppenmodus spielt."},
+  {"q": "Können wir auch spielen, wenn wir nicht am selben Ort sind?", "a": "Ja. Ihr öffnet die Gruppenermittlung, einer erstellt den Tisch, der andere tritt mit dem Code bei. Dazu telefoniert ihr oder macht einen Videoanruf."},
+  {"q": "Ist das Spiel schwer?", "a": "Es verlangt Aufmerksamkeit, aber keine Vorkenntnisse. Steckt ihr fest, gibt es Hinweise in drei Stufen, vom kleinen Schubs bis zur klaren Ansage."},
+  {"q": "Spielen wir gegeneinander?", "a": "Nein, ihr ermittelt zusammen. Im Gruppenmodus füllt jeder die Anklage zuerst für sich aus, danach entscheidet ihr gemeinsam."}],
+ "schluss_h": "Der Tisch ist frei."
+},
+"en": {
+ "slug": "murder-mystery-game-for-two", "fuss": "Mystery game for two",
+ "title": "Murder Mystery Game for 2 Players, Online | Truth Files",
+ "description": "A murder mystery game for couples and friends, right in your browser. Question witnesses, catch the lies, make the charge. Real cases, Act I free.",
+ "h1": "A murder mystery game for two",
+ "lead": "Two chairs, one case file and someone who is lying. Truth Files is a murder mystery game for couples and friends that starts straight in your browser. One case fills an evening, and the first act costs nothing.",
+ "btn": "Start free as a pair",
+ "probe": {"h": "Do you believe this woman?", "p": "Listen to what Auguste Wendler has to say. Then each of you taps an answer without telling the other.", "p1": "First player", "p2": "Second player", "ja": "I believe her", "nein": "I have doubts", "fertig": "Decided", "ee": "You both believe her. Now all you need is proof.", "zz": "You both have doubts. Then find out what she is leaving out.", "ez": "You disagree. The best evenings start that way.", "play": "Listen", "pause": "Pause", "neu": "Try again", "spiel": "Take the case"},
+ "wege_h": "Two ways to investigate together",
+ "wege": [
+  {"h": "One screen", "p": "You sit side by side at a laptop or tablet. One of you talks to the witnesses while the other listens for contradictions. You decide together what to ask, which piece of evidence to put on the table and whom to distrust.", "gut": "Good for a quiet evening on the sofa."},
+  {"h": "Two devices", "p": "In group mode you each use your own phone. The six roles of the case are split between you, and each of you holds files the other has never seen. You only get further by telling each other what you found.", "gut": "Also works when you are in two different places and on a call."}],
+ "abend_h": "How the evening goes",
+ "abend": [
+  {"h": "Pick a case", "p": "Saxony 1907, London 1910 or Chicago 1924. There is nothing to set up and no rulebook to read."},
+  {"h": "Play Act I", "p": "You look around the scene and talk to the first witnesses. Every character has a voice. Everything up to this point is free."},
+  {"h": "Argue about who is lying", "p": "Every case hides at least 15 lies. You connect evidence and statements on the pinboard. The clock in the case only moves when you act, so there is always time to talk."},
+  {"h": "Make the charge", "p": "At the end you commit to a culprit, a motive and the evidence. Then you learn what really happened back then."}],
+ "fakten_h": "The essentials for two",
+ "fakten": [["Length", "1.5 to 2.5 hours per case, pause whenever you like"], ["Price", "Act I free, then a one-off €2.99 for case 1 or €4.99 for case 2 or 3, all three €9.99"], ["Devices", "phone, tablet or laptop, one purchase covers you both"], ["Age", "16+"], ["Languages", "English, German and French"], ["Sign-up", "none, and no ads or subscription either"]],
+ "faq_h": "Questions about playing as a pair",
+ "faq": [
+  {"q": "Do we both have to pay?", "a": "No. Act I is free for everyone. If you want to continue, one unlock per case is enough, even when you play on two devices in group mode."},
+  {"q": "Can we play long distance?", "a": "Yes. Open the group investigation, one of you creates the table and the other joins with the code. Then you talk by phone or video call while you play."},
+  {"q": "Is it difficult?", "a": "It rewards attention, but you need no experience. If you get stuck, there are hints in three stages, from a small nudge to a clear answer."},
+  {"q": "Do we play against each other?", "a": "No, you investigate together. In group mode each of you fills in the charge alone first, then you decide together."}],
+ "schluss_h": "The table is free."
+},
+"fr": {
+ "slug": "jeu-enquete-a-deux", "fuss": "Jeu d’enquête à deux",
+ "title": "Jeu d’enquête à deux, en ligne et en couple | Truth Files",
+ "description": "Un jeu d’enquête policière à deux, dans le navigateur : interrogez les témoins, démasquez les mensonges, accusez. Affaires vraies, acte I gratuit.",
+ "h1": "Jeu d’enquête à deux",
+ "lead": "Deux chaises, un dossier et quelqu’un qui ment. Truth Files est un jeu d’enquête policière pour les couples et les amis, qui commence directement dans le navigateur. Une affaire occupe une soirée, et le premier acte ne coûte rien.",
+ "btn": "Commencer gratuitement à deux",
+ "probe": {"h": "Croyez-vous cette femme ?", "p": "Écoutez ce que dit Auguste Wendler. Ensuite, chacun répond de son côté, sans rien révéler à l’autre.", "p1": "Première personne", "p2": "Deuxième personne", "ja": "Je la crois", "nein": "J’ai des doutes", "fertig": "C’est décidé", "ee": "Vous la croyez tous les deux. Il ne manque plus que la preuve.", "zz": "Vous doutez tous les deux. Trouvez donc ce qu’elle passe sous silence.", "ez": "Vous n’êtes pas d’accord. C’est ainsi que commencent les meilleures soirées.", "play": "Écouter", "pause": "Pause", "neu": "Recommencer", "spiel": "Prendre l’affaire"},
+ "wege_h": "Deux façons d’enquêter ensemble",
+ "wege": [
+  {"h": "Un seul écran", "p": "Vous êtes assis côte à côte devant un ordinateur ou une tablette. L’un parle aux témoins, l’autre guette les contradictions. Les questions à poser, la pièce à mettre sur la table, la personne dont il faut se méfier : vous décidez ensemble.", "gut": "Idéal pour une soirée tranquille sur le canapé."},
+  {"h": "Deux appareils", "p": "En mode groupe, chacun prend son téléphone. Les six rôles de l’affaire se répartissent entre vous deux, et chacun possède des pièces que l’autre n’a jamais vues. Pour avancer, il faut se raconter ce qu’on a trouvé.", "gut": "Fonctionne aussi à distance, au téléphone ou en visio."}],
+ "abend_h": "Comment se passe la soirée",
+ "abend": [
+  {"h": "Choisir une affaire", "p": "La Saxe en 1907, Londres en 1910 ou Chicago en 1924. Rien à installer sur la table, aucune règle à lire."},
+  {"h": "Jouer l’acte I", "p": "Vous examinez les lieux et vous parlez aux premiers témoins. Chaque personnage a sa voix. Jusqu’ici, tout est gratuit."},
+  {"h": "Débattre : qui ment ?", "p": "Chaque affaire cache au moins 15 mensonges. Vous reliez les pièces et les déclarations sur le tableau. L’horloge de l’affaire n’avance que lorsque vous agissez : vous avez toujours le temps de discuter."},
+  {"h": "Porter l’accusation", "p": "À la fin, vous désignez un coupable, un mobile et des preuves. Vous apprenez ensuite ce qui s’est vraiment passé à l’époque."}],
+ "fakten_h": "L’essentiel à deux",
+ "fakten": [["Durée", "1 h 30 à 2 h 30 par affaire, pause à tout moment"], ["Prix", "acte I gratuit, puis 2,99 € une seule fois pour l’affaire 1 ou 4,99 € pour la 2 ou la 3, les trois pour 9,99 €"], ["Appareils", "téléphone, tablette ou ordinateur, un seul achat pour vous deux"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand et anglais"], ["Inscription", "aucune, sans publicité ni abonnement"]],
+ "faq_h": "Vos questions sur le jeu à deux",
+ "faq": [
+  {"q": "Faut-il payer chacun de son côté ?", "a": "Non. L’acte I est gratuit pour tout le monde. Pour continuer, un seul déblocage par affaire suffit, même si vous jouez sur deux appareils en mode groupe."},
+  {"q": "Peut-on jouer à distance ?", "a": "Oui. Ouvrez l’enquête en groupe : l’un crée la table, l’autre la rejoint avec le code. Vous vous parlez au téléphone ou en visio pendant la partie."},
+  {"q": "Est-ce difficile ?", "a": "Il faut être attentif, mais aucune expérience n’est nécessaire. Si vous êtes bloqués, il y a des indices en trois étapes, du petit coup de pouce à la réponse claire."},
+  {"q": "Joue-t-on l’un contre l’autre ?", "a": "Non, vous enquêtez ensemble. En mode groupe, chacun remplit d’abord l’accusation de son côté, puis vous décidez à deux."}],
+ "schluss_h": "La table est libre."
+}}

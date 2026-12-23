@@ -12,6 +12,8 @@ src/faelle/fallN.json (Bilder, Spuren, Texte je Sprache); sie überschreibt die
 Texte von Fall 1, die Vorlage src/case.html bleibt dieselbe.
 """
 import glob, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import themen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = lambda *p: os.path.join(ROOT, 'src', *p)
@@ -93,7 +95,7 @@ def website(): return {'@type': 'WebSite', '@id': f'{BASE}/#website', 'url': f'{
 def game(l):
     """Das Spiel als Ganzes, für die Startseite."""
     t = T[l]
-    return {**SPIELTYP, '@id': f'{BASE}/#game', 'name': 'Truth Files', 'url': home_url(l), 'description': t['description'],
+    return {**SPIELTYP, '@id': f'{BASE}/#game', 'name': 'Truth Files', 'alternateName': f'Truth Files – {t["genre"][0]}', 'url': home_url(l), 'description': t['description'],
             'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12},
             'publisher': {'@id': f'{BASE}/#org'},
             'hasPart': [{'@type': 'VideoGame', '@id': case_url(l, n) + '#case', 'name': txt(l, n)['case_h'], 'url': case_url(l, n)} for n in FAELLE],
@@ -167,7 +169,7 @@ def verkauf(l):
     t = T[l]
     return f' · <a href="{e(t["sales_url"])}">{e(t["sales"])}</a>' if t.get('sales_url') else ''
 
-def common(l, url_of, rel):
+def common(l, url_of, rel, themen_vor='../'):
     t = T[l]
     return {
         'url': url_of(l),
@@ -175,13 +177,13 @@ def common(l, url_of, rel):
         'LANGS': langs_nav(l, 'langs', rel), 'LANGS_FOOT': langs_nav(l, 'langs foot', rel),
         'OGALT': '\n'.join(f'<meta property="og:locale:alternate" content="{T[x]["og_locale"]}">' for x in LANGS if x != l),
         'LANGNOTE': f'<p class="langnote">{e(t["case_lang_note"])}</p>' if t['case_lang_note'] else '',
-        'FUSS_LINKS': fuss(l), 'VERKAUF': verkauf(l),
+        'FUSS_LINKS': THEMEN.fuss(l, themen_vor) + '\n  ' + fuss(l), 'VERKAUF': verkauf(l),
         'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
     }
 
 def home(l):
     t = T[l]; R = '../'
-    b = common(l, home_url, lambda x: f'../{x}/')
+    b = common(l, home_url, lambda x: f'../{x}/', '')
     b.update({
         'R': R, 'case_url': f'{t["case_slug"]}/',
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
@@ -196,6 +198,7 @@ def home(l):
         'GROUP_URL': GROUP_URL,
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
         'PRINT_URL': GROUP_URL + '?lang=' + l,
+        'GRP_THEMEN': THEMEN.links(l, '', nur=('zuzweit', 'gruppe', 'druck')),
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': json.dumps({k: t[k] for k in ('fenster', 'auftritt')}, ensure_ascii=False).replace('</', '<\\/'),
@@ -304,6 +307,10 @@ def app(l):
          'I18N': json.dumps({**{k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off', 'auftritt', 'fenster')}, 'nur': 0}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 
+# Themenseiten für Besucher aus Suchmaschinen (tools/themen.py, Texte in src/themen/)
+THEMEN = themen.Themen(globals())
+THEMEN.bauen()
+
 for l in LANGS:
     d = os.path.join(ROOT, l)
     os.makedirs(os.path.join(d, 'app'), exist_ok=True)
@@ -376,12 +383,12 @@ open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 
 # Sitemap: Startseiten und Fallseiten mit Sprachpaaren und Hauptbild. Die Spiele selbst (spiel.html, fall2/, fall3/) stehen auf noindex.
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
-for f, bilder in [(home_url, ['lp/og.jpg'])] + [((lambda l, n=n: case_url(l, n)), [OG[n]] + ([F[n]['bild'] + '.webp'] if n > 1 else [])) for n in FAELLE]:
+for f, bilder in [(home_url, ['lp/og.jpg'])] + [((lambda l, n=n: case_url(l, n)), [OG[n]] + ([F[n]['bild'] + '.webp'] if n > 1 else [])) for n in FAELLE] + THEMEN.sitemap():
     for l in LANGS:
         sm.append(f'<url><loc>{f(l)}</loc><lastmod>{site["lastmod"]}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS)
                   + f'<xhtml:link rel="alternate" hreflang="x-default" href="{f(site["default"])}"/>' + ''.join(f'<image:image><image:loc>{BASE}/{i}</image:loc></image:image>' for i in bilder) + '</url>')
 sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(THEMEN.llms())
 import seiten; seiten.build(ROOT, LANGS)
 print('gebaut:', ', '.join(LANGS))

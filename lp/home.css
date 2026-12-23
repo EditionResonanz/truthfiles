@@ -426,3 +426,5 @@ body.hasweiter .faufgabe{margin-top:36px}
   .atext{position:relative}.atext .grp:not(.an){position:absolute;left:0;right:0;top:0}
 }
 @media (max-width:700px){.unten .wsnd{left:auto!important;right:10px}}
+/* Wege zu den Themenseiten unter dem Gruppenteil */
+.grpmehr{display:flex;flex-wrap:wrap;gap:6px 24px}

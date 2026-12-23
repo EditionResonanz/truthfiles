@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="{{url}}">
+{{HREFLANG}}
+<meta property="og:title" content="{{H1}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="{{OGIMG}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:locale" content="{{og_locale}}">
+{{OGALT}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{R}}{{BILD}}.webp" as="image" fetchpriority="high">
+<link rel="preload" href="{{R}}lp/fonts/PlayfairDisplay-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{R}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{R}}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
+<link rel="stylesheet" href="{{R}}lp/fonts.css">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=25">
+<link rel="stylesheet" href="{{R}}lp/home.css?v=25">
+<link rel="stylesheet" href="{{R}}lp/thema.css?v=1">
+<noscript><style>.rv{opacity:1;transform:none}.nurjs{display:none!important}.spuren li{filter:none}.atext .grp{position:static!important;grid-area:auto!important;opacity:1!important;visibility:visible!important;margin-bottom:22px}</style></noscript>
+</head>
+<body class="thema t-{{ID}}">
+<header class="top">
+  <a class="brand" href="../" title="{{all_cases}}"><span>Truth</span> <b>Files</b></a>
+  {{LANGS}}
+</header>
+<main>
+<section class="tkopf">
+  <img src="{{R}}{{BILD}}.webp" alt="" width="1280" height="720">
+  <div class="inner">
+    <h1>{{H1}}</h1>
+    <p class="lead">{{LEAD}}</p>
+    <p class="tknopf">{{KNOPF}}</p>
+  </div>
+</section>
+{{INHALT}}
+<section class="band faq" id="fragen">
+  <div class="inner zwei">
+    <div>
+      <h2 class="rv">{{FAKTEN_H}}</h2>
+      <dl class="tfakten rv">{{FAKTEN}}</dl>
+    </div>
+    <div>
+      <h2 class="rv">{{FAQ_H}}</h2>
+      <div class="qa">
+      {{TFAQ}}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band tschluss">
+  <div class="inner">
+    <h2 class="rv">{{SCHLUSS_H}}</h2>
+    <p class="tknopf rv">{{KNOPF}} <a class="btn ghost gplay" href="{{PLAY_URL}}" rel="noopener">{{gplay}}</a></p>
+    <nav class="tmehr rv" aria-label="{{THEMEN_H}}"><p>{{THEMEN_H}}</p>{{THEMEN}}</nav>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>{{tagline}}</p>
+  <p class="dim">{{foot_note}}</p>
+  <p><a class="back" href="../">{{all_cases}}</a></p>
+  {{FUSS_LINKS}}
+  <nav><a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a>{{VERKAUF}} · <a href="{{withdraw_url}}">{{withdraw}}</a></nav>
+  {{LANGS_FOOT}}
+</footer>
+<script type="application/ld+json">{{JSONLD}}</script>
+<script src="{{R}}lp/lang.js"></script>
+<script src="{{R}}lp/pwa.js?v=7" defer></script>
+<script src="{{R}}lp/home.js?v=5"></script>
+<script src="{{R}}lp/thema.js?v=1"></script>
+<script src="{{R}}lp/zaehl.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# Truth Files
+
+> Solve real historical crimes in a murder mystery game: solo, for two or as a group, fully voiced, on phone, tablet and laptop. Act I of every case is free.
+
+Truth Files is an online murder mystery and detective game for adults (16+), based on solved historical crimes. It runs in the browser on phone, tablet and computer and as an Android app. No account, no ads, no subscription.
+
+## Facts
+
+- Players: solo, two people, or a group of 2 to 6 devices (up to 12 people); remote play works with a join code
+- Playing time: 1.5 to 2.5 hours per case
+- Price: Act I of every case is free. One-off unlock: case 1 EUR 2.99, cases 2 and 3 EUR 4.99 each, all three EUR 9.99. One unlock covers a whole group.
+- Languages: English, German, French; all characters are voiced (AI voices) and every line can be read
+- Printable case files (PDF, standard and ink-saving) are included with an unlocked case
+- Names and some side settings are changed; the historical background is revealed after the player makes a charge
+- Android app: https://play.google.com/store/apps/details?id=app.truthfiles
+- Contact: post@truthfiles.app
+
+## English
+
+- [Murder Mystery Game Online – Solve Real True Crime Cases | Truth Files](https://truthfiles.app/en/)
+- [The Bridegroom of Silberberg](https://truthfiles.app/en/the-bridegroom-of-silberberg/): Saxony, 1907: on his wedding morning, the bridegroom is found dead in his armchair. A murder mystery game for one or a group, fully voiced. Act I is free.
+- [The Singer of Islington](https://truthfiles.app/en/the-singer-of-islington/): London, 1910: a music-hall singer has been missing for five months. A true case as a murder mystery game, solo or as a group, fully voiced. Act I is free.
+- [The Kenwood Ransom](https://truthfiles.app/en/the-kenwood-ransom/): Chicago, 1924: a fourteen-year-old is missing and a letter demands $10,000. A true crime game for one or a group, fully voiced. Act I is free.
+- [A murder mystery game for two](https://truthfiles.app/en/murder-mystery-game-for-two/): A murder mystery game for couples and friends, right in your browser. Question witnesses, catch the lies, make the charge. Real cases, Act I free.
+- [An online murder mystery party](https://truthfiles.app/en/online-murder-mystery-party/): Virtual murder mystery game for friends: every phone holds a different part of the file. Join with a code, no account, no host. Act I is free.
+- [A printable murder mystery game](https://truthfiles.app/en/printable-murder-mystery-game/): Print the case files as a PDF, deal the folders and investigate with the app. 36 to 45 pages per case, with an ink-saving edition. Act I is free.
+- [True crime cases you can solve yourself](https://truthfiles.app/en/true-crime-cases-to-solve/): Three historical true crime cases to solve yourself: Saxony 1907, London 1910, Chicago 1924. A true crime game in your browser, first act free.
+- [An interactive audio murder mystery](https://truthfiles.app/en/interactive-murder-mystery-audio/): An audio murder mystery where you ask the questions. Interview witnesses, compare voices, catch the lies. Listen to samples here, Act I is free.
+
+## Deutsch
+
+- [Krimi-Spiel nach wahren Fällen – True Crime online lösen | Truth Files](https://truthfiles.app/de/)
+- [Der Bräutigam von Silberberg](https://truthfiles.app/de/der-braeutigam-von-silberberg/): Sachsen 1907: Am Hochzeitsmorgen sitzt der Bräutigam tot im Sessel. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis im Browser.
+- [Die Sängerin von Islington](https://truthfiles.app/de/die-saengerin-von-islington/): London 1910: Eine Varietésängerin ist seit fünf Monaten verschwunden. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis.
+- [Das Lösegeld von Kenwood](https://truthfiles.app/de/das-loesegeld-von-kenwood/): Chicago 1924: Ein Vierzehnjähriger fehlt, ein Brief fordert 10.000 Dollar. True-Crime-Spiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis.
+- [Krimispiel zu zweit](https://truthfiles.app/de/krimispiel-zu-zweit/): Krimispiel für zwei im Browser: Ihr verhört Zeugen, prüft Alibis und klagt an. Drei wahre historische Fälle, voll vertont, der erste Akt ist gratis.
+- [Krimi-Spieleabend mit Freunden](https://truthfiles.app/de/krimi-spieleabend-mit-freunden/): Online-Krimispiel für 2 bis 12 Freunde: Jedes Handy hält einen anderen Teil der Akte. Beitritt per Code, ohne Konto. Der erste Akt ist gratis.
+- [Krimispiel zum Ausdrucken](https://truthfiles.app/de/krimispiel-zum-ausdrucken/): Krimispiel für Erwachsene zu Hause: Akten als PDF ausdrucken, Mappen verteilen, mit der App ermitteln. 36 bis 45 Seiten je Fall, auch tintensparend.
+- [Wahre Kriminalfälle zum Selbstlösen](https://truthfiles.app/de/wahre-kriminalfaelle-zum-selbstloesen/): Drei wahre historische Kriminalfälle zum Selbstlösen: Sachsen 1907, London 1910, Chicago 1924. True-Crime-Spiel im Browser, erster Akt gratis.
+- [Krimi-Hörspiel zum Mitraten](https://truthfiles.app/de/krimi-hoerspiel-zum-mitraten/): Krimi zum Mitraten, bei dem du ermittelst: Zeugen befragen, Stimmen vergleichen, Lügen erkennen. Hörproben hier, der erste Akt ist gratis.
+
+## Français
+
+- [Jeu d’enquête policière en ligne – Affaires vraies | Truth Files](https://truthfiles.app/fr/)
+- [Le Fiancé de Silberberg](https://truthfiles.app/fr/le-fiance-de-silberberg/): Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.
+- [La Chanteuse d’Islington](https://truthfiles.app/fr/la-chanteuse-d-islington/): Londres, 1910 : une chanteuse de music-hall a disparu depuis cinq mois. Jeu d’enquête policière d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.
+- [La Rançon de Kenwood](https://truthfiles.app/fr/la-rancon-de-kenwood/): Chicago, 1924 : un garçon de 14 ans a disparu, une lettre réclame 10 000 dollars. Jeu d’enquête true crime d’après une histoire vraie. Acte I gratuit.
+- [Jeu d’enquête à deux](https://truthfiles.app/fr/jeu-enquete-a-deux/): Un jeu d’enquête policière à deux, dans le navigateur : interrogez les témoins, démasquez les mensonges, accusez. Affaires vraies, acte I gratuit.
+- [Une soirée enquête entre amis](https://truthfiles.app/fr/jeu-enquete-entre-amis/): Soirée enquête en ligne entre amis : chaque téléphone détient une partie du dossier. On rejoint avec un code, sans compte. Acte I gratuit.
+- [Jeu d’enquête à imprimer](https://truthfiles.app/fr/jeu-enquete-a-imprimer/): Imprimez les dossiers en PDF, distribuez les rôles et enquêtez avec l’application. 36 à 45 pages par affaire, version économe en encre.
+- [Des affaires criminelles vraies à résoudre](https://truthfiles.app/fr/affaires-criminelles-a-resoudre/): Trois affaires criminelles vraies à résoudre : Saxe 1907, Londres 1910, Chicago 1924. Jeu true crime dans le navigateur, premier acte gratuit.
+- [Une enquête audio interactive](https://truthfiles.app/fr/enquete-audio-interactive/): Une fiction audio policière où c’est toi qui enquêtes : interroge les témoins, compare les voix, repère les mensonges. Extraits ici, acte I gratuit.
