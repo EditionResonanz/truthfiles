@@ -136,7 +136,7 @@
   "soon": "More files in preparation",
   "locked": "Sealed",
   "tagline": "True cases. Your investigation.",
-  "foot_note": "All voices are AI voices. All pictures are painted and do not show the real people.",
+  "foot_note": "All voices are AI voices. The painted pictures were created with the help of AI and do not show the real people.",
   "imprint": "Legal notice",
   "privacy": "Privacy",
   "imprint_url": "https://truthfiles.app/en/legal-notice/",
@@ -256,7 +256,7 @@
     },
     {
       "h": "Painted scenes",
-      "p": "Every scene is painted in the style of old oil paintings, from the first clue to the verdict."
+      "p": "Every scene is in the style of old oil paintings and was created with the help of AI, from the first clue to the verdict."
     },
     {
       "h": "Play instantly",

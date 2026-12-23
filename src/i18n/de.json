@@ -136,7 +136,7 @@
   "soon": "Weitere Akten in Vorbereitung",
   "locked": "Verschlossen",
   "tagline": "Wahre Fälle. Deine Ermittlung.",
-  "foot_note": "Alle Stimmen sind KI-Stimmen. Alle Bilder sind gemalt und zeigen nicht die echten Personen.",
+  "foot_note": "Alle Stimmen sind KI-Stimmen. Die gemalten Bilder wurden mit Hilfe einer KI erstellt und zeigen nicht die echten Personen.",
   "imprint": "Impressum",
   "privacy": "Datenschutz",
   "imprint_url": "https://truthfiles.app/de/impressum/",
@@ -256,7 +256,7 @@
     },
     {
       "h": "Gemalte Bilder",
-      "p": "Jede Szene ist im Stil alter Ölgemälde gemalt, von der ersten Spur bis zum Urteil."
+      "p": "Jede Szene ist im Stil alter Ölgemälde gehalten und mit Hilfe einer KI entstanden, von der ersten Spur bis zum Urteil."
     },
     {
       "h": "Sofort spielbar",

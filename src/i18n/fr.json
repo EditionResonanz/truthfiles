@@ -136,7 +136,7 @@
   "soon": "D’autres dossiers se préparent",
   "locked": "Sous scellés",
   "tagline": "Des affaires vraies. Ton enquête.",
-  "foot_note": "Toutes les voix sont générées par IA. Toutes les images sont peintes et ne montrent pas les vraies personnes.",
+  "foot_note": "Toutes les voix sont générées par IA. Les images peintes ont été créées à l’aide d’une IA et ne montrent pas les vraies personnes.",
   "imprint": "Mentions légales",
   "privacy": "Confidentialité",
   "imprint_url": "https://truthfiles.app/fr/mentions-legales/",
@@ -258,7 +258,7 @@
     },
     {
       "h": "Des images peintes",
-      "p": "Chaque scène est peinte à la manière des tableaux anciens, du premier indice au verdict."
+      "p": "Chaque scène est composée à la manière des tableaux anciens et créée à l’aide d’une IA, du premier indice au verdict."
     },
     {
       "h": "Prêt à jouer",
