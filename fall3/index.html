@@ -4146,10 +4146,12 @@ let tfDa=new Set(tfStand()),tfPs=new Set(),tfSt={s:'',t:0,b:0,r:0};
 function tfWeg(){const st=tfStand();if(!st.length){tfDa=new Set();return}st.forEach(x=>{if(!tfDa.has(x)){tfDa.add(x);tfz(TFF+' Weg',x)}})}
 const tfWo=()=>{try{const t=hintTarget();return 'Akt '+S.act+' · '+(t?t.key:'nichts offen')}catch(e){return 'Akt '+S.act}};
 const tfOffen=()=>S.started&&!S.solved&&$('#case').classList.contains('on');
+/* Liegt etwas über dem Tippknopf (Raum, Film, Kapitelkarte, Verhör, Blatt), ruht die Zeit. */
+const tfFrei=()=>{const r=$('#hintTop').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&!!e.closest('#hintTop')};
 function tfStock(sek){
-  const on=q=>$(q).classList.contains('on'),s=[S.found,S.ded,S.lies,S.spots,S.ex,Object.values(S.asked||{}).flat()].map(x=>(x||[]).length).join('.')+'.'+S.act+'.'+GAPS.map(k=>ans[k]||'').join('.');
+  const s=[S.found,S.ded,S.lies,S.spots,S.ex,Object.values(S.asked||{}).flat()].map(x=>(x||[]).length).join('.')+'.'+S.act+'.'+GAPS.map(k=>ans[k]||'').join('.');
   if(s!==tfSt.s){tfSt={s,t:0,b:S.bad||0,r:0};return}
-  if(!tfOffen()||document.hidden||on('#sheet')||on('#chat')||on('#show')||tfSt.r)return;
+  if(!tfOffen()||document.hidden||tfSt.r||!tfFrei())return;
   tfSt.t+=sek;if(tfSt.t<240&&(S.bad||0)-tfSt.b<3)return;
   tfSt.r=1;tfz(TFF+' Stockt',tfWo());toast(Lt('Du kommst nicht weiter? Oben rechts wartet ein Tipp. Der erste ist gratis.'));
   const h=$('#hintTop');h.classList.add('ruf');setTimeout(()=>h.classList.remove('ruf'),15000)}
