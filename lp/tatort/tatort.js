@@ -1,29 +1,42 @@
-/* Truth Files · Den Tatort betreten (Fall 1, Carls Zimmer)
-   Das Gemälde des Tatorts als begehbarer 3D-Raum: wischen = umsehen, auf ein Leuchten tippen = hingehen und untersuchen.
-   Diese kleine Datei liegt immer im Kopf der Seite, den Raum selbst (raum.js, Gitter, Bilder, Klänge) holt sie erst, wenn er gebraucht wird.
+/* Truth Files · Orte betreten (Fall 1: Carls Zimmer, Löwen-Apotheke, Lottes Zimmer, Dunkelkammer)
+   Gemälde des Spiels als begehbare 3D-Räume: wischen = umsehen, auf ein Leuchten tippen = hingehen und untersuchen.
+   Diese kleine Datei liegt immer im Kopf der Seite, die Räume selbst (raum.js, orte/, Gitter, Bilder, Klänge) holt sie erst, wenn sie gebraucht werden.
    Das Spiel behält alles in der Hand: Uhr, Kosten, Texte, Stimmen, Indizien und Spielstand. Der Raum meldet nur, was angetippt wurde.
-     tfTatort.kann()      kann dieses Gerät den Raum zeigen (WebGL2 mit echter Grafikkarte)?
-     tfTatort.gut()       … und reichen Netz und Speicher, um ihn von sich aus anzubieten? (gilt für die ganze Sitzung)
-     tfTatort.vor()       leise vorladen (rund 4 MB)
+     tfTatort.kann()      kann dieses Gerät Räume zeigen (WebGL2 mit echter Grafikkarte)?
+     tfTatort.gut()       … und reichen Netz und Speicher, um sie von sich aus anzubieten? (gilt für die ganze Sitzung)
+     tfTatort.vor(ort)    leise vorladen (4 bis 7 MB je Ort)
      tfTatort.oeffne(o)   → 'zu' (verlassen) | 'bild' (lieber das Bild) | 'fehler' (Raum geht hier nicht, dann zeigt das Spiel das Bild)
-     tfTatort.zu(), auf() sofort schließen, ist er offen?
-   o = { lang, spuren:[{id,l}], kosten, da(), untersuche(id), schrank:{l,auf(),oeffne()}, blatt(), blattZu(), uhr(), minus(m), ton(), redet(), ruht(), tonBlatt() }
-   Wer zum ersten Mal hier ist, sieht während des Ladens, womit man sich umsieht, geht und untersucht (danach nur noch über das Fragezeichen). */
+     tfTatort.zu(), auf() sofort schließen, ist er offen?   gemaelde(ort) Startbild eines Ortes   melde(was, wert) dem offenen Raum etwas sagen (Gewicht auf die Waage)
+   o = { ort, lang, spuren:[{id,l}], kosten, da(), untersuche(id), extras:[{id,l,tun}], extra(id), extraDa(id), blatt(), blattZu(), uhr(), minus(m), ton(), redet(), ruht(), tonBlatt() }
+   extras zählen nicht zu den Stellen und kosten nichts (Schrank, Waage); fehlt o.ort, ist es Carls Zimmer.
+   o.schon(id), o.geschehen(id): ist ein Ereignis des Ortes schon passiert, und jetzt ist es passiert (das Spiel merkt es sich)
+   Wer zum ersten Mal in einem Raum ist, sieht während des Ladens, womit man sich umsieht, geht und untersucht (danach nur noch über das Fragezeichen). */
 (() => {
 'use strict';
 const HIER = new URL('.', document.currentScript.src).href;
+/* Je Ort: Startbild (deckungsgleich mit dem ersten Blick im Raum), Name, Beschriftung des Ausgangs. ohne = Text unter dem Bild, wenn es keine Bildfassung gibt */
+const ORT = {
+  zimmer: { bild: 'raum/gemaelde.webp', de: { titel: 'Carls Zimmer', raus: 'Tatort verlassen' }, en: { titel: 'Carl’s room', raus: 'Leave the scene' } },
+  apotheke: { bild: 'orte/apotheke/gemaelde.webp', de: { titel: 'Löwen-Apotheke', raus: 'Apotheke verlassen', alle: 'Hier gibt es nichts mehr zu finden', ein: 'Seidel arbeitet hinten im Labor. Das Giftbuch liegt offen auf der Theke.', schritte: 'Schritte in der Gasse.', steht: 'Jemand ist vor dem Schaufenster stehen geblieben.' },
+    en: { titel: 'Lion Pharmacy', raus: 'Leave the pharmacy', alle: 'There is nothing more to find here', ein: 'Seidel is working in the laboratory at the back. The poisons register lies open on the counter.', schritte: 'Footsteps in the lane.', steht: 'Someone has stopped outside the shop window.' } },
+  lotte: { bild: 'orte/lotte/gemaelde.webp', de: { titel: 'Lottes Zimmer', raus: 'Leise hinaus', alle: 'Hier gibt es nichts mehr zu finden', ein: 'Minna hat dich über die Hintertreppe hereingelassen. Sie horcht an der Tapetentür.', tor: 'Unten geht das Gartentor.', minna: 'Minna: „Das Fräulein! Alles muss liegen wie vorher!“', haus: 'Die Haustür.', treppe: 'Sie kommt die Treppe herauf.', flur: 'Schritte im Flur.', zieht: 'Minna zieht dich durch die Tapetentür.',
+      spurlos: 'Lotte summt vor sich hin. Sie ahnt nicht, dass jemand hier war.', knapp: 'Keinen Atemzug zu früh. Lotte summt, sie hat nichts bemerkt.', offen: { schrank: 'Das Summen bricht ab. Der Schrank steht noch offen.', lade: 'Das Summen bricht ab. Eine Schublade steht noch offen.', kasten: 'Das Summen bricht ab. Ihr Nähkästchen steht noch offen.' }, hinab: 'Die Hintertreppe hinunter' },
+    en: { titel: 'Lotte’s room', raus: 'Slip out quietly', alle: 'There is nothing more to find here', ein: 'Minna let you in by the back stairs. She is listening at the hidden door.', tor: 'Below, the garden gate.', minna: 'Minna: “It’s the young lady! Everything must lie as it was!”', haus: 'The front door.', treppe: 'She is coming up the stairs.', flur: 'Footsteps in the corridor.', zieht: 'Minna pulls you through the hidden door.',
+      spurlos: 'Lotte hums to herself. She has no idea that anyone was here.', knapp: 'Not a breath too soon. Lotte hums, she has noticed nothing.', offen: { schrank: 'The humming stops. The wardrobe is still open.', lade: 'The humming stops. A drawer is still open.', kasten: 'The humming stops. Her sewing box is still open.' }, hinab: 'Down the back stairs' } },
+  dunkel: { bild: 'orte/dunkel/gemaelde.webp', de: { titel: 'Dunkelkammer', raus: 'Dunkelkammer verlassen' }, en: { titel: 'Darkroom', raus: 'Leave the darkroom' } }
+};
 const TEXT = {
-  de: { titel: 'Carls Zimmer', laden: 'Der Raum entsteht …', bild: 'Lieber als Bild ansehen', raus: 'Tatort verlassen', ton: 'Ton und Lautstärke', pfeil: 'Zur nächsten Stelle drehen',
+  de: { laden: 'Der Raum entsteht …', bild: 'Lieber als Bild ansehen', ton: 'Ton und Lautstärke', pfeil: 'Zur nächsten Stelle drehen',
     wischen: 'Wische, um dich umzusehen', ziehen: 'Halte die linke Maustaste gedrückt und zieh, um dich umzusehen', tippLeuchten: 'Tippe auf ein Leuchten, um hinzugehen', klickLeuchten: 'Klicke auf ein Leuchten, um hinzugehen',
-    tippBoden: 'Tippe auf den Boden, um dorthin zu gehen', klickBoden: 'Klicke auf den Boden, um dorthin zu gehen. Die Pfeiltasten gehen auch.', alle: 'Alle Stellen untersucht', ruckel: 'Ruckelt es? Als Bild ansehen',
-    flaeche: 'Carls Zimmer. Wischen zum Umsehen, tippen zum Hingehen.', stand: (n, a) => `${n} von ${a} Stellen untersucht`, unterLab: (l) => `${l} untersuchen`, fertigLab: (l) => `${l}, untersucht`, oeffnen: 'öffnen', oeffnenLab: (l) => `${l} öffnen`,
+    tippBoden: 'Tippe auf den Boden, um dorthin zu gehen', klickBoden: 'Klicke auf den Boden, um dorthin zu gehen. Die Pfeiltasten gehen auch.', alle: 'Alle Stellen untersucht', ruckel: 'Ruckelt es? Als Bild ansehen', zaeh: 'Ruckelt es? Zurück zur Akte',
+    flaeche: (n) => `${n}. Wischen zum Umsehen, tippen zum Hingehen.`, stand: (n, a) => `${n} von ${a} Stellen untersucht`, unterLab: (l) => `${l} untersuchen`, fertigLab: (l) => `${l}, untersucht`, oeffnen: 'öffnen', oeffnenLab: (l) => `${l} öffnen`,
     hilfe: 'So bewegst du dich', frag: 'Steuerung anzeigen', los: 'Los geht’s', weiter: 'Weiter', links: 'Nach links drehen', rechts: 'Nach rechts drehen',
     maus: [['Umsehen', 'Linke Maustaste gedrückt halten und ziehen'], ['Untersuchen', 'Auf ein Leuchten klicken'], ['Gehen', 'Auf den Boden klicken'], ['Mit Tasten', 'Pfeiltasten: drehen und gehen']],
     finger: [['Umsehen', 'Mit dem Finger wischen'], ['Untersuchen', 'Auf ein Leuchten tippen'], ['Gehen', 'Auf den Boden tippen']] },
-  en: { titel: 'Carl’s room', laden: 'The room is taking shape …', bild: 'View it as a picture instead', raus: 'Leave the scene', ton: 'Sound and volume', pfeil: 'Turn to the next spot',
+  en: { laden: 'The room is taking shape …', bild: 'View it as a picture instead', ton: 'Sound and volume', pfeil: 'Turn to the next spot',
     wischen: 'Swipe to look around', ziehen: 'Hold the left mouse button and drag to look around', tippLeuchten: 'Tap a glow to walk over to it', klickLeuchten: 'Click a glow to walk over to it',
-    tippBoden: 'Tap the floor to walk there', klickBoden: 'Click the floor to walk there. The arrow keys work too.', alle: 'Every spot examined', ruckel: 'Not running smoothly? View it as a picture',
-    flaeche: 'Carl’s room. Swipe to look around, tap to walk over.', stand: (n, a) => `${n} of ${a} spots examined`, unterLab: (l) => `Examine: ${l}`, fertigLab: (l) => `${l}, examined`, oeffnen: 'open', oeffnenLab: (l) => `Open: ${l}`,
+    tippBoden: 'Tap the floor to walk there', klickBoden: 'Click the floor to walk there. The arrow keys work too.', alle: 'Every spot examined', ruckel: 'Not running smoothly? View it as a picture', zaeh: 'Not running smoothly? Back to the file',
+    flaeche: (n) => `${n}. Swipe to look around, tap to walk over.`, stand: (n, a) => `${n} of ${a} spots examined`, unterLab: (l) => `Examine: ${l}`, fertigLab: (l) => `${l}, examined`, oeffnen: 'open', oeffnenLab: (l) => `Open: ${l}`,
     hilfe: 'How to move around', frag: 'Show the controls', los: 'Let’s go', weiter: 'Continue', links: 'Turn left', rechts: 'Turn right',
     maus: [['Look around', 'Hold the left mouse button and drag'], ['Examine', 'Click a glow'], ['Walk', 'Click the floor'], ['By keyboard', 'Arrow keys: turn and walk']],
     finger: [['Look around', 'Swipe with your finger'], ['Examine', 'Tap a glow'], ['Walk', 'Tap the floor']] }
@@ -49,7 +62,7 @@ const klein = () => maxTex < 4096 || (navigator.deviceMemory || 8) < 4;
 /* ---------- Laden ---------- */
 let modul = null;
 const hole = () => modul || (modul = import(HIER + 'raum.js').catch((e) => { modul = null; throw e; }));
-const vor = () => { if (kann()) hole().then((m) => m.laden(klein())).catch(() => {}); };
+const vor = (ort = 'zimmer') => { if (kann()) hole().then((m) => m.laden(ort, klein())).catch(() => {}); };
 
 /* ---------- Aussehen ---------- */
 const CSS = `:host{all:initial;position:fixed;inset:0;z-index:21;display:block;background:#080506;color:#f1e8d8;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;outline:none;animation:her .3s}
@@ -125,6 +138,7 @@ header{position:absolute;z-index:4;inset:0 0 auto 0;padding:max(12px,env(safe-ar
 /* Am Ende und falls es ruckelt */
 #schluss{position:absolute;z-index:5;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%,30px);width:max-content;max-width:88vw;text-align:center;opacity:0;visibility:hidden;transition:.6s}
 #schluss.an{opacity:1;visibility:visible;transform:translate(-50%,0)}.unters #schluss{opacity:0;visibility:hidden}
+#griff{position:absolute;z-index:5;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%,30px);width:max-content;max-width:88vw;opacity:0;visibility:hidden;transition:.4s}#griff.an{opacity:1;visibility:visible;transform:translate(-50%,0)}.greift #hinweis{bottom:max(100px,calc(env(safe-area-inset-bottom) + 90px))}.hilft #griff{visibility:hidden}
 #schluss p{margin:0 0 12px;font:17px/1.3 'Special Elite',monospace;text-shadow:0 1px 4px #000,0 0 16px #000}
 .haupt{font:700 18px/1.2 Inter,sans-serif;color:#1d130a;background:linear-gradient(#f3d595,#d9a652);border:0;border-radius:14px;padding:0 30px;min-height:54px;min-width:230px;box-shadow:0 6px 30px #000a,0 0 40px #e8b45e40}
 #ruckel{position:absolute;z-index:5;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 74px);transform:translateX(-50%);width:max-content;max-width:88vw;display:none}#ruckel.an{display:block}.unters #ruckel{display:none}
@@ -149,15 +163,16 @@ function anleitung(t, fein) {
   const z = [kasten(SEITEN + `<g class="wa">${fein ? MAUS : `<g transform="translate(27 5)">${HAND}</g>`}</g>`), `<i></i>${kasten(g(64, 38))}`, kasten(BODEN + g(61, 46, .62)), kasten(TASTENBILD)];
   return `<div id="tafel"><h2>${t.hilfe}</h2><ul>${(fein ? t.maus : t.finger).map(([a, b], i) => `<li><span class="bi${i === 1 ? ' gl' : ''}">${z[i]}</span><div><b>${a}</b><p>${b}</p></div></li>`).join('')}</ul></div>`;
 }
-const HTML = (t, titel, lang, fein, neu) => `<div id="h" lang="${lang}"><canvas id="c" tabindex="-1" aria-label="${t.flaeche}"></canvas><div id="vig"></div><div id="leuchten"></div>
+const HTML = (t, titel, lang, fein, neu, bild) => `<div id="h" lang="${lang}"><canvas id="c" tabindex="-1" aria-label="${t.flaeche(titel)}"></canvas><div id="vig"></div><div id="leuchten"></div>
 <header><div id="stand"><b>${titel}</b><div id="punkte" role="img"></div></div><div id="uhr"><b></b><span></span></div><button class="rund" id="frag" aria-label="${t.frag}"><svg viewBox="0 0 24 24"><path d="M8.700 9.300a3.400 3.400 0 1 1 5 3c-1.100.6-1.700 1.300-1.700 2.500M12 18.300v.1"/></svg></button><button class="rund" id="tonb" aria-label="${t.ton}"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></header>
 ${fein ? `<button class="rand" id="dl" aria-label="${t.links}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button class="rand" id="dr" aria-label="${t.rechts}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>` : ''}<button id="pfeil" aria-label="${t.pfeil}"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
 <div id="hand"><svg viewBox="${fein ? '24 0 72 72' : '0 0 64 64'}">${fein ? MAUS : HAND}</svg></div>
 <p id="hinweis" aria-live="polite"></p>
 <figure id="karte"><img id="kbild" alt=""><figcaption><small id="kneu"></small><b id="kname"></b></figcaption></figure>
-<button class="leise" id="ruckel">${t.ruckel}</button>
+<button class="leise" id="ruckel">${t.lieber === t.bild ? t.ruckel : t.zaeh}</button>
 <div id="schluss"><p>${t.alle}</p><button class="haupt" id="fertig">${t.raus}</button></div>
-<div id="auftakt"${neu ? ' class="neu"' : ''}><img src="${HIER}raum/gemaelde.webp" alt=""><div id="laedt">${neu ? anleitung(t, fein) : ''}<div id="fuss"><p id="lt" role="status">${t.laden}</p><div id="balken"><i></i></div><button class="haupt" id="los" hidden>${t.los}</button></div><button class="leise" id="lieber">${t.bild}</button></div></div>
+<button class="haupt" id="griff" tabindex="-1"></button>
+<div id="auftakt"${neu ? ' class="neu"' : ''}><img src="${HIER}${bild}" alt=""><div id="laedt">${neu ? anleitung(t, fein) : ''}<div id="fuss"><p id="lt" role="status">${t.laden}</p><div id="balken"><i></i></div><button class="haupt" id="los" hidden>${t.los}</button></div><button class="leise" id="lieber">${t.lieber}</button></div></div>
 <div id="hilfe">${neu ? '' : anleitung(t, fein)}<button class="haupt" id="gut">${t.weiter}</button></div>
 <button class="rund" id="raus" aria-label="${t.raus}"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button></div>`;
 
@@ -167,10 +182,10 @@ const weiss = (k) => { try { return !!localStorage.getItem(k); } catch (e) { ret
 function tonwerk() { try { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; ac = A ? new A() : null; } if (ac && ac.state !== 'running') ac.resume().catch(() => {}); } catch (e) { ac = null; } return ac; }
 function oeffne(o) {
   if (offen) return offen.fertig; if (!kann()) return Promise.resolve('fehler');
-  const t = TEXT[o.lang === 'en' ? 'en' : 'de'], w = document.createElement('div'), z = { zu: false, raum: null }, html = document.documentElement, alt = html.style.overflow, app = document.querySelector('.app');
+  const ort = ORT[o.ort] ? o.ort : 'zimmer', lang = TEXT[o.lang] && ORT[ort][o.lang] ? o.lang : o.lang === 'de' ? 'de' : 'en', t = { ...TEXT[lang], ...ORT[ort][lang] }, w = document.createElement('div'), z = { zu: false, raum: null }, html = document.documentElement, alt = html.style.overflow, app = document.querySelector('.app');
   const neu = !weiss(MERK2), fein = matchMedia('(pointer:fine)').matches; // neu: noch nie die Steuerung gesehen
   z.fertig = new Promise((r) => { z.r = r; }); offen = z; w.id = 'tfTatort'; w.tabIndex = -1; if (o.gross) w.className = 'gross'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', t.titel);
-  const s = w.attachShadow({ mode: 'open' }); s.innerHTML = `<style>${CSS}</style>${HTML(t, t.titel, o.lang === 'en' ? 'en' : 'de', fein, neu)}`; const $ = (q) => s.querySelector(q);
+  const s = w.attachShadow({ mode: 'open' }); s.innerHTML = `<style>${CSS}</style>${HTML({ ...t, lieber: ort === 'zimmer' ? t.bild : t.raus }, t.titel, lang, fein, neu, ORT[ort].bild)}`; const $ = (q) => s.querySelector(q);
   if (o.vorschau) $('#auftakt').style.setProperty('--b', `url("${o.vorschau}")`);
   const vorher = document.activeElement; document.body.append(w); html.style.overflow = 'hidden'; if (app) app.inert = true; try { w.focus({ preventScroll: true }); } catch (e) {}
   tonwerk(); w.addEventListener('pointerdown', () => { if (ac && ac.state !== 'running' && !document.hidden) ac.resume().catch(() => {}); });
@@ -186,7 +201,7 @@ function oeffne(o) {
     setTimeout(() => { if (z.raum) try { z.raum.weg(); } catch (e) {} w.remove(); if (!offen && ac) ac.suspend().catch(() => {}); }, 480);
     try { if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); } catch (e) {} z.r(grund);
   }
-  z.ende = ende; $('#raus').onclick = $('#fertig').onclick = () => ende('zu'); $('#lieber').onclick = $('#ruckel').onclick = () => ende('bild'); $('#tonb').onclick = () => o.tonBlatt();
+  z.ende = ende; $('#raus').onclick = $('#fertig').onclick = () => ende('zu'); $('#lieber').onclick = $('#ruckel').onclick = () => ende(ort === 'zimmer' ? 'bild' : 'zu'); $('#tonb').onclick = () => o.tonBlatt();
   /* Fragezeichen: die Steuerung noch einmal zeigen */
   const hilfe = $('#hilfe'), hilfeZu = () => { hilfe.classList.remove('an'); $('#h').classList.remove('hilft'); try { w.focus({ preventScroll: true }); } catch (e) {} };
   $('#frag').onclick = () => { hilfe.prepend($('#tafel')); hilfe.classList.add('an'); $('#h').classList.add('hilft'); $('#gut').focus({ preventScroll: true }); }; hilfe.onclick = (e) => { if (e.target === hilfe || e.target.id === 'gut') hilfeZu(); };
@@ -196,10 +211,10 @@ function oeffne(o) {
   // solange das Programm selbst noch kommt (keine Zahlen vom Netz), kriecht der Balken bis 10 %, danach zeigt er echte Anteile
   const balken = $('#balken i'); balken.style.transition = 'width 9s cubic-bezier(.1,.6,.3,1)'; requestAnimationFrame(() => requestAnimationFrame(() => { if (!balken.dataset.echt) balken.style.width = '10%'; }));
   const fort = (x) => { wache(); if (z.zu) return; balken.dataset.echt = '1'; balken.style.transition = ''; balken.style.width = Math.min(99, Math.round(10 + x * .9)) + '%'; };
-  wache(); hole().then((m) => m.laden(klein(), fort).then((d) => { if (z.zu) return null; balken.style.transition = ''; balken.style.width = '100%'; return m.bauen(s, an, d, ac, t); }))
+  wache(); hole().then((m) => m.laden(ort, klein(), fort).then((d) => { if (z.zu) return null; balken.style.transition = ''; balken.style.width = '100%'; return m.bauen(s, an, d, ac, t); }))
     .then((r) => { clearTimeout(stumm); clearTimeout(spaet); if (!r) return; z.raum = r; if (z.zu) { r.halt(); r.weg(); } })
-    .catch((e) => { if (!z.zu) { console.warn('Tatort im Raum:', e); ende('fehler'); } });
+    .catch((e) => { if (!z.zu) { console.warn('Raum:', ort, e); ende('fehler'); } });
   return z.fertig;
 }
-window.tfTatort = { kann, gut, vor, oeffne, zu: () => { if (offen) offen.ende('zu'); }, auf: () => !!offen, bild: HIER + 'raum/gemaelde.webp', get __() { return offen && offen.raum && offen.raum.__; } };
+window.tfTatort = { kann, gut, vor, oeffne, zu: () => { if (offen) offen.ende('zu'); }, auf: () => !!offen, melde: (was, wert) => { if (offen && offen.raum && offen.raum.melde) offen.raum.melde(was, wert); }, gemaelde: (ort = 'zimmer') => HIER + ORT[ort].bild, get __() { return offen && offen.raum && offen.raum.__; } };
 })();
