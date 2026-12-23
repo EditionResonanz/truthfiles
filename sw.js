@@ -4,7 +4,7 @@
    Bilder und Schriften: eigener Speicher, der neue Fassungen überlebt (spart auf dem Handy bei jedem Livegang viele Megabyte).
      Geändertes Bild = neuer Dateiname. Wird ein Bild doch unter altem Namen ersetzt, seine Adresse in ERSETZT eintragen.
    Ton (MP3): wird nicht abgefangen, damit Vorspulen (Range-Anfragen) sicher funktioniert. */
-const V = 'tf-96';
+const V = 'tf-97';
 const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js', '/lp/wende/wende.js', '/lp/szenen/szenen.js','/lp/licht/licht.js','/lp/walze/walze.js', '/lp/faden/faden.js', '/lp/ort/ort.js', '/lp/stein/stein.js', '/lp/bote/bote.js', '/lp/lebend/lebend.js', '/lp/lebend/figur.js', '/lp/rueckblende/rueckblende.js', '/lp/tatort/tatort.js', '/lp/tatort/raum.js', '/lp/tatort/orte/lotte.js', '/lp/tatort/orte/dunkel.js', '/lp/tatort/russ.js', '/lp/karte/karte.js', '/lp/tatort/orte/apotheke.js'];
 const DAUER = 'tf-bilder-1', HOECHSTENS = 700, TAG = 864e5;
 const ERSETZT = ['/fall3/img/cover.webp', '/fall3/img/ev_telegraphon.webp', '/lp/szenen/img/o_telefon.webp'];

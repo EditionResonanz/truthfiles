@@ -192,7 +192,7 @@ class Themen:
         for d in self.D:
             for l in self.L:
                 o = os.path.join(self.b['ROOT'], l, d[l]['slug']); os.makedirs(o, exist_ok=True)
-                open(os.path.join(o, 'index.html'), 'w', encoding='utf-8').write(self.seite(d, l))
+                open(os.path.join(o, 'index.html'), 'w', encoding='utf-8').write(self.seite(d, l).replace('/manifest.webmanifest', '/manifest.webmanifest' if l == 'de' else f'/manifest-{l}.webmanifest'))
     def sitemap(self): return [((lambda l, d=d: self.url(d, l)), [d['bild'] + '.webp']) for d in self.D]
     def llms(self):
         """/llms.txt: die nachprüfbaren Eckdaten für Assistenten, die solche Dateien lesen. Für Google ohne Belang."""

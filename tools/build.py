@@ -22,6 +22,8 @@ LANGS = site['languages']; BASE = site['base']
 T = {l: json.load(open(src('i18n', l + '.json'), encoding='utf-8')) for l in LANGS}
 TPL = {n: open(src(n + '.html'), encoding='utf-8').read() for n in ('home', 'case', 'app')}
 ref = T['de']
+# Jede Seite nennt das Manifest ihrer Sprache (Name und Beschreibung beim Installieren)
+manifest = lambda s, l: s if l == 'de' else s.replace('/manifest.webmanifest', f'/manifest-{l}.webmanifest')
 e = lambda s: html.escape(s, quote=True)
 
 # Prüfen, dass jede Sprache alle Schlüssel und gleich lange Listen hat
@@ -45,14 +47,14 @@ HTML_KEYS = {'true_h', 'board_h', 'hero_h'}
 ROTS = [-4, 3, -2, 2.5, -3, 4]
 # Kommende Fälle: (Bild, Nummer, Ort, Land). Je Sprache stehen Fälle aus den eigenen Ländern vorn (Bernd, 16.12.).
 SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924', 'us'),
-            ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bremen', 5, 'Bremen · 1828', 'de')]
+            ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bologna', 5, 'Bologna · 1902', 'it')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
 GROUP_URL = '/g/'
 GRUPPE = (1, 2, 3)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}, 'fr': {'fr': 'Affaire française'}}
-ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bremen · 1828': 'Brême · 1828'}}   # Ortsnamen, die in einer Sprache anders heißen
+ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bologna · 1902': 'Bologne · 1902'}}   # Ortsnamen, die in einer Sprache anders heißen
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, ORT.get(l, {}).get(o, o)) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
@@ -70,7 +72,7 @@ def more(l, R, cls='case2 rv'):
         c, u = MORE[n]; m = t['more_cases'][i]
         out.append(f'<a class="{cls}" href="{slug(l, n)}/" data-fall="fall{n}"><img src="{R}{PLAKAT.get(n, c)}.webp" alt="{e(m["h"])}" loading="lazy" width="1000" height="1333">'
                    f'<div class="c2t"><span class="stamp" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span>'
-                   f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
+                   f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><p class="meta eck">{e(txt(l, n)["case_meta"].split(" · ", 1)[1])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
                    f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span><span class="kbtn" role="button" tabindex="0" data-kauf="fall{n}">{e(t["buy_btn"])}</span></div></a>')
     return '\n        '.join(out)
 def heim(l, n):
@@ -314,11 +316,11 @@ THEMEN.bauen()
 for l in LANGS:
     d = os.path.join(ROOT, l)
     os.makedirs(os.path.join(d, 'app'), exist_ok=True)
-    open(os.path.join(d, 'app', 'index.html'), 'w', encoding='utf-8').write(app(l))
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(home(l))
+    open(os.path.join(d, 'app', 'index.html'), 'w', encoding='utf-8').write(manifest(app(l), l))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(manifest(home(l), l))
     for n in FAELLE:
         os.makedirs(os.path.join(d, slug(l, n)), exist_ok=True)
-        open(os.path.join(d, slug(l, n), 'index.html'), 'w', encoding='utf-8').write(case(l, n))
+        open(os.path.join(d, slug(l, n), 'index.html'), 'w', encoding='utf-8').write(manifest(case(l, n), l))
 
 # Sprachweiche: gespeicherte Wahl, sonst Browsersprache, sonst Standard
 links = ''.join(f'<a href="{l}/" hreflang="{l}" lang="{l}">{e(T[l]["name"])}</a>' for l in LANGS)
@@ -356,6 +358,8 @@ open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(gate)
 appgate = f'''<!DOCTYPE html>
 <html lang="{site['default']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truth Files</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0908">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>
 (function(){{var L={json.dumps(LANGS)},D="{site['default']}",c=null;

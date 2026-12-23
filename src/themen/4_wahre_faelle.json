@@ -22,7 +22,7 @@
   {"q": "Warum nennt ihr das Vorbild nicht?", "a": "Weil der Name die Lösung verraten würde. Nach eurer Anklage erfahrt ihr alles über den historischen Fall."},
   {"q": "Wie grausam ist das Spiel?", "a": "Es geht um Mord, und die Fälle nehmen das ernst. Bilder und Texte verzichten auf Schockeffekte. Empfohlen ist das Spiel ab 16."},
   {"q": "In welcher Reihenfolge soll ich spielen?", "a": "Wie ihr mögt, jeder Fall ist in sich abgeschlossen. Fall 1 ist ein guter Anfang und auch der günstigste."},
-  {"q": "Kommen neue Fälle dazu?", "a": "Ja. Paris 1919 und Bremen 1828 sind in Vorbereitung."}],
+  {"q": "Kommen neue Fälle dazu?", "a": "Ja. Paris 1919 und Bologna 1902 sind in Vorbereitung."}],
  "schluss_h": "Ein Fall wartet auf euch."
 },
 "en": {
@@ -47,7 +47,7 @@
   {"q": "Why don’t you name the original case?", "a": "Because the name would give the solution away. After your charge you learn all about the historical case."},
   {"q": "How graphic is the game?", "a": "It is about murder, and the cases take that seriously. Pictures and texts avoid shock effects. We recommend it for ages 16 and up."},
   {"q": "Which order should I play them in?", "a": "Any order you like, each case stands alone. Case 1 is a good place to start and also the least expensive."},
-  {"q": "Are new cases coming?", "a": "Yes. Paris 1919 and Bremen 1828 are in preparation."}],
+  {"q": "Are new cases coming?", "a": "Yes. Paris 1919 and Bologna 1902 are in preparation."}],
  "schluss_h": "A case is waiting for you."
 },
 "fr": {
@@ -72,6 +72,6 @@
   {"q": "Pourquoi ne pas nommer l’affaire d’origine ?", "a": "Parce que le nom trahirait la solution. Après votre accusation, vous apprenez tout de l’affaire historique."},
   {"q": "Le jeu est-il violent ?", "a": "Il y est question de meurtre, et les affaires le prennent au sérieux. Les images et les textes évitent les effets de choc. Le jeu est conseillé dès 16 ans."},
   {"q": "Dans quel ordre jouer ?", "a": "Dans l’ordre que vous voulez, chaque affaire est indépendante. L’affaire 1 est un bon début, et aussi la moins chère."},
-  {"q": "Y aura-t-il d’autres affaires ?", "a": "Oui. Paris 1919 et Brême 1828 sont en préparation."}],
+  {"q": "Y aura-t-il d’autres affaires ?", "a": "Oui. Paris 1919 et Bologne 1902 sont en préparation."}],
  "schluss_h": "Une affaire vous attend."
 }}

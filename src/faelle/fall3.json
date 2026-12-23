@@ -43,7 +43,7 @@
     "accept": "Ermittlung starten",
     "true_kicker": "Wahrer Kriminalfall · Chicago 1924",
     "true_h": "Zehntausend Dollar.<br>Und kaum Zeit.",
-    "true_p": "Tommy Kessler, 14, macht sich nach der Schule auf den Heimweg und kommt nicht an. Am nächsten Morgen liegt eine Lösegeldforderung vor. Der Vater holt das Geld, vor der Tür stehen die Reporter, und der Staatsanwalt hat seinen Verdächtigen längst gefunden. Vielleicht zu schnell. Hinter diesem Fall steht ein Verbrechen, das ganz Amerika beschäftigt hat. Namen sind verändert, der Kern ist echt.",
+    "true_p": "Tommy Kessler, 14, macht sich nach der Schule auf den Heimweg und kommt nicht an. Am nächsten Morgen liegt eine Lösegeldforderung vor. Der Vater holt das Geld, vor der Tür stehen die Reporter, und der Staatsanwalt hat seinen Verdächtigen schon in der Zelle. Ob er der Richtige ist, findest du heraus. Hinter diesem Fall steht ein Verbrechen, das ganz Amerika beschäftigt hat. Namen sind verändert, der Kern ist echt.",
     "board_h": "Alle reden über Mittwoch.<br><em>Keiner erzählt alles.</em>",
     "people": [
       {"id": "julius", "n": "Julius Kessler", "r": "Fabrikant und Vater, 50", "b": "Stellt Armbänder für Uhren her. Jetzt zählt er Minuten."},
@@ -72,7 +72,7 @@
     "audio_len": "0:11",
     "file_tab": "Akte 3",
     "case_meta": "Chicago 1924 · 1,5 bis 2,5 Stunden · 1 bis 12 Personen · ab 16",
-    "case_p": "Ein reiches Viertel, ein höflicher Erpresser und ein Verdächtiger, der allen ein wenig zu gut passt. Du hast Zeit bis Samstag um acht.",
+    "case_p": "Ein reiches Viertel, ein höflicher Erpresser und ein Verdächtiger, der schon in der Zelle sitzt. Du hast Zeit bis Samstag um acht.",
     "play_free": "Akt I gratis spielen",
     "case_fine": "Der Rest kostet einmalig 4,99 €. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
     "fakten": [["Ort und Zeit", "Chicago, Mai 1924"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
@@ -116,7 +116,7 @@
     "accept": "Start investigating",
     "true_kicker": "A true case · Chicago 1924",
     "true_h": "Ten thousand dollars.<br>And hardly any time.",
-    "true_p": "Tommy Kessler, 14, sets off for home after school and never arrives. The next morning there is a ransom demand. The father gets the money, reporters crowd the front steps, and the state's attorney has long since found his suspect. Too quickly, perhaps. Behind this case lies a crime that gripped all of America. Names have been changed, the core is real.",
+    "true_p": "Tommy Kessler, 14, sets off for home after school and never arrives. The next morning there is a ransom demand. The father gets the money, reporters crowd the front steps, and the state's attorney already has his suspect in a cell. Whether he is the right one is for you to find out. Behind this case lies a crime that gripped all of America. Names have been changed, the core is real.",
     "board_h": "Everyone talks about Wednesday.<br><em>Nobody tells you everything.</em>",
     "people": [
       {"id": "julius", "n": "Julius Kessler", "r": "manufacturer and father, 50", "b": "He makes watchbands. Now he is counting minutes."},
@@ -145,7 +145,7 @@
     "audio_len": "0:10",
     "file_tab": "File 3",
     "case_meta": "Chicago 1924 · 1.5 to 2.5 hours · 1 to 12 players · 16+",
-    "case_p": "A wealthy neighborhood, a polite extortionist and a suspect who suits everyone a little too well. You have until eight on Saturday morning.",
+    "case_p": "A wealthy neighborhood, a polite extortionist and a suspect who is already in a cell. You have until eight on Saturday morning.",
     "play_free": "Play Act I free",
     "case_fine": "The rest is a one-off €4.99. No account, no ads, no subscription. Best with sound on.",
     "fakten": [["Place and time", "Chicago, May 1924"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
@@ -193,7 +193,7 @@
     "accept": "Commencer l’enquête",
     "true_kicker": "Affaire criminelle réelle · Chicago, 1924",
     "true_h": "Dix mille dollars.<br>Et presque plus une minute.",
-    "true_p": "Tommy Kessler, 14 ans, prend le chemin de la maison après l’école et n’y arrive jamais. Le lendemain matin, une demande de rançon est là. Le père va chercher l’argent, les reporters se pressent devant la porte, et le procureur a trouvé son suspect depuis longtemps. Trop vite, peut-être. Derrière cette affaire se cache un crime qui a bouleversé toute l’Amérique. Les noms ont été changés, l’essentiel est vrai.",
+    "true_p": "Tommy Kessler, 14 ans, prend le chemin de la maison après l’école et n’y arrive jamais. Le lendemain matin, une demande de rançon est là. Le père va chercher l’argent, les reporters se pressent devant la porte, et le procureur a déjà son suspect en cellule. Est-ce le bon ? À toi de le découvrir. Derrière cette affaire se cache un crime qui a bouleversé toute l’Amérique. Les noms ont été changés, l’essentiel est vrai.",
     "board_h": "Tous parlent de mercredi.<br><em>Personne ne dit tout.</em>",
     "people": [
       {"id": "julius", "n": "Julius Kessler", "r": "industriel et père, 50 ans", "b": "Il fabrique des bracelets de montre. À présent, il compte les minutes."},
@@ -222,7 +222,7 @@
     "audio_len": "0:10",
     "file_tab": "Dossier 3",
     "case_meta": "Chicago, 1924 · 1 h 30 à 2 h 30 · 1 à 12 personnes · dès 16 ans",
-    "case_p": "Un quartier riche, un maître chanteur poli et un suspect qui arrange un peu trop tout le monde. Tu as jusqu’à samedi, huit heures.",
+    "case_p": "Un quartier riche, un maître chanteur poli et un suspect déjà en cellule. Tu as jusqu’à samedi, huit heures.",
     "play_free": "Jouer l’acte I gratuitement",
     "case_fine": "La suite coûte 4,99 €, en un seul paiement. Sans compte, sans publicité, sans abonnement. Encore mieux avec le son.",
     "fakten": [

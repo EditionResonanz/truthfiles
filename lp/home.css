@@ -428,3 +428,5 @@ body.hasweiter .faufgabe{margin-top:36px}
 @media (max-width:700px){.unten .wsnd{left:auto!important;right:10px}}
 /* Wege zu den Themenseiten unter dem Gruppenteil */
 .grpmehr{display:flex;flex-wrap:wrap;gap:6px 24px}
+/* Fallkarten: Dauer, Personen, Alter */
+.case2 .meta.eck{margin:4px 0 0;opacity:.85}

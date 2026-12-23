@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <title>Truth Files – Der Bräutigam von Silberberg</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#0b0908">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -171,6 +174,7 @@ html.big .goon b{font-size:20px}html.big .goon .p{font-size:15px}.logo b{color:v
 .evc.new::after{content:var(--neu,"NEU");position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font:700 11px Inter,sans-serif;padding:2px 7px;border-radius:99px}
 .evc.pick{outline:4px solid var(--gold);transform:scale(.97)}
 .evc.locked{background:transparent;border:1px dashed var(--line);box-shadow:none;transform:none;color:var(--mute);min-height:120px;display:grid;place-items:center;font-size:13px}
+@media (max-width:480px){.gn .gf{flex-wrap:wrap}.gn .gf small{flex:1 1 100%}}
 /* people */
 .ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .per{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--card);text-align:left}
@@ -179,7 +183,7 @@ html.big .goon b{font-size:20px}html.big .goon .p{font-size:15px}.logo b{color:v
 .per h3{font-size:17px}.per p{margin:2px 0 0;font-size:12.5px;color:#d5c8cd;line-height:1.3}
 .tag{position:absolute;top:8px;left:8px;font:700 11.5px Inter,sans-serif;padding:3px 8px;border-radius:99px;background:#000b}
 .tag.s{color:#ff8d84}.tag.w{color:var(--gold)}
-.per.lock img{filter:grayscale(1) brightness(.3) blur(2px)}
+.per.lock img{filter:none}
 .per .lies{position:absolute;top:8px;right:8px;font:700 11.5px Inter,sans-serif;padding:3px 8px;border-radius:99px;background:var(--red);color:#fff}
 .grp{font-size:13px;color:var(--mute);margin:16px 2px 8px;font-weight:600}
 /* sheets */
@@ -1844,6 +1848,7 @@ const LANGS=['de','en','fr'];
 const LANG=(()=>{let l='';try{const q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();if(LANGS.includes(q)){l=q;try{localStorage.setItem('truthfiles_lang',q)}catch(e){}}}catch(e){}
   if(!l)try{l=localStorage.getItem('truthfiles_lang')||localStorage.getItem('tf_lang')||''}catch(e){}
   if(!LANGS.includes(l)){l=(navigator.language||'de').slice(0,2).toLowerCase();if(!LANGS.includes(l))l='en'}return l})();
+if(['en','fr'].includes(LANG)){const m=document.querySelector('link[rel=manifest]');if(m)m.href='/manifest-'+LANG+'.webmanifest'}
 const LX=(()=>{if(LANG==='de')return null;try{return JSON.parse(document.getElementById('lang-'+LANG).textContent)}catch(e){return null}})();
 const UI=LX?LX.ui:null;
 const LXI=new Set(['b','i','em','strong','u','sup','sub']);
@@ -1892,6 +1897,8 @@ function setLang(l){if(!LANGS.includes(l))return;try{localStorage.setItem('truth
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG=n=>'img/'+n+'.webp';
+/* Noch unbekannte Personen: neutraler Schattenriss statt des abgedunkelten Porträts */
+const UMRISS="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%231d1714'/%3E%3Cpath d='M150 92c39 0 63 30 63 72s-25 82-63 82-63-40-63-82 24-72 63-72zM22 400c4-78 46-112 100-124 16 14 40 14 56 0 54 12 96 46 100 124z' fill='%23090706'/%3E%3C/svg%3E";
 
 /* =========== DER FALL =========== */
 const EV={
@@ -2263,7 +2270,7 @@ function kaufGate(art,weiter){if(frei1()){if(weiter)weiter();return}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gate]');if(g){const a=g.dataset.gate||'a2';if(a==='a2'&&S.act===1&&!frei1()&&wdDa())return wdVor();return kaufGate(a,a==='sol'?()=>{closeSheet();tab('sol')}:()=>checkAct(true))}
   if(e.target.closest('[data-kaufre]'))location.reload()});
 document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfKauf&&window.tfKauf.wennFrei)window.tfKauf.wennFrei(()=>{if($('#home').classList.contains('on'))renderHome();if($('#case').classList.contains('on'))checkAct(true)})}catch(e){}});
-const LOCKED=[{t:Lt('Fall 2'),m:LANG==='fr'?'Londres · 1910':'London · 1910',g:Lt('In Vorbereitung'),i:'cover_london',c:'gb',f:'fall2',n:Lt('Die Sängerin von Islington')},{t:Lt('Fall 3'),m:'Chicago · 1924',g:Lt('In Vorbereitung'),i:'cover_chicago',c:'us',f:'fall3',n:Lt('Das Lösegeld von Kenwood')},{t:Lt('Fall 4'),m:'Paris · 1919',g:Lt('In Vorbereitung'),i:'cover_zug',c:'fr'},{t:Lt('Fall 5'),m:LANG==='fr'?'Brême · 1828':'Bremen · 1828',g:Lt('In Vorbereitung'),i:'cover_bremen',c:'de'}];
+const LOCKED=[{t:Lt('Fall 2'),m:LANG==='fr'?'Londres · 1910':'London · 1910',g:Lt('In Vorbereitung'),i:'cover_london',c:'gb',f:'fall2',n:Lt('Die Sängerin von Islington')},{t:Lt('Fall 3'),m:'Chicago · 1924',g:Lt('In Vorbereitung'),i:'cover_chicago',c:'us',f:'fall3',n:Lt('Das Lösegeld von Kenwood')},{t:Lt('Fall 4'),m:'Paris · 1919',g:Lt('In Vorbereitung'),i:'cover_zug',c:'fr'},{t:Lt('Fall 5'),m:LANG==='fr'?'Bologne · 1902':'Bologna · 1902',g:Lt('In Vorbereitung'),i:'cover_bologna',c:'it'}];
 /* Fassung 8.11: Fälle aufsteigend; der Fall aus dem eigenen Land der Sprache wird hervorgehoben (Bernd, 16.12.) */
 const LANDN={de:Lt('Aus Deutschland'),gb:Lt('Aus Großbritannien'),us:Lt('Aus den USA'),fr:Lt('Aus Frankreich')};
 function lockHome(c){return (LANG==='de'?['de']:LANG==='fr'?['fr']:['gb','us']).includes(c.c)}
@@ -2330,7 +2337,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.69';
+const TFVER='8.70';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -3274,7 +3281,7 @@ function renderAkte(){
   <div class="grp" style="margin-top:4px">Die Nacht vom 13. auf den 14. Mai</div>
   <ol class="tl">${tl}</ol>
   <div class="grp">Deine Ermittlungstafel</div>
-  <div class="sus">${tafP().map(k=>{const p=P[k],l=S.sus[k]||0;if(p.act>S.act)return Lh`<div class="su" style="opacity:.45"><img src="${IMG(k)}" alt="" style="filter:grayscale(1) brightness(.3) blur(2px)"><div class="i"><b>???</b><span>Tritt in ${ACTS[p.act].k} auf</span></div></div>`;
+  <div class="sus">${tafP().map(k=>{const p=P[k],l=S.sus[k]||0;if(p.act>S.act)return Lh`<div class="su" style="opacity:.45"><img src="${UMRISS}" alt=""><div class="i"><b>???</b><span>Tritt in ${ACTS[p.act].k} auf</span></div></div>`;
     const kn=tfKnown(k),nS=kn.length,nM=kn.filter(t=>!t.d&&S.tf[t.id]).length,nw=nS>((S.tn||{})[k]||0);
     return `<div class="su"><img src="${IMG(k)}" alt=""><button class="i" data-su="${k}"><b>${p.n}</b><span>${nS?`${nS} ${nS>1?Lt('Einträge'):Lt('Eintrag')}${nM?Lh`, ${nM} eingeschätzt`:''}${nw?Lt(' · <em>neu</em>'):''}`:Lt('Noch nichts bekannt')}</span></button><button class="lvl l${l}" data-lv="${k}">${LVL[l]}</button></div>`}).join('')}</div>
   ${tafP().length?Lh`<p class="cap2">Tippe auf einen Namen: Dort sammelt sich, was über diese Person behauptet wird, nach Motiv, Gelegenheit, Mittel und Alibi. Hake ab, was du für bestätigt oder widerlegt hältst.</p>`:Lh`<p class="cap2">Noch leer. Schätze Personen selbst ein, im Verhör oben rechts oder auf der Pinnwand. Was über sie behauptet wird, sammelt sich dann hier.</p>`}
@@ -3623,7 +3630,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(titleFitSoon);
 titleFitSoon();
 function renderPer(){
   const card=k=>{const p=P[k],hid=!!p.cnd&&!p.cnd(),lock=p.act>S.act||hid,nl=(p.lies||[]).filter((l,i)=>S.lies.includes(k+':'+i)).length,as=S.asked[k]||[],op=lock||(S.mode==='p'&&ai&&!ai.server)?0:p.qs.filter((x,i)=>qOk(x)&&!as.includes(i)).length;
-   return `<button class="per ${lock?'lock':''}" data-pp="${k}" ${lock?'aria-disabled="true"':''}><img src="${IMG(k)}" alt="" loading="lazy">${lock?`<span class="tag">${p.act>S.act?ACTS[p.act].k:Lt('Spur fehlt')}</span>`:S.sus[k]?`<span class="tag l${S.sus[k]}">${LVL[S.sus[k]]}</span>`:p.cnd&&!(S.log[k]||[]).length?Lh`<span class="tag l1">Neu</span>`:''}<span class="bds">${nl?Lh`<span class="li">✓ ${nl} ${Lpl(nl,'Lüge','Lügen')} entlarvt</span>`:''}${op?Lh`<span>${op} offen</span>`:''}</span><div class="nm"><h3 style="--w:${lock?3:tfBreit(p.n)}">${lock?'???':p.n}</h3><p>${lock?Lt('Noch unbekannt'):p.r}</p></div></button>`};
+   return `<button class="per ${lock?'lock':''}" data-pp="${k}" ${lock?'aria-disabled="true"':''}><img src="${lock?UMRISS:IMG(k)}" alt="" loading="lazy">${lock?`<span class="tag">${p.act>S.act?ACTS[p.act].k:Lt('Spur fehlt')}</span>`:S.sus[k]?`<span class="tag l${S.sus[k]}">${LVL[S.sus[k]]}</span>`:p.cnd&&!(S.log[k]||[]).length?Lh`<span class="tag l1">Neu</span>`:''}<span class="bds">${nl?Lh`<span class="li">✓ ${nl} ${Lpl(nl,'Lüge','Lügen')} entlarvt</span>`:''}${op?Lh`<span>${op} offen</span>`:''}</span><div class="nm"><h3 style="--w:${lock?3:tfBreit(p.n)}">${lock?'???':p.n}</h3><p>${lock?Lt('Noch unbekannt'):p.r}</p></div></button>`};
   $('#p-per').innerHTML=Lh`${guideNote('per')}<p class="cap2 pcap">Wen du für verdächtig hältst, entscheidest du selbst: im Verhör oben rechts oder auf der Pinnwand.</p><div class="ppl">${ORDER.map(card).join('')}</div>`;
 }
 $('#p-per').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const k=b.dataset.pp;if(P[k].act>S.act)return toast(Lh`Diese Person tritt erst in ${ACTS[P[k].act].k} auf.`);if(P[k].cnd&&!P[k].cnd())return toast(Lt('Wer das ist, musst du erst herausfinden.'));openChat(k)});

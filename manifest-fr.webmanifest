@@ -1,0 +1,37 @@
+{
+  "id": "/spiel.html",
+  "name": "Truth Files – Jeu d’enquête d’après de vraies affaires",
+  "short_name": "Truth Files",
+  "description": "De vraies affaires criminelles. C’est toi qui enquêtes.",
+  "lang": "fr",
+  "start_url": "/app/?quelle=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0908",
+  "theme_color": "#0b0908",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

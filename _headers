@@ -1,6 +1,7 @@
 # Wie bisher bei GitHub: andere Adressen (Gruppenserver) dürfen Bilder und Töne laden.
 /*
   Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
 
 # Testadresse nie bei Google
 https://:name.:konto.workers.dev/*
@@ -19,4 +20,4 @@ https://:name.:konto.workers.dev/*
   Cache-Control: public, max-age=600
 /*.woff2
   ! Cache-Control
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=2592000
