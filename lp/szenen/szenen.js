@@ -96,7 +96,7 @@ p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;
 .karte.zu{opacity:0;pointer-events:none}.karte h2{margin:0;max-width:22em;font:400 calc(18px*var(--f))/1.35 'Special Elite',SE,monospace;color:var(--gold)}
 .karte p{max-width:19em;font:400 calc(25px*var(--f))/1.3 'TF Playfair','Playfair Display',PF,Georgia,serif;text-wrap:balance}.karte small{font-size:calc(14px*var(--f));color:#a89a8e;min-height:1.4em}
 .karte img{width:min(46vw,190px,30vh);aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
-.karte>.weg{position:absolute;right:14px;top:calc(8px + env(safe-area-inset-top))}
+.karte>.weg{position:absolute;right:max(14px,calc(50% - 320px));top:calc(8px + env(safe-area-inset-top))}
 .nacht canvas,.nacht img{position:absolute;pointer-events:none}.nacht .haus{left:0;top:0;width:100%;height:58%}
 .nacht .tonne{position:absolute;left:0;right:0;bottom:0;height:52%;overflow:hidden;touch-action:none}
 .nacht .tonne::before{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:30%;background:linear-gradient(#070406,#07040600);pointer-events:none}
