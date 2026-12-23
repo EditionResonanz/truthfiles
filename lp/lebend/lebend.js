@@ -93,8 +93,20 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.plat
 function takt4(){let z={o:0,w:0,e:.5,s:0},ziel=[0,0],bis=0,i=0,vor=null;return{lies(n){const dt=vor==null?.02:Math.min(.2,n-vor);vor=n;
   if(n>bis){i++;const zu=i%2,p=i>18&&zu&&Math.random()<.25;if(p)i=0;ziel=zu?[p?-.02:.06,ziel[1]*.5]:[.3+Math.random()*.45,Math.random()*1.5-.75];bis=n+(p?.38:zu?.07+Math.random()*.05:.09+Math.random()*.1)}
   const f=1-Math.pow(.62,dt*60);z={o:z.o+(ziel[0]-z.o)*f,w:z.w+(ziel[1]-z.w)*f*.7,e:.5,s:1};return z}}}
+/* Lautstärke der Live-Stimme: Die Stimmen kommen sehr verschieden laut an (gemessen 23.12.2026: -33 bis -18 LUFS). Gemessen wird vor der Verzögerung mit
+   Ohrgewichtung (wie LUFS), Pausen zählen nicht; der Regler führt auf -18,5 wie die festen Aufnahmen, höchstens +18 und -6 dB. Der Begrenzer fängt Spitzen ab.
+   Der Lautstärkeregler des Spiels wirkt schon in der Quelle, deshalb wandert das Ziel mit ihm mit. Klappt etwas nicht, spielt der Ton wie bisher. */
+function laut(a,s,d){let g,b;try{const C=AC,p=C.createBiquadFilter(),k=C.createBiquadFilter(),m=C.createAnalyser(),n=C.createGain();g=C.createGain();b=C.createDynamicsCompressor();
+  p.type='highshelf';p.frequency.value=1500;p.gain.value=4;k.type='highpass';k.frequency.value=38;k.Q.value=.5;m.fftSize=2048;
+  b.threshold.value=-4;b.knee.value=0;b.ratio.value=20;b.attack.value=.002;b.release.value=.12;n.gain.value=.79;
+  s.connect(p);p.connect(k);k.connect(m);d.connect(g);g.connect(b);b.connect(n);n.connect(C.destination);
+  const x=new Float32Array(2048);let W=[];g.gain.value=1;
+  const u=setInterval(()=>{if(a.ended||a.tfAus){clearInterval(u);return}if(a.paused)return;m.getFloatTimeDomainData(x);let e=0;for(let i=0;i<2048;i++)e+=x[i]*x[i];e/=2048;const v=Math.max(.05,a.volume||0);e/=v*v;
+    if(e<3e-6)return;W.push(e);const M=W.reduce((q,y)=>q+y,0)/W.length,o=W.filter(y=>y>M*.1),L=-.7+10*Math.log10(o.reduce((q,y)=>q+y,0)/o.length);
+    const z=10**(Math.max(-6,Math.min(18,-18.5-L))/20);g.gain.setTargetAtTime(z,C.currentTime,W.length<12?.05:.5)},40)}
+  catch(e){try{d.disconnect()}catch(_){}d.connect(AC.destination)}}
 async function live(a){try{if(!a||a.tfLeb||!O.chat)return;const mi=['ernst','ruhe','grueb'][Math.random()*3|0];if(IOS){a.tfLeb=1;LV={a,h:takt4(),ort:'chat',mi};return}if(a.crossOrigin!=='anonymous')return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,400))]);if(AC.state!=='running')return;
-  a.tfLeb=1;const s=AC.createMediaElementSource(a),h=hoerer(AC),d=AC.createDelay(.5);d.delayTime.value=VERZUG;s.connect(d);d.connect(AC.destination);s.connect(h.a);a.addEventListener('play',()=>{if(AC.state!=='running')AC.resume().catch(()=>{})});LV={a,h,ort:'chat',mi}}catch(e){}}
+  a.tfLeb=1;const s=AC.createMediaElementSource(a),h=hoerer(AC),d=AC.createDelay(.5);d.delayTime.value=VERZUG;s.connect(d);laut(a,s,d);s.connect(h.a);a.addEventListener('play',()=>{if(AC.state!=='running')AC.resume().catch(()=>{})});LV={a,h,ort:'chat',mi}}catch(e){}}
 /* Zuhören und Überlegen: kleine Reaktionen zwischen Frage und Antwort. Für alle Figuren gleich, damit sie nichts verraten. */
 function tu(ort,was){const o=O[ort];if(!o||!o.f)return;const s=Math.random()<.5?1:-1;if(was==='ruhe'){if(o.tu){o.tu=0;if(!o.rk&&!(LV&&LV.lief))o.f.still()}return}
   if(was==='denkt')geste(o);o.f.rede=null;o.rk=null;o.tu=performance.now()+(was==='denkt'?9000:2600);o.f.haltung(was==='denkt'?{mi:'grueb',g:.75*s,y:.2*s,n:.12}:{mi:'ernst',gu:.9,n:.4,g:.2*s})}
