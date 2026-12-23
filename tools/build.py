@@ -243,7 +243,7 @@ def case(l, n=1):
         'STEPS': '\n      '.join(f'<li class="rv"><img src="{bild(s["img"])}" alt="{e(s["alt"])}" loading="lazy"><span class="no">{s["no"]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for s in t['steps']),
         'COVERS': '\n        '.join(f'<a class="open" href="../{slug(l, m)}/" data-fall="fall{m}"><figure><img src="{R}{COVER[m]}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(m)))}</b>{e(txt(l, m)["case_h"])}<small data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</small></figcaption></figure></a>' for m in FAELLE if m != n),
         'CARDS': '\n      '.join(f'<button class="card" style="--rot:{ROTS[i % len(ROTS)]}deg" aria-label="{e(p["n"])}, {e(p["r"])}. {e(t["flip"])}"><span class="pin"></span><div class="flip"><div class="face"><img src="{bild(p["id"])}" alt="{e(p["n"])}, {e(p["r"])}" loading="lazy" width="{560 if n == 1 else 720}" height="{746 if n == 1 else 960}"><span>{e(p["n"])}</span><small>{e(p["r"])}</small></div><div class="back"><b>{e(t["note"])}</b>{e(p["b"])}</div></div></button>' for i, p in enumerate(t['people'])),
-        'ORTE': orte(t, bild) if t.get('orte') else '', 'FRAGEN': fragen(t, R) if t.get('fragen') else '',
+        'ORTE': orte(t, bild) if t.get('orte') else '', 'FRAGEN': fragen(t, R, t['fragen_knopf'] if n == 1 else t['play_free']) if t.get('fragen') else '',
         'JSONLD': jsonld_case(l, n),
         'I18N': json.dumps({**{k: t[k] for k in ('clues', 'people', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'note', 'flip', 'snd_on', 'snd_off')}, **zahlen, **({'auftritt': t['auftritt']} if n == 1 else {})}, ensure_ascii=False).replace('</', '<\\/'),
     })
@@ -265,7 +265,7 @@ def orte(t, bild):
 </section>
 '''
 
-def fragen(t, R):
+def fragen(t, R, knopf):
     link = lambda q: f'<br><a href="{e(q["link"][0])}">{e(q["link"][1])}</a>' if q.get('link') else ''
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in t['fakten'])
     qa = '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}{link(q)}</p></details>' for q in t['fragen'])
@@ -279,7 +279,7 @@ def fragen(t, R):
     <div class="qa">
       {qa}
     </div>
-    <p class="rv schluss"><a class="btn big" href="{R}{e(t['play_url'])}" data-weiter>{e(t['play_free'])}</a> <a class="btn ghost gplay" href="{PLAY_URL}" rel="noopener">{e(t['gplay'])}</a></p>
+    <p class="rv schluss"><a class="btn big" href="{R}{e(t['play_url'])}" data-weiter>{e(knopf)}</a> <a class="btn ghost gplay" href="{PLAY_URL}" rel="noopener">{e(t['gplay'])}</a></p>
   </div>
 </section>
 '''

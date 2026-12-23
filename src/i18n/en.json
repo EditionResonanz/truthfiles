@@ -478,5 +478,15 @@
     "Family",
     "Handwriting"
   ],
-  "themen_h": "Ways to play"
+  "themen_h": "Ways to play",
+  "fakten": [["Place and time", "Saxony, May 1907"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+  "fragen_h": "Questions about this whodunit.",
+  "fragen_knopf": "Play Act I for free",
+  "fragen": [
+    {"q": "Did the case behind “The Bridegroom of Silberberg” really happen?", "a": "Yes, in Saxony, Germany, in 1907. We invented the town of Silberberg and the names of everyone involved. The real case, with sources, is waiting for you once the verdict is in."},
+    {"q": "Is this a good case to start with?", "a": "Yes. The crime scene leads you in step by step, and you need no experience. In the very first act you search the dead man’s room, question witnesses and catch someone lying."},
+    {"q": "Do I have to install anything or sign up?", "a": "No. The case runs right in your browser, without an account. Your progress is saved on your device, so you can pick up later exactly where you left off. There is also an app for Android."},
+    {"q": "How does a murder mystery night with friends work?", "a": "Every device gets its own folders: nobody else knows what is in yours until you tell them. The only way to the solution is to talk to each other. It works with 2 to 6 devices and up to twelve people, in one room or on a video call. One person unlocks the case, and that covers everyone.", "link": ["/g/?f=fall1&lang=en", "Start a group for Case 1"]},
+    {"q": "How much does “The Bridegroom of Silberberg” cost?", "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for all three. No subscription, no ads."}
+  ]
 }

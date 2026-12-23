@@ -482,5 +482,15 @@
     "Familie",
     "Handschrift"
   ],
-  "themen_h": "So könnt ihr spielen"
+  "themen_h": "So könnt ihr spielen",
+  "fakten": [["Ort und Zeit", "Sachsen, Mai 1907"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
+  "fragen_h": "Fragen zu diesem Krimi zum Mitraten.",
+  "fragen_knopf": "Akt I gratis spielen",
+  "fragen": [
+    {"q": "Gab es den Fall aus „Der Bräutigam von Silberberg“ wirklich?", "a": "Ja, in Sachsen, im Jahr 1907. Die Stadt Silberberg haben wir erfunden, ebenso die Namen der Beteiligten. Den echten Fall legen wir dir mit Quellen vor, sobald dein Urteil gefallen ist."},
+    {"q": "Ist das der richtige Fall für den Einstieg?", "a": "Ja. Der Tatort führt dich Schritt für Schritt hinein, Vorwissen brauchst du keins. Schon im ersten Akt untersuchst du das Zimmer des Toten, befragst Zeugen und erwischst jemanden beim Lügen."},
+    {"q": "Muss ich etwas installieren oder mich anmelden?", "a": "Nein. Der Fall läuft direkt im Browser, ohne Konto. Dein Spielstand bleibt auf deinem Gerät gespeichert, und du machst später dort weiter, wo du aufgehört hast. Für Android gibt es zusätzlich eine App."},
+    {"q": "Wie läuft ein Krimiabend mit mehreren ab?", "a": "Jedes Gerät bekommt eigene Mappen: Was in deiner steht, wissen die anderen erst, wenn du es erzählst. So müsst ihr miteinander reden, um auf die Lösung zu kommen. Es gehen 2 bis 6 Geräte und bis zu zwölf Personen, im selben Raum oder per Videoanruf. Eine Person schaltet den Fall frei, das gilt dann für alle.", "link": ["/g/?f=fall1&lang=de", "Gruppe für Fall 1 eröffnen"]},
+    {"q": "Was kostet „Der Bräutigam von Silberberg“?", "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für alle drei. Es gibt kein Abo und keine Werbung."}
+  ]
 }

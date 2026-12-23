@@ -484,5 +484,15 @@
     "Famille",
     "Écriture"
   ],
-  "themen_h": "Façons de jouer"
+  "themen_h": "Façons de jouer",
+  "fakten": [["Lieu et date", "Saxe, mai 1907"], ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"], ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand et anglais, doublage intégral"], ["Appareils", "téléphone, tablette, ordinateur"]],
+  "fragen_h": "Questions sur cette enquête policière.",
+  "fragen_knopf": "Jouer l’acte I gratuitement",
+  "fragen": [
+    {"q": "L’affaire du « Fiancé de Silberberg » a-t-elle vraiment eu lieu ?", "a": "Oui, en Saxe, en Allemagne, en 1907. La ville de Silberberg est inventée, tout comme les noms des personnages. La véritable affaire t’est racontée, sources à l’appui, une fois le verdict rendu."},
+    {"q": "Est-ce une bonne affaire pour débuter ?", "a": "Oui. La scène de crime te guide pas à pas, sans aucune connaissance préalable. Dès le premier acte, tu fouilles la chambre du mort, tu interroges des témoins et tu prends quelqu’un en flagrant délit de mensonge."},
+    {"q": "Faut-il installer quelque chose ou créer un compte ?", "a": "Non. L’enquête se joue directement dans le navigateur, sans compte. Ta progression est enregistrée sur ton appareil et tu reprends plus tard au même endroit. Une application est aussi disponible sur Android."},
+    {"q": "Comment se passe une soirée enquête à plusieurs ?", "a": "Chaque appareil reçoit ses propres dossiers : les autres ignorent ce que contient le tien tant que tu ne le leur dis pas. Pour trouver la solution, il faut donc se parler. Cela marche avec 2 à 6 appareils et jusqu’à douze personnes, dans la même pièce ou en visio. Une seule personne débloque l’affaire, et tout le monde peut jouer.", "link": ["/g/?f=fall1&lang=fr", "Créer un groupe pour l’affaire 1"]},
+    {"q": "Combien coûte « Le Fiancé de Silberberg » ?", "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour les trois. Ni abonnement ni publicité."}
+  ]
 }
