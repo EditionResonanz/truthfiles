@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt · Truth Files</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>body{margin:0;background:#0b0908;color:#efe6d4;font:17px/1.6 Georgia,'Times New Roman',serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.brand{color:#efe6d4;text-decoration:none;font:italic 700 22px Georgia,serif}.brand b{color:#b3261e}
+main{max-width:720px;margin:0 auto;padding:24px 22px 70px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:.4em 0 .3em}
+h2{font-size:22px;margin:1.8em 0 .4em;color:#e7c98d}
+p,li{color:#d8cdb8;overflow-wrap:anywhere}a{color:#c9a25c}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25c;margin:0}
+.lead{font-size:20px}.btn{display:inline-block;margin-top:18px;background:#9b1c1c;color:#fff;text-decoration:none;padding:13px 22px;font:600 16px system-ui,sans-serif}
+.dim{color:#9d917c;font-size:15px}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><span>Truth</span> <b>Files</b></a></header>
+<main>
+<style>
+.kf{margin-top:28px}.kf[hidden],.kf [hidden]{display:none}
+.kf label{display:block;margin:0 0 18px;font:600 15px system-ui,sans-serif;color:#efe6d4}
+.kf label small{font-weight:400;color:#b5a892}
+.kf input,.kf select,.kf textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 12px;font:16px/1.45 system-ui,sans-serif;color:#efe6d4;background:#17110e;border:1px solid #7d6a50;border-radius:3px}
+.kf textarea{min-height:190px;resize:vertical}
+.kf select option{background:#17110e;color:#efe6d4}
+.kf [aria-invalid=true]{border-color:#ff8a7a}
+.kf :focus-visible{outline:3px solid #e7c98d;outline-offset:2px}
+.kf .btn{border:0;cursor:pointer;margin:6px 12px 0 0;border-radius:3px}.kf .btn:disabled{opacity:.6;cursor:default}
+.kf .zaehler{display:block;margin-top:6px;font:400 13px system-ui,sans-serif;color:#9d917c;text-align:right}
+.kf .honig{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kf h2{outline:0}.kf .meldung{min-height:1.6em;color:#ffb3a6;font-weight:600}
+</style>
+<p class="kicker">Truth Files</p>
+<h1>Kontakt</h1>
+<p class="lead">Eine Frage zum Spiel, ein Problem mit einem Kauf, ein Fehler, den du gefunden hast? Schreib uns hier. Die Nachricht geht direkt an unser Postfach.</p>
+<div class="kf" data-kontakt>
+<script type="application/json">{"fehlt": {"email": "Bitte prüfe die E-Mail-Adresse.", "text": "Bitte schreib uns ein paar Worte mehr (mindestens 10 Zeichen)."}, "lang": "Die Nachricht ist zu lang (höchstens 5.000 Zeichen).", "links": "Bitte höchstens drei Links in die Nachricht setzen.", "wartet": "Wird gesendet …", "grenze": "Du hast gerade schon mehrere Nachrichten geschickt. Bitte versuch es später noch einmal.", "alt": "Die Seite war zu lange offen. Bitte lade sie neu und schick die Nachricht noch einmal.", "stoerung": "Das hat gerade nicht geklappt. Versuch es gleich noch einmal oder schreib an post@truthfiles.app.", "danke": "Wir antworten dir so bald wie möglich an {e}. Sieh bei Gelegenheit auch im Spam-Ordner nach.", "zeichen": "{n} von 5.000 Zeichen"}</script>
+<form novalidate hidden>
+<label>Worum geht es?<select name="art"><option value="frage">Frage zum Spiel</option><option value="kauf">Kauf oder Freischaltung</option><option value="fehler">Fehler melden</option><option value="presse">Presse oder Zusammenarbeit</option><option value="recht">Datenschutz oder Recht</option><option value="sonst">Etwas anderes</option></select></label>
+<label>Dein Name <small>(freiwillig)</small><input name="name" maxlength="100" autocomplete="name"></label>
+<label>Deine E-Mail-Adresse<input name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" required><small>Dorthin schicken wir unsere Antwort.</small></label>
+<label>Deine Nachricht<textarea name="text" maxlength="5000" required></textarea><small>Bei einem Kauf hilft uns das Kaufdatum oder die Bestellnummer, bei einem Fehler Fall, Gerät und Browser.</small><span class="zaehler" aria-live="off"></span></label>
+<div class="honig" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="tf_hz" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Nachricht senden</button>
+</form>
+<div class="fertig" hidden><h2>Danke, deine Nachricht ist angekommen</h2><p class="danke"></p></div>
+<p class="meldung" role="status"></p>
+</div>
+<p class="dim">Einen Kauf widerrufen kannst du am schnellsten auf der Seite <a href="../widerruf/">Vertrag widerrufen</a>. Lieber per E-Mail? Schreib an <a href="mailto:post@truthfiles.app">post@truthfiles.app</a>. Was mit deinen Angaben geschieht, steht im <a href="../datenschutz/">Datenschutz</a>.</p>
+<script src="../../lp/kontakt.js" defer></script>
+<p><a class="btn" href="../">Zur Startseite</a></p>
+</main>
+</body>
+</html>

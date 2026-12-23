@@ -152,9 +152,16 @@ IMP = {
 import seiten_fr
 VENTE = {}
 for alt, neu in ((POST, seiten_fr.POST), (PRIV, seiten_fr.PRIV), (IMP, seiten_fr.IMP), (VENTE, seiten_fr.VENTE)): alt.update(neu)
+import kontakt_seiten; kontakt_seiten.einbauen(IMP, PRIV)   # Kontaktformular: Zeile im Impressum, Abschnitt im Datenschutz
 
 def build(root, langs):
     from widerruf_seiten import WIDERRUF
+    from kontakt_seiten import KONTAKT
+    for l in langs:
+        if l not in KONTAKT: continue
+        slug, title, back, body = KONTAKT[l]
+        d = os.path.join(root, l, slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(l, title, body, back, 'noindex, follow'))
     for l in langs:
         if l not in WIDERRUF: continue
         slug, title, back, body = WIDERRUF[l]
