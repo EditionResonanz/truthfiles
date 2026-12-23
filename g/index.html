@@ -107,6 +107,13 @@ body.breit .blatt .in{min-height:0;margin:40px auto;border-radius:16px;border:1p
 .chip{display:inline-block;width:auto;margin:4px 6px 4px 0;padding:8px 12px;font-size:14px;font-weight:500;border-radius:20px;background:#1d121b;border:1px solid var(--line);text-align:left;overflow-wrap:normal}
 .chip.pin{border-color:#6b5a63}.chip.neu{border-color:var(--red)}
 .unter{font:600 12px Inter;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
+.vkb{margin:14px 0;padding:14px;border:1px solid #e6b34a;border-radius:14px;background:var(--card)}
+.vkb>button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:8px 12px;font-size:19px;line-height:1.2;background:#e6b34a;color:#1c1108}.vkb svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.vkb details{margin-top:4px}.vkb summary{display:flex;align-items:center;gap:8px;min-height:44px;color:#e6b34a;font-size:14px;font-weight:600;cursor:pointer;list-style:none}.vkb summary::-webkit-details-marker{display:none}
+.vkb summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.vkb details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.vkb p{font-size:15px}.vkb p+p{margin-top:8px;color:var(--mute)}
+.verb{margin:10px 0;padding:12px 14px;border:1px solid #e6b34a;background:#2f2118;color:var(--ink);font-size:15px;font-weight:400;text-align:left;overflow-wrap:normal}.verb small{display:block;color:#e6b34a;font:600 13px Inter;margin-bottom:2px}.verb b{font-weight:600}
+.fxv{display:block;margin:4px 0 10px;color:#e6b34a;font-weight:600;font-size:15px}
 .bew{background:var(--paper);color:#2a1d14;border-radius:4px;padding:12px 14px;margin:12px 4px;box-shadow:0 6px 16px rgba(0,0,0,.45);position:relative;cursor:pointer;text-align:left;width:calc(100% - 8px);display:block;font-weight:400}
 .bew b{font:700 17px "Playfair Display",serif;display:block}
 .bew small{display:block;font:500 12px Inter;color:#6d5545;margin-top:4px}
@@ -262,6 +269,8 @@ T.fr = {
   pend:n=>n+' n’a encore rien affirmé à ce sujet que tu puisses réfuter. Pose d’abord la question.',
   neuMappe:'Nouveau dans ton dossier', neuErk:'Nouvelle déduction', quelle:'Source', gefundenVon:'Trouvé par',
   anTafel:'Épingler au tableau', haengt:'Déjà au tableau', verkn:'Relier à un autre indice', verknT:'Avec quoi va cet indice ?', verknH:'Deux indices qui prouvent quelque chose ensemble donnent une déduction pour tout le monde.',
+  vk:'Relier les indices', vkW:'Comment relier deux indices', vkX:'Deux indices en disent souvent plus ensemble que séparément. Touche le bouton, puis choisis l’un après l’autre les deux indices qui vont ensemble. S’ils correspondent, vous obtenez tous une déduction. Cela ne coûte aucune action.', vkY:'Tu peux prendre tout ce qui se trouve dans tes dossiers ou au tableau. Si quelqu’un vous confirme le lien pendant un interrogatoire, il est noté automatiquement.',
+  vk1:'Quels indices vont ensemble\u00a0?', vk1H:'Choisis le premier indice.', vk2:x=>'Choisi\u00a0: '+x, vk2H:'Qu’est-ce qui va avec\u00a0?', verb:'Indices reliés', verbVon:n=>'Lien confirmé\u00a0: '+n+'.',
   passtNicht:'Ces deux indices ne vont pas ensemble.', keinSchritt:'Plus aucune action', nurRunde:'Seulement au prochain tour d’enquête',
   erkenntnisse:'Déductions', beweise:'Preuves', notizen:'Notes', tafelH:'Touche un indice pour le lire ou le relier.',
   geben:'Donner une action', gegeben:'Action donnée',
@@ -582,6 +591,8 @@ Object.assign(T.de, {
   pend:n=>n+' hat dazu noch nichts behauptet, was du widerlegen könntest. Frag zuerst nach.',
   neuMappe:'Neu in deiner Mappe', neuErk:'Neue Erkenntnis', quelle:'Quelle', gefundenVon:'Gefunden von',
   anTafel:'An die Tafel heften', haengt:'Hängt an der Tafel', verkn:'Mit einem anderen Indiz verknüpfen', verknT:'Womit gehört das zusammen?', verknH:'Zwei Indizien, die zusammen etwas beweisen, ergeben eine Erkenntnis für alle.',
+  vk:'Indizien verknüpfen', vkW:'So geht das Verknüpfen', vkX:'Zwei Indizien verraten zusammen oft mehr als jedes für sich. Tippe auf den Knopf und wähle nacheinander die beiden, die zusammengehören. Passen sie, gewinnt ihr alle eine Erkenntnis. Das kostet keinen Schritt.', vkY:'Du kannst alles nehmen, was in deinen Mappen liegt oder an der Tafel hängt. Bestätigt euch jemand im Verhör den Zusammenhang, wird er von selbst eingetragen.',
+  vk1:'Welche beiden gehören zusammen?', vk1H:'Wähle das erste Indiz.', vk2:x=>'Gewählt: '+x, vk2H:'Was gehört dazu?', verb:'Indizien verknüpft', verbVon:n=>n+' hat den Zusammenhang bestätigt.',
   passtNicht:'Das passt nicht zusammen.', keinSchritt:'Kein Schritt mehr übrig', nurRunde:'Erst in der nächsten Ermittlungsrunde',
   erkenntnisse:'Erkenntnisse', beweise:'Beweise', notizen:'Notizen', tafelH:'Tippe ein Indiz an, um es zu lesen oder zu verknüpfen.',
   geben:'Schritt abgeben', gegeben:'Schritt abgegeben',
@@ -610,15 +621,17 @@ Object.assign(T.en, {
   wieviele:'For 2 to 6 devices: phone, tablet, laptop or PC. From 7 people, play two to a device.', druck:'Case files to print (PDF)', druckH:'For game night: a file for every role and sealed evidence sheets. Works without them too.', solo:'Rather investigate alone',
   abschn:['Tuesday, morning','Tuesday, noon','Tuesday, afternoon','Tuesday, evening','Tuesday, night','Wednesday, morning','Wednesday, noon','Wednesday, afternoon','Wednesday, evening','Wednesday, the last hour'],
   nachspiel:'Extra time', nachspielT:'Time is up. You may keep investigating, but you cannot earn more than three stars now.',
-  schrittInfo:'Asking, presenting, searching and examining cost one step each. Pinning and linking are free.',
+  schrittInfo:'Asking, presenting, searching and examining cost one step each. Pinning and connecting are free.',
   verhoere:'Interviews', tatort:'Crime scene', indizien:'Evidence in this file', nachrichten:'Messages', leerMappe:'Nothing to do here right now. Give your steps away or help at the board.',
   offeneFr:n=>n===1?'1 question':n+' questions', keineFr:'all asked', vertretungFuer:'covering',
   vorlegen:'Present evidence', vorlegenT:'What do you present?', vorlegenH:'You can present anything in your files or on the board.',
   pend:n=>n+' has not yet claimed anything about this that you could disprove. Ask first.',
   neuMappe:'New in your file', neuErk:'New deduction', quelle:'Source', gefundenVon:'Found by',
-  anTafel:'Pin to the board', haengt:'On the board', verkn:'Link with another piece of evidence', verknT:'What does this belong with?', verknH:'Two pieces of evidence that prove something together give a deduction for everyone.',
+  anTafel:'Pin to the board', haengt:'On the board', verkn:'Connect with another piece of evidence', verknT:'What does this belong with?', verknH:'Two pieces of evidence that prove something together give a deduction for everyone.',
+  vk:'Connect evidence', vkW:'How connecting works', vkX:'Two pieces of evidence often reveal more together than either does alone. Tap the button, then choose the two that belong together, one after the other. If they fit, you all gain a deduction. It costs no step.', vkY:'You can use anything in your files or on the board. If someone confirms the link while you question them, it is added for you.',
+  vk1:'Which two belong together?', vk1H:'Choose the first piece of evidence.', vk2:x=>'Selected: '+x, vk2H:'What goes with it?', verb:'Evidence connected', verbVon:n=>n+' confirmed the link.',
   passtNicht:'These do not fit together.', keinSchritt:'No steps left', nurRunde:'Wait for the next investigation round',
-  erkenntnisse:'Deductions', beweise:'Evidence', notizen:'Notes', tafelH:'Tap a piece of evidence to read or link it.',
+  erkenntnisse:'Deductions', beweise:'Evidence', notizen:'Notes', tafelH:'Tap a piece of evidence to read or connect it.',
   geben:'Give a step', gegeben:'Step given',
   leitBereit:'The key question can now be answered.', leitStart:'Put the key question to a vote', leitNein:'The group stays with suicide. Look at the evidence again.',
   optA:'Suicide', optB:'Murder', leit3:'You know where the poison came from and whose gun it was. You can bring the charge.',
@@ -644,7 +657,7 @@ Object.assign(T.en.fehler, { nicht_deine_mappe:'That is not in your file.', kein
 /* ---------- Fallpaket, Bilder, Ton ---------- */
 const medien = () => (F && F.medien) || 'https://truthfiles.app/';
 const bild = n => { const B = (F && F.BILD) || null; if (B) { if (B.vor && F.P[String(n).split('_')[0]]) n = B.vor + n; n = (B.ers || {})[n] || n; } return medien() + 'img/' + n + '.webp'; };
-let F = null, Fl = null, ICH = null, blatt = null, wahlAuf = null, blattLen = 0, aktGesehen = 0, evt3Gesehen = false, neuEv = {};
+let F = null, Fl = null, ICH = null, blatt = null, blattLen = 0, aktGesehen = 0, evt3Gesehen = false, neuEv = {};
 async function ladeFall() {
   const key = aktFall() + '/' + L;
   if ((F && Fl === key) || ladeFall.l === key) return;
@@ -660,9 +673,9 @@ const mitAz = x => titel(x) + (F && F.AZ[x] ? ' · ' + F.AZ[x] : '');
 const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz','https://truthfiles.app/de/widerruf/','Vertrag widerrufen'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy','https://truthfiles.app/en/withdrawal/','Withdraw from contract here'], fr:['https://truthfiles.app/fr/mentions-legales/','Mentions légales','https://truthfiles.app/fr/confidentialite/','Confidentialité','https://truthfiles.app/fr/retractation/','Renoncer au contrat ici'] };
 const recht = () => { const r = RECHT[L] || RECHT.en; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a> · <a href="${r[4]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[5]}</a></p>`; };
 const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
-let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0;
+let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0, tonLauf = false;   // tonLauf: Es wird gesprochen oder gerade geladen
 let melCtx = null, melZeit = [];   // laufende Melodie eines Tonrätsels
-function tonStop() { tonQ = []; if (melCtx) melodieStop(); if (typeof hoerSpiel === 'function' && hoerSpiel.a) { try { hoerSpiel.a.pause(); } catch {} } if (tonEl) { try { tonEl.pause(); } catch {} } }
+function tonStop() { tonQ = []; tonLauf = false; if (melCtx) melodieStop(); if (typeof hoerSpiel === 'function' && hoerSpiel.a) { try { hoerSpiel.a.pause(); } catch {} } if (tonEl) { try { tonEl.pause(); } catch {} } }
 function ton(keys) {
   tonStop();
   if (!tonAn || !F) return;
@@ -670,11 +683,11 @@ function ton(keys) {
   tonWeiter();
 }
 function tonWeiter() {
-  const c = tonQ.shift();
+  const c = tonQ.shift(); tonLauf = !!c;
   if (!c) return;
-  if (!tonEl) { tonEl = new Audio(); tonEl.preload = 'auto'; tonEl.addEventListener('timeupdate', () => { if (tonEnde && tonEl.currentTime >= tonEnde) { tonEnde = 0; tonEl.pause(); setTimeout(tonWeiter, 350); } }); tonEl.addEventListener('ended', () => { if (tonEnde) { tonEnde = 0; tonWeiter(); } }); }
+  if (!tonEl) { tonEl = new Audio(); tonEl.preload = 'auto'; tonEl.addEventListener('timeupdate', () => { if (tonEnde && tonEl.currentTime >= tonEnde) { tonEnde = 0; tonEl.pause(); setTimeout(tonWeiter, 350); } }); tonEl.addEventListener('ended', () => { if (tonEnde) { tonEnde = 0; tonWeiter(); } }); tonEl.addEventListener('error', () => { tonLauf = false; }); }
   const src = medien() + 'audio/' + L + '/' + F.VP.f[c[0]] + '.mp3';
-  const los = () => { try { tonEl.currentTime = c[1]; } catch {} tonEnde = c[1] + c[2]; tonEl.play().catch(() => { tonEnde = 0; }); };
+  const los = () => { try { tonEl.currentTime = c[1]; } catch {} tonEnde = c[1] + c[2]; tonEl.play().catch(() => { tonEnde = 0; tonLauf = false; }); };
   if (tonEl.src !== src) { tonEl.src = src; tonEl.addEventListener('loadedmetadata', los, { once: true }); tonEl.load(); } else los();
 }
 // Erkenntnisse mit Teilsätzen (xs): nur Sätze zeigen und sprechen, deren Indiz man sieht (wie im Einzelspiel ab 8.24)
@@ -797,6 +810,31 @@ function abstimmungKarte(i) {
   return h + '</div>';
 }
 
+/* ---------- Indizien verknüpfen ---------- */
+// Großer Knopf mit Erklärung. Sie ist offen, bis die ersten zwei Erkenntnisse da sind, danach zu. Wer sie selbst auf- oder zuklappt, behält das so.
+let vkAuf = null;
+function vkKasten() {
+  if (schluss()) return '';
+  return `<div class="vkb"><button data-a="vk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 8.2l7.6 7.6"/></svg><span>${t.vk}</span></button><details${(vkAuf === null ? S.g.ded.length < 2 : vkAuf) ? ' open' : ''}><summary data-vkauf>${t.vkW}</summary><p>${t.vkX}</p><p>${t.vkY}</p></details></div>`;
+}
+// Erst das eine, dann das andere Stück. Ein falsches Paar lässt die Auswahl offen, „Schließen“ geht einen Schritt zurück.
+function vkErstes() {
+  waehle(t.vk1, t.vk1H, () => ICH.sicht, e => waehle(t.vk2(titel(e)), t.vk2H, () => ICH.sicht.filter(x => x !== e), x => { paar = [e, x].sort().join('+'); senden({ t:'verknuepfen', a:e, b:x }); }, blatt));
+}
+// Von selbst verknüpft: Die Zeile steht sofort im Verhör, die Erkenntnis geht auf, wenn die Antwort zu Ende gesprochen ist
+let verbZeit = 0;
+function verbZeig(ids) {
+  clearInterval(verbZeit); const b0 = blatt; if (!b0 || b0.typ !== 'verhoer') return;
+  let still = 0, sprach = false; const ab = Date.now();
+  verbZeit = setInterval(() => {
+    if (blatt !== b0) return clearInterval(verbZeit);
+    if (tonLauf) sprach = true;
+    if (tonLauf || !sprach && Date.now() - ab < 6000) { still = 0; return; }   // ohne Ton bleibt Zeit zum Lesen
+    if (++still < 3) return;
+    clearInterval(verbZeit); oeffne({ typ:'ev', e:ids[0], zurueck:b0 }); ton(tonKeys('ded.' + ids[0]));
+  }, 400);
+}
+
 /* ---------- Meine Mappen ---------- */
 function mappenSeite(i) {
   let h = `<div class="tw" style="margin-top:6px">${esc(i.name)} · ${rollenName(i.rolle, i.anrede)}</div>`;
@@ -806,7 +844,7 @@ function mappenSeite(i) {
     else h += `<p class="mut" style="margin-bottom:10px">${t.wartAndere} (${S.spieler.filter(p => p.fertig && wartetAuf().includes(p.pid)).length}/${wartetAuf().length})</p>${i.schritte > 0 ? `<button class="ghost" data-a="nichtfertig">${t.nichtFertig}</button>` : ''}`;
     h += '</div>';
   }
-  h += nachrichtenAlle(i);
+  h += nachrichtenAlle(i) + vkKasten();
   for (const r of meine()) h += mappeKarte(r, i);
   return h;
 }
@@ -908,7 +946,7 @@ function antwortTon(k, e) {
   if (e.r === 'dfa' || e.r === 'dfx') return 'p.' + k + '.' + e.r;
   return 'p.' + k + '.' + e.r + '.' + e.e;
 }
-const neuZeile = l => l && l.length ? `<div class="sprech sys">${t.neuMappe}${dp()} ${l.map(x => `<b>${esc(mitAz(x))}</b>`).join(', ')}</div>` : '';
+const neuZeile = l => l && l.length ? `<div class="sprech sys">${t.neuMappe}${dp()} ${l.map(x => `<b>${esc(titel(x))}${F.AZ[x] ? ` · <span style="white-space:nowrap">${esc(F.AZ[x])}</span>` : ''}</b>`).join(', ')}</div>` : '';
 // Porträt je nach Stand: im Verhör ein eigenes Bild (bilder.kopf), nach einer aufgedeckten Lüge ein anderes (bilder.nach)
 function pBild(p, kopf) {
   const B = F.P[p.k].bilder; if (!B) return bild(p.k);
@@ -924,6 +962,7 @@ function verhoerBlatt(k) {
   for (const e of ein) {
     if (e.a === 'q') h += `<div class="sprech ich">${esc(P.qs[e.i][0])}</div><div class="sprech sie">${esc(e.nl != null ? P.lies[e.nl].a : P.qs[e.i][1])}${hoer(e.nl != null ? 'p.' + k + '.lie.' + e.nl : 'p.' + k + '.q.' + e.i)}</div>` + neuZeile(e.neu);
     else if (e.a === 'n') h += e.neu && e.neu.length && P.nachreich ? `<div class="sprech sys">${esc(P.nachreich)}</div>` + neuZeile(e.neu) : '';
+    else if (e.a === 'b') h += `<button class="verb" data-a="verb" data-e="${e.ded}"><small>${t.verb}</small><b>${esc(titel(e.ded))}</b></button>`;
     else if (e.a === 'v') {
       h += `<div class="sprech ich">${esc(F.FIN.erkl)}${esc(titel(e.e))}</div><div class="sprech sie">${esc(antwortText(P, e))}${hoer(antwortTon(k, e))}</div>`;
       if (e.r === 'lie' && e.frisch) h += `<div style="text-align:center"><span class="stempel">${esc(F.FIN.luege)}</span></div>` + neuZeile(e.neu);
@@ -938,8 +977,9 @@ function verhoerBlatt(k) {
   h += `<button class="pri" data-a="vorlegen" data-p="${k}" ${kann ? '' : 'disabled'} style="text-align:center">${t.vorlegen}</button></div>`;
   return { h, len: ein.length };
 }
+const verbVon = id => { const P = F.P[(S.g.verbVon || {})[id]]; return P ? `<p class="fxv">${esc(t.verbVon(P.n))}</p>` : ''; };
 function evBlatt(e) {
-  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div>${dedNotiz(e)}<p>${hoer('ded.' + e)}</p>`; }
+  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div>${verbVon(e)}${dedNotiz(e)}<p>${hoer('ded.' + e)}</p>`; }
   const E = F.EV[e]; if (!E || !ICH.sicht.includes(e)) return `<p class="mut">–</p>`;
   const bes = (S.g.pool || {})[e] || S.g.besitz[e] || meine().find(r => ICH.mappen[r].ev.includes(e));
   const mein = meine().some(r => ICH.mappen[r].ev.includes(e));
@@ -1044,13 +1084,15 @@ function wahlBlatt(b) {
   if (bew.length) h += `<div class="unter">${t.beweise}</div>` + bew.map(x => `<button class="chip" data-a="waehle" data-e="${x}">${esc(titel(x))}</button>`).join('');
   return h;
 }
+// Manche Leitfrage nimmt einen Fund vorweg. Bis der Tisch ihn hat, steht dort eine Frage, die nichts verrät.
+const leitQ = a => { const q = F.LEIT[a], g = S.g || {}; return q.v && !(g.pool || {})[q.v.e] && !(g.besitz || {})[q.v.e] ? q.v.q : q.q; };
 function aktBlatt(a) {
   const A = F.ACTS[a], B = F.AKTBLATT && F.AKTBLATT[a];
   const antw = a > 1 ? `<div class="card"><div class="tw">${esc(F.LEIT[a-1].q)}</div><p style="margin-top:6px">${esc(F.LEIT[a-1].a)} ${hoer('leit.' + (a-1) + '.a')}</p></div>` : '';
   const kopf = `<div class="tw">${esc(A.k)}</div><h1 style="margin:4px 0 10px">${esc(A.t)}</h1><img class="aktbild" src="${bild(A.img)}" alt="">`;
   // Sonderblatt zwischen den Akten (z. B. eine Flucht oder ein Haftbefehl) steht vor dem neuen Akt
   let h = B ? antw + `${B.img ? `<img class="aktbild" src="${bild(B.img)}" alt="">` : ''}<h2 style="margin-top:4px">${esc(B.t)}</h2><div class="evtext">${esc(B.x)}</div><p style="margin-bottom:22px">${hoer('aktblatt.' + a)}</p>` + kopf : kopf + antw;
-  h += `<p style="margin:10px 0">${esc(A.p)} ${hoer('act.' + a)}</p><div class="card"><div class="tw">${t.leitfrageT}</div><p style="margin-top:6px;font-weight:600">${esc(F.LEIT[a].q)}</p></div><button class="pri" data-a="zu">${t.weiterlesen}</button>`;
+  h += `<p style="margin:10px 0">${esc(A.p)} ${hoer('act.' + a)}</p><div class="card"><div class="tw">${t.leitfrageT}</div><p style="margin-top:6px;font-weight:600">${esc(leitQ(a))}</p></div><button class="pri" data-a="zu">${t.weiterlesen}</button>`;
   return h;
 }
 
@@ -1058,7 +1100,7 @@ function aktBlatt(a) {
 function tafelSeite(i) {
   const jetzt = Date.now();
   const refs = S.tafel.filter(z => z.ref), notizen = S.tafel.filter(z => !z.ref);
-  let h = `<h2>${t.tabT}</h2>`;
+  let h = `<h2>${t.tabT}</h2>` + (window.innerWidth >= 900 ? '' : vkKasten());
   const erk = S.g.ded;
   if (erk.length) h += `<div class="unter">${t.erkenntnisse}</div>` + erk.slice().reverse().map(d => `<button class="bew erk" data-a="ev" data-e="${d}"><b>${esc(F.DED[d].t)}</b><small>${esc(dedText(d))}</small></button>`).join('');
   let bew = refs.filter(z => !istErk(z.ref)).map(z => z.ref);
@@ -1095,7 +1137,7 @@ function gruppenSeite(i) {
   if (leitet(i) && !(S.abstimmung && S.abstimmung.offen) && !schluss()) h += `<h2>${t.abst}</h2><button class="ghost" data-a="eigene">${t.eigene}</button>`;
   h += `<h2>${t.protokoll}</h2><div class="card log">` + S.log.slice().reverse().filter(e => e.w !== 'schnell' && t.log[e.w]).slice(0, 15).map(e => {
     const min = Math.floor((jetzt - e.z) / 60000);
-    return `<div>${min < 1 ? t.jetzt : t.vor(min)}${dp()} ${e.p ? '<b>' + esc(name(e.p) || '?') + '</b> ' : ''}${v2() && e.w === 'leit3' ? t.leit3Log : t.log[e.w]}${e.rolle ? ' (' + rollenName(e.rolle, 'm') + ')' : ''}${e.person && F.P[e.person] ? dp() + ' ' + esc(F.P[e.person].n) : ''}${e.ded && F.DED[e.ded] ? dp() + ' ' + esc(F.DED[e.ded].t) : ''}${e.an ? ' → ' + esc(name(e.an)) : ''}${e.text ? ': „' + esc(e.text) + '“' : ''}</div>`;
+    return `<div>${min < 1 ? t.jetzt : t.vor(min)}${dp()} ${e.p ? '<b>' + esc(name(e.p) || '?') + '</b> ' : ''}${v2() && e.w === 'leit3' ? t.leit3Log : t.log[e.w]}${e.rolle ? ' (' + rollenName(e.rolle, 'm') + ')' : ''}${e.person && F.P[e.person] && !e.ded ? dp() + ' ' + esc(F.P[e.person].n) : ''}${e.ded && F.DED[e.ded] ? dp() + ' ' + esc(F.DED[e.ded].t) + (e.person && F.P[e.person] ? '. ' + esc(t.verbVon(F.P[e.person].n)) : '') : ''}${e.an ? ' → ' + esc(name(e.an)) : ''}${e.text ? ': „' + esc(e.text) + '“' : ''}</div>`;
   }).join('') + '</div>';
   h += `<div style="height:16px"></div>${sprachKnoepfe('lang2', 'ghost klein')}${recht()}`;
   return h;
@@ -1194,9 +1236,18 @@ function showSeite(i) {
 }
 
 /* ---------- Ergebnis ---------- */
+// Ermittlerbuch: Ergebnis nur auf diesem Gerät merken, je Raum einmal, ohne Namen der Mitspieler
+function tischMerken(i, e) {
+  try {
+    const l = JSON.parse(LS.get('tf_tisch') || '[]'), L2 = Array.isArray(l) ? l : [], x = L2.find(q => q && q.c === code);
+    if (x) { if (x.out === 'confess' || x.out === e.out && x.stars === e.stars) return; x.out = e.out; x.stars = e.stars; }
+    else L2.push({ c:code, fall:aktFall(), out:e.out, stars:e.stars, n:S.spieler.length, rollen:[...new Set([i.rolle, ...(i.mappen || [])])].filter(Boolean), ts:Date.now() });
+    LS.set('tf_tisch', JSON.stringify(L2.slice(-60)));
+  } catch {}
+}
 function endeSeite2(i) {
   const e = S.g.erg, sh = S.g.show || {}, sieg = e.out === 'confess';
-  let h = `<h2>${t.ergebnisT}</h2>`;
+  tischMerken(i, e); let h = `<h2>${t.ergebnisT}</h2>`;
   if (sh.alibi) {
     const A = F.ALIBI[e.acc];
     h += A ? `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc((F.P[e.acc] || {}).n || '')}</b></div></div><div class="sprech sie">${esc(A.s)}${hoer('alibi.' + e.acc + '.s')}</div><div class="sprech sys">${esc(A.r)}${hoer('alibi.' + e.acc + '.r')}</div>` : `<div class="sprech sys">${esc(F.ALIBIX)}${hoer('alibix')}</div>`;
@@ -1223,7 +1274,7 @@ function endeSeite2(i) {
 function endeSeite(i) {
   if (v2()) return endeSeite2(i);
   const e = S.g.erg, sh = S.g.show || {};
-  let h = `<h2>${t.ergebnisT}</h2>`;
+  tischMerken(i, e); let h = `<h2>${t.ergebnisT}</h2>`;
   if (sh.alibi) {
     const A = F.ALIBI[e.acc];
     if (A) h += `<div class="pkopf"><img src="${bild(e.acc)}" alt=""><div><b>${esc(F.P[e.acc].n)}</b></div></div><div class="sprech sie">${esc(A.s)}${hoer('alibi.' + e.acc + '.s')}</div><div class="sprech sys">${esc(A.r)}${hoer('alibi.' + e.acc + '.r')}</div>`;
@@ -1278,10 +1329,11 @@ function warteraum() {
 /* ---------- Knöpfe ---------- */
 function verlasseRaum() { delete plaetze[code]; LS.set('tf_plaetze', JSON.stringify(plaetze)); if (ws) { ws.onclose = null; try { ws.close(); } catch {} } S = null; ICH = null; code = null; blatt = null; nachFrei = null; history.pushState(null, '', pfad()); startseite(); }
 let paar = '';   // zuletzt verknüpftes Paar, für „Nah dran“
-function waehle(titelT, hinweis, liste, auf, zurueck) { wahlAuf = auf; oeffne({ typ:'wahl', titel:titelT, hinweis, liste, zurueck }); }
+function waehle(titelT, hinweis, liste, auf, zurueck) { oeffne({ typ:'wahl', titel:titelT, hinweis, liste, zurueck, auf }); }
 function binden(root) {
   const pin = document.getElementById('pin'); if (pin) pin.onkeydown = e => { if (e.key === 'Enter') { const b = app.querySelector('[data-a="heften"]'); if (b) b.click(); } };
   root.querySelectorAll('details[data-klapp]').forEach(x => x.ontoggle = () => { if (x.open) offenKlapp.add(x.dataset.klapp); else offenKlapp.delete(x.dataset.klapp); });
+  root.querySelectorAll('[data-vkauf]').forEach(x => x.onclick = () => { vkAuf = !x.parentNode.open; });
   root.querySelectorAll('[data-ton]').forEach(b => b.onclick = e => { e.stopPropagation(); ton(tonKeys(b.dataset.ton)); });
   root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a, d = b.dataset;
@@ -1325,7 +1377,9 @@ function binden(root) {
     else if (a === 'anheften') senden({ t:'anheften', ref:d.e });
     else if (a === 'untersuchen') senden({ t:'untersuchen', e:d.e });
     else if (a === 'verkn') { const e = d.e, zur = { typ:'ev', e }; waehle(t.verknT, t.verknH, () => ICH.sicht.filter(x => x !== e), x => { blatt = zur; paar = [e, x].sort().join('+'); senden({ t:'verknuepfen', a:e, b:x }); zeichneBlatt(); }, zur); }
-    else if (a === 'waehle') { if (wahlAuf) wahlAuf(d.e); }
+    else if (a === 'vk') vkErstes();
+    else if (a === 'verb') oeffne({ typ:'ev', e:d.e, zurueck:blatt });
+    else if (a === 'waehle') { if (blatt && blatt.auf) blatt.auf(d.e); }
     else if (a === 'leit') { if (S.frei) senden({ t:'leit' }); else { geklaert = false; mitKauf(t.kaufT, t.kaufX, leitStellen); } }
     else if (a === 'anklstart') { const jetzt = S.akt >= (S.g.ankAkt || 3); if (confirm(((S.g.wahlAlle || []).length && jetzt ? t.wahlOffen + ' ' : '') + (jetzt ? t.anklFrage : g1('ohneFrage') || t.suizidFrage))) senden({ t:'anklage_start' }); }
     else if (a === 'anklab') senden({ t:'anklage_ab' });
@@ -1389,7 +1443,9 @@ function antwort(m) {
   if (m.neu && m.neu.length) { m.neu.forEach(e => neuEv[e] = 1); toast(t.neuMappe + dp() + ' ' + m.neu.map(mitAz).join(', ')); if (navigator.vibrate) navigator.vibrate(60); }
   if (m.treffer) { if (navigator.vibrate) navigator.vibrate([80,50,80]); }
   if (m.ded) { toast(t.neuErk + dp() + ' ' + titel(m.ded)); oeffne({ typ:'ev', e:m.ded }); if (navigator.vibrate) navigator.vibrate([80,50,80]); }
+  if (m.verb) { setTimeout(() => toast(t.verb + dp() + ' ' + m.verb.map(titel).join(', ')), m.neu && m.neu.length ? 2700 : 0); if (navigator.vibrate) navigator.vibrate([60,40,90]); }
   if (m.ton) setTimeout(() => ton(tonKeys(m.ton)), 200);
+  if (m.verb) setTimeout(() => verbZeig(m.verb), 400);
 }
 
 // Wartezeiten der Abwesenden laufen sichtbar weiter
