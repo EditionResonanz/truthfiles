@@ -3,11 +3,12 @@
    Mund- und Augenteilen (…_teile.webp) und ein Bewegungsgitter für den Kopf (….json).
    …_grund.webp (wenn gd in der json steht) trennt Figur und Hintergrund: Nur die Figur bewegt sich, das Gemälde dahinter steht still.
    figur.spiele({dauer, spur, regie}) spricht eine Aufnahme, die Zeit kommt je Bild von außen: figur.bild(sekunden).
-   spur ist die Lautspur (siehe LAUT). Ohne spur folgt der Mund figur.live = {o, w, e} aus dem Klang (hoerer). */
-const RA=['r','m','b'], ST=[-.2,.03,.22,.42,.66,.96], MU=[...RA.flatMap(b=>ST.map((x,i)=>b+i)),'laech','bitter'], NM=8, MI=['ernst','hart','zorn','trauer','schreck','angst','kalt','spott','grueb'], AU=['lid1','lid2','gl','gr','gu',...MI];
-const VS=`attribute vec2 p,y,n,r;uniform vec3 k;uniform vec2 s,b;varying vec2 u,x;
-void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x,-b.y)*t;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
-const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mo[8],ao[14];uniform float mw[8],mi[8],aw[14];uniform vec4 l;uniform float l2,li,le;
+   spur ist die Lautspur (siehe LAUT). Ohne spur folgt der Mund figur.live = {o, w, e} aus dem Klang (hoerer).
+   b ist die Betonungsspur (siehe betont): Kopf, Brauen, Blick und Atem folgen der Sprachmelodie. Fehlt sie, wird sie aus der Lautspur geschätzt. */
+const RA=['r','m','b'], ST=[-.2,.03,.22,.42,.66,.96], MU=[...RA.flatMap(b=>ST.map((x,i)=>b+i)),'laech','bitter'], NM=8, MI=['ernst','hart','zorn','trauer','schreck','angst','kalt','spott','grueb'], AU=['lid1','lid2','gl','gr','gu',...MI,'hoch','skepl','skepr','freu','zug'], NA=8;
+const VS=`attribute vec2 p,y,n,r;uniform vec3 k,zo;uniform vec2 s,b;varying vec2 u,x;
+void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x,-b.y)*t;q=(q-zo.xy)*zo.z+zo.xy;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
+const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V,E;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mz,mo[8],ao[8],lo[2];uniform float mw[8],mi[8],aw[8],ai[8],ef;uniform vec4 l;uniform float l2,li,le;
 float m(vec2 q,vec2 g){vec2 a=q/g,e=min(a,1.-a);vec2 f=smoothstep(0.,.17,e);return f.x*f.y;}
 vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
 /* H: links der Hintergrund (am Rand der Figur nach innen weitergemalt), rechts der Freisteller. a = Anteil der Figur, h = Hintergrund an fester Stelle */
@@ -18,13 +19,25 @@ void main(){vec3 k=texture2D(B,u).rgb;vec2 f=(u*s-c.xy)/c.z*512.;vec2 q=f-mb.xy;
 if(q.x>0.&&q.y>0.&&q.x<mb.z&&q.y<mb.w){
 /* Erst die Lage der Lippen mitteln, dann jede Form dorthin ziehen: so gibt es zwischen zwei Mundformen keine doppelten Lippen */
 vec2 h=(q/mb.zw*23.+.5)/24.,g[8],D=vec2(0);float r=1.;for(int i=0;i<8;i++){g[i]=vec2(0);if(mw[i]>.004){g[i]=(texture2D(F,vec2((mi[i]+h.x)/20.,h.y)).rg*255.-128.)/4.;D+=g[i]*mw[i];r-=mw[i];}}
+/* Lächeln und Bitterkeit bleiben auch beim Sprechen in den Mundwinkeln */
+if(mz.x+mz.y>.004)D+=((texture2D(F,vec2((18.+h.x)/20.,h.y)).rg*255.-128.)*mz.x+(texture2D(F,vec2((19.+h.x)/20.,h.y)).rg*255.-128.)*mz.y)/4.;
 vec3 d=vec3(0);if(r>.004)d=t(mn,clamp(q-D,vec2(-1),mb.zw+1.))*r;for(int i=0;i<8;i++)if(mw[i]>.004)d+=t(mo[i],clamp(q+g[i]-D,vec2(-1),mb.zw+1.))*mw[i];k=mix(k,d,m(q,mb.zw)*l2);}
-q=f-ab.xy;if(q.x>0.&&q.y>0.&&q.x<ab.z&&q.y<ab.w){vec3 n=t(an,q),d=vec3(0);for(int i=0;i<14;i++)if(aw[i]>.004)d+=(t(ao[i],q)-n)*aw[i];vec3 e=mix(n+d,mix(t(ao[0],q),t(ao[1],q),clamp(li*2.-1.,0.,1.)),clamp(li*2.,0.,1.)*smoothstep(le-.17,le-.05,q.y/ab.w));k=mix(k,e,m(q,ab.zw)*l2);}
+q=f-ab.xy;if(q.x>0.&&q.y>0.&&q.x<ab.z&&q.y<ab.w){/* Wie beim Mund: erst Brauen, Lider und Augäpfel an ihren Platz schieben, dann die Unterschiede dazugeben. So gleitet jede Miene in jeder Stärke */
+vec2 h=(q/ab.zw*23.+.5)/24.,g[8],D=vec2(0),M=vec2(0);for(int i=0;i<8;i++){g[i]=vec2(0);if(aw[i]>.004&&ef>0.){g[i]=(texture2D(E,vec2((ai[i]+h.x)/19.,h.y)).rg*255.-128.)/4.;D+=g[i]*aw[i];if(ai[i]>4.5)M+=g[i]*aw[i];}}
+vec3 n=t(an,clamp(q-D,vec2(-1),ab.zw+1.)),d=vec3(0),u0=n,u1=n;for(int i=0;i<8;i++)if(aw[i]>.004){vec3 w=t(ao[i],clamp(q+g[i]-D,vec2(-1),ab.zw+1.));d+=(w-n)*aw[i];u0=min(u0,w);u1=max(u1,w);}
+/* nie heller oder dunkler als die beteiligten Bilder: zwei gesenkte Lider ergeben kein drittes */
+d=clamp(n+d,u0,u1)-n;M=clamp(q-M,vec2(-1),ab.zw+1.);
+vec3 e=mix(n+d,mix(t(lo[0],M),t(lo[1],M),clamp(li*2.-1.,0.,1.)),clamp(li*2.,0.,1.)*smoothstep(le-.17,le-.05,M.y/ab.w));k=mix(k,e,m(q,ab.zw)*l2);}
 if(gd>0.){float w=a(u);k=w<.004?h(x):k+(1.-w)*(h(x)-h(u));}
 if(vm>0.)k=mix(k,texture2D(V,x).rgb,vm);
 float g2=distance(x,l.xy);k*=l.z+l.w*exp(-g2*g2*5.);gl_FragColor=vec4(k,1);}`;
 /* Zu manchen Mienen gehört ein eigener geschlossener Mund */
 const MUND={hart:'bitter',zorn:'bitter',trauer:'bitter',spott:'laech'};
+/* Spielart je Miene: a Lebhaftigkeit, n Kinn (+ gesenkt), l schwere Lider, x Lächeln und y Bitterkeit in den Mundwinkeln beim Reden */
+const ART={ruhe:[1,0,0,0,0],ernst:[.95,.03,0,0,.15],hart:[.9,.08,.05,0,.45],zorn:[1.25,.14,0,0,.5],trauer:[.6,.18,.22,0,.7],schreck:[1.1,-.26,0,0,.1],angst:[.9,-.06,0,0,.4],kalt:[.45,-.1,.16,0,.28],spott:[.85,-.08,.04,.7,0],grueb:[.6,.08,.06,0,.1]};
+/* Wie sehr eine Miene die Brauen unten hält */
+const TIEF={ernst:.2,hart:.55,zorn:.75,kalt:.45};
+const glatt=x=>{x=klemm(x);return x*x*(3-2*x)}, zuf=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233)*43758.5453;return(x-Math.floor(x))*2-1};
 const bild=u=>new Promise((g,x)=>{const i=new Image;i.onload=()=>g(i);i.onerror=x;i.src=u});
 const mix=(a,b,t)=>a+(b-a)*t, klemm=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const rausch=(t,s)=>Math.sin(t*.61+s)*.5+Math.sin(t*1.07+s*2.3)*.3+Math.sin(t*1.83+s*4.1)*.2;
@@ -34,10 +47,10 @@ export class Figur{
   const gr=bild(`${basis}${name}_grund.webp`).catch(()=>null); /* gleich mitladen, nicht erst nach den anderen */
   const [J,b,t]=await Promise.all([fetch(`${basis}${name}.json`).then(r=>r.json()),bild(`${basis}${name}.webp`),bild(`${basis}${name}_teile.webp`)]);
   const h=J.gd?await gr:null;
-  return new Figur(cv,J,b,t,opt,h)}
+  return new Figur(cv,J,b,t,{name,...opt},h)}
  constructor(cv,J,b,t,opt,grund){
   this.cv=cv;this.J=J;this.o={kopf:1,...opt};this.t0=performance.now()/1000;this.lebt=true;
-  this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};
+  this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};this.x={y:0,n:0,r:0};this.hal={y:0,n:0,r:0};this.kraft=.85;this.at=0;this.nach=0;this.neben={k:'',t:0,d:0,z:0,in:3+Math.random()*3};this.H=this.luft=this.lach=this.vor=0;this.seite=[...(this.o.name||'a').split('_')[0]].reduce((a,c)=>a+c.charCodeAt(0),0)%2?'skepl':'skepr';
   cv.width=opt.breite||900;cv.height=Math.round(cv.width*4/3);
   const G=this.gl=cv.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:!!opt.probe});if(!G)throw Error('kein WebGL');
   const sh=(y,q)=>{const s=G.createShader(y);G.shaderSource(s,q);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};
@@ -59,8 +72,11 @@ export class Figur{
   {const q=Uint8Array.from(atob(J.mf),c=>c.charCodeAt(0)),w=480,p=new Uint8Array(w*24*4);for(let i=0;i<w*24;i++){p[i*4]=q[i*2];p[i*4+1]=q[i*2+1];p[i*4+3]=255}
    G.activeTexture(G.TEXTURE2);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,24,0,G.RGBA,G.UNSIGNED_BYTE,p);
    for(const[a,v]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,v)}
-  const U=this.U;G.uniform1i(U.B,0);G.uniform1i(U.F,2);G.uniform1i(U.T,1);G.uniform1i(U.H,3);G.uniform1f(U.gd,grund?1:0);G.uniform2f(U.s,720,960);G.uniform2f(U.ts,J.W,J.H);G.uniform4f(U.c,cx,cy,cs,0);G.uniform4f(U.mb,...J.mb);G.uniform4f(U.ab,...J.ab);
-  G.uniform2f(U.mn,...J.mu.n);G.uniform2f(U.an,...J.au.n);G.uniform2fv(U.ao,AU.flatMap(k=>J.au[k]));
+  const U=this.U;G.uniform1i(U.B,0);G.uniform1i(U.F,2);G.uniform1i(U.T,1);G.uniform1i(U.H,3);G.uniform1f(U.gd,grund?1:0);this.gd=!!grund;G.uniform2f(U.s,720,960);G.uniform2f(U.ts,J.W,J.H);G.uniform4f(U.c,cx,cy,cs,0);G.uniform4f(U.mb,...J.mb);G.uniform4f(U.ab,...J.ab);
+  G.uniform2f(U.mn,...J.mu.n);G.uniform2f(U.an,...J.au.n);G.uniform2fv(U.lo,[...J.au.lid1,...J.au.lid2]);G.uniform1i(U.E,5);G.uniform1f(U.ef,J.af?1:0);this.au=AU.filter(k=>J.au[k]);
+  if(J.af){const q=Uint8Array.from(atob(J.af),c=>c.charCodeAt(0)),w=AU.length*24,p=new Uint8Array(w*24*4);for(let i=0;i<w*24;i++){p[i*4]=q[i*2];p[i*4+1]=q[i*2+1];p[i*4+3]=255}
+   G.activeTexture(G.TEXTURE5);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,24,0,G.RGBA,G.UNSIGNED_BYTE,p);
+   for(const[a,v]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,v)}
   G.viewport(0,0,cv.width,cv.height);this.zeichne({},{},0)}
  /* ---- Geste ---- Ein kurzer Film (video) liegt über der Figur, bis er zu Ende ist, und geht dann weich in sie über.
     Das letzte Filmbild ist das Gemälde dieser Figur, deshalb sieht man keinen Wechsel. fertig() kommt, sobald die Figur sprechen kann. */
@@ -71,48 +87,86 @@ export class Figur{
   const T=v.ended||v.error||performance.now()-this.vt>3500?9:v.currentTime-v.duration;if(this.vd&&T>-.22){const f=this.vd;this.vd=null;f()}   /* die Stimme braucht einen Augenblick zum Anlaufen */
   if(T>-.03){this.fm=Math.max(0,this.fm-dt/.16);if(!this.fm){this.vf=null;v.pause()}}}
 /* ---- Sprechen ---- */
- spiele(x){this.rede=x;this.ci=-1;if(x.spur&&!x.kurve)x.kurve=kurve(x.spur,x.dauer)}
- still(){this.rede=null;this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0}}
+ spiele(x){this.rede=x;this.ci=this.pj=this.bj=-1;this.ei=0;this.nach=0;this.neben.k='';if(x.spur&&!x.kurve)x.kurve=x.mund?gelernt(x.mund,x.spur,x.dauer):kurve(x.spur,x.dauer);if(x.haupt&&!x.K)x.K=kopfspur(x.haupt);if(!x.E)x.E=x.b?betont(x.b):x.spur?geschaetzt(x.spur,x.dauer):null}
+ /* Nach dem letzten Wort bleibt die Miene noch einen Augenblick stehen und löst sich langsam */
+ still(){if(this.rede)this.nach=2.2;this.rede=null;this.neben.in=.7+Math.random()*.9;this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0}}
  haltung(z){this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0,...z}}
  /* Mundstellung zur Zeit t: o Öffnung, w Breite, e Lautstärke, s = spricht (0 bis 1) */
  stellung(t){const R=this.rede;if(!R||t==null||t<-.2||t>R.dauer+.15)return null;
   if(!R.kurve)return this.live||null;const K=R.kurve,x=klemm(t*100+20,0,K.n-1.001),i=x|0,u=x-i,g=a=>mix(a[i],a[i+1],u);return{o:g(K.o),w:g(K.w),e:g(K.e),s:g(K.s)}}
  mund(t){const p=this.stellung(t),w={};if(!p||p.s<.01)return w;
-  const teil=(x,a)=>{let i=0;while(i<a.length-2&&x>a[i+1])i++;const u=klemm((x-a[i])/(a[i+1]-a[i]));return[i,u*u*(3-2*u)]};
+  const teil=(x,a)=>{let i=0;while(i<a.length-2&&x>a[i+1])i++;const u=klemm((x-a[i])/(a[i+1]-a[i]));return[i,u]};
   const[i,u]=teil(p.o,ST),[j,v]=teil(p.w,[-1,0,1]);
   for(const[y,z]of[[0,1-v],[1,v]])for(const[x,q]of[[0,1-u],[1,u]])if(z*q>.004)w[RA[j+y]+(i+x)]=z*q*p.s;return w}
  /* ---- Ein Bild ---- */
  schritt(dt,t,ts){const Z=this.ziel,R=this.rede;
-  if(R&&R.regie&&ts!=null){let i=this.ci;while(i+1<R.regie.length&&ts>=R.regie[i+1][0]*R.dauer-.12)i++;if(i!==this.ci){this.ci=i;this.haltung(R.regie[i][1]);if(Math.random()<.6)this.blinz=Math.min(this.blinz,.05)}}
-  const spr=R&&ts!=null&&ts>0&&ts<R.dauer,e=spr?(this.stellung(ts)||{e:0}).e:0;
-  this.stoss+=((spr?Math.max(0,e-.45)*1.8:0)-this.stoss)*Math.min(1,dt*7);
-  /* Blick springt, statt zu gleiten */
-  this.sak.t-=dt;if(this.sak.t<0){this.sak=Math.random()<.45?{g:(Math.random()-.5)*.9,gu:Math.random()*.35,t:.5+Math.random()*.8}:{g:0,gu:0,t:1.2+Math.random()*2.6}}
-  const zi={y:Z.y+rausch(t,1)*.22+(spr?rausch(t*2.6,5)*.2:0),n:Z.n+rausch(t,7)*.14+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.16+(spr?rausch(t*2.1,9)*.14:0),g:Z.g+this.sak.g*(Z.g?.3:1),gu:Z.gu+this.sak.gu*(Z.gu?.3:1)};
+  if(R&&R.regie&&ts!=null){let i=this.ci;while(i+1<R.regie.length&&ts>=R.regie[i+1][0]*R.dauer-(this.J.af?.2:.12))i++;if(i!==this.ci){this.ci=i;this.zt=0;this.haltung(R.regie[i][1]);if(this.seitb>1&&Math.random()<.4)this.blinz=Math.min(this.blinz,.05)}}
+  const spr=R&&ts!=null&&ts>0&&ts<R.dauer,e=spr?(this.stellung(ts)||{e:0}).e:0,mi=ART[Z.mi]||ART.ruhe,le=mi[0];
+  this.stoss+=((spr&&!R.E?Math.max(0,e-.45)*1.8:0)-this.stoss)*Math.min(1,dt*7);
+  const X={y:0,n:0,r:0};let H=0,K=spr?.95:.8,luft=0,at=.5-.5*Math.cos(t*1.45),lach=0,seufz=0,wein=0;
+  /* ---- Betonung ---- Vor der betonten Silbe hebt sich der Kopf ein wenig, auf ihr nickt er, bei hoher Stimme gehen die Brauen mit */
+  const gk=R&&R.K&&spr?R.K(ts):null;if(gk){const f=glatt(ts/.35)*(1-glatt((ts-R.dauer+.4)/.4));X.n+=gk.n*f;X.y+=gk.y*f}
+  if(R&&R.E&&ts!=null){const E=R.E;while(this.ei<E.length&&E[this.ei].t+4<ts)this.ei++;at=.25;
+   for(let j=this.ei;j<E.length&&E[j].t<ts+.7;j++){const q=E[j],x=ts-q.t,v=q.v/9;
+    if(q.k==='a'||q.k==='h'){if(x>.7)continue;const k=x<-.34?0:x<-.12?-.26*Math.sin((x+.34)/.22*Math.PI):x<0?glatt((x+.12)/.12):1-glatt(x/.42);if(gk)X.n+=k*v*.18;else{X.n+=k*v*.6;X.y+=k*v*.2*zuf(q.t,j)}X.r+=k*v*.16*zuf(j,q.t);
+     if(q.k==='h')H=Math.max(H,(x<0?glatt((x+.2)/.2):1-glatt(x/.6))*(.3+.65*v))}
+    else if(q.k==='P'){if(x>=-.18&&j!==this.pj){this.pj=j;const g=.55+.5*v,l=R.K?.35:1;this.hal={y:zuf(q.t,3)*.34*g*l,n:zuf(q.t,5)*.14*g*l,r:zuf(q.t,7)*.3*g};this.kz=klemm(.95+.115*(q.v-5.3),.62,1.3);
+      if(!Z.g&&!Z.gu&&zuf(q.t,11)>.25)this.sak={g:zuf(q.t,13)*.55,gu:Math.max(0,zuf(q.t,17))*.35,t:.35+.4*Math.abs(zuf(q.t,19))}}
+     if(q.l){if(x>-.45&&x<.1)luft=Math.max(luft,Math.sin(klemm((x+.45)/.5)*Math.PI));if(x>-.45&&x<2.4)at=Math.max(at,x<0?.25+.75*glatt((x+.45)/.42):1-.75*glatt(x/2.4))}}
+    else if(q.k==='e'){const h=x<-.4?0:x<.1?glatt((x+.4)/.42):1-glatt((x-.1)/.5);if(q.v>=7){H=Math.max(H,h*.6);X.n-=h*(gk?.1:.26);X.r+=h*.2*(zuf(q.t,2)>0?1:-1)}else if(q.v<=2&&!gk)X.n+=h*.12;
+     if(x>0&&j!==this.bj){this.bj=j;if(this.seitb>1.5&&Math.random()<.45)this.blinz=Math.min(this.blinz,.04)}}
+    else{const d=q.v*.25,h=x<-.1||x>d+.3?0:glatt((x+.1)/.2)*(1-glatt((x-d)/.3));if(q.k==='L')lach=Math.max(lach,h);if(q.k==='S')seufz=Math.max(seufz,h);if(q.k==='W')wein=Math.max(wein,h)}}
+   K=this.kz||.95}
+  if(lach){X.n+=Math.sin(t*29)*.2*lach-.18*lach;X.r+=.2*lach;at=Math.max(at,.5+.4*Math.sin(t*29+1)*lach)}
+  if(seufz){X.n+=.3*seufz;at*=1-.8*seufz}
+  if(wein){X.n+=(.35+Math.sin(t*19)*.1)*wein;at=Math.max(at,.5+.35*Math.sin(t*19+1)*wein)}
+  /* ---- Nebenbei ---- Kleine Regungen, wenn niemand spricht. Für alle Figuren gleich verteilt, damit sie nichts verraten */
+  const W=this.neben;let press=0;if(spr){W.k='';W.in=Math.max(W.in,.8)}else if(W.k){W.t+=dt;const h=glatt(W.t/.28)*(1-glatt((W.t-W.d+.35)/.35));
+    if(W.k==='press')press=h*.6;if(W.k==='schluck'){press=h*.4;X.n+=(W.t<W.d*.45?-.16:.14)*h}if(W.k==='braue')H=Math.max(H,h*.34);if(W.k==='neig')X.r+=.34*W.z*h;if(W.k==='atem'){at=Math.max(at,h);X.n-=.12*h}if(W.t>W.d)W.k=''}
+   else if((W.in-=dt)<0){W.k=['press','schluck','braue','neig','atem','blick'][Math.random()*6|0];W.t=0;W.z=Math.random()<.5?1:-1;W.d={press:.9,schluck:.7,braue:.9,neig:2.6+Math.random()*2,atem:1.8,blick:.2}[W.k];W.in=2.4+Math.random()*4.2;if(W.k==='blick')this.sak={g:W.z*(.45+Math.random()*.4),gu:Math.random()*.4,t:.5+Math.random()*.9}}
+  const f1=Math.min(1,dt*13);this.H+=(H-this.H)*Math.min(1,dt*16);this.luft+=(luft-this.luft)*f1;this.lach+=(lach-this.lach)*f1;this.wein=(this.wein||0)+(wein-(this.wein||0))*f1;this.seufz=(this.seufz||0)+(seufz-(this.seufz||0))*f1;this.press=(this.press||0)+(press-(this.press||0))*f1;
+  this.at+=(at-this.at)*Math.min(1,dt*7);this.kraft+=(K*(.92+.16*e)-this.kraft)*Math.min(1,dt*5);
+  if(!R||ts==null)this.hal={y:0,n:0,r:0};
+  /* Wer wegsieht, schaut nach gut einer Sekunde wieder her, der Kopf bleibt abgewandt */
+  this.zt=(R?this.zt||0:0)+dt;
+  /* Blick springt, statt zu gleiten. Meist hält er die Ermittler fest und zittert nur ein wenig; dreht sich der Kopf, drehen die Augen dagegen */
+  this.sak.t-=dt;if(this.sak.t<0)this.sak={g:(Math.random()-.5)*.14,gu:Math.random()*.08,t:.35+Math.random()*1.3};
+  const S0=this.steif||this.vf,M_=S0?0:le;for(const k in X)this.x[k]+=((S0?0:X[k]*(k==='n'||!spr?1:le)*(spr?.35+.65*le:1))-this.x[k])*Math.min(1,dt*26);
+  const w=Z.g?.3:1,zi={y:Z.y+rausch(t,1)*.13+this.hal.y*M_+(spr&&!R.E?rausch(t*2.6,5)*.2:0),n:Z.n+mi[1]*this.kraft+rausch(t,7)*.09+this.hal.n*M_+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.11+this.hal.r*M_+(spr&&!R.E?rausch(t*2.1,9)*.14:0),g:Z.g*(this.zt<1.3?1:.45)+this.sak.g*w-(this.p.y-Z.y+this.x.y)*.34,gu:Z.gu*(this.zt<1.7?1:.35)+this.sak.gu*(Z.gu?.3:1)+Math.max(0,-this.x.n-this.p.n+Z.n)*.2+this.seufz_()};
   const S=this.steif||this.vf;if(S)for(const k in zi)zi[k]=0;   /* vor und während der Geste hält der Kopf still */
-  for(const k in zi){const f=k[0]==='g'?900:S?260:46,d=2*Math.sqrt(f);this.v[k]+=((zi[k]-this.p[k])*f-this.v[k]*d)*dt;this.p[k]+=this.v[k]*dt}
+  for(const k in zi){const f=k[0]==='g'?1900:S?260:46,d=2*Math.sqrt(f);this.v[k]+=((zi[k]-this.p[k])*f-this.v[k]*d)*dt;this.p[k]+=this.v[k]*dt}
   /* Miene wechselt zügig, damit nie lange zwei Gesichter übereinander liegen */
   if(this.schock>0)this.schock-=dt;
-  for(const k of MI){const z=(this.schock>0?'schreck':Z.mi)===k&&!S?1:0;this.a[k]=(this.a[k]||0)+(z-(this.a[k]||0))*Math.min(1,dt*11)}
+  for(const k of MI){const z=(this.schock>0?'schreck':Z.mi)===k&&!S?1:0,a=this.a[k]||0;this.a[k]=a+(z-a)*Math.min(1,dt*(!this.J.af||this.schock>0?11:z>a?7.5:this.nach>0?1.5:6))}
+  this.nach-=dt;this.seitb=(this.seitb||0)+dt;
   /* Lidschlag */
-  this.blinz-=dt;if(this.blinz<0){const q=-this.blinz;this.lid=q<.05?q/.05:q<.09?1:q<.2?1-(q-.09)/.11:0;if(q>.2)this.blinz=Math.random()<.14?.12:1.7+Math.random()*3.6}else this.lid=0}
+  this.blinz-=dt;if(this.blinz<0){const q=-this.blinz;this.lid=q<.05?q/.05:q<.09?1:q<.2?1-(q-.09)/.11:0;if(q>.2){this.seitb=0;this.blinz=Math.random()<.1?.12:2.2+Math.random()*4.2}}else this.lid=0}
+ seufz_(){return(this.seufz||0)*.5+(this.wein||0)*.45}
  bild(ton){const jetzt=performance.now()/1000;let dt=Math.min(.05,jetzt-(this.letzt||jetzt));this.letzt=jetzt;this.setze(jetzt-this.t0,dt,ton)}
  setze(t,dt,ts){if(this.vf)this.filmbild(dt);
   if(!this.lebt){this.zeichne({},{},t,true);return}
   const n=Math.max(1,Math.ceil(dt/.008));for(let i=0;i<n;i++)this.schritt(dt/n,t,ts);
   const m=ts==null?{}:this.mund(ts),A={...this.a},auf=klemm(Object.entries(m).reduce((s,[k,v])=>s+v,0)),L=this.lid;
-  for(const k in MUND)m[MUND[k]]=(m[MUND[k]]||0)+(this.a[k]||0)*(1-auf);
-  const g=this.p.g,o=1;A.gl=klemm(g)*o;A.gr=klemm(-g)*o;A.gu=klemm(this.p.gu)*o;
+  const zu=1-auf,I=this.J.af?this.kraft:1,H=this.J.af?this.H:0,z=this.z=[0,0];let lid=0,tief=0;
+  for(const k in MUND)m[MUND[k]]=(m[MUND[k]]||0)+(this.a[k]||0)*zu*Math.min(1,I);
+  for(const k of MI){const a=this.a[k]||0,q=ART[k];if(!a)continue;z[0]+=q[3]*a*auf*I;z[1]+=q[4]*a*auf*I;lid+=q[2]*a;tief+=a*(TIEF[k]||0);A[k]=a*I*(k==='trauer'||k==='angst'||k==='schreck'?1+.25*H:k==='zorn'||k==='hart'?1+.3*H:1)}
+  if(this.J.af){const s=(A.spott||0)+(A.grueb||0)*.6,h=H*(1-klemm(tief));A.hoch=h*(1-klemm(s))*(1-.6*klemm((A.trauer||0)+(A.angst||0)+(A.schreck||0)));A[this.seite]=h*klemm(s)*.85+(A.spott||0)*.2;if(A.spott)A.spott*=1-.4*h;A.freu=klemm(this.lach+(A.spott||0)*.2);A.zug=(this.wein||0)*.5;A.lid1=klemm(lid*I+(this.seufz||0)*.3+(this.wein||0)*.35-H*.2,0,.6)}
+  z[0]+=this.lach*.8;if(this.lach>.02){const h=this.lach*zu*(.5+.3*Math.sin(t*29));m.b2=(m.b2||0)+h*.6;m.b3=(m.b3||0)+h*.5}if((this.wein||0)>.02){const h=this.wein*zu*(.4+.25*Math.sin(t*19));m.m2=(m.m2||0)+h}if((this.seufz||0)>.02)m.r1=(m.r1||0)+this.seufz*zu*.5;z[1]+=(this.wein||0)*.6*auf;if(this.luft>.02&&zu>.2)m.m2=(m.m2||0)+this.luft*.42*zu*klemm((zu-.2)/.4);if(this.press>.02)m.m0=(m.m0||0)+this.press*zu*(1-klemm((m.bitter||0)+(m.laech||0)));
+  const g=this.p.g+(this.a.angst?Math.sin(t*23)*.02*this.a.angst:0);A.gl=klemm(g);A.gr=klemm(-g);A.gu=klemm(this.p.gu);
   this.zeichne(m,A,t,false,L)}
  /* Zusammenzucken, wenn eine Lüge fällt oder ein Beweis trifft */
  zucke(){this.v.n-=5;this.v.y+=(Math.random()<.5?-1:1)*3;this.blinz=.02;this.schock=.7}
  groesse(b){this.cv.width=b;this.cv.height=Math.round(b*4/3);this.gl.viewport(0,0,this.cv.width,this.cv.height)}
  ende(){this.lebt=false;const x=this.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
  zeichne(m,A,t,fest,L=0){this.zuletzt=m;const G=this.gl,U=this.U,k=this.o.kopf,p=this.p;
-  const M=Object.entries(m).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NM);G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));G.uniform1fv(U.mi,Array.from({length:NM},(_,i)=>M[i]?MU.indexOf(M[i][0]):0));G.uniform1fv(U.aw,AU.map(x=>A[x]||0));
+  const M=Object.entries(m).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NM),su=M.reduce((a,x)=>a+x[1],0);if(su>1)M.forEach(x=>{x[1]/=su});   /* zusammen nie über 1, sonst blitzt das Gesicht hell auf */
+  G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));G.uniform1fv(U.mi,Array.from({length:NM},(_,i)=>M[i]?MU.indexOf(M[i][0]):0));G.uniform2f(U.mz,...(this.z||[0,0]));
+  const N=this.au.map(x=>[x,A[x]||0]).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NA),nz=(f,o)=>Array.from({length:NA},(_,i)=>N[i]?f(N[i]):o);G.uniform2fv(U.ao,nz(x=>this.J.au[x[0]],[0,0]).flat());G.uniform1fv(U.aw,nz(x=>x[1],0));G.uniform1fv(U.ai,nz(x=>AU.indexOf(x[0]),0));
   G.uniform1f(U.l2,fest?0:1);G.uniform1f(U.vm,this.fm||0);G.uniform1f(U.li,L);G.uniform1f(U.le,this.J.auge);
-  if(fest){G.uniform3f(U.k,0,0,0);G.uniform2f(U.b,0,0);G.uniform4f(U.l,.5,.4,1,0)}
-  else{const a=Math.sin(t*1.45);G.uniform3f(U.k,p.y*k,p.n*k,p.r*k);G.uniform2f(U.b,a*3.2+1,a*2.6);
+  if(fest){G.uniform3f(U.k,0,0,0);G.uniform3f(U.zo,360,700,1);G.uniform2f(U.b,0,0);G.uniform4f(U.l,.5,.4,1,0)}
+  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;G.uniform3f(U.k,so(p.y+x.y),so(p.n+x.n),so(p.r+x.r));G.uniform2f(U.b,a*3.2+1,a*2.8);
+   /* Wer mit Nachdruck spricht, kommt ein wenig näher */
+   G.uniform3f(U.zo,360,700,this.o.nah===0||!this.gd?1:1.004+.03*klemm(this.kraft-.8,0,.4)*k);
    const f=Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.2;G.uniform4f(U.l,...(this.o.licht||[.48+Math.sin(t*.9)*.09,.3,.86,.2+.035*f]))}
   if(this.sicht){const h=this.cv.height,a=Math.max(0,Math.floor(this.sicht[0]*h)),b=Math.min(h,Math.ceil(this.sicht[1]*h));G.enable(G.SCISSOR_TEST);G.scissor(0,h-b,this.cv.width,Math.max(1,b-a))}else G.disable(G.SCISSOR_TEST);
   G.drawElements(G.TRIANGLES,this.n,G.UNSIGNED_SHORT,0)}
@@ -121,17 +175,37 @@ export class Figur{
    m = m b p, f = f v, s = s z, S = sch, t = t d n th, k = k g ng ch h und deutsches r, R = englisches r, _ = Pause */
 const LAUT={a:[.72,.12,1,.5],e:[.5,.45,1,.7],E:[.32,.7,1,.9],'@':[.28,.1,.6,.3],3:[.33,-.3,.9,.7],I:[.27,.8,.9,1],O:[.55,-.55,1,1],o:[.4,-.95,1,1.3],U:[.26,-1,1,1.4],Y:[.2,-1,.9,1.3],Q:[.38,-.85,1,1.2],
  m:[-.2,0,2.4,.15,-.2],f:[.02,.35,2,.6,.04],s:[.08,.4,1.5,.5,.14],S:[.14,-.65,1.4,1,.24],t:[.14,.15,.8,.2,.3],l:[.24,.15,.7,.2],k:[.25,.1,.35,.12],j:[.17,.55,.8,.7],w:[.1,-1,1.4,1.5,.2],R:[.2,-.5,.8,.8],_:[.0,0,.55,.35]};
+/* Betonungsspur, je Ereignis drei Zeichen wie bei der Lautspur: P Satzteil beginnt (Ziffer Nachdruck 1 bis 9), a betonte Silbe, h betont mit hoher Stimme,
+   e Satzteil endet (0 Stimme fällt, 9 steigt), L Lachen, S Seufzen, W Weinen (Ziffer mal 0,25 s). l = davor ist Zeit zum Luftholen */
+const holt=E=>{let z=-1;for(const x of E){if(x.k==='P')x.l=x.t-z>.3;if(x.k==='e')z=x.t}return E};
+export function betont(s){const E=[];let t=0;for(let i=0;i<s.length;i+=3){t+=(s.charCodeAt(i)-35)/100;if(s[i+1]!=='_')E.push({t,k:s[i+1],v:+s[i+2]})}return holt(E)}
+/* Ohne Betonungsspur: laute, lange Vokale gelten als betont */
+export function geschaetzt(s,d){const L=[],E=[];let t=0;for(let i=0;i<s.length;i+=3){t+=(s.charCodeAt(i)-35)/100;L.push({t,k:s[i+1],v:+s[i+2]})}
+ let an=null,V=[];const zu=b=>{if(an!=null&&b-an>.05){E.push({t:an,k:'P',v:5},{t:b,k:'e',v:4})}an=null};
+ L.forEach((x,i)=>{const b=i+1<L.length?L[i+1].t:d;x.d=b-x.t;if(x.k==='_'){if(x.d>.16||i===L.length-1)zu(x.t)}else{if(an==null)an=x.t;if('aeE@3IOoUYQ'.includes(x.k))V.push(x)}});zu(d);
+ V.forEach(x=>x.p=x.v/9+Math.min(x.d,.25)*2.2);const G=[];for(const x of[...V].sort((a,b)=>b.p-a.p)){if(G.length>d/.95||x.p<.75)break;if(G.every(y=>Math.abs(y.t-x.t)>.5))G.push(x)}
+ for(const x of G)E.push({t:x.t+x.d*.4,k:x.p>1.25?'h':'a',v:klemm(Math.round(x.p*5),2,8)});return holt(E.sort((a,b)=>a.t-b.t))}
 /* Lautspur -> Kurven mit 100 Werten je Sekunde, 0,2 s Vorlauf. Je Laut drei Zeichen: Abstand zum vorigen Beginn (10 ms, ab '#'), Klasse, Lautstärke 0-9.
    Nachbarlaute färben aufeinander ab (der Mund ist rund, bevor das u klingt), Lippenlaute schließen den Mund immer ganz. */
-export function kurve(s,dauer){const L=[];let t=0;for(let i=0;i<s.length;i+=3){t+=(s.charCodeAt(i)-35)/100;L.push({a:t,k:s[i+1],v:+s[i+2]/9})}
- L.forEach((x,i)=>{x.b=i+1<L.length?L[i+1].a:dauer;x.l=LAUT[x.k]||LAUT.k;x.o=x.l[0]>.2&&x.k!=='k'?x.l[0]*(.76+.7*x.v):x.l[0]});
+/* T = Tempo der Übergänge (kleiner = flinker), W1 = Breite, A1 = Öffnung, mit dem Messnetz bestimmt */
+export function kurve(s,dauer,[T,W1,A1]=[.73,1,1]){const hb=.72*Math.pow(T,-.7);const L=[];let t=0;for(let i=0;i<s.length;i+=3){t+=(s.charCodeAt(i)-35)/100;L.push({a:t,k:s[i+1],v:+s[i+2]/9})}
+ L.forEach((x,i)=>{x.b=i+1<L.length?L[i+1].a:dauer;x.l=LAUT[x.k]||LAUT.k;x.o=x.l[0]>.2&&x.k!=='k'?x.l[0]*(.76+.7*x.v)*A1:x.l[0]});
  const n=Math.ceil(dauer*100)+36,o=new Float32Array(n),w=new Float32Array(n),e=new Float32Array(n),sp=new Float32Array(n);let i0=0;
  for(let i=0;i<n;i++){const z=(i-20)/100;while(i0<L.length&&L[i0].b<z-.3)i0++;let O=0,Q=0,W=0,V=0,E=0,F=0,s=0;
-  for(let j=i0;j<L.length&&L[j].a<z+.36;j++){const x=L[j],m=Math.min(.03,(x.b-x.a)*.25),d=z<x.a+m?(x.a+m-z)/.062:z>x.b-m?(z-x.b+m)/.05:0,q=Math.exp(-Math.pow(d,1.25)),g=q*x.l[2],h=Math.exp(-d*.72)*x.l[3];
-   O+=g*x.o;Q+=g;W+=h*x.l[1];V+=h;E+=q*(x.k==='_'?0:x.v);F+=q;if(x.k!=='_'){const y=z<x.a?1-(x.a-z)/.2:z>x.b?1-(z-x.b)/.24:1;if(y>s)s=y}}
+  for(let j=i0;j<L.length&&L[j].a<z+.36;j++){const x=L[j],m=Math.min(.03,(x.b-x.a)*.25),d=z<x.a+m?(x.a+m-z)/(.062*T):z>x.b-m?(z-x.b+m)/(.05*T):0,q=Math.exp(-Math.pow(d,1.25)),g=q*x.l[2],h=Math.exp(-d*hb)*x.l[3];
+   O+=g*x.o;Q+=g;W+=h*x.l[1]*W1;V+=h;E+=q*(x.k==='_'?0:x.v);F+=q;if(x.k!=='_'){const y=z<x.a?1-(x.a-z)/.2:z>x.b?1-(z-x.b)/.24:1;if(y>s)s=y}}
   let y=Q>1e-6?O/Q:0;for(let j=i0;j<L.length&&L[j].a<z+.2;j++){const x=L[j];if(x.l[4]==null)continue;const c=(x.a+x.b)/2,h=Math.min(x.k==='m'?.028:.02,(x.b-x.a)/2);y=Math.min(y,x.l[4]+Math.max(0,Math.abs(z-c)-h)*8)}
   o[i]=y;w[i]=V>1e-6?W/V:0;e[i]=F>1e-6?E/F:0;const u=klemm(s);sp[i]=u*u*(3-2*u)}
- return{n,o,w,e,s:sp}}
+ return{n,o:weich(o),w:weich(w),e,s:sp}}
+/* Gelernte Spuren: 91 Stufen je Zeichen. Mund 25 Bilder je Sekunde ab 0,3 s vor der Aufnahme, je Bild Öffnung (-0,2 bis 1,2) und Breite (-1 bis 1);
+   Kopf 6,25 Bilder je Sekunde, Nicken und Wenden (-1,2 bis 1,2). Nachdruck und Redepausen kommen weiter aus der Lautspur, bei Lachen, Seufzen und Brummen (dort ohne Laut) geht der Mund trotzdem mit */
+const stufe=(s,i)=>{const c=s.charCodeAt(i);return(c-35-(c>92?1:0))/90},reihe=(s,j,a,b)=>Array.from({length:s.length>>1},(_,i)=>a+(b-a)*stufe(s,2*i+j)),
+ fluss=(a,x)=>{const n=a.length-1,i=Math.floor(x),u=x-i,q=j=>a[Math.max(0,Math.min(n,i+j))],p=q(-1),b=q(0),c=q(1),d=q(2);return b+.5*u*(c-p+u*(2*p-5*b+4*c-d+u*(3*(b-c)+d-p)))};
+export function gelernt(m,spur,dauer){const k=kurve(spur,dauer),O=reihe(m,0,-.2,1.2),W=reihe(m,1,-1,1);for(let i=0;i<k.n;i++){const x=(i+10)/4;k.o[i]=fluss(O,x);k.w[i]=fluss(W,x);k.s[i]=Math.max(k.s[i],klemm((k.o[i]-.07)*12))}return k}
+export function kopfspur(h){const N=reihe(h,0,-1.2,1.2),Y=reihe(h,1,-1.2,1.2);return t=>({n:fluss(N,(t+.3)*6.25),y:fluss(Y,(t+.3)*6.25)})}
+/* Lippen haben Masse: harte Ecken der Kurve abrunden */
+function weich(a,s=.012){const k=[],r=Math.ceil(s*300);let g=0;for(let i=-r;i<=r;i++){const x=Math.exp(-.5*(i/100/s)**2);k.push(x);g+=x}
+ return a.map((_,i)=>{let y=0;for(let j=-r;j<=r;j++)y+=k[j+r]*a[Math.min(a.length-1,Math.max(0,i+j))];return y/g})}
 /* Mund live aus dem Klang, für Antworten, zu denen es keine Lautspur gibt: 14 Klangbänder, jetzt, vor 40 und 80 ms und geglättet, durch ein
    kleines Netz (72 Zellen), gelernt an den genauen Lautspuren aller Verhör-Aufnahmen. lies(sekunden) -> {o, w, e, s}
    Der hörbare Ton muss 80 ms verzögert werden (VERZUG), damit das Netz etwas voraushört. */

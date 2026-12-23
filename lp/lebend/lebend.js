@@ -16,7 +16,7 @@ const B=new URL('./',import.meta.url).href,FALL=new Map();
 /* Wer im Gemälde etwas im Mund hat, nimmt es heraus, bevor er antwortet: erst der Film …_geste.mp4, dann spricht das zweite Bild (…_hand).
    Bis zur ersten Frage und in allen Listen bleibt das Gemälde. */
 const GESTE={callahan:'callahan_hand'};
-const VOR=.03;                       /* Mund ist dem Ton 30 ms voraus, so wirkt es natürlich und gleicht ein Bild Verzug aus */
+const VOR=.05;                       /* Mund ist dem Ton voraus: Messung über alle Zeilen plus ein Bild Verzug bis zum Schirm */
 const spur={},O={};let AC=null,LV=null,breite=0;
 /* Wer am Gerät „Bewegung reduzieren“ eingestellt hat, sieht Mund und Miene, aber kaum Kopfbewegung */
 const ruhig=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
@@ -72,20 +72,21 @@ function passe(o,neu){const I=o.img,b=I.offsetLeft+'px,'+I.offsetTop+'px,'+I.off
 /* Uhr der Aufnahme glätten: currentTime springt auf manchen Geräten in Stufen */
 function uhr(o,z,n){const u=o.u;if(u.k!==z.k||!z.l){u.k=z.k;u.t=z.t;u.n=n;return z.t}
   const e=u.t+(n-u.n)*(z.r||1);u.t=Math.abs(e-z.t)>.09?z.t:e+(z.t-e)*.08;u.n=n;return u.t}
-let laeuft=0,zuletzt=0,lang=0,bn=0,takt=0;
+let laeuft=0,zuletzt=0,lang=0,bn=0,takt=0,spricht=0,flott=1,fn=0,fl=0;
 function start(){if(!laeuft){laeuft=requestAnimationFrame(bild);zuletzt=0}}
 function bild(ms){laeuft=0;const L=Object.values(O).filter(o=>o.f);if(!L.length&&!Object.keys(O).length)return;laeuft=requestAnimationFrame(bild);
   if(document.hidden||(window.tfSzene&&tfSzene.laeuft&&tfSzene.laeuft()))return;
-  /* höchstens rund 40 Bilder je Sekunde; ist das Gerät zu langsam, wird das Bild kleiner gerechnet */
-  if(ms-takt<22)return;const d=ms-takt;takt=ms;
+  /* Beim Sprechen bis 60 Bilder je Sekunde, wenn das Gerät mitkommt, sonst höchstens rund 40; ist es zu langsam, wird das Bild kleiner gerechnet */
+  const eil=spricht&&flott;if(ms-takt<(eil?15:22))return;const d=ms-takt;takt=ms;spricht=0;
+  if(eil&&d<400){fn++;fl+=d;if(fn>=45){if(fl/fn>21)flott=0;fn=fl=0}}
   if(zuletzt&&d<400){bn++;lang+=d;if(bn>=60){if(lang/bn>45&&breite>480){breite=480;for(const o of L){o.f.groesse(480);if(o.g&&o.g.f)o.g.f.groesse(480)}}bn=lang=0}}zuletzt=ms;
   const n=ms/1000;for(const o of L){if(!o.cv.isConnected||!o.cv.clientWidth)continue;passe(o);let t=null;
     if(LV&&LV.ort===o.ort&&!voll(o)){if(LV.a.paused||LV.a.ended){if(LV.lief){LV.lief=0;o.f.still()}}else{if(!LV.lief){LV.lief=1;o.tu=0;o.f.spiele({dauer:1e9});o.f.haltung({mi:LV.mi})}o.f.live=LV.h.lies(n);t=1}}
     if(t==null){let z=null;try{z=o.jetzt()}catch(e){}const s=z&&zeile(o.S,z.k);
-      if(s&&s.f===o.wer&&!voll(o)){if(o.rk!==z.k||(z.t<.3&&o.rt>1)){o.rk=z.k;o.tu=0;o.f.spiele({dauer:s.d,spur:s.s,regie:(s.r||[]).map(r=>[r[0]/s.d,r[1]])})}t=uhr(o,z,n)+VOR;o.rt=z.t;o.aus=0;if(!z.l)t=null}
+      if(s&&s.f===o.wer&&!voll(o)){if(o.rk!==z.k||(z.t<.3&&o.rt>1)){o.rk=z.k;o.tu=0;o.f.spiele({dauer:s.d,spur:s.s,regie:(s.r||[]).map(r=>[r[0]/s.d,r[1]]),b:s.b,mund:s.m,haupt:s.h})}t=uhr(o,z,n)+VOR;o.rt=z.t;o.aus=0;if(!z.l)t=null}
       else if(o.tu&&performance.now()>o.tu){o.tu=0;o.f.still()}
       else if(o.rk){if(!o.aus)o.aus=n;if(n-o.aus>.7){o.rk=null;o.f.still()}}}
-    if(o.alt)o.alt.f.bild(null);o.f.bild(t)}}
+    if(t!=null)spricht=1;if(o.alt)o.alt.f.bild(null);o.f.bild(t)}}
 /* Live-Antwort: Klang mitlesen. Der Ton läuft dabei unverändert weiter; klappt es nicht, bleibt alles beim Alten. */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
 /* iPhone und iPad: Läuft Ton durch WebAudio, verstummt er beim Stummschalter. Dort bleibt der Ton unangetastet, und der Mund spricht im Silbentakt mit. */
