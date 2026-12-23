@@ -323,6 +323,46 @@ function offenePruefen(){
   laeuft.then(() => { laeuft = null; }, () => { laeuft = null; });
   return laeuft;
 }
+// Fenster nach dem Bezahlen geschlossen (23.12.): Stripe meldet den Kauf selbst an die Kasse (Webhook). Das Gerät kennt die Bestellnummer
+// dann nicht, weiß aber seit dem Klick auf den Kaufknopf, was gekauft werden sollte (tf_kauf_wahl). Fehlt davon noch etwas, fragt es
+// 14 Tage lang unter seiner Gerätekennung nach. Geöffnet wird nur, was gewählt war und was die Kasse als bezahlt nennt.
+let nachT = 0, nachLauf = null;
+function wahlFehlt(){
+  if (STORE) return null;
+  let w = null; try { w = JSON.parse(localStorage.getItem('tf_kauf_wahl') || 'null'); } catch (e) {}
+  const alter = w ? Date.now() - w.t : NaN;
+  if (!(alter >= 0 && alter < 14 * 864e5)) return null;
+  const f = (Array.isArray(w.f) ? w.f : []).filter(x => !hat(x)), s = (Array.isArray(w.s) ? w.s : []).filter(x => !hatStimme(x));
+  return f.length || s.length ? {f, s, alter} : null;
+}
+function nachsehen(sofort){
+  const w = wahlFehlt(); if (!w) return Promise.resolve(false);
+  if (nachLauf) return nachLauf;
+  // In der ersten Stunde höchstens alle fünf Sekunden, danach einmal je Stunde (beim Öffnen des Kaufblatts immer).
+  if (!sofort){
+    let t = nachT; try { t = Math.max(t, parseInt(localStorage.getItem('tf_kauf_nach') || '0', 10) || 0); } catch (e) {}
+    const her = Date.now() - t; if (her >= 0 && her < (w.alter < 3600e3 ? 5e3 : 3600e3)) return Promise.resolve(false);
+  }
+  nachT = Date.now(); try { localStorage.setItem('tf_kauf_nach', String(nachT)); } catch (e) {}
+  nachLauf = (async () => {
+    try {
+      const r = await mitFrist(KASSE + '/rechte?spieler=' + spieler(), {}, 8000), d = await r.json();
+      if (!r.ok || !d || !d.ok) return false;
+      const f = w.f.filter(x => Array.isArray(d.faelle) && d.faelle.includes(x)), s = w.s.filter(x => Array.isArray(d.stimme) && d.stimme.includes(x));
+      if (!f.length && !s.length) return false;
+      merken(f, 0, 'web', s);
+      if (!ungespeichert) hinweis(T[sprache()].ok, 9000);
+      return true;
+    } catch (e) { return false; }
+  })();
+  nachLauf.then(() => { nachLauf = null; });
+  return nachLauf;
+}
+// Beim Öffnen der Seite, bei der Rückkehr in den Tab und kurz danach noch einige Male (Stripe und die Ablage brauchen manchmal etwas).
+function nachsehenStarten(){
+  nachsehen();
+  [6e3, 20e3, 75e3, 180e3].forEach(ms => setTimeout(() => { const w = wahlFehlt(); if (w && w.alter < 3600e3 && !document.hidden) nachsehen(); }, ms));
+}
 // Nach dem Kauf: eine klare Bestätigung auf der Rückkehrseite /kauf/, mit Knopf direkt in den freigeschalteten Fall.
 let bezahlt = [], bezahltS = [];
 const NAMEN = {
@@ -633,6 +673,8 @@ async function schranke(o){
   if (satt()) return frei();
   // Eine bezahlte, noch ungeprüfte Bestellung zuerst prüfen: kein zweiter Kauf.
   if (offene().length){ await offenePruefen(); if (satt()) return frei(); }
+  // Ebenso, wenn das Fenster nach dem Bezahlen geschlossen wurde: erst nachsehen, dann erst Kaufknöpfe zeigen.
+  if (wahlFehlt()){ await nachsehen(true); if (satt()) return frei(); }
   // Ein offener Klärfall wird bei jedem Öffnen erneut bei der Kasse angefragt: Ist er dort gelöst, schaltet er hier frei.
   let kl = klaerung(); if (kl && kl.id){ await sitzungPruefen(kl.id); kl = klaerung(); if (satt()) return frei(); }
   const imApp = !!(await play());
@@ -925,5 +967,8 @@ webRueckkehr();
 codeAusAdresse();
 playStill();
 geraetPruefen();
+nachsehenStarten();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) nachsehen(); });
+addEventListener('pageshow', ev => { if (ev.persisted) nachsehenStarten(); });
 addEventListener('online', () => { if (offene().length) webRueckkehr(); });
 })();
