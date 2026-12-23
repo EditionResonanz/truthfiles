@@ -16,6 +16,7 @@
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
+<script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
@@ -1852,6 +1853,8 @@ function aNoise(d,v,at,type,f,q,rv,f2){v=Math.max(v*AMUL,.0002);const t=AC.curre
 function aBell(f,v,at){[[1,1],[2,.5],[2.4,.3],[3,.2],[4.2,.12],[5.4,.07]].forEach(([m,a],i)=>aTone(f*m,3.2-i*.35,'sine',v*a,at,0,1))}
 function aNote(f,v,at,d){aTone(f,d||1.8,'triangle',v,at,0,1);aTone(f*2,(d||1.8)*.6,'sine',v*.3,at,0,1)}
 const SND={
+ zuend(){aNoise(.07,.05,0,'highpass',2600,.8);aNoise(.55,.075,.08,'lowpass',380,1,1,1500);aTone(58,.55,'sine',.12,.08,86)},
+ flack(){[0,.16,.3,.62,.9].forEach((a,i)=>aNoise(.06+.02*i,.028,a,'bandpass',760+i*90,1.4,1))},
  key(){aNoise(.03,.045,0,'highpass',2200,1);aTone(120,.05,'sine',.045,0,70)},
  paper(){aNoise(.14,.045,0,'bandpass',3800,.8);aNoise(.18,.035,.1,'bandpass',2600,.8)},
  ev(){SND.paper();aNote(659,.05,.08);aNote(988,.045,.22)},
@@ -2110,7 +2113,7 @@ function inRuhe(fn){aktW++;const on=q=>$(q).classList.contains('on');let ruhe=0,
     if(!ruhe||t-ruhe<(chat?1000:400))return void setTimeout(go,120);
     aktW--;try{fn()}finally{evNach()}};
   setTimeout(go,120)}
-function aktDann(){if(!aktP){aktP=true;inRuhe(()=>{aktP=false;checkAct(1)})}}
+function aktDann(){if(!aktP){aktP=true;if(S.act===1&&wdDa()&&!kFrei())tfWende.laden('fall2');inRuhe(()=>{aktP=false;checkAct(1)})}}
 /* Fassung 7.1: Zahlwörter für die verbleibenden Stunden */
 const NUMW=LANG==='de'?['','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf']:['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const hLeft=h=>h===1?Lt('Noch eine Stunde'):Lh`Noch ${NUMW[h]||h} Stunden`;
@@ -2338,8 +2341,8 @@ function toast(t,red,g){const el=$('#toast');if(VTOAST[t])voSay(VTOAST[t],{ctx:'
 $('#toast').addEventListener('click',()=>$('#toast').classList.remove('on'));
 const canSay='speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function';
 function stopSay(){try{if(canSay)speechSynthesis.cancel()}catch(e){}}
-function openSheet(h){if(vxCur&&vxCur!=='prolog')voxStop();voEnd('sheet');$('#shBody').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on')}
-function closeSheet(){stopSay();if(vxCur&&vxCur!=='prolog')voxStop();voEnd('sheet');$('#sheet').classList.remove('on');if(evWait){evWait=false;setTimeout(tryEvent,500)}}
+function openSheet(h){wdAk=0;if(vxCur&&vxCur!=='prolog')voxStop();voEnd('sheet');$('#shBody').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on')}
+function closeSheet(){stopSay();if(vxCur&&vxCur!=='prolog')voxStop();voEnd('sheet');$('#sheet').classList.remove('on');if(evWait){evWait=false;setTimeout(tryEvent,500)}wdWeiter()}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))closeSheet()});
 const X=Lt('<button class="x" data-close aria-label="Schließen">×</button>');
 const eur=s=>LANG==='de'?s+' €':'€'+s.replace(',','.');
@@ -2429,32 +2432,56 @@ let kOpen=false,kNo=false,kPend=null;
 function kHook(){const k=KAUF();if(!k)return;document.documentElement.classList.add('tfk-on');if(k.__f2)return;k.__f2=1;try{k.wennFrei(()=>{kNo=false;if(S.started&&$('#case').classList.contains('on'))checkAct(1);kBar();if(curTab==='sol'&&S.solved)renderSolve()})}catch(e){}}
 function kLoad(cb){const s=document.createElement('script');s.src='/lp/kauf.js?v=1&t='+Date.now();s.onload=()=>{kHook();cb(!!KAUF())};s.onerror=()=>cb(false);document.head.appendChild(s)}
 function kauf(auto,frei){if(kOpen||auto&&kNo)return;const k=KAUF();
-  if(!k){if(!kOnl)return;kOpen=true;kLoad(ok=>{kOpen=false;if(ok)kauf(0,frei);else{kNo=true;kPend=frei||null;kBar();
+  if(!k){if(!kOnl)return;kOpen=true;kLoad(ok=>{kOpen=false;if(ok)kauf(0,frei);else{kNo=true;kPend=frei||null;wdZu();kBar();
     openSheet(`<div class="shx"><h2 style="font-size:24px">${Lt('Freischalten gerade nicht möglich')}</h2>${X}</div><p style="margin-top:0">${Lt('Die Verbindung zur Kasse kam nicht zustande. Dein Spielstand bleibt erhalten. Prüfe die Verbindung und versuche es noch einmal.')}</p><div class="evchoice"><button class="btn" data-kretry>${Lt('Erneut versuchen')}</button></div>`)}});return}
   kOpen=true;try{closeChat()}catch(e){}
-  k.schranke({fall:'fall2',lang:LANG,titel:Lt('Die Spur wird heiß'),text:Lt('Du hast die erste Lüge durchschaut. Was jetzt in Islington geschieht, verändert alles. Schalte den ganzen Fall frei und ermittle weiter.'),
-    onFrei:()=>{kOpen=false;kNo=false;kBar();(frei||(()=>checkAct(1)))();evNach()},onSpaeter:()=>{kOpen=false;kNo=true;kBar();evNach();if(!frei&&window.tfBew)tfBew.akt1('fall2',LANG)}})}
+  const q=k.schranke({fall:'fall2',lang:LANG,titel:wdV===2?wdText()[0]:Lt('Die Spur wird heiß'),text:wdV===2?wdText()[1]:Lt('Du hast die erste Lüge durchschaut. Was jetzt in Islington geschieht, verändert alles. Schalte den ganzen Fall frei und ermittle weiter.'),
+    onFrei:()=>{kOpen=false;kNo=false;kBar();(frei||(()=>checkAct(1)))();evNach()},onSpaeter:()=>{kOpen=false;kNo=true;wdZu();kBar();evNach();if(!frei&&window.tfBew)tfBew.akt1('fall2',LANG)}});
+  if(q&&q.catch)q.catch(()=>{if(kOpen&&!document.querySelector('body>.tfk')){kOpen=false;kNo=true;wdZu();kBar();evNach()}})}
 $('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-kretry]'))return;closeSheet();const f=kPend;kPend=null;kauf(0,f||undefined)});
 function kBar(){let b=$('#kbar');const on=$('#case').classList.contains('on')&&S.act===1&&!kFrei()&&LEIT[1].done()&&S.found.length>=ACT2MIN;
   if(!on){if(b)b.hidden=true;return}
-  if(!b){b=document.createElement('div');b.id='kbar';b.className='kbar';$('#case .chead').insertAdjacentElement('afterend',b);b.addEventListener('click',e=>{if(e.target.closest('button'))kauf(0)})}
+  if(!b){b=document.createElement('div');b.id='kbar';b.className='kbar';$('#case .chead').insertAdjacentElement('afterend',b);b.addEventListener('click',e=>{if(e.target.closest('button'))wdVor()})}
   b.innerHTML=`<span>${Lt('Akt I ist geschafft. Akt II wartet.')}</span><button class="btn" type="button">${Lt('Weiter ermitteln')}</button>`;b.hidden=false}
 kHook();if(kOnl)document.documentElement.classList.add('tfk-on');
 function checkAct(now){
   let n=0;
   if(S.act===1&&LEIT[1].done()&&S.found.length>=ACT2MIN)n=2;
-  if(n===2&&!kFrei()){n=0;if(!S.solved){if(!now&&!kNo&&!kOpen)return aktDann();setTimeout(()=>{kBar();kauf(1)},0)}}
+  if(n===2&&!kFrei()){n=0;if(!S.solved){if(!now&&!kNo&&!kOpen)return aktDann();setTimeout(()=>wdVor(1),0)}}
   else if(S.act===2&&(LEIT[2].done()||S.ded.length>=8&&has('fund')))n=3;
   if(n){if(!now)return aktDann();S.act=n;S.am[n]=S.min;if(n===3){Object.keys(EV).filter(k=>EV[k].start3&&!S.found.includes(k)).forEach(k=>S.found.push(k));if(!S.solved&&!S.auf&&LIM()-S.min<AUFMIN&&LIM()>S.min){S.auf=S.min+AUFMIN-LIM();S.aufs=1}}
-   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();actSheet(n)},0)}
+   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();wdAkt(n)},0)}
   if(S.act===3&&!S.jagd&&!S.jq&&LEIT[3].done()){if(!now)return aktDann();S.jq=1;save();setTimeout(()=>{closeChat();jagdSheet()},0)}
 }
 /* Fall 2: Vor Akt II die leere Praxis, vor Akt III der Haftbefehl. Danach das Kapitelbild. */
-function actSheet(n){if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||fxW||szLauf())return setTimeout(()=>actSheet(n),900);
+/* =========== Der Wendepunkt vor der Schranke (/lp/wende/) ===========
+   Ende von Akt I ohne Freischaltung: Erst kommt die Meldung „Die Praxis ist leer“, dann das Kaufblatt.
+   Davor stehen Dr. Prewitt und Nora Hale in der leeren Praxis, die Flamme stirbt, und beide entfernen sich im Dunkeln.
+   Wer „Später“ tippt, ist wieder am Freitag in Akt I, die Meldung trägt das Datum vom Samstag. Ist der Fall frei, folgt Kapitel II.
+   S.wdz: wann die Wendung erzählt wurde. Beim nächsten Mal kommt gleich das Kaufblatt; wer erst später freischaltet, liest sie noch einmal.
+   Fehlt das Modul, kommt das Kaufblatt sofort, wie bisher. */
+let wdV=0,wdAk=0;   // wdV 1: Meldung vor der Schranke, 2: Kaufblatt gerufen; wdAk: der Akt, dessen Meldung gerade offen ist
+const wdDa=()=>!!window.tfWende&&tfWende.hat('fall2'),wdStand=()=>window.tfWende?tfWende.stand():'',wdNeu=()=>!!S.wdz&&Date.now()-S.wdz<18e5;
+const wdText=()=>{const W={de:['Ihr Vorsprung wächst','Akt I ist geschafft. In Akt II und III durchsuchst du das Haus in Ashmere Crescent und nimmst die Verfolgung auf.'],
+  en:['Their lead is growing','Act I is done. In Acts II and III you search the house in Ashmere Crescent and take up the chase.'],
+  fr:['Leur avance grandit','L’acte I est bouclé. Aux actes II et III, tu fouilles la maison d’Ashmere Crescent et tu te lances à leur poursuite.']};return W[LANG]||W.en};
+const wdTag=f=>{if(S.act>1)return f(S.min);const a=S.act;S.act=2;S.am[2]=S.min;try{return f(S.min)}finally{S.act=a;delete S.am[2]}};   // Datum der Meldung: der Morgen, an dem Akt II beginnt
+function wdVor(auto){if(wdV||kOpen||auto&&kNo)return kBar();kBar();if(!wdDa())return kauf(auto);if(S.wdz)return wdKauf();
+  wdV=1;closeChat();tfz('Wendepunkt','fall2');actSheet(2)}
+function wdKauf(){if(kOpen)return;S.wdz=S.wdz||Date.now();save();wdV=2;const c=$('#chap');$('#chapImg').style.backgroundImage=`url(${IMG('praxis')})`;c.classList.add('on','st');
+  tfWende.an({fall:'fall2',ort:c,lang:LANG,art:'still',klang:snd});tfWende.warte(()=>{if(wdV===2)tfWende.kauf()});kauf(0)}
+function wdZu(){wdV=0;if(wdStand()){tfWende.zu();$('#chap').classList.remove('on')}}
+/* Die Leitfrage von Akt II nimmt einen Fund vorweg. Bis er gemacht ist, fragt das Spiel nach dem Haus, und die Ansage endet vor der Frage. */
+const WDL={de:['Was ist in diesem Haus geschehen?',9.06],en:['What happened in this house?',8.18],fr:['Que s’est-il passé dans cette maison ?',9.12]},wdLeit=()=>WDL[LANG]||WDL.en,wdLq=n=>n===2&&!has('fund')?wdLeit()[0]:LEIT[n].q;
+function wdKap(n){wdV=0;if(wdStand())tfWende.zu();const v=n===2&&!has('fund')&&VP&&VP.k['act.2'];if(v&&v.length===1&&v[0][2]>wdLeit()[1]+1){v[0]=[v[0][0],v[0][1],wdLeit()[1]];VK['act.2']=[wdLeit()[1]]}
+  chapter(n);$('#chapF').textContent=Lt('Leitfrage: ')+wdLq(n)}
+function wdWeiter(){const n=wdAk;wdAk=0;if(!n)return;if(n===2&&S.act===1)return wdKauf();wdKap(n)}   // Meldung geschlossen, egal wie: weiter in der Geschichte
+function wdAkt(n){if(n===2&&wdNeu())return wdKap(2);wdZu();actSheet(n)}
+function actSheet(n){if(wdV===1&&!$('#case').classList.contains('on')){wdV=0;return}if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||fxW||szLauf())return setTimeout(()=>actSheet(n),900);
   const e=n===2?F2.FLUCHT:F2.HAFTBEFEHL;snd(n===2?'lie':'stamp');
-  openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${e.t}</h2>${X}</div>${n===2?Lh`<p class="note" style="margin:0 0 8px">${fdate(S.min)}, ${fmt(S.min)} Uhr</p>`:''}<div class="paper">${esc(e.x)}</div>${e.uhr?`<p class="otx"><b>${esc(e.uhr)}</b></p>`:''}<div class="evchoice"><button class="btn" data-actgo="${n}">Weiter</button></div>`);
+  openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${e.t}</h2>${X}</div>${n===2?Lh`<p class="note" style="margin:0 0 8px">${wdTag(fdate)}, ${wdTag(fmt)} Uhr</p>`:''}<div class="paper">${esc(e.x)}</div>${e.uhr?`<p class="otx"><b>${esc(e.uhr)}</b></p>`:''}<div class="evchoice"><button class="btn" data-actgo="${n}">Weiter</button></div>`);wdAk=n;
   voSay(n===2?'flucht':'haftbefehl',{ctx:'sheet'});if(n===2)voSay('flucht.uhr',{ctx:'sheet',q:true})}
-$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-actgo]');if(!b)return;closeSheet();chapter(+b.dataset.actgo)});
+$('#shBody').addEventListener('click',e=>{if(e.target.closest('[data-actgo]'))closeSheet()});
 function jagdSheet(){if(['#sheet','#chap','#show','#film'].some(x=>$(x).classList.contains('on'))||fxBusy||fxW||szLauf())return setTimeout(jagdSheet,900);const e=F2.JAGD;snd('toll');
   openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${e.t}</h2></div><div class="paper">${esc(e.x)}</div><div class="evchoice"><button class="btn" data-evc="zeitung">${e.ch[0][0]}</button><button class="btn ghost" data-evc="jagdno">${e.ch[1][0]}</button></div>`);voSay('jagd',{ctx:'sheet'})}
 function chapter(n){const a=ACTS[n];$('#chapImg').style.backgroundImage=`url(${IMG(a.img)})`;$('#chapK').textContent=a.k;$('#chapT').textContent=a.t;$('#chapP').textContent=a.p;$('#chapF').textContent=Lt('Leitfrage: ')+LEIT[n].q;$('#chap').classList.toggle('st',n===2);if(n===2)setTimeout(()=>{if($('#chap').classList.contains('on'))snd('lie')},1750);$('#chap').classList.remove('on');void $('#chap').offsetWidth;$('#chap').classList.add('on');snd('toll');snd('whoosh');$('#dotP').hidden=n===1;voEnd('guide');voSay('act.'+n,{ctx:'chap',q:true})}
@@ -2713,7 +2740,7 @@ function renderCase(){
 function leit(){const L=LEIT[S.act],dn=L.done(),left=ACT2MIN-S.found.length;
   const prev=LEIT.slice(1,S.act).map((x,i)=>`<li>${ACTS[i+1].k}: ${esc(x.q)}<b>${x.done()?esc(x.a):Lt('Noch offen')}</b></li>`).join('');
   const tx=!dn?L.h():L.a+(S.act===1?(left>1?Lh` Sichere noch ${left} Indizien, dann geht es weiter.`:left>0?Lh` Sichere noch ${left} Indiz, dann geht es weiter.`:''):S.act===3?Lt(' Wenn du alles belegen kannst: Erhebe Anklage.'):'');
-  return Lh`<div class="leit ${dn?'dn':''}"><small>Leitfrage · ${ACTS[S.act].k}</small><h3>${esc(L.q)}</h3><p>${esc(tx)}</p>${dn&&VK['leit.'+S.act+'.a']?Lh`<button class="tg vob" data-vo="leit.${S.act}.a">Anhören</button>`:''}${prev?`<ul>${prev}</ul>`:''}</div>`}
+  return Lh`<div class="leit ${dn?'dn':''}"><small>Leitfrage · ${ACTS[S.act].k}</small><h3>${esc(wdLq(S.act))}</h3><p>${esc(tx)}</p>${dn&&VK['leit.'+S.act+'.a']?Lh`<button class="tg vob" data-vo="leit.${S.act}.a">Anhören</button>`:''}${prev?`<ul>${prev}</ul>`:''}</div>`}
 function renderAkte(){
   const kn=tlKnown(),nw=kn.filter(i=>!S.tl.includes(i));S.tl=kn;save();$('#dotA').hidden=true;
   let gap=false;const tl=TLO.map(i=>{const e=TL[i];if(kn.includes(i)){gap=false;return `<li class="${nw.includes(i)?'new':''}"><time>${e.t2&&!has('emilsah')?e.t2:e.t}</time>${esc(typeof e.x==='function'?e.x():e.x)}</li>`}if(gap)return '';gap=true;return Lt('<li class="un">Hier fehlt dir noch etwas …</li>')}).join('');

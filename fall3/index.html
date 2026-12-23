@@ -16,6 +16,7 @@
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
+<script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
@@ -1864,6 +1865,8 @@ function aNoise(d,v,at,type,f,q,rv,f2){v=Math.max(v*AMUL,.0002);const t=AC.curre
 function aBell(f,v,at){[[1,1],[2,.5],[2.4,.3],[3,.2],[4.2,.12],[5.4,.07]].forEach(([m,a],i)=>aTone(f*m,3.2-i*.35,'sine',v*a,at,0,1))}
 function aNote(f,v,at,d){aTone(f,d||1.8,'triangle',v,at,0,1);aTone(f*2,(d||1.8)*.6,'sine',v*.3,at,0,1)}
 const SND={
+ zuend(){aNoise(.07,.05,0,'highpass',2600,.8);aNoise(.55,.075,.08,'lowpass',380,1,1,1500);aTone(58,.55,'sine',.12,.08,86)},
+ flack(){[0,.16,.3,.62,.9].forEach((a,i)=>aNoise(.06+.02*i,.028,a,'bandpass',760+i*90,1.4,1))},
  key(){aNoise(.03,.045,0,'highpass',2200,1);aTone(120,.05,'sine',.045,0,70)},
  paper(){aNoise(.14,.045,0,'bandpass',3800,.8);aNoise(.18,.035,.1,'bandpass',2600,.8)},
  ev(){SND.paper();aNote(659,.05,.08);aNote(988,.045,.22)},
@@ -2140,7 +2143,7 @@ function inRuhe(fn){aktW++;const on=q=>$(q).classList.contains('on');let ruhe=0,
     if(!ruhe||t-ruhe<(chat?1000:400))return void setTimeout(go,120);
     aktW--;try{fn()}finally{evNach()}};
   setTimeout(go,120)}
-function aktDann(){if(!aktP){aktP=true;inRuhe(()=>{aktP=false;checkAct(1)})}}
+function aktDann(){if(!aktP){aktP=true;if(S.act===1&&wdDa())tfWende.laden('fall3');inRuhe(()=>{aktP=false;checkAct(1)})}}
 /* Fassung 7.1: Zahlwörter für die verbleibenden Stunden */
 const NUMW=LANG==='de'?['','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf']:['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const hLeft=h=>h===1?Lt('Noch eine Stunde'):Lh`Noch ${NUMW[h]||h} Stunden`;
@@ -2478,22 +2481,48 @@ function kfOffline(then,later,art){try{save()}catch(e){}
   sc.onload=()=>{if(!window.tfKauf)return fail();kfInit();closeSheet();kaufGate(then,later,art)};sc.onerror=fail;document.head.appendChild(sc)}}
 function kfReady(){return S.act===1&&(has('d_theater')||has('d_frisch')&&has('extrablatt'))&&S.found.length>=ACT2MIN}
 function kfBar(){const b=$('#kaufBar');if(b)b.hidden=!(S.started&&!S.solved&&kfReady()&&!kfFrei())}
-function kaufGate(then,later,art){if(kfFrei()){if(then)then();kfBar();return}if(kfOpen)return;if(!window.tfKauf){try{closeChat()}catch(e){}return kfOffline(then,later,art)}kfOpen=true;
+function kaufGate(then,later,art){if(kfFrei()){if(then)then();kfBar();return}if(kfOpen)return;if(!window.tfKauf){wdZu();try{closeChat()}catch(e){}return kfOffline(then,later,art)}kfOpen=true;
  try{closeChat()}catch(e){}
- const A=art==='anklage'?{t:Lt('Die Anklage gehört zum ganzen Fall'),x:Lt('Akt I ist gratis. Um Anklage zu erheben und den Fall aufzuklären, schalte den ganzen Fall frei.')}
+ const A=wdV===2?{t:wdText()[0],x:wdText()[1]}:art==='anklage'?{t:Lt('Die Anklage gehört zum ganzen Fall'),x:Lt('Akt I ist gratis. Um Anklage zu erheben und den Fall aufzuklären, schalte den ganzen Fall frei.')}
   :{t:Lt('Akt I ist geschafft'),x:Lt('Du hast die ersten Fäden in der Hand. Doch in Akt II zeigt sich, dass in Kenwood kaum etwas so ist, wie es scheint: neue Personen, neue Orte und eine Spur, die niemand erwartet.')};
  tfz('Schranke gezeigt',art||'akt2');
- window.tfKauf.schranke({fall:KF,lang:LANG,titel:A.t,text:A.x,
+ const q=window.tfKauf.schranke({fall:KF,lang:LANG,titel:A.t,text:A.x,
   onFrei:()=>{kfOpen=false;kfBar();tfz('Fall freigeschaltet');if(then)then();evNach()},
-  onSpaeter:()=>{kfOpen=false;kfBar();evNach();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG)}})}
+  onSpaeter:()=>{kfOpen=false;wdZu();kfBar();evNach();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG)}});
+ if(q&&q.catch)q.catch(()=>{if(kfOpen&&!document.querySelector('body>.tfk')){kfOpen=false;wdZu();kfBar();evNach()}})}
 document.addEventListener('DOMContentLoaded',()=>{kfInit();if(kfOn()&&!window.tfKauf){kfBar();if($('#home').classList.contains('on'))renderHome()}});
+/* =========== Der Wendepunkt vor der Schranke (/lp/wende/) ===========
+   Ende von Akt I ohne Freischaltung: Erst kommt Kapitelblatt II, ein Lichtkegel findet die Brille ohne Besitzer.
+   Danach legt sich das Kaufblatt davor. Ist der Fall frei, geht das Licht an, und es geht genau dort weiter.
+   S.wdz: wann die Wendung erzählt wurde. Beim nächsten Mal kommt gleich das Kaufblatt; wer erst später freischaltet, hört sie noch einmal.
+   Fehlt das Modul, kommt das Kaufblatt sofort, wie bisher. */
+let wdV=0,wdT=0;   // wdV 1: Kapitelblatt II vor der Schranke, 2: Kaufblatt gerufen
+const wdDa=()=>!!window.tfWende&&tfWende.hat('fall3'),wdStand=()=>window.tfWende?tfWende.stand():'',wdNeu=()=>!!S.wdz&&Date.now()-S.wdz<18e5;
+const wdText=()=>{const W={de:['Wer vermisst seine Brille?','Akt I ist geschafft. In Akt II und III kommen neue Personen und neue Orte dazu, und eine Spur, die in Kenwood niemand erwartet.'],
+  en:['Who is missing a pair of glasses?','Act I is done. Acts II and III bring new people, new places and a trail nobody in Kenwood expects.'],
+  fr:['Qui a perdu ses lunettes ?','L’acte I est bouclé. Aux actes II et III, de nouveaux visages t’attendent, de nouveaux lieux et une piste que personne n’imagine à Kenwood.']};return W[LANG]||W.en};
+function wdBuehne(art){return wdDa()&&tfWende.an({fall:'fall3',ort:$('#chap'),lang:LANG,art,klang:snd,zeit:()=>{const j=lebJetzt();return j&&j.k==='act.2-0'?j.t:null},stimme:()=>voOn()&&(!!voC&&voC.key==='act.2'||voQ.some(x=>x[0]==='act.2'))})}
+function wdBlatt(n){const a=ACTS[n];$('#chapImg').style.backgroundImage=`url(${IMG(a.img)})`;$('#chapK').textContent=a.k;$('#chapT').textContent=a.t;$('#chapP').textContent=a.p;$('#chapF').textContent=Lt('Leitfrage: ')+LEIT[n].q}
+function wdVor(){if(wdV||kfOpen)return;if(!wdDa()||kfFrei())return kaufGate(()=>checkAct(1));if(S.wdz)return wdKauf();
+  try{closeChat()}catch(e){}const d=$('#dotP').hidden;chapter(2);wdBuehne('vor');wdV=1;$('#dotP').hidden=d;tfz('Wendepunkt','fall3')}
+function wdKap(n){if(n===2&&wdDa()&&wdNeu())return wdLicht();wdV=0;if(wdStand())tfWende.zu();chapter(n);if(n===2)wdBuehne('vor')}
+function wdKauf(){if(kfOpen)return;S.wdz=S.wdz||Date.now();save();voEnd('chap');wdV=2;
+  tfWende.warte(()=>{if(wdV!==2)return;if(!$('#chap').classList.contains('on')){wdBlatt(2);$('#chap').classList.add('on','st');wdBuehne('kauf')}else tfWende.kauf()});kaufGate(()=>checkAct(1))}
+function wdZu(){wdV=0;clearTimeout(wdT);if(wdStand()){tfWende.zu();$('#chap').classList.remove('on')}}
+function wdLicht(){const c=$('#chap');wdV=0;voEnd('guide');wdBlatt(2);$('#dotP').hidden=false;const an=()=>{if(wdStand()==='kauf')tfWende.licht({})};if(c.classList.contains('on')&&wdStand())return an();
+  c.classList.add('on','st');if(wdBuehne('kauf'))setTimeout(an,1300)}
+function wdTipp(){   // true: Der Tipp auf „Weiter ermitteln“ gehört noch der Bühne
+  if(wdV===1){wdKauf();return true}if(wdV===2)return true;
+  if(wdStand()==='vor'&&S.act===2){S.wdz=Date.now();save();voEnd('chap');tfWende.licht({});wdT=setTimeout(()=>{if(wdStand()==='licht')$('#chapGo').click()},2600);return true}
+  clearTimeout(wdT);if(window.tfWende)tfWende.zu();return false}
+$('#chap').addEventListener('click',e=>{if(e.target.closest('#chapGo')&&wdTipp()){e.stopPropagation();e.preventDefault()}},true);
 function checkAct(now){
   let n=0;
   if(S.act===1&&(has('d_theater')||has('d_frisch')&&has('extrablatt'))&&S.found.length>=ACT2MIN)n=2;
   else if(S.act===2&&(S.lies.includes('elliot:0')||has('d_alibi')&&(has('d_brille')||has('d_wer_haskell'))))n=3;
-  if(n===2&&!kfFrei()){if(!kfAsk){if(!now)return aktDann();kfAsk=true;setTimeout(()=>kaufGate(()=>checkAct(1)),0)}kfBar();return}
+  if(n===2&&!kfFrei()){if(!kfAsk){if(!now)return aktDann();kfAsk=true;setTimeout(wdVor,0)}kfBar();return}
   if(n){if(!now)return aktDann();S.act=n;S.am=S.am||{};S.am[n]=S.min;if(n===3&&!S.solved&&!S.auf&&LIM()-S.min>0&&LIM()-S.min<AUFMIN){S.auf=S.min+AUFMIN-LIM();S.aufs=1}
-   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();chapter(n)},0)}
+   save();clock();tfz(n===2?'Akt I geschafft':'Akt II geschafft');setTimeout(()=>{closeChat();wdKap(n)},0)}
 }
 function chapter(n){const a=ACTS[n];$('#chapImg').style.backgroundImage=`url(${IMG(a.img)})`;$('#chapK').textContent=a.k;$('#chapT').textContent=a.t;$('#chapP').textContent=a.p;$('#chapF').textContent=Lt('Leitfrage: ')+LEIT[n].q;$('#chap').classList.toggle('st',n===2);if(n===2)setTimeout(()=>{if($('#chap').classList.contains('on'))snd('lie')},1750);$('#chap').classList.remove('on');void $('#chap').offsetWidth;$('#chap').classList.add('on');snd('toll');snd('whoosh');$('#dotP').hidden=n===1;voEnd('guide');voSay('act.'+n,{ctx:'chap',q:true})}
 $('#chapGo').onclick=()=>{voEnd('chap');$('#chap').classList.remove('on');tab(S.act===1?'ort':'per');if(S.aufs===1){S.aufs=2;save();setTimeout(aufSheet,500)}if(S.act===2&&!S.hyp)return hypSheet();if(evWait){evWait=false;setTimeout(tryEvent,600)}};
@@ -2507,7 +2536,7 @@ let curTab='akte';
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if($('#chat').classList.contains('on'))closeChat();tab(b.dataset.p)});
 function tab(p){if(S.zbh===1)setTimeout(pzHint,900);voEnd('res');voEnd('guide');curTab=p;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='ind')$('#dotI').hidden=true;if(p==='per')$('#dotP').hidden=true;if(p==='ort')$('#dotO').hidden=true;renderCase();window.scrollTo(0,0);tabVis();if(p==='ind'){const i=$('#p-ind');if(i.querySelector('.evc.new')){i.classList.add('frisch');snd('paper');clearTimeout(tfWurf);tfWurf=setTimeout(()=>i.classList.remove('frisch'),1500)}}}
 function tabVis(){const t=$('#tabs'),b=t&&t.querySelector('button.on');if(!b||t.scrollWidth<=t.clientWidth)return;const l=b.offsetLeft-t.offsetLeft,r=l+b.offsetWidth;if(r>t.scrollLeft+t.clientWidth)t.scrollLeft=r-t.clientWidth+12;else if(l<t.scrollLeft)t.scrollLeft=Math.max(0,l-12)}
-$('#kaufBar').onclick=()=>kaufGate(()=>checkAct(1));
+$('#kaufBar').onclick=()=>wdVor();
 {const a=document.querySelector('[data-all]');if(a)a.onclick=()=>{const own=/(^|\.)truthfiles\.app$/.test(location.hostname),u='/spiel.html?lang='+LANG;try{window.open(own?u:'https://truthfiles.app'+u,own?'_self':'_blank','noopener')}catch(e){}}}
 $('#backBtn').onclick=()=>{if($('#chat').classList.contains('on'))return closeChat();show('home')};
 
