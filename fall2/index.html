@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/lp/pwa.js" defer></script>
+<script src="/lp/buch/buch.js?v=1" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
@@ -1524,7 +1525,7 @@ const carPts=()=>Math.max(S.pts||0,S.best||0),carIdx=()=>Math.max(RKP.filter(p=>
 function ptsUi(){const k=$('#actK');if(k)k.textContent=ACTS[S.act].k+' · '+S.pts+Lt(' Ansehen')}
 function gain(n){if(n){S.pts+=n;if(S.pts>(S.best||0))S.best=S.pts;save();ptsUi();
    const h=$('.hh');if(h&&$('#case').classList.contains('on')){const f=document.createElement('span');f.className='ptf';f.textContent='+'+n;h.appendChild(f);setTimeout(()=>f.remove(),1300)}
-   const r=rankIdx();if(r>(S.rk||0)){S.rk=r;save();fx('rank',gN(RANKS[r]))}}
+   const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}
   medals()}
 const IC={
  lupe:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
@@ -1553,7 +1554,7 @@ const MED=[
  {id:'tafel',t:'Ordnung in der Akte',i:'buch',d:'Zehn Aussagen auf der Ermittlungstafel eingeschätzt.',c:()=>tfMarks()>=10},
  {id:'anhieb',t:'Auf Anhieb',i:'siegel',d:'Briggs fand an deiner ersten Anklageschrift nichts auszusetzen.',c:()=>S.chk1===4}
 ];;MED.forEach(m=>{m.t=Lt(m.t);m.d=Lt(m.d)});MED.push({id:'meister',get t(){return gN(Lt('Meisterdetektiv'))},i:'krone',d:Lt('Fünf Sterne erreicht.'),c:()=>!!S.solved&&S.solved.stars>=5});
-const mdIcon=(m,on,cls)=>`<span class="md ${on?'':'off'} ${cls||''}">${on?`<svg viewBox="0 0 24 24">${IC[m.i]}</svg>`:'?'}</span>`;
+const mdIcon=(m,on,cls)=>window.tfBuch&&m.id&&on?tfBuch.stempel(m):`<span class="md ${on?'':'off'} ${cls||''}">${on?`<svg viewBox="0 0 24 24">${IC[m.i]}</svg>`:'?'}</span>`;
 if(!S.pts&&(S.found.length>3||S.ded.length||S.lies.length))S.pts=Math.max(0,S.found.length-3)*10+S.ded.length*25+S.lies.length*30;
 if(S.rk==null||S.rk<rankIdx())S.rk=rankIdx();
 if((S.best||0)<S.pts)S.best=S.pts;if(S.solved&&(S.solved.stars||0)>(S.bs||0))S.bs=S.solved.stars;
@@ -2131,12 +2132,13 @@ document.querySelectorAll('[data-ton]').forEach(b=>b.addEventListener('click',()
 document.addEventListener('pointerdown',audioOn,{once:true});
 
 /* =========== Home =========== */
-function rank(){return gN(S.med.includes('meister')?RANKS[4]:RANKS[carIdx()])}
+function rank(){if(window.tfBuch)return tfBuch.rang();return gN(S.med.includes('meister')?RANKS[4]:RANKS[carIdx()])}
 function renderHome(){
   $('#rankName').textContent=rank();
   const ri=carIdx(),cp=carPts(),nx=RKP[ri+1];$('#hRe').hidden=!S.started;$('#rkMd').innerHTML=mdIcon({i:S.med.includes('meister')?'krone':'stern'},1);$('#rkName2').textContent=rank();
   $('#rkNext').textContent=cp+Lt(' Ansehen')+(nx?Lh` · noch ${Math.max(0,nx-cp)} bis ${gN(RANKS[ri+1])}`:S.med.includes('meister')?Lt(' · höchster Rang'):' · '+gN(Lt('Meisterdetektiv'))+Lt(' wird, wer fünf Sterne holt'));
   $('#rkBar').style.width=(nx?Math.max(0,Math.min(100,Math.round((cp-RKP[ri])/(nx-RKP[ri])*100))):100)+'%';
+  window.tfBuch&&tfBuch.home();
   $('#meds').innerHTML=MED.map((m,i)=>`<button data-md="${i}" aria-label="${esc(m.t)}">${mdIcon(m,S.med.includes(m.id))}</button>`).join('');
   $('#c1bar').style.width=(S.solved?100:Math.round(S.found.length/total*100))+'%';
   $('#c1prog').textContent=S.solved?(S.solved.out==='confess'?Lh`Gelöst · ${'★'.repeat(S.solved.stars)}${'☆'.repeat(5-S.solved.stars)}`:Lt('Akte geschlossen')):S.started?Lh`Akt ${S.act} · ${S.found.length} von ${total} Indizien · ${fmt(S.min)}`:S.bs?Lh`Neu begonnen · bestes Ergebnis ${'★'.repeat(S.bs)}${'☆'.repeat(5-S.bs)}`:S.weg?Lt('Fall angenommen'):Lt('Noch nicht begonnen');
@@ -2952,7 +2954,7 @@ function finish(out,won){const quiz=['how','why','help'].filter(okA).length,miss
   const weak=out==='confess'&&chWeak();if(weak)stars=Math.min(stars,3);
   tfz('Fall beendet',LANG+' · '+out+' · '+stars,Math.round((S.rt||0)/60));
   S.solved={out,nk:SH&&SH.nk,nh:noraHelp(),acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,gw:!!(SH&&SH.gw),quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss+(SH&&SH.gw?1:0),SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():null};setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);{const bn=out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0;S.solved.bonus=bn;S.pts=(S.pts||0)+bn;if(S.pts>(S.best||0))S.best=S.pts}if(out==='confess')fundAdd('anhaenger');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
-  setTimeout(()=>{if(!S.solved)return;ptsUi();{const r=rankIdx();if(r>(S.rk||0)){S.rk=r;save();fx('rank',gN(RANKS[r]))}}medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
+  setTimeout(()=>{if(!S.solved)return;ptsUi();{const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
 /* =========== Fassung 8.25: Bestenliste (Bernds Karte 17.12.2026, „Etappe 1 und 2 vor dem Store-Start“) ===========
    Das Spiel schickt nach dem Ende die Spielschritte an den Gruppen-Server (/liste/fall2), der Sterne und Schlussbericht selbst nachrechnet.
    Je Gerät (tf_id) zählt nur der erste Durchlauf (S.run). Gründer-Nummer sofort, Prozent ab 50, Namensliste ab 100 gelösten Akten.
@@ -3128,7 +3130,7 @@ Nora Hale wusste nichts. Sie war Ende Januar in Brighton und glaubte bis zuletzt
   ${win?`<img src="${IMG('prewitt_gebrochen')}" alt="Dr. Alden Prewitt" style="width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:cover;max-height:440px;margin-bottom:14px">${sol}`
    :Lh`<div class="task" style="margin:0"><h3>${out==='suicide'?Lt('Ist sie wirklich verreist?'):Lt('Die Wahrheit bleibt im Dunkeln')}</h3><p>${out==='free'?Lt('Sie hatten den Richtigen, aber nicht genug in der Hand. Sammeln Sie mehr Beweise und verknüpfen Sie Ihre Indizien.'):Lt('Maud Harcourt sieht Sie lange an und geht wortlos. Wollen Sie es noch einmal versuchen?')}</p></div>
    <details class="old"><summary>Auflösung ansehen (verrät die Lösung)</summary>${sol}</details>`}
-  ${win?fundRes()+'<div id="postE"></div>':''}<div style="display:grid;gap:10px;margin-top:18px">${win?Lt('<button class="btn gold" id="more">Die nächsten Fälle</button><button class="btn ghost" id="replay">Rückblende noch einmal ansehen</button>'):Lt('<button class="btn" id="retry">Weiter ermitteln (2 Std., max. 3 Sterne)</button>')}<button class="btn ghost" id="reset">Fall von vorn spielen</button><button class="btn ghost" id="share">Ergebniskarte teilen</button><button class="btn ghost" id="giftR">Diesen Fall verschenken</button><button class="btn ghost" id="tbtn">Testbericht kopieren</button>${win?'':Lt('<button class="btn ghost" id="more">Weitere Fälle ansehen</button>')}</div></div>`;
+  ${window.tfBuch?tfBuch.res():''}${win?fundRes()+'<div id="postE"></div>':''}<div style="display:grid;gap:10px;margin-top:18px">${win?Lt('<button class="btn gold" id="more">Die nächsten Fälle</button><button class="btn ghost" id="replay">Rückblende noch einmal ansehen</button>'):Lt('<button class="btn" id="retry">Weiter ermitteln (2 Std., max. 3 Sterne)</button>')}<button class="btn ghost" id="reset">Fall von vorn spielen</button><button class="btn ghost" id="share">Ergebniskarte teilen</button><button class="btn ghost" id="giftR">Diesen Fall verschenken</button><button class="btn ghost" id="tbtn">Testbericht kopieren</button>${win?'':Lt('<button class="btn ghost" id="more">Weitere Fälle ansehen</button>')}</div></div>`;
   postFill();lbSend();kSolLock();
   if(fr){voSay('news.'+nk,{ctx:'res',q:true});if(win){voSay('epilog',{ctx:'res',q:true});voSay('clara.nach',{ctx:'res',q:true})}}
 }
@@ -3346,6 +3348,7 @@ try{document.title=LANG==='de'?'Truth Files – Fall 2: Die Sängerin von Isling
 /* Katze: das Modul kann vor oder nach dem Spiel geladen sein */
 {const g={fall:'f2',S:()=>S,save,lang:()=>LANG,laut:()=>S.snd===false?0:tonG('f')*1.6};if(window.tfPfote)tfPfote.an(g);else window.tfPfoteWartet=g}
 gleichLos();
+window.tfBuchCtx=()=>({fall:2,lang:LANG,w:S.pg==='w',name:S.pn||'',snd});
 renderHome();
 }
 </script>

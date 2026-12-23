@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/lp/pwa.js" defer></script>
+<script src="/lp/buch/buch.js?v=1" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
@@ -1555,7 +1556,7 @@ const carPts=()=>Math.max(S.pts||0,S.best||0),carIdx=()=>Math.max(RKP.filter(p=>
 function ptsUi(){const k=$('#actK');if(k)k.textContent=ACTS[S.act].k+' · '+S.pts+Lt(' Ansehen')}
 function gain(n,pre){if(n){if(!pre){S.pts+=n;if(S.pts>(S.best||0))S.best=S.pts;save()}ptsUi();
    const h=$('.hh');if(h&&$('#case').classList.contains('on')){const f=document.createElement('span');f.className='ptf';f.textContent='+'+n;h.appendChild(f);setTimeout(()=>f.remove(),1300)}
-   const r=rankIdx();if(r>(S.rk||0)){S.rk=r;save();fx('rank',gN(RANKS[r]))}}
+   const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}
   medals()}
 const IC={
  lupe:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
@@ -1584,7 +1585,7 @@ const MED=[
  {id:'tafel',t:'Ordnung in der Akte',i:'buch',d:'Zehn Aussagen auf der Ermittlungstafel eingeschätzt.',c:()=>tfMarks()>=10},
  {id:'anhieb',t:'Auf Anhieb',i:'siegel',d:'Hollis fand an deiner ersten Anklageschrift nichts auszusetzen.',c:()=>S.chk1===4}
 ];;MED.forEach(m=>{m.t=Lt(m.t);m.d=Lt(m.d)});MED.push({id:'meister',get t(){return gN(Lt('Meisterdetektiv'))},i:'krone',d:Lt('Fünf Sterne erreicht.'),c:()=>!!S.solved&&S.solved.stars>=5});
-const mdIcon=(m,on,cls)=>`<span class="md ${on?'':'off'} ${cls||''}">${on?`<svg viewBox="0 0 24 24">${IC[m.i]}</svg>`:'?'}</span>`;
+const mdIcon=(m,on,cls)=>window.tfBuch&&m.id&&on?tfBuch.stempel(m):`<span class="md ${on?'':'off'} ${cls||''}">${on?`<svg viewBox="0 0 24 24">${IC[m.i]}</svg>`:'?'}</span>`;
 if(!S.pts&&(S.found.length>3||S.ded.length||S.lies.length))S.pts=Math.max(0,S.found.length-3)*10+S.ded.length*25+S.lies.length*30;
 if(S.rk==null||S.rk<rankIdx())S.rk=rankIdx();
 if((S.best||0)<S.pts)S.best=S.pts;if(S.solved&&(S.solved.stars||0)>(S.bs||0))S.bs=S.solved.stars;
@@ -2162,12 +2163,13 @@ document.querySelectorAll('[data-ton]').forEach(b=>b.addEventListener('click',()
 document.addEventListener('pointerdown',audioOn,{once:true});
 
 /* =========== Home =========== */
-function rank(){return gN(S.med.includes('meister')?RANKS[4]:RANKS[carIdx()])}
+function rank(){if(window.tfBuch)return tfBuch.rang();return gN(S.med.includes('meister')?RANKS[4]:RANKS[carIdx()])}
 function renderHome(){
   $('#rankName').textContent=rank();
   const ri=carIdx(),cp=carPts(),nx=RKP[ri+1];$('#hRe').hidden=!S.started;$('#rkMd').innerHTML=mdIcon({i:S.med.includes('meister')?'krone':'stern'},1);$('#rkName2').textContent=rank();
   $('#rkNext').textContent=cp+Lt(' Ansehen')+(nx?Lh` · noch ${Math.max(0,nx-cp)} bis ${gN(RANKS[ri+1])}`:S.med.includes('meister')?Lt(' · höchster Rang'):' · '+gN(Lt('Meisterdetektiv'))+Lt(' wird, wer fünf Sterne holt'));
   $('#rkBar').style.width=(nx?Math.max(0,Math.min(100,Math.round((cp-RKP[ri])/(nx-RKP[ri])*100))):100)+'%';
+  window.tfBuch&&tfBuch.home();
   $('#meds').innerHTML=MED.map((m,i)=>`<button data-md="${i}" aria-label="${esc(m.t)}">${mdIcon(m,S.med.includes(m.id))}</button>`).join('');
   $('#c1bar').style.width=(S.solved?100:Math.round(S.found.length/total*100))+'%';
   $('#c1prog').textContent=S.solved?(S.solved.out==='confess'?Lh`Gelöst · ${'★'.repeat(S.solved.stars)}${'☆'.repeat(5-S.solved.stars)}`:Lt('Akte geschlossen')):S.started?Lh`Akt ${S.act} · ${S.found.length} von ${total} Indizien · ${fmt(S.min)}`:S.bs?Lh`Neu begonnen · bestes Ergebnis ${'★'.repeat(S.bs)}${'☆'.repeat(5-S.bs)}`:S.weg?Lt('Fall angenommen'):kfFrei()?Lt('Noch nicht begonnen'):Lt('Akt I gratis · ganzer Fall zum Freischalten');
@@ -3174,7 +3176,7 @@ Der Lösegeldbrief stammte von Elliots Reiseschreibmaschine, das Geld war nur Th
   ${win?`<div class="duo">${DUO.map(k=>`<img src="${IMG(k+'_gebrochen')}" alt="${esc(P[k].n)}">`).join('')}</div>${sol}`
    :Lh`<div class="task" style="margin:0"><h3>${out==='only'?Lt('Einer fehlt'):Lt('Die Wahrheit bleibt im Dunkeln')}</h3><p>${out==='free'?Lt('Sie hatten die Richtigen, aber nicht genug in der Hand. Sammeln Sie mehr Beweise und verknüpfen Sie Ihre Indizien.'):out==='only'?Lt('Sie waren nah dran. Aber in der Telefonzelle im Hotel Wabash standen zwei. Wollen Sie es noch einmal versuchen?'):Lt('Flora Kessler sieht Sie lange an und geht wortlos. Wollen Sie es noch einmal versuchen?')}</p></div>
    <details class="old"><summary>Auflösung ansehen (verrät die Lösung)</summary>${sol}</details>`}
-  ${win?fundRes()+'<div id="postE"></div>':''}<div style="display:grid;gap:10px;margin-top:18px">${win?Lt('<button class="btn gold" id="more">Die nächsten Fälle</button><button class="btn ghost" id="replay">Rückblende noch einmal ansehen</button>'):Lt('<button class="btn" id="retry">Weiter ermitteln (2 Std., max. 3 Sterne)</button>')}<button class="btn ghost" id="reset">Fall von vorn spielen</button><button class="btn ghost" id="share">Ergebniskarte teilen</button>${window.tfKauf||kfOn()?'':Lt('<button class="btn ghost" id="giftR">Diesen Fall verschenken</button>')}<button class="btn ghost" id="tbtn">Testbericht kopieren</button>${win?'':Lt('<button class="btn ghost" id="more">Weitere Fälle ansehen</button>')}</div></div>`;
+  ${window.tfBuch?tfBuch.res():''}${win?fundRes()+'<div id="postE"></div>':''}<div style="display:grid;gap:10px;margin-top:18px">${win?Lt('<button class="btn gold" id="more">Die nächsten Fälle</button><button class="btn ghost" id="replay">Rückblende noch einmal ansehen</button>'):Lt('<button class="btn" id="retry">Weiter ermitteln (2 Std., max. 3 Sterne)</button>')}<button class="btn ghost" id="reset">Fall von vorn spielen</button><button class="btn ghost" id="share">Ergebniskarte teilen</button>${window.tfKauf||kfOn()?'':Lt('<button class="btn ghost" id="giftR">Diesen Fall verschenken</button>')}<button class="btn ghost" id="tbtn">Testbericht kopieren</button>${win?'':Lt('<button class="btn ghost" id="more">Weitere Fälle ansehen</button>')}</div></div>`;
   postFill();lbSend();
   if(fr){voSay('news.'+nk,{ctx:'res',q:true});if(win){voSay('epilog',{ctx:'res',q:true});voSay('clara.nach',{ctx:'res',q:true})}}
 }
@@ -3385,6 +3387,7 @@ try{document.title=LANG==='de'?'Truth Files – Fall 3: Das Lösegeld von Kenwoo
 /* Katze: das Modul kann vor oder nach dem Spiel geladen sein */
 {const g={fall:'f3',S:()=>S,save,lang:()=>LANG,laut:()=>S.snd===false?0:tonG('f')*1.6};if(window.tfPfote)tfPfote.an(g);else window.tfPfoteWartet=g}
 gleichLos();
+window.tfBuchCtx=()=>({fall:3,lang:LANG,w:S.pg==='w',name:S.pn||'',snd});
 renderHome();
 }
 </script>
