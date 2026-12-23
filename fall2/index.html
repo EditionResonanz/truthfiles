@@ -25,6 +25,7 @@
 <script src="/lp/stein/stein.js?v=1" defer></script>
 <script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/walze/walze.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
 <script src="/lp/rueckblende/rueckblende.js" defer></script>
@@ -2339,7 +2340,7 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-evc]')
    Fehlt das Modul, ist der Schalter im Ton-Blatt aus oder geht etwas schief, läuft alles wie ohne Szene.
    S.sz merkt sich die gesehenen Szenen und wie sie ausgingen. */
 const szFehl={},szAn=()=>{try{return localStorage.getItem('tf_szenen')!=='aus'}catch(e){return true}};
-const szLauf=()=>!!(window.tfSzene&&tfSzene.laeuft()||window.tfStein&&tfStein.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
+const szLauf=()=>!!(window.tfWalze&&tfWalze.laeuft()||window.tfSzene&&tfSzene.laeuft()||window.tfStein&&tfStein.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
 const szVorOpt=()=>({lang:LANG,stumm:!S.snd}),szWach=()=>{try{tfSzene.wach()}catch(e){}};
 const szTon=()=>S.snd?{v:S.vo!==false?tonG('v'):0,a:Math.min(1.4,tonG('a')/.49),f:tonG('f')}:{v:0,a:0,f:0};
 const szFrei=()=>!['#sheet','#chap','#show','#film','#tonSh','#chat'].some(x=>$(x).classList.contains('on'))&&!fxBusy&&$('#case').classList.contains('on');
@@ -2698,9 +2699,24 @@ function calT(m,a){let t=abase(a)+m-(S.am[a]||0);if(a===3&&S.jagd&&m>=S.jagd){co
 function abase(a){let b=ABASE[1];for(let n=2;n<=a;n++)b=Math.max(ABASE[n],b+(S.am[n]||0)-(S.am[n-1]||0));return b}
 function morseTxt(t){const [a,b]=MW();return t.replace(new RegExp('\\b'+a+'\\b','g'),'['+mz(a)+']').replace(new RegExp('\\b'+b+'\\b','g'),'['+mz(b)+']')}
 /* Hörindiz: die Phonographenwalze. Text und Einsatzzeiten zur gemischten Aufnahme (walze.py). */
-VOX.walze={f:'audio/'+LANG+'/hoer-walze.mp3',cue:LANG==='fr'?[0, 1.8, 12.9, 16.3, 18.8, 20.8, 24.5]:LANG==='de'?[0,1.8,17.8,18.8,20.4,22.4,25.7]:[0,1.8,16.1,17.1,18.7,20.6,23.6],h:Lt('Die Walze'),w:String(EV.walze.hoer.txt).split(/\n\n+/),l:Lt('▶ Walze abspielen')};
-function hoerHtml(k){const h=EV[k].hoer;if(!S.hw)return Lh`<button class="btn gold" style="margin-top:14px" data-hoer="${k}">${h.l} (${h.min} Min.)</button>`;return '<div style="margin-top:14px">'+voxBox('walze')+'</div>'}
-$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hoer]');if(!b)return;S.hw=1;save();spend(EV[b.dataset.hoer].hoer.min);gain(5);b.outerHTML='<div style="margin-top:14px">'+voxBox('walze')+'</div>';const p=$('#shBody [data-vox]');if(p)p.click()});
+VOX.walze={f:'audio/'+LANG+'/hoer-walze.mp3',cue:LANG==='fr'?[0,1.7,14,16.2,18.6,21.4,24.6]:LANG==='de'?[0,1.7,15.1,18.8,21.7,23.9,27.3]:[0,1.6,14.9,17.2,19.7,22,25.1],h:Lt('Die Walze'),w:String(EV.walze.hoer.txt).split(/\n\n+/),l:Lt('▶ Walze abspielen')};
+function hoerHtml(k){const h=EV[k].hoer;walzeVor();if(!S.hw)return Lh`<button class="btn gold" style="margin-top:14px" data-hoer="${k}">${h.l} (${h.min} Min.)</button>`;return walzeKasten()}
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hoer]');if(!b||szLauf())return;walzeAn(b,r=>{S.hw=1;save();spend(EV.walze.hoer.min);gain(5);const c=$('#shBody [data-hoer]');if(c)c.outerHTML=walzeKasten();const p=$('#shBody [data-vox]');if(p&&r==='fehler')p.click();else if(p){p.style.scrollMarginTop='64px';p.scrollIntoView({block:'start'})}})});
+/* Die Walze als eigene Szene (/lp/walze/walze.js): Stellas Stimme lebt nur, solange man selbst dreht. Nur Bühne: Fehlt das Modul oder ein Bild
+   oder sind „Spielszenen“ im Ton-Blatt aus, spielt die Walze wie bisher im Blatt. */
+function walzeVor(){try{if(window.tfWalze&&szAn())tfWalze.vor(AC,VOX.walze.f)}catch(e){}}
+/* Text und Knopf zum Nachhören, darunter die Szene noch einmal: kostet keine Zeit, bringt keine Punkte */
+const walzeKasten=()=>'<div style="margin-top:14px">'+voxBox('walze')+'</div>'+(window.tfWalze&&szAn()?`<button class="btn ghost" style="margin-top:14px" data-walze>${{de:'Noch einmal von Hand drehen',en:'Turn it by hand once more',fr:'Le refaire tourner à la main'}[LANG]||'Turn it by hand once more'}</button>`:'');
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-walze]');if(!b||szLauf())return;walzeAn(b,r=>{const p=$('#shBody [data-vox]');if(p&&r==='fehler')p.click()})});
+let walzeW=0;
+function walzeAn(b,fn){if(walzeW)return;if(!window.tfWalze||!szAn())return fn('fehler');
+  const los=()=>{voStop();ambSet('szene',1);szWach();
+    tfWalze.spiele({lang:LANG,uhr:fmt(S.min)+(LANG==='de'?' Uhr':''),titel:VOX.walze.h,url:VOX.walze.f,absaetze:VOX.walze.w,cue:VOX.walze.cue,gross:document.documentElement.classList.contains('big'),ac:AC,ton:szTon}).catch(()=>'fehler').then(r=>{
+      ambSet($('#case').classList.contains('on')?'case':'title');if(r!=='fehler')S.sz.walze=r;tfz('Szene walze',LANG+' · '+r);
+      try{fn(r)}finally{if(evWait){evWait=false;setTimeout(tryEvent,1500)}}})};
+  if(tfWalze.bereit())return los();
+  walzeVor();b.disabled=true;const t0=Date.now();   // Bilder noch unterwegs: höchstens sechs Sekunden warten
+  walzeW=setInterval(()=>{const da=tfWalze.bereit(),zu=!b.isConnected||!$('#sheet').classList.contains('on');if(!da&&!zu&&Date.now()-t0<6000)return;clearInterval(walzeW);walzeW=0;b.disabled=false;if(zu)return;da?los():fn('fehler')},120)}
 /* Rätsel des Falls */
 function pzDone(k,ok){S.pz=S.pz||{};if(ok)S.pz[k]=1;save();medals()}
 function pzOpen(pz,k){const R=F2.RAETSEL[pz];
