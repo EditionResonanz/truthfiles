@@ -6,8 +6,9 @@
    spur ist die Lautspur (siehe LAUT). Ohne spur folgt der Mund figur.live = {o, w, e} aus dem Klang (hoerer).
    b ist die Betonungsspur (siehe betont): Kopf, Brauen, Blick und Atem folgen der Sprachmelodie. Fehlt sie, wird sie aus der Lautspur geschätzt. */
 const RA=['r','m','b'], ST=[-.2,.03,.22,.42,.66,.96], MU=[...RA.flatMap(b=>ST.map((x,i)=>b+i)),'laech','bitter'], NM=8, MI=['ernst','hart','zorn','trauer','schreck','angst','kalt','spott','grueb'], AU=['lid1','lid2','gl','gr','gu',...MI,'hoch','skepl','skepr','freu','zug'], NA=8;
-const VS=`attribute vec2 p,y,n,r;uniform vec3 k,zo;uniform vec2 s,b,w;varying vec2 u,x;
-void main(){u=p/s;vec2 q=p+y*k.x+n*k.y+r*k.z;float t=smoothstep(.46,.8,u.y);q+=vec2((u.x-.5)*b.x*t,-b.y*(.55+.45*t)*smoothstep(1.05,.55,u.y));float T=1.-smoothstep(.52,1.02,u.y);q+=vec2(w.x*1.1+w.y*1.333*(u.y-.6),-w.y*(u.x-.5))*T;q=(q-zo.xy)*zo.z+zo.xy;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
+const VS=`attribute vec2 p,y,n,r,o;uniform vec3 k,zo;uniform vec2 s;uniform vec3 b;varying vec2 u,x;
+/* Kopf auf dem Hals (y n r, auf der Kleidung null), Schultern beim Atmen (b.x), dann der ganze Oberkörper als EIN Stück um die Hüfte weit unter dem Bild (b.y) */
+void main(){u=p/s;vec2 q=p+o+y*k.x+n*k.y+r*k.z;q.y-=b.x*mix(.45,1.,smoothstep(.34,.6,u.y))*smoothstep(1.08,.6,u.y);vec2 h=vec2(360.,1555.),d=q-h;q=h+d+vec2(-d.y,d.x)*b.y;q=(q-zo.xy)*zo.z+zo.xy;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
 const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V,E;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mz,mo[8],ao[8],lo[2];uniform float mw[8],mi[8],aw[8],ai[8],ef;uniform vec4 l;uniform float l2,li,le;
 float m(vec2 q,vec2 g){vec2 a=q/g,e=min(a,1.-a);vec2 f=smoothstep(0.,.17,e);return f.x*f.y;}
 vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
@@ -42,6 +43,39 @@ const bild=u=>new Promise((g,x)=>{const i=new Image;i.onload=()=>g(i);i.onerror=
 const mix=(a,b,t)=>a+(b-a)*t, klemm=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const rausch=(t,s)=>Math.sin(t*.61+s)*.5+Math.sin(t*1.07+s*2.3)*.3+Math.sin(t*1.83+s*4.1)*.2;
 
+/* ---- Körper ---- Bewegung eines sprechenden Menschen (aufgenommen, je Figur eigene Felder): lb = {n Bilder, K Anteile, gw gh Gitter, s Maß, m Felder, c Verlauf}.
+   Je Satz wird die Stelle gesucht, deren Nicken am besten auf die betonten Silben fällt; Übergänge laufen weich aus, nach dem Satz geht es zurück in die Haltung des Gemäldes */
+class Leib{
+ constructor(G,P,L,V,B){const N=V.length/8,{K,n,gw,gh}=L,r=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer,F=new Int8Array(r(L.m)),c=new Int16Array(r(L.c));Object.assign(this,{G,K,n,N,an:0,f:0,jetzt:new Float32Array(K),ab:new Float32Array(K),va:new Float32Array(K),tp:new Float32Array(K),om:6,ko:0,o:new Float32Array(N*2),D:new Float32Array(N*2*K),C:new Float32Array(n*K),rede:null,naechst:-1});
+  for(let i=0;i<n*K;i++)this.C[i]=c[i]*L.cs;
+  for(let v=0;v<N;v++){const x=klemm(V[v*8]/720)*(gw-1),y=klemm(V[v*8+1]/960)*(gh-1),i=Math.min(x|0,gw-2),j=Math.min(y|0,gh-2),u=x-i,w=y-j;
+   for(let k=0;k<K;k++)for(let d=0;d<2;d++){const q=(a,b)=>F[((k*gh+b)*gw+a)*2+d];this.D[(k*N+v)*2+d]=mix(mix(q(i,j),q(i+1,j),u),mix(q(i,j+1),q(i+1,j+1),u),w)*L.s[k]}}
+  /* ko = Punkt mitten im Gesicht, an ihm wird der Weg des Kopfes gemessen */
+  let na=1e9;for(let v=0;v<N;v++){const q=Math.hypot(V[v*8]-B[0]-B[2]/2,V[v*8+1]-B[1]-B[2]/2);if(q<na){na=q;this.ko=v}}
+  /* wie lebhaft Kopf und Rumpf je Bild sind, für das Zusammenspiel mit der Betonung */
+  this.e=new Float32Array(n);for(let i=1;i<n;i++){let s=0;for(let k=0;k<K;k++)s+=(this.C[i*K+k]-this.C[i*K-K+k])**2;this.e[i]=Math.sqrt(s)}
+  this.b=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,this.b);G.bufferData(G.ARRAY_BUFFER,this.o,G.DYNAMIC_DRAW);const l=G.getAttribLocation(P,'o');G.enableVertexAttribArray(l);G.vertexAttribPointer(l,2,G.FLOAT,false,0,0)}
+ wert(f,k){const i=Math.min(f|0,this.n-2),u=Math.min(1,f-i);return mix(this.C[i*this.K+k],this.C[(i+1)*this.K+k],u)}
+ /* Stelle suchen: Nicken auf Betonung, kurzer Weg von der jetzigen Haltung, nicht zweimal dasselbe */
+ suche(R,ts){const K=this.K,n=this.n,rest=Math.max(20,Math.min(n-2,((R.dauer||4)-ts)*25)),B=[];
+  if(R.E)for(const q of R.E)if((q.k==='a'||q.k==='h')&&q.t>=ts&&q.t<ts+rest/25)B.push([(q.t-ts)*25,q.v/9]);
+  let best=-1e9,wo=0;for(let s=0;s<Math.max(1,n-Math.min(rest,n*.45));s+=2){let p=0,z=0;for(const[x,v]of B){const i=Math.round(s+x);if(i<n-1){p+=v*(this.e[i]+this.e[Math.max(0,i-2)]);z+=v}}
+   let w=0;for(let k=0;k<K;k++)w+=(this.C[s*K+k]-this.jetzt[k])**2;const g=(z?p/z/this.mittel():0)-.0035*Math.sqrt(w)*this.enge()-(Math.abs(s-this.f)<25&&this.naechst>=0?.35:0)+Math.min(0,(n-s-rest)/n)*.5;if(g>best){best=g;wo=s}}
+  return wo}
+ mittel(){return this.m_||(this.m_=this.e.reduce((a,b)=>a+b,0)/this.n||1)}
+ enge(){if(!this.w_){let s=0;for(const x of this.C)s+=x*x;this.w_=100/Math.sqrt(s/this.n)}return this.w_}
+ /* Übergang an eine andere Stelle: Haltung und Tempo laufen ohne Ruck weiter, und je weiter der Weg, desto mehr Zeit bekommt der Kopf dafür */
+ sprung(s){const{K,N,D}=this,leer=this.an<.04;let x=0,y=0;for(let k=0;k<K;k++){this.ab[k]=leer?0:this.jetzt[k]-this.wert(s,k);this.va[k]=leer?0:this.tp[k]-(this.wert(s+1,k)-this.wert(s,k))*25;x+=this.ab[k]*D[(k*N+this.ko)*2];y+=this.ab[k]*D[(k*N+this.ko)*2+1]}
+  this.om=Math.min(6,Math.max(2.2,82/(Math.hypot(x,y)+1e-3)));this.f=s;this.naechst=1}
+ schritt(dt,R,ts,kraft,spr){const K=this.K,an=R&&ts!=null&&ts>-.25&&ts<R.dauer+.1&&kraft>0;
+  if(an&&this.rede!==R){this.rede=R;this.sprung(this.suche(R,Math.max(0,ts)))}
+  if(an){this.f+=dt*25;if(this.f>=this.n-2)this.sprung(this.suche(R,ts))}
+  const z=an?kraft:0,w=an?4.5:kraft?2.6:9;this.vk=(this.vk||0)+((z-this.an)*w*w-2*w*(this.vk||0))*dt;this.an+=this.vk*dt;
+  const o=this.om;for(let k=0;k<K;k++){this.va[k]+=(-this.ab[k]*o*o-2*o*this.va[k])*dt;this.ab[k]+=this.va[k]*dt;const x=this.wert(this.f,k)+this.ab[k];if(dt>0)this.tp[k]=an?(x-this.jetzt[k])/dt:0;this.jetzt[k]=x}
+  if(!an&&this.rede&&this.an<.02&&!R)this.rede=null}
+ setze(kopf){const{G,K,N,o,D}=this;o.fill(0);for(let k=0;k<K;k++){const c=this.jetzt[k]*this.an*kopf,a=k*N*2;if(Math.abs(c)>1e-6)for(let i=0;i<N*2;i++)o[i]+=D[a+i]*c}
+  G.bindBuffer(G.ARRAY_BUFFER,this.b);G.bufferSubData(G.ARRAY_BUFFER,0,o)}}
+
 export class Figur{
  static async lade(cv,basis,name,opt={}){
   const gr=bild(`${basis}${name}_grund.webp`).catch(()=>null); /* gleich mitladen, nicht erst nach den anderen */
@@ -50,7 +84,7 @@ export class Figur{
   return new Figur(cv,J,b,t,{name,...opt},h)}
  constructor(cv,J,b,t,opt,grund){
   this.cv=cv;this.J=J;this.o={kopf:1,...opt};this.t0=performance.now()/1000;this.lebt=true;
-  this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};this.x={y:0,n:0,r:0};this.hal={y:0,n:0,r:0};this.kraft=.85;this.at=0;this.nach=0;this.neben={k:'',t:0,d:0,z:0,in:3+Math.random()*3};this.H=this.luft=this.lach=this.vor=0;this.seite=[...(this.o.name||'a').split('_')[0]].reduce((a,c)=>a+c.charCodeAt(0),0)%2?'skepl':'skepr';
+  this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};this.x={y:0,n:0,r:0};this.hal={y:0,n:0,r:0};this.kraft=.85;this.lz={n:0,v:.3};this.lg={n:0,v:.3,a:0,b:0};this.at=0;this.nach=0;this.neben={k:'',t:0,d:0,z:0,in:3+Math.random()*3};this.H=this.luft=this.lach=this.vor=0;this.seite=[...(this.o.name||'a').split('_')[0]].reduce((a,c)=>a+c.charCodeAt(0),0)%2?'skepl':'skepr';
   cv.width=opt.breite||900;cv.height=Math.round(cv.width*4/3);
   const G=this.gl=cv.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:!!opt.probe});if(!G)throw Error('kein WebGL');
   const sh=(y,q)=>{const s=G.createShader(y);G.shaderSource(s,q);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};
@@ -64,8 +98,9 @@ export class Figur{
    return[0,1].map(d=>{const q=(i,j)=>F[(a*gw*gh+j*gw+i)*2+d];return mix(mix(q(i,j),q(i+1,j),u),mix(q(i,j+1),q(i+1,j+1),u),w)/ks})};
   for(let j=-1;j<=Y+1;j++)for(let i=-1;i<=X+1;i++){const x=i/X*720,y=j/Y*960;V.push(x,y,...fl(0,x,y),...fl(1,x,y),...fl(2,x,y))}
   const I=[],Q=X+3;for(let j=0;j<Y+2;j++)for(let i=0;i<X+2;i++){const a=j*Q+i;I.push(a,a+1,a+Q,a+1,a+Q+1,a+Q)}this.n=I.length;
-  G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array(V),G.STATIC_DRAW);
+  this.vb=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,this.vb);G.bufferData(G.ARRAY_BUFFER,new Float32Array(V),G.STATIC_DRAW);
   G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),G.STATIC_DRAW);
+  this.leib=J.lb?new Leib(G,P,J.lb,V,J.crop):null;G.bindBuffer(G.ARRAY_BUFFER,this.vb);
   ['p','y','n','r'].forEach((q,i)=>{const l=G.getAttribLocation(P,q);G.enableVertexAttribArray(l);G.vertexAttribPointer(l,2,G.FLOAT,false,32,i*8)});
   [b,t,null,grund].forEach((im,i)=>{if(!im)return;G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);
    for(const[a,w]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,w)});
@@ -105,12 +140,12 @@ export class Figur{
   this.stoss+=((spr&&!R.E?Math.max(0,e-.45)*1.8:0)-this.stoss)*Math.min(1,dt*7);
   const X={y:0,n:0,r:0};let H=0,K=spr?.95:.8,luft=0,at=.5-.5*Math.cos(t*1.45),lach=0,seufz=0,wein=0;
   /* ---- Betonung ---- Vor der betonten Silbe hebt sich der Kopf ein wenig, auf ihr nickt er, bei hoher Stimme gehen die Brauen mit */
-  const gk=R&&R.K&&spr?R.K(ts):null;if(gk){const f=glatt(ts/.35)*(1-glatt((ts-R.dauer+.4)/.4));X.n+=gk.n*f*1.35;X.y+=gk.y*f*2.6}
+  const gk=R&&R.K&&spr?R.K(ts):null;if(gk){const f=glatt(ts/.35)*(1-glatt((ts-R.dauer+.4)/.4));X.n+=gk.n*f*1.2;X.y+=gk.y*f*1.9}
   if(R&&R.E&&ts!=null){const E=R.E;while(this.ei<E.length&&E[this.ei].t+4<ts)this.ei++;at=.25;
    for(let j=this.ei;j<E.length&&E[j].t<ts+.7;j++){const q=E[j],x=ts-q.t,v=q.v/9;
     if(q.k==='a'||q.k==='h'){if(x>.7)continue;const k=x<-.34?0:x<-.12?-.26*Math.sin((x+.34)/.22*Math.PI):x<0?glatt((x+.12)/.12):1-glatt(x/.42);if(gk)X.n+=k*v*.18;else{X.n+=k*v*.6;X.y+=k*v*.2*zuf(q.t,j)}X.r+=k*v*.16*zuf(j,q.t);
      if(q.k==='h')H=Math.max(H,(x<0?glatt((x+.2)/.2):1-glatt(x/.6))*(.3+.65*v))}
-    else if(q.k==='P'){if(x>=-.18&&j!==this.pj){this.pj=j;const g=.55+.5*v,l=R.K?.35:1;this.hal={y:zuf(q.t,3)*.34*g*l,n:zuf(q.t,5)*.14*g*l,r:zuf(q.t,7)*.3*g};this.kz=klemm(.95+.115*(q.v-5.3),.62,1.3);
+    else if(q.k==='P'){if(x>=-.18&&j!==this.pj){this.pj=j;const g=.55+.5*v,l=R.K?.8:1;if(zuf(q.t,23)>-.15){const z=zuf(q.t,29)>0?1:-1;this.lz={n:z*(.25+.45*Math.abs(zuf(q.t,31))),v:.2+.8*klemm(v*.7+.3*Math.abs(zuf(q.t,37)))}}this.hal={y:zuf(q.t,3)*.34*g*l,n:zuf(q.t,5)*.14*g*l,r:zuf(q.t,7)*.3*g};this.kz=klemm(.95+.115*(q.v-5.3),.62,1.3);
       if(!Z.g&&!Z.gu&&zuf(q.t,11)>.25)this.sak={g:zuf(q.t,13)*.55,gu:Math.max(0,zuf(q.t,17))*.35,t:.35+.4*Math.abs(zuf(q.t,19))}}
      if(q.l){if(x>-.45&&x<.1)luft=Math.max(luft,Math.sin(klemm((x+.45)/.5)*Math.PI));if(x>-.45&&x<2.4)at=Math.max(at,x<0?.25+.75*glatt((x+.45)/.42):1-.75*glatt(x/2.4))}}
     else if(q.k==='e'){const h=x<-.4?0:x<.1?glatt((x+.4)/.42):1-glatt((x-.1)/.5);if(q.v>=7){H=Math.max(H,h*.6);X.n-=h*(gk?.1:.26);X.r+=h*.2*(zuf(q.t,2)>0?1:-1)}else if(q.v<=2&&!gk)X.n+=h*.12;
@@ -123,7 +158,7 @@ export class Figur{
   /* ---- Nebenbei ---- Kleine Regungen, wenn niemand spricht. Für alle Figuren gleich verteilt, damit sie nichts verraten */
   const W=this.neben;let press=0;if(spr){W.k='';W.in=Math.max(W.in,.8)}else if(W.k){W.t+=dt;const h=glatt(W.t/.28)*(1-glatt((W.t-W.d+.35)/.35));
     if(W.k==='press')press=h*.6;if(W.k==='schluck'){press=h*.4;X.n+=(W.t<W.d*.45?-.16:.14)*h}if(W.k==='braue')H=Math.max(H,h*.34);if(W.k==='neig')X.r+=.34*W.z*h;if(W.k==='atem'){at=Math.max(at,h);X.n-=.12*h}if(W.t>W.d)W.k=''}
-   else if((W.in-=dt)<0){W.k=['press','schluck','braue','neig','atem','blick'][Math.random()*6|0];W.t=0;W.z=Math.random()<.5?1:-1;W.d={press:.9,schluck:.7,braue:.9,neig:2.6+Math.random()*2,atem:1.8,blick:.2}[W.k];W.in=2.4+Math.random()*4.2;if(W.k==='blick')this.sak={g:W.z*(.45+Math.random()*.4),gu:Math.random()*.4,t:.5+Math.random()*.9}}
+   else if((W.in-=dt)<0){W.k=['press','schluck','braue','neig','atem','blick'][Math.random()*6|0];W.t=0;W.z=Math.random()<.5?1:-1;W.d={press:.9,schluck:.7,braue:.9,neig:2.6+Math.random()*2,atem:1.8,blick:.2}[W.k];W.in=2.4+Math.random()*4.2;if(W.k==='neig')this.lz={n:W.z*.5,v:.4};if(W.k==='blick')this.sak={g:W.z*(.45+Math.random()*.4),gu:Math.random()*.4,t:.5+Math.random()*.9}}
   const f1=Math.min(1,dt*13);this.H+=(H-this.H)*Math.min(1,dt*16);this.luft+=(luft-this.luft)*f1;this.lach+=(lach-this.lach)*f1;this.wein=(this.wein||0)+(wein-(this.wein||0))*f1;this.seufz=(this.seufz||0)+(seufz-(this.seufz||0))*f1;this.press=(this.press||0)+(press-(this.press||0))*f1;
   this.at+=(at-this.at)*Math.min(1,dt*7);this.kraft+=(K*(.92+.16*e)-this.kraft)*Math.min(1,dt*5);
   if(!R||ts==null)this.hal={y:0,n:0,r:0};
@@ -132,8 +167,11 @@ export class Figur{
   /* Blick springt, statt zu gleiten. Meist hält er die Ermittler fest und zittert nur ein wenig; dreht sich der Kopf, drehen die Augen dagegen */
   this.sak.t-=dt;if(this.sak.t<0)this.sak={g:(Math.random()-.5)*.14,gu:Math.random()*.08,t:.35+Math.random()*1.3};
   const S0=this.steif||this.vf,M_=S0?0:le;for(const k in X)this.x[k]+=((S0?0:X[k]*(k==='n'||!spr?1:le)*(spr?.35+.65*le:1))-this.x[k])*Math.min(1,dt*26);
-  const w=Z.g?.3:1,zi={y:Z.y+rausch(t,1)*.2+this.hal.y*M_+(spr&&!R.E?rausch(t*2.6,5)*.2:0),n:Z.n+mi[1]*this.kraft+rausch(t,7)*.14+this.hal.n*M_+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.2+this.hal.r*M_+(spr&&!R.E?rausch(t*2.1,9)*.14:0),g:Z.g*(this.zt<1.3?1:.45)+this.sak.g*w-(this.p.y-Z.y+this.x.y)*.34,gu:Z.gu*(this.zt<1.7?1:.35)+this.sak.gu*(Z.gu?.3:1)+Math.max(0,-this.x.n-this.p.n+Z.n)*.2+this.seufz_()};
-  const S=this.steif||this.vf;if(S)for(const k in zi)zi[k]=0;   /* vor und während der Geste hält der Kopf still */
+  const w=Z.g?.3:1,zi={y:Z.y+rausch(t,1)*.07+this.hal.y*M_+(spr&&!R.E?rausch(t*2.6,5)*.2:0),n:Z.n+mi[1]*this.kraft+rausch(t,7)*.05+this.hal.n*M_+this.stoss*.5,r:Z.r+rausch(t*.8,3)*.06+this.hal.r*M_+(spr&&!R.E?rausch(t*2.1,9)*.14:0),g:Z.g*(this.zt<1.3?1:.45)+this.sak.g*w-(this.p.y-Z.y+this.x.y)*.34,gu:Z.gu*(this.zt<1.7?1:.35)+this.sak.gu*(Z.gu?.3:1)+Math.max(0,-this.x.n-this.p.n+Z.n)*.2+this.seufz_()};
+  const S=this.steif||this.vf;if(S)for(const k in zi)zi[k]=0;
+  /* Oberkörper: geht zügig in die neue Haltung, schwingt nicht nach und hält sie */
+  {const L=this.lg,z=this.lz,f=S?0:!R||ts==null||ts>R.dauer+.15?.35:.55+.45*le,w=S?14:3.5;for(const[k,v]of[['n','a'],['v','b']]){L[v]+=((z[k]*f-L[k])*w*w-2*w*L[v])*dt;L[k]+=L[v]*dt}}   /* vor und während der Geste hält der Kopf still */
+  if(this.leib)this.leib.schritt(dt,R,ts,S?0:.72+.28*klemm(le,.4,1.2),spr);
   for(const k in zi){const f=k[0]==='g'?1900:S?260:46,d=2*Math.sqrt(f);this.v[k]+=((zi[k]-this.p[k])*f-this.v[k]*d)*dt;this.p[k]+=this.v[k]*dt}
   /* Miene wechselt zügig, damit nie lange zwei Gesichter übereinander liegen */
   if(this.schock>0)this.schock-=dt;
@@ -163,10 +201,11 @@ export class Figur{
   G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));G.uniform1fv(U.mi,Array.from({length:NM},(_,i)=>M[i]?MU.indexOf(M[i][0]):0));G.uniform2f(U.mz,...(this.z||[0,0]));
   const N=this.au.map(x=>[x,A[x]||0]).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NA),nz=(f,o)=>Array.from({length:NA},(_,i)=>N[i]?f(N[i]):o);G.uniform2fv(U.ao,nz(x=>this.J.au[x[0]],[0,0]).flat());G.uniform1fv(U.aw,nz(x=>x[1],0));G.uniform1fv(U.ai,nz(x=>AU.indexOf(x[0]),0));
   G.uniform1f(U.l2,fest?0:1);G.uniform1f(U.vm,this.fm||0);G.uniform1f(U.li,L);G.uniform1f(U.le,this.J.auge);
-  if(fest){G.uniform3f(U.k,0,0,0);G.uniform3f(U.zo,360,700,1);G.uniform2f(U.b,0,0);G.uniform2f(U.w,0,0);G.uniform4f(U.l,.5,.4,1,0)}
-  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;G.uniform3f(U.k,so(p.y+x.y),so(p.n+x.n),so(p.r+x.r));G.uniform2f(U.b,a*4+1,a*4.2);/* Der Oberkörper folgt dem Kopf verzögert und wiegt leicht */{const y=so(p.y+x.y),S=this.steif||this.vf,q=this.wi||(this.wi={x:0,r:0,t,z:S?0:1}),e=Math.min(.1,Math.max(0,t-q.t)),d=e*2.6;q.t=t;q.x+=(y*9-q.x)*d;q.r+=(so(p.r+x.r)*5-q.r)*d;/* vor und während der Geste still */q.z+=((S?0:1)-q.z)*Math.min(1,e*(S?12:1.6));G.uniform2f(U.w,(q.x+rausch(t*.55,11)*5*k)*q.z,(q.r+rausch(t*.4,13)*3*k)*q.z)}
+  if(fest&&this.leib)this.leib.setze(0);
+  if(fest){G.uniform3f(U.k,0,0,0);G.uniform3f(U.zo,360,700,1);G.uniform3f(U.b,0,0,0);G.uniform4f(U.l,.5,.4,1,0)}
+  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;const lb=this.leib,h=lb?1-.55*lb.an:1;if(lb)lb.setze(k);G.uniform3f(U.k,so(p.y+x.y)*h,so(p.n+x.n)*h,so(p.r+x.r)*h);G.uniform3f(U.b,a*(lb?1.9:2.4)*k,lb?0:this.lg.n*.0096*k,0);
    /* Wer mit Nachdruck spricht, kommt ein wenig näher */
-   G.uniform3f(U.zo,360,700,this.o.nah===0||!this.gd?1:1.004+.03*klemm(this.kraft-.8,0,.4)*k);
+   G.uniform3f(U.zo,360,1008,this.o.nah===0||!this.gd?1:1.003+.011*klemm(this.lg.v)*k);
    const f=Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.2;G.uniform4f(U.l,...(this.o.licht||[.48+Math.sin(t*.9)*.09,.3,.86,.2+.035*f]))}
   if(this.sicht){const h=this.cv.height,a=Math.max(0,Math.floor(this.sicht[0]*h)),b=Math.min(h,Math.ceil(this.sicht[1]*h));G.enable(G.SCISSOR_TEST);G.scissor(0,h-b,this.cv.width,Math.max(1,b-a))}else G.disable(G.SCISSOR_TEST);
   G.drawElements(G.TRIANGLES,this.n,G.UNSIGNED_SHORT,0)}
