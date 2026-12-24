@@ -12,7 +12,12 @@ for(var i=0;i<n.length&&!c;i++){var x=(n[i]||"").slice(0,2).toLowerCase();if(L.i
 var twa=/[?&]quelle=twa(&|$)/.test(location.search)||/^android-app:\/\/app\.truthfiles/.test(document.referrer||"");
 try{if(twa){sessionStorage.setItem("tf_twa","1");localStorage.setItem("tf_twa","1")}}catch(e){}
 /* M29: das Startsignal der Play-App geht mit, auch wenn der Sitzungsspeicher fehlt */
-location.replace("/"+(c||D)+"/app/"+(twa?"?quelle=twa":""))})();
+var ziel="/"+(c||D)+"/app/"+(twa?"?quelle=twa":""),weg=0,los=function(){if(!weg){weg=1;location.replace(ziel)}};
+/* Play-App: Chrome merkt sich die App nur, wenn seine Prüfung fertig wird, solange eine Seite unter /app/ offen ist. Sonst antwortet
+   Google Play später nirgends (24.12.). Deshalb erst weiter, wenn Google Play antwortet, höchstens drei Sekunden warten. */
+if(!twa||!window.getDigitalGoodsService)return los();
+setTimeout(los,3000);
+(function frage(){if(weg)return;window.getDigitalGoodsService("https://play.google.com/billing").then(function(s){return s.getDetails(["fall1_rest"])}).then(los,function(){setTimeout(frage,150)})})()})();
 </script>
 <style>body{margin:0;min-height:100vh;background:#0b0908}</style>
 </head><body></body></html>
