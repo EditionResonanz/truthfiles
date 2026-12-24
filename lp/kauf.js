@@ -176,17 +176,39 @@ function storeApp(){
   let sitz = false; try { sitz = sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
   if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')){ try { sessionStorage.setItem('tf_twa', '1'); localStorage.setItem('tf_twa', '1'); } catch (e) {} return true; }
   if (sitz) return true;
-  // Älteres dauerhaftes Merkmal: nur noch gültig, wenn die Seite wirklich als App läuft (ohne Adressleiste).
-  let m = false; try { m = localStorage.getItem('tf_twa') === '1'; } catch (e) {}
-  try { if (m && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)){ try { sessionStorage.setItem('tf_twa', '1'); } catch (e) {} return true; } } catch (e) {}
+  // Das dauerhafte Merkmal tf_twa zählt nicht (24.12.): Auch die von der Website installierte App läuft ohne Adressleiste und teilt
+  // sich den Speicher mit der Play-Store-App. Sie galt dadurch als Store-App, und dort war kein Kauf möglich.
+  // Ohne Startsignal entscheidet Chrome selbst: Google Play antwortet nur in der Play-Store-App (siehe play()).
   return false;
 }
-const STORE = storeApp();
+let STORE = storeApp();
 let dienst = null;
 async function play(){
   if (dienst) return dienst;
-  try { if ('getDigitalGoodsService' in window) dienst = await window.getDigitalGoodsService(PLAY); } catch (e) { dienst = null; }
+  if (!('getDigitalGoodsService' in window)) return null;
+  try { dienst = await window.getDigitalGoodsService(PLAY); } catch (e) { dienst = null; }
+  if (dienst){
+    if (!STORE){ STORE = true; try { sessionStorage.setItem('tf_twa', '1'); } catch (e) {} }
+    dienst = await playRahmen() || dienst;
+  }
   return dienst;   // ein Fehlversuch wird nicht gemerkt: der nächste Aufruf versucht es erneut
+}
+// Chrome reicht Anfragen an Google Play nur weiter, wenn die Android-App die Adresse der fragenden Seite als ihre eigene angemeldet hat.
+// Fassung 1.0.0 der App meldet nur /app/ und /spiel.html an; auf /fall2/, /fall3/ und den Übersichten kam deshalb keine Antwort.
+// Der unsichtbare Rahmen liegt unter /app/ und fragt für alle Seiten. Klappt er nicht, bleibt es beim direkten Weg.
+let rahmen = null;
+function playRahmen(){
+  if (rahmen) return rahmen;
+  rahmen = new Promise(ok => {
+    const f = document.createElement('iframe'); let fertig = false;
+    const ende = d => { if (fertig) return; fertig = true; clearTimeout(uhr); if (!d){ f.remove(); rahmen = null; } ok(d || null); };
+    const uhr = setTimeout(ende, 6000);
+    f.hidden = true; f.title = 'Google Play'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.onload = async () => { try { ende(/^\/app\/play(\.html)?$/.test(f.contentWindow.location.pathname) && await f.contentWindow.getDigitalGoodsService(PLAY)); } catch (e) { ende(null); } };
+    f.onerror = () => ende(null);
+    f.src = '/app/play.html'; (document.body || document.documentElement).appendChild(f);
+  });
+  return rahmen;
 }
 async function playPreise(){
   const d = await play(); if (!d) return null;
