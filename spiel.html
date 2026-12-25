@@ -1301,7 +1301,7 @@ html.big #case .pane .stats div{font-size:15px}html.big #case :is(#p-akte,#p-ind
 /* ===== Das Verhör: das Gesicht im Dunkeln, davor auf dem Tisch das Protokoll und die Fragezettel ===== */
 html{--pz:12.2;--vf:"F.";--va:"A.";--vn:"VERNEHMUNGSPROTOKOLL";--vg:"GEGENÜBERSTELLUNG"}
 html[lang=en]{--pz:12.85;--vf:"Q.";--va:"A.";--vn:"RECORD OF QUESTIONING";--vg:"CONFRONTATION"}
-html[lang=fr]{--pz:13.9;--vf:"D.";--va:"R.";--vn:"PROCÈS-VERBAL D’INTERROGATOIRE";--vg:"CONFRONTATION"}html[lang=it]{--pz:13.9;--vf:"D.";--va:"R.";--vn:"VERBALE D’INTERROGATORIO";--vg:"CONFRONTO"}
+html[lang=fr]{--pz:13.9;--vf:"D.";--va:"R.";--vn:"PROCÈS-VERBAL D’INTERROGATOIRE";--vg:"CONFRONTATION"}html[lang=it]{--pz:13.9;--vf:"D.";--va:"R.";--vn:"VERBALE D’INTERROGATORIO";--vg:"CONFRONTO"}html[lang=es]{--pz:13.0;--vf:"P.";--va:"R.";--vn:"ACTA DE INTERROGATORIO";--vg:"CAREO"}
 #chat,#show{background:linear-gradient(var(--bg) 40%,#120b12b3 72%,#120b124d),var(--bg) url(img/tisch_h.webp) 50% 100%/cover no-repeat}
 /* Das Blatt kommt oben aus dem Dunkel, die Lampe leuchtet die Mitte aus. Papier und Randlinie laufen beim Blättern mit, das Licht bleibt stehen */
 .msgs{--ink:#20140b;--mute:#4f3b28;--gold:#6b4304;--red:#76110a;--line:#6a543f66;--rl:32px;margin:0 8px;padding:24px 14px 14px 42px;gap:10px;color:var(--ink);background:radial-gradient(ellipse 112% 112% at 58% 48%,#2a160812 34%,#2a160866 100%),linear-gradient(var(--ton),var(--ton)),linear-gradient(90deg,#0000 var(--rl),#96281f66 var(--rl) calc(var(--rl) + 1px),#0000 calc(var(--rl) + 1px)) local,#e8dbbe url(img/papier.webp) 50% 0/100% auto repeat-y local;-webkit-mask:linear-gradient(#0000,#000 26px);mask:linear-gradient(#0000,#000 26px);scrollbar-width:thin;scrollbar-color:#8a6a4366 #0000}
@@ -2349,7 +2349,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.74';
+const TFVER='8.75';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');

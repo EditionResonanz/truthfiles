@@ -73,7 +73,7 @@ K = {
   name='Il tuo nome', frei='(facoltativo)', email='Il tuo indirizzo e-mail', emailX='Risponderemo a questo indirizzo.',
   text='Il tuo messaggio', textX='Per un acquisto ci aiutano la data o il numero d’ordine, per un errore il caso, il dispositivo e il browser.',
   honig='Lascia vuoto questo campo', senden='Invia messaggio', fertig='Grazie, il tuo messaggio è arrivato',
-  widerruf='Il modo più rapido per recedere da un acquisto è la pagina <a href="../recesso/">Recedere dal contratto qui</a>.',
+  widerruf='Il modo più rapido per recedere da un acquisto è la pagina <a href="../recesso/">Recedi dal contratto qui</a>.',
   ohne='Preferisci l’e-mail? Scrivi a <a href="mailto:post@truthfiles.app">post@truthfiles.app</a>.',
   daten='Come trattiamo i tuoi dati è spiegato nell’<a href="../privacy/">informativa sulla privacy</a>.',
   js=dict(fehlt=dict(email='Controlla l’indirizzo e-mail.', text='Scrivici qualche parola in più (almeno 10 caratteri).'),
