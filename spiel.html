@@ -17,7 +17,7 @@
 <link rel="preload" href="img/titel_paar_a.webp" as="image" fetchpriority="high" data-tempo>
 <link rel="preload" href="fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/lp/pwa.js" defer></script>
+<script src="/lp/zurueck/zurueck.js?v=1" defer></script><script src="/lp/pwa.js" defer></script>
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
 <script src="/lp/buch/buch.js?v=1" defer></script>
 <script src="/lp/post.js" defer></script>
@@ -2352,7 +2352,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.77';
+const TFVER='8.78';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -3089,10 +3089,12 @@ function hypSheet(){S.hyp='x';save();openSheet(Lh`<div class="shx"><h2 style="fo
 $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hyp]');if(!b)return;S.hyp=b.dataset.hyp;save();if(window.tfZettel||!postSheet())closeSheet();gain(5);toast(Lt('Notiert. Mal sehen, ob du recht behältst.'))});
 
 /* =========== Navigation =========== */
-function show(id){if(id==='case'&&S.started&&S.act>=2&&!S.solved&&!frei1())return kaufGate('alt',()=>show('case'));ttZu();if(id!=='intro'&&vxCur==='prolog')voxStop();if(id!=='case')voStop();else voEnd('arch');document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='home')renderHome();if(id==='case'){clock();renderCase();checkAct(1);setTimeout(tryEvent,1800);if(S.szp==='asche'&&!S.solved)setTimeout(()=>{if(S.szp&&!szLauf())ascheNimm()},900)}if(id==='title')titleUi();ambSet(id==='case'?'case':'title')}
-let curTab='akte';
+function show(id){if(id==='case'&&S.started&&S.act>=2&&!S.solved&&!frei1())return kaufGate('alt',()=>show('case'));ttZu();if(id!=='intro'&&vxCur==='prolog')voxStop();if(id!=='case')voStop();else voEnd('arch');document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='home')renderHome();if(id==='case'){clock();tabZurueck();renderCase();checkAct(1);setTimeout(tryEvent,1800);if(S.szp==='asche'&&!S.solved)setTimeout(()=>{if(S.szp&&!szLauf())ascheNimm()},900)}if(id==='title')titleUi();ambSet(id==='case'?'case':'title')}
+let curTab='akte',tabDa=false;   // S.tab: zuletzt offener Reiter, nach dem Neuladen geht es dort weiter
+function tabZurueck(){if(tabDa)return;tabDa=true;const t=S.tab;if(t&&t!=='akte'&&S.started&&!S.solved&&document.querySelector('#tabs [data-p="'+t+'"]')&&$('#p-'+t))tab(t)}
+
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if($('#chat').classList.contains('on'))closeChat();tab(b.dataset.p)});
-function tab(p){kapVon=kapNeu;if(kapNeu){kapNeu=false;ttZu();if(p==='per'&&kaAn())p='ort'}if(p!=='ort'){ttZu();ortBild=false;kaWahl=null}if(S.zbh===1)setTimeout(pzHint,900);voEnd('res');voEnd('guide');curTab=p;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='ind')$('#dotI').hidden=true;if(p==='per')$('#dotP').hidden=true;if(p==='ort')$('#dotO').hidden=true;renderCase();window.scrollTo(0,0);tabVis();if(p==='ind'){const i=$('#p-ind');if(i.querySelector('.evc.new')){i.classList.add('frisch');snd('paper');clearTimeout(tfWurf);tfWurf=setTimeout(()=>i.classList.remove('frisch'),1500)}}}
+function tab(p){kapVon=kapNeu;if(kapNeu){kapNeu=false;ttZu();if(p==='per'&&kaAn())p='ort'}if(p!=='ort'){ttZu();ortBild=false;kaWahl=null}if(S.zbh===1)setTimeout(pzHint,900);voEnd('res');voEnd('guide');curTab=p;tabDa=true;if(S.started&&!S.solved&&S.tab!==p){S.tab=p;save()}document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='ind')$('#dotI').hidden=true;if(p==='per')$('#dotP').hidden=true;if(p==='ort')$('#dotO').hidden=true;renderCase();window.scrollTo(0,0);tabVis();if(p==='ind'){const i=$('#p-ind');if(i.querySelector('.evc.new')){i.classList.add('frisch');snd('paper');clearTimeout(tfWurf);tfWurf=setTimeout(()=>i.classList.remove('frisch'),1500)}}}
 function tabVis(){const t=$('#tabs'),b=t&&t.querySelector('button.on');if(!b||t.scrollWidth<=t.clientWidth)return;const l=b.offsetLeft-t.offsetLeft,r=l+b.offsetWidth;if(r>t.scrollLeft+t.clientWidth)t.scrollLeft=r-t.clientWidth+12;else if(l<t.scrollLeft)t.scrollLeft=Math.max(0,l-12)}
 $('#backBtn').onclick=()=>{if($('#chat').classList.contains('on'))return closeChat();show('home')};
 
@@ -3155,7 +3157,10 @@ function claraKarte(){return Lh`<div class="arch ein"><div class="cb" style="bac
 function claraSpricht(){if(!(S.cv&&S.cv['clara.a']))voOnce('clara.w',{ctx:'sheet'})}
 /* 8.50: ?los=1 kommt von der Fallseite, wenn der Fall dort schon angenommen ist. Der Ton ist durch das Antippen dort meist schon frei, sonst mit der ersten Berührung. */
 function gleichLos(){const u=new URL(location.href);if(u.searchParams.get('los')!=='1')return;u.searchParams.delete('los');try{history.replaceState(history.state,'',u.href)}catch(e){}
-  if(S.started||S.solved)return;document.documentElement.classList.add('gleich');
+  if(S.solved)return;
+  /* „Weiterspielen“ auf der Website: ohne Umweg über Titelbild und Archiv. Erst wenn alle Skripte da sind, damit die Freischaltung bekannt ist */
+  if(S.started){const los=()=>{audioOn();einstieg()};return document.readyState==='loading'?void addEventListener('DOMContentLoaded',los,{once:true}):los()}
+  document.documentElement.classList.add('gleich');
   /* Wer auf der Website den Ton ausgeschaltet oder „ohne Ton“ gewählt hat, bleibt auch hier in Ruhe */
   try{if(localStorage.getItem('tf_snd')==='0'||sessionStorage.getItem('tf_still')==='1'){S.snd=false;sndUi()}}catch(e){}
   audioOn();einstieg();
