@@ -3615,7 +3615,7 @@ ${p.ai}${adm}`}
    das Spiel schickt nur Figur, Frage und Spielstand. */
 function tfStand(k){const P_=P[k];return {akt:S.act,min:S.min,anrede:S.pg||'',name:S.pn||'',
   luegen:(S.lies||[]).filter(x=>x.startsWith(k+':')).map(x=>+x.slice(k.length+1)),indizien:S.found.slice(),
-  vorgelegt:(S.vh||[]).filter(x=>x.startsWith(k+':')).map(x=>x.slice(k.length+1)),zusatz:[],stufe:0}}
+  vorgelegt:(S.vh||[]).filter(x=>x.startsWith(k+':')).map(x=>x.slice(k.length+1)),zusatz:k==='briggs'&&S.act>=2?['vollmacht']:[],stufe:0}}
 let tfBusy=false;
 async function tfFrage(k,p,q){if(tfBusy)return;tfBusy=true;
   const verlauf=(S.log[k]||[]).filter(([w])=>w==='me'||w==='them').slice(-12).map(([w,t])=>({w,t}));
