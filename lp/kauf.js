@@ -227,10 +227,12 @@ async function playPreise(){
 }
 let playPr = null;   // zuletzt gelesene Preise aus Google Play (für die Knöpfe im Spiel und stimmePreis)
 const playSumme = (pr, a, b) => { const x = pr && pr['#'] && pr['#'][a], y = pr && pr['#'] && pr['#'][b]; if (!x || !y || x.c !== y.c || !isFinite(x.v + y.v)) return ''; return new Intl.NumberFormat(document.documentElement.lang || 'de', {style: 'currency', currency: x.c}).format(x.v + y.v); };
+let playNoch = false;
 async function playPruefen(sku, token){
   const r = await mitFrist(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler()})}, 30000);
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.ok){ const f = new Error(d.grund || 'play'); f.endgueltig = r.status === 402; throw f; }   // 404 (Produkt unbekannt) ist ein Einstellungsfehler, kein Entzug (M01)
+  if (d.spaeter && !playNoch){ playNoch = true; setTimeout(() => { playWiederherstellen().catch(() => {}); }, 60000); }   // Prüfung 23.12. (H05): einmal je Seite, sonst beim nächsten Start
   merken(d.faelle || (PRODUKTE[sku] ? PRODUKTE[sku].faelle : []), null, 'play', d.stimme || []);
   return d;
 }
@@ -311,21 +313,24 @@ function klaerung(){
   return /^cs_/.test(k) ? {id: k} : klaerMem;
 }
 let klaerMem = null;
+const klaerText = k => T[sprache()][k.teil ? 'klaerS' : 'klaer'].replace('{id}', k.id || '');
 function klaerSetzen(x){ klaerMem = x; try { if (x) localStorage.setItem('tf_kauf_klaerung', JSON.stringify(x)); else localStorage.removeItem('tf_kauf_klaerung'); } catch (e) {} }
 // → 'ok' | 'netz' (später erneut) | 'wartet' (noch nicht bezahlt) | 'klaerung' | 'nein'
 // belege: in diesem Fenster bestätigte Bestellnummern (für den Weg in den Fall, wenn das Gerät nicht speichern kann).
 let belege = [];
+const belegFuer = {};   // Bestellnummer → was sie freischaltet (Prüfung 23.12., M02)
 async function sitzungPruefen(id){
   let r, d;
   try { r = await mitFrist(KASSE + '/pruefen?sitzung=' + id, {}, 15000); d = await r.json(); } catch (e) { return 'netz'; }
   const eintrag = offene().find(x => x.id === id) || {id, t: Date.now()}, ohne = () => offene().filter(x => x.id !== id);
   const fa = (d && Array.isArray(d.faelle) && d.faelle) || [], st = (d && Array.isArray(d.stimme) && d.stimme) || [];
   if (d && d.ok && (fa.length || st.length)){
-    bezahlt = [...new Set(bezahlt.concat(fa))]; bezahltS = [...new Set(bezahltS.concat(st))]; if (!belege.includes(id)) belege.push(id);
+    bezahlt = [...new Set(bezahlt.concat(fa))]; bezahltS = [...new Set(bezahltS.concat(st))]; if (!belege.includes(id)) belege.push(id); belegFuer[id] = fa.concat(st);
     merken(fa, d.gutschriften, 'web', st);
-    const k = klaerung(); if (k && k.id === id) klaerSetzen(null);
-    // H02: Fall bezahlt und offen, die Live-Stimme aus derselben Zahlung wird noch geklärt
-    if (d.klaerung) hinweis(T[sprache()].klaerS.replace('{id}', id), 20000);
+    const k = klaerung();
+    // H02: Fall bezahlt und offen, die Live-Stimme aus derselben Zahlung wird noch geklärt. Das bleibt gemerkt (H09, 23.12.), bis die Kasse es auflöst.
+    if (d.klaerung){ if (!(k && k.id === id && k.teil)) hinweis(T[sprache()].klaerS.replace('{id}', id), 20000); if (!k || k.id === id) klaerSetzen({id, t: Date.now(), teil: 1, f: [], s: fa.length ? fa : st}); }
+    else if (k && k.id === id) klaerSetzen(null);
     // Liegt die Freischaltung nicht sicher im Gerät, bleibt der Beleg erhalten: Der nächste Seitenaufruf holt sie damit erneut.
     const z = lesen();
     // spaeter: Die Zahlung ist bestätigt, die Kasse konnte sie aber noch nicht speichern. Der Beleg bleibt und wird beim nächsten Aufruf erneut gezeigt.
@@ -341,9 +346,10 @@ async function sitzungPruefen(id){
   return 'netz';
 }
 let laeuft = null;
+const ergebnis = {};   // letztes Ergebnis je Bestellnummer (Prüfung 23.12., H09)
 function offenePruefen(){
   if (laeuft) return laeuft;
-  laeuft = (async () => { let e = ''; for (const x of offene()){ const r = await sitzungPruefen(x.id); if (r === 'ok') e = 'ok'; else if (!e || (r === 'klaerung' && e !== 'ok')) e = r; } return e; })();
+  laeuft = (async () => { let e = ''; for (const x of offene()){ const r = ergebnis[x.id] = await sitzungPruefen(x.id); if (r === 'ok') e = 'ok'; else if (!e || (r === 'klaerung' && e !== 'ok')) e = r; } return e; })();
   laeuft.then(() => { laeuft = null; }, () => { laeuft = null; });
   return laeuft;
 }
@@ -418,12 +424,12 @@ function zumZiel(){
   // Kann das Gerät nicht speichern, lebt die Freischaltung nur in diesem Fenster. Dann sagt die Seite das offen
   // und gibt den Beleg im Link mit: Die nächste Seite lässt ihn von der Kasse bestätigen und öffnet den Fall.
   const zl = lesen(), fl = nurS ? fs.some(f => !zl.stimme.includes(f)) : (fs.some(f => !zl.faelle.includes(f)) || bezahltS.some(f => !zl.stimme.includes(f)));
-  const mit = u => { if (!fl || !belege.length) return u; const h = u.indexOf('#'), kopf = h < 0 ? u : u.slice(0, h); return kopf + (kopf.indexOf('?') < 0 ? '?' : '&') + 'kauf=' + belege[belege.length - 1] + (h < 0 ? '' : u.slice(h)); };
+  const mit = (u, f) => { if (!fl || !belege.length) return u; const bl = belege.filter(x => f && belegFuer[x].includes(f)).pop() || belege[belege.length - 1]; const h = u.indexOf('#'), kopf = h < 0 ? u : u.slice(0, h); return kopf + (kopf.indexOf('?') < 0 ? '?' : '&') + 'kauf=' + bl + (h < 0 ? '' : u.slice(h)); };
   // Kauf von der Startseite aus: zurück zur Startseite, dort wird „Freigeschaltet“ sichtbar auf die Fallkarte gestempelt (lp/frei.js).
-  if (!fl && !nurS && /^\/(de|en)\/$/.test(ziel.split(/[?#]/)[0])){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', (bezahltS.length ? L.zDazu + ' ' : '') + L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
+  if (!fl && !nurS && /^\/(de|en|fr|it|es)\/$/.test(ziel.split(/[?#]/)[0]) && !klaerung()){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', (bezahltS.length ? L.zDazu + ' ' : '') + L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
   // Kauf aus einem Gruppenraum: zuerst zurück in genau diesen Raum (die Freischaltung gilt dort für den ganzen Tisch).
   const gruppe = /^\/g\//.test(ziel);
-  const zf = fallVon(ziel), app = /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
+  const zf = fallVon(ziel), app = STORE && fl ? '&quelle=twa' : /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
   const adr = f => f === zf ? ziel : (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + app;
   const reihe = zf && fs.includes(zf) ? [zf].concat(fs.filter(f => f !== zf)) : fs;
   const titel = nurS ? (fs.length === 1 ? L.zEins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 ? L.zAlle : L.zMehr)
@@ -431,9 +437,9 @@ function zumZiel(){
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(fl ? L.dankFl : L.dank)}</p>`
     + (!nurS && bezahltS.length ? `<p>${esc(L.zDazu)}</p>` : '')
     + (fl ? `<p class="kfw" role="alert">${esc(T[sp].vollS)}</p>` : '')
-    + (klaerung() && klaerung().id ? `<p class="kfw" role="alert">${esc(T[sp].klaer.replace('{id}', klaerung().id))}</p>` : '')
+    + (klaerung() && klaerung().id ? `<p class="kfw" role="alert">${esc(klaerText(klaerung()))}</p>` : '')
     + (gruppe ? `<p><a class="kfb" href="${esc(mit(ziel))}">${esc(T[sp].gruppe)}</a></p>` : '')
-    + reihe.map((f, i) => `<p><a class="kfb${i || gruppe ? ' zwei' : ''}" href="${esc(mit(adr(f)))}">${esc(reihe.length === 1 && !gruppe ? (nurS ? L.zLos : L.los) : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
+    + reihe.map((f, i) => `<p><a class="kfb${i || gruppe ? ' zwei' : ''}" href="${esc(mit(adr(f), f))}">${esc(reihe.length === 1 && !gruppe ? (nurS ? L.zLos : L.los) : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
     + (fl ? '' : `<p class="kfg">${esc(L.mehrG)}</p>`) + `<p><a class="kfh" href="${esc(zf || gruppe || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
   main.setAttribute('role', 'status'); ganz(main);
   return true;
@@ -445,7 +451,8 @@ function standSeite(art, id){
   const main = document.querySelector('main'); if (!main) return false;
   const sp = sprache(), L = T[sp];
   const kopf = {klaerung: L.klaerT, wartet: L.wartT, netz: L.netzT, nein: L.neinT, leer: L.leerT}[art];
-  const text = ({klaerung: L.klaer, wartet: L.wartX, netz: L.netzX, nein: L.neinX, leer: L.leerX}[art]).replace('{id}', id || '');
+  const kt = art === 'klaerung' && klaerung();
+  const text = ({klaerung: kt && kt.teil && kt.id === id ? L.klaerS : L.klaer, wartet: L.wartX, netz: L.netzX, nein: L.neinX, leer: L.leerX}[art]).replace('{id}', id || '');
   const pruefbar = art === 'klaerung' || art === 'wartet' || art === 'netz';
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><h1>${esc(kopf)}</h1><p class="kfw" role="alert">${esc(text)}</p>`
     + (pruefbar ? `<p><button type="button" class="kfb" data-nochmal>${esc(L.klaerK)}</button></p>` : '')
@@ -455,8 +462,8 @@ function standSeite(art, id){
   if (pruefbar) main.querySelector('[data-nochmal]').addEventListener('click', async ev => {
     ev.target.disabled = true; ev.target.textContent = L.warte;
     let e = '';
-    if (art === 'klaerung' && id && !offene().some(x => x.id === id)) e = await sitzungPruefen(id); else e = await offenePruefen();
-    if ((bezahlt.length || bezahltS.length) && zumZiel()) return;
+    if (art === 'klaerung' && id && !offene().some(x => x.id === id)) e = ergebnis[id] = await sitzungPruefen(id); else e = await offenePruefen();
+    if ((bezahlt.length || bezahltS.length) && !(ergebnis[id] && ergebnis[id] !== 'ok') && zumZiel()) return;
     const k = klaerung(); const o = offene().find(x => !x.ok);
     if (k) standSeite('klaerung', k.id); else if (o) standSeite(e === 'netz' ? 'netz' : 'wartet', o.id); else standSeite('nein', id);
   });
@@ -479,14 +486,16 @@ async function webRueckkehr(){
   let e = '';
   for (let versuch = 0; versuch < 6; versuch++){
     e = await offenePruefen();
-    if (e === 'ok'){ const k = klaerung(); if (!zumZiel()){ if (k && k.id) hinweis(L.klaer.replace('{id}', k.id), 20000); else if (!ungespeichert && neuDabei) hinweis(L.ok); } return; }
-    if (e === 'klaerung'){ const k = klaerung() || {}; if (!standSeite('klaerung', k.id)) hinweis(L.klaer.replace('{id}', k.id || ''), 20000); return; }
+    // Kommt jemand gerade von einer Zahlung zurück, zählt deren Ergebnis, nicht das eines älteren Belegs (H09).
+    if (m && ergebnis[m[1]]) e = ergebnis[m[1]];
+    if (e === 'ok'){ const k = klaerung(); if (!zumZiel()){ if (k && k.id) hinweis(klaerText(k), 20000); else if (!ungespeichert && neuDabei) hinweis(L.ok); } return; }
+    if (e === 'klaerung'){ const k = klaerung() || {}; if (!standSeite('klaerung', k.id)) hinweis(klaerText(k), 20000); return; }
     if (e === 'nein' || e === ''){ if (m){ if (!standSeite('nein', m[1])) hinweis(L.fehler); } else standSeite('leer'); return; }
     if (m && versuch === 0) hinweis(e === 'wartet' ? L.offen : L.netz, 7000);
     await new Promise(r => setTimeout(r, 4000 + versuch * 3000));
   }
   // Nach sechs Versuchen ohne Ergebnis: ein klarer, bleibender Zustand statt einer Überschrift, die weiter „wird geprüft“ verspricht.
-  const o = offene().find(x => !x.ok); if (o) standSeite(e === 'netz' ? 'netz' : 'wartet', o.id);
+  const o = offene().find(x => !x.ok && m && x.id === m[1]) || offene().find(x => !x.ok); if (o) standSeite(e === 'netz' ? 'netz' : 'wartet', o.id);
 }
 // Weitere Geräte: Schritt 1 schickt einen Code an die Kaufadresse, Schritt 2 löst ihn ein (höchstens drei Geräte je Käufer).
 async function webWiederherstellen(email){
@@ -734,7 +743,7 @@ async function schranke(o){
   const preis = k => pr[k] || (imApp ? '' : en ? PRODUKTE[k].preisEn : PRODUKTE[k].preis);   // in der App nur der Preis aus Google Play (M02)
   const ohnePreis = imApp && !pr[eigen];
   // Das Dreierpaket lohnt sich nur, solange noch kein Fall gekauft ist (danach sind die Einzelkäufe günstiger).
-  const paket = besitz === 0 && !offene().some(x => !x.ok) && !(kl && kl.id);   // ein offener Einzelkauf steckt sonst im Paket (H09)
+  const paket = besitz === 0 && !offene().some(x => !x.ok) && !(kl && kl.id && !kl.teil);   // ein offener Einzelkauf steckt sonst im Paket (H09)
   const einf = fall === 'fall1' && !imApp && einfGilt() ? `<small><i class="tfkr">${esc(L.spar1)}</i> ${esc(L.einf)}</small>` : '';
   const wartet = modus !== 'kennen' && !imApp && !playWeg && (klHier || offene().some(x => !x.ok && betrifft(x)));
   // Preise des Zusatzes: im Browser fest, in der Store-App aus Google Play (Summe der beiden Produkte).
@@ -750,7 +759,7 @@ async function schranke(o){
   else if (modus === 'stimme'){ kopf = L.zH; text = L.zX; }
   if (modus === 'kennen') mitte = '';
   else if (playWeg || (ohnePreis && modus === 'fall')) mitte = `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`;
-  else if (wartet) mitte = `<p class="tfkt">${esc(klHier ? L.klaer.replace('{id}', kl.id) : modus === 'stimme' ? L.zPruef : L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`;
+  else if (wartet) mitte = `<p class="tfkt">${esc(klHier ? klaerText(kl) : modus === 'stimme' ? L.zPruef : L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`;
   else if (modus === 'stimme'){
     // „Für alle drei Fälle“ nur, wem alle drei gehören und wer noch keine Live-Stimme hat: eine Zahlung statt drei.
     const alleS = !!zB && ALLE.every(hat) && !ALLE.some(hatStimme);
@@ -839,7 +848,7 @@ async function schranke(o){
     if (await fertig()) return;
     if (klHier){ await sitzungPruefen(kl.id); if (await fertig()) return; }
     const k2 = klaerung();
-    if (k2 && betrifft(k2)){ msg.textContent = L.klaer.replace('{id}', k2.id); return; }
+    if (k2 && betrifft(k2)){ msg.textContent = klaerText(k2); return; }
     if (!offene().some(x => !x.ok && betrifft(x))) return neuAuf();
     msg.textContent = e === 'wartet' ? L.offen : L.netz;
   });

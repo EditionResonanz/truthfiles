@@ -103,13 +103,18 @@
   function kaufblatt(fall, lang) { var K = window.tfKauf; if (K && K.schranke) setTimeout(function () { try { K.schranke({ fall: fall, lang: lang, stimme: true, quelle: 'verhoer', text: tx(lang, 'vollBlatt') }); } catch (e) {} }, 500); }
   // M31: jede Frage trägt eine Vorgangsnummer. Wiederholt das Spiel dieselbe Frage nach einer Störung,
   // geht dieselbe Nummer mit, damit der Server die schon bezahlte Antwort liefert statt neu zu zählen.
-  var vorgaenge = {};
+  // Prüfung 23.12. (M06): Sie liegt bis zur Antwort auch im Speicher des Tabs, damit ein Neuladen nicht doppelt zählt. Statt der Frage steht dort nur ein Prüfwert.
+  var vorgaenge = {}; try { vorgaenge = JSON.parse(sessionStorage.getItem('tf_vorgang') || '{}') || {}; } catch (e) {}
+  function vMerken() { try { sessionStorage.setItem('tf_vorgang', JSON.stringify(vorgaenge)); } catch (e) {} }
+  function pruefwert(s) { var a = 5381, b = 52711; for (var i = 0; i < s.length; i++) { a = (a * 33 ^ s.charCodeAt(i)) >>> 0; b = (b * 31 + s.charCodeAt(i)) >>> 0; } return a.toString(36) + b.toString(36); }
   function vorgang(o) {
-    var k = o.fall + '|' + o.figur + '|' + o.frage, j = Date.now(), alt = vorgaenge[k];
+    var k = pruefwert(o.fall + '|' + o.figur + '|' + o.frage), j = Date.now();
+    Object.keys(vorgaenge).forEach(function (x) { if (!vorgaenge[x] || !(j - vorgaenge[x].t < 9 * 60 * 1000)) delete vorgaenge[x]; });
+    var alt = vorgaenge[k];
     if (alt && j - alt.t < 9 * 60 * 1000) return { k: k, vid: alt.vid };
     var a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256 | 0; });
     var vid = Array.prototype.map.call(a, function (x) { return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[x & 63]; }).join('');
-    vorgaenge[k] = { vid: vid, t: j }; return { k: k, vid: vid };
+    vorgaenge[k] = { vid: vid, t: j }; vMerken(); return { k: k, vid: vid };
   }
   async function frage(o) {
     // o: {fall, figur, name, frage, lang, stand, verlauf:[{w,t}], ton:true|false}
@@ -142,7 +147,7 @@
       return { fehler: tx(lang, 'weg'), sperre: s, nochmal: s === 'ausfall' };
     }
     if (!r.ok || d.fehler || typeof d.antwort !== 'string') return { fehler: tx(lang, 'weg'), nochmal: r.status >= 500 || r.status === 429 };
-    delete vorgaenge[vg.k];   // beantwortet: dieselbe Frage später ist ein neuer Vorgang
+    delete vorgaenge[vg.k]; vMerken();   // beantwortet: dieselbe Frage später ist ein neuer Vorgang
     var nach = [];
     // Der KI-Hinweis steht seit 22.12. vor Spielbeginn („Gut zu wissen“) und im Reiter Akte, nie mitten im Verhör (Bernd: „Das macht die Stimmung kaputt“).
     var preis = window.tfKauf && tfKauf.stimmePreis ? String(tfKauf.stimmePreis(o.fall, lang) || '') : '';   // '' = Zusatz wird gerade nicht verkauft

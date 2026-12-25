@@ -497,6 +497,8 @@ function freiMelden() {
 }
 // Tippen auf „Leitfrage“: immer frisch bei der Kasse fragen lassen. Das stille Melden nach dem Beitritt darf einen Tipp nie verschlucken (22.12.)
 function leitStellen() { if (!ws || ws.readyState !== 1) return toast(t.verbindung); nachFrei = () => senden({ t:'leit' }); if (fragt !== ws) freiWs = null; freiMelden(); }
+// Freischaltung im laufenden Spiel weggefallen (z. B. Kauf erstattet): Kaufblatt zeigen oder den Kauf dieses Geräts frisch prüfen lassen. Der Stand der Gruppe bleibt.
+function freiNeu() { if (!ws || ws.readyState !== 1) return toast(t.verbindung); nachFrei = () => {}; if (fragt !== ws) freiWs = null; freiMelden(); }
 // Druckakten: frei mit eigener Freischaltung oder in einem freigeschalteten Raum (eine Freischaltung gilt für alle am Tisch)
 const druckFrei = () => (S && S.frei) || (!kaufLaedt() && gekauft());
 function mitKauf(titel, text, dann) { if (kaufLaedt()) { kaufLaden(); return toast(t.kaufLaedt); } if (gekauft()) return dann(); tfKauf.schranke({ fall:aktFall(), lang:L, titel, text, onFrei:dann }); }
@@ -662,9 +664,10 @@ function verbinden() {
       // Antworten auf die Freischalt-Meldung: nur anzeigen, wenn gerade jemand auf die Abstimmung wartet (nicht beim stillen Melden nach dem Beitritt)
       if (['kasse_weg','nicht_gekauft','frei_zu_oft'].includes(m.was)) { const laut = !!nachFrei; nachFrei = null; fragt = null; if (m.was === 'kasse_weg') freiWs = null; if (!laut) return;
         // Gekauft auf diesem Gerät, aber die Kasse kennt es nicht: gleich das Blatt zum Bestätigen zeigen (einmal je Tipp)
-        if (m.was === 'nicht_gekauft' && !geklaert && window.tfKauf && gekauft()) { geklaert = true; tfKauf.schranke({ fall:aktFall(), lang:L, quelle:'gruppe', onFrei:leitStellen }); return; } }
+        if (m.was === 'nicht_gekauft' && !geklaert && window.tfKauf && gekauft()) { geklaert = true; tfKauf.schranke({ fall:aktFall(), lang:L, quelle:'gruppe', onFrei: S && S.akt >= 2 ? freiNeu : leitStellen }); return; } }
       if (m.was === 'raetsel_falsch' && blatt && blatt.typ === 'raetsel') { blatt.falsch = true; zeichneBlatt(); if (navigator.vibrate) navigator.vibrate(120); return; }
       if (m.was === 'passt_nicht' && F && F.NEAR && F.NEAR[paar]) return oeffne({ typ:'text', titel:t.nahDran, text:F.NEAR[paar], zurueck: blatt });
+      if (m.was === 'nicht_frei' && S && !S.frei && S.akt >= 2 && !document.querySelector('.tfk')) { geklaert = false; toast(fehlerTx(m.was)); return mitKauf(fehlerTx(m.was), '', freiNeu); }
       toast(fehlerTx(m.was));
     }
   };

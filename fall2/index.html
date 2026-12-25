@@ -3851,17 +3851,21 @@ function finish(out,won){const quiz=['how','why','help'].filter(okA).length,miss
 const LB_URL=window.__lbUrl||'https://truthfiles.truthfiles.workers.dev/liste/',LB_FALL='fall2';
 const lbLive=()=>!!window.__lbUrl||/(^|\.)truthfiles\.app$/.test(location.hostname);
 let LB={st:'',t:0},LBM={name:null};
-function lbId(){let v='';try{v=localStorage.getItem('tf_id')||''}catch(e){}if(/^[a-f0-9]{32}$/.test(v))return v;
+/* Prüfung 23.12. (M10): Kann das Gerät die Nummer nicht speichern, bleibt sie für diese Seite dieselbe, und es wird nichts eingetragen (der Eintrag ließe sich sonst nie mehr löschen). */
+let lbMem='',lbFest=true;
+function lbId(){if(lbMem)return lbMem;let v='';try{v=localStorage.getItem('tf_id')||''}catch(e){}if(/^[a-f0-9]{32}$/.test(v))return v;
   const a=new Uint8Array(16);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<16;i++)a[i]=Math.random()*256|0}
-  v=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('tf_id',v)}catch(e){}return v}
+  v=Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('tf_id',v);if(localStorage.getItem('tf_id')!==v)throw 0}catch(e){lbMem=v;lbFest=false}return v}
 function lbRun(){if(!/^[a-z0-9]{6,20}$/.test(S.run||'')){const z='abcdefghijkmnpqrstuvwxyz23456789';let v='';for(let i=0;i<10;i++)v+=z[Math.random()*32|0];S.run=v;save()}return S.run}
 const lbGone=()=>{try{return !!localStorage.getItem('tf_lbdel')}catch(e){return false}};
 /* M11: Abmelden gilt für das ganze Gerät, also wird der Eintrag in allen drei Listen gelöscht (je Fall bestätigt: tf_lbdel:FALL).
    Hat eine ältere Fassung nur in einem Fall gelöscht, räumt der erste Besuch hier den Rest still ab, ohne etwas neu einzutragen. */
 const LB_ALLE=['fall1','fall2','fall3'];
 function lbWegHier(f){try{return !!localStorage.getItem('tf_lbdel:'+f)}catch(e){return false}}
-function lbWegAlle(){return Promise.all(LB_ALLE.map(f=>lbWegHier(f)&&f!==LB_FALL?Promise.resolve(true):fetch(LB_URL+f+'/loeschen',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:lbId()})})
+function lbWegAlle(){return Promise.all(LB_ALLE.map(f=>lbWegHier(f)?Promise.resolve(true):fetch(LB_URL+f+'/loeschen',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:lbId()})})
   .then(r=>{if(r.status===200){try{localStorage.setItem('tf_lbdel:'+f,'1')}catch(e){}return true}return false}).catch(()=>false)))}
+/* M09: Blieb beim Löschen eine der drei Listen offen (kein Netz), holt das der nächste Start nach, auch ohne gelösten Fall. */
+if(lbLive()&&lbGone()&&LB_ALLE.some(f=>!lbWegHier(f)))setTimeout(lbWegAlle,4000);
 const lbWho=()=>S.pg==='w'?Lt('Ermittlerin'):Lt('Ermittler');
 const lbDec=x=>LANG==='en'?String(x):String(x).replace('.',',');
 const lbPriv=()=>LANG==='de'?'https://truthfiles.app/de/datenschutz/':LANG==='it'?'https://truthfiles.app/it/privacy/':LANG==='es'?'https://truthfiles.app/es/privacidad/':LANG==='fr'?'https://truthfiles.app/fr/confidentialite/':'https://truthfiles.app/en/privacy/';
@@ -3873,7 +3877,8 @@ function lbBody(){const r=S.solved,ids=new Set(DED.map(d=>d.id));
 function lbSet(j){const h=S.lb&&S.lb.d&&S.lb.d.hinweis;LB.d=j;if(S.lb){S.lb.d=Object.assign({},j,{hinweis:j.hinweis||h||null});save()}}
 function lbSend(){const r=S.solved;if(!r||!r.rep||!$('#lbBox'))return;
   if(!lbLive()){LB={st:'muster',t:0};return lbDraw()}
-  if(lbGone()){if(!lbWegHier(LB_FALL))lbWegAlle();LB={st:'weg',t:0};return lbDraw()}
+  if(lbGone()){if(LB_ALLE.some(f=>!lbWegHier(f)))lbWegAlle();LB={st:'weg',t:0};return lbDraw()}
+  lbId();if(!lbFest){LB={st:'fehler',t:0};return lbDraw()}
   const k=lbRun()+'|'+r.out+'|'+(r.tries||0);
   if(S.lb&&S.lb.k===k){LB={st:S.lb.f?'abgelehnt':'ok',d:S.lb.d,t:LB.t||0};lbDraw();if(!S.lb.f&&Date.now()-LB.t>60000)lbPull();return}
   if(LB.st==='laden')return lbDraw();

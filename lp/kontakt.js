@@ -21,7 +21,8 @@
     b.disabled = true; m.textContent = T.wartet;
     // Wer sehr schnell absendet, wartet kurz: das Skript verwirft Nachrichten, die unter 4 Sekunden nach dem Laden kommen (Roboter).
     const rest = 4500 - performance.now(); if (rest > 0) await new Promise(r => setTimeout(r, rest));
-    const daten = new URLSearchParams({ a: 'senden', art: f.elements.art.value, name: wert('name'), email: wert('email'), text: wert('text'),
+    const email = wert('email');
+    const daten = new URLSearchParams({ a: 'senden', art: f.elements.art.value, name: wert('name'), email, text: wert('text'),
       l: document.documentElement.lang, t: String(Math.round(performance.now())), hp: f.elements.tf_hz.value });
     let s = 0, d = null;
     const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 30000);
@@ -32,7 +33,7 @@
     clearTimeout(uhr); b.disabled = false;
     const r = d && d.r;
     if (r === 'ok') {
-      ok.querySelector('.danke').textContent = T.danke.replace('{e}', wert('email'));
+      ok.querySelector('.danke').textContent = T.danke.replace('{e}', email);
       f.hidden = true; ok.hidden = false; m.textContent = '';
       const h = ok.querySelector('h2'); h.tabIndex = -1; h.focus();
       return;
