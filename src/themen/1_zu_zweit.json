@@ -83,4 +83,128 @@
   {"q": "Est-ce difficile ?", "a": "Il faut être attentif, mais aucune expérience n’est nécessaire. Si vous êtes bloqués, il y a des indices en trois étapes, du petit coup de pouce à la réponse claire."},
   {"q": "Joue-t-on l’un contre l’autre ?", "a": "Non, vous enquêtez ensemble. En mode groupe, chacun remplit d’abord l’accusation de son côté, puis vous décidez à deux."}],
  "schluss_h": "La table est libre."
-}}
+},
+ "it": {
+  "slug": "gioco-investigativo-in-due",
+  "fuss": "Gioco investigativo in due",
+  "title": "Gioco investigativo in due: risolvete un caso vero | Truth Files",
+  "description": "Gioco investigativo per due, nel browser: interrogate i testimoni, verificate gli alibi, accusate. Tre veri casi storici, tutti recitati, primo atto gratis.",
+  "h1": "Gioco investi­gativo in due",
+  "lead": "Due sedie, un fascicolo e qualcuno che mente. Truth Files è un gioco investigativo per coppie e amici che comincia subito, nel browser. Un caso riempie una serata, il primo atto non costa nulla.",
+  "btn": "Cominciate gratis in due",
+  "probe": {"h": "Credete a questa donna?", "p": "Ascoltate che cosa dice Auguste Wendler. Poi ognuno tocca la sua risposta, senza rivelarla all’altra persona.", "p1": "Prima persona", "p2": "Seconda persona", "ja": "Le credo", "nein": "Ho dei dubbi", "fertig": "Deciso", "ee": "Le credete tutti e due. Allora manca solo la prova.", "zz": "Avete dubbi tutti e due. Allora scoprite che cosa sta tacendo.", "ez": "Non siete d’accordo. Le serate migliori cominciano così.", "play": "Ascolta", "pause": "Pausa", "neu": "Ancora una volta", "spiel": "Accettate il caso"},
+  "wege_h": "Due modi di indagare insieme",
+  "wege": [{"h": "Un solo schermo", "p": "Siete fianco a fianco davanti al computer o al tablet. Uno conduce il colloquio con i testimoni, l’altro fa attenzione alle contraddizioni. Che cosa chiedere, quale prova mettere sul tavolo e di chi non fidarvi lo decidete insieme.", "gut": "Ideale se vi piace la calma e state insieme sul divano."}, {"h": "Due dispositivi", "p": "Nella modalità di gruppo ognuno usa il proprio cellulare. I sei ruoli del caso si dividono fra voi due, e ognuno ha documenti che l’altro non conosce. Andate avanti solo se vi raccontate che cosa avete trovato.", "gut": "Ideale anche se siete in due posti diversi e vi telefonate."}],
+  "abend_h": "Come si svolge la serata",
+  "abend": [{"h": "Scegliete il caso", "p": "Sassonia 1907, Londra 1910 o Chicago 1924. Non c’è niente da preparare e nessun regolamento da leggere."}, {"h": "Giocate l’atto I", "p": "Esplorate la scena del delitto e parlate con i primi testimoni. Ogni personaggio ha una voce. Fin qui è tutto gratis."}, {"h": "Discutete su chi mente", "p": "In ogni caso si nascondono almeno 15 bugie. Prove e deposizioni le collegate sulla bacheca. L’orologio del caso va avanti solo quando fate qualcosa, quindi il tempo per parlarne c’è sempre."}, {"h": "Formulate l’accusa", "p": "Alla fine vi impegnate su colpevole, movente e prove. Poi scoprite che cosa accadde davvero."}],
+  "fakten_h": "L’essenziale per due",
+  "fakten": [["Durata", "da 1,5 a 2,5 ore per caso, pausa quando volete"], ["Prezzo", "atto I gratis, poi un unico pagamento di 2,99 € per il caso 1 o di 4,99 € per i casi 2 e 3, tutti e tre 9,99 €"], ["Dispositivi", "cellulare, tablet o computer, un acquisto basta per tutti e due"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo"], ["Registrazione", "nessuna, e nemmeno pubblicità o abbonamenti"]],
+  "faq_h": "Domande sul gioco in due",
+  "faq": [{"q": "Dobbiamo comprare qualcosa tutti e due?", "a": "No. L’atto I è gratis per tutti. Se volete continuare, basta sbloccare il caso una volta sola, anche se giocate con due dispositivi nella modalità di gruppo."}, {"q": "Possiamo giocare anche se non siamo nello stesso posto?", "a": "Sì. Aprite l’indagine di gruppo, uno crea il tavolo, l’altro si unisce con il codice. Intanto vi telefonate o fate una videochiamata."}, {"q": "Il gioco è difficile?", "a": "Richiede attenzione, ma nessuna conoscenza particolare. Se vi arenate, ci sono suggerimenti in tre livelli, dalla piccola spinta all’indicazione chiara."}, {"q": "Giochiamo uno contro l’altro?", "a": "No, indagate insieme. Nella modalità di gruppo ognuno compila prima la propria accusa, poi decidete insieme."}],
+  "schluss_h": "Il tavolo è libero."
+ },
+ "es": {
+ "slug": "juego-de-detectives-para-dos",
+ "fuss": "Juego de detectives para dos",
+ "title": "Juego de detectives para dos: un caso real | Truth Files",
+ "description": "Juego de detectives en pareja, en el navegador: interrogar a testigos, comprobar coartadas y acusar. Tres casos históricos reales con voces, primer acto gratis.",
+ "h1": "Juego de detectives para dos",
+ "lead": "Dos sillas, un expediente y alguien que miente. Truth Files es un juego de detectives para parejas y amigos que empieza al momento en el navegador. Un caso llena una velada y el primer acto no cuesta nada.",
+ "btn": "Empezar gratis en pareja",
+ "probe": {
+  "h": "¿Es creíble esta mujer?",
+  "p": "Primero, escuchar lo que dice Auguste Wendler. Después, que cada persona toque su respuesta sin decírsela a la otra.",
+  "p1": "Primera persona",
+  "p2": "Segunda persona",
+  "ja": "La creo",
+  "nein": "Tengo dudas",
+  "fertig": "Decidido",
+  "ee": "Las dos personas la creen. Entonces solo falta la prueba.",
+  "zz": "Las dos personas dudan. Entonces hay que averiguar qué se calla.",
+  "ez": "No hay acuerdo. Así empiezan las mejores veladas.",
+  "play": "Escuchar",
+  "pause": "Parar",
+  "neu": "Otra vez",
+  "spiel": "Aceptar el caso"
+ },
+ "wege_h": "Dos maneras de investigar en pareja",
+ "wege": [
+  {
+   "h": "Una pantalla",
+   "p": "Lado a lado, ante el portátil o la tableta. Una persona habla con los testigos y la otra busca contradicciones. Qué preguntar, qué prueba poner sobre la mesa y de quién desconfiar se decide entre las dos.",
+   "gut": "Ideal para una noche tranquila en el sofá."
+  },
+  {
+   "h": "Dos dispositivos",
+   "p": "En el modo de grupo, cada persona usa su propio teléfono. Los seis papeles del caso se reparten entre las dos, y cada una tiene expedientes que la otra no conoce. Solo se avanza contándose lo que se ha encontrado.",
+   "gut": "También funciona a distancia, con una llamada."
+  }
+ ],
+ "abend_h": "Así transcurre la velada",
+ "abend": [
+  {
+   "h": "Elegir un caso",
+   "p": "Sajonia, 1907; Londres, 1910, o Chicago, 1924. No hay nada que montar ni instrucciones que leer."
+  },
+  {
+   "h": "Jugar el acto I",
+   "p": "Se examina la escena del crimen y se habla con los primeros testigos. Cada personaje tiene su voz. Hasta aquí, todo es gratis."
+  },
+  {
+   "h": "Discutir quién miente",
+   "p": "En cada caso se esconden al menos 15 mentiras. Las pruebas y las declaraciones se conectan en el tablero. El reloj del caso solo avanza cuando se hace algo, así que siempre queda tiempo para hablar."
+  },
+  {
+   "h": "Presentar la acusación",
+   "p": "Al final hay que decidirse: culpable, móvil y pruebas. Después se descubre qué ocurrió de verdad."
+  }
+ ],
+ "fakten_h": "Lo más importante para dos",
+ "fakten": [
+  [
+   "Duración",
+   "De 1,5 a 2,5 horas por caso, con pausas cuando se quiera"
+  ],
+  [
+   "Precio",
+   "Acto I gratis; después, un único pago de 2,99 € por el caso 1 o de 4,99 € por el caso 2 o el 3; los tres, 9,99 €"
+  ],
+  [
+   "Dispositivos",
+   "Teléfono, tableta o portátil; una sola compra vale para las dos personas"
+  ],
+  [
+   "Edad",
+   "a partir de 16 años"
+  ],
+  [
+   "Idiomas",
+   "Español, inglés, francés y alemán"
+  ],
+  [
+   "Registro",
+   "Ninguno; tampoco hay publicidad ni suscripción"
+  ]
+ ],
+ "faq_h": "Preguntas sobre el juego en pareja",
+ "faq": [
+  {
+   "q": "¿Tenemos que comprar algo los dos?",
+   "a": "No. El acto I es gratis para todo el mundo. Para seguir jugando basta con desbloquear el caso una sola vez, también en el modo de grupo con dos dispositivos."
+  },
+  {
+   "q": "¿Podemos jugar si no estamos en el mismo lugar?",
+   "a": "Sí. Una persona crea la mesa en la investigación en grupo y la otra entra con el código. Además hace falta una llamada o una videollamada."
+  },
+  {
+   "q": "¿Es difícil?",
+   "a": "Pide atención, pero no conocimientos previos. Si no hay manera de avanzar, hay ayudas en tres niveles, desde un empujoncito hasta una indicación clara."
+  },
+  {
+   "q": "¿Jugamos uno contra otro?",
+   "a": "No, se investiga en equipo. En el modo de grupo, cada persona rellena primero su propia acusación y después se decide en común."
+  }
+ ],
+ "schluss_h": "La mesa está libre."
+}
+}

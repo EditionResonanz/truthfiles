@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truth Files</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0908">
+<link rel="preload" href="../../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest-it.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Truth Files">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../lp/fonts.css">
+<link rel="stylesheet" href="../../lp/site.css?v=27">
+<link rel="stylesheet" href="../../lp/home.css?v=25">
+<link rel="stylesheet" href="../../lp/auftritt.css?v=3">
+
+<link rel="stylesheet" href="../../lp/app.css?v=5">
+</head>
+<body class="home app" data-autoton>
+
+<header class="top">
+  <span class="brand"><span>Truth</span> <b>Files</b></span>
+  <nav class="langs" aria-label="Lingua"><button type="button" class="lwahl" aria-expanded="false" aria-label="Lingua: Italiano" onclick="var n=this.parentNode;function k(e){if(e.type==='keydown'?e.key==='Escape':!n.contains(e.target))s(false)}function s(a){n.classList.toggle('auf',a);document.documentElement.classList.toggle('spr-auf',a);b.setAttribute('aria-expanded',a);document[a?'addEventListener':'removeEventListener']('click',k);document[a?'addEventListener':'removeEventListener']('keydown',k)}var b=this;if(this.tfs)this.tfs(!n.classList.contains('auf'));else{this.tfs=s;s(true)}">IT</button><span class="ll"><a href="../../de/app/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/app/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="../../fr/app/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="../../it/app/" hreflang="it" lang="it" data-lang="it" aria-current="true" title="Italiano">IT</a><a href="../../es/app/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></span></nav>
+</header>
+
+<!-- 1 · Die Stadt im Regen: beim Wischen kommen die Sätze, wie auf der Website -->
+<div class="hwrap">
+<div class="hsticky">
+  <div class="hbg" aria-hidden="true" style="background-image:url(../../lp/stadt.webp)"></div>
+  <canvas class="scn" aria-hidden="true" data-img="../../lp/stadt.webp" data-depth="../../lp/stadt_tiefe.png" data-klang="../../lp/strasse/"></canvas>
+  <div class="walker" aria-hidden="true"></div>
+  <div class="hshade" aria-hidden="true"></div>
+  <div class="crow" aria-hidden="true"><svg viewBox="0 0 46 20"><path d="M0 8 Q10 0 20 9 L23 11 L26 9 Q36 0 46 8 Q36 5 27 13 L23 15 L19 13 Q10 5 0 8Z" fill="#0b0908"/></svg></div>
+  <div class="htitle">
+    <p class="kicker">Gioco investigativo tratto da casi veri</p>
+    <h1>Veri casi criminali.<br><em>Indaghi tu.</em></h1>
+    <a class="hint" href="#scene"><span>Scorri nella notte</span><i aria-hidden="true"></i></a>
+  </div>
+  <div class="caps" aria-hidden="true">
+    <p class="cap"><span>Ogni fascicolo comincia con una notte come questa.</span></p><p class="cap"><span>Da qualche parte, dietro queste finestre, qualcuno mente.</span></p><p class="cap"><span>E solo tu puoi dimostrarlo.</span></p>
+  </div>
+</div>
+</div>
+
+<!-- 2 · Der Tatort: Schreibmaschine, dann die Lampe -->
+<section id="scene" aria-label="La scena del delitto">
+  <div class="stage" id="stage">
+    <img class="dark" src="../../lp/hero.webp" alt="" aria-hidden="true">
+    <img class="lit" id="lit" src="../../lp/hero.webp" alt="Una stanza all’alba. Nella poltrona siede un morto, sul pavimento c’è una rivoltella, all’armadio è appeso l’abito da sposo.">
+    <div class="spots" id="spots"></div>
+    <div class="grain"></div>
+  </div>
+  <button class="snd" id="snd" type="button" aria-pressed="true" hidden><span class="ico" aria-hidden="true"></span><span class="lbl">Audio spento</span></button>
+  <div class="gate" id="gate">
+    <button class="gatebtn" id="gateBtn" type="button"><span class="seal" aria-hidden="true"></span><b>Apri il fascicolo</b><small>Da vivere con l’audio – alza il volume</small></button>
+    <button class="gatequiet" id="gateQuiet" type="button">guarda senza audio</button>
+  </div>
+  <div class="cold" id="cold">
+    <span class="based">Da una storia vera · Sassonia 1907</span>
+    <p class="tw" data-t="Il brigadiere se n’è andato."></p>
+    <p class="tw" data-t="La lampada è spenta, il caso è chiuso."></p>
+    <p class="tw" data-t="Qui nessuno cerca più la verità."></p>
+    <p class="big hide" id="big">Tranne te.</p>
+    <div class="task hide" id="task">
+      <p><span class="lamp" aria-hidden="true"></span><span id="taskTxt">Prendi la lampada. Illumina la stanza.</span></p>
+      <div class="count" id="cnt">0 tracce su 4</div>
+      <button class="lightbtn" id="lightOn">Accendi la luce</button>
+    </div>
+  </div>
+  <div class="verdict hide" id="verdict" role="dialog" aria-labelledby="vh">
+    <img src="../../lp/auguste.webp" alt="Auguste Wendler, madre del morto">
+    <div>
+      <h2 id="vh">Un caso che nessuno vuole più.</h2>
+      <q>La gendarmeria dice che mio figlio si è sparato. Io dico: è stato assassinato. Lei ha tempo fino al suo funerale.</q>
+      <small>Auguste Wendler, madre del morto <button class="momplay" id="momPlay" type="button" aria-label="Ascolta">▶ Ascolta</button></small>
+      <audio id="mom" src="../../lp/audio/it_mutter.mp3" preload="auto"></audio>
+      <div class="acts">
+        <a class="btn" id="vStart" href="../../spiel.html?lang=it&amp;quelle=app" data-weiter>Inizia l’indagine</a>
+        <a class="vwahl" id="vWahl" href="#akten">Scegli un altro fascicolo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="akten" class="appakten" aria-labelledby="akh" hidden>
+  <h2 id="akh">Un altro fascicolo</h2>
+  <p class="aklead">Anche qui il primo atto è gratis. Lo sposo di Silberberg lo ritrovi più tardi in archivio.</p>
+  <div class="akliste" id="akliste">
+    <a class="akte" href="../../fall2/?lang=it&quelle=app" data-fall="fall2"><span class="aktip">Il nostro consiglio per te</span><img class="akimg" src="../../lp/covers/cover_london.webp" alt="" loading="lazy"><span class="aktx"><span class="akmeta">Caso 2 · Londra · 1910</span><b>La cantante di Islington</b><span class="akp">Una cantante scompare dalla sua casa di Islington. Per cinque mesi nessuno chiede di lei. Poi il fascicolo arriva sulla tua scrivania.</span><span class="akfoot"><span class="aktag" data-owned="Sbloccato">Atto I gratis</span><span class="akgo" data-cont="Riprendi">Apri il fascicolo →</span></span></span></a>
+    <a class="akte" href="../../fall3/?lang=it&quelle=app" data-fall="fall3"><span class="aktip">Il nostro consiglio per te</span><img class="akimg" src="../../lp/covers/cover_chicago.webp" alt="" loading="lazy"><span class="aktx"><span class="akmeta">Caso 3 · Chicago · 1924</span><b>Il riscatto di Kenwood</b><span class="akp">Un quattordicenne scompare sulla via di casa. Poi arriva una richiesta di riscatto, e ogni ora conta.</span><span class="akfoot"><span class="aktag" data-owned="Sbloccato">Atto I gratis</span><span class="akgo" data-cont="Riprendi">Apri il fascicolo →</span></span></span></a>
+  </div>
+</section>
+
+<nav class="applinks appfoot"><a href="../../it/">Vai al sito</a> · <a href="https://truthfiles.app/it/note-legali/">Note legali</a> · <a href="https://truthfiles.app/it/privacy/">Privacy</a> · <a href="https://truthfiles.app/it/condizioni-di-vendita/">Condizioni di vendita</a> · <a href="https://truthfiles.app/it/recesso/">Recedi dal contratto qui</a></nav>
+
+<button class="wsnd" type="button" hidden data-base="../../lp/audio/" data-on="Audio attivo" data-off="Audio spento" data-ruf="Tocca per attivare l’audio"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">Audio attivo</span></button>
+<script type="application/json" id="i18n">{"clues": [{"t": "Il morto", "s": "Carl Wendler. Sembra essersi appisolato un momento."}, {"t": "Sul pavimento", "s": "Una rivoltella. La gendarmeria dice: suicidio."}, {"t": "All’armadio", "s": "L’abito da sposo. Stirato, pronto per oggi."}, {"t": "Sul cassettone", "s": "Un bouquet da sposa. Rose bianche, una rossa."}], "task": "Prendi la lampada. Illumina la stanza.", "task_touch": "Illumina la stanza con il dito.", "task2": "Continua. Qui c’è qualcosa che non torna.", "count": "{n} tracce su 4", "play": "Ascolta il prologo", "pause": "Pausa", "snd_on": "Audio attivo", "snd_off": "Audio spento", "auftritt": {"licht": "Accendi la lampada", "aufgabe": "Riaccendi la lampada.", "skip": "Salta", "again": "Ascolta di nuovo", "krause": {"wer": "Brigadiere Krause", "dauer": 11.15, "zeilen": [[1.15, "No."], [2.53, "Per me la faccenda è chiusa."], [4.9, "Ora spengo la lampada,"], [7.11, "chiudo a chiave…"], [8.43, "e vado a fare colazione."]]}, "mutter": {"wer": "Auguste Wendler, madre del morto", "dauer": 12.62, "zeilen": [[0, ""], [2.2, "La gendarmeria dice che mio figlio si è sparato."], [5.82, "Io dico:"], [7.13, "è stato assassinato."], [9.54, "Lei ha tempo fino al suo funerale."]]}, "ruf": {"wer": "Auguste Wendler, la madre del morto", "dunkel": "Una voce nel buio", "anfang": "Chiedi del morto al brigadiere.", "hoeren": "Ascolta la sua risposta", "licht": 1.85, "dauer": 11.44, "zeilen": [[0.6, "Per me no."], [1.85, ""], [2.91, "Era mio figlio."], [5.04, "La prego…"], [6.2, "mi aiuti."], [8.08, "Prenda lei questo caso!"]], "frage": "Aspetta la tua risposta.", "ja": "Accetto il caso", "mehr": "Prima voglio saperne di più"}}, "fenster": {"katze": "Gatto", "auf": "Tocca una finestra e scopri chi è ancora sveglio.", "auf_maus": "Fai clic su una finestra e scopri chi è ancora sveglio.", "s1": "Due voci. Poi, di colpo, silenzio.", "s2": "La luce si spegne. Ti hanno visto.", "s3": "Dietro questa tenda piange una madre.", "noch": "Anche laggiù c’è ancora una luce accesa.", "fenster": "Finestra", "hinein": "Entra", "zurueck": "Torna in strada"}, "nur": 0}</script>
+<script src="../../lp/wetter.js?v=4" defer></script>
+<script src="../../lp/zaehl.js" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));/* M30: Offline-Vorrat auch vom App-Einstieg aus */</script>
+<script src="../../lp/szene.js?v=9" defer></script>
+<script src="../../lp/katze.js?v=10" defer></script>
+<script src="../../lp/auftritt.js?v=6" defer></script>
+<script src="../../lp/site.js?v=6" defer></script>
+<script src="../../lp/frei.js?v=6" defer></script>
+<script src="../../lp/app.js?v=8" defer data-f2="La cantante di Islington" data-f3="Il riscatto di Kenwood" data-play="../../spiel.html?lang=it&amp;quelle=app" data-cont="Riprendi:" data-case="Lo sposo di Silberberg" data-akt="Atto" data-arch="Vai all’archivio" data-btn="Riprendi"></script>
+</body>
+</html>

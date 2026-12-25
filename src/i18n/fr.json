@@ -190,7 +190,7 @@
     },
     {
       "q": "Dans quelles langues Truth Files est-il disponible ?",
-      "a": "Truth Files existe intégralement en français, en allemand et en anglais : le site, le jeu, toutes les voix et les dossiers à imprimer."
+      "a": "Truth Files existe intégralement en français, en allemand, en anglais, en italien et en espagnol : le site, le jeu, toutes les voix et les dossiers à imprimer."
     }
   ],
   "gate_btn": "Ouvrir le dossier",
@@ -485,7 +485,7 @@
     "Écriture"
   ],
   "themen_h": "Façons de jouer",
-  "fakten": [["Lieu et date", "Saxe, mai 1907"], ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"], ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand et anglais, doublage intégral"], ["Appareils", "téléphone, tablette, ordinateur"]],
+  "fakten": [["Lieu et date", "Saxe, mai 1907"], ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"], ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand, anglais, italien et espagnol, doublage intégral"], ["Appareils", "téléphone, tablette, ordinateur"]],
   "fragen_h": "Questions sur cette enquête policière.",
   "fragen_knopf": "Jouer l’acte I gratuitement",
   "fragen": [

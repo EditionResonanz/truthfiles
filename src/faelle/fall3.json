@@ -241,5 +241,248 @@
       {"q": "Combien de personnes peuvent jouer ?", "a": "D’une à douze. En solo, tu mènes toi-même l’enquête ; à deux, un seul écran suffit pour décider ensemble qui ment. En groupe, vous répartissez le dossier sur 2 à 6 appareils, autour d’une même table ou chacun chez soi en visio. L’acte I est gratuit en groupe aussi ; à partir de l’acte II, il faut qu’une personne ait débloqué l’affaire.", "link": ["/g/?f=fall3&lang=fr", "Créer un groupe pour l’affaire 3"]},
       {"q": "Combien coûte le jeu ?", "a": "L’acte I est gratuit. La suite de l’affaire coûte 4,99 € en un seul paiement, les trois affaires ensemble 9,99 €. Il n’y a ni abonnement ni publicité."}
     ]
+  },
+ "it": {
+  "case_slug": "il-riscatto-di-kenwood",
+  "case_h": "Il riscatto di Kenwood",
+  "h1": "Il riscatto di Kenwood: gioco true crime da una storia vera, Chicago 1924",
+  "case_title": "Il riscatto di Kenwood – Gioco true crime, Chicago 1924 | Truth Files",
+  "case_description": "Chicago 1924: manca un quattordicenne, una lettera chiede 10.000 dollari. Gioco true crime da una storia vera, da soli o in gruppo, tutto recitato. Atto I gratis.",
+  "og_title": "Truth Files – Il riscatto di Kenwood",
+  "og_description": "Un ragazzo non è tornato a casa, e tutti aspettano il telefono. Una storia vera, Chicago 1924. Risolverai il caso prima che sia troppo tardi?",
+  "search": "Pagina di presentazione del terzo caso di Truth Files, un gioco investigativo tratto da veri casi storici. Chicago 1924: manca un ragazzo, una lettera chiede un riscatto. Con una lampada si esplora il tavolo con il telefono e la lettera; seguono i personaggi, i luoghi, lo svolgimento del gioco, un assaggio audio e le domande sul caso.",
+  "ort": "Chicago",
+  "scene_label": "In casa Kessler",
+  "hero_alt": "Una stanza buia a Chicago, 1924. Sul tavolo davanti alla finestra ci sono un vecchio telefono e una lampada accesa, accanto una lettera strappata e una scatola di legno aperta.",
+  "based": "Da una storia vera · Chicago 1924",
+  "lines": ["Chicago, maggio 1924.", "Kenwood, il miglior indirizzo della città.", "Da ieri, qui, manca un ragazzo."],
+  "big": "E tutti aspettano il telefono.",
+  "task": "Illumina il tavolo.",
+  "task_touch": "Illumina il tavolo con il dito.",
+  "task2": "Continua. Qualcuno ha studiato tutto nei dettagli.",
+  "clues": [{"t": "Il telefono", "s": "Qualcuno richiamerà. Fino ad allora non resta che aspettare."}, {"t": "La lettera", "s": "Scritta a macchina, cortese, non una parola di troppo. Chiede diecimila dollari."}, {"t": "La scatola", "s": "Conteneva sigari. Adesso è destinata ai soldi."}, {"t": "La lampada", "s": "Resta accesa tutta la notte, perché il ragazzo ritrovi la casa."}],
+  "verdict_h": "Per il suo ragazzo paga qualunque cifra.",
+  "verdict_q": "Fino all’ultimo centesimo. I soldi sono nella scatola di sigari, in banconote usate, proprio come hanno chiesto. Ho fatto aprire la banca alle sette. Voglio il mio ragazzo, nient’altro.",
+  "verdict_who": "Julius Kessler, padre del ragazzo",
+  "mother_audio": "lp/audio/f3_it_julius.mp3",
+  "accept": "Inizia l’indagine",
+  "true_kicker": "Un vero caso criminale · Chicago 1924",
+  "true_h": "Diecimila dollari.<br>E poco tempo.",
+  "true_p": "Tommy Kessler, 14 anni, dopo la scuola si avvia verso casa e non arriva mai. La mattina dopo c’è una richiesta di riscatto. Il padre va a prendere i soldi, davanti alla porta ci sono i reporter, e il procuratore ha già il suo sospettato in cella. Se è quello giusto, lo scoprirai tu. Dietro questo caso c’è un crimine che tenne tutta l’America con il fiato sospeso. I nomi sono cambiati, il nucleo è vero.",
+  "board_h": "Tutti parlano di mercoledì.<br><em>Nessuno racconta tutto.</em>",
+  "people": [{"id": "julius", "n": "Julius Kessler", "r": "industriale e padre, 50 anni", "b": "Produce cinturini per orologi. Adesso conta i minuti."}, {"id": "flora", "n": "Flora Kessler", "r": "madre, 45 anni", "b": "Ha risposto lei alla prima telefonata. Da allora non dorme."}, {"id": "keough", "n": "Dan Keough", "r": "tenente di polizia, 45 anni", "b": "Stanco, meticoloso, diffidente verso le risposte facili."}, {"id": "hollis", "n": "Martin Hollis", "r": "procuratore, 40 anni", "b": "Sabato vuole presentare un colpevole. Possibilmente quello che ha già."}, {"id": "ames", "n": "Vernon Ames", "r": "insegnante, 35 anni", "b": "Insegnava latino a Tommy. Ha appena perso tutto."}, {"id": "rex", "n": "Rex Whitlow", "r": "vicino e studente, 18 anni", "b": "Abita proprio lì accanto. Conosce la famiglia da anni."}],
+  "orte_h": "Una città che non dorme.",
+  "orte": [{"img": "schule_tor", "t": "La scuola", "p": "Un cancello di ferro, una scala, poca strada fino a casa. Da qualche parte, tra qui e la porta di casa, si perdono le tracce di Tommy.", "alt": "Il cancello di una scuola privata di Chicago intorno al 1924, davanti una vecchia automobile"}, {"img": "presse", "t": "La redazione", "p": "Macchine da scrivere fino a notte fonda. Il giornale sa certe cose prima della polizia, e le stampa pure.", "alt": "Una redazione degli anni Venti con macchine da scrivere e reporter"}, {"img": "revier", "t": "La stazione di polizia", "p": "Mappe alle pareti, carte su ogni tavolo. In cella siede un uomo che molti ritengono già colpevole.", "alt": "Una stazione di polizia di Chicago intorno al 1924 con scrivanie e pianta della città"}],
+  "how_h": "Da giovedì a sabato all’alba.",
+  "steps": [{"img": "ev_brief", "alt": "Una lettera spiegazzata accanto a un vecchio telefono", "no": "I", "h": "Raccogli le tracce", "p": "26 indizi: lettere, ricevute, appunti. Spesso è un dettaglio a decidere se una storia regge."}, {"img": "ev_notizen", "alt": "Foglietti di appunti e una lente d’ingrandimento sotto una lampada da scrivania", "no": "II", "h": "Interroga i sospettati", "p": "Dieci persone, 17 bugie. Chi comincia a confondersi con gli orari si prende la domanda successiva."}, {"img": "ev_zeitung", "alt": "Una pila di giornali legata con lo spago", "no": "III", "h": "Formula l’accusa", "p": "Sabato alle otto il tribunale vuole un nome. Poi leggi che cosa accadde davvero nel 1924."}],
+  "voice_h": "Il tenente Keough ne ha viste tante.",
+  "voice_p": "Il caso è recitato per intero, in italiano, tedesco, inglese, francese e spagnolo. Così suona quando chiedi al tenente che cos’ha in mano.",
+  "voice_tag": "Assaggio dall’atto I",
+  "audio": "lp/audio/f3_it_keough.mp3",
+  "audio_len": "0:10",
+  "file_tab": "Fascicolo 3",
+  "case_meta": "Chicago 1924 · da 1,5 a 2,5 ore · da 1 a 12 persone · dai 16 anni",
+  "case_p": "Un quartiere ricco, un ricattatore educato e un sospettato che è già in cella. Hai tempo fino a sabato alle otto.",
+  "play_free": "Gioca gratis l’atto I",
+  "case_fine": "Il resto costa 4,99 €, un unico pagamento. Nessun account, nessuna pubblicità, nessun abbonamento. Con l’audio è ancora più bello.",
+  "fakten": [["Luogo ed epoca", "Chicago, maggio 1924"], ["Durata", "da 1,5 a 2,5 ore, si può interrompere quando si vuole"], ["Persone", "in solitaria, in due o in gruppo con 2–6 dispositivi"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"], ["Dispositivi", "cellulare, tablet, computer"]],
+  "fragen_h": "Domande su questo gioco true crime.",
+  "fragen": [{"q": "«Il riscatto di Kenwood» si basa su una storia vera?", "a": "Sì. Alla base c’è un vero caso criminale di Chicago del 1924, poi risolto. I nomi e le vicende secondarie sono cambiati. Dopo aver formulato l’accusa, scopri che cosa accadde davvero."}, {"q": "Da quale età è adatto il caso?", "a": "Dai 16 anni. Si parla del rapimento di un ragazzo, non è una storia per bambini. La violenza non viene mostrata."}, {"q": "Posso cominciare da questo caso?", "a": "Sì. I casi non dipendono l’uno dall’altro, puoi cominciare da quello che vuoi. Chi ne risolve più di uno scopre in archivio anche una storia che li unisce."}, {"q": "In quanti si può giocare?", "a": "Da una persona a dodici. In solitaria conduci tu l’indagine, in due basta uno schermo davanti al quale discutere su chi mente. In gruppo dividete il fascicolo su 2–6 dispositivi, allo stesso tavolo o ciascuno da casa propria in videochiamata. L’atto I è gratis anche in gruppo, dall’atto II basta che una persona abbia sbloccato il caso.", "link": ["/g/?f=fall3&lang=it", "Crea un gruppo per il caso 3"]}, {"q": "Quanto costa il gioco?", "a": "L’atto I è gratis. Il resto del caso costa 4,99 €, un unico pagamento; tutti e tre i casi insieme 9,99 €. Non ci sono abbonamenti né pubblicità."}]
+ },
+ "es": {
+ "case_slug": "el-rescate-de-kenwood",
+ "case_h": "El rescate de Kenwood",
+ "h1": "El rescate de Kenwood: juego de true crime basado en un caso real, Chicago, 1924",
+ "case_title": "El rescate de Kenwood – Juego de true crime, caso real | Truth Files",
+ "case_description": "Chicago, 1924: falta un muchacho de catorce años y una carta exige 10 000 dólares. Juego de true crime basado en un caso real, en solitario o en grupo. Acto I gratis.",
+ "og_title": "Truth Files – El rescate de Kenwood",
+ "og_description": "Un muchacho no ha vuelto a casa y todos esperan junto al teléfono. Un caso real, Chicago, 1924. ¿Lo resolverás antes de que sea tarde?",
+ "search": "Página de presentación del tercer caso de Truth Files, un juego de detectives basado en casos históricos reales. Chicago, 1924: falta un muchacho y una carta pide un rescate. Con una lámpara se recorre la mesa del teléfono y la carta; después vienen los personajes, los lugares, cómo se juega, una muestra de voz y preguntas sobre el caso.",
+ "ort": "Chicago",
+ "scene_label": "En casa de los Kessler",
+ "hero_alt": "Una habitación a oscuras en el Chicago de 1924. Sobre la mesa, frente a la ventana, hay un teléfono antiguo y una lámpara encendida; al lado, una carta abierta y una caja de madera sin tapa.",
+ "based": "Basado en un caso real · Chicago, 1924",
+ "lines": [
+  "Chicago, mayo de 1924.",
+  "Kenwood, la mejor dirección de la ciudad.",
+  "Desde ayer falta aquí un muchacho."
+ ],
+ "big": "Y todos esperan junto al teléfono.",
+ "task": "Ilumina la mesa.",
+ "task_touch": "Ilumina la mesa con el dedo.",
+ "task2": "Sigue. Alguien lo ha planeado todo al detalle.",
+ "clues": [
+  {
+   "t": "El teléfono",
+   "s": "Alguien va a volver a llamar. Hasta entonces solo queda esperar."
+  },
+  {
+   "t": "La carta",
+   "s": "Escrita a máquina, cortés, sin una palabra de más. Exige diez mil dólares."
+  },
+  {
+   "t": "La caja",
+   "s": "Antes guardaba cigarros. Ahora es para el dinero."
+  },
+  {
+   "t": "La lámpara",
+   "s": "Arde toda la noche, para que el muchacho encuentre la casa."
   }
+ ],
+ "verdict_h": "Por su hijo lo pagaría todo.",
+ "verdict_q": "Hasta el último centavo. El dinero está en la caja de cigarros, en billetes viejos, tal como piden. Hice abrir el banco a las siete. Quiero a mi hijo, nada más.",
+ "verdict_who": "Julius Kessler, padre del muchacho",
+ "mother_audio": "lp/audio/f3_es_julius.mp3",
+ "accept": "Empezar la investigación",
+ "true_kicker": "Crimen real · Chicago, 1924",
+ "true_h": "Diez mil dólares.<br>Y casi sin tiempo.",
+ "true_p": "Tommy Kessler, de 14 años, sale de la escuela camino de casa y no llega. A la mañana siguiente hay una carta que pide un rescate. El padre reúne el dinero, los reporteros esperan ante la puerta y el fiscal ya tiene a su sospechoso en una celda. Si es el culpable, lo averiguas tú. Detrás de este caso hay un crimen que conmocionó a todo Estados Unidos. Los nombres han cambiado; lo esencial es real.",
+ "board_h": "Todos hablan del miércoles.<br><em>Nadie lo cuenta todo.</em>",
+ "people": [
+  {
+   "id": "julius",
+   "n": "Julius Kessler",
+   "r": "fabricante y padre, 50 años",
+   "b": "Fabrica correas de reloj. Ahora cuenta los minutos."
+  },
+  {
+   "id": "flora",
+   "n": "Flora Kessler",
+   "r": "madre, 45 años",
+   "b": "Atendió la primera llamada. Desde entonces no duerme."
+  },
+  {
+   "id": "keough",
+   "n": "Dan Keough",
+   "r": "teniente de la policía, 45 años",
+   "b": "Cansado, minucioso, desconfía de las respuestas fáciles."
+  },
+  {
+   "id": "hollis",
+   "n": "Martin Hollis",
+   "r": "fiscal, 40 años",
+   "b": "El sábado quiere presentar un culpable. A ser posible, el que ya tiene."
+  },
+  {
+   "id": "ames",
+   "n": "Vernon Ames",
+   "r": "maestro, 35 años",
+   "b": "Daba clases de latín a Tommy. Acaba de perderlo todo."
+  },
+  {
+   "id": "rex",
+   "n": "Rex Whitlow",
+   "r": "vecino y estudiante, 18 años",
+   "b": "Vive en la casa de al lado. Conoce a la familia desde hace años."
+  }
+ ],
+ "orte_h": "Una ciudad que no duerme.",
+ "orte": [
+  {
+   "img": "schule_tor",
+   "t": "La escuela",
+   "p": "Una verja de hierro, una escalinata, un camino corto a casa. En algún punto entre este lugar y la puerta de su casa se pierde el rastro de Tommy.",
+   "alt": "La verja de una escuela privada de Chicago hacia 1924, con un automóvil antiguo delante"
+  },
+  {
+   "img": "presse",
+   "t": "La redacción",
+   "p": "Máquinas de escribir hasta altas horas de la noche. El periódico sabe algunas cosas antes que la policía, y además las publica.",
+   "alt": "La redacción de un periódico de los años veinte, con máquinas de escribir y reporteros"
+  },
+  {
+   "img": "revier",
+   "t": "La comisaría",
+   "p": "Mapas en la pared, papeles en cada mesa. En la celda hay un hombre al que muchos ya consideran culpable.",
+   "alt": "Una comisaría de Chicago hacia 1924, con escritorios y un plano de la ciudad"
+  }
+ ],
+ "how_h": "Del jueves al sábado por la mañana.",
+ "steps": [
+  {
+   "img": "ev_brief",
+   "alt": "Una carta arrugada junto a un teléfono antiguo",
+   "no": "I",
+   "h": "Reunir indicios",
+   "p": "26 indicios: cartas, recibos, notas. A menudo, un detalle decide si una historia se sostiene."
+  },
+  {
+   "img": "ev_notizen",
+   "alt": "Hojas de notas y una lupa bajo una lámpara de escritorio",
+   "no": "II",
+   "h": "Interrogar a los sospechosos",
+   "p": "Diez personas, 17 mentiras. Quien se enreda con las horas recibe la siguiente pregunta."
+  },
+  {
+   "img": "ev_zeitung",
+   "alt": "Un fajo de periódicos atado",
+   "no": "III",
+   "h": "Presentar la acusación",
+   "p": "El sábado a las ocho, el tribunal necesita un nombre. Después lees qué ocurrió de verdad en 1924."
+  }
+ ],
+ "voice_h": "El teniente Keough ha visto de todo.",
+ "voice_p": "El caso tiene todas las voces, en español, inglés, francés, italiano y alemán. Así suena cuando le preguntas al teniente qué tiene entre manos.",
+ "voice_tag": "Muestra del acto I",
+ "audio": "lp/audio/f3_es_keough.mp3",
+ "audio_len": "0:11",
+ "file_tab": "Expediente 3",
+ "case_meta": "Chicago, 1924 · De 1,5 a 2,5 horas · De 1 a 12 personas · A partir de 16 años",
+ "case_p": "Un barrio rico, un chantajista educado y un sospechoso que ya está en una celda. Tienes hasta el sábado a las ocho.",
+ "play_free": "Jugar gratis el acto I",
+ "case_fine": "El resto cuesta 4,99 €, en un único pago. Sin cuenta, sin publicidad, sin suscripción. Con sonido se disfruta más.",
+ "fakten": [
+  [
+   "Lugar y época",
+   "Chicago, mayo de 1924"
+  ],
+  [
+   "Duración",
+   "De 1,5 a 2,5 horas, con pausas cuando quieras"
+  ],
+  [
+   "Personas",
+   "en solitario, en pareja o en grupo con 2 a 6 dispositivos"
+  ],
+  [
+   "Edad",
+   "a partir de 16 años"
+  ],
+  [
+   "Idiomas",
+   "español, inglés, francés, italiano y alemán, con todas las voces"
+  ],
+  [
+   "Dispositivos",
+   "teléfono, tableta, portátil"
+  ]
+ ],
+ "fragen_h": "Preguntas sobre este juego de true crime.",
+ "fragen": [
+  {
+   "q": "¿“El rescate de Kenwood” se basa en un caso real?",
+   "a": "Sí. Se inspira en un crimen resuelto de Chicago, del año 1924. Hemos cambiado los nombres y las tramas secundarias. Cuando hayas presentado tu acusación, sabrás qué ocurrió de verdad."
+  },
+  {
+   "q": "¿A partir de qué edad es adecuado?",
+   "a": "A partir de 16 años. Trata del secuestro de un muchacho, no es un tema para niños. No se muestra violencia."
+  },
+  {
+   "q": "¿Puedo empezar por este caso?",
+   "a": "Sí. Los casos no dependen unos de otros, puedes empezar por el que quieras. Quien resuelve varios descubre además en el archivo una historia que los une."
+  },
+  {
+   "q": "¿Cuántas personas pueden jugar?",
+   "a": "De una a doce. En solitario diriges tú la investigación; en pareja basta una pantalla para debatir quién miente. En grupo, el expediente se reparte entre 2 y 6 dispositivos, en la misma mesa o cada cual desde su casa por videollamada. El acto I tampoco cuesta nada en grupo; a partir del acto II, una persona tiene que haber desbloqueado el caso.",
+   "link": [
+    "/g/?f=fall3&lang=es",
+    "Crear un grupo para el caso 3"
+   ]
+  },
+  {
+   "q": "¿Cuánto cuesta el juego?",
+   "a": "El acto I es gratis. El resto del caso cuesta 4,99 €, en un único pago; los tres casos juntos, 9,99 €. No hay suscripción ni publicidad."
+  }
+ ]
+}
 }

@@ -73,7 +73,7 @@ K = {
   name='Il tuo nome', frei='(facoltativo)', email='Il tuo indirizzo e-mail', emailX='Risponderemo a questo indirizzo.',
   text='Il tuo messaggio', textX='Per un acquisto ci aiutano la data o il numero d’ordine, per un errore il caso, il dispositivo e il browser.',
   honig='Lascia vuoto questo campo', senden='Invia messaggio', fertig='Grazie, il tuo messaggio è arrivato',
-  widerruf='Il modo più rapido per recedere da un acquisto è la pagina <a href="../recesso/">Recedi dal contratto qui</a>.',
+  widerruf='Il modo più rapido per recedere da un acquisto è la pagina <a href="../recesso/">Recedere dal contratto qui</a>.',
   ohne='Preferisci l’e-mail? Scrivi a <a href="mailto:post@truthfiles.app">post@truthfiles.app</a>.',
   daten='Come trattiamo i tuoi dati è spiegato nell’<a href="../privacy/">informativa sulla privacy</a>.',
   js=dict(fehlt=dict(email='Controlla l’indirizzo e-mail.', text='Scrivici qualche parola in più (almeno 10 caratteri).'),
@@ -116,19 +116,22 @@ IMPRESSUM = {
 }
 
 DATENSCHUTZ = {
+'it': '<h2>Modulo di contatto</h2>\n<p>Se ci scrive tramite il nostro <a href="../contatti/">modulo di contatto</a>, trattiamo l\'argomento della sua richiesta, il messaggio, il suo indirizzo e-mail, il suo nome (se indicato) e la lingua della pagina. I dati passano dal nostro servizio di pagamento presso Cloudflare, Inc. (Stati Uniti, certificata secondo il Data Privacy Framework) al nostro spazio web presso IONOS SE (Germania), che li invia per e-mail alla nostra casella post@truthfiles.app presso IONOS. Né il servizio di pagamento né lo spazio web salvano il messaggio. Per impedire un uso abusivo del modulo, lo spazio web conserva per un massimo di 24 ore valori di controllo dai quali non è possibile risalire al suo indirizzo e-mail e, al posto dell\'indirizzo IP, un breve valore che cambia ogni giorno. Usiamo questi dati solo per rispondere alla sua richiesta. La base giuridica è, a seconda della richiesta, l\'esecuzione del contratto o di misure precontrattuali (art. 6, par. 1, lett. b del GDPR) oppure il nostro legittimo interesse a rispondere alle richieste (art. 6, par. 1, lett. f del GDPR). Cancelliamo le e-mail appena la richiesta è conclusa, salvo che obblighi di conservazione previsti dalla legge impongano altro.</p>',
 'de': '''<h2>Kontaktformular</h2>
 <p>Wenn du uns über unser <a href="../kontakt/">Kontaktformular</a> schreibst, verarbeiten wir dein Anliegen, deine Nachricht, deine E-Mail-Adresse, deinen Namen (falls angegeben) und die Sprache der Seite. Die Angaben gehen über unsere Kasse bei Cloudflare, Inc. (USA, zertifiziert nach dem EU-US Data Privacy Framework) an unseren Webspace bei der IONOS SE (Deutschland), der sie als E-Mail an unser Postfach post@truthfiles.app bei IONOS schickt. Kasse und Webspace speichern die Nachricht nicht. Damit niemand das Formular massenhaft missbraucht, merkt sich der Webspace höchstens 24 Stunden lang Prüfwerte, aus denen sich deine E-Mail-Adresse nicht zurückrechnen lässt, und statt deiner IP-Adresse einen täglich wechselnden Kurzwert. Wir nutzen die Angaben nur, um deine Anfrage zu beantworten. Rechtsgrundlage ist, je nach Anliegen, die Durchführung des Vertrags oder vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO) oder unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Die E-Mails löschen wir, sobald die Anfrage erledigt ist, außer gesetzliche Aufbewahrungsfristen verlangen etwas anderes.</p>''',
 'en': '''<h2>Contact form</h2>
 <p>If you write to us using our <a href="../contact/">contact form</a>, we process your topic, your message, your email address, your name (if given) and the language of the page. The details pass through our checkout service at Cloudflare, Inc. (USA, certified under the EU-US Data Privacy Framework) to our web space at IONOS SE (Germany), which sends them as an email to our inbox post@truthfiles.app at IONOS. Neither the checkout service nor the web space stores the message. To stop the form being misused on a large scale, the web space keeps for at most 24 hours check values from which your email address cannot be recovered, and, instead of your IP address, a short value that changes daily. We use the details only to answer your enquiry. Depending on your enquiry, the legal basis is the performance of a contract or of pre-contractual steps (Art. 6(1)(b) GDPR) or our legitimate interest in answering enquiries (Art. 6(1)(f) GDPR). We delete the emails once the enquiry has been dealt with, unless statutory retention periods require otherwise.</p>''',
 'fr': _fr('''<h2>Formulaire de contact</h2>
 <p>Si vous nous écrivez au moyen de notre <a href="../contact/">formulaire de contact</a>, nous traitons l'objet de votre demande, votre message, votre adresse e-mail, votre nom (s'il est indiqué) et la langue de la page. Ces données transitent par notre service de paiement chez Cloudflare, Inc. (États-Unis, certifiée au titre du cadre de protection des données UE-États-Unis) vers notre espace web chez IONOS SE (Allemagne), qui les envoie par e-mail à notre boîte post@truthfiles.app chez IONOS. Ni le service de paiement ni l'espace web n'enregistrent le message. Pour éviter un usage abusif du formulaire, l'espace web conserve au maximum 24 heures des valeurs de contrôle ne permettant pas de retrouver votre adresse e-mail, ainsi qu'une valeur abrégée qui change chaque jour à la place de votre adresse IP. Nous utilisons ces données uniquement pour répondre à votre demande. Selon la demande, la base juridique est l'exécution d'un contrat ou de mesures précontractuelles (art. 6, paragraphe 1, point b) du RGPD) ou notre intérêt légitime à répondre aux demandes (art. 6, paragraphe 1, point f) du RGPD). Nous supprimons les e-mails une fois la demande traitée, sauf si des délais légaux de conservation imposent autre chose.</p>'''),
+'es': '''<h2>Formulario de contacto</h2>
+<p>Si nos escribe a través de nuestro <a href="../contacto/">formulario de contacto</a>, tratamos el motivo de su consulta, su mensaje, su dirección de correo electrónico, su nombre (si lo indica) y el idioma de la página. Los datos pasan por nuestro servicio de compra en Cloudflare, Inc. (Estados Unidos, certificada conforme al Data Privacy Framework) a nuestro espacio web en IONOS SE (Alemania), que los envía por correo electrónico a nuestro buzón post@truthfiles.app en IONOS. Ni el servicio de compra ni el espacio web guardan el mensaje. Para que nadie abuse del formulario con envíos masivos, el espacio web conserva durante 24 horas como máximo valores de comprobación a partir de los cuales no se puede recuperar su dirección de correo y, en lugar de su dirección IP, un valor corto que cambia cada día. Solo usamos los datos para responder a su consulta. La base jurídica es, según el motivo, la ejecución de un contrato o la aplicación de medidas precontractuales (art. 6, apartado 1, letra b del RGPD) o nuestro interés legítimo en responder a las consultas (art. 6, apartado 1, letra f del RGPD). Borramos los correos en cuanto la consulta queda resuelta, salvo que los plazos legales de conservación exijan otra cosa.</p>''',
 }
 
 def body(l):
     w = K[l]; e = html.escape
     opt = ''.join(f'<option value="{k}">{e(t)}</option>' for k, t in zip(ARTEN, w['arten']))
     js = json.dumps(w['js'], ensure_ascii=False).replace('<', '\\u003c')
-    hinweis = f"{w['widerruf']} " if l in ('de', 'en', 'fr') else ''   # Widerrufsseite gibt es bisher nur DE/EN/FR
+    hinweis = f"{w['widerruf']} " if l in ('de', 'en', 'fr', 'it', 'es') else ''
     return f'''{STIL}
 <p class="kicker">Truth Files</p>
 <h1>{w['titel']}</h1>
@@ -152,8 +155,8 @@ def body(l):
 KONTAKT = {l: (w['slug'], w['titel'], w['zurueck'], body(l)) for l, w in K.items()}
 
 # Wo der Text hineinkommt: hinter den ersten Absatz nach der Kontakt-Überschrift des Impressums, vor die Rechte-Überschrift im Datenschutz.
-IMP_H2 = {'de': '<h2>Kontakt</h2>', 'en': '<h2>Contact</h2>', 'fr': '<h2>Contact</h2>', 'it': '<h2>Contatti</h2>', 'es': '<h2>Contacto</h2>'}
-RECHTE_H2 = {'de': '<h2>Deine Rechte</h2>', 'en': '<h2>Your rights</h2>', 'fr': '<h2>Vos droits</h2>', 'it': '<h2>I tuoi diritti</h2>', 'es': '<h2>Tus derechos</h2>'}
+IMP_H2 = {'de': '<h2>Kontakt</h2>', 'en': '<h2>Contact</h2>', 'fr': '<h2>Contact</h2>', 'it': '<h2>Contatto</h2>', 'es': '<h2>Contacto</h2>'}
+RECHTE_H2 = {'de': '<h2>Deine Rechte</h2>', 'en': '<h2>Your rights</h2>', 'fr': '<h2>Vos droits</h2>', 'it': '<h2>I suoi diritti</h2>', 'es': '<h2>Sus derechos</h2>'}
 
 def einbauen(IMP, PRIV):
     """Setzt den Hinweis aufs Formular ins Impressum und den Abschnitt in den Datenschutz, je Sprache, wo es Text dafür gibt.

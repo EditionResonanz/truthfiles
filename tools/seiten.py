@@ -149,9 +149,12 @@ IMP = {
 }
 
 # Weitere Sprachen stehen in eigenen Dateien; VENTE sind die Kaufbedingungen (nur wo vorhanden)
-import seiten_fr
+import seiten_fr, seiten_es
 VENTE = {}
-for alt, neu in ((POST, seiten_fr.POST), (PRIV, seiten_fr.PRIV), (IMP, seiten_fr.IMP), (VENTE, seiten_fr.VENTE)): alt.update(neu)
+import seiten_it   # Italienisch
+for alt, neu in ((POST, seiten_it.POST), (PRIV, seiten_it.PRIV), (IMP, seiten_it.IMP), (VENTE, seiten_it.VENTE)): alt.update(neu)
+for q in (seiten_fr, seiten_es):
+    for alt, neu in ((POST, q.POST), (PRIV, q.PRIV), (IMP, q.IMP), (VENTE, q.VENTE)): alt.update(neu)
 import kontakt_seiten; kontakt_seiten.einbauen(IMP, PRIV)   # Kontaktformular: Zeile im Impressum, Abschnitt im Datenschutz
 
 def build(root, langs):

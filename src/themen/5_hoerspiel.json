@@ -80,4 +80,104 @@
   {"q": "Puis-je poser mes propres questions ?", "a": "Oui. En plus des questions proposées, dont les réponses sont enregistrées, tu peux écrire les tiennes : deux par personne sont gratuites, et presque sans limite dans l’affaire complète. Les réponses arrivent par écrit. Avec l’option « Voix en direct », les personnages les prononcent aussi."},
   {"q": "L’écoute est-elle payante ?", "a": "Le premier acte de chaque affaire est gratuit, avec toutes les voix et sans inscription. La suite se débloque par un paiement unique."}],
  "schluss_h": "Le témoin suivant attend."
-}}
+},
+ "it": {
+  "slug": "giallo-audio-interattivo",
+  "fuss": "Giallo audio interattivo",
+  "title": "Giallo audio interattivo: le domande le fai tu | Truth Files",
+  "description": "Un giallo da ascoltare in cui indaghi tu: interroga i testimoni, confronta le voci, smaschera le bugie. Assaggi audio qui, il primo atto è gratis.",
+  "h1": "Un giallo audio interattivo",
+  "lead": "In un audiodramma intuisci chi mente e non puoi farci niente. Qui premi il pulsante e fai la domanda. Truth Files racconta veri casi criminali con voci, musica e rumori, e l’indagine la conduci tu.",
+  "btn": "Ascolta gratis il primo atto",
+  "stimmen_h": "Cinque voci, e non tutte dicono tutto",
+  "stimmen_p": "Tocca un volto e ascolta. Le frasi vengono dal primo atto, che è gratis.",
+  "play": "Ascolta",
+  "pause": "Pausa",
+  "unter_h": "Che cosa cambia rispetto a un audiodramma",
+  "unter": [{"h": "L’ordine lo decidi tu", "p": "Chi interroghi per primo, la madre o il medico? Scegli con chi parlare e quale prova mettere sul tavolo. Dopo, qualcuno suona diverso."}, {"h": "Devi prendere posizione", "p": "Alla fine non c’è una soluzione che arriva da sola. Tu indichi il colpevole, il movente e le prove. Solo allora senti che cosa accadde."}, {"h": "Puoi tornare indietro", "p": "Ogni frase recitata si può anche leggere. In treno senza cuffie funziona lo stesso, e a chi sente poco non manca nulla."}],
+  "ki_h": "Da dove vengono le voci",
+  "ki_p": "Tutte le voci sono generate con l’intelligenza artificiale, in italiano, tedesco, inglese, francese e spagnolo. Ogni personaggio ne ha una sua, che conserva per tutto il caso. I testi e i casi si basano sulla storia criminale.",
+  "fakten_h": "L’essenziale per chi ascolta",
+  "fakten": [["Durata", "da 1,5 a 2,5 ore per caso, pausa quando vuoi"], ["Prezzo", "atto I gratis, poi un unico pagamento a partire da 2,99 € per caso, nessun abbonamento"], ["Si ascolta su", "cellulare, tablet o computer, direttamente nel browser"], ["In solitaria o insieme", "anche in due o in gruppo"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo"]],
+  "faq_h": "Domande sul giallo interattivo",
+  "faq": [{"q": "È un audiodramma o un gioco?", "a": "Un gioco che si vive come un audiodramma. I personaggi parlano, ci sono musica e rumori, ma la storia va avanti solo quando fai qualcosa."}, {"q": "Posso ascoltarlo facendo altro, per esempio guidando?", "a": "No, devi scegliere e toccare lo schermo. Per ascoltare facendo altro è più adatto un audiodramma classico."}, {"q": "Posso fare domande mie?", "a": "Sì. Oltre alle domande proposte, con risposta registrata, puoi scriverne di tue: due per persona sono gratis, nel caso completo quasi senza limiti. Le risposte arrivano come testo. Con il supplemento «Voce dal vivo» i personaggi pronunciano anche quelle."}, {"q": "Ascoltare costa qualcosa?", "a": "Il primo atto di ogni caso è gratis, con tutte le voci e senza registrazione. Il resto di un caso si sblocca con un unico pagamento."}],
+  "schluss_h": "Il prossimo testimone aspetta."
+ },
+ "es": {
+ "slug": "ficcion-sonora-interactiva-de-misterio",
+ "fuss": "Ficción sonora interactiva",
+ "title": "Ficción sonora interactiva: interrogas tú | Truth Files",
+ "description": "Una historia de crímenes para escuchar en la que investigas tú: interroga a los testigos, compara las voces y descubre las mentiras. Primer acto gratis.",
+ "h1": "Ficción sonora interactiva de misterio",
+ "lead": "En un pódcast o un audiolibro sospechas quién miente y no puedes hacer nada. Aquí tocas el botón y preguntas. Truth Files cuenta crímenes reales con voces, música y sonidos, y la investigación la diriges tú.",
+ "btn": "Escuchar gratis el primer acto",
+ "stimmen_h": "Cinco voces, y no todas lo cuentan todo",
+ "stimmen_p": "Toca una cara y escucha. Las frases son del primer acto, que es gratis.",
+ "play": "Escuchar",
+ "pause": "Parar",
+ "unter_h": "En qué se diferencia de un audiolibro",
+ "unter": [
+  {
+   "h": "El orden lo decides tú",
+   "p": "¿A quién interrogas primero, a la madre o al médico? Tú eliges con quién hablas y qué prueba enseñas. Después, hay quien suena distinto."
+  },
+  {
+   "h": "Tienes que decidirte",
+   "p": "Al final no llega la solución por sí sola. Dices quién fue, por qué y con qué pruebas. Solo entonces oyes qué ocurrió en realidad."
+  },
+  {
+   "h": "Puedes volver atrás",
+   "p": "Cada frase que se oye también se puede leer. En el tren, sin auriculares, funciona igual, y quien no oye bien no se pierde nada."
+  }
+ ],
+ "ki_h": "De dónde salen las voces",
+ "ki_p": "Todas las voces están generadas con inteligencia artificial, en español, inglés, francés, italiano y alemán. Cada personaje tiene la suya y la conserva durante todo el caso. Los textos y los casos se basan en la historia criminal.",
+ "fakten_h": "Lo más importante para escuchar",
+ "fakten": [
+  [
+   "Duración",
+   "De 1,5 a 2,5 horas por caso, con pausas cuando quieras"
+  ],
+  [
+   "Precio",
+   "Acto I gratis; después, un único pago desde 2,99 € por caso, sin suscripción"
+  ],
+  [
+   "Dónde se escucha",
+   "En el teléfono, la tableta o el portátil, directamente en el navegador"
+  ],
+  [
+   "En solitario o en compañía",
+   "también en pareja o en grupo"
+  ],
+  [
+   "Edad",
+   "a partir de 16 años"
+  ],
+  [
+   "Idiomas",
+   "Español, inglés, francés y alemán"
+  ]
+ ],
+ "faq_h": "Preguntas sobre la ficción interactiva",
+ "faq": [
+  {
+   "q": "¿Es una ficción sonora o un juego?",
+   "a": "Un juego que se vive como una ficción sonora. Los personajes hablan, hay música y sonidos, pero la historia solo avanza cuando haces algo."
+  },
+  {
+   "q": "¿Puedo escucharlo mientras hago otra cosa, por ejemplo al conducir?",
+   "a": "No, hay que elegir y tocar la pantalla. Para escuchar mientras haces otra cosa va mejor un audiolibro clásico."
+  },
+  {
+   "q": "¿Puedo hacer mis propias preguntas?",
+   "a": "Sí. Además de las preguntas propuestas, ya grabadas, puedes escribir las tuyas: dos por persona son gratis; en el caso completo son casi ilimitadas. Las respuestas llegan por escrito. Con el extra “Voz en directo”, los personajes también las dicen en voz alta."
+  },
+  {
+   "q": "¿Cuesta algo escuchar?",
+   "a": "El primer acto de cada caso es gratis, con todas las voces y sin registro. El resto de un caso se desbloquea con un único pago."
+  }
+ ],
+ "schluss_h": "El siguiente testigo espera."
+}
+}

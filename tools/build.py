@@ -48,13 +48,14 @@ ROTS = [-4, 3, -2, 2.5, -3, 4]
 # Kommende Fälle: (Bild, Nummer, Ort, Land). Je Sprache stehen Fälle aus den eigenen Ländern vorn (Bernd, 16.12.).
 SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924', 'us'),
             ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bologna', 5, 'Bologna · 1902', 'it')]
-HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar']}
+HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar'], 'it': ['it', 'sm', 'ch']}
 GROUP_URL = '/g/'
 GRUPPE = (1, 2, 3)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
-HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}, 'fr': {'fr': 'Affaire française'}}
-ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bologna · 1902': 'Bologne · 1902'}}   # Ortsnamen, die in einer Sprache anders heißen
+HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}, 'fr': {'fr': 'Affaire française'}, 'it': {'it': 'Un caso italiano'}, 'es': {}}
+ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bologna · 1902': 'Bologne · 1902'},
+       'it': {'London · 1910': 'Londra · 1910', 'Paris · 1919': 'Parigi · 1919'}, 'es': {'Bologna · 1902': 'Bolonia · 1902', 'London · 1910': 'Londres · 1910', 'Paris · 1919': 'París · 1919'}}   # Ortsnamen, die in einer Sprache anders heißen
 def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, ORT.get(l, {}).get(o, o)) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
@@ -141,7 +142,10 @@ def jsonld_case(l, n):
 def langs_nav(cur, cls, href):
     if len(LANGS) < 2: return ''
     items = ''.join(f'<a href="{href(l)}" hreflang="{l}" lang="{l}" data-lang="{l}"{" aria-current=\"true\"" if l == cur else ""} title="{e(T[l]["name"])}">{T[l]["short"]}</a>' for l in LANGS)
-    return f'<nav class="{cls}" aria-label="{e(T[cur]["lang_label"])}">{items}</nav>'
+    if 'foot' in cls: return f'<nav class="{cls}" aria-label="{e(T[cur]["lang_label"])}">{items}</nav>'
+    # Oben am Handy ist für fünf Sprachen kein Platz: Dort steht nur die eigene, ein Tippen klappt die Liste mit den ganzen Namen auf (lp/site.css, .lwahl)
+    zu = "var n=this.parentNode;function k(e){if(e.type==='keydown'?e.key==='Escape':!n.contains(e.target))s(false)}function s(a){n.classList.toggle('auf',a);document.documentElement.classList.toggle('spr-auf',a);b.setAttribute('aria-expanded',a);document[a?'addEventListener':'removeEventListener']('click',k);document[a?'addEventListener':'removeEventListener']('keydown',k)}var b=this;if(this.tfs)this.tfs(!n.classList.contains('auf'));else{this.tfs=s;s(true)}"
+    return f'<nav class="{cls}" aria-label="{e(T[cur]["lang_label"])}"><button type="button" class="lwahl" aria-expanded="false" aria-label="{e(T[cur]["lang_label"])}: {e(T[cur]["name"])}" onclick="{zu}">{T[cur]["short"]}</button><span class="ll">{items}</span></nav>'
 
 def alt_json(l, rel):
     d = {x: {'url': rel(x), 'hint': T[x]['lang_hint'], 'go': T[x]['lang_go'], 'stay': T[x]['lang_stay']} for x in LANGS if x != l}
@@ -386,7 +390,7 @@ nf = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truth Files – 404</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0908;color:#eee4d2;font:18px Georgia,serif;text-align:center}}h1{{font-size:44px;margin:0 0 6px}}p{{color:#a99b86}}a{{color:#c9a25c;margin:0 10px}}</style></head>
-<body><div><h1>404</h1><p>Diese Akte gibt es nicht. · This file does not exist. · Ce dossier n’existe pas.</p><p>{''.join(f'<a href="/{l}/">{e(T[l]["name"])}</a>' for l in LANGS)}</p></div></body></html>
+<body><div><h1>404</h1><p>Diese Akte gibt es nicht. · This file does not exist. · Ce dossier n’existe pas. · Questo fascicolo non esiste. · Este expediente no existe.</p><p>{''.join(f'<a href="/{l}/">{e(T[l]["name"])}</a>' for l in LANGS)}</p></div></body></html>
 '''
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 

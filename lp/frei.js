@@ -1,7 +1,7 @@
 /* Zeigt auf Übersicht und Fallseite „Freigeschaltet“, wo ein Fall auf diesem Gerät gekauft ist (tf_kauf von lp/kauf.js).
    Der Knopf „Ganzen Fall freischalten“ auf den Fallkarten öffnet das Kaufblatt (lp/kauf.js). */
 (function(){
-  var seite = (document.documentElement.lang || 'de').slice(0, 2), lang = /^(en|fr)$/.test(seite) ? seite : 'de';
+  var seite = (document.documentElement.lang || 'de').slice(0, 2), lang = /^(en|fr|it|es)$/.test(seite) ? seite : 'de';
   /* Direkt nach einem Kauf (lp/kauf.js legt tf_stempel ab): Die Karte kommt ins Bild, dann wird „Freigeschaltet“ daraufgestempelt. */
   var warten = [];
   try { warten = JSON.parse(sessionStorage.getItem('tf_stempel') || '[]') || []; sessionStorage.removeItem('tf_stempel'); } catch (e) {}
@@ -25,7 +25,7 @@
       warten = warten.filter(function(x){ return x !== f; }); zeigen();
       k.classList.add('gestempelt'); if (ruhig) k.classList.add('ruhig');
       var st = k.querySelector('.stamp'); if (st) st.setAttribute('role', 'status');
-      var b = k.querySelector('.btn'); if (b) b.textContent = {de: 'Jetzt ermitteln', en: 'Start investigating', fr: 'Commencer l’enquête'}[lang];
+      var b = k.querySelector('.btn'); if (b) b.textContent = {de: 'Jetzt ermitteln', en: 'Start investigating', fr: 'Commencer l’enquête', it: "Inizia a indagare", es: "Empezar a investigar"}[lang];
       setTimeout(function(){ einer(n + 1); }, ruhig ? 0 : 650);
     }
     setTimeout(function(){ einer(0); }, ruhig ? 0 : 1100);
@@ -57,7 +57,7 @@
     var K = {fall1: 'kaltakte_fall1_v2', fall2: 'truthfiles_fall2_v1', fall3: 'truthfiles_fall3_v1'}, S = null;
     try { S = JSON.parse(localStorage.getItem(K[w]) || 'null'); } catch (e) {}
     var lief = !!(S && (S.started || S.solved));
-    var t = {de: ['Deinen Fall spielen', 'Deinen Fall weiterspielen'], en: ['Play your case', 'Continue your case'], fr: ['Jouer ton affaire', 'Reprendre ton affaire']}[lang][lief ? 1 : 0];
+    var t = {de: ['Deinen Fall spielen', 'Deinen Fall weiterspielen'], en: ['Play your case', 'Continue your case'], fr: ['Jouer ton affaire', 'Reprendre ton affaire'], it: ["Gioca il tuo caso", "Riprendi il tuo caso"], es: ["Jugar tu caso", "Seguir con tu caso"]}[lang][lief ? 1 : 0];
     var u = (w === 'fall1' ? '/spiel.html' : '/' + w + '/') + '?lang=' + lang;
     var bs = document.querySelectorAll('a.btn[data-weiter]');
     for (var i = 0; i < bs.length; i++){

@@ -23,10 +23,10 @@ const Z=[
 for(const z of Z){z.m=[0,0];for(let i=0;i<z.p.length;i+=2){z.m[0]+=z.p[i]*2/z.p.length;z.m[1]+=z.p[i+1]*2/z.p.length}}
 const STUECKE=[[177,117],[220,150],[189,145],[176,170],[196,170],[191,157],[154,149],[196,126],[175,157],[196,149],[160,86],[138,124],[141,110],[170,92]],FELD=224;
 const T={ // DE, EN, FR; m = mit der Maus
- klopf:['Klopf den Boden ab. Tippe auf die Ziegel.','Knock on the floor. Tap the bricks.','Sonde le sol. Touche les briques.'],klopfm:['Klopf den Boden ab. Klicke auf die Ziegel.','Knock on the floor. Click the bricks.','Sonde le sol. Clique sur les briques.'],
- kohle:['Schieb die Kohle beiseite.','Push the coal aside.','Écarte le charbon.'],noch:['Klopf noch einmal.','Knock again.','Frappe encore une fois.'],
- zieh:['Zieh die losen Ziegel heraus.','Pull out the loose bricks.','Retire les briques descellées.'],licht:['Zünde ein Streichholz an.','Strike a match.','Craque une allumette.'],
- fest:['Fest.','Solid.','Ça sonne plein.'],dumpf:['Dumpf.','A dull thud.','Un bruit sourd.'],hohl:['Hohl!','Hollow!','Creux\u202f!'],weg:['Überspringen','Skip','Passer']};
+ klopf:['Klopf den Boden ab. Tippe auf die Ziegel.','Knock on the floor. Tap the bricks.','Sonde le sol. Touche les briques.',"Batti sul pavimento. Tocca i mattoni.","Golpea el suelo. Toca los ladrillos."],klopfm:['Klopf den Boden ab. Klicke auf die Ziegel.','Knock on the floor. Click the bricks.','Sonde le sol. Clique sur les briques.',"Batti sul pavimento. Clicca sui mattoni.","Golpea el suelo. Haz clic en los ladrillos."],
+ kohle:['Schieb die Kohle beiseite.','Push the coal aside.','Écarte le charbon.',"Sposta il carbone.","Aparta el carbón."],noch:['Klopf noch einmal.','Knock again.','Frappe encore une fois.',"Batti ancora una volta.","Golpea otra vez."],
+ zieh:['Zieh die losen Ziegel heraus.','Pull out the loose bricks.','Retire les briques descellées.',"Togli i mattoni smossi.","Saca los ladrillos sueltos."],licht:['Zünde ein Streichholz an.','Strike a match.','Craque une allumette.',"Accendi un fiammifero.","Enciende una cerilla."],
+ fest:['Fest.','Solid.','Ça sonne plein.',"Suona pieno.","Macizo."],dumpf:['Dumpf.','A dull thud.','Un bruit sourd.',"Un colpo sordo.","Un golpe sordo."],hohl:['Hohl!','Hollow!','Creux\u202f!',"Vuoto!","¡Hueco!"],weg:['Überspringen','Skip','Passer',"Salta","Saltar"]};
 const BILDER=['boden','bett','kohle','la','lc','ld','lh','za','zc','zd'],KLAENGE=['streich','fest1','fest2','fest3','dumpf','hohl1','hohl2','kohle1','kohle2','kohle3','kohle4','schab1','schab2','ablegen','aus','tropf1','tropf2','keller','x_herz','x_sting'];
 const BI={},{hypot,min,max,sin,cos,PI,round,ceil,random}=Math,klemm=(v,a,b)=>v<a?a:v>b?b:v,weich=t=>t*t*(3-2*t);
 function bild(n){if(BI[n]&&!BI[n].kaputt)return BI[n];const i=BI[n]=new Image();i.decoding='async';i.onerror=()=>{i.kaputt=1};i.onload=()=>{const da=()=>{i.da=1};i.decode?i.decode().then(da,da):da()};i.src=BASIS+'img/'+n+'.webp';return i}
@@ -65,7 +65,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.sz.nah .c
 `,HAND='<svg viewBox="0 0 64 64"><circle cx="26" cy="11" r="9" fill="none" stroke="#f0c25e" stroke-width="3"/><path d="M21 13a5 5 0 0 1 10 0v19l2-1a5 5 0 0 1 7 2 5 5 0 0 1 7 3 5 5 0 0 1 7 5v7c0 9-6 15-15 15h-4c-6 0-9-3-12-8l-9-15a4.6 4.6 0 0 1 7-6z" fill="#f6eddd" stroke="#1b1118" stroke-width="2.4" stroke-linejoin="round"/></svg>',
 HTML='<div class="sz" role="dialog" aria-modal="true" tabindex="-1"><canvas class="ca"></canvas><canvas class="cb"></canvas><div class="lage nacht"></div><div class="lage glut"></div><div class="lage schwarz"></div><div class="spalte"><div class="oben"><div><div class="zeile"><span class="stand"></span><button class="weg" type="button"></button></div><p class="aufgabe" aria-live="polite"></p></div></div><div class="unten"><div><p class="text" aria-live="polite"></p></div></div></div><div class="hand">'+HAND+'</div></div>';
 let O=null; // die laufende Szene
-const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tx=k=>T[k][O.lang==='de'?0:O.lang==='fr'?2:1];
+const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tx=k=>T[k][O.lang==='it'?3:O.lang==='de'?0:O.lang==='fr'?2:O.lang==='es'?4:1];
 const leinwand=(b,h)=>{const c=document.createElement('canvas');c.width=max(1,ceil(b));c.height=max(1,ceil(h));return c};
 /* Warten, das beim Überspringen sofort abbricht */
 const schlaf=ms=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein,t:setTimeout(()=>{o.wart.delete(w);ok()},ms)};o.wart.add(w)});

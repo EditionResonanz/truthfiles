@@ -17,20 +17,21 @@ const BASIS=(document.currentScript&&document.currentScript.src||location.origin
 /* ---------- Das Gemälde: Einheiten des Originals (2048 × 2048) ---------- */
 const GRUND=[300,0,1748,1500],MUND=[1040,100,620,760],RAND={x:1325.5,y:487,a:243,b:342,w:-.047},SCHLUND=[1470,500];
 /* Einsatzzeiten in Sekunden, an den Aufnahmen gemessen. s = die Sätze der ersten Nachricht, u = Uhrenschläge, rest = Summen, Tür, Mann, Stella, Nadel, Ende */
-const ZEIT={de:{s:[1.55,3.75,8.5,10.55,12.75],u:[15.4,16.75],rest:[15.1,18.75,21.75,23.85,27.25,28.8]},
+const ZEIT={it:{s:[1.8,3.5,7.25,9.3,11.05],u:[12.75,14.05],rest:[12.6,15.6,18.2,20.65,23.8,25.4]},
+ es:{s:[2.6,4.65,9.05,10.65,13],u:[13.4,14.7],rest:[14.75,16.8,19.3,21.8,24.8,26.2]},de:{s:[1.55,3.75,8.5,10.55,12.75],u:[15.4,16.75],rest:[15.1,18.75,21.75,23.85,27.25,28.8]},
  en:{s:[1.5,4.35,8.65,10.8,13],u:[13.85,15.2],rest:[14.95,17.2,19.75,22,25.15,26.6]},
  fr:{s:[1.6,3.55,8,10.1,12.3],u:[12.85,14.2],rest:[14.1,16.2,18.6,21.45,24.6,26.1]}};
 const T={ // DE, EN, FR; m = mit der Maus, l = ohne Ton
- feder:['Die Feder ist gebrochen. Die Walze läuft nur, solange du sie drehst.','The spring is broken. The cylinder only runs while you keep turning it.','Le ressort est cassé. Le cylindre ne tourne que si tu l’entraînes toi-même.'],
- dreh:['Dreh den Phonographen von Hand. Fahr mit dem Finger im Kreis.','Turn the phonograph by hand. Move your finger in a circle.','Fais tourner le phonographe à la main. Décris des cercles avec le doigt.'],
- drehm:['Dreh den Phonographen von Hand. Fahr mit der Maus im Kreis.','Turn the phonograph by hand. Move the mouse in a circle.','Fais tourner le phonographe à la main. Décris des cercles avec la souris.'],
- gut:['Gleichmäßig weiter. Hör genau hin.','Nice and steady. Listen closely.','Garde le rythme. Écoute bien.'],
- gutl:['Gleichmäßig weiter. Lies mit.','Nice and steady. Read along.','Garde le rythme. Lis en même temps.'],
- schnell:['Etwas langsamer.','A little slower.','Un peu moins vite.'],
- weiter:['Dreh weiter, sonst verstummt sie.','Keep turning, or she falls silent.','Continue de tourner, sinon elle se tait.'],
- los:['Mehr ist nicht auf der Walze. Lass los.','That is all there is on the cylinder. Let go.','Il n’y a rien de plus sur le cylindre. Lâche-le.'],
- losm:['Mehr ist nicht auf der Walze. Halt an.','That is all there is on the cylinder. Stop turning.','Il n’y a rien de plus sur le cylindre. Arrête-toi.'],
- weg:['Überspringen','Skip','Passer']};
+ feder:['Die Feder ist gebrochen. Die Walze läuft nur, solange du sie drehst.','The spring is broken. The cylinder only runs while you keep turning it.','Le ressort est cassé. Le cylindre ne tourne que si tu l’entraînes toi-même.',"La molla è rotta. Il cilindro gira solo finché lo fai girare tu.","El resorte está roto. El cilindro solo suena mientras lo hagas girar."],
+ dreh:['Dreh den Phonographen von Hand. Fahr mit dem Finger im Kreis.','Turn the phonograph by hand. Move your finger in a circle.','Fais tourner le phonographe à la main. Décris des cercles avec le doigt.',"Fai girare il fonografo a mano. Muovi il dito in cerchio.","Haz girar el fonógrafo a mano. Traza círculos con el dedo."],
+ drehm:['Dreh den Phonographen von Hand. Fahr mit der Maus im Kreis.','Turn the phonograph by hand. Move the mouse in a circle.','Fais tourner le phonographe à la main. Décris des cercles avec la souris.',"Fai girare il fonografo a mano. Muovi il mouse in cerchio.","Haz girar el fonógrafo a mano. Traza círculos con el ratón."],
+ gut:['Gleichmäßig weiter. Hör genau hin.','Nice and steady. Listen closely.','Garde le rythme. Écoute bien.',"Continua così, regolare. Ascolta bene.","Sigue a ese ritmo. Escucha con atención."],
+ gutl:['Gleichmäßig weiter. Lies mit.','Nice and steady. Read along.','Garde le rythme. Lis en même temps.',"Continua così, regolare. Leggi intanto.","Sigue a ese ritmo. Lee mientras gira."],
+ schnell:['Etwas langsamer.','A little slower.','Un peu moins vite.',"Un po’ più lentamente.","Un poco más despacio."],
+ weiter:['Dreh weiter, sonst verstummt sie.','Keep turning, or she falls silent.','Continue de tourner, sinon elle se tait.',"Continua a girare, altrimenti la voce tace.","Sigue girando o su voz se apagará."],
+ los:['Mehr ist nicht auf der Walze. Lass los.','That is all there is on the cylinder. Let go.','Il n’y a rien de plus sur le cylindre. Lâche-le.',"Sul cilindro non c’è altro. Lascia andare.","No hay nada más en el cilindro. Suéltalo."],
+ losm:['Mehr ist nicht auf der Walze. Halt an.','That is all there is on the cylinder. Stop turning.','Il n’y a rien de plus sur le cylindre. Arrête-toi.',"Sul cilindro non c’è altro. Fermati.","No hay nada más en el cilindro. Detente."],
+ weg:['Überspringen','Skip','Passer',"Salta","Saltar"]};
 const BILDER=['grund','geist','tuer','mann'],BI={},{hypot,min,max,sin,cos,atan2,exp,abs,sqrt,PI,round,ceil}=Math,klemm=(v,a,b)=>v<a?a:v>b?b:v,weich=t=>t*t*(3-2*t);
 function bild(n){if(BI[n]&&!BI[n].kaputt)return BI[n];const i=BI[n]=new Image();i.decoding='async';i.onerror=()=>{i.kaputt=1};i.onload=()=>{const da=()=>{i.da=1};i.decode?i.decode().then(da,da):da()};i.src=BASIS+'img/'+n+'.webp';return i}
 
@@ -68,7 +69,7 @@ canvas{position:absolute;left:0;top:0;display:block}.lage{position:absolute;inse
 `,HAND='<svg viewBox="0 0 64 64"><circle cx="26" cy="11" r="9" fill="none" stroke="#f0c25e" stroke-width="3"/><path d="M21 13a5 5 0 0 1 10 0v19l2-1a5 5 0 0 1 7 2 5 5 0 0 1 7 3 5 5 0 0 1 7 5v7c0 9-6 15-15 15h-4c-6 0-9-3-12-8l-9-15a4.6 4.6 0 0 1 7-6z" fill="#f6eddd" stroke="#1b1118" stroke-width="2.4" stroke-linejoin="round"/></svg>',
 HTML='<div class="sz" role="dialog" aria-modal="true" tabindex="-1"><canvas class="ca"></canvas><canvas class="cb"></canvas><div class="lage nacht"></div><div class="lage schwarz"></div><div class="spalte"><div class="oben"><div><div class="zeile"><span class="stand"></span><button class="weg" type="button"></button></div><p class="aufgabe" aria-live="polite"></p></div></div><div class="unten"><div><p class="text" aria-live="polite"><span class="wer"></span><span class="was"></span></p></div></div></div><div class="kreis"><i></i><b>'+HAND+'</b></div></div>';
 let O=null; // die laufende Szene
-const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tx=k=>T[k][O.lang==='de'?0:O.lang==='fr'?2:1];
+const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tx=k=>T[k][O.lang==='it'?3:O.lang==='de'?0:O.lang==='fr'?2:O.lang==='es'?4:1];
 const schlaf=ms=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein,t:setTimeout(()=>{o.wart.delete(w);ok()},ms)};o.wart.add(w)});
 const bis=()=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein};o.wart.add(w);o.weiter=v=>{o.wart.delete(w);o.weiter=null;ok(v)}});
 const lauf=(ms,fn)=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein},t0=performance.now();o.wart.add(w);o.laeufe.add({t0,ms:o.ruhig?min(ms,90):ms,fn,ok(){o.wart.delete(w);ok()}})});
@@ -76,7 +77,7 @@ const zitter=m=>{try{if(!O.ruhig&&navigator.vibrate)navigator.vibrate(m)}catch(e
 function aufgabe(k){const o=O,e=o.d.aufgabe,t=k?tx(k):'';if(e.textContent===t)return;o.auft=performance.now();e.textContent=t;e.classList.remove('neu');void e.offsetWidth;if(t)e.classList.add('neu')}
 function zeile(z){const o=O;if(o.zl===z)return;o.zl=z;const e=o.d.text,rein=()=>{o.d.wer.textContent=z?z.l||'':'';o.d.was.textContent=z?z.t:'';o.d.wer.hidden=!(z&&z.l);o.d.was.hidden=!(z&&z.t);o.d.wer.classList.toggle('allein',!(z&&z.t))};clearTimeout(o.zlt);if(o.ruhig||!e.textContent){rein();e.style.opacity=1;return}e.style.opacity=0;o.zlt=setTimeout(()=>{if(O!==o)return;rein();e.style.opacity=1},150)}
 /* Aus den sieben Absätzen der Walze werden kurze Zeilen mit Einsatzzeit. Regieanweisungen in Klammern stehen golden da, Gesprochenes in Anführungszeichen. */
-function zeilen(abs,cue,lang){abs=abs.map(p=>p.replace(/(\w)'(\w)/g,'$1’$2'));const Z=ZEIT[lang]||{s:null,u:[cue[2]+.1,cue[2]+1.45],rest:[...cue.slice(2),cue[6]+1.4]},l=[],klar=s=>s.replace(/^\s*\[|\]\s*$/g,'').trim(),satz=s=>s.match(/[^.!?…]+[.!?…]+[\s\u00a0\u202f]*/g)||[s],
+function zeilen(abs,cue,lang){abs=abs.map(p=>p.replace(/(\w)'(\w)/g,'$1’$2'));const Z=ZEIT[lang]||{s:null,u:[cue[2]+.1,cue[2]+1.45],rest:[...cue.slice(2),cue[6]+1.4]},l=[],klar=s=>s.replace(/\]\.\s*$/,'.').replace(/^\s*\[|\]\s*$/g,'').trim(),satz=s=>s.match(/[^.!?…]+[.!?…]+[\s\u00a0\u202f]*/g)||[s],
   rede=p=>{const m=p.match(/[„“"«]/);if(!m)return{l:'',a:'',z:'',s:[klar(p)]};const i=m.index,q=p.slice(i).trim(),a=q.match(/^[„“"«][\s\u00a0\u202f]*/)[0],z=(q.match(/[\s\u00a0\u202f]*[“”"»]$/)||[''])[0];return{l:p.slice(0,i).replace(/[\s\u00a0\u202f:]+$/,''),a:a.replace('"','“'),z:z.replace('"','”'),s:satz(q.slice(a.length,q.length-z.length)).map(x=>x.trim())}};
  l.push({ab:0,l:klar(abs[0]||''),t:''});
  const n=rede(abs[1]||''),S=Z.s&&Z.s.length===n.s.length?Z.s:(()=>{const g=n.s.reduce((x,y)=>x+y.length,0)||1,d=Z.rest[0]-cue[1];let v=0;return n.s.map(x=>{const t=cue[1]+d*v/g;v+=x.length;return t})})();

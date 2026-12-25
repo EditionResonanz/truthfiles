@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recedi dal contratto qui · Truth Files</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>body{margin:0;background:#0b0908;color:#efe6d4;font:17px/1.6 Georgia,'Times New Roman',serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.brand{color:#efe6d4;text-decoration:none;font:italic 700 22px Georgia,serif}.brand b{color:#b3261e}
+main{max-width:720px;margin:0 auto;padding:24px 22px 70px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:.4em 0 .3em}
+h2{font-size:22px;margin:1.8em 0 .4em;color:#e7c98d}
+p,li{color:#d8cdb8;overflow-wrap:anywhere}a{color:#c9a25c}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25c;margin:0}
+.lead{font-size:20px}.btn{display:inline-block;margin-top:18px;background:#9b1c1c;color:#fff;text-decoration:none;padding:13px 22px;font:600 16px system-ui,sans-serif}
+.dim{color:#9d917c;font-size:15px}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><span>Truth</span> <b>Files</b></a></header>
+<main>
+<style>
+.wr{margin-top:28px}.wr[hidden],.wr [hidden]{display:none}
+.wr label{display:block;margin:0 0 18px;font:600 15px system-ui,sans-serif;color:#efe6d4}
+.wr label small{font-weight:400;color:#b5a892}
+.wr input,.wr select{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 12px;font:16px system-ui,sans-serif;color:#efe6d4;background:#17110e;border:1px solid #7d6a50;border-radius:3px}
+.wr select option{background:#17110e;color:#efe6d4}
+.wr [aria-invalid=true]{border-color:#ff8a7a}
+.wr :focus-visible{outline:3px solid #e7c98d;outline-offset:2px}
+.wr .btn{border:0;cursor:pointer;margin:6px 12px 0 0;border-radius:3px}.wr .btn:disabled{opacity:.6;cursor:default}
+.wr .leise{background:none;border:0;color:#c9a25c;text-decoration:underline;font:16px system-ui,sans-serif;padding:13px 0;cursor:pointer}
+.wr dl{margin:0 0 18px;border-top:1px solid #3a2c22}.wr dt{margin-top:12px;font:13px system-ui,sans-serif;color:#b5a892}.wr dd{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #3a2c22;overflow-wrap:anywhere;color:#efe6d4}
+.wr h2{outline:0}.wr .meldung{min-height:1.6em;color:#ffb3a6;font-weight:600}
+</style>
+<p class="kicker">Truth Files</p>
+<h1>Recedi dal contratto qui</h1>
+<p class="lead">Puoi recedere da un acquisto fatto nel browser entro 14 giorni dal giorno dell’acquisto, senza indicare alcun motivo.</p>
+<div class="wr" data-widerruf>
+<script type="application/json">{"fehlt": {"was": "Scegli l’acquisto.", "name": "Inserisci il tuo nome.", "email": "Controlla l’indirizzo e-mail."}, "wartet": "Invio in corso…", "stoerung": "Non ha funzionato. Riprova tra un momento o scrivi a post@truthfiles.app.", "eingang": "Ricevuto il {t} (ora tedesca).", "mail": "La conferma di ricezione è in viaggio verso {e}. Guarda anche nella posta indesiderata.", "mailSpaeter": "La tua dichiarazione è salvata. La conferma a {e} è in ritardo e arriverà più tardi.", "gebiet": "it-IT", "was": "Acquisto", "angabe": "Data dell’acquisto o numero d’ordine", "name": "Il tuo nome", "email": "Indirizzo e-mail"}</script>
+<form novalidate hidden>
+<label>Da quale acquisto vuoi recedere?<select name="was" required><option value="">Scegli un acquisto</option><option value="fall1">Caso 1: Lo sposo di Silberberg</option><option value="fall2">Caso 2: La cantante di Islington</option><option value="fall3">Caso 3: Il riscatto di Kenwood</option><option value="paket3">Tutti e tre i casi (pacchetto)</option><option value="stimme">Interrogatorio libero con voce dal vivo</option><option value="anderer">Altro acquisto</option></select></label>
+<label>Data dell’acquisto o numero d’ordine <small>(facoltativo)</small><input name="angabe" maxlength="120" autocomplete="off"></label>
+<label>Il tuo nome<input name="name" maxlength="80" autocomplete="name" required></label>
+<label>Indirizzo e-mail<input name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" required><small>A questo indirizzo inviamo la conferma di ricezione. Usa preferibilmente quello dell’acquisto.</small></label>
+<button class="btn" type="submit">Continua</button>
+</form>
+<div class="pruefen" hidden><h2>Controlla i tuoi dati</h2><p>Con la presente recedo dal contratto relativo al seguente acquisto presso Truth Files.</p><dl></dl><button class="btn bestaetigen" type="button">Conferma recesso</button><button class="leise zurueck" type="button">Modifica i dati</button></div>
+<div class="fertig" hidden><h2>Abbiamo ricevuto il tuo recesso</h2><p class="wann"></p><p class="mail"></p></div>
+<p class="meldung" role="status"></p>
+</div>
+<p class="dim">Se hai acquistato nell’app Android, l’acquisto è passato per Google Play. Lì ottieni il rimborso più in fretta, ma accettiamo la tua dichiarazione anche qui.</p>
+<p class="dim">Preferisci non usare il modulo? Scrivi a <a href="mailto:post@truthfiles.app?subject=Recesso">post@truthfiles.app</a> o a Bernhard Fabek, Holling 2, 48351 Everswinkel, Germania. Che cosa facciamo con i tuoi dati è spiegato nell’<a href="../privacy/">informativa sulla privacy</a>.</p>
+<script src="../../lp/widerruf.js" defer></script>
+<p><a class="btn" href="../">Alla pagina iniziale</a></p>
+</main>
+</body>
+</html>

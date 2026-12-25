@@ -17,16 +17,16 @@ const BASIS=(document.currentScript&&document.currentScript.src||location.origin
 /* ---------- Maße: der Bogen hat 880 × 1040 Einheiten, die gemalte Lampe 1200 × 1200, ihre Flamme steht bei 594, 186 ---------- */
 const PB=880,PH=1040,LAMPE=1200,FLAMME=[594,186],SCHEIN=296,LESEN=156,NAME=[440,612],KIPP=-.1;
 const T={ // DE, EN, FR; m = mit der Maus
- zieh:['Zieh den Brief mit dem Finger vor die Lampe.','Drag the letter in front of the lamp with your finger.','Fais glisser la lettre devant la lampe avec le doigt.'],
- ziehm:['Zieh den Brief mit der Maus vor die Lampe.','Drag the letter in front of the lamp with the mouse.','Fais glisser la lettre devant la lampe avec la souris.'],
- such:['Das Licht scheint durch. Beweg den Brief langsam vor der Flamme.','The light shines through. Move the letter slowly in front of the flame.','La lumière passe au travers. Déplace lentement la lettre devant la flamme.'],
- lies:['Da steht ein Name im Papier. Lies ihn ganz.','There is a name in the paper. Read all of it.','Il y a un nom dans le papier. Lis-le en entier.'],
- heiss:['Vorsicht, das Papier wird braun! Zieh es kurz weg.','Careful, the paper is turning brown! Pull it away for a moment.','Attention, le papier brunit\u202f! Éloigne-le un instant.'],
- knapp:['Das war knapp. Halt ihn noch einmal vor die Lampe.','That was close. Hold it up to the lamp once more.','C’était juste. Remets-la devant la lampe.'],
- wieder:['Halt den Brief wieder vor die Lampe.','Hold the letter up to the lamp again.','Remets la lettre devant la lampe.'],
- heft:['Im Papier steht:','In the paper:','Dans le papier\u00a0:'],
- weg:['Überspringen','Skip','Passer']};
-const FIRMA=[['Brettschneider','& Söhne'],['Brettschneider','& Sons'],['Brettschneider','& Fils']],BRIEF=['Mein Engel, nur noch wenige Tage, dann bist du frei …','My angel, only a few more days, and then you will be free …','Mon ange, encore quelques jours, et tu seras libre…'];
+ zieh:['Zieh den Brief mit dem Finger vor die Lampe.','Drag the letter in front of the lamp with your finger.','Fais glisser la lettre devant la lampe avec le doigt.',"Trascina la lettera davanti alla lampada con il dito.","Arrastra la carta con el dedo hasta ponerla delante de la lámpara."],
+ ziehm:['Zieh den Brief mit der Maus vor die Lampe.','Drag the letter in front of the lamp with the mouse.','Fais glisser la lettre devant la lampe avec la souris.',"Trascina la lettera davanti alla lampada con il mouse.","Arrastra la carta con el ratón hasta ponerla delante de la lámpara."],
+ such:['Das Licht scheint durch. Beweg den Brief langsam vor der Flamme.','The light shines through. Move the letter slowly in front of the flame.','La lumière passe au travers. Déplace lentement la lettre devant la flamme.',"La luce passa attraverso la carta. Muovi piano la lettera davanti alla fiamma.","La luz atraviesa el papel. Mueve la carta despacio delante de la llama."],
+ lies:['Da steht ein Name im Papier. Lies ihn ganz.','There is a name in the paper. Read all of it.','Il y a un nom dans le papier. Lis-le en entier.',"Nella carta c’è un nome. Leggilo per intero.","Hay un nombre en el papel. Léelo entero."],
+ heiss:['Vorsicht, das Papier wird braun! Zieh es kurz weg.','Careful, the paper is turning brown! Pull it away for a moment.','Attention, le papier brunit\u202f! Éloigne-le un instant.',"Attenzione, la carta si scurisce! Allontanala un momento.","¡Cuidado, el papel se está tostando! Apártalo un momento."],
+ knapp:['Das war knapp. Halt ihn noch einmal vor die Lampe.','That was close. Hold it up to the lamp once more.','C’était juste. Remets-la devant la lampe.',"C’è mancato poco. Rimettila davanti alla lampada.","Ha faltado poco. Vuelve a poner la carta delante de la lámpara."],
+ wieder:['Halt den Brief wieder vor die Lampe.','Hold the letter up to the lamp again.','Remets la lettre devant la lampe.',"Rimetti la lettera davanti alla lampada.","Vuelve a poner la carta delante de la lámpara."],
+ heft:['Im Papier steht:','In the paper:','Dans le papier\u00a0:',"Nella carta si legge:","En el papel dice:"],
+ weg:['Überspringen','Skip','Passer',"Salta","Saltar"]};
+const FIRMA=[['Brettschneider','& Söhne'],['Brettschneider','& Sons'],['Brettschneider','& Fils'],["Brettschneider", "& Figli"],['Brettschneider','& Söhne']],BRIEF=['Mein Engel, nur noch wenige Tage, dann bist du frei …','My angel, only a few more days, and then you will be free …','Mon ange, encore quelques jours, et tu seras libre…',"Angelo mio, ancora pochi giorni e sarai libera…",'Ángel mío, solo unos días más y serás libre…'];
 const BILDER=['lampe','bogen','durch'],KLANG=['papier','glut','taste1','taste2','taste3','taste4'],BI={},{hypot,min,max,sin,cos,exp,abs,PI,round,ceil,floor,random}=Math,klemm=(v,a,b)=>v<a?a:v>b?b:v,weich=t=>t*t*(3-2*t);
 let schrift=null;
 function bild(n){if(BI[n]&&!BI[n].kaputt)return BI[n];const i=BI[n]=new Image();i.decoding='async';i.onerror=()=>{i.kaputt=1};i.onload=()=>{const da=()=>{i.da=1};i.decode?i.decode().then(da,da):da()};i.src=BASIS+'img/'+n+'.webp';return i}
@@ -67,7 +67,7 @@ canvas{position:absolute;left:0;top:0;display:block}.lage{position:absolute;inse
 `,HAND='<svg viewBox="0 0 64 64"><circle cx="26" cy="11" r="9" fill="none" stroke="#f0c25e" stroke-width="3"/><path d="M21 13a5 5 0 0 1 10 0v19l2-1a5 5 0 0 1 7 2 5 5 0 0 1 7 3 5 5 0 0 1 7 5v7c0 9-6 15-15 15h-4c-6 0-9-3-12-8l-9-15a4.6 4.6 0 0 1 7-6z" fill="#f6eddd" stroke="#1b1118" stroke-width="2.4" stroke-linejoin="round"/></svg>',
 HTML='<div class="sz" role="dialog" aria-modal="true" tabindex="-1"><canvas class="ca"></canvas><div class="lage nacht"></div><canvas class="cb"></canvas><div class="spalte"><div class="oben"><div><div class="zeile"><span class="stand"></span><button class="weg" type="button"></button></div><p class="aufgabe" aria-live="polite"></p></div></div><div class="unten"><div class="inh"><p class="wer"></p><p class="buch" aria-hidden="true"></p><p class="firma" aria-live="polite" hidden></p></div></div></div><div class="kreis"><b>'+HAND+'</b></div><div class="lage schwarz"></div></div>';
 let O=null; // die laufende Szene
-const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,nr=()=>O.lang==='de'?0:O.lang==='fr'?2:1,tx=k=>T[k][nr()];
+const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,nr=()=>O.lang==='it'?3:O.lang==='de'?0:O.lang==='fr'?2:O.lang==='es'?4:1,tx=k=>T[k][nr()];
 const schlaf=ms=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein,t:setTimeout(()=>{o.wart.delete(w);ok()},ms)};o.wart.add(w)});
 const bis=()=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein};o.wart.add(w);o.weiter=v=>{o.wart.delete(w);o.weiter=null;ok(v)}});
 const lauf=(ms,fn)=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein},t0=performance.now();o.wart.add(w);o.laeufe.add({t0,ms:o.ruhig?min(ms,90):ms,fn,ok(){o.wart.delete(w);ok()}})});
@@ -78,7 +78,7 @@ const strahl=(r,st)=>{const c=leinwand(r*2,r*2),g=c.getContext('2d'),v=g.createR
 
 /* ---------- Der Brief: Zeilen in Enricos Hand, der Name als Wasserzeichen ---------- */
 /* Jeder Buchstabe des Namens bekommt seinen Platz auf einem flachen Bogen, der leicht schräg im Papier sitzt */
-function setze(){const o=O,c=leinwand(4,4).getContext('2d'),[wort,zusatz]=o.firma.map(s=>s.toLocaleUpperCase(o.lang==='de'?'de':o.lang==='fr'?'fr':'en')),B=[];
+function setze(){const o=O,c=leinwand(4,4).getContext('2d'),[wort,zusatz]=o.firma.map(s=>s.toLocaleUpperCase(o.lang==='de'?'de':o.lang==='fr'?'fr':o.lang==='es'?'es':'en')),B=[];
  const reihe=(w,gr,breit,my,R,n)=>{c.font=`700 ${gr}px "Playfair Display",Georgia,serif`;const z=[...w],m=z.map(x=>c.measureText(x).width+gr*.1),s=m.reduce((a,b)=>a+b,0),q=min(breit/s,1.35);let x=-s*q/2;z.forEach((k,i)=>{const b=m[i]*q,w0=(x+b/2)/R;x+=b;if(k===' ')return;const dx=R*sin(w0),dy=R-R*cos(w0),C=cos(KIPP),D=sin(KIPP),py=my+dy;B.push({z:k,wort:n,x:NAME[0]+dx*C-py*D,y:NAME[1]+dx*D+py*C,w:w0+KIPP,g:gr*q,t:0,da:false})})};
  reihe(wort,70,742,0,2100,0);reihe(zusatz,58,360,102,2100,1);o.B=B}
 function buchstabe(c,b,voll){c.save();c.translate(b.x,b.y);c.rotate(b.w);c.font=`700 ${b.g}px "Playfair Display",Georgia,serif`;c.textAlign='center';c.textBaseline='alphabetic';
@@ -225,10 +225,10 @@ function schluss(r){const o=O;if(!o||o.zu)return;Ton.halt();o.zu=true;for(const 
  // Erst schwarz, dann bekommt das Spiel das Wort, dann gibt die Bühne den Blick frei. Wer schnell weitertippt, trifft so nichts darunter.
  setTimeout(()=>{O=null;o.fertig(r);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove('an')));setTimeout(()=>{o.host.remove();if(!O){removeEventListener('keydown',tasten,true);removeEventListener('keyup',tasten,true)}},520)},voll?0:260)}
 function spiele(opt){if(O)return Promise.resolve('fehler');return new Promise(fertig=>{
- const host=document.createElement('div');host.id='tf-licht';const s=host.attachShadow({mode:'open'});s.innerHTML='<style>'+CSS+'</style>'+HTML;const q=c=>s.querySelector(c),jetzt=performance.now(),i=opt.lang==='de'?0:opt.lang==='fr'?2:1;
+ const host=document.createElement('div');host.id='tf-licht';const s=host.attachShadow({mode:'open'});s.innerHTML='<style>'+CSS+'</style>'+HTML;const q=c=>s.querySelector(c),jetzt=performance.now(),i=opt.lang==='it'?3:opt.lang==='de'?0:opt.lang==='fr'?2:opt.lang==='es'?4:1;
  const o=O={...opt,host,fertig,d:{sz:q('.sz'),nacht:q('.nacht'),schwarz:q('.schwarz'),spalte:q('.spalte'),oben:q('.oben'),unten:q('.unten'),inh:q('.inh'),stand:q('.stand'),weg:q('.weg'),aufgabe:q('.aufgabe'),wer:q('.wer'),buch:q('.buch'),firma:q('.firma'),kreis:q('.kreis')},ca:q('.ca'),cb:q('.cb'),
   zu:false,wart:new Set(),laeufe:new Set(),phase:0,fein:1,takt:0,taktn:0,dunkel:1,f:null,auto:null,demo:false,x:0,y:0,w:-.028,v:0,st:[0,0],deck:0,zug:0,fl:1,hitze:0,herd:{x:-999,y:-999},braun:0,flecken:[],rauch:[],rt:0,rasch:0,letzt:0,eigen:0,end:0,blass:0,auft:0,ruhe:jetzt,sperre:0,selbstMal:false,ruhig:ruhig(),maus:matchMedia('(hover:hover) and (pointer:fine)').matches,
-  firma:opt.firma||FIRMA[i],anf:[['„','“'],['“','”'],['«\u00a0','\u00a0»']][i]};
+  firma:opt.firma||FIRMA[i],anf:[['„','“'],['“','”'],['«\u00a0','\u00a0»'],['«','»'],['“','”']][i]};
  // Der Satz aus dem Brief, an seinen Kommas in Zeilen geteilt
  o.zeilen=(opt.brief||BRIEF[i]).replace(/\s+/g,' ').trim().split(/(?<=,) /).slice(0,4);
  o.pegel=()=>{try{const t=opt.ton?opt.ton():0;return typeof t==='number'?t:t&&t.f||0}catch(e){return 0}};

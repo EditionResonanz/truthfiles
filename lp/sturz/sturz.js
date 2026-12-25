@@ -19,17 +19,17 @@ const BASIS=(document.currentScript&&document.currentScript.src||location.origin
 /* ---------- Maße: das Gemälde hat 2048 × 2048 Einheiten, das Jackett ist ein Ausschnitt daraus. Der Blick geht waagerecht, der Boden liegt tief ---------- */
 const BILD=2048,AX=850,AY=100,AB=1000,AH=1450,BX=1024,BY=-300,BD=5764,BODEN=1610,VORN=770,G=7200,{hypot,min,max,sin,cos,exp,abs,PI,round,ceil,atan2,sqrt,random}=Math;
 const TASCHE=[546,506,.942,-.336],BRILLE=[606,452,236,126],LIEGT=[1560,650]; // Taschenkante, Brille darin, Ruheplatz der Brille am Boden (x, Tiefe)
-const T={ // DE, EN, FR
- zieh:['Zieh das Jackett vom Stuhl hoch und lass es fallen.','Lift the jacket off the chair and let it drop.','Soulève la veste de la chaise et laisse-la tomber.'],
- los:['Jetzt lass es los.','Now let go of it.','Maintenant, lâche-la.'],
- sieben:['Siebter Sturz. Die Brille bleibt in der Tasche.','Seventh fall. The glasses stay in the pocket.','Septième chute. Les lunettes restent dans la poche.'],
- heb:['Heb das Jackett wieder auf.','Pick the jacket up again.','Ramasse la veste.'],
- anders:['Sie bleibt drin. Lass los und fass das Jackett woanders an.','They stay in. Let go and take hold of the jacket somewhere else.','Elles restent dedans. Lâche la veste et attrape-la ailleurs.'],
- nichts:['Wieder nichts. Die Brille sitzt fest.','Nothing again. The glasses sit tight.','Toujours rien. Les lunettes tiennent bon.'],
- saum:['Heb es noch einmal auf, diesmal unten am Saum.','Pick it up once more, this time by the hem.','Ramasse-la encore une fois, cette fois par le bas.'],
- ende:['Nicht beim Stürzen.|Beim Aufheben.','It wasn’t the fall.|It was the picking up.','Pas en tombant.|En ramassant la veste.'],
- zahl:['Stürze:','Falls:','Chutes\u00a0:'],elliot:['Elliot','Elliot','Elliot'],du:['Du','You','Toi'],
- weg:['Überspringen','Skip','Passer']};
+const T={ // DE, EN, FR, IT, ES
+ zieh:['Zieh das Jackett vom Stuhl hoch und lass es fallen.','Lift the jacket off the chair and let it drop.','Soulève la veste de la chaise et laisse-la tomber.','Solleva la giacca dalla sedia e lasciala cadere.','Levanta la chaqueta de la silla y déjala caer.'],
+ los:['Jetzt lass es los.','Now let go of it.','Maintenant, lâche-la.','Ora lasciala andare.','Ahora suéltala.'],
+ sieben:['Siebter Sturz. Die Brille bleibt in der Tasche.','Seventh fall. The glasses stay in the pocket.','Septième chute. Les lunettes restent dans la poche.','Settima caduta. Gli occhiali restano nel taschino.','Séptima caída. Los anteojos siguen en el bolsillo.'],
+ heb:['Heb das Jackett wieder auf.','Pick the jacket up again.','Ramasse la veste.','Raccogli la giacca.','Recoge la chaqueta.'],
+ anders:['Sie bleibt drin. Lass los und fass das Jackett woanders an.','They stay in. Let go and take hold of the jacket somewhere else.','Elles restent dedans. Lâche la veste et attrape-la ailleurs.','Restano dentro. Lascia la giacca e prendila in un altro punto.','Siguen dentro. Suelta la chaqueta y agárrala por otro lado.'],
+ nichts:['Wieder nichts. Die Brille sitzt fest.','Nothing again. The glasses sit tight.','Toujours rien. Les lunettes tiennent bon.','Ancora niente. Gli occhiali non si muovono.','Otra vez nada. Los anteojos no se mueven.'],
+ saum:['Heb es noch einmal auf, diesmal unten am Saum.','Pick it up once more, this time by the hem.','Ramasse-la encore une fois, cette fois par le bas.','Raccoglila ancora una volta, stavolta dall’orlo.','Recógela una vez más, ahora por el borde de abajo.'],
+ ende:['Nicht beim Stürzen.|Beim Aufheben.','It wasn’t the fall.|It was the picking up.','Pas en tombant.|En ramassant la veste.','Non cadendo.|Raccogliendo la giacca.','No fue al caer.|Fue al recoger la chaqueta.'],
+ zahl:['Stürze:','Falls:','Chutes\u00a0:','Cadute:','Caídas:'],elliot:['Elliot','Elliot','Elliot','Elliot','Elliot'],du:['Du','You','Toi','Tu','Tú'],
+ weg:['Überspringen','Skip','Passer','Salta','Saltar']};
 const LICHT=[160,2060],BILDER=['raum','jacke','ruecken','arm','brille'],KLANG=['stoff1','stoff2','stoff3','stoff4','fall1','fall2','klirr','klapp'],BI={},klemm=(v,a,b)=>v<a?a:v>b?b:v,weich=t=>t*t*(3-2*t),stufe=(a,b,v)=>weich(klemm((v-a)/(b-a),0,1)),kurz=w=>atan2(sin(w),cos(w));
 const leinwand=(w,h)=>{const c=document.createElement('canvas');c.width=max(1,ceil(w));c.height=max(1,ceil(h));return c};
 function bild(n){if(BI[n]&&!BI[n].kaputt)return BI[n];const i=BI[n]=new Image();i.decoding='async';i.onerror=()=>{i.kaputt=1};i.onload=()=>{const da=()=>{i.da=1};i.decode?i.decode().then(da,da):da()};i.src=BASIS+'img/'+n+'.webp';return i}
@@ -68,7 +68,7 @@ canvas{position:absolute;left:0;top:0;display:block}.schwarz{position:absolute;i
 `,HAND='<svg viewBox="0 0 64 64"><circle cx="26" cy="11" r="9" fill="none" stroke="#f0c25e" stroke-width="3"/><path d="M21 13a5 5 0 0 1 10 0v19l2-1a5 5 0 0 1 7 2 5 5 0 0 1 7 3 5 5 0 0 1 7 5v7c0 9-6 15-15 15h-4c-6 0-9-3-12-8l-9-15a4.6 4.6 0 0 1 7-6z" fill="#f6eddd" stroke="#1b1118" stroke-width="2.4" stroke-linejoin="round"/></svg>',
 HTML='<div class="sz" role="dialog" aria-modal="true" tabindex="-1"><canvas></canvas><div class="spalte"><div class="oben"><div><div class="zeile"><span class="stand"></span><button class="weg" type="button"></button></div><p class="aufgabe" aria-live="polite"></p></div></div><div class="unten"><div class="inh"><p class="liste" aria-hidden="true"></p><p class="satz" aria-live="polite"></p></div></div></div><div class="kreis"><b>'+HAND+'</b></div><div class="schwarz"></div></div>';
 let O=null; // die laufende Szene
-const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,nr=()=>O.lang==='de'?0:O.lang==='fr'?2:1,tx=k=>T[k][nr()];
+const ENDE={},ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,nr=()=>({de:0,fr:2,it:3,es:4})[O.lang]??1,tx=k=>T[k][nr()];
 const schlaf=ms=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein,t:setTimeout(()=>{o.wart.delete(w);ok()},ms)};o.wart.add(w)});
 const bis=()=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein};o.wart.add(w);o.weiter=v=>{o.wart.delete(w);o.weiter=null;ok(v)}});
 const lauf=(ms,fn)=>new Promise((ok,nein)=>{const o=O;if(!o||o.zu)return nein(ENDE);const w={nein},t0=performance.now();o.wart.add(w);o.laeufe.add({t0,ms:o.ruhig?min(ms,90):ms,fn,ok(){o.wart.delete(w);ok()}})});

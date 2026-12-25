@@ -51,6 +51,28 @@ W = {
   js=dict(fehlt=dict(was='Choisis l’achat concerné.', name='Saisis ton nom.', email='Vérifie l’adresse e-mail.'), wartet='Envoi en cours …',
     stoerung='Cela n’a pas fonctionné. Réessaie dans un instant ou écris à post@truthfiles.app.', eingang='Reçue le {t} (heure allemande).',
     mail='L’accusé de réception est en route vers {e}. Regarde aussi dans les spams.', mailSpaeter='Ta déclaration est enregistrée. L’accusé de réception à {e} a pris du retard et suivra.', gebiet='fr-FR')),
+'it': dict(slug='recesso', zurueck='Alla pagina iniziale', titel='Recedi dal contratto qui',
+  lead='Puoi recedere da un acquisto fatto nel browser entro 14 giorni dal giorno dell’acquisto, senza indicare alcun motivo.',
+  was='Da quale acquisto vuoi recedere?', wahl='Scegli un acquisto', wasKurz='Acquisto', angabe='Data dell’acquisto o numero d’ordine', frei='(facoltativo)', name='Il tuo nome', email='Indirizzo e-mail', emailX='A questo indirizzo inviamo la conferma di ricezione. Usa preferibilmente quello dell’acquisto.',
+  opt=['Caso 1: Lo sposo di Silberberg', 'Caso 2: La cantante di Islington', 'Caso 3: Il riscatto di Kenwood', 'Tutti e tre i casi (pacchetto)', 'Interrogatorio libero con voce dal vivo', 'Altro acquisto'],
+  weiter='Continua', pruef='Controlla i tuoi dati', satz='Con la presente recedo dal contratto relativo al seguente acquisto presso Truth Files.', ja='Conferma recesso', nein='Modifica i dati', fertig='Abbiamo ricevuto il tuo recesso',
+  play='Se hai acquistato nell’app Android, l’acquisto è passato per Google Play. Lì ottieni il rimborso più in fretta, ma accettiamo la tua dichiarazione anche qui.',
+  ohne='Preferisci non usare il modulo? Scrivi a <a href="mailto:post@truthfiles.app?subject=Recesso">post@truthfiles.app</a> o a Bernhard Fabek, Holling 2, 48351 Everswinkel, Germania.',
+  daten='Che cosa facciamo con i tuoi dati è spiegato nell’<a href="../privacy/">informativa sulla privacy</a>.',
+  js=dict(fehlt=dict(was='Scegli l’acquisto.', name='Inserisci il tuo nome.', email='Controlla l’indirizzo e-mail.'), wartet='Invio in corso…',
+    stoerung='Non ha funzionato. Riprova tra un momento o scrivi a post@truthfiles.app.', eingang='Ricevuto il {t} (ora tedesca).',
+    mail='La conferma di ricezione è in viaggio verso {e}. Guarda anche nella posta indesiderata.', mailSpaeter='La tua dichiarazione è salvata. La conferma a {e} è in ritardo e arriverà più tardi.', gebiet='it-IT')),
+'es': dict(slug='desistimiento', zurueck='Página de inicio', titel='Desistir del contrato aquí',
+  lead='Puedes desistir de una compra hecha en el navegador durante 14 días a partir del día de la compra. No tienes que dar ningún motivo.',
+  was='¿De qué compra quieres desistir?', wahl='Elige una compra', wasKurz='Compra', angabe='Fecha de compra o número de pedido', frei='(opcional)', name='Tu nombre', email='Correo electrónico', emailX='A esta dirección enviamos el acuse de recibo. Lo mejor es usar la de la compra.',
+  opt=['Caso 1: El novio de Silberberg', 'Caso 2: La cantante de Islington', 'Caso 3: El rescate de Kenwood', 'Los tres casos (paquete)', 'Interrogatorio libre con voz en directo', 'Otra compra'],
+  weiter='Continuar', pruef='Revisa tus datos', satz='Por la presente desisto del contrato de la siguiente compra en Truth Files.', ja='Confirmar desistimiento', nein='Cambiar los datos', fertig='Hemos recibido tu desistimiento',
+  play='Si compraste en la aplicación para Android, la compra se hizo a través de Google Play. Allí el reembolso es más rápido, pero también aceptamos tu declaración aquí.',
+  ohne='¿Prefieres no usar el formulario? Escribe a <a href="mailto:post@truthfiles.app?subject=Desistimiento">post@truthfiles.app</a> o a Bernhard Fabek, Holling 2, 48351 Everswinkel, Alemania.',
+  daten='En la <a href="../privacidad/">política de privacidad</a> se explica qué hacemos con tus datos.',
+  js=dict(fehlt=dict(was='Elige la compra.', name='Escribe tu nombre.', email='Revisa el correo electrónico.'), wartet='Enviando…',
+    stoerung='No ha funcionado. Inténtalo de nuevo en un momento o escribe a post@truthfiles.app.', eingang='Recibido el {t} (hora de Alemania).',
+    mail='El acuse de recibo va en camino a {e}. Mira también en la carpeta de spam.', mailSpaeter='Tu declaración está guardada. El acuse de recibo a {e} se retrasa y llegará más tarde.', gebiet='es-ES')),
 }
 
 def _fr(x):
@@ -64,6 +86,8 @@ DATENSCHUTZ = {
 'de': '<p>Wenn du einen Vertrag über unsere Seite „Vertrag widerrufen“ widerrufst, speichert unsere Kasse deinen Namen, deine E-Mail-Adresse, den genannten Kauf, deine freiwilligen Angaben, die Sprache und den Zeitpunkt. Damit bestätigen wir dir den Eingang per E-Mail und bearbeiten den Widerruf. Rechtsgrundlage ist unsere gesetzliche Pflicht (Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 356a BGB). In der Kasse löschen wir diese Angaben nach 400 Tagen; E-Mails dazu bewahren wir so lange auf, wie gesetzliche Fristen es verlangen.</p>',
 'en': '<p>If you withdraw from a contract using our page “Withdraw from contract here”, our checkout service stores your name, your email address, the purchase you named, any optional details, the language and the time. We use this to acknowledge receipt by email and to process the withdrawal. The legal basis is our legal obligation (Art. 6(1)(c) GDPR in conjunction with Section 356a of the German Civil Code). We delete these details from the checkout service after 400 days; related emails are kept for as long as statutory periods require.</p>',
 'fr': '<p>Si vous vous rétractez d’un contrat au moyen de notre page « Renoncer au contrat ici », notre service de paiement enregistre votre nom, votre adresse e-mail, l’achat indiqué, vos précisions facultatives, la langue et l’heure. Ces données nous servent à accuser réception par e-mail et à traiter la rétractation. La base juridique est notre obligation légale (art. 6, paragraphe 1, point c) du RGPD, en lien avec le § 356a du code civil allemand). Nous les supprimons du service de paiement au bout de 400 jours ; les e-mails correspondants sont conservés aussi longtemps que les délais légaux l’exigent.</p>',
+'it': '<p>Se recede da un contratto tramite la nostra pagina «Recedi dal contratto qui», il nostro servizio di pagamento salva il suo nome, il suo indirizzo e-mail, l’acquisto indicato, i dati facoltativi, la lingua e l’ora. Ci servono per confermare la ricezione via e-mail e per gestire il recesso. La base giuridica è il nostro obbligo di legge (art. 6, par. 1, lett. c del GDPR, in combinato disposto con il § 356a del codice civile tedesco). Eliminiamo questi dati dal servizio di pagamento dopo 400 giorni; le relative e-mail vengono conservate finché lo richiedono i termini di legge.</p>',
+'es': '<p>Si desiste de un contrato mediante nuestra página “Desistir del contrato aquí”, nuestro servicio de compra guarda su nombre, su dirección de correo, la compra indicada, los datos que añada voluntariamente, el idioma y la hora. Usamos estos datos para acusar recibo por correo electrónico y para tramitar el desistimiento. La base jurídica es nuestra obligación legal (art. 6, apartado 1, letra c del RGPD, en relación con el § 356a del Código Civil alemán). Los borramos del servicio de compra al cabo de 400 días; los correos correspondientes se conservan durante el tiempo que exijan los plazos legales.</p>',
 }
 DATENSCHUTZ['fr'] = _fr(DATENSCHUTZ['fr'])
 

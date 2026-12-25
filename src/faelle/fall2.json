@@ -241,5 +241,248 @@
       {"q": "Et si je suis dans une impasse ?", "a": "À chaque acte, une question directrice te rappelle ce que tu cherches. Si tu bloques, une aide en trois niveaux va du petit coup de pouce à la réponse claire. L’horloge n’avance que lorsque tu agis. Tu peux réfléchir aussi longtemps que tu veux."},
       {"q": "Combien coûte cette affaire ?", "a": "Le premier acte est gratuit. Tu débloques la suite pour 4,99 € en un seul paiement ; les trois affaires ensemble coûtent 9,99 €. Il n’y a ni abonnement ni publicité."}
     ]
+  },
+ "it": {
+  "case_slug": "la-cantante-di-islington",
+  "case_h": "La cantante di Islington",
+  "h1": "La cantante di Islington: gioco investigativo da una storia vera, Londra 1910",
+  "case_title": "La cantante di Islington – Gioco investigativo da una storia vera | Truth Files",
+  "case_description": "Londra 1910: una cantante di varietà è scomparsa da cinque mesi. Gioco investigativo da una storia vera, in solitaria o in gruppo, tutto recitato. Atto I gratis.",
+  "og_title": "Truth Files – La cantante di Islington",
+  "og_description": "Il sipario è calato, il camerino è pronto, manca solo la cantante. Una storia vera, Londra 1910. Scoprirai che cosa è successo?",
+  "search": "Pagina di presentazione del secondo caso di Truth Files, un gioco investigativo tratto da veri casi storici. Una cantante scompare nella Londra del 1910. Con una lampada si esplora il suo camerino; seguono i personaggi, i luoghi, lo svolgimento del gioco, un assaggio audio e le domande sul caso.",
+  "ort": "Londra",
+  "scene_label": "Il camerino di Stella",
+  "hero_alt": "Un camerino di teatro a Londra intorno al 1910. Allo specchio illuminato è infilata una lettera sigillata; davanti ci sono un cappello di piume, un portacipria e lunghi guanti, e sulla sedia è appoggiato un abito di scena rosso.",
+  "based": "Da una storia vera · Londra 1910",
+  "lines": ["Un teatro di varietà a Londra, estate 1910.", "Il sipario è calato, la sala è vuota.", "Nel suo camerino è ancora tutto pronto."],
+  "big": "Manca solo Stella Marlowe.",
+  "task": "Prendi la lampada. Dai un’occhiata al camerino.",
+  "task_touch": "Passa il dito sull’immagine. Guardati intorno.",
+  "task2": "Continua a cercare. Qui c’è qualcosa che non quadra.",
+  "clues": [{"t": "Allo specchio", "s": "Una busta sigillata. Nessuno l’ha aperta."}, {"t": "Il portacipria", "s": "Aperto, come se fosse uscita solo per un momento."}, {"t": "I guanti", "s": "Sfilati e lasciati lì. Lunghi, da grande serata."}, {"t": "Il cappello", "s": "Piume nere. Dalla seconda fila, dietro, non si vedeva più nulla."}],
+  "verdict_h": "Per Scotland Yard questo non è un caso.",
+  "verdict_q": "Una donna adulta, artista di teatro, per giunta americana. Quelle se ne vanno quando gli pare. Il marito è medico, ha un nome, porta il lutto come si deve. Dov’è il caso?",
+  "verdict_who": "Sovrintendente Briggs, Scotland Yard",
+  "mother_audio": "lp/audio/f2_it_briggs.mp3",
+  "accept": "Indaga lo stesso",
+  "true_kicker": "Un vero caso criminale · Londra 1910",
+  "true_h": "Scomparsa da cinque mesi,<br>e nessuno la cerca.",
+  "true_p": "Stella Marlowe canta nei teatri di varietà di Londra, con una gran voce e cappelli ancora più grandi. Nell’inverno del 1910, di colpo, non c’è più. Suo marito, un medico stimato, riceve le condoglianze. La polizia ha chiuso il fascicolo. Solo un’amica non si dà pace. La storia che c’è dietro è accaduta davvero. Nomi e strade sono cambiati, così la fine non si può cercare in rete.",
+  "board_h": "Tutti conoscevano Stella.<br><em>Ognuno ne conosceva un’altra.</em>",
+  "people": [{"id": "stella", "n": "Stella Marlowe", "r": "la scomparsa, 35 anni", "b": "Cantante di New York. La sua risata si sentiva fin sulla strada."}, {"id": "maud", "n": "Maud Harcourt", "r": "artista di varietà, 46 anni", "b": "L’amica di Stella. Ha sporto denuncia e non si lascia mandare via."}, {"id": "prewitt", "n": "Dottor Alden Prewitt", "r": "medico e marito, 48 anni", "b": "Voce bassa, modi impeccabili. Dalla primavera porta il lutto."}, {"id": "nora", "n": "Nora Hale", "r": "dattilografa, 27 anni", "b": "Batte a macchina da anni le lettere del dottore. Sceglie ogni parola con cura."}, {"id": "dobbs", "n": "Agnes Dobbs", "r": "donna delle pulizie, 58 anni", "b": "Conosce ogni angolo della casa. E sa quando è meglio tacere."}, {"id": "briggs", "n": "Arthur Briggs", "r": "Scotland Yard, 55 anni", "b": "Ha cose più importanti da fare. Dice lui."}],
+  "orte_h": "Una casa, un palcoscenico, una scrivania.",
+  "orte": [{"img": "salon", "t": "La casa di Islington", "p": "Un pianoforte, decine di cornici, tende pesanti. Qui, l’ultima sera di Stella, si è cenato e cantato.", "alt": "Un salotto a Islington intorno al 1910, con pianoforte, poltrona e tante cornici"}, {"img": "varietee", "t": "Il teatro di varietà", "p": "Corde, riflettori, una sala piena di fumo. Dietro le quinte conoscono una Stella diversa da quella di casa.", "alt": "Vista dalle quinte di un teatro di varietà sul palco e sulla sala piena"}, {"img": "yard", "t": "Scotland Yard", "p": "Una scrivania alla finestra, una lampada, il tuo fascicolo. Da qui decidi ogni passo.", "alt": "Un ufficio di Scotland Yard con scrivania e vista sul Tamigi"}],
+  "how_h": "Fino a domenica all’alba. Poi è finita.",
+  "steps": [{"img": "ev_hut", "alt": "Un cappello di piume nere con un boa su una poltrona rossa", "no": "I", "h": "Leggi le tracce", "p": "35 indizi, dal cappello di piume al telegramma. Due di loro, collegati nel modo giusto, ribaltano una storia intera."}, {"img": "ev_foto", "alt": "Una fotografia in una cornice d’argento, accanto una rosa rossa", "no": "II", "h": "Interroga i testimoni", "p": "Dieci persone e 15 bugie. Fai domande, metti le prove sul tavolo e tieni a mente chi evita di rispondere."}, {"img": "ev_akte", "alt": "Un fascio di documenti legato con lo spago sotto una lampada da scrivania", "no": "III", "h": "Formula l’accusa", "p": "Dici che cosa è successo, chi è stato e perché. Dopo la sentenza leggi come finì il caso vero."}],
+  "voice_h": "La signora Dobbs non dice niente. E poi parla.",
+  "voice_p": "Tutti i personaggi hanno una voce propria, in italiano, tedesco, inglese, francese e spagnolo. Qui la donna delle pulizie parla della signora di casa.",
+  "voice_tag": "Assaggio dall’atto I",
+  "audio": "lp/audio/f2_it_dobbs.mp3",
+  "audio_len": "0:07",
+  "file_tab": "Fascicolo 2",
+  "case_meta": "Londra 1910 · da 1,5 a 2,5 ore · da 1 a 12 persone · dai 16 anni",
+  "case_p": "Una donna che tutti conoscevano scompare, e per mesi nessuno si fa domande. Fino a domenica all’alba puoi cambiare le cose.",
+  "play_free": "Gioca gratis l’atto I",
+  "case_fine": "Il resto si sblocca con un unico pagamento di 4,99 €. Nessun account, nessuna pubblicità, nessun abbonamento. Con l’audio è ancora più bello.",
+  "fakten": [["Luogo ed epoca", "Londra, luglio 1910"], ["Durata", "da 1,5 a 2,5 ore, si può interrompere quando si vuole"], ["Persone", "in solitaria, in due o in gruppo con 2–6 dispositivi"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"], ["Dispositivi", "cellulare, tablet, computer"]],
+  "fragen_h": "Domande su questo gioco investigativo.",
+  "fragen": [{"q": "«La cantante di Islington» è accaduto davvero?", "a": "Il nucleo è un vero caso criminale della Londra del 1910, poi risolto. Nomi, strade e alcuni personaggi secondari sono cambiati. Quale caso ci sia dietro lo scopri solo dopo la tua accusa."}, {"q": "Devo aver giocato prima il caso 1?", "a": "No, ogni caso è a sé. Solo in archivio, tra un fascicolo e l’altro, c’è una piccola storia che prosegue a ogni caso risolto."}, {"q": "Possiamo giocare il caso in due o in gruppo?", "a": "Sì, in entrambi i modi. In due basta uno schermo: una persona legge ad alta voce, l’altra fa attenzione alle contraddizioni. In gruppo indagate con 2–6 dispositivi, al tavolo della cucina o in videochiamata, e ognuno ha cartelle diverse del fascicolo. Si può giocare fino in dodici. Anche in gruppo l’atto I è gratis. Dopo basta che una persona abbia sbloccato il caso.", "link": ["/g/?f=fall2&lang=it", "Crea un gruppo per il caso 2"]}, {"q": "E se mi blocco?", "a": "In ogni atto una domanda guida ti dice a che punto sei. Se ti areni, c’è un aiuto in tre livelli, dalla piccola spinta all’indicazione chiara. L’orologio va avanti solo quando fai qualcosa. Per riflettere hai tutto il tempo che vuoi."}, {"q": "Quanto costa il caso?", "a": "Il primo atto è gratis. Il resto si sblocca con un unico pagamento di 4,99 €, tutti e tre i casi insieme costano 9,99 €. Non ci sono abbonamenti né pubblicità."}]
+ },
+ "es": {
+ "case_slug": "la-cantante-de-islington",
+ "case_h": "La cantante de Islington",
+ "h1": "La cantante de Islington: juego de detectives basado en un caso real, Londres, 1910",
+ "case_title": "La cantante de Islington – Juego de detectives, caso real | Truth Files",
+ "case_description": "Londres, 1910: una cantante de variedades lleva cinco meses desaparecida. Juego de detectives basado en un caso real, en solitario o en grupo. Acto I gratis.",
+ "og_title": "Truth Files – La cantante de Islington",
+ "og_description": "Ha caído el telón, el vestuario está preparado, solo falta la cantante. Un caso real, Londres, 1910. ¿Descubrirás qué pasó?",
+ "search": "Página de presentación del segundo caso de Truth Files, un juego de detectives basado en casos históricos reales. Una cantante desaparece en el Londres de 1910. Con una lámpara se registra su camerino; después vienen los personajes, los lugares, cómo se juega, una muestra de voz y preguntas sobre el caso.",
+ "ort": "Londres",
+ "scene_label": "El camerino de Stella",
+ "hero_alt": "Un camerino de teatro en Londres hacia 1910. En el espejo iluminado hay una carta lacrada; delante, un sombrero de plumas, una polvera y unos guantes largos; sobre la silla cuelga un vestido rojo de escena.",
+ "based": "Basado en un caso real · Londres, 1910",
+ "lines": [
+  "Un teatro de variedades de Londres, verano de 1910.",
+  "Ha caído el telón, el teatro está vacío.",
+  "En su camerino sigue todo preparado."
+ ],
+ "big": "Solo falta Stella Marlowe.",
+ "task": "Toma la lámpara. Echa un vistazo al camerino.",
+ "task_touch": "Pasa el dedo por la imagen. Echa un vistazo.",
+ "task2": "Sigue buscando. Aquí hay algo que no encaja.",
+ "clues": [
+  {
+   "t": "En el espejo",
+   "s": "Un sobre lacrado. Nadie lo ha abierto."
+  },
+  {
+   "t": "La polvera",
+   "s": "Abierta, como si solo hubiera salido un momento."
+  },
+  {
+   "t": "Los guantes",
+   "s": "Quitados y olvidados. Largos, para la gran entrada en escena."
+  },
+  {
+   "t": "El sombrero",
+   "s": "Plumas negras. Desde la segunda fila, detrás de él ya no se veía nada."
   }
+ ],
+ "verdict_h": "Para Scotland Yard, aquí no hay caso.",
+ "verdict_q": "Una mujer adulta, artista y, para colmo, americana. Se van cuando les da la gana. El marido es médico, tiene buen nombre, guarda luto como es debido. ¿Dónde está el caso?",
+ "verdict_who": "Superintendente Briggs, Scotland Yard",
+ "mother_audio": "lp/audio/f2_es_briggs.mp3",
+ "accept": "Investigar de todos modos",
+ "true_kicker": "Crimen real · Londres, 1910",
+ "true_h": "Cinco meses sin ella<br>y nadie la busca.",
+ "true_p": "Stella Marlowe canta en los teatros de variedades de Londres, con una gran voz y sombreros aún más grandes. En el invierno de 1910 desaparece de repente. Su marido, un médico respetado, recibe el pésame. La policía ha cerrado el expediente. Solo una amiga no se rinde. La historia que hay detrás ocurrió de verdad. Hemos cambiado los nombres y las calles para que el desenlace no se pueda buscar.",
+ "board_h": "Todo el mundo conocía a Stella.<br><em>Cada cual, a una distinta.</em>",
+ "people": [
+  {
+   "id": "stella",
+   "n": "Stella Marlowe",
+   "r": "la desaparecida, 35 años",
+   "b": "Cantante de Nueva York. Su risa se oía hasta en la calle."
+  },
+  {
+   "id": "maud",
+   "n": "Maud Harcourt",
+   "r": "artista de variedades, 46 años",
+   "b": "La amiga de Stella. Puso la denuncia y no se deja despachar."
+  },
+  {
+   "id": "prewitt",
+   "n": "Dr. Alden Prewitt",
+   "r": "médico y marido, 48 años",
+   "b": "Voz baja, modales impecables. Va de luto desde la primavera."
+  },
+  {
+   "id": "nora",
+   "n": "Nora Hale",
+   "r": "mecanógrafa, 27 años",
+   "b": "Lleva años pasando a máquina las cartas del doctor. Mide cada palabra."
+  },
+  {
+   "id": "dobbs",
+   "n": "Agnes Dobbs",
+   "r": "mujer de la limpieza, 58 años",
+   "b": "Conoce cada rincón de la casa. Y sabe cuándo es mejor callar."
+  },
+  {
+   "id": "briggs",
+   "n": "Arthur Briggs",
+   "r": "Scotland Yard, 55 años",
+   "b": "Tiene cosas más importantes que hacer. Eso dice."
+  }
+ ],
+ "orte_h": "Una casa, un escenario, un escritorio.",
+ "orte": [
+  {
+   "img": "salon",
+   "t": "La casa de Islington",
+   "p": "Un piano, decenas de retratos enmarcados, cortinas pesadas. Aquí se cenó y se cantó la última noche de Stella.",
+   "alt": "Un salón de Islington hacia 1910, con piano, sillón y muchos retratos enmarcados"
+  },
+  {
+   "img": "varietee",
+   "t": "El teatro de variedades",
+   "p": "Cuerdas, focos, una sala llena de humo. Entre bastidores conocen a una Stella distinta de la que había en casa.",
+   "alt": "Vista desde los bastidores de un teatro de variedades hacia el escenario y la sala llena"
+  },
+  {
+   "img": "yard",
+   "t": "Scotland Yard",
+   "p": "Un escritorio junto a la ventana, una lámpara, tu expediente. Desde aquí planeas cada paso.",
+   "alt": "Un despacho de Scotland Yard con escritorio y vistas al Támesis"
+  }
+ ],
+ "how_h": "Hasta el domingo de madrugada. Y se acabó.",
+ "steps": [
+  {
+   "img": "ev_hut",
+   "alt": "Un sombrero negro de plumas y una boa sobre un sillón rojo",
+   "no": "I",
+   "h": "Leer los indicios",
+   "p": "35 indicios, del sombrero de plumas al telegrama. Dos de ellos, bien conectados, echan abajo una historia entera."
+  },
+  {
+   "img": "ev_foto",
+   "alt": "Una fotografía en un marco de plata y, al lado, una rosa roja",
+   "no": "II",
+   "h": "Interrogar a los testigos",
+   "p": "Diez personas y 15 mentiras. Preguntas, pones las pruebas sobre la mesa y te fijas en quién se sale por la tangente."
+  },
+  {
+   "img": "ev_akte",
+   "alt": "Un legajo atado bajo una lámpara de escritorio",
+   "no": "III",
+   "h": "Presentar la acusación",
+   "p": "Dices qué pasó, quién fue y por qué. Tras la sentencia lees cómo terminó el caso real."
+  }
+ ],
+ "voice_h": "La señora Dobbs no dice nada. Hasta que lo dice.",
+ "voice_p": "Todos los personajes tienen su propia voz, en español, inglés, francés, italiano y alemán. Aquí, la mujer de la limpieza habla de la señora de la casa.",
+ "voice_tag": "Muestra del acto I",
+ "audio": "lp/audio/f2_es_dobbs.mp3",
+ "audio_len": "0:07",
+ "file_tab": "Expediente 2",
+ "case_meta": "Londres, 1910 · De 1,5 a 2,5 horas · De 1 a 12 personas · A partir de 16 años",
+ "case_p": "Desaparece una mujer a la que todo el mundo conocía y, durante meses, a nadie le extraña. Tienes hasta el domingo de madrugada para cambiarlo.",
+ "play_free": "Jugar gratis el acto I",
+ "case_fine": "El resto se desbloquea con un único pago de 4,99 €. Sin cuenta, sin publicidad, sin suscripción. Con sonido se disfruta más.",
+ "fakten": [
+  [
+   "Lugar y época",
+   "Londres, julio de 1910"
+  ],
+  [
+   "Duración",
+   "De 1,5 a 2,5 horas, con pausas cuando quieras"
+  ],
+  [
+   "Personas",
+   "en solitario, en pareja o en grupo con 2 a 6 dispositivos"
+  ],
+  [
+   "Edad",
+   "a partir de 16 años"
+  ],
+  [
+   "Idiomas",
+   "español, inglés, francés, italiano y alemán, con todas las voces"
+  ],
+  [
+   "Dispositivos",
+   "teléfono, tableta, portátil"
+  ]
+ ],
+ "fragen_h": "Preguntas sobre este caso.",
+ "fragen": [
+  {
+   "q": "¿“La cantante de Islington” ocurrió de verdad?",
+   "a": "En esencia es un crimen resuelto del Londres de 1910. Hemos cambiado los nombres, las calles y algunos personajes secundarios. Qué caso hay detrás solo lo sabrás después de presentar tu acusación."
+  },
+  {
+   "q": "¿Tengo que haber jugado antes el caso 1?",
+   "a": "No, cada caso es independiente. Solo en el archivo, entre un expediente y otro, hay una pequeña historia que avanza con cada caso resuelto."
+  },
+  {
+   "q": "¿Se puede jugar en pareja o en grupo?",
+   "a": "Sí, de las dos formas. En pareja basta una pantalla: una persona lee en voz alta y la otra busca contradicciones. En grupo se investiga con 2 a 6 dispositivos, en la mesa de la cocina o por videollamada, y cada uno guarda carpetas distintas del expediente. Pueden participar hasta doce personas. También en grupo el acto I es gratis. Después basta con que una persona haya desbloqueado el caso.",
+   "link": [
+    "/g/?f=fall2&lang=es",
+    "Crear un grupo para el caso 2"
+   ]
+  },
+  {
+   "q": "¿Y si no sé cómo seguir?",
+   "a": "En cada acto, una pregunta clave te dice de qué se trata en ese momento. Si te atascas, hay ayuda en tres niveles, desde un empujoncito hasta una indicación clara. El reloj solo corre cuando haces algo. Pensar, puedes pensar todo lo que quieras."
+  },
+  {
+   "q": "¿Cuánto cuesta el caso?",
+   "a": "El primer acto es gratis. El resto se desbloquea con un único pago de 4,99 €; los tres casos juntos cuestan 9,99 €. No hay suscripción ni publicidad."
+  }
+ ]
+}
 }

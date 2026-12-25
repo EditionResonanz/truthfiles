@@ -11,14 +11,14 @@ e = lambda s: html.escape(s, quote=True)
 R = '../../'
 ZAHLEN = {1: (29, 11, 15), 2: (35, 10, 15), 3: (26, 10, 17)}   # Indizien, Personen, Lügen, wie auf den Fallseiten und im Spiel gezählt
 SEITEN = {1: 39, 2: 45, 3: 36}                                   # Seiten der Druck-PDFs, in allen Sprachen gleich
-LAND = {'de': (1, 2, 3), 'en': (2, 3, 1), 'fr': (2, 1, 3)}       # Reihenfolge der Fälle: der aus dem eigenen Land zuerst
+LAND = {'de': (1, 2, 3), 'en': (2, 3, 1), 'fr': (2, 1, 3), 'it': (1, 2, 3), 'es': (1, 2, 3)}       # Reihenfolge der Fälle: der aus dem eigenen Land zuerst
 ABEND = ['fall2/img/titel', 'lp/zeugen2', 'lp/ev_briefe', 'img/amtszimmer']
 # Hörproben aus Akt I, dieselben Sätze wie im Spiel
 STIMMEN = [
     ('mutter', '{l}_mutter', 'lp/auguste', 'Auguste Wendler', None),
-    ('dobbs', 'f2_{l}_dobbs', 'fall2/img/dobbs', 'Agnes Dobbs', {'de': 'Laut. Hat mit Schuhen nach dem Kater geworfen. Aber Weihnachten gab’s einen ganzen Schinken. Das tut nicht jede.', 'en': 'Loud. Threw shoes at the cat. But at Christmas there was a whole ham. Not every lady does that.', 'fr': 'Bruyante. Elle lançait des chaussures au matou. Mais à Noël, j’avais un jambon entier. Y en a pas beaucoup qui font ça.'}),
+    ('dobbs', 'f2_{l}_dobbs', 'fall2/img/dobbs', 'Agnes Dobbs', {'de': 'Laut. Hat mit Schuhen nach dem Kater geworfen. Aber Weihnachten gab’s einen ganzen Schinken. Das tut nicht jede.', 'en': 'Loud. Threw shoes at the cat. But at Christmas there was a whole ham. Not every lady does that.', 'fr': 'Bruyante. Elle lançait des chaussures au matou. Mais à Noël, j’avais un jambon entier. Y en a pas beaucoup qui font ça.', 'it': 'Rumorosa. Tirava le scarpe al gatto. Ma a Natale c’era un prosciutto intero. Mica tutte lo fanno.', 'es': 'Ruidosa. Le tiraba zapatos al gato. Pero en Navidad me daba un jamón entero. Eso no lo hace cualquiera.'}),
     ('briggs', 'f2_{l}_briggs', 'fall2/img/briggs', 'Arthur Briggs', None),
-    ('keough', 'f3_{l}_keough', 'fall3/img/keough', 'Dan Keough', {'de': 'Einen Brief, einen Anruf, einen verschwundenen Jungen. Und einen Staatsanwalt, der heute Abend einen Namen in der Zeitung sehen will. Ich hab schon Fälle mit weniger gelöst. Aber selten.', 'en': 'A letter, a phone call, a missing boy. And a state’s attorney who wants to see a name in the papers tonight. I’ve solved cases with less. Not often.', 'fr': 'Une lettre, un appel, un garçon disparu. Et un procureur qui veut voir un nom dans le journal ce soir. J’ai déjà résolu des affaires avec moins que ça. Mais rarement.'}),
+    ('keough', 'f3_{l}_keough', 'fall3/img/keough', 'Dan Keough', {'de': 'Einen Brief, einen Anruf, einen verschwundenen Jungen. Und einen Staatsanwalt, der heute Abend einen Namen in der Zeitung sehen will. Ich hab schon Fälle mit weniger gelöst. Aber selten.', 'en': 'A letter, a phone call, a missing boy. And a state’s attorney who wants to see a name in the papers tonight. I’ve solved cases with less. Not often.', 'fr': 'Une lettre, un appel, un garçon disparu. Et un procureur qui veut voir un nom dans le journal ce soir. J’ai déjà résolu des affaires avec moins que ça. Mais rarement.', 'it': 'Una lettera, una telefonata, un ragazzo scomparso. E un procuratore che stasera vuole vedere un nome sul giornale. Ho risolto casi con meno. Ma di rado.', 'es': 'Una carta, una llamada, un muchacho desaparecido. Y un fiscal que esta noche quiere ver un nombre en el periódico. He resuelto casos con menos. Pero pocos.'}),
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 def fr_zeichen(x):
@@ -171,7 +171,7 @@ class Themen:
         g = [b['org'](), b['website'](),
              {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['description'], 'inLanguage': l, 'isPartOf': {'@id': f'{b["BASE"]}/#website'},
               'about': {'@id': f'{b["BASE"]}/#game'}, 'primaryImageOfPage': f'{b["BASE"]}/{d["bild"]}.webp', 'dateModified': b['site']['lastmod'], 'breadcrumb': {'@id': url + '#pfad'}},
-             {'@type': 'BreadcrumbList', '@id': url + '#pfad', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Truth Files', 'item': b['home_url'](l)}, {'@type': 'ListItem', 'position': 2, 'name': t['h1'], 'item': url}]},
+             {'@type': 'BreadcrumbList', '@id': url + '#pfad', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Truth Files', 'item': b['home_url'](l)}, {'@type': 'ListItem', 'position': 2, 'name': t['h1'].replace('\u00ad', ''), 'item': url}]},
              b['game'](l),
              {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}]
         if d['id'] == 'wahr':
@@ -202,12 +202,12 @@ class Themen:
             '- Players: solo, two people, or a group of 2 to 6 devices (up to 12 people); remote play works with a join code',
             '- Playing time: 1.5 to 2.5 hours per case',
             f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, cases 2 and 3 EUR {b["PREIS"][2]} each, all three EUR {b["PAKET"]}. One unlock covers a whole group.',
-            '- Languages: English, German, French; all characters are voiced (AI voices) and every line can be read',
+            '- Languages: English, German, French, Italian, Spanish; all characters are voiced (AI voices) and every line can be read',
             '- Printable case files (PDF, standard and ink-saving) are included with an unlocked case',
             '- Names and some side settings are changed; the historical background is revealed after the player makes a charge',
             f'- Android app: {b["PLAY_URL"]}', '- Contact: post@truthfiles.app']
         for l in sorted(self.L, key=lambda x: x != 'en'):
             t = b['T'][l]; o += ['', f'## {t["name"]}', '', f'- [{t["title"]}]({b["home_url"](l)})']
             o += [f'- [{b["txt"](l, n)["case_h"]}]({b["case_url"](l, n)}): {b["txt"](l, n)["case_description"]}' for n in b['FAELLE']]
-            o += [f'- [{d[l]["h1"]}]({self.url(d, l)}): {d[l]["description"]}' for d in self.D]
+            o += [f'- [{d[l]["h1"].replace(chr(173), '')}]({self.url(d, l)}): {d[l]["description"]}' for d in self.D]
         return '\n'.join(o) + '\n'

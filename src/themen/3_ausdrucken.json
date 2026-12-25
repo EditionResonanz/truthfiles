@@ -92,4 +92,123 @@
   {"q": "Celui qui imprime ne voit-il pas la solution ?", "a": "La solution ne figure pas dans les dossiers. Les pièces se plient sans être lues, et celui qui imprime joue comme tout le monde."},
   {"q": "Faut-il imprimer en couleur ?", "a": "Non. La version économe est dessinée pour le noir et blanc. Avec « niveaux de gris » et « brouillon » dans la fenêtre d’impression, vous économisez encore plus."}],
  "schluss_h": "Écouter d’abord, imprimer ensuite."
-}}
+},
+ "it": {
+  "slug": "gioco-investigativo-da-stampare",
+  "fuss": "Gioco investigativo da stampare",
+  "title": "Gioco investigativo da stampare per adulti | Truth Files",
+  "description": "Gioco investigativo da stampare per adulti: fascicoli in PDF, cartelle per ogni ruolo, indagine con l’app. Da 36 a 45 pagine per caso, anche salvainchiostro.",
+  "h1": "Gioco investi­gativo da stampare",
+  "lead": "La carta fruscia, la lampada è accesa, e davanti a ognuno c’è una cartella con il proprio ruolo. I fascicoli li stampate voi, le voci e l’orologio del caso li mette l’app.",
+  "btn": "Giocate gratis l’atto I",
+  "regler": {"h": "Di pregio o salvainchiostro", "p": "Ogni caso è disponibile in due edizioni. Spostate il cursore e confrontate le copertine.", "a": "Edizione di pregio", "b": "Edizione salvainchiostro", "label": "Confronto tra le due edizioni", "note": "L’edizione salvainchiostro fa a meno delle superfici scure. Secondo la nostra misurazione della superficie stampata, consuma circa il 90 per cento di inchiostro in meno."},
+  "inhalt_h": "Che cosa esce dalla stampante",
+  "inhalt_p": "Per ogni caso un PDF in formato A4. Contiene sei fogli cartella per i ruoli, documenti aperti, reperti sigillati da piegare, un foglio «Chi era dove, e quando?» da compilare, l’atto d’accusa e una pagina per chi ospita.",
+  "seiten": "pagine",
+  "schritte_h": "La serata in sei passi",
+  "schritte": [{"h": "Stampate", "p": "Solo fronte, su fogli A4. A colori è più bello, ma basta il bianco e nero."}, {"h": "Distribuite le cartelle", "p": "Sei fogli per sei ruoli. Se siete di meno, qualcuno ne riceve più di uno."}, {"h": "Piegate senza leggere", "p": "I reperti si chiudono lungo la linea tratteggiata. Così anche chi ospita non sa nulla."}, {"h": "Allestite il deposito dei reperti", "p": "La pila dei fogli piegati va al centro del tavolo."}, {"h": "Giocate con l’app", "p": "Quando l’app annuncia un nuovo reperto per la vostra cartella, prendete dalla pila il foglio con quel numero."}, {"h": "Scoperto sul tavolo", "p": "Chi appunta qualcosa alla bacheca mette il foglio sul tavolo, dove tutti lo vedono."}],
+  "warum_h": "Perché carta e app insieme",
+  "warum_p": "I giochi solo da stampare hanno bisogno di qualcuno che conosca la soluzione e conduca la serata. In Truth Files lo fa l’app: dà voce ai testimoni, apre i nuovi documenti al momento giusto e conta i voti. La carta rende vivo il tavolo. Ci si passa i fogli, si cerchia qualcosa, si scrivono nomi a margine.",
+  "fakten_h": "L’essenziale prima di stampare",
+  "fakten": [["File", "PDF in A4, due edizioni, compresi nell’acquisto di un caso"], ["Prezzo", "caso 1 per 2,99 €, casi 2 e 3 per 4,99 € ciascuno, tutti e tre 9,99 €"], ["Gratis per provare", "l’atto I di ogni caso nell’app; i fascicoli da stampare arrivano dopo lo sblocco"], ["Persone", "da 2 a 12, con 2–6 dispositivi"], ["Vi servono", "stampante, penne e un cellulare, tablet o computer per ogni persona o coppia"], ["Per l’atmosfera", "graffette, spago, mollette, lume di candela"]],
+  "faq_h": "Domande sulla stampa",
+  "faq": [{"q": "Posso scaricare gratis i fascicoli?", "a": "No, i fascicoli da stampare fanno parte del caso sbloccato. Gratis è l’atto I nell’app. Così capite prima se il caso vi piace."}, {"q": "Si può giocare del tutto senza cellulare?", "a": "No. Interrogatori, orologio, votazione e accusa si svolgono nell’app. La carta è il complemento sul tavolo."}, {"q": "Chi stampa non vede la soluzione?", "a": "La soluzione non è nei documenti. I reperti si possono piegare senza leggerli, e chi stampa gioca normalmente con gli altri."}, {"q": "Devo stampare a colori?", "a": "No. L’edizione salvainchiostro è disegnata per il bianco e nero. Con «Scala di grigi» e «Bozza» nella finestra di stampa risparmiate ancora di più."}],
+  "schluss_h": "Prima ascoltate, poi stampate."
+ },
+ "es": {
+ "slug": "juego-de-misterio-para-imprimir",
+ "fuss": "Juego de misterio para imprimir",
+ "title": "Juego de misterio para imprimir, para adultos | Truth Files",
+ "description": "Juego de misterio para adultos en casa: imprime los expedientes en PDF, reparte las carpetas e investiga con la aplicación. De 36 a 45 páginas por caso.",
+ "h1": "Juego de misterio para imprimir",
+ "lead": "Cruje el papel, arde la lámpara y cada persona tiene delante una carpeta con su nombre. Los expedientes los imprimes tú; las voces y el reloj del caso los pone la aplicación.",
+ "btn": "Jugar gratis el acto I",
+ "regler": {
+  "h": "De lujo o de bajo consumo",
+  "p": "Cada caso viene en dos versiones. Mueve el control y compara las portadas.",
+  "a": "Edición de lujo",
+  "b": "Ahorro de tinta",
+  "label": "Comparación de las dos versiones",
+  "note": "La versión de ahorro no tiene fondos oscuros. Según nuestra medición de la superficie impresa, gasta alrededor de un 90 % menos de tinta."
+ },
+ "inhalt_h": "Lo que sale de la impresora",
+ "inhalt_p": "Un PDF en formato A4 por caso. Contiene seis hojas de carpeta para los papeles, expedientes abiertos, pruebas selladas para doblar, una hoja “¿Quién estaba dónde y cuándo?” para rellenar, el escrito de acusación y una página para quien organiza.",
+ "seiten": "páginas",
+ "schritte_h": "La velada en seis pasos",
+ "schritte": [
+  {
+   "h": "Imprimir",
+   "p": "En A4, por una sola cara. En color queda más bonito, pero basta con blanco y negro."
+  },
+  {
+   "h": "Repartir las carpetas",
+   "p": "Seis hojas para seis papeles. Si hay menos personas, alguien recibe varias."
+  },
+  {
+   "h": "Doblar sin leer",
+   "p": "Las pruebas se cierran por la línea de puntos. Así, quien organiza tampoco sabe nada."
+  },
+  {
+   "h": "Montar el depósito de pruebas",
+   "p": "El montón de hojas dobladas va en el centro de la mesa."
+  },
+  {
+   "h": "Jugar con la aplicación",
+   "p": "Cuando la aplicación anuncia una pieza nueva para tu carpeta, tomas del montón la hoja con esa referencia."
+  },
+  {
+   "h": "Sobre la mesa, a la vista",
+   "p": "Quien clava algo en el tablero deja la hoja donde la vea todo el grupo."
+  }
+ ],
+ "warum_h": "Por qué papel y aplicación juntos",
+ "warum_p": "Los juegos solo impresos necesitan a alguien que conozca la solución y dirija la velada. En Truth Files lo hace la aplicación: da voz a los testigos, abre nuevos expedientes en el momento justo y cuenta los votos. El papel da vida a la mesa. Las hojas pasan de mano en mano, se rodea algo con un círculo, se apuntan nombres al margen.",
+ "fakten_h": "Lo más importante antes de imprimir",
+ "fakten": [
+  [
+   "Archivos",
+   "PDF en A4, dos versiones, incluidos al comprar un caso"
+  ],
+  [
+   "Precio",
+   "Caso 1 por 2,99 €, casos 2 y 3 por 4,99 € cada uno, los tres por 9,99 €"
+  ],
+  [
+   "Gratis antes de comprar",
+   "El acto I de cada caso en la aplicación; los expedientes para imprimir llegan al desbloquearlo"
+  ],
+  [
+   "Personas",
+   "De 2 a 12, con 2 a 6 dispositivos"
+  ],
+  [
+   "Hace falta",
+   "Impresora, algo para escribir y un teléfono, tableta o portátil por persona o por pareja"
+  ],
+  [
+   "Queda muy bien con",
+   "Clips, cordel, pinzas para la ropa, luz de velas"
+  ]
+ ],
+ "faq_h": "Preguntas sobre la impresión",
+ "faq": [
+  {
+   "q": "¿Puedo descargar gratis los expedientes?",
+   "a": "No, los expedientes para imprimir forman parte del caso desbloqueado. Lo que es gratis es el acto I en la aplicación. Así puedes ver antes si te gusta el caso."
+  },
+  {
+   "q": "¿Se puede jugar sin ningún teléfono?",
+   "a": "No. Los interrogatorios, el reloj, las votaciones y la acusación están en la aplicación. El papel es el complemento sobre la mesa."
+  },
+  {
+   "q": "Quien imprime, ¿no ve la solución?",
+   "a": "La solución no está en los papeles. Las pruebas se pueden doblar sin leerlas, y quien imprime juega como todo el mundo."
+  },
+  {
+   "q": "¿Hay que imprimir en color?",
+   "a": "No. La versión de ahorro de tinta está dibujada para blanco y negro. Si eliges “escala de grises” y “borrador” al imprimir, gastas todavía menos."
+  }
+ ],
+ "schluss_h": "Primero escuchar, después imprimir."
+}
+}

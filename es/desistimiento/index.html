@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desistir del contrato aquí · Truth Files</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>body{margin:0;background:#0b0908;color:#efe6d4;font:17px/1.6 Georgia,'Times New Roman',serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.brand{color:#efe6d4;text-decoration:none;font:italic 700 22px Georgia,serif}.brand b{color:#b3261e}
+main{max-width:720px;margin:0 auto;padding:24px 22px 70px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:.4em 0 .3em}
+h2{font-size:22px;margin:1.8em 0 .4em;color:#e7c98d}
+p,li{color:#d8cdb8;overflow-wrap:anywhere}a{color:#c9a25c}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25c;margin:0}
+.lead{font-size:20px}.btn{display:inline-block;margin-top:18px;background:#9b1c1c;color:#fff;text-decoration:none;padding:13px 22px;font:600 16px system-ui,sans-serif}
+.dim{color:#9d917c;font-size:15px}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><span>Truth</span> <b>Files</b></a></header>
+<main>
+<style>
+.wr{margin-top:28px}.wr[hidden],.wr [hidden]{display:none}
+.wr label{display:block;margin:0 0 18px;font:600 15px system-ui,sans-serif;color:#efe6d4}
+.wr label small{font-weight:400;color:#b5a892}
+.wr input,.wr select{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 12px;font:16px system-ui,sans-serif;color:#efe6d4;background:#17110e;border:1px solid #7d6a50;border-radius:3px}
+.wr select option{background:#17110e;color:#efe6d4}
+.wr [aria-invalid=true]{border-color:#ff8a7a}
+.wr :focus-visible{outline:3px solid #e7c98d;outline-offset:2px}
+.wr .btn{border:0;cursor:pointer;margin:6px 12px 0 0;border-radius:3px}.wr .btn:disabled{opacity:.6;cursor:default}
+.wr .leise{background:none;border:0;color:#c9a25c;text-decoration:underline;font:16px system-ui,sans-serif;padding:13px 0;cursor:pointer}
+.wr dl{margin:0 0 18px;border-top:1px solid #3a2c22}.wr dt{margin-top:12px;font:13px system-ui,sans-serif;color:#b5a892}.wr dd{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #3a2c22;overflow-wrap:anywhere;color:#efe6d4}
+.wr h2{outline:0}.wr .meldung{min-height:1.6em;color:#ffb3a6;font-weight:600}
+</style>
+<p class="kicker">Truth Files</p>
+<h1>Desistir del contrato aquí</h1>
+<p class="lead">Puedes desistir de una compra hecha en el navegador durante 14 días a partir del día de la compra. No tienes que dar ningún motivo.</p>
+<div class="wr" data-widerruf>
+<script type="application/json">{"fehlt": {"was": "Elige la compra.", "name": "Escribe tu nombre.", "email": "Revisa el correo electrónico."}, "wartet": "Enviando…", "stoerung": "No ha funcionado. Inténtalo de nuevo en un momento o escribe a post@truthfiles.app.", "eingang": "Recibido el {t} (hora de Alemania).", "mail": "El acuse de recibo va en camino a {e}. Mira también en la carpeta de spam.", "mailSpaeter": "Tu declaración está guardada. El acuse de recibo a {e} se retrasa y llegará más tarde.", "gebiet": "es-ES", "was": "Compra", "angabe": "Fecha de compra o número de pedido", "name": "Tu nombre", "email": "Correo electrónico"}</script>
+<form novalidate hidden>
+<label>¿De qué compra quieres desistir?<select name="was" required><option value="">Elige una compra</option><option value="fall1">Caso 1: El novio de Silberberg</option><option value="fall2">Caso 2: La cantante de Islington</option><option value="fall3">Caso 3: El rescate de Kenwood</option><option value="paket3">Los tres casos (paquete)</option><option value="stimme">Interrogatorio libre con voz en directo</option><option value="anderer">Otra compra</option></select></label>
+<label>Fecha de compra o número de pedido <small>(opcional)</small><input name="angabe" maxlength="120" autocomplete="off"></label>
+<label>Tu nombre<input name="name" maxlength="80" autocomplete="name" required></label>
+<label>Correo electrónico<input name="email" type="email" inputmode="email" maxlength="254" autocomplete="email" required><small>A esta dirección enviamos el acuse de recibo. Lo mejor es usar la de la compra.</small></label>
+<button class="btn" type="submit">Continuar</button>
+</form>
+<div class="pruefen" hidden><h2>Revisa tus datos</h2><p>Por la presente desisto del contrato de la siguiente compra en Truth Files.</p><dl></dl><button class="btn bestaetigen" type="button">Confirmar desistimiento</button><button class="leise zurueck" type="button">Cambiar los datos</button></div>
+<div class="fertig" hidden><h2>Hemos recibido tu desistimiento</h2><p class="wann"></p><p class="mail"></p></div>
+<p class="meldung" role="status"></p>
+</div>
+<p class="dim">Si compraste en la aplicación para Android, la compra se hizo a través de Google Play. Allí el reembolso es más rápido, pero también aceptamos tu declaración aquí.</p>
+<p class="dim">¿Prefieres no usar el formulario? Escribe a <a href="mailto:post@truthfiles.app?subject=Desistimiento">post@truthfiles.app</a> o a Bernhard Fabek, Holling 2, 48351 Everswinkel, Alemania. En la <a href="../privacidad/">política de privacidad</a> se explica qué hacemos con tus datos.</p>
+<script src="../../lp/widerruf.js" defer></script>
+<p><a class="btn" href="../">Página de inicio</a></p>
+</main>
+</body>
+</html>

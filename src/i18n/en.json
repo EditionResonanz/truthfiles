@@ -188,7 +188,7 @@
     },
     {
       "q": "Which languages are available?",
-      "a": "Truth Files is fully available in English, German and French: website, game, all voices and the printable case files."
+      "a": "Truth Files is fully available in English, German, French, Italian and Spanish: website, game, all voices and the printable case files."
     }
   ],
   "gate_btn": "Open the file",
@@ -479,7 +479,7 @@
     "Handwriting"
   ],
   "themen_h": "Ways to play",
-  "fakten": [["Place and time", "Saxony, May 1907"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+  "fakten": [["Place and time", "Saxony, May 1907"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German, French, Italian and Spanish, fully voiced"], ["Devices", "phone, tablet, laptop"]],
   "fragen_h": "Questions about this whodunit.",
   "fragen_knopf": "Play Act I for free",
   "fragen": [

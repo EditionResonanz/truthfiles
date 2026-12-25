@@ -20,14 +20,14 @@ const PLAN={
  2:{0:{a:'brief',w:'helm',hand:'tinte',kopf:'On His Majesty’s Service',fuss:'Metropolitan Police'},1:{a:'zeitung',b:'t2'},3:{a:'besuch',w:'junge'}},
  3:{0:{a:'telefon',hin:1},5:{a:'zeitung',b:'t3'},6:{a:'brief',w:'junge',hand:'maschine',kopf:'Chicago Daily Ledger'},8:{a:'besuch',w:'schirm'},9:{a:'telefon'},10:{a:'telefon'}},
  4:{courrier:{a:'zeitung',b:'t4'},dec_zeitung:{a:'besuch',w:'hut'},laden_zu:{a:'besuch',w:'melone'},mathilde_fort:{a:'telefon'}}};
-const T={ // DE, EN, FR
- klopft:['Es klopft.','A knock at the door.','On frappe à la porte.'],herein:['Herein!','Come in!','Entrez\u202f!'],
- brief:['Unter der Tür liegt ein Brief.','A letter has been slipped under the door.','Une lettre a été glissée sous la porte.'],aufheben:['Aufheben','Pick it up','Ramasser'],
- telegramm:['Ein Telegramm.','A telegram.','Un télégramme.'],oeffnen:['Öffnen','Open it','Ouvrir'],
- zeitung:['Draußen rufen die Zeitungsjungen.','Newsboys are shouting outside.','Dehors, les crieurs de journaux s’égosillent.'],aufschlagen:['Aufschlagen','Unfold it','Ouvrir le journal'],
- telefon:['Das Telefon klingelt.','The telephone rings.','Le téléphone sonne.'],abheben:['Abheben','Pick up','Décrocher'],hinhoeren:['Hinhören','Listen in','Écouter'],
- dunkel:['Es wird dunkel.','It is getting dark.','La nuit tombe.'],licht:['Licht machen','Light the lamp','Allumer la lampe'],
- boten:['Durch Boten','By hand','Par porteur'],privat:['Persönlich','Personal','Personnel'],schild:['Ermittlungen','Investigations','Enquêtes']};
+const T={ // DE, EN, FR, IT
+ klopft:['Es klopft.','A knock at the door.','On frappe à la porte.',"Bussano alla porta.","Llaman a la puerta."],herein:['Herein!','Come in!','Entrez\u202f!',"Avanti!","¡Adelante!"],
+ brief:['Unter der Tür liegt ein Brief.','A letter has been slipped under the door.','Une lettre a été glissée sous la porte.',"Sotto la porta c’è una lettera.","Hay una carta debajo de la puerta."],aufheben:['Aufheben','Pick it up','Ramasser',"Raccogli","Recogerla"],
+ telegramm:['Ein Telegramm.','A telegram.','Un télégramme.',"Un telegramma.","Un telegrama."],oeffnen:['Öffnen','Open it','Ouvrir',"Apri","Abrirlo"],
+ zeitung:['Draußen rufen die Zeitungsjungen.','Newsboys are shouting outside.','Dehors, les crieurs de journaux s’égosillent.',"Fuori gridano gli strilloni.","Fuera vocean los vendedores de periódicos."],aufschlagen:['Aufschlagen','Unfold it','Ouvrir le journal',"Apri il giornale","Abrir el periódico"],
+ telefon:['Das Telefon klingelt.','The telephone rings.','Le téléphone sonne.',"Squilla il telefono.","Suena el teléfono."],abheben:['Abheben','Pick up','Décrocher',"Rispondi","Descolgar"],hinhoeren:['Hinhören','Listen in','Écouter',"Ascolta","Escuchar"],
+ dunkel:['Es wird dunkel.','It is getting dark.','La nuit tombe.',"Si fa buio.","Está oscureciendo."],licht:['Licht machen','Light the lamp','Allumer la lampe',"Accendi la lampada","Encender la lámpara"],
+ boten:['Durch Boten','By hand','Par porteur',"Tramite fattorino","En mano"],privat:['Persönlich','Personal','Personnel',"Personale","Personal"],schild:['Ermittlungen','Investigations','Enquêtes',"Investigazioni","Investigaciones"]};
 
 /* ---------- Bilder und Klänge ---------- */
 const BI={},TISCH={t1:['t1_an'],t2:['t2_an','t2_zeit'],t3:['t3_an','t3_zeit'],t4:['t4_an']};
@@ -104,7 +104,7 @@ const el=(t,k,p)=>{const e=document.createElement(t);if(k)e.className=k;if(p)p.a
 const bi=(n,p,r,e='px')=>{const i=el('img','',p);i.src=BI[n].src;i.alt='';i.draggable=false;if(r)Object.assign(i.style,{left:r[0]+e,top:r[1]+e,width:r[2]+e,height:r[3]?r[3]+e:'auto'});return i};
 let O=null; // die laufende Ankündigung
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tx=k=>T[k][O.lang==='de'?0:O.lang==='fr'?2:1];
+const tx=k=>T[k][O.lang==='de'?0:O.lang==='fr'?2:O.lang==='it'?3:O.lang==='es'?4:1];
 /* Ein Ablauf aus Schritten. Wer tippt, während noch etwas läuft, springt ans Ende des Schritts (schnell). */
 function zeit(ms,ganz){return new Promise(ok=>{const o=O;if(!o||o.eile||o.zu)return ok();let t=0;const f=()=>{clearTimeout(t);o.wart.delete(f);ok()};t=setTimeout(f,o.ruhig&&!ganz?Math.min(ms,o.ruhigMs):ms);o.wart.add(f)})}
 function beweg(e,kf,ms,{nach=0,art='ease',mal=1}={}){const o=O;if(!o||o.zu)return Promise.resolve();const a=e.animate(kf,{duration:o.ruhig?1:ms,delay:o.ruhig?0:nach,easing:art,fill:'both',iterations:o.ruhig?1:mal});if(o.eile&&mal!==Infinity)a.finish();else{o.anim.add(a);a.onfinish=()=>o.anim.delete(a)}return zeit(ms+nach)}

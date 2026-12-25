@@ -11,7 +11,7 @@ const ERSETZT = ['/fall3/img/cover.webp', '/fall3/img/ev_telegraphon.webp', '/lp
 // M30: auch der App-Einstieg (Startadresse der installierten App), die Sprachseiten, Fall 2 und 3 und der Kaufbaustein
 const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
 // Rund 1 MB: nur vorab, wenn die Verbindung gut ist und niemand Daten spart, oder wenn das Gerät sie schon hatte.
-const WEITER = ['/de/app/', '/en/app/', '/fr/app/', '/fall2/', '/fall3/'];
+const WEITER = ['/de/app/', '/en/app/', '/fr/app/', '/it/app/', '/es/app/', '/fall2/', '/fall3/'];
 const frisch = (c, p) => c.add(new Request(p, {cache: 'no-cache'})).catch(() => {});
 const sparsam = () => { const n = self.navigator && self.navigator.connection; return !!n && (n.saveData || /2g|3g/.test(n.effectiveType || '')); };
 // Adressen mit Kaufnummer, Prüfer-Code oder Bestätigungs-/Abmeldelink werden nie gespeichert (M13).
@@ -75,11 +75,13 @@ self.addEventListener('fetch', e => {
 
 // Hinweis ohne Netz: erklärt, was los ist, und lädt auf Wunsch dieselbe Adresse neu.
 function offline(){
-  const n = ((self.navigator && self.navigator.language) || 'de').slice(0, 2).toLowerCase(), l = n === 'de' || n === 'fr' ? n : 'en';
+  const n = ((self.navigator && self.navigator.language) || 'de').slice(0, 2).toLowerCase(), l = n === 'de' || n === 'fr' || n === 'it' || n === 'es' ? n : 'en';
   const t = {
     de: ['Keine Verbindung', 'Diese Seite ist auf deinem Gerät noch nicht gespeichert. Sobald du wieder online bist, öffnet sie sich hier.', 'Erneut versuchen'],
     en: ['No connection', 'This page is not stored on your device yet. As soon as you are online again, it will open here.', 'Try again'],
-    fr: ['Pas de connexion', 'Cette page n’est pas encore enregistrée sur ton appareil. Dès que tu seras de nouveau en ligne, elle s’ouvrira ici.', 'Réessayer']}[l];
+    it: ["Nessuna connessione", "Questa pagina non è ancora salvata sul tuo dispositivo. Appena torni online, si aprirà qui.", "Riprova"],
+    fr: ['Pas de connexion', 'Cette page n’est pas encore enregistrée sur ton appareil. Dès que tu seras de nouveau en ligne, elle s’ouvrira ici.', 'Réessayer'],
+    es: ["Sin conexión", "Esta página todavía no está guardada en tu dispositivo. En cuanto vuelvas a tener conexión, se abrirá aquí.", "Reintentar"]}[l];
   return new Response(`<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Truth Files</title><meta name="theme-color" content="#0b0908"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0908;color:#efe6d4;font:17px/1.55 Georgia,serif;text-align:center}main{max-width:26em;padding:28px}h1{font-size:28px;margin:0 0 12px}p{color:#d9ccb6;margin:0 0 22px}a{display:inline-block;background:#b01f1f;color:#fff;text-decoration:none;font:700 16px system-ui,sans-serif;padding:14px 22px;border-radius:10px}</style></head><body><main><h1>${t[0]}</h1><p>${t[1]}</p><a href="">${t[2]}</a></main></body></html>`,
     {status: 503, headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
 }

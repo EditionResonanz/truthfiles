@@ -11,6 +11,8 @@ const T = {
   de: { neu: 'neu', blatt: 'Blatt', kapitel: 'Kapitel', titel: 'Truth Files, zum Titelbild' },
   en: { neu: 'new', blatt: 'Sheet', kapitel: 'Chapter', titel: 'Truth Files, to the title page' },
   fr: { neu: 'nouveau', blatt: 'Feuille', kapitel: 'Chapitre', titel: 'Truth Files, vers l’écran titre' },
+  it: { neu: 'nuovo', blatt: 'Foglio', kapitel: 'Capitolo', titel: 'Truth Files, alla copertina' },
+  es: { neu: 'nuevo', blatt: 'Hoja', kapitel: 'Capítulo', titel: 'Truth Files, a la portada' },
 }[L] || null, W = T || { neu: 'new', blatt: 'Sheet', kapitel: 'Chapter', titel: 'Truth Files, to the title page' };
 const setze = (e, o) => { if (e) for (const k in o) if (e.getAttribute(k) !== o[k]) e.setAttribute(k, o[k]); };
 const stand = () => { try { return JSON.parse(localStorage.getItem({ '/fall2/': 'truthfiles_fall2_v1', '/fall3/': 'truthfiles_fall3_v1', '/fall4/': 'truthfiles_fall4_v1' }[location.pathname.replace(/index\.html$/, '')] || 'kaltakte_fall1_v2')) || {}; } catch (e) { return {}; } };

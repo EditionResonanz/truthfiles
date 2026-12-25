@@ -1,0 +1,498 @@
+{
+  "lang": "it",
+  "name": "Italiano",
+  "short": "IT",
+  "play_url": "spiel.html?lang=it",
+  "audio": "lp/audio/it_prolog.mp3",
+  "audio_len": "0:31",
+  "title": "Gioco investigativo su casi veri – True crime online | Truth Files",
+  "description": "Risolvi veri casi criminali in un gioco investigativo: da soli, in due o in gruppo, tutto recitato, su cellulare, tablet e computer. Atto I gratis, senza account.",
+  "og_title": "Truth Files – Lo sposo di Silberberg",
+  "og_description": "Oggi si dovevano celebrare le nozze. Ma lo sposo è morto, seduto nella sua poltrona. Una storia vera. Saprai risolverla?",
+  "search": "Pagina iniziale di un gioco investigativo tratto da veri casi storici. Con una lampada si illumina una scena del delitto al buio e si trovano le tracce; seguono il quadro delle indagini, lo svolgimento del gioco, un assaggio audio e il fascicolo del primo caso. Stile noir dipinto in bruno scuro, carta e rosso sangue.",
+  "lang_label": "Lingua",
+  "scene_label": "La scena del delitto",
+  "hero_alt": "Una stanza all’alba. Nella poltrona siede un morto, sul pavimento c’è una rivoltella, all’armadio è appeso l’abito da sposo.",
+  "based": "Da una storia vera · Sassonia 1907",
+  "lines": [
+    "Il brigadiere se n’è andato.",
+    "La lampada è spenta, il caso è chiuso.",
+    "Qui nessuno cerca più la verità."
+  ],
+  "big": "Tranne te.",
+  "task": "Prendi la lampada. Illumina la stanza.",
+  "task_touch": "Illumina la stanza con il dito.",
+  "task2": "Continua. Qui c’è qualcosa che non torna.",
+  "count": "{n} tracce su 4",
+  "light_on": "Accendi la luce",
+  "clues": [
+    {
+      "t": "Il morto",
+      "s": "Carl Wendler. Sembra essersi appisolato un momento."
+    },
+    {
+      "t": "Sul pavimento",
+      "s": "Una rivoltella. La gendarmeria dice: suicidio."
+    },
+    {
+      "t": "All’armadio",
+      "s": "L’abito da sposo. Stirato, pronto per oggi."
+    },
+    {
+      "t": "Sul cassettone",
+      "s": "Un bouquet da sposa. Rose bianche, una rossa."
+    }
+  ],
+  "verdict_h": "Un caso che nessuno vuole più.",
+  "verdict_q": "La gendarmeria dice che mio figlio si è sparato. Io dico: è stato assassinato. Lei ha tempo fino al suo funerale.",
+  "verdict_who": "Auguste Wendler, madre del morto",
+  "accept": "Inizia l’indagine",
+  "more": "Prima voglio saperne di più",
+  "scroll_label": "Continua verso il basso",
+  "true_kicker": "True crime da risolvere in prima persona",
+  "true_h": "Ogni caso di Truth&nbsp;Files<br>è accaduto davvero.",
+  "true_p": "Raccontiamo casi criminali del passato, tutti risolti. I nomi e i luoghi secondari sono cambiati, il nucleo è vero. Che cosa accadde davvero lo scopri solo dopo aver formulato la tua accusa.",
+  "board_kicker": "Il quadro delle indagini",
+  "board_h": "Uno di loro mente.<br><em>Almeno uno.</em>",
+  "board_hint": "Tocca una foto.",
+  "note": "Appunto",
+  "flip": "Gira l’appunto",
+  "people": [
+    {
+      "id": "lotte",
+      "n": "Lotte Krämer",
+      "r": "la sposa, 22 anni",
+      "b": "Voleva sposarsi il 14 maggio. Oggi."
+    },
+    {
+      "id": "emil",
+      "n": "Emil Wendler",
+      "r": "fratello del morto, 29 anni",
+      "b": "Una notte in bianco. Odora di fumo stantio. E a suo fratello deve un mucchio di soldi."
+    },
+    {
+      "id": "kraemer",
+      "n": "Theodor Krämer",
+      "r": "borgomastro, 55 anni",
+      "b": "Il primo cittadino. Resta in piedi e non offre una sedia."
+    },
+    {
+      "id": "paul",
+      "n": "Paul Hartig",
+      "r": "impiegato, 25 anni",
+      "b": "Si rigira il berretto tra le mani. Dopobarba da poco, sudore freddo."
+    },
+    {
+      "id": "minna",
+      "n": "Minna Lehmann",
+      "r": "domestica, 19 anni",
+      "b": "Accusata di furto. Continua a guardare verso la porta."
+    },
+    {
+      "id": "wenzel",
+      "n": "Ottilie Wenzel",
+      "r": "affittacamere, 61 anni",
+      "b": "È stata lei a trovare il morto. «Un signore così distinto. Così puntuale con l’affitto.»"
+    }
+  ],
+  "how_kicker": "Come si indaga",
+  "how_h": "Tre atti. Un’accusa.",
+  "steps": [
+    {
+      "img": "ev_briefe",
+      "alt": "Lettere e buste",
+      "no": "I",
+      "h": "Raccogli le tracce",
+      "p": "29 indizi: lettere, biglietti del treno, notizie di giornale. Alcuni dicono la verità. Altri no."
+    },
+    {
+      "img": "ev_telegramm",
+      "alt": "Un telegramma",
+      "no": "II",
+      "h": "Interroga i testimoni",
+      "p": "Undici persone, quindici bugie. Fai domande, metti gli indizi sul tavolo e fai attenzione a quello che non dicono."
+    },
+    {
+      "img": "ev_zeitung",
+      "alt": "Un giornale del 1907",
+      "no": "III",
+      "h": "Formula l’accusa",
+      "p": "Chi, come e perché. La tua accusa viene verificata punto per punto. Poi scopri che cosa accadde davvero."
+    }
+  ],
+  "voice_kicker": "Ascolta bene",
+  "voice_h": "Ogni personaggio ha la sua voce.",
+  "voice_p": "Il caso è recitato per intero, dal prologo alla sentenza.",
+  "voice_tag": "Prologo",
+  "play": "Ascolta il prologo",
+  "pause": "Pausa",
+  "file_tab": "Fascicolo 1",
+  "stamp": "Atto I gratis",
+  "case_meta": "Sassonia 1907 · da 1,5 a 2,5 ore · da 1 a 12 persone · dai 16 anni",
+  "case_h": "Lo sposo di Silberberg",
+  "case_p": "Un morto in poltrona, una sposa senza lacrime, un’intera cittadina piena di segreti. E il tempo scorre fino al funerale.",
+  "case_fine": "Senza account, senza pubblicità. Nel browser, sul cellulare come al computer. Con l’audio è ancora più bello.",
+  "case_lang_note": "",
+  "soon": "Altri fascicoli in preparazione",
+  "locked": "Sotto chiave",
+  "tagline": "Casi veri. La tua indagine.",
+  "foot_note": "Tutte le voci sono generate con l’IA. Le immagini dipinte sono state create con l’aiuto di un’IA e non ritraggono le persone reali.",
+  "imprint": "Note legali",
+  "privacy": "Privacy",
+  "imprint_url": "https://truthfiles.app/it/note-legali/",
+  "privacy_url": "https://truthfiles.app/it/privacy/",
+  "withdraw": "Recedi dal contratto qui",
+  "withdraw_url": "https://truthfiles.app/it/recesso/",
+  "og_locale": "it_IT",
+  "h1_sub": "Gioco investigativo tratto da casi veri",
+  "genre": [
+    "Gioco investigativo",
+    "Gioco di detective",
+    "Gioco di enigmi",
+    "True crime"
+  ],
+  "faq_kicker": "Domande frequenti",
+  "faq_h": "Che cosa sapere prima di indagare.",
+  "faq": [
+    {
+      "q": "Che cos’è Truth Files?",
+      "a": "Truth Files è un gioco investigativo per adulti in cui risolvi in prima persona veri casi criminali del passato. Raccogli le tracce, interroghi testimoni e sospettati e alla fine formuli l’accusa. Solo allora scopri che cosa accadde davvero."
+    },
+    {
+      "q": "I casi sono accaduti davvero?",
+      "a": "Sì. Ogni caso si basa su un vero caso criminale del passato, poi risolto. I nomi e alcuni luoghi secondari sono cambiati, così non basta una ricerca per trovare la soluzione. Il nucleo del caso è vero."
+    },
+    {
+      "q": "Il gioco è gratis?",
+      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, tutti e tre i casi insieme per 9,99 €. Non c’è nessun abbonamento."
+    },
+    {
+      "q": "Posso giocare un caso acquistato su più dispositivi?",
+      "a": "Sì, un acquisto vale su un massimo di 3 dispositivi (cellulare, tablet, computer). Apri Truth Files sull’altro dispositivo, tocca nel caso «Hai già acquistato? Sblocca qui» e inserisci l’indirizzo e-mail dell’acquisto. Ricevi via e-mail un codice di sei cifre con cui sblocchi il caso anche lì. Se ti serve un quarto dispositivo, in quel momento ne liberi uno dei precedenti. Gli acquisti fatti nell’app del Play Store sono legati al tuo account Google."
+    },
+    {
+      "q": "Mi serve un’app?",
+      "a": "No. Truth Files funziona direttamente nel browser, su cellulare, tablet o computer. Con l’audio è ancora più bello, perché tutti i personaggi parlano. Ma non è indispensabile: ogni frase recitata si può anche leggere."
+    },
+    {
+      "q": "Quanto dura un caso?",
+      "a": "Da 1,5 a 2,5 ore, a seconda di quanto a fondo indaghi. Puoi interrompere in qualsiasi momento: i tuoi progressi restano salvati nel browser."
+    },
+    {
+      "q": "Si può giocare in due o con gli amici?",
+      "a": "Sì. In due potete indagare su ogni caso davanti a un solo schermo. La modalità di gruppo con ruoli propri è disponibile per tutti e tre i casi. Lì giocate con 2–6 dispositivi, che siano cellulari, tablet o computer: ogni dispositivo riceve un proprio ruolo con i propri documenti, vi unite con un codice e mettete insieme quello che sapete nelle riunioni. Da sette persone in su si condivide un dispositivo in due, così si può giocare fino in dodici. Ogni dispositivo può avere la sua lingua. Non serve essere nella stessa stanza: ognuno gioca sul proprio dispositivo e vi parlate per telefono o in videochiamata."
+    },
+    {
+      "q": "A chi è adatto il gioco?",
+      "a": "A chiunque abbia almeno 16 anni e ami il true crime, i gialli da risolvere e le storie di detective."
+    },
+    {
+      "q": "In quali lingue è disponibile Truth Files?",
+      "a": "Truth Files è disponibile per intero in italiano, tedesco, inglese, francese e spagnolo: sito, gioco, tutte le voci e i fascicoli da stampare."
+    }
+  ],
+  "gate_btn": "Apri il fascicolo",
+  "gate_sound": "Da vivere con l’audio – alza il volume",
+  "gate_quiet": "guarda senza audio",
+  "snd_on": "Audio attivo",
+  "snd_off": "Audio spento",
+  "snd_tap": "Tocca per attivare l’audio",
+  "play_free": "Prova gratis",
+  "case_slug": "lo-sposo-di-silberberg",
+  "case_title": "Lo sposo di Silberberg – Gioco investigativo da una storia vera | Truth Files",
+  "case_description": "Sassonia 1907: la mattina delle nozze lo sposo è morto in poltrona. Gioco investigativo da una storia vera, in solitaria o in gruppo, tutto recitato. Atto I gratis.",
+  "all_cases": "Tutti i casi",
+  "hero_kicker": "Gioco investigativo tratto da casi veri",
+  "hero_h": "Veri casi criminali.<br><em>Indaghi tu.</em>",
+  "hero_p": "Truth Files racconta come gioco casi criminali del passato, tutti risolti. Raccogli le tracce, interroghi testimoni e sospettati e alla fine formuli l’accusa. Poi scopri che cosa accadde davvero.",
+  "cta_play": "Prova gratis il primo caso",
+  "cta_how": "Come funziona",
+  "trust": [
+    "Atto I gratis",
+    "In solitaria o in gruppo con 2–6 dispositivi",
+    "Senza account, senza pubblicità",
+    "Nel browser, su cellulare e computer",
+    "Interamente recitato"
+  ],
+  "how2_kicker": "Come funziona Truth Files",
+  "how2_h": "Quattro passi verso la verità.",
+  "how2": [
+    {
+      "img": "hero",
+      "h": "Apri il caso",
+      "p": "Ogni caso comincia sulla scena del delitto. Ricevi il fascicolo e una scadenza."
+    },
+    {
+      "img": "ev_briefe",
+      "h": "Raccogli le tracce",
+      "p": "Lettere, biglietti del treno, notizie di giornale. Raccogli gli indizi e li appunti al tuo quadro delle indagini."
+    },
+    {
+      "img": "zeugen2",
+      "h": "Interroga i testimoni",
+      "p": "Ogni personaggio ha la sua voce e i suoi segreti. Metti gli indizi sul tavolo e fai attenzione a ogni bugia."
+    },
+    {
+      "img": "ev_zeitung",
+      "h": "Formula l’accusa",
+      "p": "Chi, come e perché? La tua accusa viene verificata. Poi leggi che cosa accadde davvero."
+    }
+  ],
+  "cases_kicker": "I casi",
+  "cases_h": "Scegli il tuo fascicolo.",
+  "case_no": "Caso {n}",
+  "open_case": "Vai al caso",
+  "soon_p": "In preparazione",
+  "feat_kicker": "Che cosa rende speciale Truth Files",
+  "feat_h": "Non è un giallo inventato.",
+  "feats": [
+    {
+      "h": "Accaduto davvero",
+      "p": "Ogni caso si basa su un vero caso criminale, poi risolto. I nomi sono cambiati, il nucleo è vero."
+    },
+    {
+      "h": "Tutto da ascoltare",
+      "p": "Il narratore e i personaggi hanno ciascuno la propria voce. In cuffia è ancora più bello, ma ogni frase si può anche leggere."
+    },
+    {
+      "h": "Immagini dipinte",
+      "p": "Ogni scena è nello stile dei vecchi quadri a olio ed è stata creata con l’aiuto di un’IA, dalla prima traccia alla sentenza."
+    },
+    {
+      "h": "Si gioca subito",
+      "p": "Nessun download, nessun account. Apri il browser e comincia a indagare."
+    }
+  ],
+  "lang_hint": "Questa pagina è disponibile anche in italiano.",
+  "lang_go": "Leggi in italiano",
+  "lang_stay": "Chiudi",
+  "story": [
+    "Ogni fascicolo comincia con una notte come questa.",
+    "Da qualche parte, dietro queste finestre, qualcuno mente.",
+    "E solo tu puoi dimostrarlo."
+  ],
+  "mother_audio": "lp/audio/it_mutter.mp3",
+  "mother_play": "Ascolta",
+  "scroll_hint": "Scorri nella notte",
+  "install": "Installa come app",
+  "install_ios": "In Safari tocca in basso «Condividi» (il quadrato con la freccia) e poi «Aggiungi alla schermata Home».",
+  "post_privacy": "privacy/",
+  "post_nav": "Nuovi casi via e-mail",
+  "cta_group": "Gioca in gruppo",
+  "grp_kicker": "In solitaria o insieme",
+  "grp_h": "Indaga in solitaria, in due o in gruppo con un massimo di sei dispositivi.",
+  "grp_p": "Ogni caso si può risolvere in solitaria o insieme, davanti a un solo schermo. La modalità di gruppo con ruoli propri su più dispositivi è disponibile per tutti e tre i casi. Ogni dispositivo, che sia un cellulare, un tablet o un computer, riceve un proprio ruolo con la propria cartella. Solo quando mettete insieme quello che sapete, il quadro si completa.",
+  "grp": [
+    {
+      "h": "In solitaria",
+      "n": "1 persona",
+      "p": "L’indagine è nelle tue mani: raccogli ogni traccia e alla fine formuli l’accusa."
+    },
+    {
+      "h": "In due",
+      "n": "2 persone",
+      "p": "Insieme davanti a un solo schermo, oppure ciascuno sul proprio dispositivo. Discutete su chi mente."
+    },
+    {
+      "h": "In gruppo",
+      "n": "2–6 dispositivi · casi 1–3",
+      "p": "Su ogni dispositivo c’è una parte diversa del fascicolo, il resto lo scoprite solo parlandovi. Ci si unisce con un codice, senza account. Da sette persone in su si condivide un dispositivo in due, così si gioca fino in dodici."
+    }
+  ],
+  "grp_print": "Per le serate di gioco ci sono anche i fascicoli da stampare.",
+  "grp_btn_solo": "Gioca in solitaria",
+  "grp_btn_group": "Crea un gruppo",
+  "grp_print_link": "Fascicoli da stampare (nella pagina del gruppo)",
+  "stats_h": "Nel primo caso ti aspettano",
+  "stats": [
+    {
+      "n": 29,
+      "t": "indizi"
+    },
+    {
+      "n": 11,
+      "t": "persone"
+    },
+    {
+      "n": 15,
+      "t": "bugie"
+    },
+    {
+      "n": 3,
+      "t": "atti"
+    }
+  ],
+  "lamp_hint": "Muovi la lampada sull’immagine.",
+  "cont_b": "Riprendi:",
+  "cont_akt": "Atto",
+  "cont_arch": "Vai all’archivio",
+  "cont_btn": "Riprendi",
+  "app_play": "spiel.html?lang=it&quelle=app",
+  "app_open": "Apri il fascicolo",
+  "app_case_no": "Caso 1 · Sassonia 1907",
+  "app_p": "La mattina delle nozze lo sposo è morto, seduto nella sua poltrona. Chi, in questa casa, dice la verità?",
+  "app_meta": "Atto I gratis · da 1,5 a 2,5 ore · con l’audio è ancora più bello",
+  "app_site": "Vai al sito",
+  "app_skip": "Salta",
+  "more_cases": [
+    {
+      "h": "La cantante di Islington",
+      "ort": "Londra · 1910",
+      "p": "Una cantante scompare dalla sua casa di Islington. Per cinque mesi nessuno chiede di lei. Poi il fascicolo arriva sulla tua scrivania."
+    },
+    {
+      "h": "Il riscatto di Kenwood",
+      "ort": "Chicago · 1924",
+      "p": "Un quattordicenne scompare sulla via di casa. Poi arriva una richiesta di riscatto, e ogni ora conta."
+    }
+  ],
+  "buy_tag": "Atto I gratis",
+  "buy_line": "Caso completo da sbloccare",
+  "owned": "Sbloccato",
+  "prices_note": "L’atto I di ogni caso è gratis. Il resto del caso 1 si sblocca per 2,99 €, ogni altro caso per 4,99 €, tutti e tre insieme per 9,99 €. Un unico pagamento, nessun abbonamento.",
+  "more_kicker": "Altri fascicoli",
+  "f2_h": "La cantante di Islington",
+  "f3_h": "Il riscatto di Kenwood",
+  "buy_btn": "Sblocca il caso completo",
+  "akten_h": "Un altro fascicolo",
+  "akten_p": "Anche qui il primo atto è gratis. Lo sposo di Silberberg lo ritrovi più tardi in archivio.",
+  "akten_tip": "Il nostro consiglio per te",
+  "akten_other": "Scegli un altro fascicolo",
+  "akten_start": "Apri il fascicolo",
+  "akten_cont": "Riprendi",
+  "gplay": "App Android su Google Play",
+  "facebook": "Truth Files su Facebook",
+  "paket": "Tutti e tre i casi",
+  "orte_kicker": "Luoghi",
+  "auftritt": {
+    "licht": "Accendi la lampada",
+    "aufgabe": "Riaccendi la lampada.",
+    "skip": "Salta",
+    "again": "Ascolta di nuovo",
+    "krause": {
+      "wer": "Brigadiere Krause",
+      "dauer": 11.15,
+      "zeilen": [
+        [
+          1.15,
+          "No."
+        ],
+        [
+          2.53,
+          "Per me la faccenda è chiusa."
+        ],
+        [
+          4.9,
+          "Ora spengo la lampada,"
+        ],
+        [
+          7.11,
+          "chiudo a chiave…"
+        ],
+        [
+          8.43,
+          "e vado a fare colazione."
+        ]
+      ]
+    },
+    "mutter": {
+      "wer": "Auguste Wendler, madre del morto",
+      "dauer": 12.62,
+      "zeilen": [
+        [
+          0,
+          ""
+        ],
+        [
+          2.2,
+          "La gendarmeria dice che mio figlio si è sparato."
+        ],
+        [
+          5.82,
+          "Io dico:"
+        ],
+        [
+          7.13,
+          "è stato assassinato."
+        ],
+        [
+          9.54,
+          "Lei ha tempo fino al suo funerale."
+        ]
+      ]
+    },
+    "ruf": {
+      "wer": "Auguste Wendler, la madre del morto",
+      "dunkel": "Una voce nel buio",
+      "anfang": "Chiedi del morto al brigadiere.",
+      "hoeren": "Ascolta la sua risposta",
+      "licht": 1.85,
+      "dauer": 11.44,
+      "zeilen": [
+        [
+          0.6,
+          "Per me no."
+        ],
+        [
+          1.85,
+          ""
+        ],
+        [
+          2.91,
+          "Era mio figlio."
+        ],
+        [
+          5.04,
+          "La prego…"
+        ],
+        [
+          6.2,
+          "mi aiuti."
+        ],
+        [
+          8.08,
+          "Prenda lei questo caso!"
+        ]
+      ],
+      "frage": "Aspetta la tua risposta.",
+      "ja": "Accetto il caso",
+      "mehr": "Prima voglio saperne di più"
+    }
+  },
+  "fenster": {
+    "katze": "Gatto",
+    "auf": "Tocca una finestra e scopri chi è ancora sveglio.",
+    "auf_maus": "Fai clic su una finestra e scopri chi è ancora sveglio.",
+    "s1": "Due voci. Poi, di colpo, silenzio.",
+    "s2": "La luce si spegne. Ti hanno visto.",
+    "s3": "Dietro questa tenda piange una madre.",
+    "noch": "Anche laggiù c’è ancora una luce accesa.",
+    "fenster": "Finestra",
+    "hinein": "Entra",
+    "zurueck": "Torna in strada"
+  },
+  "grp_frage": "Quanti dispositivi partecipano?",
+  "grp_du": "Tu",
+  "grp_geraet": "Dispositivo {n}",
+  "mappen": [
+    "Commissario",
+    "Medico legale",
+    "Reporter",
+    "Detective",
+    "Famiglia",
+    "Calligrafia"
+  ],
+  "themen_h": "Come potete giocare",
+  "sales": "Condizioni di vendita",
+  "sales_url": "https://truthfiles.app/it/condizioni-di-vendita/",
+  "fakten": [["Luogo ed epoca", "Sassonia, maggio 1907"], ["Durata", "da 1,5 a 2,5 ore, si può interrompere quando si vuole"], ["Persone", "in solitaria, in due o in gruppo con 2–6 dispositivi"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"], ["Dispositivi", "cellulare, tablet, computer"]],
+  "fragen_h": "Domande su questo giallo da risolvere.",
+  "fragen_knopf": "Gioca gratis l’Atto I",
+  "fragen": [
+    {"q": "Il caso «Lo sposo di Silberberg» è accaduto davvero?", "a": "Sì, in Sassonia, nel 1907. La città di Silberberg l’abbiamo inventata, e così i nomi delle persone coinvolte. Il caso vero, con le fonti, te lo mostriamo appena hai emesso il tuo verdetto."},
+    {"q": "È il caso giusto per cominciare?", "a": "Sì. La scena del delitto ti guida passo dopo passo, non serve sapere nulla prima. Già nel primo atto esamini la stanza del morto, interroghi i testimoni e cogli qualcuno a mentire."},
+    {"q": "Devo installare qualcosa o registrarmi?", "a": "No. Il caso si gioca direttamente nel browser, senza account. I progressi restano salvati sul tuo dispositivo e più tardi riprendi da dove avevi lasciato. Per Android c’è anche un’app."},
+    {"q": "Come funziona una serata gialla in compagnia?", "a": "Ogni dispositivo riceve cartelle proprie: che cosa c’è nella tua, gli altri lo sanno solo se lo racconti. Così per arrivare alla soluzione dovete parlarvi. Si gioca con 2–6 dispositivi e fino in dodici, nella stessa stanza o in videochiamata. Una persona sblocca il caso, e vale per tutti.", "link": ["/g/?f=fall1&lang=it", "Crea un gruppo per il caso 1"]},
+    {"q": "Quanto costa «Lo sposo di Silberberg»?", "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per tutti e tre. Niente abbonamento e niente pubblicità."}
+  ]
+}

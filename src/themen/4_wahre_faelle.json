@@ -74,4 +74,118 @@
   {"q": "Dans quel ordre jouer ?", "a": "Dans l’ordre que vous voulez, chaque affaire est indépendante. L’affaire 1 est un bon début, et aussi la moins chère."},
   {"q": "Y aura-t-il d’autres affaires ?", "a": "Oui. Paris 1919 et Bologne 1902 sont en préparation."}],
  "schluss_h": "Une affaire vous attend."
-}}
+},
+ "it": {
+  "slug": "veri-casi-criminali-da-risolvere",
+  "fuss": "Veri casi criminali da risolvere",
+  "title": "Veri casi criminali da risolvere, atto I gratis | Truth Files",
+  "description": "Tre veri casi criminali da risolvere: Sassonia 1907, Londra 1910, Chicago 1924. Gioco true crime nel browser, primo atto gratis.",
+  "h1": "Veri casi criminali da risolvere",
+  "lead": "Il true crime lo ascoltano in tanti. Qui alla scrivania di chi indaga ci siete voi. Tutti i casi sono accaduti davvero, tutti furono risolti all’epoca, e nessuno vi dice prima come.",
+  "btn": "Cominciate gratis dal caso 1",
+  "akten_h": "I casi che potete risolvere oggi",
+  "a_ind": "Indizi",
+  "a_per": "Persone",
+  "a_lueg": "Bugie",
+  "a_auf": "Apri il fascicolo",
+  "a_soon": "In preparazione",
+  "echt_h": "Che cosa è vero e che cosa è cambiato",
+  "echt_p": "Ogni caso risale a un delitto della storia criminale, poi risolto. La dinamica, il movente e le svolte dell’indagine seguono il modello. I nomi e alcuni luoghi secondari sono cambiati, così una rapida ricerca in rete non consegna la soluzione. Quando la vostra accusa è pronta, il gioco vi mette accanto il fascicolo storico e mostra che cosa accadde davvero.",
+  "zeit_h": "Con quali mezzi si indagava allora",
+  "zeit_p": "In nessuno di quegli anni esisteva la prova del DNA. Contavano tanto più lo sguardo attento, le domande pazienti e qualche nuovo metodo appena nato.",
+  "zeit": [["1901", "Per la prima volta un esame distingue con certezza il sangue umano da quello animale. Nello stesso anno Scotland Yard comincia a raccogliere impronte digitali."], ["1903", "La polizia di Dresda è la prima in Germania a introdurre le impronte digitali. Quattro anni dopo si svolge il nostro caso in Sassonia."], ["1910", "A Lione nasce il primo laboratorio di polizia scientifica di Francia. A Londra, nello stesso anno, voi indagate ancora soprattutto con il taccuino e la memoria."], ["1924", "A Washington nasce un archivio centrale delle impronte digitali per tutti gli Stati Uniti. Nello stesso anno si svolge il nostro caso a Chicago."]],
+  "fakten_h": "L’essenziale in breve",
+  "fakten": [["Durata", "da 1,5 a 2,5 ore per caso, pausa quando volete"], ["Prezzo", "atto I di ogni caso gratis, poi un unico pagamento di 2,99 € per il caso 1 o di 4,99 € per i casi 2 e 3, tutti e tre 9,99 €"], ["Dispositivi", "cellulare, tablet o computer, nel browser o come app Android"], ["Persone", "in solitaria, in due o in gruppo fino a dodici"], ["Età", "dai 16 anni"], ["Registrazione", "nessuna, e nemmeno pubblicità o abbonamenti"]],
+  "faq_h": "Domande sui casi",
+  "faq": [{"q": "I casi sono accaduti davvero?", "a": "Sì. Ognuno si basa su un vero caso criminale del passato, poi risolto. Sono cambiati i nomi e alcuni luoghi secondari, il nucleo è vero."}, {"q": "Perché non dite qual è il caso originale?", "a": "Perché il nome rivelerebbe la soluzione. Dopo la vostra accusa scoprite tutto sul caso storico."}, {"q": "Quanto è cruento il gioco?", "a": "Si parla di omicidio, e i casi lo prendono sul serio. Immagini e testi rinunciano agli effetti shock. Il gioco è consigliato dai 16 anni."}, {"q": "In che ordine conviene giocare?", "a": "Come preferite, ogni caso è a sé. Il caso 1 è un buon inizio e anche il più economico."}, {"q": "Arriveranno nuovi casi?", "a": "Sì. Parigi 1919 e Bologna 1902 sono in preparazione."}],
+  "schluss_h": "Un caso vi aspetta."
+ },
+ "es": {
+ "slug": "casos-reales-para-resolver",
+ "fuss": "Casos reales para resolver",
+ "title": "Casos criminales reales para resolver tú | Truth Files",
+ "description": "Tres casos criminales reales de la historia para resolver tú: Sajonia, 1907; Londres, 1910; Chicago, 1924. Juego de true crime en el navegador, primer acto gratis.",
+ "h1": "Casos criminales reales para resolver tú",
+ "lead": "Mucha gente escucha true crime. Aquí te sientas al escritorio de quien investiga. Todos los casos ocurrieron de verdad, todos se resolvieron en su día y ninguno te dice de antemano cómo.",
+ "btn": "Empezar gratis por el caso 1",
+ "akten_h": "Los casos que puedes resolver hoy",
+ "a_ind": "indicios",
+ "a_per": "personas",
+ "a_lueg": "mentiras",
+ "a_auf": "Abrir el expediente",
+ "a_soon": "En preparación",
+ "echt_h": "Qué es real y qué hemos cambiado",
+ "echt_p": "Cada caso parte de un delito resuelto de la historia criminal. Los hechos, el móvil y los giros de la investigación siguen el modelo. Hemos cambiado los nombres y algunos detalles secundarios para que una búsqueda rápida en internet no dé la solución. Una vez presentada tu acusación, el juego pone al lado el expediente histórico y te muestra qué ocurrió de verdad.",
+ "zeit_h": "Con qué trabajaban los investigadores de entonces",
+ "zeit_p": "En ninguno de estos años existían las pruebas de ADN. Contaban mucho más la mirada atenta, las preguntas pacientes y unos pocos métodos nuevos que acababan de aparecer.",
+ "zeit": [
+  [
+   "1901",
+   "Un análisis distingue por primera vez con seguridad la sangre humana de la animal. Ese mismo año, Scotland Yard empieza a reunir huellas dactilares."
+  ],
+  [
+   "1903",
+   "La policía de Dresde es la primera de Alemania en introducir las huellas dactilares. Cuatro años después transcurre nuestro caso de Sajonia."
+  ],
+  [
+   "1910",
+   "En Lyon nace el primer laboratorio de policía científica de Francia. En Londres, ese mismo año, tú todavía investigas sobre todo con cuaderno y memoria."
+  ],
+  [
+   "1924",
+   "En Washington se crea un archivo central de huellas dactilares para todo Estados Unidos. Ese mismo año transcurre nuestro caso de Chicago."
+  ]
+ ],
+ "fakten_h": "Lo más importante, en breve",
+ "fakten": [
+  [
+   "Duración",
+   "De 1,5 a 2,5 horas por caso, con pausas cuando quieras"
+  ],
+  [
+   "Precio",
+   "Acto I de cada caso gratis; después, un único pago de 2,99 € por el caso 1 o de 4,99 € por el caso 2 o el 3; los tres, 9,99 €"
+  ],
+  [
+   "Dispositivos",
+   "Teléfono, tableta o portátil, en el navegador o con la aplicación para Android"
+  ],
+  [
+   "Personas",
+   "en solitario, en pareja o en grupo de hasta doce"
+  ],
+  [
+   "Edad",
+   "a partir de 16 años"
+  ],
+  [
+   "Registro",
+   "Ninguno; tampoco hay publicidad ni suscripción"
+  ]
+ ],
+ "faq_h": "Preguntas sobre los casos",
+ "faq": [
+  {
+   "q": "¿Los casos ocurrieron de verdad?",
+   "a": "Sí. Cada uno se basa en un crimen resuelto de la historia. Hemos cambiado los nombres y algunos detalles secundarios; lo esencial es real."
+  },
+  {
+   "q": "¿Por qué no se dice en qué caso se basa cada uno?",
+   "a": "Porque el nombre revelaría la solución. Después de tu acusación lo sabrás todo sobre el caso histórico."
+  },
+  {
+   "q": "¿Es un juego muy cruel?",
+   "a": "Trata de asesinatos, y los casos se toman eso en serio. Las imágenes y los textos no buscan impresionar. Recomendamos el juego a partir de 16 años."
+  },
+  {
+   "q": "¿En qué orden conviene jugar?",
+   "a": "En el que quieras, cada caso es independiente. El caso 1 es un buen comienzo y también el más barato."
+  },
+  {
+   "q": "¿Habrá casos nuevos?",
+   "a": "Sí. París, 1919, y Bolonia, 1902, están en preparación."
+  }
+ ],
+ "schluss_h": "Un caso te espera."
+}
+}

@@ -14,9 +14,9 @@ const HIER=(document.currentScript&&document.currentScript.src||'/lp/wende/wende
    s: ein Gegenstand: Bild, Mitte und Größe im Bild, Takte in der Ansage (gefunden, Einzelheit, Licht aus), Ziele des Lichtkegels, Glanzpunkte [x, y, Größe, Neigung].
    ohne: dieselben Takte ohne Stimme, in Sekunden nach dem Öffnen */
 const PLAN={
-  fall1:{f:[['kraemer',0,.95,{de:7.3,en:8,fr:8.7}],['lotte',-1,1,{de:6.35,en:7.1,fr:7.6}],['emil',1,1,{de:9.2,en:9.4,fr:10.5}]],aus:{de:12.5,en:12.55,fr:14.7},ohne:[3.6,2.4,4.8,6.8]},
+  fall1:{f:[['kraemer',0,.95,{de:7.3,en:8,fr:8.7,it:8.9,es:8.9}],['lotte',-1,1,{de:6.35,en:7.1,fr:7.6,it:7.6,es:7.95}],['emil',1,1,{de:9.2,en:9.4,fr:10.5,it:10.9,es:10.5}]],aus:{de:12.5,en:12.55,fr:14.7,it:14.2,es:14.9},ohne:[3.6,2.4,4.8,6.8]},
   fall2:{f:[['nora',.62,.95],['prewitt',-.62,1]],fort:1},
-  fall3:{s:{b:'brille',m:[.455,.592],g:[.65,.355],z:{de:[5.5,10.1,14.2],en:[5.7,11.8,14.5],fr:[5.3,11,14.3]},ohne:[2.8,5.6,8.4],ziel:[[.46,.57],[.69,.455]],glanz:[[.372,.512,.11,-24],[.652,.452,.1,-24],[.711,.441,.045,0]]}}
+  fall3:{s:{b:'brille',m:[.455,.592],g:[.65,.355],z:{de:[5.5,10.1,14.2],en:[5.7,11.8,14.5],fr:[5.3,11,14.3],it:[6.6, 11.8, 14.2],es:[6.9,10.8,14.3]},ohne:[2.8,5.6,8.4],ziel:[[.46,.57],[.69,.455]],glanz:[[.372,.512,.11,-24],[.652,.452,.1,-24],[.711,.441,.045,0]]}}
 };
 const CSS=`.wdb{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 .wdb.an{opacity:1}
