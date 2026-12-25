@@ -10,8 +10,8 @@ if (touch) $('#taskTxt').textContent = I.task_touch;
 
 /* Spuren im Bild (Anteile der Bildbreite/-höhe). Nichts davon verrät die Lösung.
    Fall 1 steht hier; weitere Fälle bringen pos (Querbild), pos_hoch (Ausschnitt fürs Handy) und start (erster Lichtfleck) in #i18n mit. */
-/* nur (in #i18n): Zeigt das Bild denselben Raum wie der Tatort im Spiel, findet die Lampe hier nur eine Stelle, die im Spiel kein Indiz ist
-   (Bernd, 23.12.: sonst sucht man „wieder genau die gleichen Indizien“). Fehlt nur, gelten alle vier. */
+/* nur (in #i18n): Das Bild zeigt denselben Raum wie der Tatort im Spiel. Dann wird hier gar nicht gesucht, egal auf welchem Weg man kommt
+   (Bernd, 23. und 24.12.: sonst sucht man „das gleiche nochmal“): Nach der Schreibmaschine geht es ohne Lampe weiter. Fehlt nur, gelten alle vier. */
 const eine = a => I.nur == null ? a : [a[I.nur]];
 const POS = eine(I.pos || [[.68, .685, -3], [.73, .815, 2], [.82, .43, -2], [.90, .575, 3]]), TEXTE = eine(I.clues);
 const START = I.start || [.42, .56];
@@ -76,7 +76,7 @@ function placeSpots(){
 
 /* Lichtkegel */
 let tx = 0, ty = 0, cx = 0, cy = 0, radius = 0, targetR = 0, lastMove = 0, dwell = {}, ruhe = null; // ruhe: Zeiger seit dem Klick auf „Akte öffnen“ unbewegt, zählt nicht als Fund
-function setBeam(x, y){ const r = lit.getBoundingClientRect(); tx = x - r.left; ty = y - r.top; lastMove = performance.now(); if (!beamOn){ beamOn = true; cx = tx; cy = ty; } }
+function setBeam(x, y){ if (!mitSuche()) return; const r = lit.getBoundingClientRect(); tx = x - r.left; ty = y - r.top; lastMove = performance.now(); if (!beamOn){ beamOn = true; cx = tx; cy = ty; } }
 function beamSize(){ const r = lit.getBoundingClientRect(); return Math.max(110, Math.min(r.width, r.height) * (innerWidth < 821 ? .2 : .17)); }
 
 scene.addEventListener('pointermove', e => { if (!done) setBeam(e.clientX, e.clientY); }, {passive:true});
@@ -191,14 +191,15 @@ function merkeTatort(){ try{ const f = (document.querySelector('script[data-hier
 function reveal(){
   if (done) return; done = true; scene.classList.remove('hunting');
   scene.classList.add('done'); merkeTatort();
-  // Fall 1: Der Wachtmeister geht, die Mutter bleibt (lp/auftritt.js). Danach erscheinen Frage und Knöpfe.
-  if (window.tfAuftritt){ tfAuftritt.los({ton: () => soundOn, fertig: () => $('#verdict').classList.remove('hide'), weiter: angenommen() ? insSpiel : null, dunkel: angenommen()}); return; }
+  // Fall 1 (lp/auftritt.js): Wer schon angenommen hat, geht gleich ins Spiel. Sonst steht die Mutter da, danach erscheinen Frage und Knöpfe.
+  if (window.tfAuftritt){ tfAuftritt.los({ton: () => soundOn, fertig: () => $('#verdict').classList.remove('hide'), weiter: angenommen() ? insSpiel : null, dunkel: !mitSuche()}); return; }
   setTimeout(() => $('#verdict').classList.remove('hide'), 900);
   if (soundOn) setTimeout(playMom, 1500);
 }
 /* Wer den Fall schon auf der Straße angenommen hat (lp/auftritt.js), wird hier nicht noch einmal gefragt: Der Raum öffnet sich von selbst,
-   und nach dem Flehen der Mutter liegt gleich die Akte da. Alle anderen (etwa von einer Suchmaschine) sehen „Akte öffnen“ und „Ermittlung starten“. */
+   und gleich liegt die Akte da. Das Flehen der Mutter kommt im Spiel. Alle anderen (etwa von einer Suchmaschine) sehen „Akte öffnen“ und „Ermittlung starten“. */
 function angenommen(){ try{ return sessionStorage.getItem('tf_an') === ((document.querySelector('script[data-hier]') || {dataset:{}}).dataset.hier || 'fall1') }catch(e){ return false } }
+function mitSuche(){ return I.nur == null && !angenommen(); }
 function insSpiel(){ const a = $('#verdict a[data-weiter]'); try{ sessionStorage.removeItem('tf_an') }catch(e){} gegangen = true; const u = new URL(a.href); u.searchParams.set('los', '1'); (window.tfGeh || (h => { location.href = h; }))(u.href); }
 let gegangen = false; addEventListener('pageshow', e => { if (e.persisted && gegangen) location.reload(); });
 /* Die Mutter spricht ihren Satz */
@@ -218,7 +219,7 @@ async function typeLines(){
     p.classList.remove('cur'); if (!reduce) bell(); await sleep(reduce ? 420 : 900);
   }
   $('#big').classList.remove('hide'); if (angenommen()){ const l = document.createElement('link'); l.rel = 'prefetch'; l.href = $('#verdict a[data-weiter]').href; document.head.appendChild(l); } await sleep(1400);
-  if (angenommen()){ await sleep(reduce ? 1200 : 500); return reveal(); }   // Fall schon angenommen: hier nichts suchen, der Tatort kommt gleich im Spiel. Im Dunkeln kommt die Mutter.
+  if (!mitSuche()){ await sleep(reduce ? 1200 : 500); return reveal(); }   // Hier nichts suchen, der Tatort kommt gleich im Spiel.
   $('#task').classList.remove('hide');
   scene.classList.add('hunting');
   // Erst jetzt geht die Lampe an: in der Mitte des Bildes, damit man sieht, was gemeint ist
@@ -235,7 +236,7 @@ function begin(withSound){
   if (started) return; started = true; still(withSound);
   if (beamOn) ruhe = {x:tx, y:ty};
   if (!withSound){ soundOn = false; paintSnd(); } else { audio(); if (!window.tfAuftritt) unlockMom(); }
-  if (window.tfAuftritt) tfAuftritt.bereit(withSound, () => soundOn);
+  if (window.tfAuftritt) tfAuftritt.bereit(withSound, () => soundOn, angenommen());
   if (gate){ gate.classList.add('gone'); setTimeout(() => gate.remove(), 700); }
   if (ready) typeLines(); else wantStart = true;
 }

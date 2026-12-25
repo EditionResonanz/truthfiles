@@ -3,7 +3,9 @@
       Wachtmeister. Er winkt ab, löscht die Lampe und geht. Aus dem Dunkel antwortet die Mutter. Die Lampe zündet man selbst an
       (oder sie geht nach kurzem Warten von allein an), dann steht sie da: „Übernehmen Sie diesen Fall!“ Danach erst kommen die Knöpfe.
       Solange hält die Seite an: Niemand wischt an den beiden vorbei. „Überspringen“ geht immer.
-   2. Am Tatort (Fallseite, nach den vier Spuren): Die Mutter sagt, was sie glaubt. lp/site.js ruft bereit() beim Öffnen der Akte, los() nach den Spuren.
+   2. Im Zimmer (Fallseite und App-Eingang): Wer den Aufruf auf der Straße schon gehört hat, hört ihn nicht noch einmal. Wer den Fall angenommen hat,
+      geht gleich ins Spiel, dort fleht sie. Alle anderen (etwa von einer Suchmaschine) hören hier den Aufruf. Was die Gendarmerie sagt, sagt sie nur im
+      Spiel (Bernd, 24.12.: Die Aussage darf nur einmal kommen). lp/site.js ruft bereit() beim Öffnen der Akte, los() nach der Schreibmaschine.
    Figuren: vorab gerechnete Filme aus den Gemälden (lp/auftritt/), die Stimme steckt im Film. Bild und Stimme haben damit nur eine Uhr:
    Stockt das Laden, warten beide, nie spricht die Stimme zu einem stehenden Mund.
    Fehlt ein Film (kein H.264, Datensparen, weniger Bewegung), bleibt das Gemälde stehen, und die Stimme kommt aus der MP3.
@@ -196,7 +198,7 @@ async function ablauf(l){
   setTimeout(() => { if (da() && B.laeuft()) weg.classList.add('an'); }, 1500);
   await B.sprich(M, T, T.licht); if (da()) danach();
 }
-function danach(){ fertig = true; B.wartet(); umgebung(.6, 2); frage.classList.add('an'); B.platz(h2); ja.focus({preventScroll: true, focusVisible: false}); }
+function danach(){ fertig = true; try { sessionStorage.setItem('tf_ruf', '1'); } catch (e) {} B.wartet(); umgebung(.6, 2); frage.classList.add('an'); B.platz(h2); ja.focus({preventScroll: true, focusVisible: false}); }
 noch.addEventListener('click', async e => {
   e.stopPropagation(); if (B.laeuft()) return; const l = lauf; wecken();
   frage.classList.remove('an'); M.f.style.scale = M.f.style.translate = ''; umgebung(.3, .6); B.redetWieder(); weg.classList.add('an');
@@ -236,31 +238,29 @@ window.tfAppell = {auf, zu, offen: () => offen, fertig: () => fertig, _: {B, K, 
 const scene = document.getElementById('scene'); if (!scene) return;
 const B = buehne('tatort'), {box, M, rede, weg} = B; scene.appendChild(box);
 let lief = false, fertigRuf = () => {}, tonHier = () => true, offen = false;
+const R = A.ruf || A.mutter, AB = A.ruf ? R.licht : 0, FILM = A.ruf ? 'ruf_' : 'mutter_';   // der Aufruf ab dem Licht, ohne ihre Antwort an den Wachtmeister
+const gehoert = () => { try { return sessionStorage.getItem('tf_ruf') === '1'; } catch (e) { return !!(window.tfAppell && tfAppell.fertig()); } };
+const da = () => scene.getBoundingClientRect().bottom > innerHeight * .6;         // wer inzwischen weiterliest, wird nicht weggeholt
 const kopf = () => scene.classList.contains('gesagt') ? document.querySelector('#verdict h2') : null;
-function bereit(mitTon, abfrage){
-  offen = true; tonHier = abfrage || (() => mitTon); ton = tonHier; B.bilder(); B.laden(M, 'mutter_');
+function bereit(mitTon, abfrage, stumm){
+  offen = true; tonHier = abfrage || (() => mitTon); ton = tonHier; B.bilder(); if (!stumm && !gehoert()) B.laden(M, FILM);
   if (mitTon){ wach(); klaengeLaden(); B.frei(); umgebung(.75, 3); }
 }
 // Beginnt die Szene von selbst (Fall schon angenommen), gibt manches Gerät den Ton erst mit der ersten Berührung hier frei
 ['touchend', 'click'].forEach(t => scene.addEventListener(t, () => { if (!offen || !ton() || (ac && ac.state === 'running')) return; wach(); klaengeLaden(); M.frei = false; B.frei(); umgebung(bettZiel || .75, 2); }, {passive: true}));
 async function los(o){
-  if (lief) return; lief = true; fertigRuf = o.fertig || fertigRuf; bereit(o.ton(), o.ton); bettAn();
-  const b = box.getBoundingClientRect();
+  if (lief) return; lief = true; fertigRuf = o.fertig || fertigRuf; bereit(o.ton(), o.ton, !!o.weiter); bettAn();
+  const b = box.getBoundingClientRect(), schweigt = !!o.weiter || gehoert();
+  if (o.weiter && da()){                                                         // Angenommen ist der Fall schon: Das Licht geht ganz aus, und die Akte liegt auf dem Tisch
+    await warte(still ? 100 : 500); scene.classList.add('auf'); box.classList.add('da', 'dunkel'); klang('x_schritte_innen', .4); umgebung(0, .8); await warte(still ? 80 : 900); return o.weiter();
+  }
   scene.classList.add('auf'); if (!o.dunkel) klang('lampe_aus', 1); else klang('x_schritte_innen', .4); box.classList.add('da', 'dunkel'); umgebung(.4, 1);   // dunkel: Der Raum war nie hell, jemand kommt herein und macht Licht
   await warte(still ? 200 : o.dunkel ? 2200 : 1300);
-  if (M.v) M.v.classList.add('zeig'); M.f.classList.add('an'); klang('lampe_an', 1); umgebung(.3, 1);
+  if (schweigt) B.schleife(); M.f.classList.add('an'); klang('lampe_an', 1); umgebung(.3, 1);
   box.classList.remove('dunkel'); box.classList.add('m'); B.licht(b.width / 2, b.height * .86);
-  await warte(still ? 100 : 1300); if (!still) M.f.classList.add('naeher');
+  await warte(still ? 100 : schweigt ? 1300 : 500); if (!still) M.f.classList.add('naeher'); if (schweigt) return danach();
   setTimeout(() => { if (!scene.classList.contains('gesagt')) weg.classList.add('an'); }, 2500);
-  const ganz = await B.sprich(M, A.mutter);
-  if (!o.weiter || !await gehtWeiter(ganz)) return danach();
-  // Angenommen ist der Fall schon: Ihr letzter Satz steht noch einen Atemzug lang da, dann geht das Licht aus, und die Akte liegt auf dem Tisch
-  klang('lampe_aus', 1); umgebung(0, .8); rede.classList.remove('an'); box.classList.add('dunkel'); await warte(still ? 80 : 650); o.weiter();
-}
-async function gehtWeiter(ganz){
-  const da = () => scene.getBoundingClientRect().bottom > innerHeight * .6; if (!da()) return false;
-  B.wartet(ganz); if (ganz) for (let ms = 0; ms < 1700; ms += 100){ await warte(100); if (document.hidden) ms -= 100; }
-  return da();                                                                   // wer inzwischen weiterliest, wird nicht weggeholt
+  await B.sprich(M, R, AB); danach();
 }
 function danach(){
   scene.classList.add('gesagt'); B.wartet(); umgebung(.6, 2);
@@ -270,11 +270,11 @@ function danach(){
 async function nochmal(){
   if (!scene.classList.contains('gesagt') || B.laeuft()) return false;
   document.getElementById('verdict').classList.add('hide'); scene.classList.remove('gesagt'); umgebung(.3, .6); B.redetWieder(); M.f.style.scale = M.f.style.translate = '';
-  const p = B.sprich(M, A.mutter); weg.classList.add('an'); await p; danach(); return true;
+  B.laden(M, FILM); const p = B.sprich(M, R, AB); weg.classList.add('an'); await p; danach(); return true;
 }
 addEventListener('resize', () => B.platz(kopf()));
 new IntersectionObserver(e => { const da = e[0].isIntersecting; if (M.w && scene.classList.contains('gesagt')){ if (da) M.w.play().catch(() => {}); else M.w.pause(); } if (lief) pegel(da ? bettZiel : .12, 1); }).observe(scene);
 addEventListener('tf-ton', () => { if (ton()) wach(); pegel(bettZiel, .4); });
-window.tfAuftritt = {bereit, los, nochmal, laden: () => B.laden(M, 'mutter_'), laeuft: B.laeuft, _: {M, buf, ac: () => ac}};
+window.tfAuftritt = {bereit, los, nochmal, laden: () => B.laden(M, FILM), laeuft: B.laeuft, _: {M, buf, ac: () => ac}};
 })();
 })();
