@@ -11,7 +11,7 @@ Fallseiten: Fall 1 steht in src/i18n/xx.json. Jeder weitere Fall hat eine Datei
 src/faelle/fallN.json (Bilder, Spuren, Texte je Sprache); sie überschreibt die
 Texte von Fall 1, die Vorlage src/case.html bleibt dieselbe.
 """
-import glob, html, json, os, re, sys
+import glob, html, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import themen
 
@@ -52,6 +52,14 @@ HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': 
 GROUP_URL = '/g/'
 GRUPPE = (1, 2, 3)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
+def play_knopf(t, ort, gross=False):
+    """Knopf „Bei Google Play laden“. Steht versteckt in der Seite, lp/pwa.js zeigt ihn nur auf Android und nie in der App.
+    ort: Kennwort der Stelle; die Play Console zählt darüber, welcher Knopf Installationen bringt (keine Angaben zur Person)."""
+    quelle = f'utm_source=truthfiles.app&utm_medium=knopf&utm_campaign={ort}'
+    ziel = f'{PLAY_URL}&{quelle}&referrer={urllib.parse.quote(quelle, safe="")}'
+    return (f'<a class="btn gpl{" big" if gross else ""}" href="{e(ziel)}" rel="noopener" hidden>'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8h10a1.7 1.7 0 0 1 1.7 1.7v15a1.7 1.7 0 0 1-1.7 1.7H7a1.7 1.7 0 0 1-1.7-1.7v-15A1.7 1.7 0 0 1 7 2.8z"/><path d="M12 6.6v7.2M8.9 10.9l3.1 3.1 3.1-3.1M9.4 17.6h5.2"/></svg>'
+            f'<span>{e(t["gplay_btn"])}</span></a>')
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}, 'fr': {'fr': 'Affaire française'}, 'it': {'it': 'Un caso italiano'}, 'es': {}}
 ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bologna · 1902': 'Bologne · 1902'},
@@ -202,6 +210,7 @@ def home(l):
         'MAPPEN': ''.join(f'<div class="mappe" data-m="{i}"><b>{e(x)}</b><i></i></div>' for i, x in enumerate(t['mappen'])),
         'case_meta': e(' · '.join(x.replace(' ', '\u00a0') for x in t['case_meta'].split(' · '))),   # nur zwischen den Angaben umbrechen
         'GROUP_URL': GROUP_URL,
+        'GPL_KOPF': play_knopf(t, 'startseite-oben'), 'GPL_MITTE': play_knopf(t, 'startseite-mitte'), 'GPL_ENDE': play_knopf(t, 'startseite-ende', True),
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
         'PRINT_URL': GROUP_URL + '?lang=' + l,
         'GRP_THEMEN': THEMEN.links(l, '', nur=('zuzweit', 'gruppe', 'druck')),
@@ -285,7 +294,7 @@ def fragen(t, R, knopf):
     <div class="qa">
       {qa}
     </div>
-    <p class="rv schluss"><a class="btn big" href="{R}{e(t['play_url'])}" data-weiter>{e(knopf)}</a> <a class="btn ghost gplay" href="{PLAY_URL}" rel="noopener">{e(t['gplay'])}</a></p>
+    <p class="rv schluss"><a class="btn big" href="{R}{e(t['play_url'])}" data-weiter>{e(knopf)}</a> <a class="btn ghost gplay" href="{PLAY_URL}" rel="noopener">{e(t['gplay'])}</a> {play_knopf(t, 'fallseite', True)}</p>
   </div>
 </section>
 '''

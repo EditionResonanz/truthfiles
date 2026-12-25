@@ -30,7 +30,7 @@
 <meta name="apple-mobile-web-app-title" content="Truth Files">
 <link rel="apple-touch-icon" href="{{R}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{R}}lp/fonts.css">
-<link rel="stylesheet" href="{{R}}lp/site.css?v=27">
+<link rel="stylesheet" href="{{R}}lp/site.css?v=28">
 <link rel="stylesheet" href="{{R}}lp/home.css?v=25">
 <link rel="stylesheet" href="{{R}}lp/auftritt.css?v=3">
 </head>
@@ -55,6 +55,7 @@
     <h1>{{hero_h}}</h1>
     <div class="acts">
       <a class="btn" href="{{case_url}}">{{cta_play}}</a>
+      {{GPL_KOPF}}
     </div>
     <a class="hint" href="#worum"><span>{{scroll_hint}}</span><i aria-hidden="true"></i></a>
   </div>
@@ -67,7 +68,7 @@
   <div class="inner">
     <p class="lead rv">{{hero_p}}</p>
     <ul class="trust rv">{{TRUST}}</ul>
-    <p class="worumb rv"><a class="btn" href="{{case_url}}" data-weiter>{{cta_play}}</a> <button class="btn ghost inst" type="button" hidden data-ios="{{install_ios}}">{{install}}</button></p>
+    <p class="worumb rv"><a class="btn" href="{{case_url}}" data-weiter>{{cta_play}}</a> {{GPL_MITTE}} <button class="btn ghost inst" type="button" hidden data-ios="{{install_ios}}" data-andere="{{install_andere}}">{{install}}</button></p>
   </div>
 </section>
 
@@ -164,7 +165,7 @@
     <div class="feats">
       {{FEATS}}
     </div>
-    <p class="rv center"><a class="btn big" href="{{case_url}}" data-weiter>{{cta_play}}</a></p>
+    <p class="rv center"><a class="btn big" href="{{case_url}}" data-weiter>{{cta_play}}</a> {{GPL_ENDE}}</p>
   </div>
 </section>
 
@@ -191,7 +192,7 @@
 <script type="application/ld+json">{{JSONLD}}</script>
 <script type="application/json" id="i18n">{{I18N}}</script>
 <script src="{{R}}lp/lang.js"></script>
-<script src="{{R}}lp/pwa.js?v=7" defer></script>
+<script src="{{R}}lp/pwa.js?v=8" defer></script>
 <button class="wsnd" type="button" hidden data-base="{{R}}lp/audio/" data-on="{{snd_on}}" data-off="{{snd_off}}" data-ruf="{{snd_tap}}"><span class="ico" aria-hidden="true"><i></i><i></i></span><span class="lbl">{{snd_on}}</span></button>
 <script src="{{R}}lp/wetter.js?v=4" defer></script>
 <script src="{{R}}lp/post.js?v=2" defer></script>

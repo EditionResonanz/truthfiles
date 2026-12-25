@@ -62,10 +62,18 @@ const show = on => btns.forEach(b => { b.hidden = !on; });
 let storeApp = false; try { storeApp = sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
 if (standalone || storeApp || ios) document.querySelectorAll('.gplay').forEach(a => { a.hidden = true; });
 if (standalone) { show(false); return; }
+// Android im Browser: der Knopf „Bei Google Play laden“. „Als App installieren“ wird dort zum Verweis auf die anderen Geräte,
+// denn wer beide Apps auf dem Handy hat, bekommt in der Play-App keine Preise (24.12.2026).
+if (android && !storeApp && !ios) {
+  document.documentElement.classList.add('gpan');
+  document.querySelectorAll('.gpl').forEach(a => { a.hidden = false; });
+  document.querySelectorAll('.btn.gplay').forEach(a => { a.hidden = true; });
+  btns.forEach(b => { if (b.dataset.andere) b.textContent = b.dataset.andere; });
+}
 show(true);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; const j = document.querySelector('.tfi .tfij'); if (j) j.hidden = false; });
 addEventListener('appinstalled', () => { ev = null; show(false); const o = document.querySelector('.tfi'); if (o) o.remove(); });
-const kind = () => ios ? 'ios' : android ? 'android' : mac ? 'mac' : 'desktop';
+const kind = () => ios ? 'ios' : android ? (storeApp ? 'android' : 'play') : mac ? 'mac' : 'desktop';
 let css = false;
 function stil(){
   if (css) return; css = true;
@@ -106,7 +114,7 @@ function blatt(){
     const t = L.wege[x], mein = x === k && !inapp;
     return `<div class="tfiw${mein ? ' mein' : ''}">${mein ? `<span class="tfid">${esc(L.dein)}</span>` : ''}<b>${esc(t[0])}</b><p class="wie">${esc(t[1])}</p><p class="zahl">${esc(t[2])}</p>` +
       (x === 'play' ? (PLAY_URL ? `<a href="${PLAY_URL}" rel="noopener">${esc(L.zumStore)} →</a>` : `<p class="bald">${esc(L.bald)}</p>`) : '') +
-      (mein && (x === 'android' || x === 'desktop' || x === 'mac') ? `<button type="button" class="tfij"${ev ? '' : ' hidden'}>${esc(L.jetzt)}</button>` : '') + `</div>`;
+      ((mein && (x === 'desktop' || x === 'mac') || x === 'android' && android) ? `<button type="button" class="tfij"${ev ? '' : ' hidden'}>${esc(L.jetzt)}</button>` : '') + `</div>`;
   }).join('') + `<p class="tfif">${esc(L.fuss)}</p><button type="button" class="tfiz">${esc(L.zu)}</button></div>`;
   document.body.appendChild(w);
   const zu = () => w.remove();
