@@ -16,20 +16,21 @@ vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
 vec2 z(vec2 q,float o){return vec2((clamp(q.x,.002,.998)+o)*.5,q.y);}
 float a(vec2 q){return clamp((texture2D(H,z(q,1.)).g-.02)*1.042,0.,1.);}
 vec3 h(vec2 q){return mix(texture2D(B,q).rgb,texture2D(H,z(q,0.)).rgb,smoothstep(0.,.1,a(q)));}
-void main(){vec3 k=texture2D(B,u).rgb;vec2 f=(u*s-c.xy)/c.z*512.;vec2 q=f-mb.xy;
+void main(){vec3 k=texture2D(B,u).rgb;vec2 f=(u*s-c.xy)/c.z*512.,J=vec2(0);vec2 q=f-mb.xy;float jm=0.;
 if(q.x>0.&&q.y>0.&&q.x<mb.z&&q.y<mb.w){
 /* Erst die Lage der Lippen mitteln, dann jede Form dorthin ziehen: so gibt es zwischen zwei Mundformen keine doppelten Lippen */
 vec2 h=(q/mb.zw*23.+.5)/24.,g[8],D=vec2(0);float r=1.;for(int i=0;i<8;i++){g[i]=vec2(0);if(mw[i]>.004){g[i]=(texture2D(F,vec2((mi[i]+h.x)/20.,h.y)).rg*255.-128.)/4.;D+=g[i]*mw[i];r-=mw[i];}}
 /* Lächeln und Bitterkeit bleiben auch beim Sprechen in den Mundwinkeln */
 if(mz.x+mz.y>.004)D+=((texture2D(F,vec2((18.+h.x)/20.,h.y)).rg*255.-128.)*mz.x+(texture2D(F,vec2((19.+h.x)/20.,h.y)).rg*255.-128.)*mz.y)/4.;
-vec3 d=vec3(0);if(r>.004)d=t(mn,clamp(q-D,vec2(-1),mb.zw+1.))*r;for(int i=0;i<8;i++)if(mw[i]>.004)d+=t(mo[i],clamp(q+g[i]-D,vec2(-1),mb.zw+1.))*mw[i];k=mix(k,d,m(q,mb.zw)*l2);}
+vec3 d=vec3(0);if(r>.004)d=t(mn,clamp(q-D,vec2(-1),mb.zw+1.))*r;for(int i=0;i<8;i++)if(mw[i]>.004)d+=t(mo[i],clamp(q+g[i]-D,vec2(-1),mb.zw+1.))*mw[i];jm=m(q,mb.zw)*l2;J=D*jm;k=mix(k,d,jm);}
 q=f-ab.xy;if(q.x>0.&&q.y>0.&&q.x<ab.z&&q.y<ab.w){/* Wie beim Mund: erst Brauen, Lider und Augäpfel an ihren Platz schieben, dann die Unterschiede dazugeben. So gleitet jede Miene in jeder Stärke */
 vec2 h=(q/ab.zw*23.+.5)/24.,g[8],D=vec2(0),M=vec2(0);for(int i=0;i<8;i++){g[i]=vec2(0);if(aw[i]>.004&&ef>0.){g[i]=(texture2D(E,vec2((ai[i]+h.x)/19.,h.y)).rg*255.-128.)/4.;D+=g[i]*aw[i];if(ai[i]>4.5)M+=g[i]*aw[i];}}
 vec3 n=t(an,clamp(q-D,vec2(-1),ab.zw+1.)),d=vec3(0),u0=n,u1=n;for(int i=0;i<8;i++)if(aw[i]>.004){vec3 w=t(ao[i],clamp(q+g[i]-D,vec2(-1),ab.zw+1.));d+=(w-n)*aw[i];u0=min(u0,w);u1=max(u1,w);}
 /* nie heller oder dunkler als die beteiligten Bilder: zwei gesenkte Lider ergeben kein drittes */
 d=clamp(n+d,u0,u1)-n;M=clamp(q-M,vec2(-1),ab.zw+1.);
 vec3 e=mix(n+d,mix(t(lo[0],M),t(lo[1],M),clamp(li*2.-1.,0.,1.)),clamp(li*2.,0.,1.)*smoothstep(le-.17,le-.05,M.y/ab.w));k=mix(k,e,m(q,ab.zw)*l2);}
-if(gd>0.){float w=a(u);k=w<.004?h(x):k+(1.-w)*(h(x)-h(u));}
+/* Der Umriss geht mit dem Kiefer mit (J). Wo eine Mundform trotzdem über ihn hinausragt, blendet sie weich in den Hintergrund, sonst entsteht eine gezackte Kante */
+if(gd>0.){float w=a(u-J*c.z/512./s);k=w<.004?h(x):mix(k+(1.-w)*(h(x)-h(u)),mix(h(x),k,smoothstep(0.,.85,w)),clamp(jm*4.,0.,1.));}
 if(vm>0.)k=mix(k,texture2D(V,x).rgb,vm);
 float g2=distance(x,l.xy);k*=l.z+l.w*exp(-g2*g2*5.);gl_FragColor=vec4(k,1);}`;
 /* Zu manchen Mienen gehört ein eigener geschlossener Mund */
