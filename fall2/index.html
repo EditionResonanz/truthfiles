@@ -30,6 +30,7 @@
 <script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
 <script src="/lp/kreide/kreide.js?v=1" defer></script>
+<script src="/lp/lotse/lotse.js?v=1" defer></script>
 <script src="/lp/walze/walze.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
@@ -2384,7 +2385,7 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-evc]')
    Fehlt das Modul, ist der Schalter im Ton-Blatt aus oder geht etwas schief, läuft alles wie ohne Szene.
    S.sz merkt sich die gesehenen Szenen und wie sie ausgingen. */
 const szFehl={},szAn=()=>{try{return localStorage.getItem('tf_szenen')!=='aus'}catch(e){return true}};
-const szLauf=()=>!!(window.tfKreide&&tfKreide.laeuft()||window.tfWalze&&tfWalze.laeuft()||window.tfSzene&&tfSzene.laeuft()||window.tfStein&&tfStein.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
+const szLauf=()=>!!(loW||window.tfLotse&&tfLotse.laeuft()||window.tfKreide&&tfKreide.laeuft()||window.tfWalze&&tfWalze.laeuft()||window.tfSzene&&tfSzene.laeuft()||window.tfStein&&tfStein.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
 const szVorOpt=()=>({lang:LANG,stumm:!S.snd}),szWach=()=>{try{tfSzene.wach()}catch(e){}};
 const szTon=()=>S.snd?{v:S.vo!==false?tonG('v'):0,a:Math.min(1.4,tonG('a')/.49),f:tonG('f')}:{v:0,a:0,f:0};
 const szFrei=()=>!['#sheet','#chap','#show','#film','#tonSh','#chat'].some(x=>$(x).classList.contains('on'))&&!fxBusy&&$('#case').classList.contains('on');
@@ -3845,8 +3846,19 @@ function shBtns(m){$('#show .sbtn').classList.toggle('w',m==='wait');$('#shGo').
 /* Fall 2: Verhaftung an Deck (nur Prewitt), dann Old Bailey. Wer die Zeitungen an Bord nicht einziehen ließ, trifft einen vorgewarnten Angeklagten: ein Fehlversuch weniger. */
 function sfSheet(go){S.sf=1;save();const e=F2.SEEFUNK;snd('tele');openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(e.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${e.t}</h2>${X}</div><div class="paper">${esc(e.x)}</div><p class="note">${Lt('Zeitsprung · auf dem Atlantik')}</p>${go?Lh`<button class="btn gold" data-sfgo style="width:100%">Weiter</button>`:''}`);voSay('seefunk',{ctx:'sheet'})}
 $('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-sfgo]'))return;voStop();arrest()});
-function arrest(){const acc=ans.who;if(acc!=='prewitt')return startShow();if(S.jagd&&!S.sf)return sfSheet(1);const v=F2.VERHAFTUNG,gw=S.dec&&S.dec.zeitung===0;snd('toll');
-  openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(v.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${v.t}</h2></div><div class="paper">${esc(v.x)}${gw?'\n\n'+esc(v.x_gewarnt):''}</div><p class="note">${Lt('Zeitsprung · Ankunft in Kanada')}</p><div class="evchoice"><button class="btn" data-court>Nach London, vor Gericht</button></div>`);voSay('verhaftung',{ctx:'sheet'});if(gw)voSay('verhaftung.gewarnt',{ctx:'sheet',q:true})}
+/* „Der Lotse“ als eigene Szene (/lp/lotse/lotse.js): Der Spieler setzt die Lotsenmütze auf, sucht im Nebel an der Reling den Mann ohne Bart und Brille und
+   nimmt vor ihm die Mütze ab. Danach kommt das Blatt zur Festnahme wie bisher, ohne die Sätze noch einmal zu sprechen. Nur Bühne: Uhr, Punkte und Regeln
+   bleiben. Fehlt das Modul oder ein Bild oder sind „Spielszenen“ im Ton-Blatt aus, kommt das Blatt wie bisher. */
+let loW=0,loR='';const loGeht=()=>!!window.tfLotse&&szAn()&&tfLotse.geht(),loVor=()=>{try{if(loGeht())tfLotse.vor(AC,LANG)}catch(e){}};
+function loAn(){if(loR)return false;if(loW)return true;if(!loGeht()||szLauf())return false;const s0=S,v=F2.VERHAFTUNG,ende=r=>{loW=0;if(S!==s0)return;loR=r;try{arrest()}finally{loR=''}};
+  const los=()=>{voStop();ambSet('szene',1);szWach();closeSheet();
+    tfLotse.spiele({lang:LANG,uhr:v.t,titel:v.t,text:v.x,gross:document.documentElement.classList.contains('big'),ac:AC,ton:szTon}).catch(()=>'fehler').then(r=>{
+      ambSet($('#case').classList.contains('on')?'case':'title');tfz('Szene lotse',LANG+' · '+r);if(r!=='fehler'&&S===s0){if(S.sz.lotse!=='gut')S.sz.lotse=r;save()}
+      try{ende(r)}finally{if(evWait){evWait=false;setTimeout(tryEvent,1500)}}})};
+  loW=1;if(tfLotse.bereit()){los();return true}
+  const t0=Date.now(),h=setInterval(()=>{const da=tfLotse.bereit();if(S===s0&&!da&&Date.now()-t0<5000)return;clearInterval(h);if(S!==s0){loW=0;return}da?los():ende('fehler')},120);return true}   // Bilder noch unterwegs: höchstens fünf Sekunden warten
+function arrest(){const acc=ans.who;if(acc!=='prewitt')return startShow();loVor();if(S.jagd&&!S.sf)return sfSheet(1);if(loAn())return;const v=F2.VERHAFTUNG,gw=S.dec&&S.dec.zeitung===0;snd('toll');
+  openSheet(Lh`<img class="shimg" style="aspect-ratio:16/10" src="${IMG(v.img)}" alt=""><div class="shx"><h2 style="font-size:24px">${v.t}</h2></div><div class="paper">${esc(v.x)}${gw?'\n\n'+esc(v.x_gewarnt):''}</div><p class="note">${Lt('Zeitsprung · Ankunft in Kanada')}</p><div class="evchoice"><button class="btn" data-court>Nach London, vor Gericht</button></div>`);if(loR!=='gut'&&loR!=='gezeigt')voSay('verhaftung',{ctx:'sheet'});if(gw)voSay('verhaftung.gewarnt',{ctx:'sheet',q:true})}
 $('#shBody').addEventListener('click',e=>{if(!e.target.closest('[data-court]'))return;closeSheet();startShow()});
 function startShow(){const acc=ans.who;SH=null;if(acc==='none')return finish('suicide',0);
   const gw=S.dec&&S.dec.zeitung===0&&acc==='prewitt';
