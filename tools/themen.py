@@ -22,6 +22,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
+EIGENE = {'gruppe': 'abend'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
@@ -60,6 +61,7 @@ class Themen:
     def links(self, l, vor, ausser=None, nur=None):
         """Verweise auf die Themenseiten; vor ist der Weg zum Sprachordner."""
         return ''.join(f'<a href="{vor}{d[l]["slug"]}/">{e(d[l]["fuss"])}</a>' for d in self.D if d['id'] != ausser and (not nur or d['id'] in nur))
+    def weg(self, id, l): return next(d[l]['slug'] for d in self.D if d['id'] == id) + '/'
     def fuss(self, l, vor): return f'<nav class="themen" aria-label="{e(self.b["T"][l]["themen_h"])}">{self.links(l, vor)}</nav>'
 
     # ---------- Knöpfe ----------
@@ -67,7 +69,7 @@ class Themen:
     def gruppe(self, l): return f'{self.b["GROUP_URL"]}?lang={l}'
     def knopf(self, d, l):
         t = d[l]
-        if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
+        if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost nurjs" href="#planen">{e(t["plan"]["knopf"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
@@ -100,6 +102,33 @@ class Themen:
   </div>
 </section>'''
 
+    def abend(self, p, l):
+        """Krimiabend planen: Einladung, die sich mitschreibt (lp/abend.js)."""
+        b = self.b; f = p['feld']; bild = lambda n: f'{R}{b["COVER"][n]}.webp'; name = lambda n: b['txt'](l, n)['case_h'].replace('\u00ad', '')
+        faelle = ''.join(f'<label><input type="radio" name="fall" value="{n}" data-name="{e(name(n))}"{" checked" if n == 1 else ""}><img src="{bild(n)}" alt="" width="800" height="450" loading="lazy">{e(name(n))}</label>' for n in LAND[l])
+        k = p['karte']; zeilen = ''.join(f'<div><dt>{e(k[x])}</dt><dd data-f="{x}"></dd></div>' for x in ('wann', 'wo', 'fall', 'ende', 'mit'))
+        daten = json.dumps({**k, 'link': b['BASE'] + f'/{l}/' + self.weg('gruppe', l)}, ensure_ascii=False).replace('<', '\\u003c')
+        return f'''<section class="band paper abendplan nurjs" id="planen">
+  <div class="inner">
+    <h2 class="rv">{e(p["h"])}</h2>
+    <p class="lead rv">{e(p["p"])}</p>
+    <div class="aplan">
+      <form id="aform" class="afelder" autocomplete="off">
+        <label>{e(f["tag"])}<input type="date" name="tag"></label>
+        <label>{e(f["zeit"])}<input type="time" name="zeit" value="20:00"></label>
+        <label class="breit">{e(f["ort"])}<input type="text" name="ort" maxlength="80" placeholder="{e(k["ort"])}"></label>
+        <fieldset><legend>{e(f["fall"])}</legend><div class="afaelle">{faelle}</div></fieldset>
+      </form>
+      <div>
+        <div class="akarte"><img src="{bild(1)}" alt="" width="800" height="450" loading="lazy"><h3>{e(k["titel"])}</h3><dl>{zeilen}</dl></div>
+        <p class="aknopf"><button class="btn" type="button" data-a="teil" hidden>{e(p["teil"])}</button><button class="btn ghost" type="button" data-a="kopier">{e(p["kopier"])}</button></p>
+        <p class="ameld" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="abend-daten">{daten}</script>
+</section>'''
+
     def gruppe_(self, t, l):
         T = self.b['T'][l]
         zahl = ''.join(f'<button type="button" data-n="{i}" aria-pressed="{"true" if i == 4 else "false"}">{i}</button>' for i in range(1, 7))
@@ -125,7 +154,8 @@ class Themen:
     <div class="rv"><h2>{e(t["fern_h"])}</h2><p class="lead">{e(t["fern_p"])}</p></div>
     <div class="rv"><h2>{e(t["wer_h"])}</h2><p class="lead">{e(t["wer_p"])}</p></div>
   </div>
-</section>'''
+</section>
+{self.abend(t["plan"], l)}'''
 
     def druck(self, t, l):
         g = t['regler']; b = self.b
@@ -269,6 +299,11 @@ class Themen:
             if i == 'tafel': js = '<img id="tdruck" alt=""><style id="tseite"></style>\n' + js
             if i != 'raetsel': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>\n', '', out, count=1)
             out = out.replace('<script src="../../lp/zaehl.js"', js + '\n<script src="../../lp/zaehl.js"')
+        if d['id'] in EIGENE:
+            i = EIGENE[d['id']]
+            for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v=1">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v=1"></script>')):
+                assert a in out, a
+                out = out.replace(a, a + n)
         return out.replace('<script src="../../lp/lang.js">', b['alt_json'](l, rel) + '\n<script src="../../lp/lang.js">')
     def bauen(self):
         self.tpl = open(os.path.join(self.b['ROOT'], 'src', 'thema.html'), encoding='utf-8').read()

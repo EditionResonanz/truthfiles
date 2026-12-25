@@ -1,192 +1,550 @@
 {
-"id": "gruppe", "bild": "fall3/img/revier", "bild_x": "50%",
+"id": "gruppe",
+"bild": "fall3/img/revier",
+"bild_x": "50%",
 "de": {
- "slug": "krimi-spieleabend-mit-freunden", "fuss": "Krimi-Spieleabend mit Freunden",
- "title": "Krimi-Spieleabend mit Freunden, online spielbar | Truth Files",
- "description": "Online-Krimispiel für 2 bis 12 Freunde: Jedes Handy hält einen anderen Teil der Akte. Beitritt per Code, ohne Konto. Der erste Akt ist gratis.",
- "h1": "Krimi-Spieleabend mit Freunden",
- "lead": "Ein Mordfall, sechs Rollen, bis zu zwölf Leute. Jedes Handy am Tisch hält einen anderen Teil der Akte. Wer den Fall lösen will, muss reden.",
- "btn": "Tisch eröffnen", "btn2": "Erst allein ansehen",
- "aus_h": "Wie viele seid ihr?", "aus_p": "Tippt eure Zahl der Geräte an und seht, wie sich die sechs Mappen verteilen.",
- "runde_h": "Eine Runde am Tisch",
- "runde": [
-  {"h": "Jeder ermittelt für sich", "p": "Der Gerichtsarzt liest den Befund, die Reporterin fragt in der Redaktion herum, der Kommissar lädt Zeugen vor. Alle sind gleichzeitig dran, keiner schaut zu."},
-  {"h": "Lagebesprechung", "p": "Ihr legt eure Funde an die gemeinsame Pinnwand. Dabei merkt ihr, wer etwas weiß, das zu eurer Spur passt."},
-  {"h": "Die Uhr rückt vor", "p": "Mit jeder Runde vergeht Zeit im Fall. Gemeinsam beantwortet ihr eine Leitfrage und entscheidet, wohin es weitergeht."},
-  {"h": "Anklage", "p": "Zum Schluss füllt jeder die Anklage geheim aus. Dann deckt ihr auf und einigt euch auf eine."}],
- "fern_h": "Freunde in drei Städten? Geht auch.",
- "fern_p": "Ihr müsst nicht im selben Raum sitzen. Startet einen Videoanruf, schickt den Code herum, und jeder spielt am eigenen Gerät. Jedes Gerät kann seine eigene Sprache haben: Eine liest Deutsch, der andere Englisch oder Französisch, und trotzdem sitzt ihr am selben Fall.",
- "wer_h": "Niemand muss den Gastgeber spielen",
- "wer_p": "Bei vielen Krimiabenden kennt einer die Lösung und sitzt den Abend über daneben. Hier führt die App durch den Fall, verwaltet die Uhr und spricht alle Figuren. Wer einlädt, ermittelt mit und tappt genauso im Dunkeln. Ein Kostüm oder Schauspieltalent braucht auch niemand.",
- "fakten_h": "Das Wichtigste für die Einladung",
- "fakten": [["Personen", "2 bis 6 Geräte; ab sieben Leuten teilt man sich zu zweit eines, bis zu zwölf spielen mit"], ["Dauer", "rund 1,5 bis 2,5 Stunden je Fall"], ["Preis", "Akt I gratis, danach zahlt eine Person für den ganzen Tisch: 2,99 € für Fall 1, 4,99 € für Fall 2 oder 3"], ["Vorbereitung", "keine, der Code genügt"], ["Alter", "ab 16"], ["Dazu", "Akten zum Ausdrucken sind beim Kauf dabei"]],
- "faq_h": "Fragen zum Spieleabend",
- "faq": [
-  {"q": "Was brauchen wir für den Abend?", "a": "Je Person oder Paar ein Handy, Tablet oder Laptop mit Internet. Das Spiel läuft im Browser, installieren muss niemand etwas."},
-  {"q": "Muss jeder den Fall kaufen?", "a": "Nein. Akt I ist für die ganze Runde gratis. Für den Rest reicht eine einzige Freischaltung am Tisch."},
-  {"q": "Funktioniert das auch mit einer großen Gruppe?", "a": "Bis zwölf Personen an einem Tisch. Seid ihr mehr, eröffnet zwei Tische zum selben Fall und vergleicht am Ende eure Anklagen."},
-  {"q": "Welcher Fall eignet sich zum Einstieg?", "a": "Fall 1, „Der Bräutigam von Silberberg“. Er ist mit 2,99 € auch der günstigste. Alle drei Fälle lassen sich in beliebiger Reihenfolge spielen."}],
- "schluss_h": "Wer am Tisch bringt den Code mit?"
+"slug": "krimi-spieleabend-mit-freunden",
+"fuss": "Krimiabend zu Hause mit Freunden",
+"title": "Krimiabend zu Hause: Krimispiel für 2 bis 12 | Truth Files",
+"description": "Krimispiel für Erwachsene und den Krimiabend zu Hause: Jedes Handy hält einen anderen Teil der Akte. Ohne Vorbereitung, mit Einladung zum Verschicken.",
+"h1": "Krimiabend zu Hause mit Freunden",
+"lead": "Ein Mordfall, sechs Rollen, bis zu zwölf Leute an deinem Wohnzimmertisch. Jedes Handy hält einen anderen Teil der Akte. Wer den Fall lösen will, muss reden.",
+"btn": "Tisch eröffnen",
+"btn2": "Erst allein ansehen",
+"aus_h": "Wie viele seid ihr?",
+"aus_p": "Tippt eure Zahl der Geräte an und seht, wie sich die sechs Mappen verteilen.",
+"runde_h": "Eine Runde am Tisch",
+"runde": [
+{
+"h": "Jeder ermittelt für sich",
+"p": "Der Gerichtsarzt liest den Befund, die Reporterin fragt in der Redaktion herum, der Kommissar lädt Zeugen vor. Alle sind gleichzeitig dran, keiner schaut zu."
+},
+{
+"h": "Lagebesprechung",
+"p": "Ihr legt eure Funde an die gemeinsame Pinnwand. Dabei merkt ihr, wer etwas weiß, das zu eurer Spur passt."
+},
+{
+"h": "Die Uhr rückt vor",
+"p": "Mit jeder Runde vergeht Zeit im Fall. Gemeinsam beantwortet ihr eine Leitfrage und entscheidet, wohin es weitergeht."
+},
+{
+"h": "Anklage",
+"p": "Zum Schluss füllt jeder die Anklage geheim aus. Dann deckt ihr auf und einigt euch auf eine."
+}
+],
+"fern_h": "Freunde in drei Städten? Geht auch.",
+"fern_p": "Ihr müsst nicht im selben Raum sitzen. Startet einen Videoanruf, schickt den Code herum, und jeder spielt am eigenen Gerät. Jedes Gerät kann seine eigene Sprache haben: Eine liest Deutsch, der andere Englisch oder Französisch, und trotzdem sitzt ihr am selben Fall.",
+"wer_h": "Niemand muss den Gastgeber spielen",
+"wer_p": "Bei vielen Krimiabenden kennt einer die Lösung und sitzt den Abend über daneben. Hier führt die App durch den Fall, verwaltet die Uhr und spricht alle Figuren. Wer einlädt, ermittelt mit und tappt genauso im Dunkeln. Ein Kostüm oder Schauspieltalent braucht auch niemand.",
+"fakten_h": "Das Wichtigste für die Einladung",
+"fakten": [
+[
+"Personen",
+"2 bis 6 Geräte; ab sieben Leuten teilt man sich zu zweit eines, bis zu zwölf spielen mit"
+],
+[
+"Dauer",
+"rund 1,5 bis 2,5 Stunden je Fall"
+],
+[
+"Preis",
+"Akt I gratis, danach zahlt eine Person für den ganzen Tisch: 2,99 € für Fall 1, 4,99 € für Fall 2 oder 3"
+],
+[
+"Vorbereitung",
+"keine, der Code genügt"
+],
+[
+"Alter",
+"ab 16"
+],
+[
+"Dazu",
+"Akten zum Ausdrucken sind beim Kauf dabei"
+]
+],
+"faq_h": "Fragen zum Krimiabend",
+"faq": [
+{
+"q": "Was brauchen wir für den Abend?",
+"a": "Je Person oder Paar ein Handy, Tablet oder Laptop mit Internet. Das Spiel läuft im Browser, installieren muss niemand etwas."
+},
+{
+"q": "Muss jeder den Fall kaufen?",
+"a": "Nein. Akt I ist für die ganze Runde gratis. Für den Rest reicht eine einzige Freischaltung am Tisch."
+},
+{
+"q": "Funktioniert das auch mit einer großen Gruppe?",
+"a": "Bis zwölf Personen an einem Tisch. Seid ihr mehr, eröffnet zwei Tische zum selben Fall und vergleicht am Ende eure Anklagen."
+},
+{
+"q": "Welcher Fall eignet sich zum Einstieg?",
+"a": "Fall 1, „Der Bräutigam von Silberberg“. Er ist mit 2,99 € auch der günstigste. Alle drei Fälle lassen sich in beliebiger Reihenfolge spielen."
+}
+],
+"schluss_h": "Wer am Tisch bringt den Code mit?",
+"plan": {
+"knopf": "Krimiabend planen",
+"h": "Plane deinen Krimiabend",
+"p": "Trag ein, wann und wo ihr euch trefft. Die Einladung schreibt sich mit, du musst sie nur noch verschicken. Deine Angaben bleiben auf deinem Gerät.",
+"feld": {
+"tag": "Tag",
+"zeit": "Beginn",
+"ort": "Wo",
+"fall": "Welcher Fall?"
+},
+"teil": "Einladung teilen",
+"kopier": "Text kopieren",
+"karte": {
+"titel": "Einladung zum Krimiabend",
+"wann": "Wann",
+"wo": "Wo",
+"fall": "Fall",
+"ende": "Auflösung",
+"mit": "Mitbringen",
+"ort": "bei mir zu Hause",
+"wann_s": "{tag}, {zeit} Uhr",
+"ende_s": "etwa zwischen {a} und {b} Uhr",
+"mit_s": "ein geladenes Handy oder Tablet",
+"satz": "Wir lösen zusammen einen Kriminalfall, der wirklich passiert ist. Installieren müsst ihr nichts, der Code kommt am Abend.",
+"kopiert": "Kopiert. Jetzt in eure Gruppe einfügen."
+}
+}
 },
 "en": {
- "slug": "online-murder-mystery-party", "fuss": "Online murder mystery party",
- "title": "Online Murder Mystery Party Game for 2–12 | Truth Files",
- "description": "Virtual murder mystery game for friends: every phone holds a different part of the file. Join with a code, no account, no host. Act I is free.",
- "h1": "An online murder mystery party",
- "lead": "One murder case, six roles, up to twelve people. Every phone at the table holds a different part of the file. If you want to solve it, you have to talk.",
- "btn": "Open a table", "btn2": "Look around solo first",
- "aus_h": "How many of you are there?", "aus_p": "Tap the number of devices and see how the six folders are dealt.",
- "runde_h": "One round at the table",
- "runde": [
-  {"h": "Everyone investigates", "p": "The surgeon reads the medical report, the reporter asks around at the newsroom, the inspector calls in witnesses. You all play at the same time, so nobody sits and watches."},
-  {"h": "Briefing", "p": "You put your findings on the shared pinboard. That is when you notice who knows something that fits your lead."},
-  {"h": "The clock moves", "p": "Time passes in the case with every round. Together you answer a key question and decide where to go next."},
-  {"h": "The charge", "p": "At the end each of you fills in the charge in secret. Then you reveal them and agree on one."}],
- "fern_h": "Friends in three cities? That works too.",
- "fern_p": "You don’t have to be in the same room. Start a video call, send the code around, and everyone plays on their own device. Each device can use its own language: one of you reads English, another German or French, and you are still working on the same case.",
- "wer_h": "Nobody has to be the host",
- "wer_p": "At many murder mystery nights one person knows the solution and sits out the evening. Here the app runs the case, keeps the clock and voices every character. Whoever sends the invitations investigates too, and is just as much in the dark. No costumes and no acting required.",
- "fakten_h": "The facts for your invitation",
- "fakten": [["Players", "2 to 6 devices; from seven people two share one, so up to twelve can play"], ["Length", "around 1.5 to 2.5 hours per case"], ["Price", "Act I free, then one person pays for the whole table: €2.99 for case 1, €4.99 for case 2 or 3"], ["Preparation", "none, the code is enough"], ["Age", "16+"], ["Extra", "printable case files are included with the purchase"]],
- "faq_h": "Questions about the party",
- "faq": [
-  {"q": "What do we need?", "a": "One phone, tablet or laptop with internet per person or pair. The game runs in the browser, so nobody has to install anything."},
-  {"q": "Does everyone have to buy the case?", "a": "No. Act I is free for the whole group. For the rest, a single unlock at the table is enough."},
-  {"q": "Does it work with a large group?", "a": "Up to twelve people at one table. If there are more of you, open two tables for the same case and compare your charges at the end."},
-  {"q": "Which case should we start with?", "a": "Case 1, “The Bridegroom of Silberberg”. At €2.99 it is also the least expensive. You can play the three cases in any order."}],
- "schluss_h": "Who is bringing the code?"
+"slug": "online-murder-mystery-party",
+"fuss": "Online murder mystery party",
+"title": "Online Murder Mystery Party Game for 2–12 | Truth Files",
+"description": "Virtual murder mystery game for friends: every phone holds a different part of the file. Join with a code, no account, no host. Act I is free.",
+"h1": "An online murder mystery party",
+"lead": "One murder case, six roles, up to twelve people, around your table at home or on a video call. Every phone holds a different part of the file. If you want to solve it, you have to talk.",
+"btn": "Open a table",
+"btn2": "Look around solo first",
+"aus_h": "How many of you are there?",
+"aus_p": "Tap the number of devices and see how the six folders are dealt.",
+"runde_h": "One round at the table",
+"runde": [
+{
+"h": "Everyone investigates",
+"p": "The surgeon reads the medical report, the reporter asks around at the newsroom, the inspector calls in witnesses. You all play at the same time, so nobody sits and watches."
+},
+{
+"h": "Briefing",
+"p": "You put your findings on the shared pinboard. That is when you notice who knows something that fits your lead."
+},
+{
+"h": "The clock moves",
+"p": "Time passes in the case with every round. Together you answer a key question and decide where to go next."
+},
+{
+"h": "The charge",
+"p": "At the end each of you fills in the charge in secret. Then you reveal them and agree on one."
+}
+],
+"fern_h": "Friends in three cities? That works too.",
+"fern_p": "You don’t have to be in the same room. Start a video call, send the code around, and everyone plays on their own device. Each device can use its own language: one of you reads English, another German or French, and you are still working on the same case.",
+"wer_h": "Nobody has to be the host",
+"wer_p": "At many murder mystery nights one person knows the solution and sits out the evening. Here the app runs the case, keeps the clock and voices every character. Whoever sends the invitations investigates too, and is just as much in the dark. No costumes and no acting required.",
+"fakten_h": "The facts for your invitation",
+"fakten": [
+[
+"Players",
+"2 to 6 devices; from seven people two share one, so up to twelve can play"
+],
+[
+"Length",
+"around 1.5 to 2.5 hours per case"
+],
+[
+"Price",
+"Act I free, then one person pays for the whole table: €2.99 for case 1, €4.99 for case 2 or 3"
+],
+[
+"Preparation",
+"none, the code is enough"
+],
+[
+"Age",
+"16+"
+],
+[
+"Extra",
+"printable case files are included with the purchase"
+]
+],
+"faq_h": "Questions about the party",
+"faq": [
+{
+"q": "What do we need?",
+"a": "One phone, tablet or laptop with internet per person or pair. The game runs in the browser, so nobody has to install anything."
+},
+{
+"q": "Does everyone have to buy the case?",
+"a": "No. Act I is free for the whole group. For the rest, a single unlock at the table is enough."
+},
+{
+"q": "Does it work with a large group?",
+"a": "Up to twelve people at one table. If there are more of you, open two tables for the same case and compare your charges at the end."
+},
+{
+"q": "Which case should we start with?",
+"a": "Case 1, “The Bridegroom of Silberberg”. At €2.99 it is also the least expensive. You can play the three cases in any order."
+}
+],
+"schluss_h": "Who is bringing the code?",
+"plan": {
+"knopf": "Plan the evening",
+"h": "Plan your murder mystery night",
+"p": "Enter when and where you are meeting. The invitation writes itself, and all you have to do is send it. Your details stay on your device.",
+"feld": {
+"tag": "Date",
+"zeit": "Start",
+"ort": "Where",
+"fall": "Which case?"
+},
+"teil": "Share invitation",
+"kopier": "Copy text",
+"karte": {
+"titel": "You’re invited to a murder mystery night",
+"wann": "When",
+"wo": "Where",
+"fall": "Case",
+"ende": "Solution",
+"mit": "Bring",
+"ort": "my place",
+"wann_s": "{tag}, {zeit}",
+"ende_s": "roughly between {a} and {b}",
+"mit_s": "a charged phone or tablet",
+"satz": "We’re going to solve a crime that really happened. There is nothing to install, and you’ll get the code on the night.",
+"kopiert": "Copied. Now paste it into your group chat."
+}
+}
 },
 "fr": {
- "slug": "jeu-enquete-entre-amis", "fuss": "Soirée enquête entre amis",
- "title": "Jeu d’enquête entre amis, en ligne de 2 à 12 | Truth Files",
- "description": "Soirée enquête en ligne entre amis : chaque téléphone détient une partie du dossier. On rejoint avec un code, sans compte. Acte I gratuit.",
- "h1": "Une soirée enquête entre amis",
- "lead": "Un meurtre, six rôles, jusqu’à douze personnes. Chaque téléphone autour de la table détient une partie différente du dossier. Pour résoudre l’affaire, il faut se parler.",
- "btn": "Ouvrir une table", "btn2": "Découvrir d’abord en solo",
- "aus_h": "Combien êtes-vous ?", "aus_p": "Touchez le nombre d’appareils et regardez comment se distribuent les six dossiers.",
- "runde_h": "Un tour de table",
- "runde": [
-  {"h": "Chacun enquête", "p": "Le médecin légiste lit le rapport, la reporter questionne la rédaction, le commissaire convoque des témoins. Tout le monde joue en même temps, personne ne reste spectateur."},
-  {"h": "Point d’enquête", "p": "Vous épinglez vos découvertes sur le tableau commun. C’est là qu’on remarque qui sait quelque chose d’utile à sa piste."},
-  {"h": "L’horloge avance", "p": "À chaque tour, le temps passe dans l’affaire. Ensemble, vous répondez à une question clé et vous choisissez la suite."},
-  {"h": "L’accusation", "p": "À la fin, chacun remplit l’accusation en secret. Puis vous dévoilez vos réponses et vous vous mettez d’accord."}],
- "fern_h": "Des amis dans trois villes ? Pas de problème.",
- "fern_p": "Vous n’avez pas besoin d’être dans la même pièce. Lancez un appel vidéo, envoyez le code, et chacun joue sur son appareil. Chaque appareil peut avoir sa langue : l’une lit en français, l’autre en anglais ou en allemand, et vous travaillez pourtant sur la même affaire.",
- "wer_h": "Personne n’est obligé de mener le jeu",
- "wer_p": "Dans beaucoup de soirées enquête, quelqu’un connaît la solution et passe la soirée à l’écart. Ici, l’application mène l’affaire, tient l’horloge et donne une voix à tous les personnages. Celui qui invite enquête aussi, sans en savoir plus que les autres. Ni costume ni talent d’acteur ne sont nécessaires.",
- "fakten_h": "L’essentiel pour l’invitation",
- "fakten": [["Joueurs", "2 à 6 appareils ; à partir de sept, on en partage un à deux, jusqu’à douze personnes"], ["Durée", "environ 1 h 30 à 2 h 30 par affaire"], ["Prix", "acte I gratuit, puis une seule personne paie pour toute la table : 2,99 € pour l’affaire 1, 4,99 € pour la 2 ou la 3"], ["Préparation", "aucune, le code suffit"], ["Âge", "dès 16 ans"], ["En plus", "les dossiers à imprimer sont compris dans l’achat"]],
- "faq_h": "Vos questions sur la soirée",
- "faq": [
-  {"q": "De quoi avons-nous besoin ?", "a": "D’un téléphone, d’une tablette ou d’un ordinateur connecté par personne ou par binôme. Le jeu se lance dans le navigateur, personne n’a rien à installer."},
-  {"q": "Chacun doit-il acheter l’affaire ?", "a": "Non. L’acte I est gratuit pour tout le groupe. Pour la suite, un seul déblocage à la table suffit."},
-  {"q": "Est-ce possible avec un grand groupe ?", "a": "Jusqu’à douze personnes par table. Si vous êtes plus nombreux, ouvrez deux tables sur la même affaire et comparez vos accusations à la fin."},
-  {"q": "Par quelle affaire commencer ?", "a": "Par l’affaire 1, « Le Fiancé de Silberberg ». À 2,99 €, c’est aussi la moins chère. Les trois affaires se jouent dans n’importe quel ordre."}],
- "schluss_h": "Qui apporte le code ?"
+"slug": "jeu-enquete-entre-amis",
+"fuss": "Soirée enquête entre amis",
+"title": "Jeu d’enquête entre amis, en ligne de 2 à 12 | Truth Files",
+"description": "Soirée enquête en ligne entre amis : chaque téléphone détient une partie du dossier. On rejoint avec un code, sans compte. Acte I gratuit.",
+"h1": "Une soirée enquête entre amis",
+"lead": "Un meurtre, six rôles, jusqu’à douze personnes dans ton salon. Chaque téléphone détient une partie différente du dossier. Pour résoudre l’affaire, il faut se parler.",
+"btn": "Ouvrir une table",
+"btn2": "Découvrir d’abord en solo",
+"aus_h": "Combien êtes-vous ?",
+"aus_p": "Touchez le nombre d’appareils et regardez comment se distribuent les six dossiers.",
+"runde_h": "Un tour de table",
+"runde": [
+{
+"h": "Chacun enquête",
+"p": "Le médecin légiste lit le rapport, la reporter questionne la rédaction, le commissaire convoque des témoins. Tout le monde joue en même temps, personne ne reste spectateur."
 },
- "it": {
-  "slug": "serata-investigativa-con-amici",
-  "fuss": "Serata investigativa con gli amici",
-  "title": "Serata investigativa con gli amici, online | Truth Files",
-  "description": "Gioco investigativo online da 2 a 12 amici: ogni cellulare custodisce una parte diversa del fascicolo. Si entra con un codice, senza account. Atto I gratis.",
-  "h1": "Serata investi­gativa con gli amici",
-  "lead": "Un omicidio, sei ruoli, fino a dodici persone. Ogni cellulare al tavolo custodisce una parte diversa del fascicolo. Per risolvere il caso bisogna parlarsi.",
-  "btn": "Aprite un tavolo",
-  "btn2": "Prima do un’occhiata in solitaria",
-  "aus_h": "In quanti siete?",
-  "aus_p": "Toccate il numero dei vostri dispositivi e guardate come si distribuiscono le sei cartelle.",
-  "runde_h": "Un turno al tavolo",
-  "runde": [{"h": "Ognuno indaga per conto suo", "p": "Il medico legale legge il referto, la reporter chiede in giro in redazione, il commissario convoca i testimoni. Giocano tutti nello stesso momento, nessuno sta a guardare."}, {"h": "Riunione", "p": "Appuntate le vostre scoperte alla bacheca comune. E lì vi accorgete di chi sa qualcosa che si lega alla vostra pista."}, {"h": "L’orologio avanza", "p": "A ogni turno, nel caso passa del tempo. Insieme rispondete a una domanda guida e decidete come proseguire."}, {"h": "Accusa", "p": "Alla fine ognuno compila in segreto la propria accusa. Poi scoprite le carte e vi accordate su una sola."}],
-  "fern_h": "Amici in tre città diverse? Nessun problema.",
-  "fern_p": "Non serve essere nella stessa stanza. Avviate una videochiamata, mandate il codice a tutti, e ognuno gioca sul proprio dispositivo. Ogni dispositivo può avere la sua lingua: una legge in italiano, l’altro in inglese, in francese, in tedesco o in spagnolo, eppure lavorate allo stesso caso.",
-  "wer_h": "Nessuno deve fare il conduttore",
-  "wer_p": "In molte serate con delitto c’è qualcuno che conosce la soluzione e passa la sera a guardare. Qui è l’app a guidare il caso, a tenere l’orologio e a dare voce a tutti i personaggi. Chi invita indaga con gli altri e brancola nel buio come loro. E non servono né costumi né doti da attore.",
-  "fakten_h": "L’essenziale per l’invito",
-  "fakten": [["Persone", "2–6 dispositivi; da sette persone in su se ne condivide uno in due, si gioca fino in dodici"], ["Durata", "da 1,5 a 2,5 ore circa per caso"], ["Prezzo", "atto I gratis, poi paga una sola persona per tutto il tavolo: 2,99 € per il caso 1, 4,99 € per il caso 2 o 3"], ["Preparazione", "nessuna, basta il codice"], ["Età", "dai 16 anni"], ["In più", "i fascicoli da stampare sono compresi nell’acquisto"]],
-  "faq_h": "Domande sulla serata",
-  "faq": [{"q": "Che cosa ci serve per la serata?", "a": "Un cellulare, un tablet o un computer con internet per ogni persona o coppia. Il gioco funziona nel browser, nessuno deve installare niente."}, {"q": "Ognuno deve comprare il caso?", "a": "No. L’atto I è gratis per tutto il gruppo. Per il resto basta che al tavolo una sola persona abbia sbloccato il caso."}, {"q": "Funziona anche con un gruppo numeroso?", "a": "Fino a dodici persone per tavolo. Se siete di più, aprite due tavoli sullo stesso caso e alla fine confrontate le vostre accuse."}, {"q": "Con quale caso conviene cominciare?", "a": "Con il caso 1, «Lo sposo di Silberberg». A 2,99 € è anche il più economico. I tre casi si possono giocare in qualsiasi ordine."}],
-  "schluss_h": "Chi porta il codice al tavolo?"
- },
- "es": {
- "slug": "noche-de-misterio-con-amigos",
- "fuss": "Noche de misterio con amigos",
- "title": "Noche de misterio con amigos: juego online | Truth Files",
- "description": "Juego de misterio online para 2 a 12 amigos: cada teléfono guarda una parte distinta del expediente. Se entra con un código, sin cuenta. Primer acto gratis.",
- "h1": "Noche de misterio con amigos",
- "lead": "Un asesinato, seis papeles, hasta doce personas. Cada teléfono de la mesa guarda una parte distinta del expediente. Para resolver el caso hay que hablar.",
- "btn": "Crear una mesa",
- "btn2": "Verlo antes en solitario",
- "aus_h": "¿Cuántos dispositivos hay?",
- "aus_p": "Toca el número de dispositivos y mira cómo se reparten las seis carpetas.",
- "runde_h": "Una ronda en la mesa",
- "runde": [
-  {
-   "h": "Cada cual investiga por su cuenta",
-   "p": "El forense lee el informe, la reportera pregunta en la redacción, el inspector cita a los testigos. Juega todo el mundo a la vez, nadie se queda mirando."
-  },
-  {
-   "h": "Reunión",
-   "p": "Los hallazgos van al tablero común. Es ahí donde se descubre quién sabe algo que encaja con tu pista."
-  },
-  {
-   "h": "El reloj avanza",
-   "p": "Con cada ronda pasa el tiempo en el caso. El grupo responde a una pregunta clave y decide por dónde seguir."
-  },
-  {
-   "h": "Acusación",
-   "p": "Al final, cada persona rellena su acusación en secreto. Luego se descubren todas y el grupo acuerda una."
-  }
- ],
- "fern_h": "¿Amigos en tres ciudades? También.",
- "fern_p": "No hace falta estar en la misma habitación. Empieza una videollamada, envía el código y que cada cual juegue en su dispositivo. Cada uno puede tener su propio idioma: una persona lee en español, otra en inglés, francés, italiano o alemán, y aun así todas trabajan en el mismo caso.",
- "wer_h": "Nadie tiene que hacer de anfitrión",
- "wer_p": "En muchas cenas de misterio, alguien conoce la solución y se pasa la noche mirando. Aquí la aplicación dirige el caso, lleva el reloj y da voz a todos los personajes. Quien invita investiga como los demás y sabe tan poco como ellos. Tampoco hacen falta disfraces ni dotes de actuación.",
- "fakten_h": "Lo más importante para la invitación",
- "fakten": [
-  [
-   "Personas",
-   "De 2 a 6 dispositivos; a partir de siete personas se comparten de dos en dos, y así juegan hasta doce"
-  ],
-  [
-   "Duración",
-   "unas 1,5 a 2,5 horas por caso"
-  ],
-  [
-   "Precio",
-   "Acto I gratis; después paga una sola persona por toda la mesa: 2,99 € por el caso 1, 4,99 € por el caso 2 o el 3"
-  ],
-  [
-   "Preparación",
-   "ninguna, basta con el código"
-  ],
-  [
-   "Edad",
-   "a partir de 16 años"
-  ],
-  [
-   "Además",
-   "la compra incluye los expedientes para imprimir"
-  ]
- ],
- "faq_h": "Preguntas sobre la noche de juego",
- "faq": [
-  {
-   "q": "¿Qué hace falta para la velada?",
-   "a": "Un teléfono, una tableta o un portátil con internet por persona o por pareja. El juego funciona en el navegador, nadie tiene que instalar nada."
-  },
-  {
-   "q": "¿Tiene que comprar el caso todo el mundo?",
-   "a": "No. El acto I es gratis para toda la mesa. Para el resto basta con que lo desbloquee una sola persona."
-  },
-  {
-   "q": "¿Funciona también con un grupo grande?",
-   "a": "Hasta doce personas por mesa. Si hay más, se pueden abrir dos mesas con el mismo caso y comparar al final las acusaciones."
-  },
-  {
-   "q": "¿Qué caso es mejor para empezar?",
-   "a": "El caso 1, “El novio de Silberberg”. Con 2,99 € es también el más barato. Los tres casos se pueden jugar en cualquier orden."
-  }
- ],
- "schluss_h": "¿Quién lleva el código a la mesa?"
+{
+"h": "Point d’enquête",
+"p": "Vous épinglez vos découvertes sur le tableau commun. C’est là qu’on remarque qui sait quelque chose d’utile à sa piste."
+},
+{
+"h": "L’horloge avance",
+"p": "À chaque tour, le temps passe dans l’affaire. Ensemble, vous répondez à une question clé et vous choisissez la suite."
+},
+{
+"h": "L’accusation",
+"p": "À la fin, chacun remplit l’accusation en secret. Puis vous dévoilez vos réponses et vous vous mettez d’accord."
+}
+],
+"fern_h": "Des amis dans trois villes ? Pas de problème.",
+"fern_p": "Vous n’avez pas besoin d’être dans la même pièce. Lancez un appel vidéo, envoyez le code, et chacun joue sur son appareil. Chaque appareil peut avoir sa langue : l’une lit en français, l’autre en anglais ou en allemand, et vous travaillez pourtant sur la même affaire.",
+"wer_h": "Personne n’est obligé de mener le jeu",
+"wer_p": "Dans beaucoup de soirées enquête, quelqu’un connaît la solution et passe la soirée à l’écart. Ici, l’application mène l’affaire, tient l’horloge et donne une voix à tous les personnages. Celui qui invite enquête aussi, sans en savoir plus que les autres. Ni costume ni talent d’acteur ne sont nécessaires.",
+"fakten_h": "L’essentiel pour l’invitation",
+"fakten": [
+[
+"Joueurs",
+"2 à 6 appareils ; à partir de sept, on en partage un à deux, jusqu’à douze personnes"
+],
+[
+"Durée",
+"environ 1 h 30 à 2 h 30 par affaire"
+],
+[
+"Prix",
+"acte I gratuit, puis une seule personne paie pour toute la table : 2,99 € pour l’affaire 1, 4,99 € pour la 2 ou la 3"
+],
+[
+"Préparation",
+"aucune, le code suffit"
+],
+[
+"Âge",
+"dès 16 ans"
+],
+[
+"En plus",
+"les dossiers à imprimer sont compris dans l’achat"
+]
+],
+"faq_h": "Vos questions sur la soirée",
+"faq": [
+{
+"q": "De quoi avons-nous besoin ?",
+"a": "D’un téléphone, d’une tablette ou d’un ordinateur connecté par personne ou par binôme. Le jeu se lance dans le navigateur, personne n’a rien à installer."
+},
+{
+"q": "Chacun doit-il acheter l’affaire ?",
+"a": "Non. L’acte I est gratuit pour tout le groupe. Pour la suite, un seul déblocage à la table suffit."
+},
+{
+"q": "Est-ce possible avec un grand groupe ?",
+"a": "Jusqu’à douze personnes par table. Si vous êtes plus nombreux, ouvrez deux tables sur la même affaire et comparez vos accusations à la fin."
+},
+{
+"q": "Par quelle affaire commencer ?",
+"a": "Par l’affaire 1, « Le Fiancé de Silberberg ». À 2,99 €, c’est aussi la moins chère. Les trois affaires se jouent dans n’importe quel ordre."
+}
+],
+"schluss_h": "Qui apporte le code ?",
+"plan": {
+"knopf": "Préparer la soirée",
+"h": "Prépare ta soirée enquête",
+"p": "Indique la date et le lieu. L’invitation s’écrit toute seule, il ne reste plus qu’à l’envoyer. Ces informations restent sur ton appareil.",
+"feld": {
+"tag": "Date",
+"zeit": "Début",
+"ort": "Lieu",
+"fall": "Quelle affaire ?"
+},
+"teil": "Partager l’invitation",
+"kopier": "Copier le texte",
+"karte": {
+"titel": "Invitation à une soirée enquête",
+"wann": "Quand",
+"wo": "Où",
+"fall": "Affaire",
+"ende": "Dénouement",
+"mit": "À apporter",
+"ort": "chez moi",
+"wann_s": "{tag}, {zeit}",
+"ende_s": "à peu près entre {a} et {b}",
+"mit_s": "un téléphone ou une tablette, bien chargés",
+"satz": "Nous allons résoudre ensemble une affaire criminelle qui a vraiment eu lieu. Rien à installer, le code sera donné le soir même.",
+"kopiert": "Copié. Il ne reste qu’à le coller dans votre groupe."
+}
+}
+},
+"it": {
+"slug": "serata-investigativa-con-amici",
+"fuss": "Serata investigativa con gli amici",
+"title": "Serata investigativa con gli amici, online | Truth Files",
+"description": "Gioco investigativo online da 2 a 12 amici: ogni cellulare custodisce una parte diversa del fascicolo. Si entra con un codice, senza account. Atto I gratis.",
+"h1": "Serata investi­gativa con gli amici",
+"lead": "Un omicidio, sei ruoli, fino a dodici persone nel tuo salotto. Ogni cellulare custodisce una parte diversa del fascicolo. Per risolvere il caso bisogna parlarsi.",
+"btn": "Aprite un tavolo",
+"btn2": "Prima do un’occhiata in solitaria",
+"aus_h": "In quanti siete?",
+"aus_p": "Toccate il numero dei vostri dispositivi e guardate come si distribuiscono le sei cartelle.",
+"runde_h": "Un turno al tavolo",
+"runde": [
+{
+"h": "Ognuno indaga per conto suo",
+"p": "Il medico legale legge il referto, la reporter chiede in giro in redazione, il commissario convoca i testimoni. Giocano tutti nello stesso momento, nessuno sta a guardare."
+},
+{
+"h": "Riunione",
+"p": "Appuntate le vostre scoperte alla bacheca comune. E lì vi accorgete di chi sa qualcosa che si lega alla vostra pista."
+},
+{
+"h": "L’orologio avanza",
+"p": "A ogni turno, nel caso passa del tempo. Insieme rispondete a una domanda guida e decidete come proseguire."
+},
+{
+"h": "Accusa",
+"p": "Alla fine ognuno compila in segreto la propria accusa. Poi scoprite le carte e vi accordate su una sola."
+}
+],
+"fern_h": "Amici in tre città diverse? Nessun problema.",
+"fern_p": "Non serve essere nella stessa stanza. Avviate una videochiamata, mandate il codice a tutti, e ognuno gioca sul proprio dispositivo. Ogni dispositivo può avere la sua lingua: una legge in italiano, l’altro in inglese, in francese, in tedesco o in spagnolo, eppure lavorate allo stesso caso.",
+"wer_h": "Nessuno deve fare il conduttore",
+"wer_p": "In molte serate con delitto c’è qualcuno che conosce la soluzione e passa la sera a guardare. Qui è l’app a guidare il caso, a tenere l’orologio e a dare voce a tutti i personaggi. Chi invita indaga con gli altri e brancola nel buio come loro. E non servono né costumi né doti da attore.",
+"fakten_h": "L’essenziale per l’invito",
+"fakten": [
+[
+"Persone",
+"2–6 dispositivi; da sette persone in su se ne condivide uno in due, si gioca fino in dodici"
+],
+[
+"Durata",
+"da 1,5 a 2,5 ore circa per caso"
+],
+[
+"Prezzo",
+"atto I gratis, poi paga una sola persona per tutto il tavolo: 2,99 € per il caso 1, 4,99 € per il caso 2 o 3"
+],
+[
+"Preparazione",
+"nessuna, basta il codice"
+],
+[
+"Età",
+"dai 16 anni"
+],
+[
+"In più",
+"i fascicoli da stampare sono compresi nell’acquisto"
+]
+],
+"faq_h": "Domande sulla serata",
+"faq": [
+{
+"q": "Che cosa ci serve per la serata?",
+"a": "Un cellulare, un tablet o un computer con internet per ogni persona o coppia. Il gioco funziona nel browser, nessuno deve installare niente."
+},
+{
+"q": "Ognuno deve comprare il caso?",
+"a": "No. L’atto I è gratis per tutto il gruppo. Per il resto basta che al tavolo una sola persona abbia sbloccato il caso."
+},
+{
+"q": "Funziona anche con un gruppo numeroso?",
+"a": "Fino a dodici persone per tavolo. Se siete di più, aprite due tavoli sullo stesso caso e alla fine confrontate le vostre accuse."
+},
+{
+"q": "Con quale caso conviene cominciare?",
+"a": "Con il caso 1, «Lo sposo di Silberberg». A 2,99 € è anche il più economico. I tre casi si possono giocare in qualsiasi ordine."
+}
+],
+"schluss_h": "Chi porta il codice al tavolo?",
+"plan": {
+"knopf": "Organizza la serata",
+"h": "Organizza la tua serata investigativa",
+"p": "Scrivi quando e dove vi trovate. L’invito si compila da solo, non resta che mandarlo. I tuoi dati restano sul tuo dispositivo.",
+"feld": {
+"tag": "Data",
+"zeit": "Inizio",
+"ort": "Dove",
+"fall": "Quale caso?"
+},
+"teil": "Condividi l’invito",
+"kopier": "Copia il testo",
+"karte": {
+"titel": "Invito a una serata investigativa",
+"wann": "Quando",
+"wo": "Dove",
+"fall": "Caso",
+"ende": "Soluzione",
+"mit": "Da portare",
+"ort": "a casa mia",
+"wann_s": "{tag}, {zeit}",
+"ende_s": "più o meno tra le {a} e le {b}",
+"mit_s": "un cellulare o un tablet carico",
+"satz": "Risolveremo insieme un caso criminale accaduto davvero. Non c’è nulla da installare, il codice arriva la sera stessa.",
+"kopiert": "Copiato. Ora incollalo nel vostro gruppo."
+}
+}
+},
+"es": {
+"slug": "noche-de-misterio-con-amigos",
+"fuss": "Noche de misterio con amigos",
+"title": "Noche de misterio con amigos: juego online | Truth Files",
+"description": "Juego de misterio online para 2 a 12 amigos: cada teléfono guarda una parte distinta del expediente. Se entra con un código, sin cuenta. Primer acto gratis.",
+"h1": "Noche de misterio con amigos",
+"lead": "Un asesinato, seis papeles, hasta doce personas en la sala de tu casa. Cada teléfono guarda una parte distinta del expediente. Para resolver el caso hay que hablar.",
+"btn": "Crear una mesa",
+"btn2": "Verlo antes en solitario",
+"aus_h": "¿Cuántos dispositivos hay?",
+"aus_p": "Toca el número de dispositivos y mira cómo se reparten las seis carpetas.",
+"runde_h": "Una ronda en la mesa",
+"runde": [
+{
+"h": "Cada cual investiga por su cuenta",
+"p": "El forense lee el informe, la reportera pregunta en la redacción, el inspector cita a los testigos. Juega todo el mundo a la vez, nadie se queda mirando."
+},
+{
+"h": "Reunión",
+"p": "Los hallazgos van al tablero común. Es ahí donde se descubre quién sabe algo que encaja con tu pista."
+},
+{
+"h": "El reloj avanza",
+"p": "Con cada ronda pasa el tiempo en el caso. El grupo responde a una pregunta clave y decide por dónde seguir."
+},
+{
+"h": "Acusación",
+"p": "Al final, cada persona rellena su acusación en secreto. Luego se descubren todas y el grupo acuerda una."
+}
+],
+"fern_h": "¿Amigos en tres ciudades? También.",
+"fern_p": "No hace falta estar en la misma habitación. Empieza una videollamada, envía el código y que cada cual juegue en su dispositivo. Cada uno puede tener su propio idioma: una persona lee en español, otra en inglés, francés, italiano o alemán, y aun así todas trabajan en el mismo caso.",
+"wer_h": "Nadie tiene que hacer de anfitrión",
+"wer_p": "En muchas cenas de misterio, alguien conoce la solución y se pasa la noche mirando. Aquí la aplicación dirige el caso, lleva el reloj y da voz a todos los personajes. Quien invita investiga como los demás y sabe tan poco como ellos. Tampoco hacen falta disfraces ni dotes de actuación.",
+"fakten_h": "Lo más importante para la invitación",
+"fakten": [
+[
+"Personas",
+"De 2 a 6 dispositivos; a partir de siete personas se comparten de dos en dos, y así juegan hasta doce"
+],
+[
+"Duración",
+"unas 1,5 a 2,5 horas por caso"
+],
+[
+"Precio",
+"Acto I gratis; después paga una sola persona por toda la mesa: 2,99 € por el caso 1, 4,99 € por el caso 2 o el 3"
+],
+[
+"Preparación",
+"ninguna, basta con el código"
+],
+[
+"Edad",
+"a partir de 16 años"
+],
+[
+"Además",
+"la compra incluye los expedientes para imprimir"
+]
+],
+"faq_h": "Preguntas sobre la noche de juego",
+"faq": [
+{
+"q": "¿Qué hace falta para la velada?",
+"a": "Un teléfono, una tableta o un portátil con internet por persona o por pareja. El juego funciona en el navegador, nadie tiene que instalar nada."
+},
+{
+"q": "¿Tiene que comprar el caso todo el mundo?",
+"a": "No. El acto I es gratis para toda la mesa. Para el resto basta con que lo desbloquee una sola persona."
+},
+{
+"q": "¿Funciona también con un grupo grande?",
+"a": "Hasta doce personas por mesa. Si hay más, se pueden abrir dos mesas con el mismo caso y comparar al final las acusaciones."
+},
+{
+"q": "¿Qué caso es mejor para empezar?",
+"a": "El caso 1, “El novio de Silberberg”. Con 2,99 € es también el más barato. Los tres casos se pueden jugar en cualquier orden."
+}
+],
+"schluss_h": "¿Quién lleva el código a la mesa?",
+"plan": {
+"knopf": "Planear la noche",
+"h": "Planea tu noche de misterio",
+"p": "Escribe cuándo y dónde se reúnen. La invitación se redacta sola, solo falta enviarla. Tus datos se quedan en tu dispositivo.",
+"feld": {
+"tag": "Fecha",
+"zeit": "Inicio",
+"ort": "Dónde",
+"fall": "¿Qué caso?"
+},
+"teil": "Compartir invitación",
+"kopier": "Copiar texto",
+"karte": {
+"titel": "Invitación a una noche de misterio",
+"wann": "Cuándo",
+"wo": "Dónde",
+"fall": "Caso",
+"ende": "Desenlace",
+"mit": "Para llevar",
+"ort": "en mi casa",
+"wann_s": "{tag}, {zeit}",
+"ende_s": "más o menos entre las {a} y las {b}",
+"mit_s": "un teléfono o una tableta con batería",
+"satz": "Vamos a resolver un crimen que ocurrió de verdad. No hay que instalar nada, el código llega esa misma noche.",
+"kopiert": "Copiado. Ahora pégalo en su grupo."
+}
+}
 }
 }

@@ -6,7 +6,7 @@
   "audio": "lp/audio/it_prolog.mp3",
   "audio_len": "0:31",
   "title": "Gioco investigativo su casi veri – True crime online | Truth Files",
-  "description": "Risolvi veri casi criminali in un gioco investigativo: da soli, in due o in gruppo, tutto recitato, su cellulare, tablet e computer. Atto I gratis, senza account.",
+  "description": "Gioco investigativo per adulti, ideale per una serata a casa: veri casi criminali da risolvere in solitaria, in due o fino a 12 persone. Atto I gratis.",
   "og_title": "Truth Files – Lo sposo di Silberberg",
   "og_description": "Oggi si dovevano celebrare le nozze. Ma lo sposo è morto, seduto nella sua poltrona. Una storia vera. Saprai risolverla?",
   "search": "Pagina iniziale di un gioco investigativo tratto da veri casi storici. Con una lampada si illumina una scena del delitto al buio e si trovano le tracce; seguono il quadro delle indagini, lo svolgimento del gioco, un assaggio audio e il fascicolo del primo caso. Stile noir dipinto in bruno scuro, carta e rosso sangue.",
@@ -184,6 +184,10 @@
       "a": "Sì. In due potete indagare su ogni caso davanti a un solo schermo. La modalità di gruppo con ruoli propri è disponibile per tutti e tre i casi. Lì giocate con 2–6 dispositivi, che siano cellulari, tablet o computer: ogni dispositivo riceve un proprio ruolo con i propri documenti, vi unite con un codice e mettete insieme quello che sapete nelle riunioni. Da sette persone in su si condivide un dispositivo in due, così si può giocare fino in dodici. Ogni dispositivo può avere la sua lingua. Non serve essere nella stessa stanza: ognuno gioca sul proprio dispositivo e vi parlate per telefono o in videochiamata."
     },
     {
+      "q": "Si può organizzare una serata investigativa a casa?",
+      "a": "Sì, tutti e tre i casi sono adatti. Bastano cellulari, tablet o computer con internet. Un caso dura da 1,5 a 2,5 ore, quindi sta bene in una serata. Nessuno deve conoscere la soluzione o condurre il gioco: indaga anche chi invita. L’atto I è gratis per tutti, poi basta un solo sblocco per tutto il gruppo."
+    },
+    {
       "q": "A chi è adatto il gioco?",
       "a": "A chiunque abbia almeno 16 anni e ami il true crime, i gialli da risolvere e le storie di detective."
     },
@@ -210,7 +214,7 @@
   "cta_how": "Come funziona",
   "trust": [
     "Atto I gratis",
-    "In solitaria o in gruppo con 2–6 dispositivi",
+    "Per una serata investigativa a casa, da 1 a 12 persone",
     "Senza account, senza pubblicità",
     "Nel browser, su cellulare e computer",
     "Interamente recitato"
@@ -281,7 +285,7 @@
   "post_nav": "Nuovi casi via e-mail",
   "cta_group": "Gioca in gruppo",
   "grp_kicker": "In solitaria o insieme",
-  "grp_h": "Indaga in solitaria, in due o in gruppo con un massimo di sei dispositivi.",
+  "grp_h": "La tua serata investigativa a casa: in solitaria, in due o con gli amici.",
   "grp_p": "Ogni caso si può risolvere in solitaria o insieme, davanti a un solo schermo. La modalità di gruppo con ruoli propri su più dispositivi è disponibile per tutti e tre i casi. Ogni dispositivo, che sia un cellulare, un tablet o un computer, riceve un proprio ruolo con la propria cartella. Solo quando mettete insieme quello che sapete, il quadro si completa.",
   "grp": [
     {
@@ -488,14 +492,60 @@
   "themen_h": "Come potete giocare",
   "sales": "Condizioni di vendita",
   "sales_url": "https://truthfiles.app/it/condizioni-di-vendita/",
-  "fakten": [["Luogo ed epoca", "Sassonia, maggio 1907"], ["Durata", "da 1,5 a 2,5 ore, si può interrompere quando si vuole"], ["Persone", "in solitaria, in due o in gruppo con 2–6 dispositivi"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"], ["Dispositivi", "cellulare, tablet, computer"]],
+  "fakten": [
+    [
+      "Luogo ed epoca",
+      "Sassonia, maggio 1907"
+    ],
+    [
+      "Durata",
+      "da 1,5 a 2,5 ore, si può interrompere quando si vuole"
+    ],
+    [
+      "Persone",
+      "in solitaria, in due o in gruppo con 2–6 dispositivi"
+    ],
+    [
+      "Età",
+      "dai 16 anni"
+    ],
+    [
+      "Lingue",
+      "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"
+    ],
+    [
+      "Dispositivi",
+      "cellulare, tablet, computer"
+    ]
+  ],
   "fragen_h": "Domande su questo giallo da risolvere.",
   "fragen_knopf": "Gioca gratis l’Atto I",
   "fragen": [
-    {"q": "Il caso «Lo sposo di Silberberg» è accaduto davvero?", "a": "Sì, in Sassonia, nel 1907. La città di Silberberg l’abbiamo inventata, e così i nomi delle persone coinvolte. Il caso vero, con le fonti, te lo mostriamo appena hai emesso il tuo verdetto."},
-    {"q": "È il caso giusto per cominciare?", "a": "Sì. La scena del delitto ti guida passo dopo passo, non serve sapere nulla prima. Già nel primo atto esamini la stanza del morto, interroghi i testimoni e cogli qualcuno a mentire."},
-    {"q": "Devo installare qualcosa o registrarmi?", "a": "No. Il caso si gioca direttamente nel browser, senza account. I progressi restano salvati sul tuo dispositivo e più tardi riprendi da dove avevi lasciato. Per Android c’è anche un’app."},
-    {"q": "Come funziona una serata gialla in compagnia?", "a": "Ogni dispositivo riceve cartelle proprie: che cosa c’è nella tua, gli altri lo sanno solo se lo racconti. Così per arrivare alla soluzione dovete parlarvi. Si gioca con 2–6 dispositivi e fino in dodici, nella stessa stanza o in videochiamata. Una persona sblocca il caso, e vale per tutti.", "link": ["/g/?f=fall1&lang=it", "Crea un gruppo per il caso 1"]},
-    {"q": "Quanto costa «Lo sposo di Silberberg»?", "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per tutti e tre. Niente abbonamento e niente pubblicità."}
-  ]
+    {
+      "q": "Il caso «Lo sposo di Silberberg» è accaduto davvero?",
+      "a": "Sì, in Sassonia, nel 1907. La città di Silberberg l’abbiamo inventata, e così i nomi delle persone coinvolte. Il caso vero, con le fonti, te lo mostriamo appena hai emesso il tuo verdetto."
+    },
+    {
+      "q": "È il caso giusto per cominciare?",
+      "a": "Sì. La scena del delitto ti guida passo dopo passo, non serve sapere nulla prima. Già nel primo atto esamini la stanza del morto, interroghi i testimoni e cogli qualcuno a mentire."
+    },
+    {
+      "q": "Devo installare qualcosa o registrarmi?",
+      "a": "No. Il caso si gioca direttamente nel browser, senza account. I progressi restano salvati sul tuo dispositivo e più tardi riprendi da dove avevi lasciato. Per Android c’è anche un’app."
+    },
+    {
+      "q": "Come funziona una serata gialla in compagnia?",
+      "a": "Ogni dispositivo riceve cartelle proprie: che cosa c’è nella tua, gli altri lo sanno solo se lo racconti. Così per arrivare alla soluzione dovete parlarvi. Si gioca con 2–6 dispositivi e fino in dodici, nella stessa stanza o in videochiamata. Una persona sblocca il caso, e vale per tutti.",
+      "link": [
+        "/g/?f=fall1&lang=it",
+        "Crea un gruppo per il caso 1"
+      ]
+    },
+    {
+      "q": "Quanto costa «Lo sposo di Silberberg»?",
+      "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per tutti e tre. Niente abbonamento e niente pubblicità."
+    }
+  ],
+  "abend_p": "Ognuno prende il suo cellulare e il salotto diventa un commissariato. Non c’è nulla da preparare: il gioco vi guida nel caso e dà voce a tutti i personaggi.",
+  "abend_btn": "Organizza una serata"
 }

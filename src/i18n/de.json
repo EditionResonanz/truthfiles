@@ -5,8 +5,8 @@
   "play_url": "spiel.html?lang=de",
   "audio": "lp/audio/de_prolog.mp3",
   "audio_len": "0:25",
-  "title": "Krimi-Spiel nach wahren Fällen – True Crime online lösen | Truth Files",
-  "description": "Löse echte Kriminalfälle als Krimi-Spiel: allein, zu zweit oder als Gruppe, voll vertont, auf Handy, Tablet und Laptop. Akt I jedes Falls gratis, ohne Konto.",
+  "title": "Krimispiel für zu Hause nach wahren Fällen | Truth Files",
+  "description": "Krimi-Spiel für Erwachsene: Löst echte Kriminalfälle beim Krimiabend zu Hause, allein, zu zweit oder mit bis zu 12 Leuten. True Crime online, Akt I gratis.",
   "og_title": "Truth Files – Der Bräutigam von Silberberg",
   "og_description": "Heute sollte Hochzeit gefeiert werden. Doch der Bräutigam sitzt tot in seinem Sessel. Ein wahrer Fall. Löst du ihn?",
   "search": "Startseite eines Krimi-Rätselspiels nach wahren historischen Fällen. Man leuchtet mit einer Lampe einen dunklen Tatort ab und findet Spuren, danach folgen Ermittlungstafel, Spielablauf, Hörprobe und die Akte des ersten Falls. Gemalter Noir-Stil in Dunkelbraun, Papier und Blutrot.",
@@ -184,6 +184,10 @@
       "a": "Ja. Zu zweit könnt ihr jeden Fall an einem Bildschirm ermitteln. Den Gruppenmodus mit eigenen Rollen gibt es für alle drei Fälle. Dort spielt ihr mit 2 bis 6 Geräten, egal ob Handy, Tablet oder Laptop: Jedes Gerät bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Gerät, so können bis zu zwölf mitspielen. Jedes Gerät kann seine eigene Sprache haben. Ihr müsst nicht im selben Raum sein: Jeder spielt am eigenen Gerät, und ihr sprecht per Telefon oder Videocall miteinander."
     },
     {
+      "q": "Kann ich damit einen Krimiabend zu Hause machen?",
+      "a": "Ja, dafür eignet sich jeder der drei Fälle. Ihr braucht nur Handys, Tablets oder Laptops mit Internet. Ein Fall dauert 1,5 bis 2,5 Stunden, passt also gut in einen Abend. Niemand muss die Lösung kennen oder den Abend leiten, auch wer einlädt, ermittelt mit. Akt I ist für alle gratis, danach reicht eine Freischaltung für die ganze Runde."
+    },
+    {
       "q": "Für wen ist das Krimispiel geeignet?",
       "a": "Für alle ab 16 Jahren, die True Crime, Krimirätsel und Detektivgeschichten mögen."
     },
@@ -210,7 +214,7 @@
   "cta_how": "So funktioniert’s",
   "trust": [
     "Akt I gratis",
-    "Allein oder als Gruppe mit 2 bis 6 Geräten",
+    "Für den Krimiabend zu Hause, mit 1 bis 12 Leuten",
     "Ohne Konto, ohne Werbung",
     "Im Browser, am Handy und am Rechner",
     "Komplett vertont"
@@ -281,7 +285,7 @@
   "post_nav": "Neue Fälle per Mail",
   "cta_group": "Als Gruppe spielen",
   "grp_kicker": "Allein oder gemeinsam",
-  "grp_h": "Ermittle allein, zu zweit oder als Gruppe mit bis zu sechs Geräten.",
+  "grp_h": "Dein Krimiabend zu Hause: allein, zu zweit oder mit Freunden.",
   "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Bildschirm. Den Gruppenmodus mit eigenen Rollen auf mehreren Geräten gibt es für alle drei Fälle. Jedes Gerät, ob Handy, Tablet oder Laptop, bekommt eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
   "grp": [
     {
@@ -486,14 +490,60 @@
     "Handschrift"
   ],
   "themen_h": "So könnt ihr spielen",
-  "fakten": [["Ort und Zeit", "Sachsen, Mai 1907"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
+  "fakten": [
+    [
+      "Ort und Zeit",
+      "Sachsen, Mai 1907"
+    ],
+    [
+      "Spieldauer",
+      "1,5 bis 2,5 Stunden, jederzeit unterbrechen"
+    ],
+    [
+      "Personen",
+      "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"
+    ],
+    [
+      "Alter",
+      "ab 16"
+    ],
+    [
+      "Sprachen",
+      "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"
+    ],
+    [
+      "Geräte",
+      "Handy, Tablet, Laptop"
+    ]
+  ],
   "fragen_h": "Fragen zu diesem Krimi zum Mitraten.",
   "fragen_knopf": "Akt I gratis spielen",
   "fragen": [
-    {"q": "Gab es den Fall aus „Der Bräutigam von Silberberg“ wirklich?", "a": "Ja, in Sachsen, im Jahr 1907. Die Stadt Silberberg haben wir erfunden, ebenso die Namen der Beteiligten. Den echten Fall legen wir dir mit Quellen vor, sobald dein Urteil gefallen ist."},
-    {"q": "Ist das der richtige Fall für den Einstieg?", "a": "Ja. Der Tatort führt dich Schritt für Schritt hinein, Vorwissen brauchst du keins. Schon im ersten Akt untersuchst du das Zimmer des Toten, befragst Zeugen und erwischst jemanden beim Lügen."},
-    {"q": "Muss ich etwas installieren oder mich anmelden?", "a": "Nein. Der Fall läuft direkt im Browser, ohne Konto. Dein Spielstand bleibt auf deinem Gerät gespeichert, und du machst später dort weiter, wo du aufgehört hast. Für Android gibt es zusätzlich eine App."},
-    {"q": "Wie läuft ein Krimiabend mit mehreren ab?", "a": "Jedes Gerät bekommt eigene Mappen: Was in deiner steht, wissen die anderen erst, wenn du es erzählst. So müsst ihr miteinander reden, um auf die Lösung zu kommen. Es gehen 2 bis 6 Geräte und bis zu zwölf Personen, im selben Raum oder per Videoanruf. Eine Person schaltet den Fall frei, das gilt dann für alle.", "link": ["/g/?f=fall1&lang=de", "Gruppe für Fall 1 eröffnen"]},
-    {"q": "Was kostet „Der Bräutigam von Silberberg“?", "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für alle drei. Es gibt kein Abo und keine Werbung."}
-  ]
+    {
+      "q": "Gab es den Fall aus „Der Bräutigam von Silberberg“ wirklich?",
+      "a": "Ja, in Sachsen, im Jahr 1907. Die Stadt Silberberg haben wir erfunden, ebenso die Namen der Beteiligten. Den echten Fall legen wir dir mit Quellen vor, sobald dein Urteil gefallen ist."
+    },
+    {
+      "q": "Ist das der richtige Fall für den Einstieg?",
+      "a": "Ja. Der Tatort führt dich Schritt für Schritt hinein, Vorwissen brauchst du keins. Schon im ersten Akt untersuchst du das Zimmer des Toten, befragst Zeugen und erwischst jemanden beim Lügen."
+    },
+    {
+      "q": "Muss ich etwas installieren oder mich anmelden?",
+      "a": "Nein. Der Fall läuft direkt im Browser, ohne Konto. Dein Spielstand bleibt auf deinem Gerät gespeichert, und du machst später dort weiter, wo du aufgehört hast. Für Android gibt es zusätzlich eine App."
+    },
+    {
+      "q": "Wie läuft ein Krimiabend mit mehreren ab?",
+      "a": "Jedes Gerät bekommt eigene Mappen: Was in deiner steht, wissen die anderen erst, wenn du es erzählst. So müsst ihr miteinander reden, um auf die Lösung zu kommen. Es gehen 2 bis 6 Geräte und bis zu zwölf Personen, im selben Raum oder per Videoanruf. Eine Person schaltet den Fall frei, das gilt dann für alle.",
+      "link": [
+        "/g/?f=fall1&lang=de",
+        "Gruppe für Fall 1 eröffnen"
+      ]
+    },
+    {
+      "q": "Was kostet „Der Bräutigam von Silberberg“?",
+      "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für alle drei. Es gibt kein Abo und keine Werbung."
+    }
+  ],
+  "abend_p": "Jeder nimmt sein Handy, und das Wohnzimmer wird zur Wachstube. Vorbereiten müsst ihr nichts, denn das Spiel führt euch durch den Fall und spricht alle Figuren.",
+  "abend_btn": "Krimiabend planen"
 }

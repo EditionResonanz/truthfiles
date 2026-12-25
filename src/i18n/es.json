@@ -6,7 +6,7 @@
  "audio": "lp/audio/es_prolog.mp3",
  "audio_len": "0:27",
  "title": "Juego de detectives online con casos reales | Truth Files",
- "description": "Resuelve crímenes reales en un juego de detectives online: en solitario, en pareja o en grupo, desde el teléfono, la tableta o el PC. Acto I de cada caso gratis.",
+ "description": "Juego de detectives para adultos, ideal para una noche en casa: resuelve crímenes reales en solitario, en pareja o hasta 12 personas. Acto I gratis.",
  "og_title": "Truth Files – El novio de Silberberg",
  "og_description": "Hoy iba a celebrarse una boda. Pero el novio está sentado en su sillón, muerto. Un caso real. ¿Lo resuelves tú?",
  "search": "Página de inicio de un juego de detectives basado en casos históricos reales. Con una lámpara se recorre a oscuras una escena del crimen y aparecen los primeros indicios; después vienen el tablero de investigación, cómo se juega, una muestra de voz y el expediente del primer caso. Estilo noir pintado, en marrón oscuro, papel y rojo sangre.",
@@ -184,6 +184,10 @@
    "a": "Sí. En pareja, cualquier caso se puede investigar en una sola pantalla. Además, los tres casos tienen un modo de grupo con papeles propios, para jugar con 2 a 6 dispositivos, ya sean teléfonos, tabletas o portátiles: cada dispositivo recibe un papel y sus propios expedientes, se entra con un código y en las reuniones se junta lo que sabe cada cual. A partir de siete personas se comparte dispositivo de dos en dos, así que pueden participar hasta doce. Cada dispositivo puede tener su propio idioma. Y no hace falta estar en la misma habitación: basta con una llamada o una videollamada."
   },
   {
+   "q": "¿Se puede organizar una noche de misterio en casa?",
+   "a": "Sí, cualquiera de los tres casos sirve. Solo hacen falta teléfonos, tabletas o portátiles con internet. Un caso dura entre 1,5 y 2,5 horas, así que cabe en una noche. Nadie tiene que conocer la solución ni dirigir la partida: quien invita también investiga. El acto I es gratis para todo el grupo y después basta con desbloquear el caso una sola vez."
+  },
+  {
    "q": "¿Para quién es este juego?",
    "a": "Para cualquiera a partir de 16 años a quien le gusten el true crime, los enigmas policiacos y las historias de detectives."
   },
@@ -210,7 +214,7 @@
  "cta_how": "Cómo funciona",
  "trust": [
   "Acto I gratis",
-  "En solitario o en grupo, con 2 a 6 dispositivos",
+  "Para una noche de misterio en casa, de 1 a 12 personas",
   "Sin cuenta, sin publicidad",
   "En el navegador, en el teléfono y en el PC",
   "Con todas las voces en español"
@@ -281,7 +285,7 @@
  "post_nav": "Nuevos casos por correo",
  "cta_group": "Jugar en grupo",
  "grp_kicker": "En solitario o en compañía",
- "grp_h": "Investiga en solitario, en pareja o en grupo, con hasta seis dispositivos.",
+ "grp_h": "Tu noche de misterio en casa: en solitario, en pareja o con amigos.",
  "grp_p": "Cada caso se puede resolver en solitario o entre varias personas en una sola pantalla. Los tres casos tienen además un modo de grupo con papeles propios en varios dispositivos. Cada uno, ya sea teléfono, tableta o portátil, recibe su papel y su carpeta. Solo al juntar lo que sabe cada cual aparece la imagen completa.",
  "grp": [
   {
@@ -541,5 +545,7 @@
    "q": "¿Cuánto cuesta “El novio de Silberberg”?",
    "a": "El acto I es gratis. Después decides si quieres seguir investigando: un único pago de 2,99 € por este caso o de 9,99 € por los tres. No hay suscripción ni publicidad."
   }
- ]
+ ],
+ "abend_p": "Cada persona toma su teléfono y la sala se convierte en comisaría. No hay nada que preparar: el juego los guía por el caso y pone voz a todos los personajes.",
+ "abend_btn": "Planear una noche"
 }

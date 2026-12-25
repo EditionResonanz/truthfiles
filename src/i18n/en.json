@@ -6,7 +6,7 @@
   "audio": "lp/audio/en_prolog.mp3",
   "audio_len": "0:22",
   "title": "Murder Mystery Game Online – Solve Real True Crime Cases | Truth Files",
-  "description": "Solve real historical crimes in a murder mystery game: solo, for two or as a group, fully voiced, on phone, tablet and laptop. Act I of every case is free.",
+  "description": "A murder mystery game for adults, made for a night at home: solve real historical crimes solo, as a pair or with up to 12 people. Act I of every case is free.",
   "og_title": "Truth Files – The Bridegroom of Silberberg",
   "og_description": "Today was his wedding day. Instead, the bridegroom sits dead in his armchair. A true case. Can you solve it?",
   "search": "Home page of a detective puzzle game based on true historical cases. Visitors sweep a lamp across a dark crime scene to find clues, then see an evidence board, how the game works, a voice sample and the file of the first case. Painted noir style in dark brown, paper and blood red.",
@@ -184,6 +184,10 @@
       "a": "Yes. As a pair you can investigate every case at one screen. Group mode with separate roles is available for all three cases. There you play with 2 to 6 devices, whether phone, tablet or laptop: each device gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a device, so up to twelve can play. Every device can use its own language. You don't need to be in the same room: everyone plays on their own device and you talk by phone or video call."
     },
     {
+      "q": "Can I host a murder mystery night at home with it?",
+      "a": "Yes, any of the three cases will do. All you need is phones, tablets or laptops with internet. A case takes 1.5 to 2.5 hours, so it fits into one evening. Nobody has to know the solution or run the night, and whoever sends the invitations investigates too. Act I is free for everyone, and after that one unlock covers the whole group."
+    },
+    {
       "q": "Who is the game for?",
       "a": "For anyone 16 and over who enjoys true crime, murder mysteries and detective stories."
     },
@@ -210,7 +214,7 @@
   "cta_how": "How it works",
   "trust": [
     "Act I is free",
-    "Solo or as a group with 2 to 6 devices",
+    "For a mystery night at home, 1 to 12 people",
     "No account, no ads",
     "In your browser, on phone and computer",
     "Fully voiced"
@@ -281,7 +285,7 @@
   "post_nav": "New cases by email",
   "cta_group": "Play as a group",
   "grp_kicker": "Solo or together",
-  "grp_h": "Investigate alone, as a pair or as a group with up to six devices.",
+  "grp_h": "Your murder mystery night at home: solo, as a pair or with friends.",
   "grp_p": "Every case can be solved alone or together at one screen. Group mode with separate roles on several devices is available for all three cases. Each device, whether phone, tablet or laptop, gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
   "grp": [
     {
@@ -482,14 +486,60 @@
     "Handwriting"
   ],
   "themen_h": "Ways to play",
-  "fakten": [["Place and time", "Saxony, May 1907"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German, French, Italian and Spanish, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+  "fakten": [
+    [
+      "Place and time",
+      "Saxony, May 1907"
+    ],
+    [
+      "Playing time",
+      "1.5 to 2.5 hours, pause whenever you like"
+    ],
+    [
+      "Players",
+      "solo, for two or as a group with 2 to 6 devices"
+    ],
+    [
+      "Age",
+      "16+"
+    ],
+    [
+      "Languages",
+      "English, German, French, Italian and Spanish, fully voiced"
+    ],
+    [
+      "Devices",
+      "phone, tablet, laptop"
+    ]
+  ],
   "fragen_h": "Questions about this whodunit.",
   "fragen_knopf": "Play Act I for free",
   "fragen": [
-    {"q": "Did the case behind “The Bridegroom of Silberberg” really happen?", "a": "Yes, in Saxony, Germany, in 1907. We invented the town of Silberberg and the names of everyone involved. The real case, with sources, is waiting for you once the verdict is in."},
-    {"q": "Is this a good case to start with?", "a": "Yes. The crime scene leads you in step by step, and you need no experience. In the very first act you search the dead man’s room, question witnesses and catch someone lying."},
-    {"q": "Do I have to install anything or sign up?", "a": "No. The case runs right in your browser, without an account. Your progress is saved on your device, so you can pick up later exactly where you left off. There is also an app for Android."},
-    {"q": "How does a murder mystery night with friends work?", "a": "Every device gets its own folders: nobody else knows what is in yours until you tell them. The only way to the solution is to talk to each other. It works with 2 to 6 devices and up to twelve people, in one room or on a video call. One person unlocks the case, and that covers everyone.", "link": ["/g/?f=fall1&lang=en", "Start a group for Case 1"]},
-    {"q": "How much does “The Bridegroom of Silberberg” cost?", "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for all three. No subscription, no ads."}
-  ]
+    {
+      "q": "Did the case behind “The Bridegroom of Silberberg” really happen?",
+      "a": "Yes, in Saxony, Germany, in 1907. We invented the town of Silberberg and the names of everyone involved. The real case, with sources, is waiting for you once the verdict is in."
+    },
+    {
+      "q": "Is this a good case to start with?",
+      "a": "Yes. The crime scene leads you in step by step, and you need no experience. In the very first act you search the dead man’s room, question witnesses and catch someone lying."
+    },
+    {
+      "q": "Do I have to install anything or sign up?",
+      "a": "No. The case runs right in your browser, without an account. Your progress is saved on your device, so you can pick up later exactly where you left off. There is also an app for Android."
+    },
+    {
+      "q": "How does a murder mystery night with friends work?",
+      "a": "Every device gets its own folders: nobody else knows what is in yours until you tell them. The only way to the solution is to talk to each other. It works with 2 to 6 devices and up to twelve people, in one room or on a video call. One person unlocks the case, and that covers everyone.",
+      "link": [
+        "/g/?f=fall1&lang=en",
+        "Start a group for Case 1"
+      ]
+    },
+    {
+      "q": "How much does “The Bridegroom of Silberberg” cost?",
+      "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for all three. No subscription, no ads."
+    }
+  ],
+  "abend_p": "Everyone picks up a phone, and the living room becomes the police station. There is nothing to prepare, because the game leads you through the case and voices every character.",
+  "abend_btn": "Plan a mystery night"
 }

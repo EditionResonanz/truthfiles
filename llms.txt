@@ -1,6 +1,6 @@
 # Truth Files
 
-> Solve real historical crimes in a murder mystery game: solo, for two or as a group, fully voiced, on phone, tablet and laptop. Act I of every case is free.
+> A murder mystery game for adults, made for a night at home: solve real historical crimes solo, as a pair or with up to 12 people. Act I of every case is free.
 
 Truth Files is an online murder mystery and detective game for adults (16+), based on solved historical crimes. It runs in the browser on phone, tablet and computer and as an Android app. No account, no ads, no subscription.
 
@@ -32,12 +32,12 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 
 ## Deutsch
 
-- [Krimi-Spiel nach wahren Fällen – True Crime online lösen | Truth Files](https://truthfiles.app/de/)
+- [Krimispiel für zu Hause nach wahren Fällen | Truth Files](https://truthfiles.app/de/)
 - [Der Bräutigam von Silberberg](https://truthfiles.app/de/der-braeutigam-von-silberberg/): Sachsen 1907: Am Hochzeitsmorgen sitzt der Bräutigam tot im Sessel. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis im Browser.
 - [Die Sängerin von Islington](https://truthfiles.app/de/die-saengerin-von-islington/): London 1910: Eine Varietésängerin ist seit fünf Monaten verschwunden. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis.
 - [Das Lösegeld von Kenwood](https://truthfiles.app/de/das-loesegeld-von-kenwood/): Chicago 1924: Ein Vierzehnjähriger fehlt, ein Brief fordert 10.000 Dollar. True-Crime-Spiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis.
 - [Krimispiel zu zweit](https://truthfiles.app/de/krimispiel-zu-zweit/): Krimispiel für zwei im Browser: Ihr verhört Zeugen, prüft Alibis und klagt an. Drei wahre historische Fälle, voll vertont, der erste Akt ist gratis.
-- [Krimi-Spieleabend mit Freunden](https://truthfiles.app/de/krimi-spieleabend-mit-freunden/): Online-Krimispiel für 2 bis 12 Freunde: Jedes Handy hält einen anderen Teil der Akte. Beitritt per Code, ohne Konto. Der erste Akt ist gratis.
+- [Krimiabend zu Hause mit Freunden](https://truthfiles.app/de/krimi-spieleabend-mit-freunden/): Krimispiel für Erwachsene und den Krimiabend zu Hause: Jedes Handy hält einen anderen Teil der Akte. Ohne Vorbereitung, mit Einladung zum Verschicken.
 - [Krimispiel zum Ausdrucken](https://truthfiles.app/de/krimispiel-zum-ausdrucken/): Krimispiel für Erwachsene zu Hause: Akten als PDF ausdrucken, Mappen verteilen, mit der App ermitteln. 36 bis 45 Seiten je Fall, auch tintensparend.
 - [Wahre Kriminalfälle zum Selbstlösen](https://truthfiles.app/de/wahre-kriminalfaelle-zum-selbstloesen/): Drei wahre historische Kriminalfälle zum Selbstlösen: Sachsen 1907, London 1910, Chicago 1924. True-Crime-Spiel im Browser, erster Akt gratis.
 - [Krimi-Hörspiel zum Mitraten](https://truthfiles.app/de/krimi-hoerspiel-zum-mitraten/): Krimi zum Mitraten, bei dem du ermittelst: Zeugen befragen, Stimmen vergleichen, Lügen erkennen. Hörproben hier, der erste Akt ist gratis.

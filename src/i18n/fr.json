@@ -6,7 +6,7 @@
   "audio": "lp/audio/fr_prolog.mp3",
   "audio_len": "0:27",
   "title": "Jeu d’enquête policière en ligne – Affaires vraies | Truth Files",
-  "description": "Résous de vraies affaires criminelles dans un jeu d’enquête : en solo, à deux ou en groupe, sur téléphone, tablette et ordinateur. Acte I gratuit, sans compte.",
+  "description": "Jeu d’enquête pour adultes, idéal pour une soirée à la maison : de vraies affaires criminelles à résoudre en solo, à deux ou jusqu’à 12. Acte I gratuit.",
   "og_title": "Truth Files – Le Fiancé de Silberberg",
   "og_description": "Aujourd’hui, on devait célébrer un mariage. Mais le fiancé est assis dans son fauteuil, mort. Une histoire vraie. Sauras-tu la résoudre ?",
   "search": "Page d’accueil d’un jeu d’enquête policière d’après de vraies affaires historiques. Une lampe à la main, on explore une scène de crime plongée dans le noir et on y relève des indices. Suivent le panneau d’enquête, le déroulement du jeu, un extrait audio et le dossier de la première affaire. Style noir peint, brun sombre, papier et rouge sang.",
@@ -186,6 +186,10 @@
       "a": "Oui. À deux, vous pouvez mener chaque enquête sur un seul écran. Le mode groupe, avec des rôles distincts, existe pour les trois affaires. Vous y jouez avec 2 à 6 appareils, que ce soit un téléphone, une tablette ou un ordinateur : chaque appareil reçoit son propre rôle et ses propres pièces, vous rejoignez la partie avec un code et vous mettez vos découvertes en commun lors de points d’enquête. À partir de sept personnes, on partage un appareil à deux, si bien que douze personnes peuvent jouer. Chaque appareil peut avoir sa propre langue. Pas besoin d’être dans la même pièce : chacun joue sur son appareil et vous vous parlez par téléphone ou en visio."
     },
     {
+      "q": "Peut-on organiser une soirée enquête à la maison ?",
+      "a": "Oui, les trois affaires s’y prêtent. Il suffit de téléphones, de tablettes ou d’ordinateurs connectés à Internet. Une affaire dure de 1 h 30 à 2 h 30 et tient donc dans une soirée. Personne n’a besoin de connaître la solution ni d’animer : la personne qui invite enquête aussi. L’acte I est gratuit pour tout le monde, ensuite un seul déblocage suffit pour tout le groupe."
+    },
+    {
       "q": "À qui s’adresse ce jeu d’enquête ?",
       "a": "À tous ceux qui aiment le true crime, les énigmes policières et les histoires de détectives, dès 16 ans."
     },
@@ -212,7 +216,7 @@
   "cta_how": "Comment ça marche",
   "trust": [
     "Acte I gratuit",
-    "En solo ou en groupe avec 2 à 6 appareils",
+    "Pour une soirée enquête à la maison, de 1 à 12",
     "Sans compte, sans publicité",
     "Dans le navigateur, sur téléphone et ordinateur",
     "Voix intégrales en français"
@@ -283,7 +287,7 @@
   "post_nav": "Nouvelles affaires par e-mail",
   "cta_group": "Jouer en groupe",
   "grp_kicker": "En solo ou ensemble",
-  "grp_h": "Enquête en solo, à deux ou en groupe, avec jusqu’à six appareils.",
+  "grp_h": "Ta soirée enquête à la maison : en solo, à deux ou entre amis.",
   "grp_p": "Chaque affaire peut se résoudre en solo ou ensemble sur un même écran. Le mode groupe, avec des rôles distincts sur plusieurs appareils, existe pour les trois affaires. Chaque appareil, que ce soit un téléphone, une tablette ou un ordinateur, reçoit son propre rôle et son propre dossier. C’est seulement en réunissant ce que vous savez que tout s’éclaire.",
   "grp": [
     {
@@ -488,14 +492,60 @@
     "Écriture"
   ],
   "themen_h": "Façons de jouer",
-  "fakten": [["Lieu et date", "Saxe, mai 1907"], ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"], ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand, anglais, italien et espagnol, doublage intégral"], ["Appareils", "téléphone, tablette, ordinateur"]],
+  "fakten": [
+    [
+      "Lieu et date",
+      "Saxe, mai 1907"
+    ],
+    [
+      "Durée",
+      "1 h 30 à 2 h 30, pause possible à tout moment"
+    ],
+    [
+      "Joueurs",
+      "en solo, à deux ou en groupe avec 2 à 6 appareils"
+    ],
+    [
+      "Âge",
+      "dès 16 ans"
+    ],
+    [
+      "Langues",
+      "français, allemand, anglais, italien et espagnol, doublage intégral"
+    ],
+    [
+      "Appareils",
+      "téléphone, tablette, ordinateur"
+    ]
+  ],
   "fragen_h": "Questions sur cette enquête policière.",
   "fragen_knopf": "Jouer l’acte I gratuitement",
   "fragen": [
-    {"q": "L’affaire du « Fiancé de Silberberg » a-t-elle vraiment eu lieu ?", "a": "Oui, en Saxe, en Allemagne, en 1907. La ville de Silberberg est inventée, tout comme les noms des personnages. La véritable affaire t’est racontée, sources à l’appui, une fois le verdict rendu."},
-    {"q": "Est-ce une bonne affaire pour débuter ?", "a": "Oui. La scène de crime te guide pas à pas, sans aucune connaissance préalable. Dès le premier acte, tu fouilles la chambre du mort, tu interroges des témoins et tu prends quelqu’un en flagrant délit de mensonge."},
-    {"q": "Faut-il installer quelque chose ou créer un compte ?", "a": "Non. L’enquête se joue directement dans le navigateur, sans compte. Ta progression est enregistrée sur ton appareil et tu reprends plus tard au même endroit. Une application est aussi disponible sur Android."},
-    {"q": "Comment se passe une soirée enquête à plusieurs ?", "a": "Chaque appareil reçoit ses propres dossiers : les autres ignorent ce que contient le tien tant que tu ne le leur dis pas. Pour trouver la solution, il faut donc se parler. Cela marche avec 2 à 6 appareils et jusqu’à douze personnes, dans la même pièce ou en visio. Une seule personne débloque l’affaire, et tout le monde peut jouer.", "link": ["/g/?f=fall1&lang=fr", "Créer un groupe pour l’affaire 1"]},
-    {"q": "Combien coûte « Le Fiancé de Silberberg » ?", "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour les trois. Ni abonnement ni publicité."}
-  ]
+    {
+      "q": "L’affaire du « Fiancé de Silberberg » a-t-elle vraiment eu lieu ?",
+      "a": "Oui, en Saxe, en Allemagne, en 1907. La ville de Silberberg est inventée, tout comme les noms des personnages. La véritable affaire t’est racontée, sources à l’appui, une fois le verdict rendu."
+    },
+    {
+      "q": "Est-ce une bonne affaire pour débuter ?",
+      "a": "Oui. La scène de crime te guide pas à pas, sans aucune connaissance préalable. Dès le premier acte, tu fouilles la chambre du mort, tu interroges des témoins et tu prends quelqu’un en flagrant délit de mensonge."
+    },
+    {
+      "q": "Faut-il installer quelque chose ou créer un compte ?",
+      "a": "Non. L’enquête se joue directement dans le navigateur, sans compte. Ta progression est enregistrée sur ton appareil et tu reprends plus tard au même endroit. Une application est aussi disponible sur Android."
+    },
+    {
+      "q": "Comment se passe une soirée enquête à plusieurs ?",
+      "a": "Chaque appareil reçoit ses propres dossiers : les autres ignorent ce que contient le tien tant que tu ne le leur dis pas. Pour trouver la solution, il faut donc se parler. Cela marche avec 2 à 6 appareils et jusqu’à douze personnes, dans la même pièce ou en visio. Une seule personne débloque l’affaire, et tout le monde peut jouer.",
+      "link": [
+        "/g/?f=fall1&lang=fr",
+        "Créer un groupe pour l’affaire 1"
+      ]
+    },
+    {
+      "q": "Combien coûte « Le Fiancé de Silberberg » ?",
+      "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour les trois. Ni abonnement ni publicité."
+    }
+  ],
+  "abend_p": "Chacun prend son téléphone et le salon devient un commissariat. Rien à préparer : le jeu vous guide dans l’affaire et donne une voix à chaque personnage.",
+  "abend_btn": "Préparer une soirée"
 }

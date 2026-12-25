@@ -213,6 +213,7 @@ def home(l):
         'GPL_KOPF': play_knopf(t, 'startseite-oben'), 'GPL_MITTE': play_knopf(t, 'startseite-mitte'), 'GPL_ENDE': play_knopf(t, 'startseite-ende', True),
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
         'PRINT_URL': GROUP_URL + '?lang=' + l,
+        'ABEND_URL': THEMEN.weg('gruppe', l),
         'GRP_THEMEN': THEMEN.links(l, '', nur=('zuzweit', 'gruppe', 'druck')),
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
