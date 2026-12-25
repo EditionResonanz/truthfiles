@@ -230,7 +230,7 @@ function spiele(opt){if(O)return Promise.resolve('fehler');return new Promise(fe
   zu:false,wart:new Set(),laeufe:new Set(),phase:0,fein:1,takt:0,taktn:0,dunkel:1,f:null,auto:null,demo:false,x:0,y:0,w:-.028,v:0,st:[0,0],deck:0,zug:0,fl:1,hitze:0,herd:{x:-999,y:-999},braun:0,flecken:[],rauch:[],rt:0,rasch:0,letzt:0,eigen:0,end:0,blass:0,auft:0,ruhe:jetzt,sperre:0,selbstMal:false,ruhig:ruhig(),maus:matchMedia('(hover:hover) and (pointer:fine)').matches,
   firma:opt.firma||FIRMA[i],anf:[['„','“'],['“','”'],['«\u00a0','\u00a0»'],['«','»'],['“','”']][i]};
  // Der Satz aus dem Brief, an seinen Kommas in Zeilen geteilt
- o.zeilen=(opt.brief||BRIEF[i]).replace(/\s+/g,' ').trim().split(/(?<=,) /).slice(0,4);
+ o.zeilen=(opt.brief||BRIEF[i]).replace(/\s+/g,' ').trim().replace(/, /g,',\n').split('\n').slice(0,4);
  o.pegel=()=>{try{const t=opt.ton?opt.ton():0;return typeof t==='number'?t:t&&t.f||0}catch(e){return 0}};
  try{o.d.stand.textContent=opt.uhr||'';o.d.weg.textContent=tx('weg');o.d.wer.textContent=tx('heft');o.d.firma.textContent=o.anf[0]+o.firma.join(' ')+o.anf[1];o.d.sz.setAttribute('aria-label',opt.titel||o.d.stand.textContent);
   for(const w of o.firma){const e=document.createElement('span');for(const z of w.toLocaleUpperCase('de').replace(/ /g,'\u00a0')){if(z==='\u00a0'){e.append('\u00a0');continue}const b=document.createElement('i');b.textContent='·';e.append(b)}o.d.buch.append(e)}

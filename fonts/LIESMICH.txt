@@ -4,4 +4,5 @@ Quelle: Google Fonts (fonts.gstatic.com), nur Latein und Latein erweitert, WOFF2
 - Playfair Display (playfair-*.woff2, playfair-italic-*.woff2), SIL Open Font License 1.1
 - Special Elite (specialelite-*.woff2), Apache License 2.0
 - UnifrakturCook (unifrakturcook-latin.woff2), SIL Open Font License 1.1
+- TF Clara (/lp/zettel/clara.woff2), gekürzte und umbenannte Fassung von Bilbo Swash Caps (TypeSETit), SIL Open Font License 1.1, Lizenztext daneben: clara_OFL.txt
 Die @font-face-Regeln stehen im Kopf von index.html (Vorlage werkzeug/fassung8/fonts88.css), Pfad relativ: fonts/<datei>.woff2.

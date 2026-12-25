@@ -13,24 +13,37 @@ const T = {
        p: 'Eine kurze Mail, wenn der nächste wahre Fall freigegeben wird. Nichts sonst.',
        ph: 'deine@email.de', b: 'Benachrichtigen', no: 'Nein danke',
        legal: 'Du bekommst erst eine Mail zur Bestätigung. Abmelden geht jederzeit über den Link in jeder Mail. ',
-       priv: 'Datenschutz', sent: 'Fast geschafft. Bitte bestätige den Link in der Mail, die wir dir gerade geschickt haben (auch im Spam-Ordner nachsehen).',
+       priv: 'Datenschutz', sent: 'Fast geschafft. Wir haben dir eine Mail von post@truthfiles.app geschickt. Öffne den Link darin und bestätige dort. Nichts da? Dann sieh im Spam-Ordner nach.',
        done: 'Du stehst auf der Liste. Wir melden uns, sobald die nächste Akte freigegeben ist.',
        bad: 'Diese Adresse sieht nicht richtig aus.', err: 'Das hat gerade nicht geklappt. Bitte versuche es später noch einmal.',
        schon: 'Auf diesem Gerät ist schon eine Adresse eingetragen. Du kannst hier eine weitere eintragen.'},
-  it: {"k": "Il prossimo fascicolo", "h": "Avvisami quando esce un nuovo caso.", "p": "Una breve e-mail quando esce il prossimo caso vero. Nient’altro.", "ph": "tua@email.it", "b": "Avvisami", "no": "No, grazie", "legal": "Prima riceverai un’e-mail di conferma. Puoi disiscriverti in qualsiasi momento con il link presente in ogni e-mail. ", "priv": "Privacy", "sent": "Ci siamo quasi. Clicca sul link nell’e-mail che ti abbiamo appena inviato (controlla anche lo spam).", "done": "Sei nella lista. Ti avviseremo appena uscirà il prossimo fascicolo.", "bad": "Questo indirizzo non sembra corretto.", "err": "Non ha funzionato. Riprova più tardi.", "schon": "Su questo dispositivo è già iscritto un indirizzo. Qui puoi aggiungerne un altro."},
-  fr: {k: "Le prochain dossier", h: "Préviens-moi quand une nouvelle affaire sort.", p: "Un court e-mail à la sortie de la prochaine affaire vraie. Rien d’autre.", ph: "ton@email.fr", b: "Me prévenir", no: "Non merci", legal: "Tu recevras d’abord un e-mail de confirmation. Tu peux te désinscrire à tout moment grâce au lien présent dans chaque e-mail. ", priv: "Confidentialité", sent: "C’est presque fini. Clique sur le lien dans l’e-mail que nous venons de t’envoyer (regarde aussi dans les spams).", done: "Tu es sur la liste. Nous te préviendrons dès la sortie du prochain dossier.", bad: "Cette adresse ne semble pas correcte.", err: "Cela n’a pas fonctionné. Réessaie plus tard.", schon: "Une adresse est déjà inscrite sur cet appareil. Tu peux en ajouter une autre ici."},
-  es: {"k": "El próximo expediente", "h": "Avísame cuando salga un caso nuevo.", "p": "Un correo breve cuando se publique el próximo caso real. Nada más.", "ph": "tu@correo.com", "b": "Avisarme", "no": "No, gracias", "legal": "Primero recibirás un correo de confirmación. Puedes darte de baja en cualquier momento con el enlace que lleva cada correo. ", "priv": "Privacidad", "sent": "Casi está. Confirma con el enlace del correo que acabamos de enviarte (mira también en la carpeta de spam).", "done": "Ya estás en la lista. Te avisaremos en cuanto se publique el próximo expediente.", "bad": "Esta dirección no parece correcta.", "err": "No ha funcionado. Inténtalo de nuevo más tarde.", "schon": "En este dispositivo ya hay una dirección registrada. Aquí puedes añadir otra."},
+  it: {"k": "Il prossimo fascicolo", "h": "Avvisami quando esce un nuovo caso.", "p": "Una breve e-mail quando esce il prossimo caso vero. Nient’altro.", "ph": "tua@email.it", "b": "Avvisami", "no": "No, grazie", "legal": "Prima riceverai un’e-mail di conferma. Puoi disiscriverti in qualsiasi momento con il link presente in ogni e-mail. ", "priv": "Privacy", "sent": "Ci siamo quasi. Ti abbiamo inviato un’e-mail da post@truthfiles.app. Apri il link che contiene e conferma nella pagina. Non è arrivata? Controlla nello spam.", "done": "Sei nella lista. Ti avviseremo appena uscirà il prossimo fascicolo.", "bad": "Questo indirizzo non sembra corretto.", "err": "Non ha funzionato. Riprova più tardi.", "schon": "Su questo dispositivo è già iscritto un indirizzo. Qui puoi aggiungerne un altro."},
+  fr: {k: "Le prochain dossier", h: "Préviens-moi quand une nouvelle affaire sort.", p: "Un court e-mail à la sortie de la prochaine affaire vraie. Rien d’autre.", ph: "ton@email.fr", b: "Me prévenir", no: "Non merci", legal: "Tu recevras d’abord un e-mail de confirmation. Tu peux te désinscrire à tout moment grâce au lien présent dans chaque e-mail. ", priv: "Confidentialité", sent: "C’est presque fini. Nous t’avons envoyé un e-mail depuis post@truthfiles.app. Ouvre le lien qu’il contient et confirme sur la page. Rien reçu ? Regarde dans tes spams.", done: "Tu es sur la liste. Nous te préviendrons dès la sortie du prochain dossier.", bad: "Cette adresse ne semble pas correcte.", err: "Cela n’a pas fonctionné. Réessaie plus tard.", schon: "Une adresse est déjà inscrite sur cet appareil. Tu peux en ajouter une autre ici."},
+  es: {"k": "El próximo expediente", "h": "Avísame cuando salga un caso nuevo.", "p": "Un correo breve cuando se publique el próximo caso real. Nada más.", "ph": "tu@correo.com", "b": "Avisarme", "no": "No, gracias", "legal": "Primero recibirás un correo de confirmación. Puedes darte de baja en cualquier momento con el enlace que lleva cada correo. ", "priv": "Privacidad", "sent": "Casi está. Te hemos enviado un correo desde post@truthfiles.app. Abre el enlace que contiene y confirma en la página. ¿No ha llegado? Mira en la carpeta de spam.", "done": "Ya estás en la lista. Te avisaremos en cuanto se publique el próximo expediente.", "bad": "Esta dirección no parece correcta.", "err": "No ha funcionado. Inténtalo de nuevo más tarde.", "schon": "En este dispositivo ya hay una dirección registrada. Aquí puedes añadir otra."},
   en: {k: 'The next file', h: 'Tell me when a new case is released.',
        p: 'One short email when the next true case is released. Nothing else.',
        ph: 'you@email.com', b: 'Notify me', no: 'No thanks',
        legal: 'You will first get an email to confirm. Unsubscribe any time via the link in every email. ',
-       priv: 'Privacy', sent: 'Almost there. Please click the link in the email we just sent you (check your spam folder too).',
+       priv: 'Privacy', sent: 'Almost there. We have sent you an email from post@truthfiles.app. Open the link in it and confirm on that page. Nothing there? Check your spam folder.',
        done: 'You are on the list. We will let you know as soon as the next file is released.',
        bad: 'That address does not look right.', err: 'That did not work just now. Please try again later.',
        schon: 'An address is already signed up on this device. You can add another one here.'}
 };
+const GUELTIG = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/;
 const get = () => { try { return localStorage.getItem('tf_post') || ''; } catch (e) { return ''; } };
 const set = v => { try { localStorage.setItem('tf_post', v); } catch (e) {} };
+// Eine Anmeldung abschicken, Ergebnis 'ok', 'adresse' (abgelehnt) oder 'fehler'. Für das Formular hier und für Claras Zettel im Spiel (/lp/zettel/zettel.js).
+function senden(email, lang, quelle, hp){
+  const fd = new FormData(); fd.append('a', 'anmelden'); fd.append('email', email); fd.append('l', lang);
+  fd.append('q', quelle || 'website'); fd.append('hp', hp || '');
+  return fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
+    .then(r => r.json().then(j => [r.status, j]))
+    .then(([s, j]) => {
+      if (s === 200 && j.r === 'ok') { set('wartet'); return 'ok'; }   // 'wartet': erst nach dem Klick auf den Bestätigungslink eingetragen (M19)
+      return j.r === 'adresse' ? 'adresse' : 'fehler';
+    })
+    .catch(() => 'fehler');
+}
 let css = false;
 function style(){
   if (css) return; css = true;
@@ -84,19 +97,13 @@ function mount(el, o = {}){
   q('form').addEventListener('submit', e => {
     e.preventDefault();
     const v = inp.value.trim();
-    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(v)) { say(t.bad); inp.focus(); return; }
+    if (!GUELTIG.test(v)) { say(t.bad); inp.focus(); return; }
     btn.disabled = true;
-    const fd = new FormData(); fd.append('a', 'anmelden'); fd.append('email', v); fd.append('l', lang);
-    fd.append('q', o.quelle || 'website'); fd.append('hp', q('.hp').value);
-    fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
-      .then(r => r.json().then(j => [r.status, j]))
-      .then(([s, j]) => {
-        if (s === 200 && j.r === 'ok') { set('wartet'); box.classList.add('ok'); q('form').remove(); say(t.sent);   // 'wartet': erst nach dem Klick auf den Bestätigungslink eingetragen (M19)
-          const n = q('.no'); if (n) n.remove(); }
-        else if (j.r === 'adresse') { say(t.bad); btn.disabled = false; }
-        else { say(t.err); btn.disabled = false; }
-      })
-      .catch(() => { say(t.err); btn.disabled = false; });
+    senden(v, lang, o.quelle, q('.hp').value).then(r => {
+      if (r !== 'ok') { say(r === 'adresse' ? t.bad : t.err); btn.disabled = false; return; }
+      box.classList.add('ok'); q('form').remove(); say(t.sent);
+      const n = q('.no'); if (n) n.remove();
+    });
   });
   el.hidden = false; el.appendChild(box); return box;
 }
@@ -137,7 +144,7 @@ function link(el, lang){
   });
   history.replaceState(null, '', location.pathname);   // Token nicht in der Adresszeile lassen (bleibt für den Knopf im Speicher)
 }
-window.tfPost = {mount, link};
+window.tfPost = {mount, link, senden, stand: get, nein: () => set('nein'), text: l => T[l] || T.en, gueltig: v => GUELTIG.test(v)};
 document.querySelectorAll('[data-tfpost]').forEach(el => mount(el, {lang: el.dataset.lang, quelle: el.dataset.tfpost, nein: el.hasAttribute('data-nein'), privacy: el.dataset.privacy}));
 const pl = document.querySelector('[data-tfpost-link]'); if (pl) link(pl, pl.dataset.lang);
 })();

@@ -21,12 +21,14 @@
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
 <script src="/lp/buch/buch.js?v=1" defer></script>
 <script src="/lp/post.js" defer></script>
+<script src="/lp/zettel/zettel.js?v=1" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/faden/faden.js?v=1" defer></script>
 <script src="/lp/ort/ort.js?v=1" defer></script>
 <script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/klammer/klammer.js?v=1" defer></script>
 <script src="/lp/sturz/sturz.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
@@ -502,7 +504,8 @@ html.big .tlink{font-size:17px}html.big .keep span{font-size:17.5px}
 .vxw.run p{opacity:.38}.vxw.run p.on{opacity:1;color:#fff}
 .vxw small,.vxn{display:block;font-size:12.5px;color:var(--mute)}.vxn{margin:10px 0 0;text-align:center}
 html.big .vxw p{font-size:19px}html.big .vxw small,html.big .vxn{font-size:15px}
-.shimg.zoomable{cursor:zoom-in}.shimg.zoom{aspect-ratio:auto!important;max-height:none;cursor:zoom-out}
+.shimg.zoomable{cursor:zoom-in}
+.klf{display:block;width:min(100%,460px);height:auto;aspect-ratio:1000/1350;margin:22px auto 6px;border:8px solid #efe5cf;border-radius:2px;box-shadow:0 0 0 1px #0004,0 2px 3px #0006,0 14px 24px -8px #000a;transform:rotate(.6deg)}.shimg.zoom{aspect-ratio:auto!important;max-height:none;cursor:zoom-out}
 .regs{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 12px;padding:0 14px;scrollbar-width:none}.regs::-webkit-scrollbar{display:none}
 .regs button{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 13px;min-height:40px;font-size:13.5px;color:var(--mute);white-space:nowrap}
 .regs button.on{background:var(--gold);border-color:var(--gold);color:#1d130a;font-weight:700}
@@ -1140,7 +1143,7 @@ body:has(#case.on):has(:is(#chat,#show).on)::before{filter:brightness(.38)}
 /* Leitfrage: Karteikarte, mit einer Messingnadel festgesteckt */
 #p-akte .leit{position:relative;margin:20px 0 22px;padding:20px 20px 18px;background:linear-gradient(#0000 0 45px,#96281f80 45px 46px,#0000 46px),var(--pap);transform:rotate(.35deg)}
 #p-akte .leit::before{content:"";position:absolute;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe9a8 0 8%,#d9a73e 26%,#8a5f17 68%,#4c3208);box-shadow:3px 9px 7px -1px #0008}
-#p-akte .leit small{display:block;color:var(--red);font:400 14px/1 "Special Elite",monospace;letter-spacing:.06em}
+#p-akte .leit small{display:block;text-wrap:balance;color:var(--red);font:400 14px/1 "Special Elite",monospace;letter-spacing:.06em}
 #p-akte .leit h3{margin:18px 0 7px}
 #p-akte .leit.dn h3::after{color:#35703a}
 #p-akte .leit ul{border-top:1px dashed #6a543f80}
@@ -1642,7 +1645,7 @@ html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwk
 /* Tablet im Hochformat (600 bis 999 px breit, mindestens 701 px hoch): volle Breite, große Gesichter, drei Personen nebeneinander */
 @media screen and (min-width:600px) and (max-width:999px) and (min-height:701px){
 .app,.chat,.show,.chap,.wk,.film{max-width:820px}
-.sh{max-width:640px}.fx{max-width:560px}
+.sh{max-width:640px}.fx{max-width:560px}.fx.t-ded,.fx.t-rank{max-width:none}
 .chat .chh img,.chat .chh::after{height:min(54vh,82vw,660px)}.show .chh img,.show .chh::after{height:min(42vh,70vw,540px)}.chat .chh img,.show .chh img{object-position:50% 0}
 #p-per .ppl{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
 .tbg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
@@ -2367,7 +2370,7 @@ function tryEvent(){boteHol();if(S.solved||!$('#case').classList.contains('on'))
    Fehlt das Modul, ist der Schalter im Ton-Blatt aus oder geht etwas schief, läuft alles wie ohne Szene.
    S.sz merkt sich die gesehenen Szenen und wie sie ausgingen. */
 const szFehl={},szAn=()=>{try{return localStorage.getItem('tf_szenen')!=='aus'}catch(e){return true}};
-const szLauf=()=>!!(window.tfSturz&&tfSturz.laeuft()||window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
+const szLauf=()=>!!(window.tfKlammer&&tfKlammer.laeuft()||window.tfSturz&&tfSturz.laeuft()||window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
 const szVorOpt=()=>({lang:LANG,stumm:!S.snd}),szWach=()=>{try{tfSzene.wach()}catch(e){}};
 const szTon=()=>S.snd?{v:S.vo!==false?tonG('v'):0,a:Math.min(1.4,tonG('a')/.49),f:tonG('f')}:{v:0,a:0,f:0};
 const szFrei=()=>!['#sheet','#chap','#show','#film','#tonSh','#chat'].some(x=>$(x).classList.contains('on'))&&!fxBusy&&$('#case').classList.contains('on');
@@ -2601,8 +2604,22 @@ function pendHtml(){if(!waitOk())return '';const n=nextEv(),d=n.at-S.min;return 
 const POST={};
 const postOk=()=>{if(!window.tfPost)return false;let v='';try{v=localStorage.getItem('tf_post')||''}catch(e){}return v!=='nein'&&v!=='an'};
 function postBox(q){const k=q+LANG;if(POST[k])return POST[k];if(!window.tfPost)return null;const el=document.createElement('div');el.className='postw';if(!tfPost.mount(el,{lang:LANG,quelle:q,nein:true,privacy:LANG==='de'?'/de/datenschutz/':LANG==='it'?'/it/privacy/':LANG==='es'?'/es/privacidad/':LANG==='fr'?'/fr/confidentialite/':'/en/privacy/'}))return null;return POST[k]=el}
-function postFill(){if(window.tfBew)tfBew.ende('fall3',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
+function postFill(){if(window.tfBew)tfBew.ende('fall3',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;if(zetEnde(ph))return;const el=postBox('ende');if(el)ph.appendChild(el)}
 window.addEventListener('load',postFill);
+/* =========== Claras Zettel (/lp/zettel/zettel.js) ===========
+   Wer beim Kaufblatt „Später“ tippt, landet in der Akte. Unter der gelösten Leitfrage steckt ein Zettel von Clara: Die Akte bleibt liegen,
+   und wer mag, bekommt eine Mail, wenn ein neuer Fall erscheint. Kein Fenster, „Nein danke“ gilt für immer, wer nichts tut, wird nie erinnert.
+   S.sp: wann „Später“ getippt wurde. S.zt: 'karte', solange die abgeschickte Postkarte noch daliegt (ohne Adresse). Beides endet mit „Fall neu beginnen“.
+   Liegt gerade die Bitte um eine Bewertung da (nur in der App aus dem Play Store), wartet der Zettel: nie zwei Bitten zugleich.
+   Fehlt das Modul, ist alles wie vorher. */
+let zetNeu=false;
+const zetDa=()=>!!window.tfZettel&&!!S.sp&&S.act===1&&!S.solved&&!kfFrei()&&!document.querySelector('#case>.tfbew');
+const zetOrt=()=>zetDa()?'<div id="postS"></div>':'';
+const zetO=wo=>({fall:'fall3',wo,lang:LANG,zaehl:w=>tfz('Zettel '+w,LANG+' · fall3 · '+wo),klang:()=>snd('stamp')});
+function zetMal(){const p=$('#postS'),neu=zetNeu;zetNeu=false;if(p&&!p.firstChild)tfZettel.zeig(p,Object.assign(zetO('spaeter'),{neu,stand:()=>S.zt||'',merke:v=>{S.zt=v;save()}}))}
+function zetSp(){const erst=!S.sp;S.sp=S.sp||Date.now();save();   // nur beim ersten „Später“ schlägt sich die Akte auf, und nur, wenn der Zettel auch kommt
+  if(!erst||!zetDa()||!tfZettel.offen()||!$('#case').classList.contains('on')||$('#chat').classList.contains('on'))return;zetNeu=true;curTab==='akte'?renderAkte():tab('akte')}
+const zetEnde=ph=>!!window.tfZettel&&(tfZettel.zeig(ph,zetO('ende')),true);
 function postSheet(){if(!postOk())return false;const el=postBox('akt1');if(!el)return false;openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Akt I ist gelöst</h2>${X}</div><div id="postA"></div><button class="btn ghost" data-postgo style="width:100%;margin-top:4px">Weiter ermitteln</button>`);document.querySelector('#postA').appendChild(el);return true}
 $('#shBody').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-postgo]')||(t.classList.contains('no')&&t.closest('.tfpost')))setTimeout(closeSheet,0)});
 /* Fassung 8.7: Hinweis für iPhone beim Knopf „Als App installieren“ (liest /lp/pwa.js) */
@@ -2622,7 +2639,7 @@ const VERB={"flora:draht":["d_zwei",["hausmeister"]],"elliot:brille":["d_brille"
 function verbMerk(t){if(!VERB[t])return;S.vb=S.vb||[];if(!S.vb.includes(t)){S.vb.push(t);save()}verbPruef()}
 function verbPruef(){if(S.solved)return;for(const t of S.vb||[]){const v=VERB[t],[k,id]=t.replace(/[*!]$/,'').split(':'),d=v&&DED.find(x=>x.id===v[0]);
   if(!d||S.ded.includes(d.id)||d.rz&&!(S.pz&&S.pz[d.rz])||!has(id))continue;const c=v[1].find(has);if(!c)continue;
-  S.ded.push(d.id);save();if(curP===k)addMsg('sys',Lt('Indizien verknüpft: ')+d.t);$('#dotI').hidden=curTab==='ind'&&!curP;S.pts=(S.pts||0)+25;save();   // sofort gebucht, eine Beförderung kommt erst nach der Antwort
+  S.ded.push(d.id);save();if(curP===k)addMsg('sys',(UI&&UI['Indizien verknüpft: ']||'Indizien verknüpft: ')+d.t);$('#dotI').hidden=curTab==='ind'&&!curP;S.pts=(S.pts||0)+25;save();   // sofort gebucht, eine Beförderung kommt erst nach der Antwort
   try{navigator.vibrate&&navigator.vibrate([60,40,90])}catch(e){}
   const zeig=()=>{if(!S.ded.includes(d.id))return;if(fxBusy||['#sheet','#show','#film','#chap','#tonSh'].some(q=>$(q).classList.contains('on')))return inRuhe(zeig);
     fx('ded',{d,a:id,c,vb:P[k].n});S.pts-=25;gain(25);if(curTab==='ind')renderInd();checkAct()};
@@ -2668,7 +2685,7 @@ function kaufGate(then,later,art){if(kfFrei()){if(then)then();kfBar();return}if(
  tfz('Schranke gezeigt',art||'akt2');
  const q=window.tfKauf.schranke({fall:KF,lang:LANG,titel:A.t,text:A.x,
   onFrei:()=>{kfOpen=false;kfBar();tfz('Fall freigeschaltet');if(then)then();evNach()},
-  onSpaeter:()=>{kfOpen=false;wdZu();kfBar();evNach();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG)}});
+  onSpaeter:()=>{kfOpen=false;wdZu();kfBar();evNach();if(later)later();if(!art&&window.tfBew)tfBew.akt1('fall3',LANG);if(!art)zetSp()}});
  if(q&&q.catch)q.catch(()=>{if(kfOpen&&!document.querySelector('body>.tfk')){kfOpen=false;wdZu();kfBar();evNach()}})}
 document.addEventListener('DOMContentLoaded',()=>{kfInit();if(kfOn()&&!window.tfKauf){kfBar();if($('#home').classList.contains('on'))renderHome()}});
 /* =========== Der Wendepunkt vor der Schranke (/lp/wende/) ===========
@@ -2709,7 +2726,7 @@ function chapter(n){const a=ACTS[n];$('#chapImg').style.backgroundImage=`url(${I
 $('#chapGo').onclick=()=>{voEnd('chap');$('#chap').classList.remove('on');tab(S.act===1?'ort':'per');if(S.aufs===1){S.aufs=2;save();setTimeout(aufSheet,500)}if(S.act===2&&!S.hyp)return hypSheet();if(evWait){evWait=false;setTimeout(tryEvent,600)}};
 const HYP={lehrer:Lt('Der Lehrer, der Tommy nachsitzen ließ'),bande:Lt('Berufsverbrecher, die es auf Geld abgesehen haben'),nah:Lt('Jemand, der die Familie gut kennt'),reich:Lt('Jemand, der gar kein Geld braucht')};
 function hypSheet(){S.hyp='x';save();openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Deine erste Theorie</h2>${X}</div><p style="margin-top:0;color:var(--mute)">Akt I ist abgeschlossen. Wer steckt hinter dem Brief? Das ändert nichts am Fall. Am Ende siehst du, wie nah du der Wahrheit warst.</p><div class="opts">${Object.keys(HYP).map(k=>`<button class="opt" data-hyp="${k}">${HYP[k]}</button>`).join('')}</div>`)}
-$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hyp]');if(!b)return;S.hyp=b.dataset.hyp;save();if(!postSheet())closeSheet();gain(5);toast(Lt('Notiert. Mal sehen, ob du recht behältst.'))});
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hyp]');if(!b)return;S.hyp=b.dataset.hyp;save();if(window.tfZettel||!postSheet())closeSheet();gain(5);toast(Lt('Notiert. Mal sehen, ob du recht behältst.'))});
 
 /* =========== Navigation =========== */
 function show(id){if(id==='case'&&S.act>=2&&!kfFrei()){const g=()=>kaufGate(()=>show('case'));setTimeout(g,0);id='home'}if(id==='case')kfAsk=false;if(id!=='intro'&&vxCur==='prolog')voxStop();if(id!=='case')voStop();else voEnd('arch');document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='home')renderHome();if(id==='case'){clock();renderCase();checkAct(1);setTimeout(tryEvent,1800);kfBar();if(S.szp&&!S.solved)setTimeout(()=>{if(S.szp&&!szLauf()&&!$('#sheet').classList.contains('on'))szNimm()},900)}if(id==='title')titleUi();ambSet(id==='case'?'case':'title')}
@@ -2944,7 +2961,7 @@ $('#tGrp').onclick=()=>{audioOn();grpSheet('titel')};
 $('#shBody').addEventListener('click',e=>{if(e.target.closest('#grpGo'))tfz('Gruppe geöffnet');if(e.target.closest('#grpPdf'))tfz('Druckpaket geöffnet')});
 
 /* =========== Fall-Ansichten =========== */
-function renderCase(){
+function renderCase(){klVor();
   rosaChk();ptsUi();$('#actTitle').textContent=ACTS[S.act].t;
   $('#dotA').hidden=curTab==='akte'||tlKnown().every(i=>S.tl.includes(i));
   $('#dotO').hidden=S.spots.length>0;
@@ -2960,7 +2977,7 @@ function renderAkte(){
   let gap=false;const tl=TLO.map(i=>{const e=TL[i];if(kn.includes(i)){gap=false;return `<li class="${nw.includes(i)?'new':''}"><time>${e.t2&&!has('emilsah')?e.t2:e.t}</time>${esc(typeof e.x==='function'?e.x():e.x)}</li>`}if(gap)return '';gap=true;return Lt('<li class="un">Hier fehlt dir noch etwas …</li>')}).join('');
   $('#p-akte').innerHTML=Lh`${guideNote('akte')}<div class="stats" style="margin-top:0"><div><b>${S.found.length}/${total}</b>Indizien</div><div><b>${S.ded.length}/${DED.length}</b>Erkenntnisse</div><div><b>${S.lies.length}/${totalLies}</b>Lügen entlarvt</div></div>
   <p class="cap2" style="margin:-6px 2px 10px;text-align:center">${rank()} · ${S.pts} Ansehen · ${S.med.length} von ${MED.length} Auszeichnungen</p>
-  ${leit()}${pendHtml()}
+  ${leit()+zetOrt()}${pendHtml()}
   <div class="grp" style="margin-top:4px">Was geschah</div>
   <ol class="tl">${tl}</ol>
   <div class="grp">Deine Ermittlungstafel</div>
@@ -2993,7 +3010,7 @@ Staatsanwalt Hollis will Samstag um acht einen Namen vor der Grand Jury. Sie hab
   <button class="btn ghost" id="whoBtn" style="margin-top:10px;width:100%">✎ Name und Anrede${S.pg?(LANG==='fr'?'\u00a0: ':': ')+esc(pWho()):''}</button>
   <button class="btn ghost" id="restartBtn" style="margin-top:10px;width:100%">↺ Fall neu beginnen</button>
   <p class="vxn">Alle Stimmen sind KI-Stimmen. Eigene Fragen beantwortet eine KI in der Rolle der Figur. Sie kann sich irren, es zählt die Akte. Jeder gesprochene Text steht auch zum Lesen da.</p>`;
-  $('#hintBtn').onclick=hint;
+  $('#hintBtn').onclick=hint;zetMal();
 }
 /* Neu beginnen: Der Fall startet mit dem Prolog. Auszeichnungen, höchster Rang, bestes Ansehen und bestes Ergebnis bleiben. */
 function restartAsk(){openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Fall neu beginnen?</h2>${X}</div><p style="margin-top:0">Indizien, Verhöre, Notizen und die Uhr werden zurückgesetzt. Der Fall beginnt wieder mit dem Prolog, zum Beispiel wenn jemand Neues mitspielt.</p><div class="keep"><b>Das bleibt dir erhalten</b><span>${S.med.length} von ${MED.length} Auszeichnungen</span><span>Rang: ${rank()} (${carPts()} Ansehen)</span>${S.bs?Lh`<span>Bestes Ergebnis: ${'★'.repeat(S.bs)}${'☆'.repeat(5-S.bs)}</span>`:''}</div><div style="display:grid;gap:10px"><button class="btn" data-restart>Ja, von vorn beginnen</button><button class="btn ghost" data-close>Abbrechen</button></div>`)}
@@ -3077,11 +3094,11 @@ $('#p-ind').addEventListener('click',e=>{const rg=e.target.closest('[data-reg]')
       pick=[];combine=false}
     renderInd();return}
   evOpen(k)});
-function evOpen(k){
+function evOpen(k){if(k==='haftbuch'&&klErst())return;
   const nu=!S.seen.includes(k);
   const v=EV[k],ex=v.ex&&(!v.ex.need||v.ex.need.some(n=>S.found.includes(n)))?v.ex:null,exd=S.ex.includes(k)||!!(v.ex&&v.ex.pz&&S.pz&&S.pz[v.ex.pz]);
   openSheet(Lh`${v.img?`<img class="shimg zoomable" data-zoom src="${IMG(v.img)}" alt="">`:''}<div class="shx"><h2 style="font-size:24px">${v.t}</h2>${X}</div><div class="az"><span><b>Akte 1924/521 · ${AZ[k]}</b> · ${REG[REGOF[k]][0]}<br>Herkunft: ${esc(SRC[k]||Lt('unbekannt'))}</span>${VK[evK(k)]?Lh`<button class="tg vob" data-vo="${evK(k)}" data-vc="sheet">Vorlesen</button>`:canSay?Lh`<button class="tg" data-say="${k}">Vorlesen</button>`:''}</div><div class="paper">${esc(v.txt)}</div>${wordNote(k)+(k==='befund'&&S.min<360?Lt('<p class="note">Vorläufig: Der Junge ist noch nicht förmlich identifiziert. Der Arzt schreibt den Namen, den ihm die Polizei genannt hat.</p>'):'')}
-  ${v.hoer?hoerHtml(k):k==='versuch'?'<div id="stZ">'+sturzHtml()+'</div>':''}${ex?`<button class="btn ${exd?'ghost':'gold'}" style="margin-top:14px" data-ex="${k}">${exd?Lt('Bereits untersucht'):ex.l+(ex.min||ex.pz?'':Lt(' (15 Min.)'))}</button><p id="exOut" style="margin:10px 0 0">${exd&&ex.a?esc(ex.a):''}</p>`:''}`);
+  ${v.hoer?hoerHtml(k):k==='versuch'?'<div id="stZ">'+sturzHtml()+'</div>':k==='haftbuch'?klBlatt():''}${ex?`<button class="btn ${exd?'ghost':'gold'}" style="margin-top:14px" data-ex="${k}">${exd?Lt('Bereits untersucht'):ex.l+(ex.min||ex.pz?'':Lt(' (15 Min.)'))}</button><p id="exOut" style="margin:10px 0 0">${exd&&ex.a?esc(ex.a):''}</p>`:''}`);
   if(nu){S.seen.push(k);save();if(!S.szv.includes(k))voSay(evK(k),{ctx:'sheet'})}
   if(ex&&ex.u&&exd)exFoto(ex.u);
   renderInd();
@@ -3106,6 +3123,31 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-vox]')
     ps.forEach((p,j)=>p.classList.toggle('on',j===i));if(g)g.style.width=Math.min(100,t/d*100)+'%';if(a.ended)voxStop()},100);
 });
 function lensOpen(){}
+/* „Die Büroklammer“ als eigene Szene (/lp/klammer/klammer.js): Der Spieler blättert selbst im Haftbuch. Nach Dienstag kommt Donnerstag, das Blatt
+   dazwischen ist zu dick, vor Keoughs Tür bleibt jemand stehen, dann springt die Klammer ab, und die Seite vom Mittwoch liegt offen. Kommt, bevor sich
+   das Blatt „Haftbuch“ zum ersten Mal öffnet, und jederzeit noch einmal über den Knopf darin. Nur Bühne: Uhr, Punkte und Regeln bleiben, wie sie sind.
+   Fehlt das Modul, kann das Gerät es nicht zeichnen oder sind „Spielszenen“ im Ton-Blatt aus, kommt das Blatt wie bisher. */
+const KLL={neu:{de:'Selbst im Haftbuch blättern',en:'Leaf through the blotter yourself',fr:'Feuilleter toi-même le registre',it:'Sfoglia tu il registro',es:'Hojea tú el libro de detenidos'},
+  noch:{de:'Noch einmal blättern',en:'Leaf through it once more',fr:'Feuilleter encore une fois',it:'Sfoglia ancora una volta',es:'Hojear una vez más'},
+  bild:{de:'Die Seite vom Mittwoch, daneben die Büroklammer',en:'Wednesday’s page, with the paper clip beside it',fr:'La page du mercredi, le trombone posé à côté',it:'La pagina di mercoledì, accanto la graffetta',es:'La página del miércoles, con el clip al lado'}};
+let klW=0,klDa=0;
+const klGeht=()=>!!window.tfKlammer&&szAn()&&tfKlammer.geht();
+function klVor(){try{if(has('haftbuch')&&!S.sz.klammer&&klGeht())tfKlammer.vor(AC,LANG)}catch(e){}}
+/* Startet die Szene und ruft danach fn mit dem Ausgang ('zu' = der Spieler ist inzwischen woanders). Gibt false zurück, wenn es sie hier nicht gibt */
+function klAn(fn,weg,ms){if(klW||szLauf())return true;if(!klGeht())return false;
+  const los=()=>{voStop();ambSet('szene',1);szWach();
+    tfKlammer.spiele({lang:LANG,uhr:fmt(S.min)+(LANG==='de'?'\u00a0Uhr':''),titel:EV.haftbuch.t,text:EV.haftbuch.txt,gross:document.documentElement.classList.contains('big'),ac:AC,ton:szTon}).catch(()=>'fehler').then(r=>{
+      const w={weg:1,gezeigt:2,gut:3},n=w[r]||0;klW=0;ambSet($('#case').classList.contains('on')?'case':'title');tfz('Szene klammer',LANG+' · '+r);
+      if(n>(w[S.sz.klammer]||0))S.sz.klammer=r;if(n>1&&!S.szv.includes('haftbuch'))S.szv.push('haftbuch');save();   // schon vorgelesen: nicht gleich noch einmal
+      try{fn(r)}finally{if(evWait){evWait=false;setTimeout(tryEvent,1500)}}})};
+  klW=1;if(tfKlammer.bereit()){los();return true}
+  try{tfKlammer.vor(AC,LANG)}catch(e){}const t0=Date.now(),s0=S;   // Bilder noch unterwegs: kurz warten
+  const h=setInterval(()=>{const da=tfKlammer.bereit(),zu=S!==s0||weg();if(!da&&!zu&&Date.now()-t0<ms)return;clearInterval(h);if(da&&!zu)return los();klW=0;fn(zu?'zu':'fehler')},120);return true}
+const klErst=()=>!klDa&&!S.sz.klammer&&!S.seen.includes('haftbuch')&&klAn(r=>{if(r==='zu')return;klDa=1;evOpen('haftbuch')},()=>!$('#p-ind').classList.contains('on')||$('#sheet').classList.contains('on'),3500);
+function klBlatt(){if(!klGeht())return'';const da=S.sz.klammer&&S.sz.klammer!=='weg',L=o=>o[LANG]||o.en;
+  return(da?`<img class="klf" src="/lp/klammer/img/akte_${LANG}.webp" width="1000" height="1350" alt="${L(KLL.bild)}">`:'')+`<button class="btn ghost" style="margin-top:14px" data-klammer>${L(da?KLL.noch:KLL.neu)}</button>`}
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-klammer]');if(!b)return;const zu=()=>!b.isConnected||!$('#sheet').classList.contains('on');
+  if(klAn(r=>{b.disabled=false;if(r==='fehler')return toast(Lt('Gerade nicht erreichbar. Bitte versuche es später noch einmal.'),1);if(!zu())evOpen('haftbuch')},zu,6000))b.disabled=true});
 /* „Der siebte Sturz“ als eigene Szene (/lp/sturz/sturz.js): Elliot stürzt sechsmal, die Brille bleibt in der Tasche. Jetzt nimmt der Spieler das
    Jackett selbst in die Hand, und sie rutscht erst beim Aufheben heraus. Nur Bühne: keine Zeit, keine Punkte, kein neues Indiz.
    Fehlt das Modul, kann das Gerät es nicht zeichnen oder sind „Spielszenen“ im Ton-Blatt aus, bleibt das Blatt, wie es ist. */

@@ -21,12 +21,14 @@
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
 <script src="/lp/buch/buch.js?v=1" defer></script>
 <script src="/lp/post.js" defer></script>
+<script src="/lp/zettel/zettel.js?v=1" defer></script>
 <script src="/lp/zaehl.js" defer></script>
 <script src="/lp/bewerten.js" defer></script>
 <script src="/lp/faden/faden.js?v=1" defer></script>
 <script src="/lp/ort/ort.js?v=1" defer></script>
 <script src="/lp/wende/wende.js?v=1" defer></script>
 <script src="/lp/szenen/szenen.js?v=1" defer></script>
+<script src="/lp/zug/zug.js?v=1" defer></script>
 <script src="/lp/licht/licht.js?v=1" defer></script>
 <script src="/lp/bote/bote.js?v=1" defer></script>
 <script src="/lp/pfote/pfote.js?v=1" defer></script>
@@ -636,6 +638,7 @@ html.big .gb .gr{font-size:15.5px}
 .hw.b p span{white-space:nowrap}
 .hw.b p i{display:inline-block;font-style:normal}
 .hw.b .s{font-size:31px;text-align:right;margin:6px 4px 0 0;letter-spacing:.1em}
+.hw .s canvas{display:block;width:min(100%,300px);height:auto;margin:8px 0 2px auto}html.big .hw .s canvas{width:min(100%,340px)}
 .hwc{display:grid;gap:8px;margin-top:12px}
 .hwc button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;text-align:left;min-height:48px;font-size:15px;width:100%}
 .hwc button.ok{border-color:var(--gold);background:#e9b9491a}.hwc button.no{opacity:.6}.hwc button.no b{text-decoration:line-through}
@@ -1148,7 +1151,7 @@ body:has(#case.on):has(:is(#chat,#show).on)::before{filter:brightness(.38)}
 /* Leitfrage: Karteikarte, mit einer Messingnadel festgesteckt */
 #p-akte .leit{position:relative;margin:20px 0 22px;padding:20px 20px 18px;background:linear-gradient(#0000 0 45px,#96281f80 45px 46px,#0000 46px),var(--pap);transform:rotate(.35deg)}
 #p-akte .leit::before{content:"";position:absolute;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe9a8 0 8%,#d9a73e 26%,#8a5f17 68%,#4c3208);box-shadow:3px 9px 7px -1px #0008}
-#p-akte .leit small{display:block;color:var(--red);font:400 14px/1 "Special Elite",monospace;letter-spacing:.06em}
+#p-akte .leit small{display:block;text-wrap:balance;color:var(--red);font:400 14px/1 "Special Elite",monospace;letter-spacing:.06em}
 #p-akte .leit h3{margin:18px 0 7px}
 #p-akte .leit.dn h3::after{color:#35703a}
 #p-akte .leit ul{border-top:1px dashed #6a543f80}
@@ -1578,7 +1581,7 @@ html.big #case .pane .pwsel span{font-size:19px}html.big #case .pane .pwsel .pwk
 /* Tablet im Hochformat (600 bis 999 px breit, mindestens 701 px hoch): volle Breite, große Gesichter, drei Personen nebeneinander */
 @media screen and (min-width:600px) and (max-width:999px) and (min-height:701px){
 .app,.chat,.show,.chap,.wk,.film{max-width:820px}
-.sh{max-width:640px}.fx{max-width:560px}
+.sh{max-width:640px}.fx{max-width:560px}.fx.t-ded,.fx.t-rank{max-width:none}
 .chat .chh,.chat.sub .chh{height:min(56vh,84vw,680px)}.show .chh{height:min(44vh,72vw,560px)}.chat .chh img,.show .chh img{object-position:50% 0}
 #p-per .ppl{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
 .tbg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
@@ -2268,7 +2271,7 @@ let gateBusy=false,gateAuto=false;
 function kaufGate(art,weiter){if(frei1()){if(weiter)weiter();return}
   if(gateBusy)return;const G=wdV===2?wdText():GATE[art]||GATE.a2;tfz('Schranke',art);
   if(window.tfKauf&&typeof window.tfKauf.schranke==='function'){gateBusy=true;
-    try{const q=window.tfKauf.schranke({fall:'fall1',lang:LANG,titel:G.t,text:G.x,onFrei(){gateBusy=false;tfz('Kauf frei',art);if(weiter)weiter();evNach()},onSpaeter(){gateBusy=false;wdZu();evNach();if(art==='a2'&&$('#case').classList.contains('on'))renderCase();if(art==='a2'&&window.tfBew)tfBew.akt1('fall1',LANG)}});if(q&&q.catch)q.catch(()=>{if(gateBusy&&!document.querySelector('body>.tfk')){gateBusy=false;wdZu();evNach()}});return}catch(e){gateBusy=false}}
+    try{const q=window.tfKauf.schranke({fall:'fall1',lang:LANG,titel:G.t,text:G.x,onFrei(){gateBusy=false;tfz('Kauf frei',art);if(weiter)weiter();evNach()},onSpaeter(){gateBusy=false;wdZu();evNach();if(art==='a2'&&$('#case').classList.contains('on'))renderCase();if(art==='a2'&&window.tfBew)tfBew.akt1('fall1',LANG);if(art==='a2')zetSp()}});if(q&&q.catch)q.catch(()=>{if(gateBusy&&!document.querySelector('body>.tfk')){gateBusy=false;wdZu();evNach()}});return}catch(e){gateBusy=false}}
   wdZu();
   openSheet(Lh`<div class="shx"><h2 style="font-size:24px">${esc(G.t)}</h2>${X}</div><p style="margin-top:0;color:var(--mute)">${esc(G.x)}</p><p class="note" style="text-align:left">Zum Freischalten braucht es eine Internetverbindung. Versuch es gleich noch einmal.</p><button class="btn" data-kaufre>Erneut versuchen</button>`)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gate]');if(g){const a=g.dataset.gate||'a2';if(a==='a2'&&S.act===1&&!frei1()&&wdDa())return wdVor();return kaufGate(a,a==='sol'?()=>{closeSheet();tab('sol')}:()=>checkAct(true))}
@@ -2341,7 +2344,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.72';
+const TFVER='8.73';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -2765,7 +2768,7 @@ function ascheNimm(r){S.szp='';S.dec.asche=true;if(r==='gut')S.szv.push('asche')
    S.sz = gesehene Szenen, S.szm = Spielzeit der letzten Szene, S.szp = offene Belohnung (falls mittendrin neu geladen wird),
    S.szv = Indizien, die in der Szene schon vorgelesen wurden. */
 const szFehl={},szAn=()=>{try{return localStorage.getItem('tf_szenen')!=='aus'}catch(e){return true}};
-const szLauf=()=>!!(window.tfLicht&&tfLicht.laeuft()||window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
+const szLauf=()=>!!(window.tfZug&&tfZug.laeuft()||window.tfLicht&&tfLicht.laeuft()||window.tfSzene&&tfSzene.laeuft()),szDa=id=>!szFehl[id]&&!!window.tfSzene&&tfSzene.gibt(id)&&szAn()&&!szLauf();
 const szNacht=()=>{const h=(START+S.min)%1440;return h>=1200||h<300},szVorOpt=()=>({lang:LANG,stumm:!S.snd});
 const szTon=()=>S.snd?{v:S.vo!==false?tonG('v'):0,a:Math.min(1.4,tonG('a')/.49),f:tonG('f')}:{v:0,a:0,f:0};
 const szFrei=()=>!['#sheet','#chap','#show','#film','#tonSh','#chat'].some(x=>$(x).classList.contains('on'))&&!fxBusy&&$('#case').classList.contains('on');
@@ -2982,8 +2985,22 @@ const outOfTime=()=>false,OTP=10;
 const POST={};
 const postOk=()=>{if(!window.tfPost)return false;let v='';try{v=localStorage.getItem('tf_post')||''}catch(e){}return v!=='nein'&&v!=='an'};
 function postBox(q){const k=q+LANG;if(POST[k])return POST[k];if(!window.tfPost)return null;const el=document.createElement('div');el.className='postw';if(!tfPost.mount(el,{lang:LANG,quelle:q,nein:true,privacy:LANG==='de'?'/de/datenschutz/':LANG==='it'?'/it/privacy/':LANG==='es'?'/es/privacidad/':LANG==='fr'?'/fr/confidentialite/':'/en/privacy/'}))return null;return POST[k]=el}
-function postFill(){if(window.tfBew)tfBew.ende('fall1',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;const el=postBox('ende');if(el)ph.appendChild(el)}
+function postFill(){if(window.tfBew)tfBew.ende('fall1',LANG);const ph=document.querySelector('#postE');if(!ph||ph.firstChild)return;if(zetEnde(ph))return;const el=postBox('ende');if(el)ph.appendChild(el)}
 window.addEventListener('load',postFill);
+/* =========== Claras Zettel (/lp/zettel/zettel.js) ===========
+   Wer beim Kaufblatt „Später“ tippt, landet in der Akte. Unter der gelösten Leitfrage steckt ein Zettel von Clara: Die Akte bleibt liegen,
+   und wer mag, bekommt eine Mail, wenn ein neuer Fall erscheint. Kein Fenster, „Nein danke“ gilt für immer, wer nichts tut, wird nie erinnert.
+   S.sp: wann „Später“ getippt wurde. S.zt: 'karte', solange die abgeschickte Postkarte noch daliegt (ohne Adresse). Beides endet mit „Fall neu beginnen“.
+   Liegt gerade die Bitte um eine Bewertung da (nur in der App aus dem Play Store), wartet der Zettel: nie zwei Bitten zugleich.
+   Fehlt das Modul, ist alles wie vorher. */
+let zetNeu=false;
+const zetDa=()=>!!window.tfZettel&&!!S.sp&&S.act===1&&!S.solved&&!frei1()&&!document.querySelector('#case>.tfbew');
+const zetOrt=()=>zetDa()?'<div id="postS"></div>':'';
+const zetO=wo=>({fall:'fall1',wo,lang:LANG,zaehl:w=>tfz('Zettel '+w,LANG+' · fall1 · '+wo),klang:()=>snd('stamp')});
+function zetMal(){const p=$('#postS'),neu=zetNeu;zetNeu=false;if(p&&!p.firstChild)tfZettel.zeig(p,Object.assign(zetO('spaeter'),{neu,stand:()=>S.zt||'',merke:v=>{S.zt=v;save()}}))}
+function zetSp(){const erst=!S.sp;S.sp=S.sp||Date.now();save();   // nur beim ersten „Später“ schlägt sich die Akte auf, und nur, wenn der Zettel auch kommt
+  if(!erst||!zetDa()||!tfZettel.offen()||!$('#case').classList.contains('on')||$('#chat').classList.contains('on'))return;zetNeu=true;curTab==='akte'?renderAkte():tab('akte')}
+const zetEnde=ph=>!!window.tfZettel&&(tfZettel.zeig(ph,zetO('ende')),true);
 function postSheet(){if(!postOk())return false;const el=postBox('akt1');if(!el)return false;openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Akt I ist gelöst</h2>${X}</div><div id="postA"></div><button class="btn ghost" data-postgo style="width:100%;margin-top:4px">Weiter ermitteln</button>`);document.querySelector('#postA').appendChild(el);return true}
 $('#shBody').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-postgo]')||(t.classList.contains('no')&&t.closest('.tfpost')))setTimeout(closeSheet,0)});
 /* Fassung 8.7: Hinweis für iPhone beim Knopf „Als App installieren“ (liest /lp/pwa.js) */
@@ -3003,7 +3020,7 @@ const VERB={"hofmann:tasse":["d_gift",["befund"]],"seidel:kostuem":["d_kauf",["g
 function verbMerk(t){if(!VERB[t])return;S.vb=S.vb||[];if(!S.vb.includes(t)){S.vb.push(t);save()}verbPruef()}
 function verbPruef(){if(S.solved)return;for(const t of S.vb||[]){const v=VERB[t],[k,id]=t.replace(/[*!]$/,'').split(':'),d=v&&DED.find(x=>x.id===v[0]);
   if(!d||S.ded.includes(d.id)||d.rz&&!(S.pz&&S.pz[d.rz])||!has(id))continue;const c=v[1].find(has);if(!c)continue;
-  S.ded.push(d.id);save();if(curP===k)addMsg('sys',Lt('Indizien verknüpft: ')+d.t);$('#dotI').hidden=curTab==='ind'&&!curP;S.pts=(S.pts||0)+25;save();   // sofort gebucht, eine Beförderung kommt erst nach der Antwort
+  S.ded.push(d.id);save();if(curP===k)addMsg('sys',(UI&&UI['Indizien verknüpft: ']||'Indizien verknüpft: ')+d.t);$('#dotI').hidden=curTab==='ind'&&!curP;S.pts=(S.pts||0)+25;save();   // sofort gebucht, eine Beförderung kommt erst nach der Antwort
   try{navigator.vibrate&&navigator.vibrate([60,40,90])}catch(e){}
   const zeig=()=>{if(!S.ded.includes(d.id))return;if(fxBusy||['#sheet','#show','#film','#chap','#tonSh'].some(q=>$(q).classList.contains('on')))return inRuhe(zeig);
     fx('ded',{d,a:id,c,vb:P[k].n});S.pts-=25;gain(25);if(curTab==='ind')renderInd();checkAct()};
@@ -3061,7 +3078,7 @@ function chapter(n){kapNeu=true;const a=ACTS[n];if(n===1)setTimeout(ttVor,6000);
 $('#chapGo').onclick=()=>{voEnd('chap');$('#chap').classList.remove('on');tab(S.act===1?'ort':'per');if(S.act===1)raumWeiter();if(S.aufs===1){S.aufs=2;save();setTimeout(aufSheet,500)}if(S.act===2&&!S.hyp)return hypSheet();if(evWait){evWait=false;setTimeout(tryEvent,600)}};
 const HYP={self:Lt('Selbstmord aus Liebeskummer, wie die Gendarmerie sagt'),fam:Lt('Der Täter kommt aus Carls eigener Familie'),haus:Lt('Die Spur führt ins Haus des Bürgermeisters'),fremd:Lt('Ein Dritter steckt dahinter, vielleicht der Schreiber der Liebesbriefe')};
 function hypSheet(){S.hyp='x';save();openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Deine erste Theorie</h2>${X}</div><p style="margin-top:0;color:var(--mute)">Akt I ist abgeschlossen: Es war Mord. Wer steckt dahinter? Das ändert nichts am Fall. Am Ende siehst du, wie nah du der Wahrheit warst.</p><div class="opts">${Object.keys(HYP).filter(k=>k!=='self').map(k=>`<button class="opt" data-hyp="${k}">${HYP[k]}</button>`).join('')}</div>`)}
-$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hyp]');if(!b)return;S.hyp=b.dataset.hyp;save();if(!postSheet())closeSheet();gain(5);toast(Lt('Notiert. Mal sehen, ob du recht behältst.'))});
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-hyp]');if(!b)return;S.hyp=b.dataset.hyp;save();if(window.tfZettel||!postSheet())closeSheet();gain(5);toast(Lt('Notiert. Mal sehen, ob du recht behältst.'))});
 
 /* =========== Navigation =========== */
 function show(id){if(id==='case'&&S.started&&S.act>=2&&!S.solved&&!frei1())return kaufGate('alt',()=>show('case'));ttZu();if(id!=='intro'&&vxCur==='prolog')voxStop();if(id!=='case')voStop();else voEnd('arch');document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='home')renderHome();if(id==='case'){clock();renderCase();checkAct(1);setTimeout(tryEvent,1800);if(S.szp==='asche'&&!S.solved)setTimeout(()=>{if(S.szp&&!szLauf())ascheNimm()},900)}if(id==='title')titleUi();ambSet(id==='case'?'case':'title')}
@@ -3282,7 +3299,7 @@ function renderAkte(){
   let gap=false;const tl=TLO.map(i=>{const e=TL[i];if(kn.includes(i)){gap=false;return `<li class="${nw.includes(i)?'new':''}"><time>${e.t2&&!has('emilsah')?e.t2:e.t}</time>${esc(typeof e.x==='function'?e.x():e.x)}</li>`}if(gap)return '';gap=true;return Lt('<li class="un">Hier fehlt dir noch etwas …</li>')}).join('');
   $('#p-akte').innerHTML=Lh`${guideNote('akte')}<div class="stats" style="margin-top:0"><div><b>${S.found.length}/${total}</b>Indizien</div><div><b>${S.ded.length}/${DED.length}</b>Erkenntnisse</div><div><b>${S.lies.length}/${totalLies}</b>Lügen entlarvt</div></div>
   <p class="cap2" style="margin:-6px 2px 10px;text-align:center">${rank()} · ${S.pts} Ansehen · ${S.med.length} von ${MED.length} Auszeichnungen</p>
-  ${leit()}
+  ${leit()+zetOrt()}
   <div class="grp" style="margin-top:4px">Die Nacht vom 13. auf den 14. Mai</div>
   <ol class="tl">${tl}</ol>
   <div class="grp">Deine Ermittlungstafel</div>
@@ -3315,7 +3332,7 @@ Seine Mutter glaubt nicht daran. Morgen um 20 Uhr wird Carl beerdigt. Danach ist
   <button class="btn ghost" id="whoBtn" style="margin-top:10px;width:100%">✎ Name und Anrede${S.pg?(LANG==='fr'?'\u00a0: ':': ')+esc(pWho()):''}</button>
   <button class="btn ghost" id="restartBtn" style="margin-top:10px;width:100%">↺ Fall neu beginnen</button>
   <p class="vxn">Alle Stimmen sind KI-Stimmen. Eigene Fragen beantwortet eine KI in der Rolle der Figur. Sie kann sich irren, es zählt die Akte. Jeder gesprochene Text steht auch zum Lesen da.</p>`;
-  $('#hintBtn').onclick=hint;
+  $('#hintBtn').onclick=hint;zetMal();
 }
 /* Neu beginnen: Der Fall startet mit dem Prolog. Auszeichnungen, höchster Rang, bestes Ansehen und bestes Ergebnis bleiben. */
 function restartAsk(){openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Fall neu beginnen?</h2>${X}</div><p style="margin-top:0">Indizien, Verhöre, Notizen und die Uhr werden zurückgesetzt. Der Fall beginnt wieder mit dem Prolog, zum Beispiel wenn jemand Neues mitspielt.</p><div class="keep"><b>Das bleibt dir erhalten</b><span>${S.med.length} von ${MED.length} Auszeichnungen</span><span>Rang: ${rank()} (${carPts()} Ansehen)</span>${S.bs?Lh`<span>Bestes Ergebnis: ${'★'.repeat(S.bs)}${'☆'.repeat(5-S.bs)}</span>`:''}</div><div style="display:grid;gap:10px"><button class="btn" data-restart>Ja, von vorn beginnen</button><button class="btn ghost" data-close>Abbrechen</button></div>`)}
@@ -3569,11 +3586,11 @@ $('#p-ind').addEventListener('click',e=>{const rg=e.target.closest('[data-reg]')
       pick=[];combine=false}
     renderInd();return}
   evOpen(k)});
-function evOpen(k){if(k==='valetti'&&!S.ex.includes(k))lichtVor();
+function evOpen(k){if(k==='valetti'&&!S.ex.includes(k))lichtVor();if(k==='testament')zugVor();
   const nu=!S.seen.includes(k);if(nu){S.seen.push(k);save()}
   const v=EV[k],ex=v.ex&&(!v.ex.need||v.ex.need.some(n=>S.found.includes(n)))?v.ex:null,exd=S.ex.includes(k);
   openSheet(Lh`${v.img?`<img class="shimg zoomable" data-zoom src="${IMG(v.img)}" alt="">`:''}<div class="shx"><h2 style="font-size:24px">${v.t}</h2>${X}</div><div class="az"><span><b>Akte 1907/114 · ${AZ[k]}</b> · ${REG[REGOF[k]][0]}<br>Herkunft: ${esc(SRC[k]||Lt('unbekannt'))}</span>${VK['ev.'+k]?Lh`<button class="tg vob" data-vo="ev.${k}" data-vc="sheet">Vorlesen</button>`:canSay?Lh`<button class="tg" data-say="${k}">Vorlesen</button>`:''}</div><div class="paper">${esc(v.txt)}</div>${wordNote(k)}
-  ${ex?`<button class="btn ${exd?'ghost':'gold'}" style="margin-top:14px" data-ex="${k}">${exd?Lt('Bereits untersucht'):ex.l+Lt(' (15 Min.)')}</button><p id="exOut" style="margin:10px 0 0">${exd&&ex.a?esc(ex.a):''}</p>`:''}${k==='tasse'?russKn():''}`);
+  ${ex?`<button class="btn ${exd?'ghost':'gold'}" style="margin-top:14px" data-ex="${k}">${exd?Lt('Bereits untersucht'):ex.l+Lt(' (15 Min.)')}</button><p id="exOut" style="margin:10px 0 0">${exd&&ex.a?esc(ex.a):''}</p>`:''}${k==='tasse'?russKn():k==='testament'?zugKn():''}`);
   if(nu&&!S.szv.includes(k))voSay('ev.'+k,{ctx:'sheet'});
   if(ex&&ex.u&&exd)exFoto(ex.u);
   renderInd();
@@ -3611,6 +3628,26 @@ function lensOpen(){if(lichtW||szLauf())return;if(!window.tfLicht||!szAn())retur
   if(tfLicht.bereit())return los();
   lichtVor();const b=$('#shBody [data-ex]'),t0=Date.now();if(b)b.disabled=true;   // Bilder noch unterwegs: höchstens sechs Sekunden warten
   lichtW=setInterval(()=>{const da=tfLicht.bereit(),zu=b&&!b.isConnected||!$('#sheet').classList.contains('on');if(!da&&!zu&&Date.now()-t0<6000)return;clearInterval(lichtW);lichtW=0;if(b)b.disabled=false;if(zu)return;da?los():lensBlatt()},120)}
+/* „Der Namenszug“ als eigene Szene (/lp/zug/zug.js): Der Spieler legt ein leeres Blatt über Carls Unterschrift und zieht sie selbst nach. Wer nachzieht,
+   zittert, und genau so zittert die Unterschrift im Testament. Startet im Schriftvergleich bei der letzten Aussage und über einen Knopf im Testament.
+   Nur Bühne: Uhr, Punkte und Treffer bleiben, wie sie sind. Fehlt das Modul, kann das Gerät es nicht zeichnen oder sind „Spielszenen“ im Ton-Blatt aus,
+   läuft der Schriftvergleich wie bisher. */
+const ZUGL={de:'Den Namenszug selbst nachziehen',en:'Trace the signature yourself',fr:'Décalquer la signature de ta main',it:'Ricalcare la firma di tuo pugno',es:'Calcar la firma con tu propia mano'};
+const zugGeht=()=>!!window.tfZug&&szAn()&&tfZug.geht(),zugKn=()=>S.ex.includes('testament')&&zugGeht()?`<button class="btn ghost" style="margin-top:12px" data-zug>${ZUGL[LANG]||ZUGL.en}</button>`:'';
+function zugVor(){try{if(zugGeht())tfZug.vor(AC,LANG)}catch(e){}}
+function zugSchrift(){if(!window.tfZug)return;for(const[q,a]of[['.hw.a .s','carl'],['.hw.b .s','test']])try{const p=$('#shBody '+q),c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label','Carl Wendler');const alt=[...p.childNodes];p.replaceChildren(c);try{tfZug.schrift(c,a)}catch(e){p.replaceChildren(...alt)}}catch(e){}}
+let zugW=0;
+/* Startet die Szene und ruft danach fn. Gibt false zurück, wenn es sie hier nicht gibt */
+function zugAn(b,fn,weg){if(zugW||szLauf())return true;if(!zugGeht())return false;const rb=S.found.includes('ratbrief');
+  const los=()=>{ttZu();voStop();ambSet('szene',1);
+    tfZug.spiele({lang:LANG,uhr:fmt(S.min)+(LANG==='de'?'\u00a0Uhr':''),titel:Lt('Schriftvergleich'),text:HWC[5][2],brief:['Silberberg, '+(rb?'10':'12')+'. V. 07',rb?Lt('… sehe ich mich gezwungen, die Unregelmäßigkeiten dem Rat vorzulegen.'):Lt('L. heute seltsam. Fragte nach dem Erbrecht.')],
+      testament:[Lt('Silberberg, den 11. Mai 1907'),Lt('Im Vollbesitze meiner geistigen Kräfte verfüge ich …')],gross:document.documentElement.classList.contains('big'),ac:AC,ton:szTon}).catch(()=>'fehler').then(r=>{
+      ambSet($('#case').classList.contains('on')?'case':'title');tfz('Szene zug',LANG+' · '+r);if(r!=='fehler'){S.sz.zug=r;save()}
+      try{fn(r)}finally{if(evWait){evWait=false;setTimeout(tryEvent,1500)}}})};
+  if(tfZug.bereit()){los();return true}
+  zugVor();const t0=Date.now();b.disabled=true;   // Bilder noch unterwegs: höchstens sechs Sekunden warten
+  zugW=setInterval(()=>{const da=tfZug.bereit(),zu=!b.isConnected||!$('#sheet').classList.contains('on')||!!weg&&weg();if(!da&&!zu&&Date.now()-t0<6000)return;clearInterval(zugW);zugW=0;b.disabled=false;if(zu)return;da?los():fn('fehler')},120);return true}
+$('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-zug]');if(b)zugAn(b,r=>{if(r==='fehler')toast(Lt('Gerade nicht erreichbar. Bitte versuche es später noch einmal.'),1)})});
 function lensBlatt(){
   openSheet(Lh`<div class="shx"><h2 style="font-size:24px">Gegen das Licht</h2>${X}</div><p style="margin-top:0;color:var(--mute)">Fahre mit dem Finger langsam über das Briefpapier. Irgendwo ist etwas ins Papier eingearbeitet.</p><div class="lens" id="lens"><img src="${IMG('ev_briefe')}" alt="Die Briefe im Gegenlicht"><div class="wm"><span>Brettschneider<br>&amp; Söhne</span></div><div class="glass"></div></div><p id="lensOut" style="margin:12px 0 0;min-height:1.5em"></p><button class="btn ghost" id="lensSkip" style="margin-top:8px">Ich finde nichts. Zeigen (insgesamt 45 Min.)</button>`);
   const L=$('#lens');let tm=null,done=false;
@@ -3847,6 +3884,7 @@ function schriftOpen(){const rb=S.found.includes('ratbrief');
   <div class="hw b"><small>Das Testament</small><p>${shaky(Lt('Silberberg, den 11. Mai 1907'),.35)}</p><p>${shaky(Lt('Im Vollbesitze meiner geistigen Kräfte verfüge ich …'),.35)}</p><p class="s">${shaky('Carl Wendler',.7)}</p></div>
   <div class="hwc" id="hwc">${HWC.map((c,i)=>`<button data-hw="${i}"><b>${c[0]}</b></button>`).join('')}</div>
   <p class="pzo" id="hwOut">Gefunden: 0 von 3.</p><div id="hwB"><button class="btn ghost" id="hwSkip">Ich sehe es nicht. Zeigen (insgesamt 45 Min.)</button></div>`);
+  zugVor();zugSchrift();
   let n=0,done=false;const mark=(b,i,full)=>{const c=HWC[i];b.classList.add(c[1]?'ok':'no');if(full&&!b.querySelector('small')){const s=document.createElement('small');s.textContent=c[2];b.appendChild(s)}};
   const fin=skip=>{if(done)return;done=true;document.querySelectorAll('#hwc [data-hw]').forEach((b,i)=>{if(HWC[i][1])mark(b,i,1)});
     S.ex.push('testament');S.pz=S.pz||{};if(!skip)S.pz.schrift=1;save();spend(skip?COST.ex+30:COST.ex);
@@ -3855,7 +3893,7 @@ function schriftOpen(){const rb=S.found.includes('ratbrief');
     if(!S.ded.includes('d_test')){S.ded.push('d_test');save();fx('ded',{d,a:'testament',c:rb?'ratbrief':'tagebuch'});gain(25);try{navigator.vibrate&&navigator.vibrate([60,40,90])}catch(e){}checkAct()}else{gain(5);snd('stamp');voSay('hw.done',{ctx:'sheet'})}
     medals();renderInd()};
   $('#hwc').addEventListener('click',e=>{const b=e.target.closest('[data-hw]');if(!b||done||b.classList.contains('ok')||b.classList.contains('no'))return;const i=+b.dataset.hw;mark(b,i);
-    if(HWC[i][1]){n++;snd('paper');$('#hwOut').textContent=Lh`${HWC[i][2]} Gefunden: ${n} von 3.`;if(n>=3)fin();else voSay('hw.'+i,{ctx:'sheet'})}else{snd('bad');spend(10);$('#hwOut').textContent=Lh`${HWC[i][2]} 10 Minuten verloren.`;voSay('hw.'+i,{ctx:'sheet'})}});
+    if(HWC[i][1]){const zaehl=r=>{if(done)return;n++;snd('paper');$('#hwOut').textContent=Lh`${HWC[i][2]} Gefunden: ${n} von 3.`;if(n>=3)fin();else if(r!=='gut'&&r!=='gezeigt')voSay('hw.'+i,{ctx:'sheet'})};if(i!==5||!zugAn(b,zaehl,()=>done))zaehl()}else{snd('bad');spend(10);$('#hwOut').textContent=Lh`${HWC[i][2]} 10 Minuten verloren.`;voSay('hw.'+i,{ctx:'sheet'})}});
   $('#hwSkip').onclick=()=>fin(1)}
 
 /* =========== Fassung 6: Ergebniskarte zum Teilen, ohne Täter und ohne Einzelheiten =========== */
