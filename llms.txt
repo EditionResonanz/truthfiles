@@ -26,6 +26,9 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [A printable murder mystery game](https://truthfiles.app/en/printable-murder-mystery-game/): Print the case files as a PDF, deal the folders and investigate with the app. 36 to 45 pages per case, with an ink-saving edition. Act I is free.
 - [True crime cases you can solve yourself](https://truthfiles.app/en/true-crime-cases-to-solve/): Three historical true crime cases to solve yourself: Saxony 1907, London 1910, Chicago 1924. A true crime game in your browser, first act free.
 - [An interactive audio murder mystery](https://truthfiles.app/en/interactive-murder-mystery-audio/): An audio murder mystery where you ask the questions. Interview witnesses, compare voices, catch the lies. Listen to samples here, Act I is free.
+- [Evidence board maker](https://truthfiles.app/en/evidence-board-maker/): Build a murder board with photos, notes and red string right in your browser. Use painted characters or your own pictures, then save or print it. Free.
+- [5-minute mysteries to solve yourself](https://truthfiles.app/en/5-minute-mysteries/): Four short detective riddles for adults. Read the statement and tap the one sentence that can’t be true. About five minutes each, free, with solutions.
+- [Murder mystery game online: the interrogation is on](https://truthfiles.app/en/murder-mystery-game-online-free/): A free murder mystery game that starts right on the page: interrogate a witness with a face and a voice. No download, no sign-up. Then play Act I free.
 
 ## Deutsch
 
@@ -38,6 +41,9 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Krimispiel zum Ausdrucken](https://truthfiles.app/de/krimispiel-zum-ausdrucken/): Krimispiel für Erwachsene zu Hause: Akten als PDF ausdrucken, Mappen verteilen, mit der App ermitteln. 36 bis 45 Seiten je Fall, auch tintensparend.
 - [Wahre Kriminalfälle zum Selbstlösen](https://truthfiles.app/de/wahre-kriminalfaelle-zum-selbstloesen/): Drei wahre historische Kriminalfälle zum Selbstlösen: Sachsen 1907, London 1910, Chicago 1924. True-Crime-Spiel im Browser, erster Akt gratis.
 - [Krimi-Hörspiel zum Mitraten](https://truthfiles.app/de/krimi-hoerspiel-zum-mitraten/): Krimi zum Mitraten, bei dem du ermittelst: Zeugen befragen, Stimmen vergleichen, Lügen erkennen. Hörproben hier, der erste Akt ist gratis.
+- [Ermittlungstafel selbst bauen](https://truthfiles.app/de/ermittlungstafel-online/): Ermittlungstafel mit Fotos, Zetteln und rotem Faden direkt im Browser bauen. Gemalte Figuren oder eigene Bilder, als Bild speichern oder drucken. Gratis.
+- [Kurze Krimirätsel zum Selbstlösen](https://truthfiles.app/de/kurze-krimiraetsel/): Vier kurze Krimirätsel für Erwachsene: Lies das Protokoll und tippe den Satz an, der nicht wahr sein kann. Je fünf Minuten, gratis, mit Auflösung.
+- [Krimispiel online: Das Verhör läuft schon](https://truthfiles.app/de/krimispiel-online-kostenlos/): Ein Krimispiel, das auf der Seite beginnt: Verhöre eine Zeugin mit Gesicht und Stimme. Kostenlos, ohne Download, ohne Anmeldung. Danach Akt I gratis.
 
 ## Français
 
@@ -50,6 +56,9 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Jeu d’enquête à imprimer](https://truthfiles.app/fr/jeu-enquete-a-imprimer/): Imprimez les dossiers en PDF, distribuez les rôles et enquêtez avec l’application. 36 à 45 pages par affaire, version économe en encre.
 - [Des affaires criminelles vraies à résoudre](https://truthfiles.app/fr/affaires-criminelles-a-resoudre/): Trois affaires criminelles vraies à résoudre : Saxe 1907, Londres 1910, Chicago 1924. Jeu true crime dans le navigateur, premier acte gratuit.
 - [Une enquête audio interactive](https://truthfiles.app/fr/enquete-audio-interactive/): Une fiction audio policière où c’est toi qui enquêtes : interroge les témoins, compare les voix, repère les mensonges. Extraits ici, acte I gratuit.
+- [Créez votre tableau d’enquête policière](https://truthfiles.app/fr/tableau-enquete-policiere/): Créez un tableau d’enquête avec photos, notes et fil rouge dans votre navigateur. Personnages peints ou vos photos, à enregistrer ou imprimer. Gratuit.
+- [Quatre petites enquêtes à résoudre](https://truthfiles.app/fr/enquetes-a-resoudre/): Quatre énigmes policières pour adultes : lisez la déposition et touchez la phrase qui ne peut pas être vraie. Cinq minutes par enquête, gratuit.
+- [Jeu d’enquête en ligne : l’interrogatoire commence](https://truthfiles.app/fr/jeu-enquete-en-ligne-gratuit/): Un jeu d’enquête qui commence sur la page : interrogez un témoin qui a un visage et une voix. Gratuit, sans téléchargement ni inscription.
 
 ## Italiano
 
@@ -62,6 +71,9 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Gioco investigativo da stampare](https://truthfiles.app/it/gioco-investigativo-da-stampare/): Gioco investigativo da stampare per adulti: fascicoli in PDF, cartelle per ogni ruolo, indagine con l’app. Da 36 a 45 pagine per caso, anche salvainchiostro.
 - [Veri casi criminali da risolvere](https://truthfiles.app/it/veri-casi-criminali-da-risolvere/): Tre veri casi criminali da risolvere: Sassonia 1907, Londra 1910, Chicago 1924. Gioco true crime nel browser, primo atto gratis.
 - [Un giallo audio interattivo](https://truthfiles.app/it/giallo-audio-interattivo/): Un giallo da ascoltare in cui indaghi tu: interroga i testimoni, confronta le voci, smaschera le bugie. Assaggi audio qui, il primo atto è gratis.
+- [Crea la tua bacheca investigativa](https://truthfiles.app/it/bacheca-investigativa/): Crea una bacheca investigativa con foto, biglietti e filo rosso nel browser. Personaggi dipinti o foto tue, da salvare o stampare. Gratis, senza account.
+- [Quattro piccoli casi da risolvere](https://truthfiles.app/it/casi-da-risolvere/): Quattro brevi casi da risolvere: leggi la deposizione e tocca la frase che non può essere vera. Cinque minuti per caso, gratis e con soluzione.
+- [Gioco investigativo online: l’interrogatorio è già iniziato](https://truthfiles.app/it/gioco-investigativo-online/): Un gioco investigativo che comincia sulla pagina: interroga una testimone con volto e voce. Gratis, senza download né registrazione. Poi l’atto I gratis.
 
 ## Español
 
@@ -74,3 +86,6 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Juego de misterio para imprimir](https://truthfiles.app/es/juego-de-misterio-para-imprimir/): Juego de misterio para adultos en casa: imprime los expedientes en PDF, reparte las carpetas e investiga con la aplicación. De 36 a 45 páginas por caso.
 - [Casos criminales reales para resolver tú](https://truthfiles.app/es/casos-reales-para-resolver/): Tres casos criminales reales de la historia para resolver tú: Sajonia, 1907; Londres, 1910; Chicago, 1924. Juego de true crime en el navegador, primer acto gratis.
 - [Ficción sonora interactiva de misterio](https://truthfiles.app/es/ficcion-sonora-interactiva-de-misterio/): Una historia de crímenes para escuchar en la que investigas tú: interroga a los testigos, compara las voces y descubre las mentiras. Primer acto gratis.
+- [Crea tu tablero de detectives](https://truthfiles.app/es/tablero-de-detectives/): Crea un tablero de detectives con fotos, notas e hilo rojo en tu navegador. Usa personajes pintados o tus fotos, guárdalo o imprímelo. Gratis.
+- [Casos policiales cortos para resolver](https://truthfiles.app/es/casos-policiales-para-resolver/): Cuatro casos policiales cortos para resolver: lee la declaración y toca la frase que no puede ser cierta. Cinco minutos por caso, gratis y con solución.
+- [Juego de detectives online: el interrogatorio ya empezó](https://truthfiles.app/es/juego-de-detectives-online/): Un juego de detectives que empieza en la página: interroga a una testigo con rostro y voz. Gratis, sin descarga ni registro. Después, Acto I gratis.

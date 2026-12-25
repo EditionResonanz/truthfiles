@@ -1,0 +1,545 @@
+{
+ "id": "sofort",
+ "bild": "fall2/img/yard",
+ "bild_x": "50%",
+ "de": {
+  "slug": "krimispiel-online-kostenlos",
+  "fuss": "Krimispiel sofort online",
+  "title": "Krimispiel online kostenlos: Sofort verhören, ohne Anmeldung",
+  "description": "Ein Krimispiel, das auf der Seite beginnt: Verhöre eine Zeugin mit Gesicht und Stimme. Kostenlos, ohne Download, ohne Anmeldung. Danach Akt I gratis.",
+  "h1": "Krimispiel online: Das Verhör läuft schon",
+  "lead": "London, 1910. Eine Varietésängerin ist seit fünf Monaten verschwunden, ihr Mann sagt, sie sei nach Amerika gereist. Die Zugehfrau steht vor dir. Frag sie.",
+  "btn": "Weiter in Akt I, gratis",
+  "wer": "Agnes Dobbs, 58, putzt seit Jahren im Haus",
+  "auftakt": "Mrs. Dobbs wischt sich die Hände an der Schürze ab und bleibt in der Tür stehen. Womit fängst du an?",
+  "noch": "Noch einmal anhören",
+  "anf": "„*“",
+  "urteil_h": "Welcher Antwort gehst du zuerst nach?",
+  "dann": "Notiert. In Akt I triffst du Mrs. Dobbs wieder. Dann liegen Beweisstücke auf dem Tisch, und du kannst ihr eines nach dem anderen zeigen. Achte darauf, ob sie bei ihrer Antwort bleibt.",
+  "weiter_h": "Was dich danach erwartet",
+  "weiter_p": "Das hier war eine Zeugin mit sechs Fragen. Der ganze Fall hat zehn Personen, 35 Indizien und mindestens 15 Lügen.",
+  "weiter": [
+   [
+    "Du sprichst mit allen",
+    "Freundin, Nachbarn, Ehemann, Kollegen: Jede Figur hat ein gemaltes Gesicht, eine eigene Stimme und etwas, das sie lieber nicht erzählt."
+   ],
+   [
+    "Du legst Beweise vor",
+    "Zeig einer Person ein Fundstück und sieh ihr zu. Manche reden sich heraus, manche werden still."
+   ],
+   [
+    "Du setzt die Tatnacht zusammen",
+    "An der Pinnwand verbindest du Aussagen und Spuren, bis nur noch eine Fassung übrig bleibt."
+   ],
+   [
+    "Du erhebst Anklage",
+    "Am Ende musst du dich festlegen. Danach erfährst du, was 1910 wirklich geschah."
+   ]
+  ],
+  "fakten_h": "Vor dem Start",
+  "fakten": [
+   [
+    "Preis",
+    "Verhör und Akt I gratis, der Rest des Falls einmalig 4,99 €"
+   ],
+   [
+    "Anmeldung",
+    "keine, auch keine Werbung und kein Abo"
+   ],
+   [
+    "Download",
+    "nicht nötig, läuft im Browser; auf Wunsch als Android-App"
+   ],
+   [
+    "Dauer",
+    "1,5 bis 2,5 Stunden für den ganzen Fall, Pause jederzeit"
+   ],
+   [
+    "Personen",
+    "allein, zu zweit oder in der Gruppe"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ]
+  ],
+  "faq_h": "Fragen zum Krimispiel im Browser",
+  "faq": [
+   {
+    "q": "Was ist wirklich kostenlos?",
+    "a": "Das Verhör auf dieser Seite und der ganze erste Akt in jedem der drei Fälle. Willst du danach weiterspielen, schaltest du den Fall einmalig frei, ohne Abo."
+   },
+   {
+    "q": "Ist das ein Detektivspiel für Erwachsene?",
+    "a": "Ja, ab 16. Die Fälle beruhen auf wahren historischen Verbrechen. Sie verlangen Aufmerksamkeit und Geduld, aber keine schnellen Finger."
+   },
+   {
+    "q": "Woher kommen Gesicht und Stimme?",
+    "a": "Das Porträt wurde mit Hilfe einer KI gemalt, die Stimme ist eine KI-Stimme. Sie zeigen keine echte Person. Alle Antworten kannst du auch mitlesen."
+   },
+   {
+    "q": "Läuft das Spiel auf dem Handy?",
+    "a": "Ja, auf Handy, Tablet und Computer. Dein Stand bleibt auf dem Gerät gespeichert."
+   }
+  ],
+  "schluss_h": "Mrs. Dobbs wartet nicht ewig.",
+  "fragen": [
+   [
+    "Wann sahen Sie Mrs. Prewitt zuletzt?",
+    "Montag, den einunddreißigsten. Hab für die Gäste gekocht, Hammel mit Kapern, und bin um neun heim. Da hat sie noch gesungen."
+   ],
+   [
+    "Und am nächsten Morgen?",
+    "Da war sie schon fort. Nach Amerika, sagt der Doktor. Mehr weiß ich nicht, und mehr frag ich nicht."
+   ],
+   [
+    "Wie war sie als Herrin?",
+    "Laut. Hat mit Schuhen nach dem Kater geworfen. Aber Weihnachten gab’s einen ganzen Schinken. Das tut nicht jede."
+   ],
+   [
+    "Wer wohnt jetzt im Haus?",
+    "Der Doktor. Und seit März das Fräulein Hale. Als Haushälterin, sagt er. Ich sag nichts."
+   ],
+   [
+    "Wer war der Untermieter?",
+    "Ein junger Deutscher, ein Musikus. Höflich, aber immer abgebrannt. Zu Weihnachten hat sie ihn rausgesetzt und sein Cello behalten. Hat er sich wohl nicht gefallen lassen. Hat getobt auf der Straße."
+   ],
+   [
+    "War seit Februar etwas anders im Haus?",
+    "Nichts. Alles wie immer."
+   ]
+  ]
+ },
+ "en": {
+  "slug": "murder-mystery-game-online-free",
+  "fuss": "Mystery game, play now",
+  "title": "Murder Mystery Game Online, Free: Start the Interrogation Now",
+  "description": "A free murder mystery game that starts right on the page: interrogate a witness with a face and a voice. No download, no sign-up. Then play Act I free.",
+  "h1": "Murder mystery game online: the interrogation is on",
+  "lead": "London, 1910. A music-hall singer has been missing for five months, and her husband says she has gone to America. The charwoman is standing in front of you. Ask her.",
+  "btn": "Go on to Act I, free",
+  "wer": "Agnes Dobbs, 58, has cleaned the house for years",
+  "auftakt": "Mrs Dobbs wipes her hands on her apron and stays standing in the doorway. Where do you begin?",
+  "noch": "Listen again",
+  "anf": "“*”",
+  "urteil_h": "Which answer will you look into first?",
+  "dann": "Noted. You’ll meet Mrs Dobbs again in Act I. By then there is evidence on the table, and you can show it to her piece by piece. Watch whether she sticks to her answer.",
+  "weiter_h": "What comes next",
+  "weiter_p": "That was one witness and six questions. The full case has ten characters, 35 clues and at least 15 lies.",
+  "weiter": [
+   [
+    "You talk to everyone",
+    "Friend, neighbours, husband, colleagues: every character has a painted face, a voice of their own and something they would rather not mention."
+   ],
+   [
+    "You present evidence",
+    "Show somebody an object and watch them. Some talk their way out of it, some go quiet."
+   ],
+   [
+    "You piece the night together",
+    "On the pinboard you connect statements and traces until only one version is left."
+   ],
+   [
+    "You make the charge",
+    "In the end you have to commit. Then you find out what really happened in 1910."
+   ]
+  ],
+  "fakten_h": "Before you start",
+  "fakten": [
+   [
+    "Price",
+    "interrogation and Act I free, the rest of the case a one-off €4.99"
+   ],
+   [
+    "Sign-up",
+    "none, and no ads or subscription"
+   ],
+   [
+    "Download",
+    "not needed, it runs in your browser; there’s an Android app if you prefer"
+   ],
+   [
+    "Length",
+    "1.5 to 2.5 hours for the full case, pause whenever you like"
+   ],
+   [
+    "Players",
+    "solo, for two or in a group"
+   ],
+   [
+    "Age",
+    "16+"
+   ]
+  ],
+  "faq_h": "Questions about the online game",
+  "faq": [
+   {
+    "q": "What is really free?",
+    "a": "The interrogation on this page and the whole first act of each of the three cases. If you want to go on, you unlock the case once. There is no subscription."
+   },
+   {
+    "q": "Is this an interrogation game?",
+    "a": "Interrogations are the heart of it. You choose the questions, listen to the answers, present evidence and catch people contradicting themselves. You also search scenes and work a pinboard."
+   },
+   {
+    "q": "Where do the face and the voice come from?",
+    "a": "The portrait was painted with the help of AI and the voice is an AI voice. They don’t show a real person. You can read every answer as well."
+   },
+   {
+    "q": "Does it work on a phone?",
+    "a": "Yes, on phone, tablet and computer. Your progress stays saved on your device."
+   }
+  ],
+  "schluss_h": "Mrs Dobbs won’t wait forever.",
+  "fragen": [
+   [
+    "When did you last see Mrs Prewitt?",
+    "Monday, the thirty-first. I cooked for the guests, mutton with capers, and went home at nine. She was still singing then."
+   ],
+   [
+    "And the next morning?",
+    "She’d already gone. To America, the doctor says. That’s all I know, and I don’t ask more."
+   ],
+   [
+    "What was she like as a mistress?",
+    "Loud. Threw shoes at the cat. But at Christmas there was a whole ham. Not every lady does that."
+   ],
+   [
+    "Who lives in the house now?",
+    "The doctor. And since March, Miss Hale. As housekeeper, he says. I say nothing."
+   ],
+   [
+    "Who was the lodger?",
+    "A young German, a musician. Polite, but always skint. At Christmas she put him out and kept his cello. He didn’t take that lying down, I’d say. Raged in the street, he did."
+   ],
+   [
+    "Was anything different in the house after February?",
+    "Nothing. Everything as usual."
+   ]
+  ]
+ },
+ "fr": {
+  "slug": "jeu-enquete-en-ligne-gratuit",
+  "fuss": "Jeu d’enquête immédiat",
+  "title": "Jeu d’enquête en ligne gratuit : interrogez tout de suite",
+  "description": "Un jeu d’enquête qui commence sur la page : interrogez un témoin qui a un visage et une voix. Gratuit, sans téléchargement ni inscription.",
+  "h1": "Jeu d’enquête en ligne : l’interrogatoire commence",
+  "lead": "Londres, 1910. Une chanteuse de music-hall a disparu depuis cinq mois, et son mari la dit partie en Amérique. La femme de ménage est devant vous. Interrogez-la.",
+  "btn": "Continuer l’acte I, gratuit",
+  "wer": "Agnes Dobbs, 58 ans, fait le ménage dans la maison depuis des années",
+  "auftakt": "Mrs Dobbs s’essuie les mains à son tablier et reste sur le pas de la porte. Par quoi commencez-vous ?",
+  "noch": "Réécouter",
+  "anf": "« * »",
+  "urteil_h": "Quelle réponse allez-vous vérifier en premier ?",
+  "dann": "C’est noté. Vous retrouverez Mrs Dobbs dans l’acte I. Des indices seront alors sur la table, et vous pourrez les lui montrer un par un. Voyez si elle maintient sa réponse.",
+  "weiter_h": "Ce qui vous attend ensuite",
+  "weiter_p": "C’était un seul témoin et six questions. L’affaire entière compte dix personnages, 35 indices et au moins 15 mensonges.",
+  "weiter": [
+   [
+    "Vous parlez à tout le monde",
+    "Amie, voisins, mari, collègues : chaque personnage a un visage peint, sa propre voix et quelque chose qu’il préfère taire."
+   ],
+   [
+    "Vous présentez des preuves",
+    "Montrez un objet à quelqu’un et observez sa réaction. Certains trouvent une excuse, d’autres se taisent."
+   ],
+   [
+    "Vous reconstituez la nuit",
+    "Au tableau, vous reliez témoignages et traces jusqu’à ce qu’il ne reste qu’une version."
+   ],
+   [
+    "Vous portez l’accusation",
+    "À la fin, il faut trancher. Vous apprenez ensuite ce qui s’est vraiment passé en 1910."
+   ]
+  ],
+  "fakten_h": "Avant de commencer",
+  "fakten": [
+   [
+    "Prix",
+    "interrogatoire et acte I gratuits, la suite de l’affaire à 4,99 € une seule fois"
+   ],
+   [
+    "Inscription",
+    "aucune, sans publicité ni abonnement"
+   ],
+   [
+    "Téléchargement",
+    "inutile, tout se passe dans le navigateur ; application Android en option"
+   ],
+   [
+    "Durée",
+    "1 h 30 à 2 h 30 pour l’affaire entière, pause à tout moment"
+   ],
+   [
+    "Joueurs",
+    "en solo, à deux ou en groupe"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ]
+  ],
+  "faq_h": "Questions sur le jeu en ligne",
+  "faq": [
+   {
+    "q": "Qu’est-ce qui est vraiment gratuit ?",
+    "a": "L’interrogatoire de cette page et tout le premier acte de chacune des trois affaires. Pour continuer, vous débloquez l’affaire une seule fois, sans abonnement."
+   },
+   {
+    "q": "Est-ce un jeu d’enquête pour adultes ?",
+    "a": "Oui, dès 16 ans. Les affaires s’inspirent de vrais crimes historiques. Elles demandent de l’attention et de la patience, pas des réflexes."
+   },
+   {
+    "q": "D’où viennent le visage et la voix ?",
+    "a": "Le portrait a été peint à l’aide d’une IA et la voix est générée par IA. Ils ne montrent aucune personne réelle. Toutes les réponses peuvent aussi se lire."
+   },
+   {
+    "q": "Le jeu fonctionne-t-il sur téléphone ?",
+    "a": "Oui, sur téléphone, tablette et ordinateur. Votre progression reste enregistrée sur votre appareil."
+   }
+  ],
+  "schluss_h": "Mrs Dobbs n’attendra pas toute la nuit.",
+  "fragen": [
+   [
+    "Quand avez-vous vu Mrs Prewitt pour la dernière fois ?",
+    "Le lundi trente et un. J’ai fait la cuisine pour les invités, du mouton aux câpres, et à neuf heures je suis rentrée chez moi. Elle chantait encore."
+   ],
+   [
+    "Et le lendemain matin ?",
+    "Elle était déjà partie. En Amérique, qu’il a dit, le docteur. J’en sais pas plus, et j’en demande pas plus."
+   ],
+   [
+    "Comment était-elle comme patronne ?",
+    "Bruyante. Elle lançait des chaussures au matou. Mais à Noël, j’avais un jambon entier. Y en a pas beaucoup qui font ça."
+   ],
+   [
+    "Qui habite la maison maintenant ?",
+    "Le docteur. Et depuis mars, Miss Hale. Comme gouvernante, qu’il dit. Moi, je dis rien."
+   ],
+   [
+    "Qui était le locataire ?",
+    "Un jeune Allemand, un musicien. Poli, mais toujours sans le sou. À Noël, elle l’a mis dehors et elle a gardé son violoncelle. Faut croire qu’il l’a mal pris. Il a fait un beau raffut dans la rue."
+   ],
+   [
+    "Quelque chose a-t-il changé dans la maison depuis février ?",
+    "Rien. Tout est comme d’habitude."
+   ]
+  ]
+ },
+ "it": {
+  "slug": "gioco-investigativo-online",
+  "fuss": "Gioco investigativo subito",
+  "title": "Gioco investigativo online gratis: interroga subito",
+  "description": "Un gioco investigativo che comincia sulla pagina: interroga una testimone con volto e voce. Gratis, senza download né registrazione. Poi l’atto I gratis.",
+  "h1": "Gioco investigativo online: l’interrogatorio è già iniziato",
+  "lead": "Londra, 1910. Una cantante di varietà è scomparsa da cinque mesi, e il marito dice che è partita per l’America. La domestica è davanti a te. Falle le tue domande.",
+  "btn": "Continua con l’atto I, gratis",
+  "wer": "Agnes Dobbs, 58 anni, da anni fa le pulizie in casa",
+  "auftakt": "La signora Dobbs si asciuga le mani nel grembiule e resta sulla porta. Da dove cominci?",
+  "noch": "Ascolta di nuovo",
+  "anf": "«*»",
+  "urteil_h": "Quale risposta vuoi verificare per prima?",
+  "dann": "Annotato. Nell’atto I ritrovi la signora Dobbs. Allora ci saranno indizi sul tavolo, e potrai mostrarglieli uno alla volta. Guarda se conferma la sua risposta.",
+  "weiter_h": "Che cosa ti aspetta dopo",
+  "weiter_p": "Questa era una sola testimone con sei domande. Il caso intero ha dieci personaggi, 35 indizi e almeno 15 bugie.",
+  "weiter": [
+   [
+    "Parli con tutti",
+    "L’amica, i vicini, il marito, i colleghi: ogni personaggio ha un volto dipinto, una voce sua e qualcosa che preferisce non raccontare."
+   ],
+   [
+    "Mostri le prove",
+    "Metti un oggetto davanti a qualcuno e osservalo. C’è chi trova una scusa e chi ammutolisce."
+   ],
+   [
+    "Ricostruisci quella notte",
+    "Sulla bacheca colleghi testimonianze e tracce finché non resta una sola versione."
+   ],
+   [
+    "Formuli l’accusa",
+    "Alla fine devi decidere. Poi scopri che cosa accadde davvero nel 1910."
+   ]
+  ],
+  "fakten_h": "Prima di iniziare",
+  "fakten": [
+   [
+    "Prezzo",
+    "interrogatorio e atto I gratis, il resto del caso 4,99 € una volta sola"
+   ],
+   [
+    "Registrazione",
+    "nessuna, e nemmeno pubblicità o abbonamenti"
+   ],
+   [
+    "Download",
+    "non serve, funziona nel browser; se vuoi c’è l’app Android"
+   ],
+   [
+    "Durata",
+    "da 1,5 a 2,5 ore per il caso intero, pausa quando vuoi"
+   ],
+   [
+    "Persone",
+    "in solitaria, in due o in gruppo"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ]
+  ],
+  "faq_h": "Domande sul gioco nel browser",
+  "faq": [
+   {
+    "q": "Che cosa è davvero gratis?",
+    "a": "L’interrogatorio di questa pagina e tutto il primo atto di ognuno dei tre casi. Se poi vuoi continuare, sblocchi il caso una volta sola, senza abbonamento."
+   },
+   {
+    "q": "È un gioco poliziesco per adulti?",
+    "a": "Sì, dai 16 anni. I casi si basano su veri crimini del passato. Richiedono attenzione e pazienza, non riflessi veloci."
+   },
+   {
+    "q": "Da dove vengono il volto e la voce?",
+    "a": "Il ritratto è stato dipinto con l’aiuto di un’IA e la voce è generata con l’IA. Non ritraggono una persona reale. Puoi anche leggere tutte le risposte."
+   },
+   {
+    "q": "Funziona sul cellulare?",
+    "a": "Sì, su cellulare, tablet e computer. I tuoi progressi restano salvati sul dispositivo."
+   }
+  ],
+  "schluss_h": "La signora Dobbs non aspetta in eterno.",
+  "fragen": [
+   [
+    "Quando ha visto la signora Prewitt per l’ultima volta?",
+    "Lunedì trentuno. Ho cucinato per gli ospiti, montone coi capperi, e alle nove sono andata a casa. Lei cantava ancora."
+   ],
+   [
+    "E la mattina dopo?",
+    "Era già partita. In America, dice il dottore. Di più non so, e di più non chiedo."
+   ],
+   [
+    "Che padrona era?",
+    "Rumorosa. Tirava le scarpe al gatto. Ma a Natale c’era un prosciutto intero. Mica tutte lo fanno."
+   ],
+   [
+    "Chi abita in casa, adesso?",
+    "Il dottore. E da marzo la signorina Hale. Come governante, dice lui. Io non dico niente."
+   ],
+   [
+    "Chi era il pensionante?",
+    "Un giovane tedesco, un musicista. Educato, ma sempre al verde. A Natale la signora l’ha buttato fuori e si è tenuta il violoncello. A lui mica è andata giù. Faceva il matto in mezzo alla strada."
+   ],
+   [
+    "Da febbraio in casa è cambiato qualcosa?",
+    "Niente. Tutto come sempre."
+   ]
+  ]
+ },
+ "es": {
+  "slug": "juego-de-detectives-online",
+  "fuss": "Juego de detectives ya",
+  "title": "Juego de detectives online gratis: interroga ahora mismo",
+  "description": "Un juego de detectives que empieza en la página: interroga a una testigo con rostro y voz. Gratis, sin descarga ni registro. Después, Acto I gratis.",
+  "h1": "Juego de detectives online: el interrogatorio ya empezó",
+  "lead": "Londres, 1910. Una cantante de variedades lleva cinco meses desaparecida, y su marido dice que se fue a América. La mujer de la limpieza está frente a ti. Pregúntale.",
+  "btn": "Seguir con el Acto I, gratis",
+  "wer": "Agnes Dobbs, 58 años, limpia en la casa desde hace años",
+  "auftakt": "La señora Dobbs se seca las manos en el delantal y se queda en la puerta. ¿Por dónde empiezas?",
+  "noch": "Escuchar otra vez",
+  "anf": "«*»",
+  "urteil_h": "¿Qué respuesta quieres comprobar primero?",
+  "dann": "Anotado. En el Acto I volverás a ver a la señora Dobbs. Entonces habrá pruebas sobre la mesa y podrás mostrárselas una por una. Fíjate en si mantiene su respuesta.",
+  "weiter_h": "Lo que te espera después",
+  "weiter_p": "Esto fue una testigo con seis preguntas. El caso completo tiene diez personajes, 35 pistas y al menos 15 mentiras.",
+  "weiter": [
+   [
+    "Hablas con todos",
+    "La amiga, los vecinos, el marido, los colegas: cada personaje tiene un rostro pintado, su propia voz y algo que prefiere callar."
+   ],
+   [
+    "Presentas pruebas",
+    "Muéstrale un objeto a alguien y observa. Hay quien busca una excusa y quien se queda en silencio."
+   ],
+   [
+    "Reconstruyes aquella noche",
+    "En el tablero unes declaraciones y huellas hasta que solo queda una versión."
+   ],
+   [
+    "Presentas la acusación",
+    "Al final tienes que decidirte. Después descubres lo que pasó de verdad en 1910."
+   ]
+  ],
+  "fakten_h": "Antes de empezar",
+  "fakten": [
+   [
+    "Precio",
+    "interrogatorio y Acto I gratis; el resto del caso, un único pago de 4,99 €"
+   ],
+   [
+    "Registro",
+    "ninguno; tampoco hay publicidad ni suscripción"
+   ],
+   [
+    "Descarga",
+    "no hace falta, funciona en el navegador; también hay aplicación para Android"
+   ],
+   [
+    "Duración",
+    "de 1,5 a 2,5 horas el caso completo, con pausas cuando quieras"
+   ],
+   [
+    "Personas",
+    "en solitario, en pareja o en grupo"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ]
+  ],
+  "faq_h": "Preguntas sobre el juego online",
+  "faq": [
+   {
+    "q": "¿Qué es gratis de verdad?",
+    "a": "El interrogatorio de esta página y todo el primer acto de cada uno de los tres casos. Si después quieres seguir, desbloqueas el caso una sola vez, sin suscripción."
+   },
+   {
+    "q": "¿Es un juego de asesinatos para adultos?",
+    "a": "Sí, a partir de 16 años. Los casos se basan en crímenes históricos reales. Piden atención y paciencia, no dedos rápidos."
+   },
+   {
+    "q": "¿De dónde salen el rostro y la voz?",
+    "a": "El retrato se pintó con ayuda de la IA y la voz es de IA. No muestran a una persona real. También puedes leer todas las respuestas."
+   },
+   {
+    "q": "¿Funciona en el teléfono?",
+    "a": "Sí, en teléfono, tableta y computadora. Tu avance queda guardado en el dispositivo."
+   }
+  ],
+  "schluss_h": "La señora Dobbs no va a esperar para siempre.",
+  "fragen": [
+   [
+    "¿Cuándo vio por última vez a la señora Prewitt?",
+    "El lunes treinta y uno. Cociné para los invitados, carnero con alcaparras, y me fui a casa a las nueve. Todavía estaba cantando."
+   ],
+   [
+    "¿Y a la mañana siguiente?",
+    "Ya se había ido. A América, dice el doctor. No sé más, y más no pregunto."
+   ],
+   [
+    "¿Cómo era como patrona?",
+    "Ruidosa. Le tiraba zapatos al gato. Pero en Navidad me daba un jamón entero. Eso no lo hace cualquiera."
+   ],
+   [
+    "¿Quién vive ahora en la casa?",
+    "El doctor. Y desde marzo, la señorita Hale. Como ama de llaves, dice él. Yo no digo nada."
+   ],
+   [
+    "¿Quién era el inquilino?",
+    "Un joven alemán, un músico. Educado, pero siempre sin un penique. En Navidad ella lo echó y se quedó con su violonchelo. No le sentó nada bien. Armó un escándalo en la calle."
+   ],
+   [
+    "¿Ha cambiado algo en la casa desde febrero?",
+    "Nada. Todo como siempre."
+   ]
+  ]
+ }
+}

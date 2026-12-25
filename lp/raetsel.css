@@ -1,0 +1,32 @@
+/* Kurze Krimirätsel (lp/raetsel.js) */
+.t-raetsel .tkopf{min-height:min(66svh,640px)}
+body:has(.langbar).t-raetsel .tkopf{padding-top:calc(92px + var(--sprachschild,62px))}
+.raet{background:var(--ink);scroll-margin-top:60px}
+.raet:nth-of-type(odd){background:linear-gradient(180deg,var(--ink),#17100d 50%,var(--ink))}
+.raet .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,80px);align-items:start}
+.raet:nth-of-type(odd) .rbild{order:2}
+.rbild img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;box-shadow:0 26px 60px rgba(0,0,0,.65)}
+.rbild h2{margin-top:26px}
+.rbild .rort{margin-top:12px;font:18px/1.4 var(--type);color:var(--brass)}
+.rbild .rgesch{margin-top:14px;font-size:18px;line-height:1.65;color:#dccfb9}
+.protokoll{background:#eadfc9 url(../img/papier.webp) center/cover;color:#241a12;padding:clamp(22px,3vw,40px) clamp(16px,2.6vw,36px);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.protokoll h3{font:21px/1.35 var(--type);color:#5a1414}
+.protokoll ol{list-style:none;margin:16px 0 0;padding:0}
+.satz{display:block;width:100%;text-align:left;padding:13px 12px;border:0;border-bottom:1px solid rgba(70,45,25,.28);background:none;color:inherit;font:18.5px/1.5 var(--type);cursor:pointer}
+button.satz:not(:disabled):hover{background:rgba(142,27,27,.11)}
+.satz:focus-visible{outline:3px solid #8e1b1b;outline-offset:-3px}
+.satz.wahr{color:#75624c}
+.satz.luege{background:#8e1b1b;color:#fff6e6}
+.rant{min-height:78px;margin-top:16px;font:700 19px/1.45 var(--serif);color:#5a1414}
+.rknapp{margin-top:6px;min-height:44px;padding:8px 0;border:0;background:none;color:#4a3626;font:600 15px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rloes summary{font:600 16px var(--sans);cursor:pointer;padding:8px 0}
+html[data-raetsel] .rloes summary,html[data-raetsel] .raet:not(.geloest) .rloes{display:none}
+.rloes p{font:17.5px/1.6 var(--sans);margin-top:6px}
+.rende{padding-top:0!important;text-align:center}
+.rende p{font:900 clamp(24px,3vw,40px)/1.2 var(--serif);text-wrap:balance}
+.rende .btn{margin-top:22px}
+.rtipps{margin-top:clamp(28px,4vw,50px);display:grid;gap:26px;max-width:62em}
+.rtipps div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:10px 34px;border-top:3px solid var(--blood);padding-top:16px}
+.rtipps h3{font:900 24px/1.2 var(--serif)}
+.rtipps p{font-size:17.5px;line-height:1.6;color:#3f3022}
+@media (max-width:860px){.raet .inner,.rtipps div{grid-template-columns:minmax(0,1fr)}.raet:nth-of-type(odd) .rbild{order:0}.satz{font-size:17.5px}}

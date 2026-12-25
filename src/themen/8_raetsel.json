@@ -1,0 +1,960 @@
+{
+ "id": "raetsel",
+ "bild": "fall3/img/ev_notizen",
+ "bild_x": "50%",
+ "de": {
+  "slug": "kurze-krimiraetsel",
+  "fuss": "Kurze Krimirätsel",
+  "title": "Krimirätsel zum Selbstlösen: 4 kurze Fälle für Erwachsene",
+  "description": "Vier kurze Krimirätsel für Erwachsene: Lies das Protokoll und tippe den Satz an, der nicht wahr sein kann. Je fünf Minuten, gratis, mit Auflösung.",
+  "h1": "Kurze Krimirätsel zum Selbstlösen",
+  "lead": "Vier Protokolle, vier Lügen. In jeder Aussage steckt genau ein Satz, der nicht stimmen kann. Du brauchst kein Fachwissen, nur einen wachen Kopf und etwa fünf Minuten je Fall.",
+  "btn": "Zum ersten Fall",
+  "tipp": "Tippe den Satz an, der nicht wahr sein kann.",
+  "ja": "Erwischt. Dieser Satz ist gelogen.",
+  "auf": "Auflösung zeigen",
+  "loes": "Auflösung lesen",
+  "ende": "Beim ersten Verdacht richtig: {n} von {m}.",
+  "ende_btn": "Jetzt ein ganzer Fall, Akt I gratis",
+  "faelle": [
+   {
+    "h": "Der lange Walzer",
+    "ort": "Wien, Herbst 1908",
+    "gesch": "Während einer Abendgesellschaft verschwindet eine Perlenkette aus dem Schlafzimmer. Der Klavierlehrer war als Einziger nicht bei den anderen. Das Hausmädchen erinnert sich an Musik im Salon, aber nicht daran, wie lange sie spielte.",
+    "wer": "Aussage des Klavierlehrers",
+    "luege": 2,
+    "saetze": [
+     [
+      "Um neun ging ich in den Salon, weil mir der Rauch im Speisezimmer zu dicht war.",
+      "Daran ist nichts auszusetzen. Drei Gäste haben ihn um neun gehen sehen."
+     ],
+     [
+      "Ich zog das Grammophon auf und legte einen Walzer auf.",
+      "Das ist möglich. Grammophone mit Federwerk standen 1908 in vielen Salons."
+     ],
+     [
+      "Dann saß ich eine halbe Stunde im Sessel, stand kein einziges Mal auf, und die Platte spielte ohne Pause.",
+      ""
+     ],
+     [
+      "Die Lampe hatte ich heruntergedreht, ich wollte meine Ruhe.",
+      "Etwas seltsam, aber möglich. Dunkelheit beweist nichts."
+     ],
+     [
+      "Um halb zehn kam das Mädchen mit dem Kaffee herein.",
+      "Das stimmt, sie bestätigt es."
+     ]
+    ],
+    "loes": "Eine Schallplatte dieser Zeit spielte je Seite nur etwa drei bis fünf Minuten. Danach musste jemand aufstehen, die Nadel zurücksetzen und die Feder aufziehen. Wer eine halbe Stunde Musik ohne Pause gehört haben will und dabei sitzen blieb, war nicht im Zimmer."
+   },
+   {
+    "h": "Der Garten im Dezember",
+    "ort": "Bei Florenz, kurz vor Weihnachten 1902",
+    "gesch": "In einer Villa brennt nachts das Arbeitszimmer aus, und mit ihm verbrennen alle Schuldscheine. Der Neffe des Hausherrn stand auf den meisten davon. Er sagt, er sei draußen gewesen.",
+    "wer": "Aussage des Neffen",
+    "luege": 1,
+    "saetze": [
+     [
+      "Nach dem Essen ging ich in den Garten, um allein zu sein.",
+      "Die Köchin hat ihn hinausgehen sehen. Bis hierher stimmt es."
+     ],
+     [
+      "Ich blieb lange unter den Zypressen stehen, weil dort eine Nachtigall sang.",
+      ""
+     ],
+     [
+      "Es war kalt, ich trug den Wintermantel.",
+      "Nächte im Dezember sind auch in der Toskana kalt. Das passt."
+     ],
+     [
+      "Vom Feuer merkte ich erst etwas, als die Köchin schrie.",
+      "Das Arbeitszimmer liegt auf der anderen Seite des Hauses. Es ist möglich."
+     ],
+     [
+      "Ich lief sofort hinein und half beim Löschen.",
+      "Das haben alle gesehen. Es entlastet ihn nur nicht."
+     ]
+    ],
+    "loes": "Nachtigallen sind Zugvögel. Sie verlassen Europa im Spätsommer, verbringen den Winter in Afrika und kehren erst im April zurück. Im Dezember singt in keinem toskanischen Garten eine Nachtigall. Der Neffe hat sich eine schöne Nacht ausgedacht, nur in der falschen Jahreszeit."
+   },
+   {
+    "h": "Das Gesicht im Hof",
+    "ort": "Gasthof bei Burgos, Spanien, 30. August 1905",
+    "gesch": "Am Mittag wird der Tag zur Nacht: eine totale Sonnenfinsternis. Aus vielen Ländern sind Neugierige und Astronomen angereist, der Gasthof ist voll. In derselben Nacht räumt jemand die Kasse aus. Ein Gast beschuldigt den Stallknecht.",
+    "wer": "Aussage des Gastes",
+    "luege": 4,
+    "saetze": [
+     [
+      "Am Mittag stand ich mit allen anderen auf dem Feld und sah die Sonne verschwinden.",
+      "Das stimmt. Nordspanien lag an diesem Tag im Kernschatten des Mondes."
+     ],
+     [
+      "Gegen Mitternacht weckte mich ein Geräusch im Hof.",
+      "Das kann sein. Auch andere Gäste hörten etwas."
+     ],
+     [
+      "Der Stallknecht lief mit einem Sack über der Schulter zum Tor.",
+      "Die Kasse war schwer. Ein Sack ist möglich."
+     ],
+     [
+      "Eine Laterne hatte er nicht bei sich.",
+      "Wer stiehlt, macht selten Licht. Das beweist noch nichts."
+     ],
+     [
+      "Die Nacht war hell, der Vollmond schien ihm mitten ins Gesicht, und ich erkannte ihn genau.",
+      ""
+     ]
+    ],
+    "loes": "Eine Sonnenfinsternis gibt es nur bei Neumond, denn der Mond muss genau zwischen Sonne und Erde stehen. In der Nacht danach steht er nicht als heller Vollmond am Himmel, die Nacht ist mondlos. Ohne Laterne hätte der Gast im Hof kein Gesicht erkannt. Er hat den Stallknecht erfunden, um von sich abzulenken."
+   },
+   {
+    "h": "Heiligabend in Sankt Petersburg",
+    "ort": "Berlin, 28. Dezember 1910",
+    "gesch": "In der Nacht vom 24. auf den 25. Dezember wird bei einem Juwelier eingebrochen. Vier Tage später sitzt ein Vertreter für Uhren auf dem Revier. Er sagt, er sei in jener Nacht weit weg gewesen.",
+    "wer": "Aussage des Vertreters",
+    "luege": 3,
+    "saetze": [
+     [
+      "Ich reise jeden Winter nach Russland, dort verkaufe ich Taschenuhren.",
+      "Seine Musterkoffer und alte Rechnungen belegen das."
+     ],
+     [
+      "An dem Abend, nach dem Sie fragen, war ich in Sankt Petersburg.",
+      "Das behauptet er. Suche lieber, was sich nachprüfen lässt."
+     ],
+     [
+      "Es lag Schnee, und die Newa war zugefroren.",
+      "Ende Dezember ist das dort nichts Besonderes."
+     ],
+     [
+      "In der Kasaner Kathedrale feierte man gerade Heiligabend, ich stand mitten in der Menge.",
+      ""
+     ],
+     [
+      "Am nächsten Tag nahm ich den Zug zurück nach Berlin.",
+      "Das ginge auf. Die Fahrt dauerte ein bis zwei Tage."
+     ]
+    ],
+    "loes": "Russland rechnete bis 1918 nach dem alten julianischen Kalender und lag damals 13 Tage zurück. Als in Berlin der 24. Dezember war, schrieb man in Sankt Petersburg erst den 11. Dezember. Heiligabend feierte die Kathedrale erst, als in Berlin schon der 6. Januar war. Der Vertreter war in jener Nacht gar nicht verreist."
+   }
+  ],
+  "tipps_h": "So findest du die Lüge schneller",
+  "tipps": [
+   [
+    "Prüfe die Uhr",
+    "Wie lange dauert das, was jemand erzählt? Lies die Zeiten laut vor. Viele Ausreden platzen, sobald man nachrechnet."
+   ],
+   [
+    "Prüfe die Natur",
+    "Wetter, Mond, Tiere und Jahreszeiten lassen sich nicht bestechen. Wer eine Szene ausschmückt, vergisst sie leicht."
+   ],
+   [
+    "Misstraue der schönsten Einzelheit",
+    "Wer lügt, malt gern aus. In allen vier Fällen steckt die Lüge in dem Satz, der am meisten nach Erinnerung klingt."
+   ]
+  ],
+  "fakten_h": "Zu den Rätseln",
+  "fakten": [
+   [
+    "Dauer",
+    "etwa fünf Minuten je Fall"
+   ],
+   [
+    "Preis",
+    "gratis, ohne Anmeldung"
+   ],
+   [
+    "Alter",
+    "für Erwachsene und Jugendliche, ohne blutige Einzelheiten"
+   ],
+   [
+    "Personen",
+    "allein oder zum Vorlesen in der Runde"
+   ],
+   [
+    "Wahrheit",
+    "Die vier Fälle sind erfunden, die Tatsachen in den Auflösungen sind echt"
+   ]
+  ],
+  "faq_h": "Fragen zu den Krimirätseln",
+  "faq": [
+   {
+    "q": "Brauche ich Vorwissen?",
+    "a": "Nein. Jede Lüge lässt sich mit Allgemeinwissen und Nachdenken finden. Tippst du daneben, erfährst du, warum dieser Satz stimmen kann."
+   },
+   {
+    "q": "Kann ich die Rätsel in einer Gruppe spielen?",
+    "a": "Ja. Einer liest Geschichte und Aussage vor, die anderen einigen sich auf einen Satz. Erst dann wird getippt."
+   },
+   {
+    "q": "Gibt es auch längere Fälle?",
+    "a": "Ja. Truth Files hat drei Fälle nach wahren historischen Verbrechen mit je 1,5 bis 2,5 Stunden. Dort verhörst du die Verdächtigen selbst. Akt I ist immer gratis."
+   }
+  ],
+  "schluss_h": "Bereit für einen Fall, der wirklich geschah?"
+ },
+ "en": {
+  "slug": "5-minute-mysteries",
+  "fuss": "5-minute mysteries",
+  "title": "5-Minute Mysteries: 4 Detective Riddles for Adults, Free",
+  "description": "Four short detective riddles for adults. Read the statement and tap the one sentence that can’t be true. About five minutes each, free, with solutions.",
+  "h1": "5-minute mysteries to solve yourself",
+  "lead": "Four statements, four lies. Each one contains exactly one sentence that can’t be true. You don’t need special knowledge, just a sharp mind and about five minutes per case.",
+  "btn": "Go to the first case",
+  "tipp": "Tap the sentence that can’t be true.",
+  "ja": "Got them. That sentence is a lie.",
+  "auf": "Show the solution",
+  "loes": "Read the solution",
+  "ende": "Right on the first try: {n} of {m}.",
+  "ende_btn": "Now a full case, Act I free",
+  "faelle": [
+   {
+    "h": "The long waltz",
+    "ort": "Vienna, autumn 1908",
+    "gesch": "During an evening party, a pearl necklace vanishes from the bedroom. The piano teacher was the only guest away from the others. The maid remembers music in the drawing room, but not how long it played.",
+    "wer": "Statement of the piano teacher",
+    "luege": 2,
+    "saetze": [
+     [
+      "At nine I went into the drawing room because the smoke in the dining room was too thick for me.",
+      "Nothing wrong with that. Three guests saw him leave at nine."
+     ],
+     [
+      "I wound up the gramophone and put on a waltz.",
+      "That’s possible. Plenty of drawing rooms had a wind-up gramophone in 1908."
+     ],
+     [
+      "Then I sat in the armchair for half an hour, never once got up, and the record played without a break.",
+      ""
+     ],
+     [
+      "I had turned the lamp down, I wanted some peace.",
+      "A little odd, but possible. Darkness proves nothing."
+     ],
+     [
+      "At half past nine the maid came in with the coffee.",
+      "True, she confirms it."
+     ]
+    ],
+    "loes": "A record of that time played for only about three to five minutes a side. Then somebody had to get up, move the needle back and wind the spring. Anyone who claims half an hour of unbroken music without leaving his chair wasn’t in the room."
+   },
+   {
+    "h": "The garden in December",
+    "ort": "Near Florence, just before Christmas 1902",
+    "gesch": "One night the study of a villa burns out, and every promissory note in it burns too. Most of them bore the name of the owner’s nephew. He says he was outside.",
+    "wer": "Statement of the nephew",
+    "luege": 1,
+    "saetze": [
+     [
+      "After dinner I went into the garden to be alone.",
+      "The cook saw him go out. True so far."
+     ],
+     [
+      "I stood under the cypresses for a long time because a nightingale was singing there.",
+      ""
+     ],
+     [
+      "It was cold, I was wearing my winter coat.",
+      "December nights are cold in Tuscany too. That fits."
+     ],
+     [
+      "I didn’t notice the fire until the cook screamed.",
+      "The study is on the other side of the house. It’s possible."
+     ],
+     [
+      "I ran straight in and helped put it out.",
+      "Everybody saw that. It just doesn’t clear him."
+     ]
+    ],
+    "loes": "Nightingales are migratory birds. They leave Europe in late summer, spend the winter in Africa and don’t return until April. No nightingale sings in a Tuscan garden in December. The nephew made up a lovely night and set it in the wrong season."
+   },
+   {
+    "h": "The face in the courtyard",
+    "ort": "An inn near Burgos, Spain, 30 August 1905",
+    "gesch": "At midday the day turns to night: a total eclipse of the sun. Onlookers and astronomers have come from many countries, and the inn is full. That same night somebody empties the cash box. One guest accuses the stable hand.",
+    "wer": "Statement of the guest",
+    "luege": 4,
+    "saetze": [
+     [
+      "At midday I stood in the field with everyone else and watched the sun disappear.",
+      "True. Northern Spain lay in the moon’s full shadow that day."
+     ],
+     [
+      "Around midnight a noise in the courtyard woke me.",
+      "That may be. Other guests heard something too."
+     ],
+     [
+      "The stable hand was making for the gate with a sack over his shoulder.",
+      "The cash box was heavy. A sack is possible."
+     ],
+     [
+      "He wasn’t carrying a lantern.",
+      "Thieves rarely bring a light. That proves nothing yet."
+     ],
+     [
+      "It was a bright night, the full moon shone right in his face, and I recognised him clearly.",
+      ""
+     ]
+    ],
+    "loes": "A solar eclipse only happens at new moon, because the moon has to stand exactly between the sun and the earth. The night that follows can’t have a bright full moon; it is moonless. Without a lantern, the guest couldn’t have recognised a face in the courtyard. He invented the stable hand to draw attention away from himself."
+   },
+   {
+    "h": "Christmas Eve in St Petersburg",
+    "ort": "Berlin, 28 December 1910",
+    "gesch": "In the night of 24 to 25 December a jeweller’s shop is broken into. Four days later a travelling watch salesman sits at the police station. He says he was far away that night.",
+    "wer": "Statement of the salesman",
+    "luege": 3,
+    "saetze": [
+     [
+      "I travel to Russia every winter to sell pocket watches.",
+      "His sample cases and old invoices bear that out."
+     ],
+     [
+      "On the evening you’re asking about, I was in St Petersburg.",
+      "So he claims. Look for something you can check."
+     ],
+     [
+      "There was snow, and the Neva was frozen over.",
+      "Nothing unusual there in late December."
+     ],
+     [
+      "They were celebrating Christmas Eve in Kazan Cathedral, and I stood right in the crowd.",
+      ""
+     ],
+     [
+      "The next day I took the train back to Berlin.",
+      "That would work. The journey took one to two days."
+     ]
+    ],
+    "loes": "Until 1918 Russia kept the old Julian calendar, which by then was 13 days behind. When it was 24 December in Berlin, it was only 11 December in St Petersburg. The cathedral celebrated Christmas Eve when Berlin had already reached 6 January. The salesman hadn’t travelled at all that night."
+   }
+  ],
+  "tipps_h": "How to spot the lie faster",
+  "tipps": [
+   [
+    "Check the clock",
+    "How long does the thing somebody describes really take? Read the times out loud. Many excuses fall apart as soon as you do the sums."
+   ],
+   [
+    "Check nature",
+    "Weather, moon, animals and seasons can’t be bribed. People who embroider a scene tend to forget them."
+   ],
+   [
+    "Distrust the loveliest detail",
+    "Liars like to paint pictures. In all four cases, the lie sits in the sentence that sounds most like a memory."
+   ]
+  ],
+  "fakten_h": "About the riddles",
+  "fakten": [
+   [
+    "Length",
+    "about five minutes per case"
+   ],
+   [
+    "Price",
+    "free, no sign-up"
+   ],
+   [
+    "Age",
+    "for adults and teenagers, no gore"
+   ],
+   [
+    "Players",
+    "alone, or read aloud in a group"
+   ],
+   [
+    "Truth",
+    "The four cases are invented, the facts in the solutions are real"
+   ]
+  ],
+  "faq_h": "Questions about the mysteries",
+  "faq": [
+   {
+    "q": "Do I need any special knowledge?",
+    "a": "No. Every lie can be found with general knowledge and some thought. If you tap the wrong sentence, you learn why it could be true."
+   },
+   {
+    "q": "Can we solve these murder mystery riddles as a group?",
+    "a": "Yes. One person reads the story and the statement aloud, the others agree on a sentence. Only then do you tap."
+   },
+   {
+    "q": "Are there longer cases?",
+    "a": "Yes. Truth Files has three cases based on true historical crimes, 1.5 to 2.5 hours each. You question the suspects yourself. Act I is always free."
+   }
+  ],
+  "schluss_h": "Ready for a case that really happened?"
+ },
+ "fr": {
+  "slug": "enquetes-a-resoudre",
+  "fuss": "Petites enquêtes à résoudre",
+  "title": "Enquêtes à résoudre : 4 énigmes policières gratuites",
+  "description": "Quatre énigmes policières pour adultes : lisez la déposition et touchez la phrase qui ne peut pas être vraie. Cinq minutes par enquête, gratuit.",
+  "h1": "Quatre petites enquêtes à résoudre",
+  "lead": "Quatre dépositions, quatre mensonges. Dans chacune se cache une seule phrase qui ne peut pas être vraie. Aucune connaissance particulière n’est nécessaire, il suffit d’un esprit vif et de cinq minutes environ par enquête.",
+  "btn": "Voir la première enquête",
+  "tipp": "Touchez la phrase qui ne peut pas être vraie.",
+  "ja": "Bien vu. Cette phrase est un mensonge.",
+  "auf": "Montrer la solution",
+  "loes": "Lire la solution",
+  "ende": "Trouvé du premier coup : {n} sur {m}.",
+  "ende_btn": "Passer à une affaire entière, acte I gratuit",
+  "faelle": [
+   {
+    "h": "La valse interminable",
+    "ort": "Vienne, automne 1908",
+    "gesch": "Pendant une soirée, un collier de perles disparaît de la chambre. Le professeur de piano est le seul à s’être éloigné des autres. La femme de chambre se souvient d’avoir entendu de la musique au salon, mais pas combien de temps.",
+    "wer": "Déposition du professeur de piano",
+    "luege": 2,
+    "saetze": [
+     [
+      "À neuf heures, je suis passé au salon, la fumée de la salle à manger me gênait.",
+      "Rien à redire. Trois invités l’ont vu sortir à neuf heures."
+     ],
+     [
+      "J’ai remonté le gramophone et j’ai mis une valse.",
+      "C’est possible. En 1908, bien des salons avaient un gramophone à ressort."
+     ],
+     [
+      "Ensuite, je suis resté une demi-heure dans le fauteuil sans me lever une seule fois, et le disque a joué sans interruption.",
+      ""
+     ],
+     [
+      "J’avais baissé la lampe, je voulais être tranquille.",
+      "Un peu étrange, mais possible. L’obscurité ne prouve rien."
+     ],
+     [
+      "À neuf heures et demie, la femme de chambre est entrée avec le café.",
+      "C’est exact, elle le confirme."
+     ]
+    ],
+    "loes": "Un disque de cette époque ne jouait qu’environ trois à cinq minutes par face. Il fallait ensuite se lever, replacer l’aiguille et remonter le ressort. Celui qui prétend avoir écouté une demi-heure de musique sans pause et sans quitter son fauteuil n’était pas dans la pièce."
+   },
+   {
+    "h": "Le jardin en décembre",
+    "ort": "Près de Florence, juste avant Noël 1902",
+    "gesch": "Une nuit, le bureau d’une villa brûle, et avec lui toutes les reconnaissances de dette. La plupart portaient le nom du neveu de la maison. Il dit qu’il était dehors.",
+    "wer": "Déposition du neveu",
+    "luege": 1,
+    "saetze": [
+     [
+      "Après le dîner, je suis sorti dans le jardin pour être seul.",
+      "La cuisinière l’a vu sortir. Jusque-là, c’est vrai."
+     ],
+     [
+      "Je suis resté longtemps sous les cyprès, parce qu’un rossignol y chantait.",
+      ""
+     ],
+     [
+      "Il faisait froid, je portais mon manteau d’hiver.",
+      "Les nuits de décembre sont froides en Toscane aussi. Cela se tient."
+     ],
+     [
+      "Je n’ai remarqué le feu qu’en entendant crier la cuisinière.",
+      "Le bureau donne de l’autre côté de la maison. C’est possible."
+     ],
+     [
+      "J’ai couru à l’intérieur et j’ai aidé à éteindre.",
+      "Tout le monde l’a vu. Cela ne l’innocente pas pour autant."
+     ]
+    ],
+    "loes": "Les rossignols sont des oiseaux migrateurs. Ils quittent l’Europe à la fin de l’été, passent l’hiver en Afrique et ne reviennent qu’en avril. En décembre, aucun rossignol ne chante dans un jardin toscan. Le neveu a inventé une belle nuit, mais il s’est trompé de saison."
+   },
+   {
+    "h": "Le visage dans la cour",
+    "ort": "Une auberge près de Burgos, Espagne, 30 août 1905",
+    "gesch": "À midi, le jour devient nuit : c’est une éclipse totale de Soleil. Curieux et astronomes sont venus de nombreux pays, l’auberge est pleine. La même nuit, quelqu’un vide la caisse. Un client accuse le garçon d’écurie.",
+    "wer": "Déposition du client",
+    "luege": 4,
+    "saetze": [
+     [
+      "À midi, j’étais dans le champ avec tout le monde et j’ai vu le Soleil disparaître.",
+      "C’est vrai. Ce jour-là, le nord de l’Espagne se trouvait dans l’ombre de la Lune."
+     ],
+     [
+      "Vers minuit, un bruit dans la cour m’a réveillé.",
+      "Cela se peut. D’autres clients ont entendu quelque chose."
+     ],
+     [
+      "Le garçon d’écurie courait vers le portail, un sac sur l’épaule.",
+      "La caisse était lourde. Un sac, c’est possible."
+     ],
+     [
+      "Il n’avait pas de lanterne.",
+      "Les voleurs s’éclairent rarement. Cela ne prouve rien encore."
+     ],
+     [
+      "La nuit était claire, la pleine lune éclairait son visage et je l’ai parfaitement reconnu.",
+      ""
+     ]
+    ],
+    "loes": "Une éclipse de Soleil ne se produit qu’à la nouvelle lune, car la Lune doit se trouver exactement entre le Soleil et la Terre. La nuit suivante ne peut donc pas être éclairée par la pleine lune, elle est sans lune. Sans lanterne, le client n’aurait reconnu aucun visage dans la cour. Il a inventé cette scène pour détourner les soupçons."
+   },
+   {
+    "h": "Le réveillon à Saint-Pétersbourg",
+    "ort": "Berlin, 28 décembre 1910",
+    "gesch": "Dans la nuit du 24 au 25 décembre, une bijouterie est cambriolée. Quatre jours plus tard, un représentant en montres est assis au commissariat. Il dit qu’il était très loin cette nuit-là.",
+    "wer": "Déposition du représentant",
+    "luege": 3,
+    "saetze": [
+     [
+      "Chaque hiver, je vais en Russie vendre des montres de poche.",
+      "Ses valises d’échantillons et d’anciennes factures le confirment."
+     ],
+     [
+      "Le soir dont vous parlez, j’étais à Saint-Pétersbourg.",
+      "C’est ce qu’il affirme. Cherchez plutôt ce qui se vérifie."
+     ],
+     [
+      "Il y avait de la neige, et la Neva était gelée.",
+      "Fin décembre, cela n’a rien d’exceptionnel là-bas."
+     ],
+     [
+      "On célébrait la veillée de Noël à la cathédrale de Kazan, j’étais au milieu de la foule.",
+      ""
+     ],
+     [
+      "Le lendemain, j’ai repris le train pour Berlin.",
+      "Ce serait possible. Le voyage durait un à deux jours."
+     ]
+    ],
+    "loes": "Jusqu’en 1918, la Russie suivait l’ancien calendrier julien, qui avait alors 13 jours de retard. Quand Berlin était au 24 décembre, Saint-Pétersbourg n’était qu’au 11. La cathédrale n’a célébré la veillée de Noël que lorsque Berlin en était déjà au 6 janvier. Cette nuit-là, le représentant n’était pas en voyage."
+   }
+  ],
+  "tipps_h": "Repérer le mensonge plus vite",
+  "tipps": [
+   [
+    "Vérifiez l’horloge",
+    "Combien de temps dure vraiment ce qu’on vous raconte ? Lisez les heures à voix haute. Bien des excuses tombent dès qu’on fait le calcul."
+   ],
+   [
+    "Vérifiez la nature",
+    "La météo, la Lune, les animaux et les saisons ne se laissent pas acheter. Qui embellit une scène les oublie facilement."
+   ],
+   [
+    "Méfiez-vous du plus joli détail",
+    "Les menteurs aiment peindre des tableaux. Dans les quatre enquêtes, le mensonge se cache dans la phrase qui ressemble le plus à un souvenir."
+   ]
+  ],
+  "fakten_h": "À propos des énigmes",
+  "fakten": [
+   [
+    "Durée",
+    "environ cinq minutes par enquête"
+   ],
+   [
+    "Prix",
+    "gratuit, sans inscription"
+   ],
+   [
+    "Âge",
+    "pour adultes et adolescents, sans détails sanglants"
+   ],
+   [
+    "Joueurs",
+    "en solo, ou à lire à voix haute en groupe"
+   ],
+   [
+    "Vérité",
+    "Les quatre enquêtes sont inventées, les faits des solutions sont réels"
+   ]
+  ],
+  "faq_h": "Questions sur les énigmes",
+  "faq": [
+   {
+    "q": "Faut-il des connaissances particulières ?",
+    "a": "Non. Chaque mensonge se trouve avec de la culture générale et un peu de réflexion. Si vous touchez une autre phrase, vous apprenez pourquoi elle peut être vraie."
+   },
+   {
+    "q": "Peut-on jouer à plusieurs ?",
+    "a": "Oui. Une personne lit l’histoire et la déposition, les autres se mettent d’accord sur une phrase. On ne touche l’écran qu’ensuite."
+   },
+   {
+    "q": "Existe-t-il des enquêtes plus longues ?",
+    "a": "Oui. Truth Files propose trois affaires tirées de vrais crimes historiques, de 1 h 30 à 2 h 30 chacune. Vous y interrogez vous-même les suspects. L’acte I est toujours gratuit."
+   }
+  ],
+  "schluss_h": "Prêts pour une affaire qui a vraiment eu lieu ?"
+ },
+ "it": {
+  "slug": "casi-da-risolvere",
+  "fuss": "Piccoli casi da risolvere",
+  "title": "Casi da risolvere: 4 enigmi polizieschi per adulti, gratis",
+  "description": "Quattro brevi casi da risolvere: leggi la deposizione e tocca la frase che non può essere vera. Cinque minuti per caso, gratis e con soluzione.",
+  "h1": "Quattro piccoli casi da risolvere",
+  "lead": "Quattro deposizioni, quattro bugie. In ognuna c’è una sola frase che non può essere vera. Non servono conoscenze speciali, bastano una mente sveglia e circa cinque minuti per caso.",
+  "btn": "Vai al primo caso",
+  "tipp": "Tocca la frase che non può essere vera.",
+  "ja": "Presa. Questa frase è una bugia.",
+  "auf": "Mostra la soluzione",
+  "loes": "Leggi la soluzione",
+  "ende": "Indovinate al primo colpo: {n} su {m}.",
+  "ende_btn": "Passa a un caso intero, atto I gratis",
+  "faelle": [
+   {
+    "h": "Il valzer infinito",
+    "ort": "Vienna, autunno 1908",
+    "gesch": "Durante un ricevimento sparisce una collana di perle dalla camera da letto. Il maestro di pianoforte è l’unico che si era allontanato dagli altri. La cameriera ricorda della musica in salotto, ma non per quanto tempo.",
+    "wer": "Deposizione del maestro di pianoforte",
+    "luege": 2,
+    "saetze": [
+     [
+      "Alle nove sono andato in salotto, il fumo in sala da pranzo mi dava fastidio.",
+      "Niente da dire. Tre ospiti l’hanno visto uscire alle nove."
+     ],
+     [
+      "Ho caricato il grammofono e ho messo un valzer.",
+      "È possibile. Nel 1908 molti salotti avevano un grammofono a molla."
+     ],
+     [
+      "Poi sono rimasto mezz’ora in poltrona senza alzarmi mai, e il disco ha suonato senza interruzioni.",
+      ""
+     ],
+     [
+      "Avevo abbassato la lampada, volevo stare in pace.",
+      "Un po’ strano, ma possibile. Il buio non prova nulla."
+     ],
+     [
+      "Alle nove e mezza la cameriera è entrata con il caffè.",
+      "È vero, lei lo conferma."
+     ]
+    ],
+    "loes": "Un disco di quell’epoca suonava solo dai tre ai cinque minuti circa per lato. Poi qualcuno doveva alzarsi, riportare indietro la puntina e ricaricare la molla. Chi racconta di mezz’ora di musica senza pause e senza lasciare la poltrona non era in quella stanza."
+   },
+   {
+    "h": "Il giardino a dicembre",
+    "ort": "Vicino a Firenze, poco prima del Natale 1902",
+    "gesch": "Una notte brucia lo studio di una villa, e con lo studio bruciano tutte le cambiali. Quasi tutte portavano il nome del nipote del padrone di casa. Lui dice che era fuori.",
+    "wer": "Deposizione del nipote",
+    "luege": 1,
+    "saetze": [
+     [
+      "Dopo cena sono uscito in giardino per stare da solo.",
+      "La cuoca l’ha visto uscire. Fin qui è vero."
+     ],
+     [
+      "Sono rimasto a lungo sotto i cipressi, perché lì cantava un usignolo.",
+      ""
+     ],
+     [
+      "Faceva freddo, avevo il cappotto pesante.",
+      "Le notti di dicembre sono fredde anche in Toscana. Torna tutto."
+     ],
+     [
+      "Del fuoco mi sono accorto solo quando la cuoca ha gridato.",
+      "Lo studio è dall’altra parte della casa. È possibile."
+     ],
+     [
+      "Sono corso subito dentro e ho aiutato a spegnere.",
+      "L’hanno visto tutti. Però non basta a scagionarlo."
+     ]
+    ],
+    "loes": "Gli usignoli sono uccelli migratori. Lasciano l’Europa a fine estate, passano l’inverno in Africa e tornano solo ad aprile. A dicembre nessun usignolo canta in un giardino toscano. Il nipote si è inventato una bella notte, ma ha sbagliato stagione."
+   },
+   {
+    "h": "Il volto nel cortile",
+    "ort": "Una locanda vicino a Burgos, Spagna, 30 agosto 1905",
+    "gesch": "A mezzogiorno il giorno diventa notte: è un’eclissi totale di Sole. Curiosi e astronomi sono arrivati da molti Paesi, la locanda è piena. Quella stessa notte qualcuno svuota la cassa. Un ospite accusa lo stalliere.",
+    "wer": "Deposizione dell’ospite",
+    "luege": 4,
+    "saetze": [
+     [
+      "A mezzogiorno ero nel campo con tutti gli altri e ho visto sparire il Sole.",
+      "È vero. Quel giorno il nord della Spagna era nell’ombra piena della Luna."
+     ],
+     [
+      "Verso mezzanotte mi ha svegliato un rumore nel cortile.",
+      "Può darsi. Anche altri ospiti hanno sentito qualcosa."
+     ],
+     [
+      "Lo stalliere andava verso il cancello con un sacco in spalla.",
+      "La cassa era pesante. Un sacco è possibile."
+     ],
+     [
+      "Non aveva con sé una lanterna.",
+      "Chi ruba di rado accende una luce. Non prova ancora nulla."
+     ],
+     [
+      "La notte era chiara, la luna piena gli illuminava il volto e l’ho riconosciuto benissimo.",
+      ""
+     ]
+    ],
+    "loes": "Un’eclissi di Sole avviene solo con la luna nuova, perché la Luna deve trovarsi esattamente tra il Sole e la Terra. La notte dopo non può esserci una luna piena luminosa: è una notte senza luna. Senza lanterna l’ospite non avrebbe riconosciuto nessun volto nel cortile. Ha inventato la scena per allontanare i sospetti da sé."
+   },
+   {
+    "h": "La vigilia a San Pietroburgo",
+    "ort": "Berlino, 28 dicembre 1910",
+    "gesch": "Nella notte tra il 24 e il 25 dicembre viene svaligiata una gioielleria. Quattro giorni dopo un rappresentante di orologi siede al commissariato. Dice che quella notte era molto lontano.",
+    "wer": "Deposizione del rappresentante",
+    "luege": 3,
+    "saetze": [
+     [
+      "Ogni inverno vado in Russia a vendere orologi da tasca.",
+      "Le valigie dei campioni e le vecchie fatture lo confermano."
+     ],
+     [
+      "La sera di cui parlate ero a San Pietroburgo.",
+      "Così dice lui. Cerca piuttosto qualcosa che si possa controllare."
+     ],
+     [
+      "C’era la neve, e la Neva era ghiacciata.",
+      "A fine dicembre lì è del tutto normale."
+     ],
+     [
+      "Nella cattedrale di Kazan si celebrava la vigilia di Natale, io ero in mezzo alla folla.",
+      ""
+     ],
+     [
+      "Il giorno dopo ho preso il treno per tornare a Berlino.",
+      "I tempi tornano. Il viaggio durava uno o due giorni."
+     ]
+    ],
+    "loes": "Fino al 1918 la Russia seguiva il vecchio calendario giuliano, che allora era indietro di 13 giorni. Quando a Berlino era il 24 dicembre, a San Pietroburgo era solo l’11. La cattedrale celebrò la vigilia quando a Berlino era già il 6 gennaio. Quella notte il rappresentante non era affatto in viaggio."
+   }
+  ],
+  "tipps_h": "Come scoprire prima la bugia",
+  "tipps": [
+   [
+    "Controlla l’orologio",
+    "Quanto dura davvero quello che ti raccontano? Leggi gli orari ad alta voce. Molte scuse crollano appena si fanno i conti."
+   ],
+   [
+    "Controlla la natura",
+    "Il tempo, la Luna, gli animali e le stagioni non si lasciano corrompere. Chi abbellisce una scena se ne dimentica facilmente."
+   ],
+   [
+    "Diffida del dettaglio più bello",
+    "A chi mente piace dipingere. In tutti e quattro i casi la bugia sta nella frase che somiglia di più a un ricordo."
+   ]
+  ],
+  "fakten_h": "Sugli enigmi",
+  "fakten": [
+   [
+    "Durata",
+    "circa cinque minuti per caso"
+   ],
+   [
+    "Prezzo",
+    "gratis, senza registrazione"
+   ],
+   [
+    "Età",
+    "per adulti e ragazzi, senza particolari cruenti"
+   ],
+   [
+    "Persone",
+    "in solitaria o da leggere ad alta voce in gruppo"
+   ],
+   [
+    "Verità",
+    "I quattro casi sono inventati, i fatti nelle soluzioni sono reali"
+   ]
+  ],
+  "faq_h": "Domande sui casi da risolvere",
+  "faq": [
+   {
+    "q": "Servono conoscenze particolari?",
+    "a": "No. Ogni bugia si trova con la cultura generale e un po’ di ragionamento. Se tocchi un’altra frase, scopri perché può essere vera."
+   },
+   {
+    "q": "Possiamo giocare in gruppo?",
+    "a": "Sì. Una persona legge la storia e la deposizione, le altre si accordano su una frase. Solo allora si tocca lo schermo."
+   },
+   {
+    "q": "Ci sono casi più lunghi?",
+    "a": "Sì. Truth Files ha tre casi tratti da veri crimini del passato, da 1,5 a 2,5 ore ciascuno. Lì interroghi tu i sospettati. L’atto I è sempre gratis."
+   }
+  ],
+  "schluss_h": "Vuoi un caso accaduto davvero?"
+ },
+ "es": {
+  "slug": "casos-policiales-para-resolver",
+  "fuss": "Casos cortos para resolver",
+  "title": "Casos policiales para resolver: 4 acertijos para adultos",
+  "description": "Cuatro casos policiales cortos para resolver: lee la declaración y toca la frase que no puede ser cierta. Cinco minutos por caso, gratis y con solución.",
+  "h1": "Casos policiales cortos para resolver",
+  "lead": "Cuatro declaraciones, cuatro mentiras. En cada una hay una sola frase que no puede ser cierta. No necesitas conocimientos especiales, solo una mente despierta y unos cinco minutos por caso.",
+  "btn": "Ir al primer caso",
+  "tipp": "Toca la frase que no puede ser cierta.",
+  "ja": "Bien visto. Esa frase es mentira.",
+  "auf": "Mostrar la solución",
+  "loes": "Leer la solución",
+  "ende": "Acertaste a la primera: {n} de {m}.",
+  "ende_btn": "Ahora un caso completo, Acto I gratis",
+  "faelle": [
+   {
+    "h": "El vals interminable",
+    "ort": "Viena, otoño de 1908",
+    "gesch": "Durante una velada desaparece un collar de perlas del dormitorio. El profesor de piano fue el único que se apartó de los demás. La sirvienta recuerda música en el salón, pero no cuánto tiempo sonó.",
+    "wer": "Declaración del profesor de piano",
+    "luege": 2,
+    "saetze": [
+     [
+      "A las nueve pasé al salón, porque el humo del comedor me molestaba.",
+      "Nada que objetar. Tres invitados lo vieron salir a las nueve."
+     ],
+     [
+      "Le di cuerda al gramófono y puse un vals.",
+      "Es posible. En 1908 muchos salones tenían un gramófono de cuerda."
+     ],
+     [
+      "Después estuve media hora en el sillón sin levantarme ni una vez, y el disco sonó sin pausa.",
+      ""
+     ],
+     [
+      "Había bajado la lámpara, quería estar tranquilo.",
+      "Un poco extraño, pero posible. La oscuridad no prueba nada."
+     ],
+     [
+      "A las nueve y media entró la sirvienta con el café.",
+      "Es cierto, ella lo confirma."
+     ]
+    ],
+    "loes": "Un disco de aquella época sonaba apenas de tres a cinco minutos por cara. Luego alguien tenía que levantarse, volver a colocar la aguja y dar cuerda. Quien dice haber oído media hora de música sin pausa y sin dejar el sillón no estaba en esa habitación."
+   },
+   {
+    "h": "El jardín en diciembre",
+    "ort": "Cerca de Florencia, poco antes de la Navidad de 1902",
+    "gesch": "Una noche arde el despacho de una villa, y con él arden todos los pagarés. Casi todos llevaban el nombre del sobrino del dueño. Él dice que estaba afuera.",
+    "wer": "Declaración del sobrino",
+    "luege": 1,
+    "saetze": [
+     [
+      "Después de cenar salí al jardín para estar a solas.",
+      "La cocinera lo vio salir. Hasta aquí es cierto."
+     ],
+     [
+      "Me quedé mucho rato bajo los cipreses, porque allí cantaba un ruiseñor.",
+      ""
+     ],
+     [
+      "Hacía frío, llevaba el abrigo de invierno.",
+      "Las noches de diciembre también son frías en la Toscana. Encaja."
+     ],
+     [
+      "No me di cuenta del fuego hasta que gritó la cocinera.",
+      "El despacho está al otro lado de la casa. Es posible."
+     ],
+     [
+      "Entré corriendo y ayudé a apagarlo.",
+      "Todos lo vieron. Pero eso no lo libra de sospechas."
+     ]
+    ],
+    "loes": "Los ruiseñores son aves migratorias. Dejan Europa a finales del verano, pasan el invierno en África y no vuelven hasta abril. En diciembre no canta ningún ruiseñor en un jardín toscano. El sobrino se inventó una noche hermosa, pero se equivocó de estación."
+   },
+   {
+    "h": "El rostro en el patio",
+    "ort": "Una posada cerca de Burgos, España, 30 de agosto de 1905",
+    "gesch": "Al mediodía, el día se vuelve noche: es un eclipse total de Sol. Curiosos y astrónomos han llegado de muchos países y la posada está llena. Esa misma noche alguien vacía la caja. Un huésped acusa al mozo de cuadra.",
+    "wer": "Declaración del huésped",
+    "luege": 4,
+    "saetze": [
+     [
+      "Al mediodía estaba en el campo con todos los demás y vi desaparecer el Sol.",
+      "Es cierto. Ese día el norte de España quedó en la sombra de la Luna."
+     ],
+     [
+      "Hacia la medianoche me despertó un ruido en el patio.",
+      "Puede ser. Otros huéspedes también oyeron algo."
+     ],
+     [
+      "El mozo de cuadra iba hacia el portón con un saco al hombro.",
+      "La caja pesaba mucho. Lo del saco es posible."
+     ],
+     [
+      "No llevaba farol.",
+      "Quien roba rara vez enciende una luz. Eso todavía no prueba nada."
+     ],
+     [
+      "La noche era clara, la luna llena le daba en la cara y lo reconocí perfectamente.",
+      ""
+     ]
+    ],
+    "loes": "Un eclipse de Sol solo ocurre con luna nueva, porque la Luna tiene que estar justo entre el Sol y la Tierra. La noche siguiente no puede haber una luna llena brillante: es una noche sin luna. Sin farol, el huésped no habría reconocido ningún rostro en el patio. Inventó la escena para alejar de sí las sospechas."
+   },
+   {
+    "h": "Nochebuena en San Petersburgo",
+    "ort": "Berlín, 28 de diciembre de 1910",
+    "gesch": "En la noche del 24 al 25 de diciembre roban en una joyería. Cuatro días después, un vendedor de relojes está sentado en la comisaría. Dice que aquella noche se encontraba muy lejos.",
+    "wer": "Declaración del vendedor",
+    "luege": 3,
+    "saetze": [
+     [
+      "Cada invierno viajo a Rusia para vender relojes de bolsillo.",
+      "Sus maletas de muestras y las facturas antiguas lo confirman."
+     ],
+     [
+      "La noche por la que pregunta, yo estaba en San Petersburgo.",
+      "Eso dice él. Busca mejor algo que se pueda comprobar."
+     ],
+     [
+      "Había nieve y el Nevá estaba congelado.",
+      "A finales de diciembre, allí es lo normal."
+     ],
+     [
+      "En la catedral de Kazán celebraban la Nochebuena y yo estaba en medio de la multitud.",
+      ""
+     ],
+     [
+      "Al día siguiente tomé el tren de regreso a Berlín.",
+      "Los tiempos cuadran. El viaje duraba uno o dos días."
+     ]
+    ],
+    "loes": "Hasta 1918, Rusia se guiaba por el antiguo calendario juliano, que entonces llevaba 13 días de retraso. Cuando en Berlín era 24 de diciembre, en San Petersburgo era apenas 11. La catedral celebró la Nochebuena cuando en Berlín ya era 6 de enero. Aquella noche el vendedor no estaba de viaje."
+   }
+  ],
+  "tipps_h": "Cómo encontrar antes la mentira",
+  "tipps": [
+   [
+    "Revisa el reloj",
+    "¿Cuánto dura de verdad lo que te cuentan? Lee las horas en voz alta. Muchas excusas se caen en cuanto haces la cuenta."
+   ],
+   [
+    "Revisa la naturaleza",
+    "El clima, la Luna, los animales y las estaciones no aceptan sobornos. Quien adorna una escena suele olvidarse de ellos."
+   ],
+   [
+    "Desconfía del detalle más bonito",
+    "A quien miente le gusta pintar cuadros. En los cuatro casos, la mentira está en la frase que más suena a recuerdo."
+   ]
+  ],
+  "fakten_h": "Sobre los acertijos",
+  "fakten": [
+   [
+    "Duración",
+    "unos cinco minutos por caso"
+   ],
+   [
+    "Precio",
+    "gratis, sin registro"
+   ],
+   [
+    "Edad",
+    "para adultos y adolescentes, sin detalles sangrientos"
+   ],
+   [
+    "Personas",
+    "en solitario o para leer en voz alta en grupo"
+   ],
+   [
+    "Verdad",
+    "Los cuatro casos son inventados; los datos de las soluciones son reales"
+   ]
+  ],
+  "faq_h": "Preguntas sobre los casos",
+  "faq": [
+   {
+    "q": "¿Necesito conocimientos especiales?",
+    "a": "No. Cada mentira se descubre con cultura general y un poco de reflexión. Si tocas otra frase, te explicamos por qué puede ser cierta."
+   },
+   {
+    "q": "¿Podemos resolverlos en grupo?",
+    "a": "Sí. Una persona lee la historia y la declaración, y las demás se ponen de acuerdo en una frase. Solo entonces se toca la pantalla."
+   },
+   {
+    "q": "¿Hay casos más largos?",
+    "a": "Sí. Truth Files tiene tres casos basados en crímenes históricos reales, de 1,5 a 2,5 horas cada uno. Allí interrogas tú a los sospechosos. El Acto I siempre es gratis."
+   }
+  ],
+  "schluss_h": "¿Quieres un caso que ocurrió de verdad?"
+ }
+}

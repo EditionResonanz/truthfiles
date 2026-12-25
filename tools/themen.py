@@ -21,6 +21,23 @@ STIMMEN = [
     ('keough', 'f3_{l}_keough', 'fall3/img/keough', 'Dan Keough', {'de': 'Einen Brief, einen Anruf, einen verschwundenen Jungen. Und einen Staatsanwalt, der heute Abend einen Namen in der Zeitung sehen will. Ich hab schon Fälle mit weniger gelöst. Aber selten.', 'en': 'A letter, a phone call, a missing boy. And a state’s attorney who wants to see a name in the papers tonight. I’ve solved cases with less. Not often.', 'fr': 'Une lettre, un appel, un garçon disparu. Et un procureur qui veut voir un nom dans le journal ce soir. J’ai déjà résolu des affaires avec moins que ça. Mais rarement.', 'it': 'Una lettera, una telefonata, un ragazzo scomparso. E un procuratore che stasera vuole vedere un nome sul giornale. Ho risolto casi con meno. Ma di rado.', 'es': 'Una carta, una llamada, un muchacho desaparecido. Y un fiscal que esta noche quiere ver un nombre en el periódico. He resuelto casos con menos. Pero pocos.'}),
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
+# Seiten mit eigenem Werkzeug
+WERKZEUG = ('tafel', 'raetsel', 'sofort')
+RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
+SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
+# Beispieltafel: Bild (lp/tafel/), Platz quer (1600 x 900) und hoch (900 x 1200) als [x, y, Größe], Drehung, Zettelfarbe; Texte je Sprache in 7_tafel.json
+TAFEL_BEISPIEL = [
+    {'t': 'h', 'q': [800, 66], 'h': [450, 62, .95], 'r': -1},
+    {'t': 'p', 'b': 'o1', 'q': [800, 620, 1.15], 'h': [450, 700, 1.1], 'r': 1.5},
+    {'t': 'p', 'b': 'p13', 'q': [450, 310, 1.05], 'h': [120, 310], 'r': -3},
+    {'t': 'p', 'b': 'p12', 'q': [1150, 300, 1.05], 'h': [778, 310], 'r': 2.5},
+    {'t': 'p', 'b': 'p7', 'q': [430, 700, 1.05], 'h': [170, 980], 'r': 2},
+    {'t': 'n', 'c': 0, 'q': [180, 330, 1.1], 'h': [338, 330], 'r': 2},
+    {'t': 'p', 'b': 'o2', 'q': [1370, 690, 1.1], 'h': [690, 1010], 'r': -2},
+    {'t': 'n', 'c': 1, 'q': [1430, 320, 1.1], 'h': [562, 335], 'r': 3},
+    {'t': 'n', 'c': 2, 'q': [170, 740, 1.1], 'h': [418, 1050], 'r': -2}]
+TAFEL_FAEDEN = [(1, 2), (1, 3), (1, 4), (2, 5), (3, 6), (3, 7), (4, 8)]
+
 def fr_zeichen(x):
     """Französische Zeichensetzung: geschütztes Leerzeichen vor : ; ! ? » und nach «, sowie zwischen Zahl und Einheit."""
     if isinstance(x, dict): return {k: (v if k == 'slug' else fr_zeichen(v)) for k, v in x.items()}
@@ -51,6 +68,8 @@ class Themen:
     def knopf(self, d, l):
         t = d[l]
         if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
+        if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
+        if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
     # ---------- der eigene Teil je Thema ----------
@@ -165,12 +184,69 @@ class Themen:
 <section class="band paper unterband"><div class="inner"><h2 class="rv">{e(t["unter_h"])}</h2><div class="unter">{unter}</div></div></section>
 <section class="band kiband"><div class="inner rv"><h2>{e(t["ki_h"])}</h2><p class="lead">{e(t["ki_p"])}</p></div></section>'''
 
+    # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
+    def tafel(self, t, l):
+        u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
+        daten = json.dumps({'r': R, 'ui': u, 'beispiel': [{**a, 'text': x} for a, x in zip(TAFEL_BEISPIEL, t['beispiel'])], 'faeden': [[a, b, t['faeden'][i]] for i, (a, b) in enumerate(TAFEL_FAEDEN)]}, ensure_ascii=False).replace('<', '\\u003c')
+        regeln = ''.join(f'<li class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['regeln'])
+        return f'''<section class="tafelkopf"><div class="inner"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p></div></section>
+<section class="tafelwerk" id="werkzeug" aria-label="{e(t["h1"])}">
+  <div class="inner">
+    <noscript><figure class="tohne"><img src="{R}lp/tafel/beispiel_{l}.webp" alt="{e(t["alt"])}" width="1600" height="900"><figcaption>{e(t["ohne"])}</figcaption></figure></noscript>
+    <div class="nurjs twerk">
+    <div id="tafel" role="group" aria-label="{e(t["fuss"])}"><div id="brett"></div></div>
+    <div class="tseite">
+    <div class="tpult">
+      <p id="tmeldung" role="status"></p>
+      <div id="auswahl" hidden>
+        <label><span id="ttextname">{e(u["text"])}</span><textarea id="ttext" rows="3" maxlength="400"></textarea></label>
+        <span class="nurding">{tb("klein", "kleiner")} {tb("gross", "groesser")} {tb("links", "links")} {tb("rechts", "rechts")} {tb("vorn", "vorn")}</span> <span class="nurzettel">{tb("farbe", "farbe")}</span> {tb("weg", "weg")} {tb("fertig", "fertig")}
+      </div>
+    </div>
+    <div class="tleiste">{tb("personen", "personen")}{tb("dinge", "dinge")}{tb("foto", "foto")}{tb("notiz", "notiz")}{tb("titel", "titel")}<button class="tb" type="button" data-tu="faden" aria-pressed="false">{e(u["fadenknopf"])}</button>{tb("zurueck", "zurueck")}{tb("bild", "bild", " haupt")}{tb("druck", "druck", " haupt")}</div>
+    <div id="sammlung" hidden></div>
+    <div class="tleiste">{tb("beispiel", "beispiel")}{tb("leer", "leer")}{tb("format", "format")}{tb("sichern", "sichern")}{tb("datei", "datei")}</div>
+    </div>
+    <input id="tfoto" type="file" accept="image/*" multiple hidden><input id="tdatei" type="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</section>
+<section class="band paper"><div class="inner"><h2 class="rv">{e(t["regeln_h"])}</h2><ol class="tregeln">{regeln}</ol></div></section>
+<section class="band techt"><div class="inner zwei"><div class="rv"><h2>{e(t["echt_h"])}</h2><p>{e(t["echt"][0])}</p><p>{e(t["echt"][1])}</p></div><div class="rv"><img src="{R}fall3/img/revier.webp" alt="" width="1280" height="720" loading="lazy"><h2 style="margin-top:30px">{e(t["spiel_h"])}</h2><p>{e(t["spiel"])}</p><a class="btn" href="{self.los(l)}">{e(t["spiel_btn"])}</a></div></div></section>
+<script type="application/json" id="tafel-daten">{daten}</script>'''
+    def raetsel(self, t, l):
+        def fall(f, bild, n):
+            saetze = ''.join(f'<li><button class="satz" type="button"{" data-l=" + chr(34) + "1" + chr(34) if i == f["luege"] else f" data-a={chr(34)}{e(a)}{chr(34)}"}>{e(s)}</button></li>' for i, (s, a) in enumerate(f['saetze']))
+            return f'''<section class="band raet" id="r{n}"><div class="inner">
+  <div class="rbild rv"><img src="{R}{bild}.webp" alt="" width="1280" height="960" loading="lazy"><h2>{e(f["h"])}</h2><p class="rort">{e(f["ort"])}</p><p class="rgesch">{e(f["gesch"])}</p></div>
+  <div class="protokoll rv"><h3>{e(f["wer"])}</h3><ol>{saetze}</ol>
+    <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(t["tipp"])}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
+    <details class="rloes"><summary>{e(t["loes"])}</summary><p>{e(f["loes"])}</p></details></div>
+</div></section>'''
+        tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps'])
+        return ''.join(fall(f, RAETSEL_BILD[i], i + 1) for i, f in enumerate(t['faelle'])) + f'''
+<section class="band rende" hidden data-satz="{e(t["ende"])}"><p></p><a class="btn big" href="{self.los(l)}">{e(t["ende_btn"])}</a></section>
+<section class="band paper"><div class="inner"><h2 class="rv">{e(t["tipps_h"])}</h2><div class="rtipps">{tipps}</div></div></section>'''
+    def sofort(self, t, l):
+        fr = ''.join(f'<li class="vf"><button type="button">{e(q)}</button><p>{e(a)}</p></li>' for q, a in t['fragen'])
+        w = ''.join(f'<article class="rv"><img src="{R}{SOFORT_BILD[i]}.webp" alt="" width="1280" height="720" loading="lazy"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for i, (h, p) in enumerate(t['weiter']))
+        return f'''<section class="vsofort" data-l="{l}" data-r="{R}" data-anf="{e(t["anf"])}"><img class="vgrund" src="{R}fall2/img/yard.webp" alt="">
+  <div class="inner">
+    <div class="vwort"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p></div>
+    <figure class="vfigur"><div class="vbild"><img src="{R}lp/lebend/fall2/dobbs.webp" alt="Agnes Dobbs" width="900" height="1200" fetchpriority="high"></div><figcaption>{e(t["wer"])}</figcaption></figure>
+    <div class="vsagt nurjs"><p class="vantwort" aria-live="polite">{e(t["auftakt"])}</p><button class="vnoch" type="button" hidden>{e(t["noch"])}</button></div>
+    <ul class="vfragen">{fr}</ul>
+  </div>
+  <div class="vurteil" hidden><h2>{e(t["urteil_h"])}</h2><ul></ul><div class="vdann" role="status" hidden><p>{e(t["dann"])}</p><a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a></div></div>
+</section>
+<section class="band"><div class="inner"><h2 class="rv">{e(t["weiter_h"])}</h2><p class="lead rv">{e(t["weiter_p"])}</p><div class="vweiter">{w}</div></div></section>'''
+
     # ---------- Seite ----------
     def jsonld(self, d, l):
         b = self.b; t = d[l]; url = self.url(d, l)
         g = [b['org'](), b['website'](),
              {'@type': 'WebPage', '@id': url, 'url': url, 'name': t['title'], 'description': t['description'], 'inLanguage': l, 'isPartOf': {'@id': f'{b["BASE"]}/#website'},
-              'about': {'@id': f'{b["BASE"]}/#game'}, 'primaryImageOfPage': f'{b["BASE"]}/{d["bild"]}.webp', 'dateModified': b['site']['lastmod'], 'breadcrumb': {'@id': url + '#pfad'}},
+              'about': {'@id': f'{b["BASE"]}/#game'}, 'primaryImageOfPage': f'{b["BASE"]}/{d["bild"].replace("{l}", l)}.webp', 'dateModified': b['site']['lastmod'], 'breadcrumb': {'@id': url + '#pfad'}},
              {'@type': 'BreadcrumbList', '@id': url + '#pfad', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Truth Files', 'item': b['home_url'](l)}, {'@type': 'ListItem', 'position': 2, 'name': t['h1'].replace('\u00ad', ''), 'item': url}]},
              b['game'](l),
              {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}]
@@ -179,13 +255,20 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
-        c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'], 'OGIMG': f'{b["BASE"]}/{d["bild"]}.webp', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
+        c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d["bild"].replace("{l}", l)}.webp', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
                   'FAQ_H': e(t['faq_h']), 'TFAQ': '\n      '.join(f'<details{" open" if i == 0 else ""}><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for i, q in enumerate(t['faq'])),
                   'SCHLUSS_H': e(t['schluss_h']), 'PLAY_URL': b['PLAY_URL'], 'THEMEN_H': e(b['T'][l]['themen_h']), 'THEMEN': self.links(l, '../', d['id']), 'JSONLD': self.jsonld(d, l)})
         out = b['fill'](self.tpl, l, c)
+        if d['id'] in WERKZEUG:   # eigenes Werkzeug: eigene Stile und Skripte, bei tafel und sofort beginnt die Seite damit
+            i = d['id']; js = f'<script src="{R}lp/{i}.js?v=1"></script>'
+            out = out.replace('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'<link rel="stylesheet" href="{R}lp/thema.css?v=1">\n<link rel="stylesheet" href="{R}lp/{i}.css?v=1">')
+            if i == 'sofort': js += f'\n<script type="module" src="{R}lp/lebend/lebend.js"></script>'
+            if i == 'tafel': js = '<img id="tdruck" alt=""><style id="tseite"></style>\n' + js
+            if i != 'raetsel': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>\n', '', out, count=1)
+            out = out.replace('<script src="../../lp/zaehl.js"', js + '\n<script src="../../lp/zaehl.js"')
         return out.replace('<script src="../../lp/lang.js">', b['alt_json'](l, rel) + '\n<script src="../../lp/lang.js">')
     def bauen(self):
         self.tpl = open(os.path.join(self.b['ROOT'], 'src', 'thema.html'), encoding='utf-8').read()
@@ -193,7 +276,7 @@ class Themen:
             for l in self.L:
                 o = os.path.join(self.b['ROOT'], l, d[l]['slug']); os.makedirs(o, exist_ok=True)
                 open(os.path.join(o, 'index.html'), 'w', encoding='utf-8').write(self.seite(d, l).replace('/manifest.webmanifest', '/manifest.webmanifest' if l == 'de' else f'/manifest-{l}.webmanifest'))
-    def sitemap(self): return [((lambda l, d=d: self.url(d, l)), [d['bild'] + '.webp']) for d in self.D]
+    def sitemap(self): return [((lambda l, d=d: self.url(d, l)), [d['bild'].replace('{l}', 'en') + '.webp']) for d in self.D]
     def llms(self):
         """/llms.txt: die nachprüfbaren Eckdaten für Assistenten, die solche Dateien lesen. Für Google ohne Belang."""
         b = self.b; o = ['# Truth Files', '', '> ' + b['T']['en']['description'], '',

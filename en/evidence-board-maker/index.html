@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evidence Board Maker: Free Murder Board Online, No Sign-up</title>
+<meta name="description" content="Build a murder board with photos, notes and red string right in your browser. Use painted characters or your own pictures, then save or print it. Free.">
+<meta name="theme-color" content="#0b0908">
+<link rel="canonical" href="https://truthfiles.app/en/evidence-board-maker/">
+<link rel="alternate" hreflang="de" href="https://truthfiles.app/de/ermittlungstafel-online/">
+<link rel="alternate" hreflang="en" href="https://truthfiles.app/en/evidence-board-maker/">
+<link rel="alternate" hreflang="fr" href="https://truthfiles.app/fr/tableau-enquete-policiere/">
+<link rel="alternate" hreflang="it" href="https://truthfiles.app/it/bacheca-investigativa/">
+<link rel="alternate" hreflang="es" href="https://truthfiles.app/es/tablero-de-detectives/">
+<link rel="alternate" hreflang="x-default" href="https://truthfiles.app/en/evidence-board-maker/">
+<meta property="og:title" content="Evidence board maker">
+<meta property="og:description" content="Build a murder board with photos, notes and red string right in your browser. Use painted characters or your own pictures, then save or print it. Free.">
+<meta property="og:image" content="https://truthfiles.app/lp/tafel/beispiel_en.webp">
+<meta property="og:url" content="https://truthfiles.app/en/evidence-board-maker/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truth Files">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/manifest-en.webmanifest">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../lp/fonts.css">
+<link rel="stylesheet" href="../../lp/site.css?v=27">
+<link rel="stylesheet" href="../../lp/home.css?v=25">
+<link rel="stylesheet" href="../../lp/thema.css?v=1">
+<link rel="stylesheet" href="../../lp/tafel.css?v=1">
+<noscript><style>.rv{opacity:1;transform:none}.nurjs{display:none!important}.spuren li{filter:none}.atext .grp{position:static!important;grid-area:auto!important;opacity:1!important;visibility:visible!important;margin-bottom:22px}</style></noscript>
+</head>
+<body class="thema t-tafel">
+<header class="top">
+  <a class="brand" href="../" title="All cases"><span>Truth</span> <b>Files</b></a>
+  <nav class="langs" aria-label="Language"><button type="button" class="lwahl" aria-expanded="false" aria-label="Language: English" onclick="var n=this.parentNode;function k(e){if(e.type==='keydown'?e.key==='Escape':!n.contains(e.target))s(false)}function s(a){n.classList.toggle('auf',a);document.documentElement.classList.toggle('spr-auf',a);b.setAttribute('aria-expanded',a);document[a?'addEventListener':'removeEventListener']('click',k);document[a?'addEventListener':'removeEventListener']('keydown',k)}var b=this;if(this.tfs)this.tfs(!n.classList.contains('auf'));else{this.tfs=s;s(true)}">EN</button><span class="ll"><a href="../../de/ermittlungstafel-online/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/evidence-board-maker/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a><a href="../../fr/tableau-enquete-policiere/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="../../it/bacheca-investigativa/" hreflang="it" lang="it" data-lang="it" title="Italiano">IT</a><a href="../../es/tablero-de-detectives/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></span></nav>
+</header>
+<main>
+<section class="tafelkopf"><div class="inner"><h1>Evidence board maker</h1><p class="lead">Photos, notes and red string: build a murder board like the ones in crime dramas. It’s free, there’s no account, and your photos stay on your device.</p></div></section>
+<section class="tafelwerk" id="werkzeug" aria-label="Evidence board maker">
+  <div class="inner">
+    <noscript><figure class="tohne"><img src="../../lp/tafel/beispiel_en.webp" alt="Example evidence board with three suspects, notes and red string" width="1600" height="900"><figcaption>This is the example board. Building your own needs JavaScript.</figcaption></figure></noscript>
+    <div class="nurjs twerk">
+    <div id="tafel" role="group" aria-label="Evidence board maker"><div id="brett"></div></div>
+    <div class="tseite">
+    <div class="tpult">
+      <p id="tmeldung" role="status"></p>
+      <div id="auswahl" hidden>
+        <label><span id="ttextname">Text</span><textarea id="ttext" rows="3" maxlength="400"></textarea></label>
+        <span class="nurding"><button class="tb" type="button" data-tu="klein">Smaller</button> <button class="tb" type="button" data-tu="gross">Larger</button> <button class="tb" type="button" data-tu="links">Turn left</button> <button class="tb" type="button" data-tu="rechts">Turn right</button> <button class="tb" type="button" data-tu="vorn">Bring forward</button></span> <span class="nurzettel"><button class="tb" type="button" data-tu="farbe">Colour</button></span> <button class="tb" type="button" data-tu="weg">Remove</button> <button class="tb" type="button" data-tu="fertig">Done</button>
+      </div>
+    </div>
+    <div class="tleiste"><button class="tb" type="button" data-tu="personen">People</button><button class="tb" type="button" data-tu="dinge">Clues and places</button><button class="tb" type="button" data-tu="foto">Your own photo</button><button class="tb" type="button" data-tu="notiz">Note</button><button class="tb" type="button" data-tu="titel">Headline</button><button class="tb" type="button" data-tu="faden" aria-pressed="false">Run a string</button><button class="tb" type="button" data-tu="zurueck">Undo</button><button class="tb haupt" type="button" data-tu="bild">Save as picture</button><button class="tb haupt" type="button" data-tu="druck">Print</button></div>
+    <div id="sammlung" hidden></div>
+    <div class="tleiste"><button class="tb" type="button" data-tu="beispiel">Show example</button><button class="tb" type="button" data-tu="leer">Clear board</button><button class="tb" type="button" data-tu="format">Portrait or landscape</button><button class="tb" type="button" data-tu="sichern">Save as file</button><button class="tb" type="button" data-tu="datei">Open file</button></div>
+    </div>
+    <input id="tfoto" type="file" accept="image/*" multiple hidden><input id="tdatei" type="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</section>
+<section class="band paper"><div class="inner"><h2 class="rv">How a detective board actually helps you think</h2><ol class="tregeln"><li class="rv"><h3>Pin up what is certain</h3><p>The centre belongs to what nobody disputes: the scene, the time, the victim. Guesses go on notes in another colour. Later you can tell at a glance what you can rely on.</p></li><li class="rv"><h3>Write a reason on every string</h3><p>A string without a reason is decoration. One word is enough: money, keys, alibi. If you can’t think of one, take the string down.</p></li><li class="rv"><h3>Put the times side by side</h3><p>Most false alibis fail by a few minutes. On our example board, somebody is sitting on a train that hasn’t left yet. Did you spot it?</p></li><li class="rv"><h3>Leave the gaps visible</h3><p>Who was alone between nine and half past? Pin the open question up as a note of its own. An empty spot often says more than a tenth photo.</p></li></ol></div></section>
+<section class="band techt"><div class="inner zwei"><div class="rv"><h2>Do real detectives use evidence boards?</h2><p>Yes, but they look different. Investigators draw link charts, where lines connect people, places and phone calls. They are known as Anacapa charts. Red string between drawing pins belongs mostly to films and television.</p><p>For a mystery night, a novel, a role-playing game or a school project, the film version is still the better one. Call it a crime board, an investigation board or a conspiracy board: everyone sees the same picture and starts arguing at once.</p></div><div class="rv"><img src="../../fall3/img/revier.webp" alt="" width="1280" height="720" loading="lazy"><h2 style="margin-top:30px">A board with a real case on it</h2><p>In Truth Files you pin up evidence and statements from true historical crimes. You question the suspects yourself, and the liars give themselves away along strings just like these. Act I of every case is free.</p><a class="btn" href="../../spiel.html?lang=en">Play case 1 free</a></div></div></section>
+<script type="application/json" id="tafel-daten">{"r": "../../", "ui": {"personen": "People", "dinge": "Clues and places", "foto": "Your own photo", "notiz": "Note", "titel": "Headline", "fadenknopf": "Run a string", "zurueck": "Undo", "bild": "Save as picture", "druck": "Print", "beispiel": "Show example", "leer": "Clear board", "format": "Portrait or landscape", "sichern": "Save as file", "datei": "Open file", "kleiner": "Smaller", "groesser": "Larger", "links": "Turn left", "rechts": "Turn right", "vorn": "Bring forward", "farbe": "Colour", "weg": "Remove", "fertig": "Done", "text": "Text", "fadentext": "Text on the string", "faden": "String", "titelleer": "Headline", "zettelleer": "Empty note", "bildname": "Picture", "nimm": "Choose picture", "h_start": "The board is empty. Add a person or write your first note.", "h_leer": "Tap anything to write on it. Drag from one pin to another to run a string.", "h_faden1": "Run a string: tap the first item.", "h_faden2": "Now the second one.", "voll": "Your browser’s storage is full. Save the board as a file.", "fotofehler": "This photo can’t be read. Try a JPG or PNG.", "dateifehler": "This file isn’t a board.", "geoeffnet": "Board opened.", "geleert": "Board cleared. “Undo” brings it back.", "wieder": "Your board from last time is still up.", "moment": "One moment …", "gespeichert": "Your picture is ready.", "gesichert": "The board has been saved as a file.", "dateiname": "evidence-board"}, "beispiel": [{"t": "h", "q": [800, 66], "h": [450, 62, 0.95], "r": -1, "text": "Who took the painting?"}, {"t": "p", "b": "o1", "q": [800, 620, 1.15], "h": [450, 700, 1.1], "r": 1.5, "text": "Room 4"}, {"t": "p", "b": "p13", "q": [450, 310, 1.05], "h": [120, 310], "r": -3, "text": "The night guard"}, {"t": "p", "b": "p12", "q": [1150, 300, 1.05], "h": [778, 310], "r": 2.5, "text": "The restorer"}, {"t": "p", "b": "p7", "q": [430, 700, 1.05], "h": [170, 980], "r": 2, "text": "The collector"}, {"t": "n", "c": 0, "q": [180, 330, 1.1], "h": [338, 330], "r": 2, "text": "9:00 pm round, all in order.\n9:30 pm frame empty."}, {"t": "p", "b": "o2", "q": [1370, 690, 1.1], "h": [690, 1010], "r": -2, "text": "Evening train"}, {"t": "n", "c": 1, "q": [1430, 320, 1.1], "h": [562, 335], "r": 3, "text": "Says she was on the train from 9 pm.\nIt left at 9:40!"}, {"t": "n", "c": 2, "q": [170, 740, 1.1], "h": [418, 1050], "r": -2, "text": "Offered money for it twice. Was at the opera, box 4."}], "faeden": [[1, 2, ""], [1, 3, "keys"], [1, 4, "motive"], [2, 5, ""], [3, 6, "alibi"], [3, 7, ""], [4, 8, ""]]}</script>
+<section class="band faq" id="fragen">
+  <div class="inner zwei">
+    <div>
+      <h2 class="rv">At a glance</h2>
+      <dl class="tfakten rv"><div><dt>Price</dt><dd>free, no hidden costs</dd></div><div><dt>Sign-up</dt><dd>none</dd></div><div><dt>Pictures</dt><dd>14 painted characters, 14 clues and places, plus your own photos</dd></div><div><dt>Saving</dt><dd>automatic in your browser, as a picture (PNG) or as a file to keep working on</dd></div><div><dt>Printing</dt><dd>one page, landscape or portrait; larger from the picture file</dd></div><div><dt>Devices</dt><dd>phone, tablet and computer</dd></div></dl>
+    </div>
+    <div>
+      <h2 class="rv">Questions about the evidence board</h2>
+      <div class="qa">
+      <details open><summary><h3>Are my photos uploaded?</h3></summary><p>No. The board runs entirely in your browser. Photos, text and strings stay on your device until you clear the board or delete your browser data.</p></details>
+      <details><summary><h3>Can I share my board?</h3></summary><p>Yes. Save it as a picture and send that, or save it as a file. Anyone who opens the file on this page can carry on building.</p></details>
+      <details><summary><h3>May I use it for a mystery night or in class?</h3></summary><p>Yes, you’re welcome to use it privately, in lessons and for your writing. A small truthfiles.app sits in the bottom right corner. The painted characters were made with the help of AI and don’t show real people.</p></details>
+      <details><summary><h3>How do I make a big board for the wall?</h3></summary><p>Save the picture and have a print shop turn it into a poster. In landscape it measures 3200 by 1800 pixels, which is plenty for A3 or tabloid size.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band tschluss">
+  <div class="inner">
+    <h2 class="rv">The board is up. Now it needs a case.</h2>
+    <p class="tknopf rv"><a class="btn big" href="../../spiel.html?lang=en">Work a real case</a> <a class="btn ghost gplay" href="https://play.google.com/store/apps/details?id=app.truthfiles" rel="noopener">Android app on Google Play</a></p>
+    <nav class="tmehr rv" aria-label="Ways to play"><p>Ways to play</p><a href="../murder-mystery-game-for-two/">Mystery game for two</a><a href="../online-murder-mystery-party/">Online murder mystery party</a><a href="../printable-murder-mystery-game/">Printable murder mystery</a><a href="../true-crime-cases-to-solve/">True crime cases to solve</a><a href="../interactive-murder-mystery-audio/">Interactive audio mystery</a><a href="../5-minute-mysteries/">5-minute mysteries</a><a href="../murder-mystery-game-online-free/">Mystery game, play now</a></nav>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="brand small"><span>Truth</span> <b>Files</b></div>
+  <p>True cases. Your investigation.</p>
+  <p class="dim">All voices are AI voices. The painted pictures were created with the help of AI and do not show the real people.</p>
+  <p><a class="back" href="../">All cases</a></p>
+  <nav class="themen" aria-label="Ways to play"><a href="../murder-mystery-game-for-two/">Mystery game for two</a><a href="../online-murder-mystery-party/">Online murder mystery party</a><a href="../printable-murder-mystery-game/">Printable murder mystery</a><a href="../true-crime-cases-to-solve/">True crime cases to solve</a><a href="../interactive-murder-mystery-audio/">Interactive audio mystery</a><a href="../evidence-board-maker/">Evidence board maker</a><a href="../5-minute-mysteries/">5-minute mysteries</a><a href="../murder-mystery-game-online-free/">Mystery game, play now</a></nav>
+  <p class="fusslinks"><a class="gplay" href="https://play.google.com/store/apps/details?id=app.truthfiles" rel="noopener">Android app on Google Play</a> <a href="https://www.facebook.com/truthfiles.truecrime" rel="noopener">Truth Files on Facebook</a></p>
+  <nav><a href="https://truthfiles.app/en/legal-notice/">Legal notice</a> · <a href="https://truthfiles.app/en/privacy/">Privacy</a> · <a href="https://truthfiles.app/en/withdrawal/">Withdraw from contract here</a></nav>
+  <nav class="langs foot" aria-label="Language"><a href="../../de/ermittlungstafel-online/" hreflang="de" lang="de" data-lang="de" title="Deutsch">DE</a><a href="../../en/evidence-board-maker/" hreflang="en" lang="en" data-lang="en" aria-current="true" title="English">EN</a><a href="../../fr/tableau-enquete-policiere/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="../../it/bacheca-investigativa/" hreflang="it" lang="it" data-lang="it" title="Italiano">IT</a><a href="../../es/tablero-de-detectives/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></nav>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://truthfiles.app/#org", "name": "Truth Files", "url": "https://truthfiles.app/", "logo": {"@type": "ImageObject", "url": "https://truthfiles.app/icons/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://play.google.com/store/apps/details?id=app.truthfiles", "https://www.facebook.com/truthfiles.krimispiele", "https://www.facebook.com/truthfiles.truecrime"]}, {"@type": "WebSite", "@id": "https://truthfiles.app/#website", "url": "https://truthfiles.app/", "name": "Truth Files", "inLanguage": ["de", "en", "fr", "it", "es"], "publisher": {"@id": "https://truthfiles.app/#org"}}, {"@type": "WebPage", "@id": "https://truthfiles.app/en/evidence-board-maker/", "url": "https://truthfiles.app/en/evidence-board-maker/", "name": "Evidence Board Maker: Free Murder Board Online, No Sign-up", "description": "Build a murder board with photos, notes and red string right in your browser. Use painted characters or your own pictures, then save or print it. Free.", "inLanguage": "en", "isPartOf": {"@id": "https://truthfiles.app/#website"}, "about": {"@id": "https://truthfiles.app/#game"}, "primaryImageOfPage": "https://truthfiles.app/lp/tafel/beispiel_en.webp", "dateModified": "2026-12-22", "breadcrumb": {"@id": "https://truthfiles.app/en/evidence-board-maker/#pfad"}}, {"@type": "BreadcrumbList", "@id": "https://truthfiles.app/en/evidence-board-maker/#pfad", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Truth Files", "item": "https://truthfiles.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Evidence board maker", "item": "https://truthfiles.app/en/evidence-board-maker/"}]}, {"@type": ["VideoGame", "WebApplication"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "Android, iOS, Windows, macOS", "inLanguage": ["de", "en", "fr", "it", "es"], "typicalAgeRange": "16-", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 16}, "installUrl": "https://play.google.com/store/apps/details?id=app.truthfiles", "@id": "https://truthfiles.app/#game", "name": "Truth Files", "alternateName": "Truth Files – Murder mystery game", "url": "https://truthfiles.app/en/", "description": "Solve real historical crimes in a murder mystery game: solo, for two or as a group, fully voiced, on phone, tablet and laptop. Act I of every case is free.", "image": "https://truthfiles.app/lp/og.jpg", "genre": ["Murder mystery game", "Detective game", "Puzzle game", "True crime"], "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 12}, "publisher": {"@id": "https://truthfiles.app/#org"}, "hasPart": [{"@type": "VideoGame", "@id": "https://truthfiles.app/en/the-bridegroom-of-silberberg/#case", "name": "The Bridegroom of Silberberg", "url": "https://truthfiles.app/en/the-bridegroom-of-silberberg/"}, {"@type": "VideoGame", "@id": "https://truthfiles.app/en/the-singer-of-islington/#case", "name": "The Singer of Islington", "url": "https://truthfiles.app/en/the-singer-of-islington/"}, {"@type": "VideoGame", "@id": "https://truthfiles.app/en/the-kenwood-ransom/#case", "name": "The Kenwood Ransom", "url": "https://truthfiles.app/en/the-kenwood-ransom/"}], "offers": [{"@type": "Offer", "name": "Act I free", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/the-bridegroom-of-silberberg/"}, {"@type": "Offer", "name": "The Bridegroom of Silberberg", "price": "2.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/the-bridegroom-of-silberberg/"}, {"@type": "Offer", "name": "The Singer of Islington", "price": "4.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/the-singer-of-islington/"}, {"@type": "Offer", "name": "The Kenwood Ransom", "price": "4.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/the-kenwood-ransom/"}, {"@type": "Offer", "name": "All three cases", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://truthfiles.app/en/#faelle"}]}, {"@type": "FAQPage", "@id": "https://truthfiles.app/en/evidence-board-maker/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The board runs entirely in your browser. Photos, text and strings stay on your device until you clear the board or delete your browser data."}}, {"@type": "Question", "name": "Can I share my board?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Save it as a picture and send that, or save it as a file. Anyone who opens the file on this page can carry on building."}}, {"@type": "Question", "name": "May I use it for a mystery night or in class?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you’re welcome to use it privately, in lessons and for your writing. A small truthfiles.app sits in the bottom right corner. The painted characters were made with the help of AI and don’t show real people."}}, {"@type": "Question", "name": "How do I make a big board for the wall?", "acceptedAnswer": {"@type": "Answer", "text": "Save the picture and have a print shop turn it into a poster. In landscape it measures 3200 by 1800 pixels, which is plenty for A3 or tabloid size."}}]}]}</script>
+<script type="application/json" id="alt">{"de": {"url": "../../de/ermittlungstafel-online/", "hint": "Diese Seite gibt es auch auf Deutsch.", "go": "Auf Deutsch lesen", "stay": "Schließen"}, "fr": {"url": "../../fr/tableau-enquete-policiere/", "hint": "Cette page existe aussi en français.", "go": "Lire en français", "stay": "Fermer"}, "it": {"url": "../../it/bacheca-investigativa/", "hint": "Questa pagina è disponibile anche in italiano.", "go": "Leggi in italiano", "stay": "Chiudi"}, "es": {"url": "../../es/tablero-de-detectives/", "hint": "Esta página también está en español.", "go": "Leer en español", "stay": "Cerrar"}}</script>
+<script src="../../lp/lang.js"></script>
+<script src="../../lp/pwa.js?v=7" defer></script>
+<script src="../../lp/home.js?v=5"></script>
+<script src="../../lp/thema.js?v=1"></script>
+<img id="tdruck" alt=""><style id="tseite"></style>
+<script src="../../lp/tafel.js?v=1"></script>
+<script src="../../lp/zaehl.js" defer></script>
+</body>
+</html>

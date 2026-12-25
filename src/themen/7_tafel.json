@@ -1,0 +1,755 @@
+{
+ "id": "tafel",
+ "bild": "lp/tafel/beispiel_{l}",
+ "bild_x": "50%",
+ "de": {
+  "slug": "ermittlungstafel-online",
+  "fuss": "Ermittlungstafel selbst bauen",
+  "title": "Ermittlungstafel online erstellen, gratis und ohne Anmeldung",
+  "description": "Ermittlungstafel mit Fotos, Zetteln und rotem Faden direkt im Browser bauen. Gemalte Figuren oder eigene Bilder, als Bild speichern oder drucken. Gratis.",
+  "h1": "Ermittlungstafel selbst bauen",
+  "lead": "Fotos, Zettel, roter Faden: Bau dir ein Murder Board wie im Krimi. Es kostet nichts, du brauchst kein Konto, und deine Fotos bleiben auf deinem Gerät.",
+  "btn": "Einen echten Fall ermitteln",
+  "alt": "Beispiel einer Ermittlungstafel mit drei Verdächtigen, Zetteln und rotem Faden",
+  "ohne": "So sieht die Beispieltafel aus. Zum Selberbauen braucht die Seite JavaScript.",
+  "beispiel": [
+   "Wer nahm das Gemälde?",
+   "Saal 4",
+   "Der Nachtwächter",
+   "Die Restauratorin",
+   "Der Sammler",
+   "21:00 Rundgang, alles in Ordnung.\n21:30 Rahmen leer.",
+   "Abendzug",
+   "Sie sagt, sie saß ab 21 Uhr im Zug.\nAbfahrt war erst 21:40!",
+   "Bot zweimal Geld für das Bild. Saß in der Oper, Loge 4."
+  ],
+  "faeden": [
+   "",
+   "Schlüssel",
+   "Motiv",
+   "",
+   "Alibi",
+   "",
+   ""
+  ],
+  "regeln_h": "So hilft die Tafel wirklich beim Denken",
+  "regeln": [
+   [
+    "Häng auf, was feststeht",
+    "In die Mitte gehört, was niemand bestreitet: der Tatort, die Uhrzeit, das Opfer. Vermutungen kommen auf Zettel in einer anderen Farbe. So siehst du später, worauf du dich verlassen kannst."
+   ],
+   [
+    "Schreib an jeden Faden, warum",
+    "Ein Faden ohne Grund ist nur Dekoration. Ein Wort genügt: Geld, Schlüssel, Alibi. Fällt dir keins ein, nimm den Faden wieder ab."
+   ],
+   [
+    "Leg die Uhrzeiten nebeneinander",
+    "Die meisten falschen Alibis scheitern an ein paar Minuten. Auf unserer Beispieltafel sitzt jemand in einem Zug, der noch gar nicht abgefahren ist. Hast du es gesehen?"
+   ],
+   [
+    "Lass Lücken sichtbar",
+    "Wer war zwischen neun und halb zehn allein? Häng die offene Frage als eigenen Zettel auf. Ein leerer Platz sagt oft mehr als das zehnte Foto."
+   ]
+  ],
+  "echt_h": "Gibt es solche Tafeln wirklich?",
+  "echt": [
+   "Ja, nur sehen sie anders aus. Ermittler zeichnen Beziehungsdiagramme, in denen Linien Personen, Orte und Telefonate verbinden. Bekannt sind sie als Anacapa-Diagramme. Der rote Faden zwischen Reißzwecken gehört vor allem in Filme und Serien.",
+   "Für einen Krimiabend, einen Romanplot, ein Rollenspiel oder ein Schulprojekt ist die Filmfassung trotzdem besser. Alle sehen dasselbe Bild und fangen sofort an, sich zu widersprechen."
+  ],
+  "spiel_h": "Eine Tafel mit einem echten Fall",
+  "spiel": "In Truth Files hängst du Beweise und Aussagen aus wahren historischen Kriminalfällen an die Pinnwand. Du verhörst die Verdächtigen selbst, und wer lügt, verrät sich an genau solchen Fäden. Akt I jedes Falls ist gratis.",
+  "spiel_btn": "Fall 1 gratis spielen",
+  "fakten_h": "Kurz und knapp",
+  "fakten": [
+   [
+    "Preis",
+    "gratis, ohne versteckte Kosten"
+   ],
+   [
+    "Anmeldung",
+    "keine"
+   ],
+   [
+    "Bilder",
+    "14 gemalte Figuren, 14 Fundstücke und Orte, dazu eigene Fotos"
+   ],
+   [
+    "Speichern",
+    "von selbst im Browser, als Bild (PNG) oder als Datei zum Weiterbauen"
+   ],
+   [
+    "Drucken",
+    "A4 quer oder hoch, größer über die Bilddatei"
+   ],
+   [
+    "Geräte",
+    "Handy, Tablet und Computer"
+   ]
+  ],
+  "faq_h": "Fragen zur Ermittlungstafel",
+  "faq": [
+   {
+    "q": "Werden meine Fotos hochgeladen?",
+    "a": "Nein. Die Tafel läuft ganz in deinem Browser. Fotos, Texte und Fäden bleiben auf deinem Gerät, bis du die Tafel leerst oder die Browserdaten löschst."
+   },
+   {
+    "q": "Kann ich die Tafel mit anderen teilen?",
+    "a": "Ja. Speichere sie als Bild und verschick es, oder sichere sie als Datei. Wer die Datei auf dieser Seite öffnet, kann daran weiterbauen."
+   },
+   {
+    "q": "Darf ich das Bild für meinen Krimiabend oder die Schule benutzen?",
+    "a": "Ja, für private Zwecke, im Unterricht und beim Schreiben gern. Unten rechts steht klein truthfiles.app. Die gemalten Figuren sind mit Hilfe einer KI entstanden und zeigen keine echten Menschen."
+   },
+   {
+    "q": "Wie mache ich eine große Tafel für die Wand?",
+    "a": "Speichere das Bild und lass es im Copyshop als Poster drucken. Im Querformat hat es 3200 mal 1800 Bildpunkte, das reicht gut für A3."
+   }
+  ],
+  "schluss_h": "Die Tafel hängt. Jetzt fehlt ein Fall.",
+  "ui": {
+   "personen": "Personen",
+   "dinge": "Fundstücke und Orte",
+   "foto": "Eigenes Foto",
+   "notiz": "Zettel",
+   "titel": "Überschrift",
+   "fadenknopf": "Faden spannen",
+   "zurueck": "Rückgängig",
+   "bild": "Als Bild speichern",
+   "druck": "Drucken",
+   "beispiel": "Beispiel zeigen",
+   "leer": "Tafel leeren",
+   "format": "Hoch oder quer",
+   "sichern": "Als Datei sichern",
+   "datei": "Datei öffnen",
+   "kleiner": "Kleiner",
+   "groesser": "Größer",
+   "links": "Nach links drehen",
+   "rechts": "Nach rechts drehen",
+   "vorn": "Nach vorn",
+   "farbe": "Farbe",
+   "weg": "Entfernen",
+   "fertig": "Fertig",
+   "text": "Text",
+   "fadentext": "Text am Faden",
+   "faden": "Faden",
+   "titelleer": "Überschrift",
+   "zettelleer": "Leerer Zettel",
+   "bildname": "Bild",
+   "nimm": "Bild wählen",
+   "h_start": "Die Tafel ist leer. Hol dir eine Person oder schreib den ersten Zettel.",
+   "h_leer": "Tippe etwas an, um es zu beschriften. Zieh von einer Nadel zur nächsten, um einen Faden zu spannen.",
+   "h_faden1": "Faden spannen: Tippe das erste Stück an.",
+   "h_faden2": "Jetzt das zweite.",
+   "voll": "Der Speicher des Browsers ist voll. Sichere die Tafel als Datei.",
+   "fotofehler": "Dieses Foto lässt sich nicht lesen. Versuch es mit JPG oder PNG.",
+   "dateifehler": "Diese Datei gehört nicht zu einer Tafel.",
+   "geoeffnet": "Tafel geöffnet.",
+   "geleert": "Tafel geleert. „Rückgängig“ holt sie zurück.",
+   "wieder": "Deine Tafel vom letzten Mal hängt noch.",
+   "moment": "Einen Moment …",
+   "gespeichert": "Das Bild ist fertig.",
+   "gesichert": "Die Tafel ist als Datei gesichert.",
+   "dateiname": "ermittlungstafel"
+  }
+ },
+ "en": {
+  "slug": "evidence-board-maker",
+  "fuss": "Evidence board maker",
+  "title": "Evidence Board Maker: Free Murder Board Online, No Sign-up",
+  "description": "Build a murder board with photos, notes and red string right in your browser. Use painted characters or your own pictures, then save or print it. Free.",
+  "h1": "Evidence board maker",
+  "lead": "Photos, notes and red string: build a murder board like the ones in crime dramas. It’s free, there’s no account, and your photos stay on your device.",
+  "btn": "Work a real case",
+  "alt": "Example evidence board with three suspects, notes and red string",
+  "ohne": "This is the example board. Building your own needs JavaScript.",
+  "beispiel": [
+   "Who took the painting?",
+   "Room 4",
+   "The night guard",
+   "The restorer",
+   "The collector",
+   "9:00 pm round, all in order.\n9:30 pm frame empty.",
+   "Evening train",
+   "Says she was on the train from 9 pm.\nIt left at 9:40!",
+   "Offered money for it twice. Was at the opera, box 4."
+  ],
+  "faeden": [
+   "",
+   "keys",
+   "motive",
+   "",
+   "alibi",
+   "",
+   ""
+  ],
+  "regeln_h": "How a detective board actually helps you think",
+  "regeln": [
+   [
+    "Pin up what is certain",
+    "The centre belongs to what nobody disputes: the scene, the time, the victim. Guesses go on notes in another colour. Later you can tell at a glance what you can rely on."
+   ],
+   [
+    "Write a reason on every string",
+    "A string without a reason is decoration. One word is enough: money, keys, alibi. If you can’t think of one, take the string down."
+   ],
+   [
+    "Put the times side by side",
+    "Most false alibis fail by a few minutes. On our example board, somebody is sitting on a train that hasn’t left yet. Did you spot it?"
+   ],
+   [
+    "Leave the gaps visible",
+    "Who was alone between nine and half past? Pin the open question up as a note of its own. An empty spot often says more than a tenth photo."
+   ]
+  ],
+  "echt_h": "Do real detectives use evidence boards?",
+  "echt": [
+   "Yes, but they look different. Investigators draw link charts, where lines connect people, places and phone calls. They are known as Anacapa charts. Red string between drawing pins belongs mostly to films and television.",
+   "For a mystery night, a novel, a role-playing game or a school project, the film version is still the better one. Call it a crime board, an investigation board or a conspiracy board: everyone sees the same picture and starts arguing at once."
+  ],
+  "spiel_h": "A board with a real case on it",
+  "spiel": "In Truth Files you pin up evidence and statements from true historical crimes. You question the suspects yourself, and the liars give themselves away along strings just like these. Act I of every case is free.",
+  "spiel_btn": "Play case 1 free",
+  "fakten_h": "At a glance",
+  "fakten": [
+   [
+    "Price",
+    "free, no hidden costs"
+   ],
+   [
+    "Sign-up",
+    "none"
+   ],
+   [
+    "Pictures",
+    "14 painted characters, 14 clues and places, plus your own photos"
+   ],
+   [
+    "Saving",
+    "automatic in your browser, as a picture (PNG) or as a file to keep working on"
+   ],
+   [
+    "Printing",
+    "one page, landscape or portrait; larger from the picture file"
+   ],
+   [
+    "Devices",
+    "phone, tablet and computer"
+   ]
+  ],
+  "faq_h": "Questions about the evidence board",
+  "faq": [
+   {
+    "q": "Are my photos uploaded?",
+    "a": "No. The board runs entirely in your browser. Photos, text and strings stay on your device until you clear the board or delete your browser data."
+   },
+   {
+    "q": "Can I share my board?",
+    "a": "Yes. Save it as a picture and send that, or save it as a file. Anyone who opens the file on this page can carry on building."
+   },
+   {
+    "q": "May I use it for a mystery night or in class?",
+    "a": "Yes, you’re welcome to use it privately, in lessons and for your writing. A small truthfiles.app sits in the bottom right corner. The painted characters were made with the help of AI and don’t show real people."
+   },
+   {
+    "q": "How do I make a big board for the wall?",
+    "a": "Save the picture and have a print shop turn it into a poster. In landscape it measures 3200 by 1800 pixels, which is plenty for A3 or tabloid size."
+   }
+  ],
+  "schluss_h": "The board is up. Now it needs a case.",
+  "ui": {
+   "personen": "People",
+   "dinge": "Clues and places",
+   "foto": "Your own photo",
+   "notiz": "Note",
+   "titel": "Headline",
+   "fadenknopf": "Run a string",
+   "zurueck": "Undo",
+   "bild": "Save as picture",
+   "druck": "Print",
+   "beispiel": "Show example",
+   "leer": "Clear board",
+   "format": "Portrait or landscape",
+   "sichern": "Save as file",
+   "datei": "Open file",
+   "kleiner": "Smaller",
+   "groesser": "Larger",
+   "links": "Turn left",
+   "rechts": "Turn right",
+   "vorn": "Bring forward",
+   "farbe": "Colour",
+   "weg": "Remove",
+   "fertig": "Done",
+   "text": "Text",
+   "fadentext": "Text on the string",
+   "faden": "String",
+   "titelleer": "Headline",
+   "zettelleer": "Empty note",
+   "bildname": "Picture",
+   "nimm": "Choose picture",
+   "h_start": "The board is empty. Add a person or write your first note.",
+   "h_leer": "Tap anything to write on it. Drag from one pin to another to run a string.",
+   "h_faden1": "Run a string: tap the first item.",
+   "h_faden2": "Now the second one.",
+   "voll": "Your browser’s storage is full. Save the board as a file.",
+   "fotofehler": "This photo can’t be read. Try a JPG or PNG.",
+   "dateifehler": "This file isn’t a board.",
+   "geoeffnet": "Board opened.",
+   "geleert": "Board cleared. “Undo” brings it back.",
+   "wieder": "Your board from last time is still up.",
+   "moment": "One moment …",
+   "gespeichert": "Your picture is ready.",
+   "gesichert": "The board has been saved as a file.",
+   "dateiname": "evidence-board"
+  }
+ },
+ "fr": {
+  "slug": "tableau-enquete-policiere",
+  "fuss": "Créer un tableau d’enquête",
+  "title": "Tableau d’enquête policière à créer en ligne, gratuit",
+  "description": "Créez un tableau d’enquête avec photos, notes et fil rouge dans votre navigateur. Personnages peints ou vos photos, à enregistrer ou imprimer. Gratuit.",
+  "h1": "Créez votre tableau d’enquête policière",
+  "lead": "Des photos, des notes, du fil rouge : composez un tableau d’enquête comme dans les séries. C’est gratuit, sans compte, et vos photos restent sur votre appareil.",
+  "btn": "Enquêter sur une vraie affaire",
+  "alt": "Exemple de tableau d’enquête avec trois suspects, des notes et du fil rouge",
+  "ohne": "Voici le tableau d’exemple. Pour créer le vôtre, la page a besoin de JavaScript.",
+  "beispiel": [
+   "Qui a pris le tableau ?",
+   "Salle 4",
+   "Le gardien de nuit",
+   "La restauratrice",
+   "Le collectionneur",
+   "21 h 00 : ronde, rien à signaler.\n21 h 30 : cadre vide.",
+   "Train du soir",
+   "Dit être dans le train dès 21 h.\nDépart à 21 h 40 !",
+   "A voulu l’acheter deux fois. Était à l’opéra, loge 4."
+  ],
+  "faeden": [
+   "",
+   "clés",
+   "mobile",
+   "",
+   "alibi",
+   "",
+   ""
+  ],
+  "regeln_h": "Un tableau qui aide vraiment à réfléchir",
+  "regeln": [
+   [
+    "Accrochez ce qui est sûr",
+    "Au centre, placez ce que personne ne conteste : le lieu, l’heure, la victime. Les suppositions vont sur des notes d’une autre couleur. Vous saurez ainsi toujours sur quoi vous appuyer."
+   ],
+   [
+    "Donnez une raison à chaque fil",
+    "Un fil sans raison n’est qu’un décor. Un mot suffit : argent, clés, alibi. Si aucun ne vous vient, retirez le fil."
+   ],
+   [
+    "Rapprochez les horaires",
+    "La plupart des faux alibis tombent pour quelques minutes. Sur notre exemple, quelqu’un est assis dans un train qui n’est pas encore parti. L’aviez-vous vu ?"
+   ],
+   [
+    "Laissez voir les trous",
+    "Qui était seul entre 21 h et 21 h 30 ? Accrochez la question sur sa propre note. Une place vide en dit souvent plus qu’une dixième photo."
+   ]
+  ],
+  "echt_h": "La police utilise-t-elle de tels tableaux ?",
+  "echt": [
+   "Oui, mais ils n’ont pas cette allure. Les enquêteurs dessinent des schémas relationnels, où des lignes relient personnes, lieux et appels téléphoniques. On les connaît sous le nom de diagrammes Anacapa. Le fil rouge entre les punaises appartient surtout au cinéma et aux séries.",
+   "Pour une soirée enquête, un roman, un jeu de rôle ou un projet scolaire, la version de cinéma reste la meilleure. Tout le monde voit la même image, et la discussion démarre aussitôt."
+  ],
+  "spiel_h": "Un tableau pour une vraie affaire",
+  "spiel": "Dans Truth Files, vous épinglez les preuves et les témoignages d’affaires criminelles historiques. Vous interrogez vous-même les suspects, et ceux qui mentent se trahissent au bout de ces fils. L’acte I de chaque affaire est gratuit.",
+  "spiel_btn": "Jouer l’affaire 1 gratuitement",
+  "fakten_h": "En bref",
+  "fakten": [
+   [
+    "Prix",
+    "gratuit, sans frais cachés"
+   ],
+   [
+    "Inscription",
+    "aucune"
+   ],
+   [
+    "Images",
+    "14 personnages peints, 14 indices et lieux, et vos propres photos"
+   ],
+   [
+    "Sauvegarde",
+    "automatique dans le navigateur, en image (PNG) ou en fichier à reprendre plus tard"
+   ],
+   [
+    "Impression",
+    "A4 paysage ou portrait, plus grand à partir de l’image"
+   ],
+   [
+    "Appareils",
+    "téléphone, tablette et ordinateur"
+   ]
+  ],
+  "faq_h": "Questions sur le tableau d’enquête",
+  "faq": [
+   {
+    "q": "Mes photos sont-elles envoyées quelque part ?",
+    "a": "Non. Le tableau fonctionne entièrement dans votre navigateur. Photos, textes et fils restent sur votre appareil jusqu’à ce que vous vidiez le tableau ou effaciez les données du navigateur."
+   },
+   {
+    "q": "Puis-je partager mon tableau ?",
+    "a": "Oui. Enregistrez-le en image pour l’envoyer, ou sauvegardez-le dans un fichier. La personne qui ouvre ce fichier sur cette page peut continuer le tableau."
+   },
+   {
+    "q": "Puis-je l’utiliser pour une soirée enquête ou en classe ?",
+    "a": "Oui, en privé, en cours et pour écrire, avec plaisir. La mention truthfiles.app figure en petit, en bas à droite. Les personnages peints ont été créés à l’aide d’une IA et ne montrent pas de vraies personnes."
+   },
+   {
+    "q": "Comment obtenir un grand tableau pour le mur ?",
+    "a": "Enregistrez l’image et faites-la imprimer en affiche. En paysage, elle mesure 3200 pixels sur 1800, ce qui convient bien à un format A3."
+   }
+  ],
+  "schluss_h": "Le tableau est prêt. Il ne manque qu’une affaire.",
+  "ui": {
+   "personen": "Personnages",
+   "dinge": "Indices et lieux",
+   "foto": "Votre photo",
+   "notiz": "Note",
+   "titel": "Titre",
+   "fadenknopf": "Tendre un fil",
+   "zurueck": "Annuler",
+   "bild": "Enregistrer l’image",
+   "druck": "Imprimer",
+   "beispiel": "Voir l’exemple",
+   "leer": "Vider le tableau",
+   "format": "Portrait ou paysage",
+   "sichern": "Sauvegarder le fichier",
+   "datei": "Ouvrir un fichier",
+   "kleiner": "Plus petit",
+   "groesser": "Plus grand",
+   "links": "Tourner à gauche",
+   "rechts": "Tourner à droite",
+   "vorn": "Au premier plan",
+   "farbe": "Couleur",
+   "weg": "Retirer",
+   "fertig": "Terminé",
+   "text": "Texte",
+   "fadentext": "Texte sur le fil",
+   "faden": "Fil",
+   "titelleer": "Titre",
+   "zettelleer": "Note vide",
+   "bildname": "Image",
+   "nimm": "Choisir l’image",
+   "h_start": "Le tableau est vide. Ajoutez un personnage ou écrivez une première note.",
+   "h_leer": "Touchez un élément pour écrire dessus. Tirez d’une punaise à l’autre pour tendre un fil.",
+   "h_faden1": "Tendre un fil : touchez le premier élément.",
+   "h_faden2": "Et maintenant le second.",
+   "voll": "La mémoire du navigateur est pleine. Sauvegardez le tableau dans un fichier.",
+   "fotofehler": "Cette photo est illisible. Essayez avec un JPG ou un PNG.",
+   "dateifehler": "Ce fichier n’est pas un tableau d’enquête.",
+   "geoeffnet": "Tableau ouvert.",
+   "geleert": "Tableau vidé. « Annuler » le fait revenir.",
+   "wieder": "Votre dernier tableau est toujours accroché.",
+   "moment": "Un instant …",
+   "gespeichert": "L’image est prête.",
+   "gesichert": "Le tableau est sauvegardé dans un fichier.",
+   "dateiname": "tableau-enquete"
+  }
+ },
+ "it": {
+  "slug": "bacheca-investigativa",
+  "fuss": "Crea una bacheca investigativa",
+  "title": "Bacheca investigativa online da creare gratis | Truth Files",
+  "description": "Crea una bacheca investigativa con foto, biglietti e filo rosso nel browser. Personaggi dipinti o foto tue, da salvare o stampare. Gratis, senza account.",
+  "h1": "Crea la tua bacheca investigativa",
+  "lead": "Foto, biglietti e filo rosso: costruisci una bacheca del delitto come nelle serie poliziesche. È gratis, non serve un account e le tue foto restano sul tuo dispositivo.",
+  "btn": "Indaga su un caso vero",
+  "alt": "Esempio di bacheca investigativa con tre sospettati, biglietti e filo rosso",
+  "ohne": "Questa è la bacheca di esempio. Per crearne una tua serve JavaScript.",
+  "beispiel": [
+   "Chi ha preso il quadro?",
+   "Sala 4",
+   "Il guardiano notturno",
+   "La restauratrice",
+   "Il collezionista",
+   "21:00 giro, tutto a posto.\n21:30 cornice vuota.",
+   "Treno della sera",
+   "Dice che dalle 21 era in treno.\nÈ partito alle 21:40!",
+   "Ha offerto soldi due volte. Era all’opera, palco 4."
+  ],
+  "faeden": [
+   "",
+   "chiavi",
+   "movente",
+   "",
+   "alibi",
+   "",
+   ""
+  ],
+  "regeln_h": "Come usare la bacheca per ragionare davvero",
+  "regeln": [
+   [
+    "Appendi ciò che è certo",
+    "Al centro va quello che nessuno mette in dubbio: il luogo, l’ora, la vittima. Le ipotesi stanno su biglietti di un altro colore. Così più tardi vedi subito di che cosa puoi fidarti."
+   ],
+   [
+    "Scrivi un perché su ogni filo",
+    "Un filo senza motivo è solo un addobbo. Basta una parola: soldi, chiavi, alibi. Se non te ne viene in mente nessuna, togli il filo."
+   ],
+   [
+    "Metti gli orari uno accanto all’altro",
+    "Quasi tutti i falsi alibi cadono per pochi minuti. Nella bacheca di esempio qualcuno è seduto su un treno che non è ancora partito. L’avevi notato?"
+   ],
+   [
+    "Lascia i vuoti in vista",
+    "Chi era da solo tra le nove e le nove e mezza? Appendi la domanda su un biglietto tutto suo. Un posto vuoto spesso dice più della decima foto."
+   ]
+  ],
+  "echt_h": "La polizia usa davvero queste bacheche?",
+  "echt": [
+   "Sì, ma hanno un altro aspetto. Chi indaga disegna schemi delle relazioni, in cui linee collegano persone, luoghi e telefonate. Sono noti come diagrammi Anacapa. Il filo rosso tra le puntine appartiene soprattutto al cinema e alle serie.",
+   "Per una serata in giallo, un romanzo, un gioco di ruolo o un progetto scolastico la versione da film resta la migliore. Tutti vedono la stessa immagine e la discussione parte subito."
+  ],
+  "spiel_h": "Una bacheca con un caso vero",
+  "spiel": "In Truth Files appendi prove e testimonianze di veri casi criminali del passato. Interroghi di persona i sospettati, e chi mente si tradisce lungo fili come questi. L’atto I di ogni caso è gratis.",
+  "spiel_btn": "Gioca gratis il caso 1",
+  "fakten_h": "In breve",
+  "fakten": [
+   [
+    "Prezzo",
+    "gratis, senza costi nascosti"
+   ],
+   [
+    "Registrazione",
+    "nessuna"
+   ],
+   [
+    "Immagini",
+    "14 personaggi dipinti, 14 indizi e luoghi, più le tue foto"
+   ],
+   [
+    "Salvataggio",
+    "automatico nel browser, come immagine (PNG) o come file da riprendere"
+   ],
+   [
+    "Stampa",
+    "A4 orizzontale o verticale, più grande dal file immagine"
+   ],
+   [
+    "Dispositivi",
+    "cellulare, tablet e computer"
+   ]
+  ],
+  "faq_h": "Domande sulla bacheca investigativa",
+  "faq": [
+   {
+    "q": "Le mie foto vengono caricate in rete?",
+    "a": "No. La bacheca funziona tutta nel tuo browser. Foto, testi e fili restano sul tuo dispositivo finché non svuoti la bacheca o cancelli i dati del browser."
+   },
+   {
+    "q": "Posso condividere la bacheca?",
+    "a": "Sì. Salvala come immagine e inviala, oppure salvala come file. Chi apre il file in questa pagina può continuare a costruirla."
+   },
+   {
+    "q": "Posso usarla per una serata tra amici o a scuola?",
+    "a": "Sì, in privato, a lezione e per scrivere. In basso a destra c’è una piccola scritta truthfiles.app. I personaggi dipinti sono stati creati con l’aiuto di un’IA e non ritraggono persone reali."
+   },
+   {
+    "q": "Come faccio una bacheca grande da parete?",
+    "a": "Salva l’immagine e falla stampare come poster in copisteria. In orizzontale misura 3200 per 1800 pixel, più che buoni per un A3."
+   }
+  ],
+  "schluss_h": "La bacheca c’è. Adesso manca un caso.",
+  "ui": {
+   "personen": "Persone",
+   "dinge": "Indizi e luoghi",
+   "foto": "Una tua foto",
+   "notiz": "Biglietto",
+   "titel": "Titolo",
+   "fadenknopf": "Tendi un filo",
+   "zurueck": "Annulla",
+   "bild": "Salva come immagine",
+   "druck": "Stampa",
+   "beispiel": "Mostra l’esempio",
+   "leer": "Svuota la bacheca",
+   "format": "Verticale o orizzontale",
+   "sichern": "Salva come file",
+   "datei": "Apri un file",
+   "kleiner": "Più piccolo",
+   "groesser": "Più grande",
+   "links": "Ruota a sinistra",
+   "rechts": "Ruota a destra",
+   "vorn": "In primo piano",
+   "farbe": "Colore",
+   "weg": "Togli",
+   "fertig": "Fatto",
+   "text": "Testo",
+   "fadentext": "Testo sul filo",
+   "faden": "Filo",
+   "titelleer": "Titolo",
+   "zettelleer": "Biglietto vuoto",
+   "bildname": "Immagine",
+   "nimm": "Scegli l’immagine",
+   "h_start": "La bacheca è vuota. Aggiungi una persona o scrivi il primo biglietto.",
+   "h_leer": "Tocca un elemento per scriverci. Trascina da una puntina all’altra per tendere un filo.",
+   "h_faden1": "Tendi un filo: tocca il primo elemento.",
+   "h_faden2": "Adesso il secondo.",
+   "voll": "La memoria del browser è piena. Salva la bacheca come file.",
+   "fotofehler": "Non riesco a leggere questa foto. Prova con un JPG o un PNG.",
+   "dateifehler": "Questo file non è una bacheca.",
+   "geoeffnet": "Bacheca aperta.",
+   "geleert": "Bacheca svuotata. Con «Annulla» torna com’era.",
+   "wieder": "La tua ultima bacheca è ancora appesa.",
+   "moment": "Un momento …",
+   "gespeichert": "L’immagine è pronta.",
+   "gesichert": "La bacheca è salvata come file.",
+   "dateiname": "bacheca-investigativa"
+  }
+ },
+ "es": {
+  "slug": "tablero-de-detectives",
+  "fuss": "Crear un tablero de detectives",
+  "title": "Tablero de detectives para crear online, gratis y sin registro",
+  "description": "Crea un tablero de detectives con fotos, notas e hilo rojo en tu navegador. Usa personajes pintados o tus fotos, guárdalo o imprímelo. Gratis.",
+  "h1": "Crea tu tablero de detectives",
+  "lead": "Fotos, notas e hilo rojo: arma un tablero de investigación como los de las series policiacas. Es gratis, no necesitas cuenta y tus fotos se quedan en tu dispositivo.",
+  "btn": "Investigar un caso real",
+  "alt": "Ejemplo de tablero de detectives con tres sospechosos, notas e hilo rojo",
+  "ohne": "Este es el tablero de ejemplo. Para crear el tuyo, la página necesita JavaScript.",
+  "beispiel": [
+   "¿Quién se llevó el cuadro?",
+   "Sala 4",
+   "El vigilante nocturno",
+   "La restauradora",
+   "El coleccionista",
+   "21:00 ronda, todo en orden.\n21:30 marco vacío.",
+   "Tren de la noche",
+   "Dice que desde las 21 iba en el tren.\n¡Salió a las 21:40!",
+   "Ofreció dinero dos veces. Estaba en la ópera, palco 4."
+  ],
+  "faeden": [
+   "",
+   "llaves",
+   "motivo",
+   "",
+   "coartada",
+   "",
+   ""
+  ],
+  "regeln_h": "Cómo usar el tablero para pensar de verdad",
+  "regeln": [
+   [
+    "Cuelga lo que es seguro",
+    "En el centro va lo que nadie discute: el lugar, la hora, la víctima. Las sospechas van en notas de otro color. Así sabrás más tarde en qué te puedes apoyar."
+   ],
+   [
+    "Escribe un porqué en cada hilo",
+    "Un hilo sin motivo es solo decoración. Basta una palabra: dinero, llaves, coartada. Si no se te ocurre ninguna, quita el hilo."
+   ],
+   [
+    "Pon las horas una junto a otra",
+    "Casi todas las coartadas falsas caen por unos minutos. En nuestro ejemplo, alguien va sentado en un tren que todavía no ha salido. ¿Lo habías visto?"
+   ],
+   [
+    "Deja los huecos a la vista",
+    "¿Quién estaba a solas entre las nueve y las nueve y media? Cuelga la pregunta en su propia nota. Un lugar vacío suele decir más que la décima foto."
+   ]
+  ],
+  "echt_h": "¿La policía usa tableros así?",
+  "echt": [
+   "Sí, pero tienen otro aspecto. Quienes investigan dibujan esquemas de relaciones, donde unas líneas unen personas, lugares y llamadas. Se conocen como diagramas de Anacapa. El hilo rojo entre chinchetas pertenece sobre todo al cine y a las series.",
+   "Para una noche de misterio, una novela, un juego de rol o un trabajo escolar, la versión de película sigue siendo la mejor. Todos ven la misma imagen y la discusión empieza enseguida."
+  ],
+  "spiel_h": "Un tablero con un caso real",
+  "spiel": "En Truth Files cuelgas pruebas y declaraciones de crímenes históricos reales. Tú interrogas a los sospechosos, y quien miente se delata en hilos como estos. El Acto I de cada caso es gratis.",
+  "spiel_btn": "Jugar gratis el caso 1",
+  "fakten_h": "En pocas palabras",
+  "fakten": [
+   [
+    "Precio",
+    "gratis, sin costos ocultos"
+   ],
+   [
+    "Registro",
+    "ninguno"
+   ],
+   [
+    "Imágenes",
+    "14 personajes pintados, 14 pistas y lugares, y tus propias fotos"
+   ],
+   [
+    "Guardado",
+    "automático en el navegador, como imagen (PNG) o como archivo para seguir después"
+   ],
+   [
+    "Impresión",
+    "una página horizontal o vertical; más grande con la imagen"
+   ],
+   [
+    "Dispositivos",
+    "teléfono, tableta y computadora"
+   ]
+  ],
+  "faq_h": "Preguntas sobre el tablero",
+  "faq": [
+   {
+    "q": "¿Se suben mis fotos a internet?",
+    "a": "No. El tablero funciona por completo en tu navegador. Fotos, textos e hilos se quedan en tu dispositivo hasta que vacíes el tablero o borres los datos del navegador."
+   },
+   {
+    "q": "¿Puedo compartir mi tablero?",
+    "a": "Sí. Guárdalo como imagen y envíala, o guárdalo como archivo. Quien abra el archivo en esta página puede seguir armándolo."
+   },
+   {
+    "q": "¿Puedo usarlo en una noche de misterio o en clase?",
+    "a": "Sí, en privado, en clase y para escribir. Abajo a la derecha aparece en pequeño truthfiles.app. Los personajes pintados se crearon con ayuda de la IA y no muestran a personas reales."
+   },
+   {
+    "q": "¿Cómo hago un tablero grande para la pared?",
+    "a": "Guarda la imagen y pide en una imprenta que la saquen como póster. En horizontal mide 3200 por 1800 píxeles, suficiente para un A3."
+   }
+  ],
+  "schluss_h": "El tablero está listo. Ahora falta un caso.",
+  "ui": {
+   "personen": "Personas",
+   "dinge": "Pistas y lugares",
+   "foto": "Tu propia foto",
+   "notiz": "Nota",
+   "titel": "Título",
+   "fadenknopf": "Tender un hilo",
+   "zurueck": "Deshacer",
+   "bild": "Guardar como imagen",
+   "druck": "Imprimir",
+   "beispiel": "Ver el ejemplo",
+   "leer": "Vaciar el tablero",
+   "format": "Vertical u horizontal",
+   "sichern": "Guardar como archivo",
+   "datei": "Abrir archivo",
+   "kleiner": "Más pequeño",
+   "groesser": "Más grande",
+   "links": "Girar a la izquierda",
+   "rechts": "Girar a la derecha",
+   "vorn": "Traer al frente",
+   "farbe": "Color",
+   "weg": "Quitar",
+   "fertig": "Listo",
+   "text": "Texto",
+   "fadentext": "Texto del hilo",
+   "faden": "Hilo",
+   "titelleer": "Título",
+   "zettelleer": "Nota vacía",
+   "bildname": "Imagen",
+   "nimm": "Elegir imagen",
+   "h_start": "El tablero está vacío. Añade una persona o escribe la primera nota.",
+   "h_leer": "Toca un elemento para escribir en él. Arrastra de una chincheta a otra para tender un hilo.",
+   "h_faden1": "Tender un hilo: toca el primer elemento.",
+   "h_faden2": "Ahora el segundo.",
+   "voll": "La memoria del navegador está llena. Guarda el tablero como archivo.",
+   "fotofehler": "No se puede leer esta foto. Prueba con un JPG o un PNG.",
+   "dateifehler": "Este archivo no es un tablero.",
+   "geoeffnet": "Tablero abierto.",
+   "geleert": "Tablero vacío. Con «Deshacer» vuelve como estaba.",
+   "wieder": "Tu último tablero sigue colgado.",
+   "moment": "Un momento …",
+   "gespeichert": "La imagen está lista.",
+   "gesichert": "El tablero se guardó como archivo.",
+   "dateiname": "tablero-de-detectives"
+  }
+ }
+}
