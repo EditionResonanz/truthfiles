@@ -2352,7 +2352,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.79';
+const TFVER='8.80';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -4037,7 +4037,7 @@ function vhOrt(k,f,a){const w=VHWORT[VHORT[k]];if(curP!==k||!w||!(w.f.test(f)&&(
   if(k==='rosa'&&dunZu()){const t=dunHilfe(1);if(![...$('#msgs').children].slice(-6).some(x=>x.textContent===t))note(t);return}
   vhKnopf()}
 $('#msgs').addEventListener('click',e=>{const b=e.target.closest('.vhw');if(!b||!curP)return;const ort=b.dataset.ort;closeChat();kaWahl=ort;tab('ort');const h=kaOrt(ort).haupt;if(h)kaTu('haupt',h.id,ort)});
-function openChat(k){const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide');
+function openChat(k){tfPers();const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide');
   $('#chImg').src=IMG(k);$('#chName').textContent=p.n;$('#chRole').textContent=p.r+' · '+p.d;assOpen=false;assUi(k);$('#msgs').innerHTML='';$('#msgs').dataset.rolle=$('#chRole').textContent;
   if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;voBub(lesNeu(addMsg('sys',p.open)))}
   if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
@@ -4968,8 +4968,20 @@ function tfZStand(){const n=x=>(x||[]).length;try{return [
   GAPS.every(k=>ans[k])&&'10 Anklageschrift ausgefüllt',
   SH&&'11 Gegenüberstellung begonnen',
   S.solved&&'12 Fall abgeschlossen'].filter(Boolean)}catch(e){return []}}
-let tfDa=new Set(tfZStand()),tfPs=new Set(),tfSt={s:'',t:0,b:0,r:0};
-function tfWeg(){const st=tfZStand();if(!st.length){tfDa=new Set();return}st.forEach(x=>{if(!tfDa.has(x)){tfDa.add(x);tfz(TFF+' Weg',x)}})}
+let tfDa=new Set(tfZStand()),tfPl='',tfSp=(S.spots||[]).length,tfSt={s:'',t:0,b:0,r:0};
+/* Messung vom 27.12.2026: Sprache und Spielminute je Station, untersuchte Stellen in Akt I, erste Person, offene Ansicht beim Verlassen. */
+const tfMin=()=>Math.round((S.rt||0)/60);
+function tfWeg(){const st=tfZStand(),sp=(S.spots||[]).length;
+  if(S.started&&S.act<2&&sp>tfSp)tfz(TFF+' Umsehen',String(sp).padStart(2,'0')+(sp===1?' Stelle':' Stellen')+' · '+LANG,tfMin());tfSp=sp;
+  if(!st.length){tfDa=new Set();return}st.forEach(x=>{if(!tfDa.has(x)){tfDa.add(x);tfz(TFF+' Weg',x+' · '+LANG,tfMin())}})}
+var tfPe=false;
+function tfPers(){if(tfPe||!S.started||Object.values(S.asked||{}).some(x=>(x||[]).length))return;tfPe=true;tfz(TFF+' Weg','00 Erste Person aufgesucht · '+LANG,tfMin())}
+function tfBild(){const an=q=>{const e=$(q);return !!e&&e.classList.contains('on')};try{
+  if(document.querySelector('body>.tfk'))return 'Kaufblatt';if(window.tfTatort&&tfTatort.auf())return 'Raum';
+  for(const [q,n] of [['#show','Gegenüberstellung'],['#film','Film'],['#chap','Kapitelkarte'],['#sheet','Blatt'],['#chat','Verhör']])if(an(q))return n;
+  const o=document.elementFromPoint(innerWidth/2,innerHeight/2),k=o&&o.closest('body>*');
+  if(k&&k.id!=='app'&&!k.querySelector('#case'))return 'Szene '+(k.id||String(k.className).split(' ')[0]);
+  return an('#case')?'Reiter '+curTab:an('#intro')?'Vorgeschichte':'Startbild'}catch(e){return 'unbekannt'}}
 const tfWo=()=>{try{const t=hintTarget();return 'Akt '+S.act+' · '+(t?t.key:'nichts offen')}catch(e){return 'Akt '+S.act}};
 const tfOffen=()=>S.started&&!S.solved&&$('#case').classList.contains('on');
 /* Liegt etwas über dem Tippknopf (Raum, Film, Kapitelkarte, Verhör, Blatt), ruht die Zeit. */
@@ -4979,10 +4991,10 @@ function tfStock(sek){
   if(s!==tfSt.s){tfSt={s,t:0,b:S.bad||0,r:0};return}
   if(!tfOffen()||document.hidden||tfSt.r||!tfFrei())return;
   tfSt.t+=sek;if(tfSt.t<240&&(S.bad||0)-tfSt.b<3)return;
-  tfSt.r=1;tfz(TFF+' Stockt',tfWo());toast(Lt('Du kommst nicht weiter? Oben rechts wartet ein Tipp. Der erste ist gratis.'));
+  tfSt.r=1;tfz(TFF+' Stockt',tfWo()+' · '+LANG,tfMin());toast(Lt('Du kommst nicht weiter? Oben rechts wartet ein Tipp. Der erste ist gratis.'));
   const h=$('#hintTop');h.classList.add('ruf');setTimeout(()=>h.classList.remove('ruf'),15000)}
 setInterval(()=>{tfWeg();tfStock(5)},5000);
-addEventListener('visibilitychange',()=>{if(!document.hidden)return;tfWeg();if(!tfOffen())return;const w=SH&&$('#show').classList.contains('on')?'Akt 3 · Gegenüberstellung':tfWo();if(tfPs.has(w))return;tfPs.add(w);tfz(TFF+' Pause',w)});
+addEventListener('visibilitychange',()=>{if(!document.hidden)return;tfWeg();if(S.solved)return;const w=(S.started?tfWo():'Vor dem Fall')+' · '+tfBild()+' · '+LANG;if(w===tfPl)return;tfPl=w;tfz(TFF+' Pause',w,tfMin())});
 renderHome();
 }
 </script>

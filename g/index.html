@@ -480,6 +480,26 @@ function kaufLaden() {
 let druckAuto = new URLSearchParams(location.search).get('druck') === '1';
 function druckWunsch() { if (!druckAuto) return; druckAuto = false; ladeFaelle().then(() => setTimeout(druckKlick, 600)); }
 kaufLaden(); if (!EXT) addEventListener('load', druckWunsch);
+/* Anonyme Zählung (27.12.2026): Schritte der Runde ohne Code, Namen und Kennung. Nur das Gerät der Leitung zählt. */
+if (EXT) { const z = document.createElement('script'); z.src = '/lp/zaehl.js'; document.head.appendChild(z); }
+function zg(a, n, v) { try { if (EXT && window._paq) window._paq.push(['trackEvent', 'Gruppe', a, n + ' · ' + L].concat(v == null ? [] : [v])); } catch {} }
+const zgFall = s => 'Fall ' + (String((s && s.fall) || aktFall()).replace(/\D/g, '') || '?');
+function zaehlG(alt, neu) {
+  if (!alt || !neu || neu.gastgeber !== pid || alt.code !== neu.code) return;
+  const w = zgFall(neu) + ' Weg', n = (neu.spieler || []).length;
+  if (alt.phase === 'warteraum' && neu.phase !== 'warteraum') zg(w, '01 Ermittlung begonnen · ' + n + ' Geräte', n);
+  if (alt.phase === 'warteraum') return;
+  if (neu.akt > alt.akt) zg(w, neu.akt === 2 ? '02 Akt II erreicht' : '03 Akt III erreicht', n);
+  else if (neu.abschnitt > alt.abschnitt) zg(zgFall(neu) + ' Runde', 'Akt ' + neu.akt + ' · Runde ' + String(neu.abschnitt + 1).padStart(2, '0'), n);
+  if (alt.runde !== neu.runde) { const r = { anklage:'04 Anklage begonnen', show:'05 Gegenüberstellung begonnen', ende:'06 Fall abgeschlossen' }[neu.runde]; if (r) zg(w, r, n); }
+  if (!alt.frei && neu.frei) zg(w, 'Freigeschaltet', n);
+}
+let zgLetzt = '';
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || (S && (S.gastgeber !== pid || S.runde === 'ende'))) return;
+  const o = document.querySelector('body>.tfk') ? 'Kaufblatt' : !S ? 'Startseite' : S.phase === 'warteraum' ? 'Warteraum' : 'Akt ' + S.akt + ' · Runde ' + (S.abschnitt + 1) + ' · ' + S.runde + ' · ' + tab;
+  if (o === zgLetzt) return; zgLetzt = o; zg(S ? zgFall(S) + ' Pause' : 'Pause', o);
+});
 const gekauft = () => !window.tfKauf || tfKauf.hat(aktFall());
 const kaufLaedt = () => EXT && !window.tfKauf;
 // Einzige Stelle, die dem Raum die Freischaltung meldet: einmal je Verbindung, danach wartet sie auf die Bestätigung im Stand.
@@ -547,6 +567,7 @@ function startseite(fehler) {
       const r = await fetch(API + '/raum', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ fall:aktFall() }) });
       const j = await r.json();
       if (!j.code) throw 0;
+      zg('Raum eröffnet', zgFall());
       history.pushState(null, '', pfad(j.code));
       profil(j.code);
     } catch { e.target.disabled = false; toast('Fehler / error'); }
@@ -1532,6 +1553,7 @@ function binden(root) {
 
 /* ---------- Was sich geändert hat ---------- */
 function bemerke(alt, neu, altIch) {
+  try { zaehlG(alt, neu); } catch {}
   if (alt && neu.tafel.length > alt.tafel.length && tab !== 'tafel') neuTafel = true;
   if (alt && alt.runde !== neu.runde) {
     if (neu.runde === 'besprechung') { tab = 'tafel'; neuTafel = false; if (navigator.vibrate) navigator.vibrate([60,60,60]); }
