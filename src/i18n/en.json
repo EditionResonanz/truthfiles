@@ -349,7 +349,7 @@
       "h": "The Kenwood Ransom",
       "ort": "Chicago · 1924",
       "p": "A fourteen-year-old vanishes on his way home. Then a ransom demand arrives, and every hour counts."
-    }, {"h": "The Missing of Montmartre", "ort": "Paris · 1919", "p": "A woman goes to the country with her fiancé. Nineteen months later there is nothing of her but a postcard. Her sister doesn’t believe a word of it."}, {"h": "The Silence of Bologna", "ort": "Bologna · 1902", "p": "A man leaves on a journey, but his suitcase stays behind. His brother-in-law names no culprit. He only says whom he does not want to be asked about."}
+    }, {"h": "The Missing of Montmartre", "ort": "Paris · 1919", "p": "A woman goes to the country with her fiancé. Nineteen months later there is nothing of her but a postcard. Her sister doesn’t believe a word of it."}, {"h": "The Silence of Bologna", "ort": "Bologna · 1902", "p": "A man leaves on a journey, but his suitcase stays behind. His brother-in-law names no culprit. He only says whom he does not want to be asked about."}, {"h": "The Manhattan Extra", "ort": "New York · 1897", "p": "A dead man is found in the East River, and by that evening the newspaper already has his name. Case closed. Only one woman on the pier is still waiting."}
   ],
   "buy_tag": "Act I free",
   "buy_line": "Full case available to unlock",
@@ -357,7 +357,7 @@
   "prices_note": "Act I of every case is free. Unlock the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. One-off, no subscription.",
   "more_kicker": "More files",
   "f2_h": "The Singer of Islington",
-  "f3_h": "The Kenwood Ransom", "f4_h": "The Missing of Montmartre", "f5_h": "The Silence of Bologna",
+  "f3_h": "The Kenwood Ransom", "f4_h": "The Missing of Montmartre", "f5_h": "The Silence of Bologna", "f6_h": "The Manhattan Extra",
   "buy_btn": "Unlock the full case",
   "akten_h": "Another file",
   "akten_p": "The first act is free here too. You will find The Bridegroom of Silberberg in the archive later.",

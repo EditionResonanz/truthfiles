@@ -21,7 +21,7 @@ W = {
 'de': dict(slug='widerruf', zurueck='Zur Startseite', titel='Vertrag widerrufen',
   lead='Einen Kauf im Browser kannst du 14 Tage lang ab dem Kauftag widerrufen. Einen Grund brauchst du nicht zu nennen.',
   was='Was möchtest du widerrufen?', wahl='Bitte wählen', wasKurz='Kauf', angabe='Kaufdatum oder Bestellnummer', frei='(freiwillig)', name='Dein Name', email='E-Mail-Adresse', emailX='An diese Adresse geht die Eingangsbestätigung. Nimm am besten die vom Kauf.',
-  opt=['Fall 1: Der Bräutigam von Silberberg', 'Fall 2: Die Sängerin von Islington', 'Fall 3: Das Lösegeld von Kenwood', 'Fall 4: Die Vermissten von Montmartre', 'Fall 5: Das Schweigen von Bologna', 'Dreierpaket: Fall 1 bis 3', 'Freies Verhör mit Live-Stimme', 'Anderer Kauf'],
+  opt=['Fall 1: Der Bräutigam von Silberberg', 'Fall 2: Die Sängerin von Islington', 'Fall 3: Das Lösegeld von Kenwood', 'Fall 4: Die Vermissten von Montmartre', 'Fall 5: Das Schweigen von Bologna', 'Fall 6: Das Extrablatt von Manhattan', 'Dreierpaket: Fall 1 bis 3', 'Freies Verhör mit Live-Stimme', 'Anderer Kauf'],
   weiter='Weiter', pruef='Angaben prüfen', satz='Hiermit widerrufe ich den Vertrag über den folgenden Kauf bei Truth Files.', ja='Widerruf bestätigen', nein='Angaben ändern', fertig='Dein Widerruf ist eingegangen',
   play='Hast du in der Android-App gekauft, lief der Kauf über Google Play. Dort bekommst du die Erstattung am schnellsten. Wir nehmen deine Erklärung aber auch hier an.',
   ohne='Lieber ohne Formular? Schreib an <a href="mailto:post@truthfiles.app?subject=Widerruf">post@truthfiles.app</a> oder an Bernhard Fabek, Holling 2, 48351 Everswinkel, Deutschland.',
@@ -32,7 +32,7 @@ W = {
 'en': dict(slug='withdrawal', zurueck='To the start page', titel='Withdraw from contract here',
   lead='You can withdraw from a purchase made in the browser for 14 days from the day of purchase. You do not need to give a reason.',
   was='Which purchase do you want to withdraw from?', wahl='Please choose', wasKurz='Purchase', angabe='Purchase date or order number', frei='(optional)', name='Your name', email='Email address', emailX='We will send the acknowledgement of receipt here. Ideally use the address from your purchase.',
-  opt=['Case 1: The Bridegroom of Silberberg', 'Case 2: The Singer of Islington', 'Case 3: The Kenwood Ransom', 'Case 4: The Missing of Montmartre', 'Case 5: The Silence of Bologna', 'Three-case bundle: cases 1 to 3', 'Open Interrogation with Live Voice', 'Other purchase'],
+  opt=['Case 1: The Bridegroom of Silberberg', 'Case 2: The Singer of Islington', 'Case 3: The Kenwood Ransom', 'Case 4: The Missing of Montmartre', 'Case 5: The Silence of Bologna', 'Case 6: The Manhattan Extra', 'Three-case bundle: cases 1 to 3', 'Open Interrogation with Live Voice', 'Other purchase'],
   weiter='Continue', pruef='Check your details', satz='I hereby withdraw from the contract for the following purchase from Truth Files.', ja='Confirm withdrawal', nein='Change details', fertig='We have received your withdrawal',
   play='If you bought in the Android app, your purchase went through Google Play. You will get your refund fastest there, but we also accept your statement here.',
   ohne='Prefer not to use the form? Write to <a href="mailto:post@truthfiles.app?subject=Withdrawal">post@truthfiles.app</a> or to Bernhard Fabek, Holling 2, 48351 Everswinkel, Germany.',
@@ -43,7 +43,7 @@ W = {
 'fr': dict(slug='retractation', zurueck='Page d’accueil', titel='Renoncer au contrat ici',
   lead='Tu peux te rétracter d’un achat fait dans le navigateur pendant 14 jours à compter du jour de l’achat, sans donner de motif.',
   was='Quel achat veux-tu annuler ?', wahl='Choisis un achat', wasKurz='Achat', angabe='Date d’achat ou numéro de commande', frei='(facultatif)', name='Ton nom', email='Adresse e-mail', emailX='L’accusé de réception sera envoyé à cette adresse. Utilise de préférence celle de l’achat.',
-  opt=['Affaire 1 : Le Fiancé de Silberberg', 'Affaire 2 : La Chanteuse d’Islington', 'Affaire 3 : La Rançon de Kenwood', 'Affaire 4 : Les Disparues de Montmartre', 'Affaire 5 : Le Silence de Bologne', 'Lot de trois : affaires 1 à 3', 'Interrogatoire libre avec voix en direct', 'Autre achat'],
+  opt=['Affaire 1 : Le Fiancé de Silberberg', 'Affaire 2 : La Chanteuse d’Islington', 'Affaire 3 : La Rançon de Kenwood', 'Affaire 4 : Les Disparues de Montmartre', 'Affaire 5 : Le Silence de Bologne', 'Affaire 6 : L’Édition spéciale de Manhattan', 'Lot de trois : affaires 1 à 3', 'Interrogatoire libre avec voix en direct', 'Autre achat'],
   weiter='Continuer', pruef='Vérifie tes informations', satz='Je me rétracte par la présente du contrat portant sur l’achat suivant auprès de Truth Files.', ja='Confirmer la rétractation', nein='Modifier', fertig='Ta rétractation nous est parvenue',
   play='Si tu as acheté dans l’application Android, l’achat est passé par Google Play. C’est là que le remboursement est le plus rapide, mais nous acceptons aussi ta déclaration ici.',
   ohne='Tu préfères te passer du formulaire ? Écris à <a href="mailto:post@truthfiles.app?subject=R%C3%A9tractation">post@truthfiles.app</a> ou à Bernhard Fabek, Holling 2, 48351 Everswinkel, Allemagne.',
@@ -54,7 +54,7 @@ W = {
 'it': dict(slug='recesso', zurueck='Alla pagina iniziale', titel='Recedi dal contratto qui',
   lead='Puoi recedere da un acquisto fatto nel browser entro 14 giorni dal giorno dell’acquisto, senza indicare alcun motivo.',
   was='Da quale acquisto vuoi recedere?', wahl='Scegli un acquisto', wasKurz='Acquisto', angabe='Data dell’acquisto o numero d’ordine', frei='(facoltativo)', name='Il tuo nome', email='Indirizzo e-mail', emailX='A questo indirizzo inviamo la conferma di ricezione. Usa preferibilmente quello dell’acquisto.',
-  opt=['Caso 1: Lo sposo di Silberberg', 'Caso 2: La cantante di Islington', 'Caso 3: Il riscatto di Kenwood', 'Caso 4: Le scomparse di Montmartre', 'Caso 5: Il silenzio di Bologna', 'Pacchetto da tre: casi 1–3', 'Interrogatorio libero con voce dal vivo', 'Altro acquisto'],
+  opt=['Caso 1: Lo sposo di Silberberg', 'Caso 2: La cantante di Islington', 'Caso 3: Il riscatto di Kenwood', 'Caso 4: Le scomparse di Montmartre', 'Caso 5: Il silenzio di Bologna', 'Caso 6: L’edizione straordinaria di Manhattan', 'Pacchetto da tre: casi 1–3', 'Interrogatorio libero con voce dal vivo', 'Altro acquisto'],
   weiter='Continua', pruef='Controlla i tuoi dati', satz='Con la presente recedo dal contratto relativo al seguente acquisto presso Truth Files.', ja='Conferma recesso', nein='Modifica i dati', fertig='Abbiamo ricevuto il tuo recesso',
   play='Se hai acquistato nell’app Android, l’acquisto è passato per Google Play. Lì ottieni il rimborso più in fretta, ma accettiamo la tua dichiarazione anche qui.',
   ohne='Preferisci non usare il modulo? Scrivi a <a href="mailto:post@truthfiles.app?subject=Recesso">post@truthfiles.app</a> o a Bernhard Fabek, Holling 2, 48351 Everswinkel, Germania.',
@@ -65,7 +65,7 @@ W = {
 'es': dict(slug='desistimiento', zurueck='Página de inicio', titel='Desistir del contrato aquí',
   lead='Puedes desistir de una compra hecha en el navegador durante 14 días a partir del día de la compra. No tienes que dar ningún motivo.',
   was='¿De qué compra quieres desistir?', wahl='Elige una compra', wasKurz='Compra', angabe='Fecha de compra o número de pedido', frei='(opcional)', name='Tu nombre', email='Correo electrónico', emailX='A esta dirección enviamos el acuse de recibo. Lo mejor es usar la de la compra.',
-  opt=['Caso 1: El novio de Silberberg', 'Caso 2: La cantante de Islington', 'Caso 3: El rescate de Kenwood', 'Caso 4: Las desaparecidas de Montmartre', 'Caso 5: El silencio de Bolonia', 'Paquete de tres: casos 1 a 3', 'Interrogatorio libre con voz en directo', 'Otra compra'],
+  opt=['Caso 1: El novio de Silberberg', 'Caso 2: La cantante de Islington', 'Caso 3: El rescate de Kenwood', 'Caso 4: Las desaparecidas de Montmartre', 'Caso 5: El silencio de Bolonia', 'Caso 6: La edición extra de Manhattan', 'Paquete de tres: casos 1 a 3', 'Interrogatorio libre con voz en directo', 'Otra compra'],
   weiter='Continuar', pruef='Revisa tus datos', satz='Por la presente desisto del contrato de la siguiente compra en Truth Files.', ja='Confirmar desistimiento', nein='Cambiar los datos', fertig='Hemos recibido tu desistimiento',
   play='Si compraste en la aplicación para Android, la compra se hizo a través de Google Play. Allí el reembolso es más rápido, pero también aceptamos tu declaración aquí.',
   ohne='¿Prefieres no usar el formulario? Escribe a <a href="mailto:post@truthfiles.app?subject=Desistimiento">post@truthfiles.app</a> o a Bernhard Fabek, Holling 2, 48351 Everswinkel, Alemania.',
@@ -93,7 +93,7 @@ DATENSCHUTZ['fr'] = _fr(DATENSCHUTZ['fr'])
 
 def body(l):
     w = W[l]; e = html.escape
-    opt = ''.join(f'<option value="{k}">{e(t)}</option>' for k, t in zip(('fall1', 'fall2', 'fall3', 'fall4', 'fall5', 'paket3', 'stimme', 'anderer'), w['opt']))
+    opt = ''.join(f'<option value="{k}">{e(t)}</option>' for k, t in zip(('fall1', 'fall2', 'fall3', 'fall4', 'fall5', 'fall6', 'paket3', 'stimme', 'anderer'), w['opt']))
     js = json.dumps({**w['js'], 'was': w['wasKurz'], 'angabe': w['angabe'], 'name': w['name'], 'email': w['email']}, ensure_ascii=False).replace('<', '\\u003c')
     return f'''{STIL}
 <p class="kicker">Truth Files</p>

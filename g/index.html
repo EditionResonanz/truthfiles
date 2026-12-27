@@ -8,7 +8,13 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <title>Truth Files – Gemeinsam ermitteln</title>
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/playfair-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 700;font-display:swap;src:url(/fonts/playfair-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/playfair-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(/fonts/playfair-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/specialelite-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/specialelite-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-*,*::before,*::after{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:manual!important;hyphens:manual!important}</style>
+*,*::before,*::after{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:manual!important;hyphens:manual!important}.zzt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.zzt>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.zzt>div.wir{border-color:var(--red)}.zzt b{display:block;font-size:24px;line-height:1.2}
+.zzz{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:10px 0;font-size:14px}.zzz b{display:block}
+.zzb{background:var(--paper);color:#1d121b;border-radius:4px;padding:10px 12px;margin:8px 0;font-family:'Playfair Display',Georgia,serif}.zzb small{display:block;opacity:.75;font-size:12px}
+.zzh{width:100%;min-height:110px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:18px}.zzh.an{background:var(--red);color:#fff}
+.zzm{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0}.zzm>div{display:flex;gap:4px}.zzm button{width:36px;min-height:52px;padding:0;font-size:24px;position:relative;font-family:'Playfair Display',Georgia,serif}.zzm button.da{background:var(--paper);color:#1d121b;opacity:1}.zzm button.mein{border-color:var(--red)}
+.zzm>div:has(.ue){padding-top:42px}.zzm .ue{position:relative}.zzm .ue i{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);display:flex;gap:8px}.zzm .ue i button{width:34px;min-height:34px;height:34px;border-radius:50%;font-size:22px;line-height:1}
+</style>
 <style>
 :root{--bg:#120b12;--bg2:#1d121b;--card:#271824;--line:#412c3c;--ink:#f3ebe1;--mute:#b5a3a9;--paper:#ece2cf;--red:#e3392f;--ok:#7fbf7a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -531,7 +537,7 @@ const v2 = () => !!(F && F.v === 2);
 const g1 = k => (F && F.G && F.G[k]) || t[k];
 const rolleTx = r => fOk() && F.ROLLEN ? F.ROLLEN[r] : aktFall() === 'fall1' ? ROLLEN[r][L] : ['…','…',''];
 const rollenName = (r, anrede) => r ? rolleTx(r)[anrede === 'w' ? 1 : 0] : '';
-const fehlerTx = w => (v2() && t.fehler2[w]) || t.fehler[w] || w;
+const fehlerTx = w => zzFehler(w) || (v2() && t.fehler2[w]) || t.fehler[w] || w;
 const ich = () => S && S.spieler.find(p => p.pid === pid);
 const name = id => { const p = S && S.spieler.find(x => x.pid === id); return p ? p.name : ''; };
 
@@ -896,6 +902,7 @@ function zeichnen() {
   tb.forEach(b => { b.textContent = namen[b.dataset.tab]; b.classList.toggle('an', b.dataset.tab === tab); b.classList.toggle('neu', b.dataset.tab === 'tafel' && neuTafel); b.onclick = () => { tab = b.dataset.tab; if (tab === 'tafel') neuTafel = false; zeichnen(); window.scrollTo(0,0); }; });
 
   wachBleiben();
+  if (zzHalt && S.runde === 'show' && zz() && zz().schnur && !zz().schnur.ok) return zzSchnurStand();   // nicht neu zeichnen, solange ein Finger auf dem Knopf liegt
   const alt = document.getElementById('pin');
   const merk = alt ? { v: alt.value, f: document.activeElement === alt, a: alt.selectionStart, e: alt.selectionEnd } : null;
   // Was in der Anklage schon gewählt ist, bleibt auch beim Wechsel zur Tafel stehen
@@ -930,7 +937,8 @@ function phasenBanner(i) {
   if (S.ueber > 0 && !schluss()) h += `<div class="banner"><b>${t.nachspiel}</b><p class="mut" style="margin-top:4px">${t.nachspielT}</p></div>`;
   if (S.akt === 1 && S.g.leit1 && !(S.abstimmung && S.abstimmung.offen) && !schluss()) h += `<div class="banner"><b>${esc((F.LEIT1 || F.LEIT[1]).q)}</b><p class="mut" style="margin:4px 0 10px">${t.leitBereit}</p>${leitet(i) ? `<button class="pri" data-a="leit">${t.leitStart}</button>` : ''}</div>`;
   if (S.akt === 3 && S.g.leit3 && !schluss()) h += `<div class="banner"><b>${esc(F.LEIT[3].q)}</b><p class="mut" style="margin-top:4px">${esc(g1('leit3'))}</p></div>`;
-  if (S.runde === 'besprechung') h += `<div class="banner"><b>${t.bespr}</b><p class="mut" style="margin:4px 0 10px">${t.besprT}</p>${leitet(i) ? `<button class="pri" data-a="weiter">${t.besprEnde}</button>${S.akt >= abA || (S.akt >= 2 && ohne) ? `<div style="height:8px"></div><button data-a="anklstart">${S.akt >= abA ? t.anklStart : esc(g1('ohneStart') || t.suizidStart)}</button>` : ''}${S.akt >= 2 && S.akt < abA ? `<p class="mut" style="margin-top:8px">${v2() ? t.anklAbN(abA) : t.anklAb3}</p>` : ''}${(S.g.wahlAlle || []).length ? `<p class="mut" style="margin-top:8px">${t.wahlOffen}</p>` : ''}` : `<p class="mut">${bw}</p>`}</div>`;
+  const zu = zzSperrt(); if (zz() && !schluss()) h += zzSchluss(i);
+  if (S.runde === 'besprechung') h += `<div class="banner"><b>${t.bespr}</b><p class="mut" style="margin:4px 0 10px">${zz() ? zU('bespr') : t.besprT}</p>${zu ? `<p class="mut">${esc(zu)}</p>` : leitet(i) ? `<button class="pri" data-a="weiter">${t.besprEnde}</button>${S.akt >= abA || (S.akt >= 2 && ohne) ? `<div style="height:8px"></div><button data-a="anklstart">${S.akt >= abA ? t.anklStart : esc(g1('ohneStart') || t.suizidStart)}</button>` : ''}${S.akt >= 2 && S.akt < abA ? `<p class="mut" style="margin-top:8px">${v2() ? t.anklAbN(abA) : t.anklAb3}</p>` : ''}${(S.g.wahlAlle || []).length ? `<p class="mut" style="margin-top:8px">${t.wahlOffen}</p>` : ''}` : `<p class="mut">${bw}</p>`}</div>`;
   return h;
 }
 
@@ -990,7 +998,7 @@ function mappenSeite(i) {
     else h += `<p class="mut" style="margin-bottom:10px">${t.wartAndere} (${S.spieler.filter(p => p.fertig && wartetAuf().includes(p.pid)).length}/${wartetAuf().length})</p>${i.schritte > 0 ? `<button class="ghost" data-a="nichtfertig">${t.nichtFertig}</button>` : ''}`;
     h += '</div>';
   }
-  h += nachrichtenAlle(i) + vkKasten();
+  h += zzKopf(i) + nachrichtenAlle(i) + vkKasten();
   for (const r of meine()) h += mappeKarte(r, i);
   return h;
 }
@@ -1066,6 +1074,7 @@ function zeichneBlatt() {
   else if (blatt.typ === 'ev') h = evBlatt(blatt.e);
   else if (blatt.typ === 'wahl') h = wahlBlatt(blatt);
   else if (blatt.typ === 'akt') h = aktBlatt(blatt.akt);
+  else if (blatt.typ === 'zzauf') h = zzAuftakt();
   else if (blatt.typ === 'raetsel') h = raetselBlatt(blatt.e);
   else if (blatt.typ === 'vor') h = vorBlatt(blatt.n);
   else if (blatt.typ === 'text') h = `<h2 style="margin-top:4px">${esc(blatt.titel)}</h2><p style="margin:10px 0 16px">${esc(blatt.text)}</p><button class="pri" data-a="zu">${t.weiterlesen}</button>`;
@@ -1276,8 +1285,8 @@ function gruppenSeite(i) {
     if (S.runde === 'ermitteln') rechts = p.fertig ? '✓ ' + t.fertigS : t.schritte(p.schritte);
     if (!p.online) rechts = t.weg + (p.vertretung ? ` · ${t.vertr} ${esc(name(p.vertretung))}` : '');
     const kann = !p.online && !p.vertretung && p.pid !== pid && p.wegSeit >= S.uebernahmeNach;
-    const gib = S.runde === 'ermitteln' && p.pid !== pid && p.online && (i.schritte || 0) > 0;
-    return `<div class="sp"><span class="dot ${p.online ? 'on' : ''}"></span><div><div class="n">${esc(p.name)}${p.pid === pid ? ' ('+t.du+')' : ''}${S.gastgeber === p.pid ? ' <span class="stern">★</span>' : ''}</div><div class="r">${esc(rollen)}</div></div><div class="rechts">${rechts}${kann ? `<br><button class="klein ghost" data-a="uebern" data-p="${p.pid}">${t.uebern}</button>` : ''}${p.vertretung === pid ? `<br><button class="klein ghost" data-a="zurueck" data-p="${p.pid}">${t.zurueckg}</button>` : ''}${gib ? `<br><button class="klein ghost" data-a="geben" data-p="${p.pid}">${t.geben}</button>` : ''}</div></div>`;
+    const gib = S.runde === 'ermitteln' && p.pid !== pid && p.online && (i.schritte || 0) > 0 && (!zz() || zzVon(p.mappen[0]) === zz().seite);
+    return `<div class="sp"><span class="dot ${p.online ? 'on' : ''}"></span><div><div class="n">${esc(p.name)}${p.pid === pid ? ' ('+t.du+')' : ''}${S.gastgeber === p.pid ? ' <span class="stern">★</span>' : ''}</div><div class="r">${zz() && zzVon(p.mappen[0]) ? esc(zzName(zzVon(p.mappen[0]))) + ' · ' : ''}${esc(rollen)}</div></div><div class="rechts">${rechts}${kann ? `<br><button class="klein ghost" data-a="uebern" data-p="${p.pid}">${t.uebern}</button>` : ''}${p.vertretung === pid ? `<br><button class="klein ghost" data-a="zurueck" data-p="${p.pid}">${t.zurueckg}</button>` : ''}${gib ? `<br><button class="klein ghost" data-a="geben" data-p="${p.pid}">${t.geben}</button>` : ''}</div></div>`;
   }).join('') + '</div>';
   h += `<h2>${t.schnellT}</h2><div class="schnell">` + Object.keys(t.sch).map(k => `<button data-a="schnell" data-k="${k}">${t.sch[k]}</button>`).join('') + '</div>';
   if (leitet(i) && !(S.abstimmung && S.abstimmung.offen) && !schluss()) h += `<h2>${t.abst}</h2><button class="ghost" data-a="eigene">${t.eigene}</button>`;
@@ -1302,7 +1311,7 @@ function anklageSeite(i) {
   const a = S.g.ank, n = new Set([...wartetAuf(), ...a.abgegeben]).size;
   // Lange Antworten passen nicht in ein Auswahlfeld (es schneidet mitten im Wort ab): dann als Knöpfe untereinander
   const lange = k => k !== 'who' && ((S.g.worte || {})[k] || []).some(w => wortF(k, w).length > 24);
-  let h = `<h2>${t.anklT}</h2>`;
+  let h = `<h2>${t.anklT}</h2>` + (zz() ? `<p style="margin:0 0 12px">${esc(F.ZZ.FINALE.auf)}</p>` : '');
   if (!a.offen) {
     const z = ICH.zettel, aendern = document.body.dataset.aendern === String(a.nr);
     if (z && !aendern) {
@@ -1358,12 +1367,13 @@ function showSeite2(sh, i) {
   if (F.FIN.open) h += `<div class="sprech sys">${esc(F.FIN.open)}${hoer('fin.open')}</div>`;
   if (sh.gw && F.FIN.gewarnt) h += `<div class="sprech sys">${esc(F.FIN.gewarnt)}</div>`;
   const z = showZeilen(sh); h += z.h;
+  if (zz() && zz().schnur && !zz().schnur.ok) return h + zzSchnur(i);
   if (sh.q != null) {
     if (z.letzte !== sh.q) h += `<div class="sprech sie">${esc(F.SHOW[sh.q].s)}${hoer('show.' + sh.q + '.s')}</div>`;
-    h += `<div class="card"><div class="tw">${t.widerlegen}</div><p class="mut" style="margin:6px 0 10px">${t.showWer2(rm)}</p>`;
-    for (const [p, e] of Object.entries(sh.vor)) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}${dp()} ${esc(titel(e))}</span>${leitet(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
+    h += `<div class="card"><div class="tw">${t.widerlegen}</div><p class="mut" style="margin:6px 0 10px">${zz() ? esc(zz().dran === zz().seite ? F.ZZ.FINALE.dran : F.ZZ.FINALE.zuruf) : t.showWer2(rm)}</p>`;
+    for (const [p, e] of Object.entries(sh.vor)) h += `<div class="reihe" style="margin:6px 0"><span><b>${esc(name(p))}</b> ${t.vorschlag}${dp()} ${esc(titel(e))}</span>${zeigt(i) ? `<button class="klein pri" style="flex:none" data-a="shownimm" data-e="${e}">✓</button>` : ''}</div>`;
     h += `<button data-a="showvor">${t.vorschlagen}</button>`;
-    if (leitet(i)) h += `<div style="height:8px"></div><button class="pri" data-a="showselbst">${t.selbst}</button><div style="height:8px"></div><button class="ghost" data-a="showpass">${t.keinBeweis}</button>`;
+    if (zeigt(i)) h += `<div style="height:8px"></div><button class="pri" data-a="showselbst">${t.selbst}</button><div style="height:8px"></div><button class="ghost" data-a="showpass">${t.keinBeweis}</button>`;
     h += '</div>';
   }
   return h;
@@ -1398,6 +1408,7 @@ function tischMerken(i, e) {
 }
 function endeSeite2(i) {
   const e = S.g.erg, sh = S.g.show || {}, sieg = e.out === 'confess';
+  if (zz() && zz().malen && !zz().malen.ok) return zzMalen(i);
   tischMerken(i, e); let h = `<h2>${t.ergebnisT}</h2>`;
   if (sh.alibi) {
     const A = F.ALIBI[e.acc];
@@ -1417,6 +1428,7 @@ function endeSeite2(i) {
   if (e.stat.ueber && sieg) h += `<p class="mut" style="text-align:center">${t.nachspielS}</p>`;
   if (e.gw && sieg) h += `<p class="mut" style="text-align:center">${esc(F.G.gwS || t.gwS)}</p>`;
   h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
+  h += zzErgebnis();
   if (sieg && F.EPILOG) h += `${F.EPILOG.img ? `<img class="aktbild" src="${bild(F.EPILOG.img)}" alt="" loading="lazy">` : ''}<div class="evtext">${esc(F.EPILOG.x)}${hoer('epilog')}</div>${F.EPILOG.dazu ? `<div class="sprech sie">${esc(F.EPILOG.dazu)}${hoer('epilog.dazu')}</div>` : ''}${(e.epi || []).map(k => (F.EPILOGZ || [])[k] ? `<div class="evtext">${esc(F.EPILOGZ[k])}${hoer('epilogz.' + k)}</div>` : '').join('')}`;
   if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${F.GAPS.map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortF(k, e.gruppe[k]))}${sieg ? (e.richtig[k] ? ' ✓' : ' ✗') : ''}</td></tr>`).join('')}</table></div>`;
   if (e.out === 'confess' && window.tfArchiv) h += tfArchiv.gruppe(aktFall());
@@ -1437,7 +1449,7 @@ function endeSeite(i) {
     else h += `<div class="sprech sys">${esc(F.FIN.free)}${hoer('fin.free')}</div>`;
   }
   const N = F.NEWS[e.out] || F.NEWS.wrong_x;
-  h += `<div class="zeitung"><div class="kopfz">${t.zeitungK}</div><h3>${esc(N[0])}</h3><p>${esc(N[1])}</p></div>`;
+  if (!(zz() && zz().ergebnis && zz().ergebnis.ende !== 'niemand')) h += `<div class="zeitung"><div class="kopfz">${t.zeitungK}</div><h3>${esc(N[0])}</h3><p>${esc(N[1])}</p></div>`;
   h += `<div class="sterne">${'★'.repeat(e.stars)}<i>${'★'.repeat(5 - e.stars)}</i></div>`;
   if (e.stat.ueber && e.out === 'confess') h += `<p class="mut" style="text-align:center">${t.nachspielS}</p>`;
   h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
@@ -1447,6 +1459,108 @@ function endeSeite(i) {
   if (e.out === 'confess' && window.tfArchiv) h += tfArchiv.gruppe(aktFall());
   h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
   return h;
+}
+
+/* ---------- „Zwei Zeitungen“: zweite Spielart (Texte F.ZZ aus dem Fallpaket, Stand S.g.zz) ---------- */
+const zz = () => (S && S.g && S.g.zz && F && F.ZZ && S.g.zz) || null;
+const zU = k => esc(F.ZZ.UI[k] || '');
+const zzVon = r => Object.keys(F.ZZ.MAPPEN).find(n => F.ZZ.MAPPEN[n].includes(r));
+const zzName = n => (F.ZZ.SEITEN[n] || {}).t || '';
+const zzFehler = w => !w || !w.startsWith('zz_') || !F || !F.ZZ ? '' : w === 'zz_fehlt' ? F.ZZ.TAUSCH.fehlt : F.ZZ.UI['f_' + w] || '';
+const zzDrueben = () => Object.keys(F.ZZ.SEITEN).find(n => n !== zz().seite);
+const zzTitel = l => l.map(x => `<b>${esc(titel(x))}</b>`).join('');
+const zeigt = i => zz() ? zz().dran === zz().seite || !(zz().seiten[zz().dran] || []).some(p => wartetAuf().includes(p)) : leitet(i);
+const zzSperrt = () => { const z = zz(); return !z ? '' : z.schluss && z.schluss.offen ? F.ZZ.UI.f_zz_schluss : z.name && z.name.offen ? F.ZZ.UI.f_zz_name : ''; };
+function zzWahl(leitung) {
+  if (!fOk() || !F.ZZ) return '';
+  const k = (art, titelT, x) => `<button class="rolle ${(S.art || '') === art ? 'meine' : ''}" style="width:100%;margin-bottom:8px" data-a="zzart" data-w="${art}" aria-pressed="${(S.art || '') === art}" ${leitung ? '' : 'disabled'}><b>${esc(titelT)}</b>${esc(x.startsWith(titelT + '.') ? x.slice(titelT.length + 1).trim() : x)}</button>`;
+  return `<h2>${esc(F.ZZ.WAHL.t)}</h2>${k('', F.ZZ.UI.normalT, F.ZZ.WAHL.normal)}${k('zeitungen', F.ZZ.NAME, F.ZZ.WAHL.zeitungen)}${leitung ? '' : `<p class="mut">${zU('nurLeitung')}</p>`}`;
+}
+function zzAuftakt() {
+  const z = zz(); if (!z) return '';
+  return `<div class="tw">${esc(F.ZZ.NAME)}</div><div class="evtext">${esc(F.ZZ.AUFTAKT)}</div>${z.seite ? `<div class="card"><div class="tw">${zU('seite')}</div><h2 style="margin:4px 0">${esc(zzName(z.seite))}</h2><p>${esc(F.ZZ.SEITEN[z.seite].x)}</p></div>` : ''}<div class="unter">${zU('regeln')}</div>${F.ZZ.REGELN.map(([a, b]) => `<div class="zzz"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}<div style="height:12px"></div><button class="pri" data-a="zu">${zU('weiter')}</button>`;
+}
+const zzStand = z => `<div class="zzt">${Object.keys(z.zeilen).map(n => `<div class="${n === z.seite ? 'wir' : ''}"><span>${esc(zzName(n))}</span><b>${z.zeilen[n]}</b><small class="mut">${zU('zeilen')}</small></div>`).join('')}</div>`;
+function zzMeldung(m) {
+  const T1 = F.ZZ.TAUSCH, z = zz();
+  if (m.art === 'leck') return `<div class="zzz">${esc(T1.leck)}${zzTitel(m.x)}</div>`;
+  if (m.art === 'geschenk') return `<div class="zzz">${esc(T1.geschenk)}<b>${esc(zzName(m.von))}${dp()} ${esc(titel(m.x[0]))}</b></div>`;
+  if (m.art === 'tausch') return `<div class="zzz">${esc(T1.ja)}${zzTitel(m.x)}</div>`;
+  if (m.art === 'nein') return `<div class="zzz">${esc(T1.nein)}</div>`;
+  if (m.art === 'vale') return `<div class="zzz">${esc(F.ZZ.VALE[m.wahl])}</div>`;
+  if (m.art === 'name') return `<div class="zzz">${m.grund ? esc(F.ZZ.NAMEN.gleich) + ' ' + esc(F.ZZ.NAMEN[m.grund]) : ''}<b>${esc(zzName(m.von))} ${zU('bekommtName')}</b></div>`;
+  if (m.art === 'blatt') return `<div class="zzz">${esc(F.ZZ.SCHLUSS.auf)}</div>` + Object.keys(F.ZZ.SEITEN).map(n => { const w = m.wahl[n] || {}; const x = w.was === 'eigen' ? titel(w.x) : w.was === 'sensation' ? F.ZZ.SENSATIONEN[n][w.x].x : w.gesperrt ? F.ZZ.UI.gesperrt : n === z.seite ? F.ZZ.SCHLUSS.leer : '–'; return `<div class="zzb"><small>${esc(zzName(n))}</small>${esc(x)}</div>`; }).join('');
+  return '';
+}
+function zzAbstimmung(i) {
+  const z = zz(); let h = '';
+  const karte = (was, v, darf, text, opt) => `<div class="card"><div class="tw">${t.entscheiden}</div><h2 style="margin-top:4px">${esc(F.EVENTS[v.i].t)}</h2><div class="evtext">${esc(F.EVENTS[v.i].x)}</div><p style="margin:10px 0;font-weight:600">${esc(text)}</p>${!darf ? '' : v.abgegeben.includes(pid) ? `<p class="mut">${zU('stimmeDa')}</p>` : opt.map(([id, x]) => `<button class="opt" data-a="zzstimme" data-was="${was}" data-w="${id}">${esc(x)}</button>`).join('')}${was === 'name' && v.abgegeben.length && leitet(i) ? `<div style="height:8px"></div><button class="ghost klein" data-a="zzzaehl">${zU('zaehlen')}</button>` : ''}</div>`;
+  if (z.name && z.name.offen) h += karte('name', z.name, !!z.seite, F.ZZ.NAMEN.frage, Object.keys(F.ZZ.SEITEN).map(n => [n, zzName(n)]));
+  if (z.vale && z.vale.offen) { const wer = z.seite === F.ZZ.VALEWER, E = F.EVENTS[z.vale.i]; h += karte('vale', z.vale, wer, F.ZZ.VALE[z.seite] || '', E.chid.map((id, k) => [id, ohneKlammer(E.ch[k])])); }
+  return h;
+}
+function zzSchluss(i) {
+  const z = zz(), c = z.schluss; let h = zzAbstimmung(i);
+  if (S.runde !== 'besprechung' || !c || !c.offen) return h;
+  const mein = z.seite && c.fertig.includes(z.seite);
+  h += `<div class="card"><div class="tw">${zU('schluss')} ${c.nr}</div><p style="margin:6px 0 10px;font-weight:600">${esc(mein ? c.wahl[z.seite] && c.wahl[z.seite].gesperrt ? F.ZZ.UI.gesperrt : F.ZZ.SCHLUSS.warten : F.ZZ.SCHLUSS.ruf)}</p>`;
+  if (!mein && z.seite) h += `<button data-a="zzeigen" ${z.druckbar.length ? '' : 'disabled'}>${esc(F.ZZ.SCHLUSS.eigen)}</button>${z.druckbar.length ? '' : `<p class="mut" style="margin:6px 0">${zU('keineErk')}</p>`}<div class="unter">${esc(F.ZZ.SCHLUSS.sensation)}</div>${z.sens.length ? z.sens.map(k => `<button class="opt" data-a="zzsens" data-k="${k}">${esc(F.ZZ.SENSATIONEN[z.seite][k].x)}</button>`).join('') : `<p class="mut">${zU('keineSens')}</p>`}<div style="height:10px"></div><button class="ghost" data-a="zznichts">${esc(F.ZZ.SCHLUSS.nichts)}</button>`;
+  return h + '</div>';
+}
+function zzKopf(i) {
+  const z = zz(); if (!z) return '';
+  let h = '';
+  const a = z.angebot, T1 = F.ZZ.TAUSCH;
+  if (a && z.seite) h += a.von === z.seite
+    ? `<div class="card"><p style="font-weight:600">${zU('unterwegs')}</p><p>${esc(T1.biete)}<b>${esc(titel(a.x))}</b></p><p>${esc(T1.suche)}<b>${esc(titel(a.y))}</b></p><div style="height:8px"></div><button class="ghost klein" data-a="zzantwort" data-n="${a.nr}">${zU('zurueck')}</button></div>`
+    : `<div class="banner"><b>${esc(T1.frage)}</b><p style="margin-top:8px">${zU('bekommt')} <b>${esc(titel(a.x))}</b></p><p>${zU('gebt')} <b>${esc(titel(a.y))}</b></p><div style="height:10px"></div><button class="pri" data-a="zzantwort" data-n="${a.nr}" data-ja="1">${zU('ja')}</button><div style="height:8px"></div><button data-a="zzantwort" data-n="${a.nr}">${zU('nein')}</button></div>`;
+  h += `<div class="card"><div class="tw">${zU('seite')}</div><b>${esc(zzName(z.seite))}</b>${zzStand(z)}<p class="mut">${zU('verdeckt')}${dp()} ${Object.keys(z.nur).map(n => `<span style="white-space:nowrap">${esc(zzName(n))} ${z.nur[n]}</span>`).join(' · ')}</p>`;
+  if (z.seite) h += `<div style="height:10px"></div><button data-a="zztausch" ${z.tausche && !a && z.geben.length && z.drueben.length ? '' : 'disabled'}>${zU('tauschen')}</button><p class="mut" style="margin:4px 0 8px">${zU('nochTausch')} ${z.tausche}</p><button data-a="zzschenk" ${z.geben.length ? '' : 'disabled'}>${zU('schenken')}</button>`;
+  if (z.auftrag) h += `<div class="unter">${zU('auftrag')}</div><p>${esc(F.ZZ.AUFTRAEGE[z.seite][z.auftrag.k])}</p>${z.auftrag.erfuellt === null ? '' : `<p class="mut" style="margin-top:4px">${z.auftrag.erfuellt ? '✓ ' + zU('erfuellt') : zU('verpasst')}</p>`}`;
+  if (z.strasse.length) { const l = z.strasse.slice().reverse(); h += `<div class="unter">${zU('strasse')}</div>${zzMeldung(l[0])}${l.length > 1 ? `<details class="frueher" ${klapp('zzstr')}><summary>${t.frueher} (${l.length - 1})</summary>${l.slice(1).map(zzMeldung).join('')}</details>` : ''}`; }
+  if (z.konto && z.konto.length) h += `<details class="frueher" ${klapp('zzkonto')}><summary>${zU('konto')}</summary>${zzKonto(z.konto)}</details>`;
+  return h + `<div style="height:10px"></div><button class="ghost klein" data-a="zzregeln">${zU('regeln')}</button></div>`;
+}
+const zzKonto = l => l.map(k => `<div class="reihe" style="margin:4px 0"><span>${zU('g_' + k.g)}${k.x ? `<br><small class="mut">${esc(titel(k.x))}</small>` : ''}</span><b style="flex:none">${k.n > 0 ? '+' : '−'}${Math.abs(k.n)}</b></div>`).join('');
+// Pier: beide Seiten halten zugleich ein Ende der Schnur
+let zzHalt = false, zzUhr = 0;
+function zzSchnur(i) { return `<div class="card"><p style="font-weight:600;margin-bottom:12px">${esc(F.ZZ.FINALE.schnur)}</p>${zz().seite ? `<button class="zzh" data-zzhalt>${zU('enden')}</button>` : ''}<div id="zzhs">${zzHaltText()}</div>${leitet(i) ? `<div style="height:10px"></div><button class="ghost klein" data-a="zzschnurweg">${zU('ueberspringen')}</button>` : ''}</div>`; }
+const zzHaltText = () => { const z = zz(); return z.schnur.beide ? `<p style="margin-top:10px">${zU('zuEnd')}</p>` : Object.keys(z.seiten).map(n => `<p class="mut" style="margin-top:8px">${esc(zzName(n))} ${zU(z.seiten[n].some(p => z.schnur.halt.includes(p)) ? 'haelt' : 'fehltNoch')}</p>`).join(''); };
+function zzSchnurStand() { const el = document.getElementById('zzhs'); if (el) el.innerHTML = zzHaltText(); clearTimeout(zzUhr); if (zz().schnur.beide) zzUhr = setTimeout(() => { if (zzHalt) senden({ t:'schnur', an:true, fertig:true }); }, 3000); }
+function zzLos(e) { if (!zzHalt) return; zzHalt = false; clearTimeout(zzUhr); document.querySelectorAll('.zzh').forEach(b => b.classList.remove('an')); if (S && zz() && zz().schnur && !zz().schnur.ok) senden({ t:'schnur', an:false }); }
+['pointerup', 'pointercancel', 'blur'].forEach(n => window.addEventListener(n, zzLos)); document.addEventListener('visibilitychange', () => { if (document.hidden) zzLos(); });
+// Nach dem Urteil: alle malen den Namen, zwei Punkte gehören je einer Seite
+function zzMalen(i) {
+  const m = zz().malen, W = F.ZZ.MALEN.split(' '), n = m.wer.length, N = W.join('').length; let k = 0;
+  const b = (j, x) => `<button data-a="zzmal" data-k="${j}" class="${m.da.includes(j) ? 'da' : ''} ${m.wer[j] === pid ? 'mein' : ''}" ${m.da.includes(j) || (m.wer[j] !== pid && wartetAuf().includes(m.wer[j])) ? 'disabled' : ''} aria-label="${esc(x)}">${m.da.includes(j) || m.wer[j] === pid ? x : ''}</button>`;
+  return `<h2>${esc(F.EVENTS && W.length ? F.ZZ.FINALE.name.split(/(?<=[.!?])\s/)[0] : '')}</h2><p>${esc(F.ZZ.FINALE.name.split(/(?<=[.!?])\s/).slice(1).join(' '))}</p><p class="mut" style="margin-top:8px">${zU('deine')}</p><div class="zzm">${W.map(w => `<div>${[...w].map(c => { const j = k++; return c === 'Ü' ? `<span class="ue"><i>${b(n - 2, '•')}${b(n - 1, '•')}</i>${b(j, 'U')}</span>` : b(j, c); }).join('')}</div>`).join('')}</div>${leitet(i) ? `<button class="ghost klein" data-a="zzmalweg">${zU('ueberspringen')}</button>` : ''}`;
+}
+function zzErgebnis() {
+  const z = zz(), e = z && z.ergebnis; if (!e) return ''; const E = F.ZZ.ENDEN[e.ende];
+  let h = `<div class="card">`;
+  if (e.ende !== 'niemand') {
+    h += `<div class="tw">${esc(F.ZZ.ZAEHLEN.auf)}</div>`;
+    for (const n of Object.keys(e.sens)) for (const q of e.sens[n]) { const Q = F.ZZ.SENSATIONEN[n][q.k]; h += `<div class="zzb"><small>${esc(zzName(n))}</small>${esc(Q.x)}</div><p style="margin:0 0 12px">${esc(Q.danach)} <span class="mut">${esc(q.wahr ? F.ZZ.ZAEHLEN.wahr : q.erlassen ? F.ZZ.UI.erlassen : F.ZZ.ZAEHLEN.falsch)}</span></p>`; }
+    h += zzStand(z);
+    for (const n of Object.keys(z.alleKonten || {})) if (z.alleKonten[n].length) h += `<details class="frueher" ${klapp('zzk' + n)}><summary>${zU('konto')}${dp()} ${esc(zzName(n))}</summary>${zzKonto(z.alleKonten[n])}</details>`;
+  }
+  return h + `</div><div class="zeitung"><h3>${esc(E[0])}</h3><p>${esc(E[1])}</p>${e.ende === 'niemand' ? '' : `<p style="margin-top:10px">${esc(F.ZZ.SCHLUSSWORT)}</p>`}</div>`;
+}
+function zzTu(a, d) {
+  const fertig = o => { senden(o); blatt = null; blattLen = -1; zeichneBlatt(); };
+  if (a === 'zzart') senden({ t:'art', art:d.w || null });
+  else if (a === 'zzregeln') oeffne({ typ:'zzauf' });
+  else if (a === 'zztausch') waehle(F.ZZ.UI.bieteT, '', () => (zz() || {}).geben || [], x => waehle(F.ZZ.UI.sucheT, F.ZZ.UI.nurKopf, () => (zz() || {}).drueben || [], y => fertig({ t:'bieten', x, y }), blatt));
+  else if (a === 'zzschenk') waehle(F.ZZ.UI.schenkeT, F.ZZ.UI.schenkeH, () => (zz() || {}).geben || [], x => fertig({ t:'schenken', x }));
+  else if (a === 'zzantwort') senden({ t:'angebot', nr:+d.n, ja:!!d.ja });
+  else if (a === 'zzeigen') waehle(F.ZZ.UI.druckT, F.ZZ.SCHLUSS.eigen, () => (zz() || {}).druckbar || [], x => fertig({ t:'drucken', was:'eigen', x }));
+  else if (a === 'zzsens') senden({ t:'drucken', was:'sensation', x:+d.k });
+  else if (a === 'zznichts') senden({ t:'drucken', was:'nichts' });
+  else if (a === 'zzstimme') senden({ t:'zzstimme', was:d.was, wahl:d.w });
+  else if (a === 'zzzaehl') senden({ t:'zzauszaehlen' });
+  else if (a === 'zzschnurweg') senden({ t:'schnur', weiter:true });
+  else if (a === 'zzmal') senden({ t:'malen', i:+d.k });
+  else if (a === 'zzmalweg') senden({ t:'malen', weiter:true });
 }
 
 function warteraum() {
@@ -1464,10 +1578,10 @@ function warteraum() {
     <div style="height:8px"></div>${druckKnopf('margin-top:6px')}
     <h2>${t.dabei} (${S.spieler.length}/${S.max})</h2><div class="card">` +
     S.spieler.map(p => `<div class="sp"><span class="dot ${p.online ? 'on' : ''}"></span><div><div class="n">${esc(p.name)}${p.pid === pid ? ' ('+t.du+')' : ''}${S.gastgeber === p.pid ? ' <span class="stern">★</span> <span class="r">' + t.gast + '</span>' : ''}</div><div class="r">${p.rolle ? rollenName(p.rolle, p.anrede) : '–'}</div></div></div>`).join('') + '</div>' +
-    `<h2>${t.rolleW}</h2><div class="rollen">` + ROLLEN_REIHE.map(r => {
+    zzWahl(leitung) + `<h2>${t.rolleW}</h2><div class="rollen">` + ROLLEN_REIHE.map(r => {
       const wer = S.spieler.find(p => p.rolle === r);
       const meine = wer && wer.pid === pid;
-      return `<button class="rolle ${meine ? 'meine' : ''} ${wer && !meine ? 'belegt' : ''}" data-a="rolle" data-r="${r}" ${wer && !meine ? 'disabled' : ''}><b>${rollenName(r, i.anrede)}</b>${esc(rolleTx(r)[2])}<span class="wer">${wer ? esc(wer.name) : t.frei}</span></button>`;
+      return `<button class="rolle ${meine ? 'meine' : ''} ${wer && !meine ? 'belegt' : ''}" data-a="rolle" data-r="${r}" ${wer && !meine ? 'disabled' : ''}><b>${rollenName(r, i.anrede)}</b>${S.art && fOk() && F.ZZ ? `<span class="stern">${esc(zzName(zzVon(r)))}</span><br>` : ''}${esc(rolleTx(r)[2])}<span class="wer">${wer ? esc(wer.name) : t.frei}</span></button>`;
     }).join('') + `</div><div style="height:10px"></div><button class="ghost" data-a="rolle" data-r="">${t.zufall}</button><div style="height:22px"></div>`;
   if (leitung) h += `<button class="pri" data-a="start" ${S.spieler.length < S.min ? 'disabled' : ''}>${t.start}</button><p class="mut" style="text-align:center;margin-top:6px">${t.ab2}</p>`;
   else h += `<p class="tw" style="text-align:center">${t.wartAuf} ${esc(name(S.gastgeber))} …</p>`;
@@ -1487,6 +1601,7 @@ function waehle(titelT, hinweis, liste, auf, zurueck) { oeffne({ typ:'wahl', tit
 function binden(root) {
   const pin = document.getElementById('pin'); if (pin) pin.onkeydown = e => { if (e.key === 'Enter') { const b = app.querySelector('[data-a="heften"]'); if (b) b.click(); } };
   root.querySelectorAll('details[data-klapp]').forEach(x => x.ontoggle = () => { if (x.open) offenKlapp.add(x.dataset.klapp); else offenKlapp.delete(x.dataset.klapp); });
+  root.querySelectorAll('[data-zzhalt]').forEach(b => { b.oncontextmenu = e => e.preventDefault(); b.onpointerdown = e => { e.preventDefault(); if (zzHalt) return; zzHalt = true; b.classList.add('an'); senden({ t:'schnur', an:true }); }; });
   root.querySelectorAll('[data-vkauf]').forEach(x => x.onclick = () => { vkAuf = !x.parentNode.open; });
   root.querySelectorAll('[data-ton]').forEach(b => b.onclick = e => { e.stopPropagation(); ton(tonKeys(b.dataset.ton)); });
   root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
@@ -1495,6 +1610,7 @@ function binden(root) {
     else if (a === 'start') senden({ t:'start' });
     else if (a === 'verlassen') { senden({ t:'verlassen' }); verlasseRaum(); }
     else if (a === 'neugruppe') verlasseRaum();
+    else if (a.startsWith('zz')) zzTu(a, d);
     else if (a === 'fertig') senden({ t:'fertig' });
     else if (a === 'nichtfertig') senden({ t:'fertig', wert:false });
     else if (a === 'weiter') senden({ t:'weiter' });
@@ -1567,7 +1683,7 @@ function bemerke(alt, neu, altIch) {
   if (neu.phase !== 'laeuft' || !neu.g) return;
   // Neuer Akt: Auftaktblatt, je Gerät nur einmal
   const key = 'tf_akt_' + neu.code, gesehen = +(SS.get(key) || LS.get(key) || 0);
-  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { LS.set(key, neu.akt); } catch {} oeffne({ typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a', 'aktblatt.' + neu.akt] : []).concat('act.' + neu.akt)), 400); }
+  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { LS.set(key, neu.akt); } catch {} oeffne(neu.g.zz && neu.akt === 1 ? { typ:'zzauf', zurueck:{ typ:'akt', akt:1 } } : { typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a', 'aktblatt.' + neu.akt] : []).concat('act.' + neu.akt)), 400); }
   // Neue Orte in meinen Mappen: kurz melden, weil sie oft durch den Fund eines anderen aufgehen
   if (alt && alt.g && v2() && altIch && ICH) { const orte = I => new Set(Object.values(I.mappen).flatMap(m => m.spots.map(s => (F.SPOTS[s.id] || {}).loc))); const vor = orte(altIch), da = [...orte(ICH)].filter(x => x && !vor.has(x)); if (da.length) toast(t.neuOrt + dp() + ' ' + da.map(x => F.LOCN[x] || x).join(', ')); }
   // Vorspann des Finales: auf jedem Gerät einmal, solange noch nichts vorgelegt ist

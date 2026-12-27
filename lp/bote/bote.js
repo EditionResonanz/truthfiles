@@ -19,7 +19,8 @@ const PLAN={
  1:{0:{a:'brief',w:'schirm',hand:'feder'},1:{a:'licht'},2:{a:'depesche'}},
  2:{0:{a:'brief',w:'helm',hand:'tinte',kopf:'On His Majesty’s Service',fuss:'Metropolitan Police'},1:{a:'zeitung',b:'t2'},3:{a:'besuch',w:'junge'}},
  3:{0:{a:'telefon',hin:1},5:{a:'zeitung',b:'t3'},6:{a:'brief',w:'junge',hand:'maschine',kopf:'Chicago Daily Ledger'},8:{a:'besuch',w:'schirm'},9:{a:'telefon'},10:{a:'telefon'}},
- 4:{courrier:{a:'zeitung',b:'t4'},dec_zeitung:{a:'besuch',w:'hut'},laden_zu:{a:'besuch',w:'melone'},mathilde_fort:{a:'telefon'}}};
+ 4:{courrier:{a:'zeitung',b:'t4'},dec_zeitung:{a:'besuch',w:'hut'},laden_zu:{a:'besuch',w:'melone'},mathilde_fort:{a:'telefon'}},
+ 6:{zwei_jungen:{a:'zeitung',b:'t6'},ente:{a:'besuch',w:'hut'},flucht_c:{a:'besuch',w:'junge'},flucht_l:{a:'besuch',w:'junge'}}};
 const T={ // DE, EN, FR, IT
  klopft:['Es klopft.','A knock at the door.','On frappe à la porte.',"Bussano alla porta.","Llaman a la puerta."],herein:['Herein!','Come in!','Entrez\u202f!',"Avanti!","¡Adelante!"],
  brief:['Unter der Tür liegt ein Brief.','A letter has been slipped under the door.','Une lettre a été glissée sous la porte.',"Sotto la porta c’è una lettera.","Hay una carta debajo de la puerta."],aufheben:['Aufheben','Pick it up','Ramasser',"Raccogli","Recogerla"],
@@ -30,7 +31,7 @@ const T={ // DE, EN, FR, IT
  boten:['Durch Boten','By hand','Par porteur',"Tramite fattorino","En mano"],privat:['Persönlich','Personal','Personnel',"Personale","Personal"],schild:['Ermittlungen','Investigations','Enquêtes',"Investigazioni","Investigaciones"]};
 
 /* ---------- Bilder und Klänge ---------- */
-const BI={},TISCH={t1:['t1_an'],t2:['t2_an','t2_zeit'],t3:['t3_an','t3_zeit'],t4:['t4_an']};
+const BI={},TISCH={t1:['t1_an'],t2:['t2_an','t2_zeit'],t3:['t3_an','t3_zeit'],t4:['t4_an'],t6:['t6_an']};
 const bilder=p=>({brief:()=>['tuer',p.w+'_f',p.w+'_n',p.w+'_a','brief_v','brief_t','brief_k','siegel_o','siegel_u'],besuch:()=>['tuer','flur',p.w+'_f',p.w+'_n',p.w+'_a',p.w+'_v'],
  licht:()=>['t1_aus','t1_an'],depesche:()=>['t1_an','t1_brief','t1_taste'],zeitung:()=>TISCH[p.b],telefon:()=>['tel','tel_h','tel_k','tel_g']})[p.a]();
 const laden=p=>({brief:()=>[klopf(p).n,'b_schieb','b_siegel','x_schritte_innen','x_papier'],besuch:()=>[klopf(p).n,'x_tuer','x_schritte_innen'],

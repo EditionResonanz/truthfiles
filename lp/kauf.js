@@ -8,7 +8,7 @@
      tfKauf.schranke({fall:'fall2', lang:'de', titel:'…', text:'…', onFrei(){…}, onSpaeter(){…}})
                                                  → zeigt das Kaufblatt; onFrei läuft sofort, wenn schon gekauft
      tfKauf.wennFrei(fn)                         → fn() nach jedem neuen Kauf (z. B. Rückkehr von Stripe)
-   Produkte: fall1_rest 2,99 € (Rest von Fall 1), fall2 4,99 €, fall3 4,99 €, fall4 4,99 €, fall5 4,99 €, paket3 9,99 € (Fall 1 bis 3).
+   Produkte: fall1_rest 2,99 € (Rest von Fall 1), fall2 4,99 €, fall3 4,99 €, fall4 4,99 €, fall5 4,99 €, fall6 4,99 €, paket3 9,99 € (Fall 1 bis 3).
 
    Zusatz „Freies Verhör mit Live-Stimme“ (0,99 € je Fall, 2,79 € für alle drei), nur solange die Kasse ihn verkauft:
      tfKauf.schranke({fall, lang, stimme:true})  → Fall nicht gekauft: Kaufblatt mit hervorgehobenem Häkchen (nie vorausgewählt);
@@ -27,9 +27,10 @@ const PRODUKTE = {
   fall3: {faelle: ['fall3'], preis: '4,99 €', preisEn: '€4.99', web: 'fall_einzel', fall: 'fall3'},
   fall4: {faelle: ['fall4'], preis: '4,99 €', preisEn: '€4.99', web: 'fall_einzel', fall: 'fall4'},
   fall5: {faelle: ['fall5'], preis: '4,99 €', preisEn: '€4.99', web: 'fall_einzel', fall: 'fall5'},
+  fall6: {faelle: ['fall6'], preis: '4,99 €', preisEn: '€4.99', web: 'fall_einzel', fall: 'fall6'},
   paket3: {faelle: ['fall1', 'fall2', 'fall3'], preis: '9,99 €', preisEn: '€9.99', web: 'paket3', fall: 'fall1-fall2-fall3'},
 };
-const FUER = {fall1: 'fall1_rest', fall2: 'fall2', fall3: 'fall3', fall4: 'fall4', fall5: 'fall5'};
+const FUER = {fall1: 'fall1_rest', fall2: 'fall2', fall3: 'fall3', fall4: 'fall4', fall5: 'fall5', fall6: 'fall6'};
 const ALLE = ['fall1', 'fall2', 'fall3'];   // die Fälle des Dreierpakets, NICHT alle verkäuflichen (die stehen in FUER)
 // Zusatz „Freies Verhör mit Live-Stimme“: im Browser eigene Zahlungslinks der Kasse (Fall + Stimme in einer Zahlung, oder nur die Stimme),
 // in der Store-App eigene Google-Play-Produkte. Verkauft wird er nur, wenn die Kasse es meldet (Schalter dort).
@@ -41,9 +42,10 @@ const MIT = {
   fall3: {web: 'fall_einzel_stimme', summe: '5,98 €', summeEn: '€5.98'},
   fall4: {web: 'fall_einzel_stimme', summe: '5,98 €', summeEn: '€5.98'},
   fall5: {web: 'fall_einzel_stimme', summe: '5,98 €', summeEn: '€5.98'},
+  fall6: {web: 'fall_einzel_stimme', summe: '5,98 €', summeEn: '€5.98'},
   paket3: {web: 'paket3_stimme', summe: '12,78 €', summeEn: '€12.78'},
 };
-const PLAY_STIMME = {fall1: 'stimme_fall1', fall2: 'stimme_fall2', fall3: 'stimme_fall3', fall4: 'stimme_fall4', fall5: 'stimme_fall5', alle: 'stimme_paket3'};
+const PLAY_STIMME = {fall1: 'stimme_fall1', fall2: 'stimme_fall2', fall3: 'stimme_fall3', fall4: 'stimme_fall4', fall5: 'stimme_fall5', fall6: 'stimme_fall6', alle: 'stimme_paket3'};
 const T = {
   de: {
     ortK: 'An der Kasse siehst du den genauen Betrag in deiner Währung.', titel: 'Der Fall geht weiter', frei1: 'Rest des Falls freischalten', frei: 'Fall freischalten', alle: 'Dreierpaket',
@@ -229,8 +231,9 @@ async function playPreise(){
   let m = null;
   try { m = await lies(Object.keys(PRODUKTE).concat(Object.values(PLAY_STIMME))); } catch (e) {}
   if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE)); } catch (e) { m = null; } }
-  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall5')); } catch (e) { m = null; } }
-  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall4' && k !== 'fall5')); } catch (e) { m = null; } }
+  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall6')); } catch (e) { m = null; } }
+  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall5' && k !== 'fall6')); } catch (e) { m = null; } }
+  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall4' && k !== 'fall5' && k !== 'fall6')); } catch (e) { m = null; } }
   if (m) playPr = m;
   return m;
 }
@@ -410,6 +413,7 @@ const NAMEN = {
   fall3: {de: 'Das Lösegeld von Kenwood', en: 'The Kenwood Ransom', fr: 'La Rançon de Kenwood', it: "Il riscatto di Kenwood", es: 'El rescate de Kenwood'},
   fall4: {de: 'Die Vermissten von Montmartre', en: 'The Missing of Montmartre', fr: 'Les Disparues de Montmartre', it: 'Le scomparse di Montmartre', es: 'Las desaparecidas de Montmartre'},
   fall5: {de: 'Das Schweigen von Bologna', en: 'The Silence of Bologna', fr: 'Le Silence de Bologne', it: 'Il silenzio di Bologna', es: 'El silencio de Bolonia'},
+  fall6: {de: 'Das Extrablatt von Manhattan', en: 'The Manhattan Extra', fr: 'L’Édition spéciale de Manhattan', it: 'L’edizione straordinaria di Manhattan', es: 'La edición extra de Manhattan'},
 };
 const B = {
   de: {eins: '„{n}“ ist jetzt vollständig freigeschaltet.', alle: 'Fall 1 bis 3 sind jetzt vollständig freigeschaltet.', mehr: 'Deine Fälle sind jetzt vollständig freigeschaltet.',
@@ -422,7 +426,7 @@ const B = {
     zEins: 'Open Interrogation with Live Voice is now unlocked for “{n}”.', zAlle: 'Open Interrogation with Live Voice is now unlocked for Cases 1 to 3.', zMehr: 'Open Interrogation with Live Voice is now unlocked.', zDazu: 'Included: Open Interrogation with Live Voice.', zLos: 'Back to the case',
     dank: 'Thank you for your purchase. The payment is confirmed and the unlock is stored on this device.', mehrG: 'Playing on another device? Choose “Already bought? Unlock here” there and enter the email used for the purchase. You will get a code by email. One purchase works on up to 3 devices.', los: 'Start investigating', losN: 'Open case {z}: {n}', heim: 'Home', dankFl: 'Thank you for your purchase.'},
 };
-const fallVon = pfad => { const z = /^\/fall([2345])\//.exec(pfad); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(pfad) ? 'fall1' : ''; };
+const fallVon = pfad => { const z = /^\/fall([23456])\//.exec(pfad); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(pfad) ? 'fall1' : ''; };
 const istKaufseite = () => /^\/kauf\/?$/.test(location.pathname);
 function zumZiel(){
   let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); localStorage.removeItem('tf_kauf_wahl'); } catch (e) {}
@@ -928,7 +932,7 @@ async function schranke(o){
 
 // ---------- Kaufknopf im Spiel: auf dem Titelbild und im Archiv, von Anfang an sichtbar ----------
 // Die Schranke kommt erst am Ende von Akt I. Wer den Fall gleich ganz haben will, findet hier den Knopf dazu.
-const SEITE = (() => { const z = /^\/fall([2345])\//.exec(location.pathname); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; })();
+const SEITE = (() => { const z = /^\/fall([23456])\//.exec(location.pathname); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; })();
 const DIREKT = {
   de: {k: 'Ganzen Fall freischalten', t: 'Ganzen Fall freischalten', x: 'Akt I spielst du gratis. Mit der Freischaltung gehört dir der Fall bis zur Auflösung, ohne Unterbrechung.', drei: 'Fall 1 bis 3 im Paket {p} · −{s} %', spar1: 'Einführungspreis bis 31.03.2027 · −40 %', heim: 'Startseite'},
   it: {"k": "Sblocca il caso completo", "t": "Sblocca il caso completo", "x": "L’Atto I è gratis. Con lo sblocco il caso è tuo fino alla soluzione, senza interruzioni.", "drei": "casi 1, 2 e 3 in pacchetto {p} · −{s}%", "spar1": "Prezzo di lancio fino al 31 marzo 2027 · −40%", "heim": "Pagina iniziale"},
@@ -1013,7 +1017,7 @@ if (SEITE){
 }
 
 // Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
-try { const z = /^\/fall([2345])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
+try { const z = /^\/fall([23456])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
 window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler,
   stimme: hatStimme, stimmePreis, verhoerPass, verhoerPassInfo: neu => passHolen(!!neu), wennStimme: fn => hoererS.push(fn)};
 webRueckkehr();

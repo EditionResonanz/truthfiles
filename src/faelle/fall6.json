@@ -1,0 +1,1040 @@
+{
+ "nr": 6,
+ "spiel": "fall6/",
+ "bild": "lp/f6/pier-new-york-1897",
+ "og": "lp/f6/og.jpg",
+ "bg_wahr": "fall6/img/stadt.webp",
+ "bg_akte": "fall6/img/titel.webp",
+ "stimme_bild": "fall6/img/p_vale.webp",
+ "preis": "4.99",
+ "zeit": "1897-06",
+ "pos": [
+  [
+   0.337,
+   0.69,
+   -3
+  ],
+  [
+   0.333,
+   0.36,
+   2
+  ],
+  [
+   0.61,
+   0.67,
+   -2
+  ],
+  [
+   0.79,
+   0.27,
+   3
+  ]
+ ],
+ "pos_hoch": [
+  [
+   0.45,
+   0.7,
+   -3
+  ],
+  [
+   0.44,
+   0.36,
+   2
+  ],
+  [
+   0.79,
+   0.55,
+   -2
+  ],
+  [
+   0.83,
+   0.33,
+   3
+  ]
+ ],
+ "bild_x": "38%",
+ "start": [
+  0.16,
+  0.5
+ ],
+ "de": {
+  "case_slug": "das-extrablatt-von-manhattan",
+  "case_h": "Das Extrablatt von Manhattan",
+  "h1": "Das Extrablatt von Manhattan: True-Crime-Spiel nach einem wahren Fall, New York 1897",
+  "case_title": "Das Extrablatt von Manhattan – True-Crime-Spiel, 1897",
+  "case_description": "New York 1897: Die Zeitung hat den Fall gelöst, bevor die Polizei anfängt. True-Crime-Spiel nach wahrem Fall, voll vertont. Akt I gratis im Browser.",
+  "og_title": "Truth Files – Das Extrablatt von Manhattan",
+  "og_description": "Ein Toter im East River, und am selben Abend steht sein Name in der Zeitung. Ein wahrer Fall, New York 1897. Nur du fragst noch einmal nach.",
+  "search": "Vorstellungsseite des sechsten Falls von Truth Files, einem Krimispiel nach wahren historischen Fällen. New York 1897: Zwei Zeitungen streiten um einen Toten im Fluss, und am Pier wartet eine Frau. Mit einer Lampe sucht man einen Pier am East River ab, danach folgen Personen, Schauplätze, Spielablauf, Hörprobe und Fragen zum Fall.",
+  "ort": "New York",
+  "scene_label": "Auf dem Pier in New York",
+  "hero_alt": "Ein hölzerner Pier in New York 1897 im Nebel. Auf den Planken steht ein verschnürter Stapel Zeitungen, darauf liegt eine Schiebermütze. Dahinter ein Lastkahn und die Brooklyn Bridge.",
+  "based": "Nach einem wahren Fall · New York 1897",
+  "lines": [
+   "New York, im Juni 1897.",
+   "Es ist so heiß, dass die Leute auf den Dächern schlafen.",
+   "Um sieben Uhr abends rufen die Zeitungsjungen einen Namen aus."
+  ],
+  "big": "Seitdem sucht niemand mehr.",
+  "task": "Leuchte über den Pier.",
+  "task_touch": "Fahr mit dem Finger über das Bild. Sieh dir den Pier an.",
+  "task2": "Weiter. Hier ist noch etwas.",
+  "clues": [
+   {
+    "t": "Der Stapel",
+    "s": "Noch warm aus der Presse. In einer Stunde kennt die ganze Stadt den Namen."
+   },
+   {
+    "t": "Die Mütze",
+    "s": "Sie gehört einem Zeitungsjungen. Er ist zehn und kann die Schlagzeile auswendig."
+   },
+   {
+    "t": "Das lose Blatt",
+    "s": "Der Wind blättert schon um. Auf Seite zwei steht nichts mehr davon."
+   },
+   {
+    "t": "Die Brücke",
+    "s": "Darunter fließt der East River. Er gibt nicht alles zurück, was er bekommt."
+   }
+  ],
+  "verdict_h": "Sie hat vier Jahre gewartet.<br>Jetzt wartet sie nicht mehr.",
+  "verdict_q": "Alle lesen die Zeitung. Keiner fragt den Fluss. Übernehmen Sie diesen Fall, und fragen Sie mit mir!",
+  "verdict_who": "Johanna Lüders, Netzflickerin aus Geestemünde",
+  "mother_audio": "lp/audio/f6_de_johanna.mp3",
+  "accept": "Ermittlung starten",
+  "true_kicker": "Wahrer Kriminalfall · New York 1897",
+  "true_h": "Ein Toter.<br>Zwei Zeitungen.<br>Und ein Name in Großbuchstaben.",
+  "true_p": "Im East River wird ein Toter gefunden. Noch am selben Tag druckt der „New York Comet“ seinen Namen, und die Polizei nimmt eine Frau fest. Alles spricht dafür, dass der Fall vorbei ist. Nur steht am Pier Johanna Lüders mit ihrem Koffer, frisch aus Deutschland, und ihr Mann ist nicht gekommen. Die beiden Dinge haben nichts miteinander zu tun, sagt der Captain. Du hast zwei Tage, um das zu prüfen. Hinter diesem Fall steht ein Verbrechen, um das sich 1897 die größten Zeitungen New Yorks rissen. Namen sind verändert, der Kern ist echt.",
+  "board_h": "Alle wissen, was passiert ist.<br><em>Sie haben es gelesen.</em>",
+  "people": [
+   {
+    "id": "p_johanna",
+    "n": "Johanna Lüders",
+    "r": "Netzflickerin, 31",
+    "b": "Seit Samstag in Amerika. Sie erkennt an einem Knoten, wer ihn gebunden hat."
+   },
+   {
+    "id": "p_rourke",
+    "n": "Captain Dennis Rourke",
+    "r": "Detective Bureau, 54",
+    "b": "Für ihn ist der Fall gelöst. Alles andere ist ihm bei dieser Hitze zu viel."
+   },
+   {
+    "id": "p_vale",
+    "n": "Jasper Vale",
+    "r": "Reporter beim „New York Comet“, 28",
+    "b": "Schneller als die Polizei und stolz darauf. Fragt immer, ob er es drucken darf."
+   },
+   {
+    "id": "p_mabel",
+    "n": "Mabel Pell",
+    "r": "Assistentin eines Tauchkünstlers, 36",
+    "b": "Sitzt in Haft. Was sie sagt, glaubt ihr nur, wer keine Zeitung liest."
+   },
+   {
+    "id": "p_marsh",
+    "n": "Josiah Marsh",
+    "r": "Wärter der Totenhalle, 66",
+    "b": "Führt seit einunddreißig Jahren ein eigenes Buch. Nie hat jemand danach gefragt."
+   },
+   {
+    "id": "p_boone",
+    "n": "Harriet Boone",
+    "r": "Haushaltsseite der „Morning Lantern“, 58",
+    "b": "Schreibt über Zitronenkuchen. Sie rechnet nach, was andere nur behaupten."
+   }
+  ],
+  "orte_h": "Vom Pier bis nach Coney Island.",
+  "orte": [
+   {
+    "img": "barge_office",
+    "t": "Das Barge Office",
+    "p": "Hier kommt an, wer nach Amerika will. An der Tafel steht, wer abgeholt wurde. Und wer nicht.",
+    "alt": "Eine Ankunftshalle um 1897 mit einer Tafel voller Zettel, einer langen Bank und einem Gittertor zum Hafen"
+   },
+   {
+    "img": "coney_bude",
+    "t": "Die Bude auf Coney Island",
+    "p": "Musik, Zuckerwatte und ein Mann, der unter Wasser länger bleibt als alle anderen. Seit Samstag ist geschlossen.",
+    "alt": "Eine Schaubude auf Coney Island um 1897 mit einem großen Wassertank, einem alten Plakat und einer Taschenuhr am Pfosten"
+   },
+   {
+    "img": "zeitungsjungen",
+    "t": "Die Straße unter der Hochbahn",
+    "p": "Zwei Jungen, zwei Zeitungen, zwei Wahrheiten. Beide kosten einen Cent.",
+    "alt": "Zwei Zeitungsjungen mit Schiebermützen rufen unter der New Yorker Hochbahn ihre Blätter aus"
+   }
+  ],
+  "how_h": "Von Montag früh bis Mittwoch um acht.",
+  "steps": [
+   {
+    "img": "ev_extrablatt",
+    "alt": "Eine zusammengefaltete Zeitung auf Kopfsteinpflaster",
+    "no": "I",
+    "h": "Spuren sichern",
+    "p": "39 Indizien: Zeitungen, Quittungen, ein Stück Schnur. Manches davon steht nur im Kleingedruckten."
+   },
+   {
+    "img": "ev_brief_k",
+    "alt": "Ein handgeschriebener Brief auf einem Fischernetz",
+    "no": "II",
+    "h": "Verdächtige befragen",
+    "p": "Elf Menschen, 16 Lügen. Eine davon hat eine Auflage von 370.000 Stück."
+   },
+   {
+    "img": "ev_plakat",
+    "alt": "Ein buntes Plakat für eine Tauchvorführung",
+    "no": "III",
+    "h": "Anklage erheben",
+    "p": "Am Mittwoch um acht legt ein Boot ab. Bis dahin musst du es besser wissen als die Zeitung. Danach liest du, was damals wirklich geschah."
+   }
+  ],
+  "voice_h": "Jasper Vale hat die Schlagzeile schon fertig.",
+  "voice_p": "Der Fall ist komplett vertont, in fünf Sprachen. So klingt es, wenn der Reporter des „Comet“ vom Fahrrad springt.",
+  "voice_tag": "Hörprobe aus Akt I",
+  "audio": "lp/audio/f6_de_vale.mp3",
+  "audio_len": "0:09",
+  "file_tab": "Akte 6",
+  "case_meta": "New York 1897 · 2 bis 3 Stunden · 1 bis 12 Personen · ab 16",
+  "case_p": "Ein Toter, den die Zeitung schon kennt, ein Ehemann, der nicht am Pier steht, und eine Stadt, die lieber liest als nachfragt. Du hast Zeit bis Mittwoch um acht.",
+  "play_free": "Akt I gratis spielen",
+  "case_fine": "Der Rest kostet einmalig 4,99 €. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
+  "fakten": [
+   [
+    "Ort und Zeit",
+    "New York, Juni 1897"
+   ],
+   [
+    "Spieldauer",
+    "2 bis 3 Stunden, jederzeit unterbrechen"
+   ],
+   [
+    "Personen",
+    "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"
+   ],
+   [
+    "Geräte",
+    "Handy, Tablet, Laptop"
+   ]
+  ],
+  "fragen_h": "Fragen zu diesem True-Crime-Spiel.",
+  "fragen": [
+   {
+    "q": "Beruht „Das Extrablatt von Manhattan“ auf einem wahren Fall?",
+    "a": "Ja. Vorlage ist ein gelöster Kriminalfall aus New York von 1897. Namen, Orte und Nebenhandlungen sind verändert. Hast du Anklage erhoben, erfährst du, was damals wirklich geschah."
+   },
+   {
+    "q": "Ab welchem Alter ist der Fall geeignet?",
+    "a": "Ab 16 Jahren. Es geht um einen Toten im Fluss und um Menschen, die daran verdienen. Gewalt wird nicht gezeigt."
+   },
+   {
+    "q": "Kann ich mit diesem Fall anfangen?",
+    "a": "Ja. Die Fälle hängen nicht voneinander ab, du kannst mit jedem beginnen. Wer mehrere löst, entdeckt im Archiv zusätzlich eine Geschichte, die sie verbindet."
+   },
+   {
+    "q": "Wie viele können mitspielen?",
+    "a": "Eine Person bis zwölf. Allein führst du die Ermittlung selbst, zu zweit reicht ein Bildschirm, an dem ihr beratet, wer lügt. Als Gruppe verteilt ihr die Akte auf 2 bis 6 Geräte, am selben Tisch oder alle von zu Hause aus per Videoanruf. Akt I kostet auch in der Gruppe nichts, ab Akt II braucht eine Person den freigeschalteten Fall.",
+    "link": [
+     "/g/?f=fall6&lang=de",
+     "Gruppe für Fall 6 eröffnen"
+    ]
+   },
+   {
+    "q": "Was kostet das Spiel?",
+    "a": "Akt I ist gratis. Der Rest des Falls kostet einmalig 4,99 €. Es gibt kein Abo und keine Werbung."
+   }
+  ]
+ },
+ "en": {
+  "case_slug": "the-manhattan-extra",
+  "case_h": "The Manhattan Extra",
+  "h1": "The Manhattan Extra: a true crime game based on a real case, New York 1897",
+  "case_title": "The Manhattan Extra – True Crime Game, New York 1897",
+  "case_description": "New York, 1897: the newspaper solved the case before the police even started. A true crime game based on a real case, fully voiced. Play Act I free online.",
+  "og_title": "Truth Files – The Manhattan Extra",
+  "og_description": "A dead man in the East River, and that same evening his name is in the paper. A true case, New York 1897. You’re the only one still asking questions.",
+  "search": "Page introducing the sixth case of Truth Files, a murder mystery game based on true historical cases. New York, 1897: two newspapers fight over a dead man in the river while a woman waits on the pier. Visitors search a pier on the East River with a lamp, then meet the people, the places, how the game works, a voice sample and questions about the case.",
+  "ort": "New York",
+  "scene_label": "On the pier in New York",
+  "hero_alt": "A wooden pier in New York in 1897, in the fog. On the planks stands a tied-up stack of newspapers with a newsboy’s cap on top. Behind it, a barge and the Brooklyn Bridge.",
+  "based": "Based on a true case · New York 1897",
+  "lines": [
+   "New York, June 1897.",
+   "It’s so hot that people are sleeping on the rooftops.",
+   "At seven in the evening, the newsboys start shouting a name."
+  ],
+  "big": "Since then, nobody has been looking.",
+  "task": "Shine the lamp across the pier.",
+  "task_touch": "Move your finger across the picture. Look at the pier.",
+  "task2": "Keep going. There is something else here.",
+  "clues": [
+   {
+    "t": "The stack",
+    "s": "Still warm from the press. An hour from now the whole city will know the name."
+   },
+   {
+    "t": "The cap",
+    "s": "It belongs to a newsboy. He’s ten, and he knows the headline by heart."
+   },
+   {
+    "t": "The loose page",
+    "s": "The wind is already turning it. There’s nothing more about it on page two."
+   },
+   {
+    "t": "The bridge",
+    "s": "The East River runs beneath it. It doesn’t give back everything it takes."
+   }
+  ],
+  "verdict_h": "She waited four years.<br>She’s done waiting.",
+  "verdict_q": "Everybody reads the paper. Nobody asks the river. Take this case, and ask with me!",
+  "verdict_who": "Johanna Lüders, net mender from Geestemünde, Germany",
+  "mother_audio": "lp/audio/f6_en_johanna.mp3",
+  "accept": "Start investigating",
+  "true_kicker": "A true case · New York 1897",
+  "true_h": "One dead man.<br>Two newspapers.<br>And a name in capital letters.",
+  "true_p": "A dead man is found in the East River. That very day the “New York Comet” prints his name, and the police arrest a woman. By all appearances the case is over. But on the pier stands Johanna Lüders with her suitcase, just off the boat from Germany, and her husband hasn’t come. One has nothing to do with the other, says the captain. You have two days to check. Behind this case is a crime that New York’s biggest newspapers fought over in 1897. The names have been changed; the heart of it is real.",
+  "board_h": "Everyone knows what happened.<br><em>They read it in the paper.</em>",
+  "people": [
+   {
+    "id": "p_johanna",
+    "n": "Johanna Lüders",
+    "r": "Net mender, 31",
+    "b": "In America since Saturday. She can look at a knot and tell you who tied it."
+   },
+   {
+    "id": "p_rourke",
+    "n": "Captain Dennis Rourke",
+    "r": "Detective Bureau, 54",
+    "b": "As far as he’s concerned, it’s solved. Anything more is too much work in this heat."
+   },
+   {
+    "id": "p_vale",
+    "n": "Jasper Vale",
+    "r": "Reporter for the “New York Comet,” 28",
+    "b": "Faster than the police and proud of it. Always asks if he can print that."
+   },
+   {
+    "id": "p_mabel",
+    "n": "Mabel Pell",
+    "r": "Assistant to a professional diver, 36",
+    "b": "Behind bars. The only people who believe her are the ones who don’t read the news."
+   },
+   {
+    "id": "p_marsh",
+    "n": "Josiah Marsh",
+    "r": "Keeper of the morgue, 66",
+    "b": "Has kept a book of his own for thirty-one years. Nobody ever asked to see it."
+   },
+   {
+    "id": "p_boone",
+    "n": "Harriet Boone",
+    "r": "Household page of the “Morning Lantern,” 58",
+    "b": "Writes about lemon cake. Does the math on what other people just claim."
+   }
+  ],
+  "orte_h": "From the pier to Coney Island.",
+  "orte": [
+   {
+    "img": "barge_office",
+    "t": "The Barge Office",
+    "p": "This is where you land if you want to get to America. The board says who was met. And who wasn’t.",
+    "alt": "An arrivals hall around 1897 with a board covered in slips of paper, a long bench and an iron gate to the harbor"
+   },
+   {
+    "img": "coney_bude",
+    "t": "The booth on Coney Island",
+    "p": "Music, cotton candy and a man who stays under water longer than anyone else. Closed since Saturday.",
+    "alt": "A show booth on Coney Island around 1897 with a large water tank, an old poster and a pocket watch hanging from the post"
+   },
+   {
+    "img": "zeitungsjungen",
+    "t": "The street under the El",
+    "p": "Two boys, two papers, two truths. A penny each.",
+    "alt": "Two newsboys in flat caps shouting out their papers beneath New York’s elevated railroad"
+   }
+  ],
+  "how_h": "From Monday morning to Wednesday at eight.",
+  "steps": [
+   {
+    "img": "ev_extrablatt",
+    "alt": "A folded newspaper on cobblestones",
+    "no": "I",
+    "h": "Secure the evidence",
+    "p": "39 clues: newspapers, receipts, a piece of string. Some of it is only in the fine print."
+   },
+   {
+    "img": "ev_brief_k",
+    "alt": "A handwritten letter lying on a fishing net",
+    "no": "II",
+    "h": "Question the suspects",
+    "p": "Eleven people, 16 lies. One of them has a circulation of 370,000."
+   },
+   {
+    "img": "ev_plakat",
+    "alt": "A colorful poster for a diving show",
+    "no": "III",
+    "h": "Make your accusation",
+    "p": "On Wednesday at eight, a boat leaves. By then you have to know better than the newspaper. Afterwards you read what really happened."
+   }
+  ],
+  "voice_h": "Jasper Vale already has his headline.",
+  "voice_p": "The case is fully voiced in five languages. This is the “Comet’s” reporter jumping off his bicycle.",
+  "voice_tag": "Voice sample from Act I",
+  "audio": "lp/audio/f6_en_vale.mp3",
+  "audio_len": "0:10",
+  "file_tab": "File 6",
+  "case_meta": "New York 1897 · 2 to 3 hours · 1 to 12 people · 16+",
+  "case_p": "A dead man the newspaper already knows, a husband who isn’t on the pier, and a city that would rather read than ask. You have until Wednesday at eight.",
+  "play_free": "Play Act I free",
+  "case_fine": "The rest is a one-off €4.99. No account, no ads, no subscription. Best with sound on.",
+  "fakten": [
+   [
+    "Place and time",
+    "New York, June 1897"
+   ],
+   [
+    "Playing time",
+    "2 to 3 hours, pause whenever you like"
+   ],
+   [
+    "Players",
+    "solo, for two or as a group with 2 to 6 devices"
+   ],
+   [
+    "Age",
+    "16+"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian and Spanish, fully voiced"
+   ],
+   [
+    "Devices",
+    "phone, tablet, laptop"
+   ]
+  ],
+  "fragen_h": "Questions about this true crime game.",
+  "fragen": [
+   {
+    "q": "Is “The Manhattan Extra” based on a real case?",
+    "a": "Yes. It is modeled on a solved criminal case from New York in 1897. Names, places and side plots have been changed. Once you have made your accusation, you find out what really happened."
+   },
+   {
+    "q": "What age is this case suitable for?",
+    "a": "Ages 16 and up. It is about a dead man in the river and the people who make money from him. No violence is shown."
+   },
+   {
+    "q": "Can I start with this case?",
+    "a": "Yes. The cases do not depend on each other, so you can begin with any of them. If you solve more than one, you also discover a story in the archive that connects them."
+   },
+   {
+    "q": "How many people can play?",
+    "a": "One to twelve. On your own you run the whole investigation, and for two, one screen is enough to argue about who is lying. As a group you split the case file across 2 to 6 devices, at one table or from home on a video call. Act I costs a group nothing either; from Act II on, one person needs to have unlocked the case.",
+    "link": [
+     "/g/?f=fall6&lang=en",
+     "Start a group for Case 6"
+    ]
+   },
+   {
+    "q": "How much does the game cost?",
+    "a": "Act I is free. The rest of the case is a one-off €4.99. There is no subscription and there are no ads."
+   }
+  ]
+ },
+ "fr": {
+  "case_slug": "l-edition-speciale-de-manhattan",
+  "case_h": "L’Édition spéciale de Manhattan",
+  "h1": "L’Édition spéciale de Manhattan : un jeu d’enquête tiré d’une histoire vraie, New York 1897",
+  "case_title": "L’Édition spéciale de Manhattan – Jeu d’enquête, 1897",
+  "case_description": "New York, 1897 : le journal a résolu l’affaire avant la police. Jeu d’enquête tiré d’une histoire vraie, avec toutes les voix. Acte I gratuit en ligne.",
+  "og_title": "Truth Files – L’Édition spéciale de Manhattan",
+  "og_description": "Un mort dans l’East River, et le soir même, son nom est dans le journal. Une histoire vraie, New York 1897. Il ne reste que toi pour poser des questions.",
+  "search": "Page de présentation de la sixième affaire de Truth Files, un jeu d’enquête tiré de vraies affaires historiques. New York, 1897 : deux journaux se disputent un mort repêché dans le fleuve, et une femme attend sur le quai. On explore un quai de l’East River à la lampe, puis viennent les personnages, les lieux, le déroulement, un extrait sonore et les questions.",
+  "ort": "New York",
+  "scene_label": "Sur le quai, à New York",
+  "hero_alt": "Un quai en bois à New York en 1897, dans la brume. Sur les planches, une pile de journaux ficelée, une casquette posée dessus. Derrière, une péniche et le pont de Brooklyn.",
+  "based": "D’après une histoire vraie · New York 1897",
+  "lines": [
+   "New York, juin 1897.",
+   "Il fait si chaud que les gens dorment sur les toits.",
+   "À sept heures du soir, les petits vendeurs de journaux crient un nom."
+  ],
+  "big": "Depuis, plus personne ne cherche.",
+  "task": "Éclaire le quai.",
+  "task_touch": "Passe le doigt sur l’image. Examine le quai.",
+  "task2": "Continue. Il y a encore quelque chose.",
+  "clues": [
+   {
+    "t": "La pile",
+    "s": "Encore chaude de la presse. Dans une heure, toute la ville connaîtra le nom."
+   },
+   {
+    "t": "La casquette",
+    "s": "Elle est à un petit vendeur de journaux. Il a dix ans et connaît le gros titre par cœur."
+   },
+   {
+    "t": "La feuille volante",
+    "s": "Le vent tourne déjà la page. En page deux, on n’en parle plus."
+   },
+   {
+    "t": "Le pont",
+    "s": "Dessous coule l’East River. Il ne rend pas tout ce qu’on lui confie."
+   }
+  ],
+  "verdict_h": "Elle a attendu quatre ans.<br>Elle n’attendra plus.",
+  "verdict_q": "Tout le monde lit le journal. Personne n’interroge le fleuve. Prenez cette affaire, et posez les questions avec moi !",
+  "verdict_who": "Johanna Lüders, réparatrice de filets, venue de Geestemünde",
+  "mother_audio": "lp/audio/f6_fr_johanna.mp3",
+  "accept": "Commencer l’enquête",
+  "true_kicker": "Affaire criminelle authentique · New York 1897",
+  "true_h": "Un mort.<br>Deux journaux.<br>Et un nom en capitales.",
+  "true_p": "On trouve un mort dans l’East River. Le jour même, le « New York Comet » imprime son nom, et la police arrête une femme. Tout indique que l’affaire est close. Mais sur le quai, il y a Johanna Lüders avec sa valise, tout juste arrivée d’Allemagne, et son mari n’est pas venu. Les deux choses n’ont rien à voir, dit le Captain. Tu as deux jours pour le vérifier. Derrière cette affaire se cache un crime que les plus grands journaux de New York se sont disputé en 1897. Les noms ont été changés, le fond est vrai.",
+  "board_h": "Tout le monde sait ce qui s’est passé.<br><em>C’était dans le journal.</em>",
+  "people": [
+   {
+    "id": "p_johanna",
+    "n": "Johanna Lüders",
+    "r": "Réparatrice de filets, 31 ans",
+    "b": "En Amérique depuis samedi. À voir un nœud, elle sait qui l’a fait."
+   },
+   {
+    "id": "p_rourke",
+    "n": "Captain Dennis Rourke",
+    "r": "Detective Bureau, 54 ans",
+    "b": "Pour lui, c’est résolu. Le reste, par cette chaleur, c’est trop lui demander."
+   },
+   {
+    "id": "p_vale",
+    "n": "Jasper Vale",
+    "r": "Reporter au « New York Comet », 28 ans",
+    "b": "Plus rapide que la police, et fier de l’être. Demande toujours s’il peut l’imprimer."
+   },
+   {
+    "id": "p_mabel",
+    "n": "Mabel Pell",
+    "r": "Assistante d’un plongeur de foire, 36 ans",
+    "b": "En prison. Pour la croire, il faut ne pas lire les journaux."
+   },
+   {
+    "id": "p_marsh",
+    "n": "Josiah Marsh",
+    "r": "Gardien de la morgue, 66 ans",
+    "b": "Tient son propre registre depuis trente et un ans. Personne n’a jamais demandé à le voir."
+   },
+   {
+    "id": "p_boone",
+    "n": "Harriet Boone",
+    "r": "Page ménagère de la « Morning Lantern », 58 ans",
+    "b": "Écrit sur le gâteau au citron. Refait les calculs que les autres affirment."
+   }
+  ],
+  "orte_h": "Du quai jusqu’à Coney Island.",
+  "orte": [
+   {
+    "img": "barge_office",
+    "t": "Le Barge Office",
+    "p": "C’est ici qu’on débarque pour entrer en Amérique. Le tableau dit qui on est venu chercher. Et qui on a oublié.",
+    "alt": "Un hall d’arrivée vers 1897, avec un tableau couvert de papiers, un long banc et une grille ouverte sur le port"
+   },
+   {
+    "img": "coney_bude",
+    "t": "La baraque de Coney Island",
+    "p": "De la musique, de la barbe à papa et un homme qui reste sous l’eau plus longtemps que tous les autres. Fermé depuis samedi.",
+    "alt": "Une baraque foraine à Coney Island vers 1897, avec un grand bassin vitré, une vieille affiche et une montre accrochée au poteau"
+   },
+   {
+    "img": "zeitungsjungen",
+    "t": "La rue sous le métro aérien",
+    "p": "Deux garçons, deux journaux, deux vérités. Un cent chacune.",
+    "alt": "Deux jeunes vendeurs en casquette crient leurs journaux sous le métro aérien de New York"
+   }
+  ],
+  "how_h": "Du lundi matin au mercredi, huit heures.",
+  "steps": [
+   {
+    "img": "ev_extrablatt",
+    "alt": "Un journal plié sur des pavés",
+    "no": "I",
+    "h": "Relever les indices",
+    "p": "39 indices : des journaux, des reçus, un bout de ficelle. Certains ne sont écrits qu’en petits caractères."
+   },
+   {
+    "img": "ev_brief_k",
+    "alt": "Une lettre manuscrite posée sur un filet de pêche",
+    "no": "II",
+    "h": "Interroger les suspects",
+    "p": "Onze personnes, 16 mensonges. L’un d’eux tire à 370 000 exemplaires."
+   },
+   {
+    "img": "ev_plakat",
+    "alt": "Une affiche colorée pour un spectacle de plongée",
+    "no": "III",
+    "h": "Désigner le coupable",
+    "p": "Mercredi à huit heures, un bateau s’en va. D’ici là, tu dois en savoir plus que le journal. Ensuite, tu liras ce qui s’est vraiment passé."
+   }
+  ],
+  "voice_h": "Jasper Vale a déjà son gros titre.",
+  "voice_p": "L’affaire est entièrement jouée, en cinq langues. Voici le reporter du « Comet » qui saute de son vélo.",
+  "voice_tag": "Extrait de l’acte I",
+  "audio": "lp/audio/f6_fr_vale.mp3",
+  "audio_len": "0:09",
+  "file_tab": "Dossier 6",
+  "case_meta": "New York 1897 · 2 à 3 heures · 1 à 12 personnes · dès 16 ans",
+  "case_p": "Un mort que le journal connaît déjà, un mari qui n’est pas sur le quai et une ville qui préfère lire que demander. Tu as jusqu’à mercredi, huit heures.",
+  "play_free": "Jouer l’acte I gratuitement",
+  "case_fine": "Le reste coûte 4,99 €, une seule fois. Sans compte, sans publicité, sans abonnement. Encore mieux avec le son.",
+  "fakten": [
+   [
+    "Lieu et date",
+    "New York, juin 1897"
+   ],
+   [
+    "Durée",
+    "2 à 3 heures, pause quand tu veux"
+   ],
+   [
+    "Joueurs",
+    "en solo, à deux ou en groupe avec 2 à 6 appareils"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien et espagnol, avec toutes les voix"
+   ],
+   [
+    "Appareils",
+    "téléphone, tablette, ordinateur"
+   ]
+  ],
+  "fragen_h": "Questions sur ce jeu true crime.",
+  "fragen": [
+   {
+    "q": "« L’Édition spéciale de Manhattan », est-ce une histoire vraie ?",
+    "a": "Oui. Le jeu s’inspire d’une affaire criminelle élucidée, à New York, en 1897. Les noms, les lieux et les intrigues secondaires ont été modifiés. Une fois ton accusation portée, tu découvres ce qui s’est vraiment passé."
+   },
+   {
+    "q": "À partir de quel âge peut-on jouer ?",
+    "a": "À partir de 16 ans. Il est question d’un mort dans le fleuve et de ceux qui en vivent. Aucune violence n’est montrée."
+   },
+   {
+    "q": "Puis-je commencer par cette affaire ?",
+    "a": "Oui. Les affaires ne dépendent pas les unes des autres, tu peux commencer par celle que tu veux. En en résolvant plusieurs, on découvre aux archives une histoire qui les relie."
+   },
+   {
+    "q": "Combien de personnes peuvent jouer ?",
+    "a": "D’une à douze. En solo, tu mènes toi-même l’enquête ; à deux, un seul écran suffit pour décider ensemble qui ment. En groupe, vous répartissez le dossier sur 2 à 6 appareils, autour d’une même table ou chacun chez soi en visio. L’acte I est gratuit en groupe aussi ; à partir de l’acte II, il faut qu’une personne ait débloqué l’affaire.",
+    "link": [
+     "/g/?f=fall6&lang=fr",
+     "Créer un groupe pour l’affaire 6"
+    ]
+   },
+   {
+    "q": "Combien coûte le jeu ?",
+    "a": "L’acte I est gratuit. Le reste de l’affaire coûte 4,99 €, une seule fois. Pas d’abonnement, pas de publicité."
+   }
+  ]
+ },
+ "it": {
+  "case_slug": "l-edizione-straordinaria-di-manhattan",
+  "case_h": "L’edizione straordinaria di Manhattan",
+  "h1": "L’edizione straordinaria di Manhattan: un gioco investigativo tratto da una storia vera, New York 1897",
+  "case_title": "L’edizione straordinaria di Manhattan – Gioco investigativo",
+  "case_description": "New York 1897: il giornale risolve il caso prima della polizia. Gioco investigativo tratto da una storia vera, tutto recitato. Atto I gratis online.",
+  "og_title": "Truth Files – L’edizione straordinaria di Manhattan",
+  "og_description": "Un morto nell’East River, e la sera stessa il suo nome è sul giornale. Una storia vera, New York 1897. A fare ancora domande ci sei soltanto tu.",
+  "search": "Pagina di presentazione del sesto caso di Truth Files, un gioco investigativo tratto da veri casi storici. New York 1897: due giornali si contendono un morto ripescato nel fiume, e al molo aspetta una donna. Con una lampada si esplora un molo sull’East River, poi vengono i personaggi, i luoghi, lo svolgimento, un estratto audio e le domande sul caso.",
+  "ort": "New York",
+  "scene_label": "Sul molo, a New York",
+  "hero_alt": "Un molo di legno a New York nel 1897, nella nebbia. Sulle assi una pila di giornali legata con lo spago, sopra un berretto. Dietro, una chiatta e il ponte di Brooklyn.",
+  "based": "Tratto da una storia vera · New York 1897",
+  "lines": [
+   "New York, giugno 1897.",
+   "Fa così caldo che la gente dorme sui tetti.",
+   "Alle sette di sera gli strilloni gridano un nome."
+  ],
+  "big": "Da allora non cerca più nessuno.",
+  "task": "Illumina il molo.",
+  "task_touch": "Passa il dito sull’immagine. Guarda bene il molo.",
+  "task2": "Continua. Qui c’è ancora qualcosa.",
+  "clues": [
+   {
+    "t": "La pila",
+    "s": "Ancora calda di stampa. Tra un’ora tutta la città saprà il nome."
+   },
+   {
+    "t": "Il berretto",
+    "s": "È di uno strillone. Ha dieci anni e sa il titolo a memoria."
+   },
+   {
+    "t": "Il foglio volante",
+    "s": "Il vento volta già pagina. A pagina due non se ne parla più."
+   },
+   {
+    "t": "Il ponte",
+    "s": "Sotto scorre l’East River. Non restituisce tutto quello che riceve."
+   }
+  ],
+  "verdict_h": "Ha aspettato quattro anni.<br>Adesso non aspetta più.",
+  "verdict_q": "Tutti leggono il giornale. Nessuno interroga il fiume. Prenda questo caso, e chieda insieme a me!",
+  "verdict_who": "Johanna Lüders, rammendatrice di reti di Geestemünde",
+  "mother_audio": "lp/audio/f6_it_johanna.mp3",
+  "accept": "Inizia l’indagine",
+  "true_kicker": "Un vero caso criminale · New York 1897",
+  "true_h": "Un morto.<br>Due giornali.<br>E un nome a caratteri cubitali.",
+  "true_p": "Nell’East River trovano un morto. Il giorno stesso il «New York Comet» ne stampa il nome, e la polizia arresta una donna. Tutto fa pensare che il caso sia chiuso. Ma al molo c’è Johanna Lüders con la sua valigia, appena arrivata dalla Germania, e suo marito non è venuto. Le due cose non c’entrano niente, dice il Captain. Hai due giorni per controllare. Dietro questo caso c’è un delitto che nel 1897 i più grandi giornali di New York si contesero. I nomi sono cambiati, il nucleo è vero.",
+  "board_h": "Tutti sanno che cosa è successo.<br><em>L’hanno letto sul giornale.</em>",
+  "people": [
+   {
+    "id": "p_johanna",
+    "n": "Johanna Lüders",
+    "r": "Rammendatrice di reti, 31 anni",
+    "b": "In America da sabato. Guarda un nodo e sa chi l’ha fatto."
+   },
+   {
+    "id": "p_rourke",
+    "n": "Captain Dennis Rourke",
+    "r": "Detective Bureau, 54 anni",
+    "b": "Per lui il caso è risolto. Con questo caldo, tutto il resto è troppo."
+   },
+   {
+    "id": "p_vale",
+    "n": "Jasper Vale",
+    "r": "Reporter del «New York Comet», 28 anni",
+    "b": "Più veloce della polizia, e se ne vanta. Chiede sempre se può stamparlo."
+   },
+   {
+    "id": "p_mabel",
+    "n": "Mabel Pell",
+    "r": "Assistente di un subacqueo da fiera, 36 anni",
+    "b": "È in carcere. Le crede solo chi non legge i giornali."
+   },
+   {
+    "id": "p_marsh",
+    "n": "Josiah Marsh",
+    "r": "Custode dell’obitorio, 66 anni",
+    "b": "Da trentuno anni tiene un registro tutto suo. Nessuno ha mai chiesto di vederlo."
+   },
+   {
+    "id": "p_boone",
+    "n": "Harriet Boone",
+    "r": "Pagina della casa della «Morning Lantern», 58 anni",
+    "b": "Scrive di torta al limone. Rifà i conti di quello che gli altri danno per certo."
+   }
+  ],
+  "orte_h": "Dal molo fino a Coney Island.",
+  "orte": [
+   {
+    "img": "barge_office",
+    "t": "Il Barge Office",
+    "p": "Qui sbarca chi vuole entrare in America. Sul tabellone c’è scritto chi è stato accolto. E chi no.",
+    "alt": "Una sala arrivi intorno al 1897, con un tabellone pieno di foglietti, una lunga panca e un cancello di ferro sul porto"
+   },
+   {
+    "img": "coney_bude",
+    "t": "Il baraccone di Coney Island",
+    "p": "Musica, zucchero filato e un uomo che resta sott’acqua più a lungo di tutti. Chiuso da sabato.",
+    "alt": "Un baraccone a Coney Island intorno al 1897, con una grande vasca di vetro, un vecchio manifesto e un orologio appeso al palo"
+   },
+   {
+    "img": "zeitungsjungen",
+    "t": "La strada sotto la sopraelevata",
+    "p": "Due ragazzi, due giornali, due verità. Un centesimo l’una.",
+    "alt": "Due strilloni con il berretto gridano i loro giornali sotto la ferrovia sopraelevata di New York"
+   }
+  ],
+  "how_h": "Da lunedì mattina a mercoledì alle otto.",
+  "steps": [
+   {
+    "img": "ev_extrablatt",
+    "alt": "Un giornale piegato sul selciato",
+    "no": "I",
+    "h": "Raccogli le tracce",
+    "p": "39 indizi: giornali, ricevute, un pezzo di spago. Qualcuno si trova solo nelle righe scritte in piccolo."
+   },
+   {
+    "img": "ev_brief_k",
+    "alt": "Una lettera scritta a mano sopra una rete da pesca",
+    "no": "II",
+    "h": "Interroga i sospettati",
+    "p": "Undici persone, 16 bugie. Una ha una tiratura di 370.000 copie."
+   },
+   {
+    "img": "ev_plakat",
+    "alt": "Un manifesto colorato per uno spettacolo subacqueo",
+    "no": "III",
+    "h": "Formula l’accusa",
+    "p": "Mercoledì alle otto parte una barca. Per allora devi saperne più del giornale. Dopo leggerai che cosa accadde davvero."
+   }
+  ],
+  "voice_h": "Jasper Vale ha già pronto il titolo.",
+  "voice_p": "Il caso è tutto recitato, in cinque lingue. Ecco il reporter del «Comet» che salta giù dalla bicicletta.",
+  "voice_tag": "Estratto dall’Atto I",
+  "audio": "lp/audio/f6_it_vale.mp3",
+  "audio_len": "0:09",
+  "file_tab": "Fascicolo 6",
+  "case_meta": "New York 1897 · da 2 a 3 ore · da 1 a 12 persone · dai 16 anni",
+  "case_p": "Un morto che il giornale conosce già, un marito che non è al molo e una città che preferisce leggere invece di chiedere. Hai tempo fino a mercoledì alle otto.",
+  "play_free": "Gioca gratis l’atto I",
+  "case_fine": "Il resto costa 4,99 €, una volta sola. Senza account, senza pubblicità, senza abbonamento. Con l’audio è ancora più bello.",
+  "fakten": [
+   [
+    "Luogo ed epoca",
+    "New York, giugno 1897"
+   ],
+   [
+    "Durata",
+    "da 2 a 3 ore, con pause quando vuoi"
+   ],
+   [
+    "Persone",
+    "in solitaria, in due o in gruppo con 2–6 dispositivi"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"
+   ],
+   [
+    "Dispositivi",
+    "cellulare, tablet, computer"
+   ]
+  ],
+  "fragen_h": "Domande su questo gioco true crime.",
+  "fragen": [
+   {
+    "q": "«L’edizione straordinaria di Manhattan» è tratto da una storia vera?",
+    "a": "Sì. Il modello è un caso criminale risolto, avvenuto a New York nel 1897. Nomi, luoghi e vicende secondarie sono stati cambiati. Dopo aver formulato l’accusa, scopri che cosa accadde davvero."
+   },
+   {
+    "q": "Da quale età è adatto il caso?",
+    "a": "Dai 16 anni in su. Si parla di un morto nel fiume e di chi ci guadagna sopra. La violenza non viene mostrata."
+   },
+   {
+    "q": "Posso cominciare da questo caso?",
+    "a": "Sì. I casi non dipendono l’uno dall’altro, puoi cominciare da quello che vuoi. Chi ne risolve più di uno scopre in archivio anche una storia che li unisce."
+   },
+   {
+    "q": "In quanti si può giocare?",
+    "a": "Da una persona a dodici. In solitaria conduci tu l’indagine, in due basta uno schermo davanti al quale discutere su chi mente. In gruppo dividete il fascicolo su 2–6 dispositivi, allo stesso tavolo o ciascuno da casa propria in videochiamata. L’atto I è gratis anche in gruppo, dall’atto II basta che una persona abbia sbloccato il caso.",
+    "link": [
+     "/g/?f=fall6&lang=it",
+     "Crea un gruppo per il caso 6"
+    ]
+   },
+   {
+    "q": "Quanto costa il gioco?",
+    "a": "L’Atto I è gratis. Il resto del caso costa 4,99 €, una volta sola. Niente abbonamento e niente pubblicità."
+   }
+  ]
+ },
+ "es": {
+  "case_slug": "la-edicion-extra-de-manhattan",
+  "case_h": "La edición extra de Manhattan",
+  "h1": "La edición extra de Manhattan: un juego de investigación basado en un caso real, Nueva York 1897",
+  "case_title": "La edición extra de Manhattan – Juego de detectives, 1897",
+  "case_description": "Nueva York, 1897: el periódico resuelve el caso antes que la policía. Juego de investigación basado en un caso real, con voces. Acto I gratis en línea.",
+  "og_title": "Truth Files – La edición extra de Manhattan",
+  "og_description": "Un muerto en el East River, y esa misma noche su nombre sale en el periódico. Un caso real, Nueva York 1897. Solo quedas tú para seguir preguntando.",
+  "search": "Página de presentación del sexto caso de Truth Files, un juego de investigación basado en casos históricos reales. Nueva York, 1897: dos periódicos se disputan a un muerto hallado en el río, y en el muelle espera una mujer. Con una lámpara se explora un muelle del East River; después vienen los personajes, los lugares, cómo se juega, una muestra de voz y las preguntas sobre el caso.",
+  "ort": "Nueva York",
+  "scene_label": "En el muelle, en Nueva York",
+  "hero_alt": "Un muelle de madera en Nueva York en 1897, entre la niebla. Sobre las tablas hay una pila de periódicos atada con cuerda y, encima, una gorra. Detrás, una barcaza y el puente de Brooklyn.",
+  "based": "Basado en un caso real · Nueva York 1897",
+  "lines": [
+   "Nueva York, junio de 1897.",
+   "Hace tanto calor que la gente duerme en las azoteas.",
+   "A las siete de la tarde, los vendedores de periódicos gritan un nombre."
+  ],
+  "big": "Desde entonces ya nadie busca.",
+  "task": "Ilumina el muelle.",
+  "task_touch": "Pasa el dedo por la imagen. Examina el muelle.",
+  "task2": "Sigue. Aquí hay algo más.",
+  "clues": [
+   {
+    "t": "La pila",
+    "s": "Aún caliente de la imprenta. En una hora, toda la ciudad sabrá el nombre."
+   },
+   {
+    "t": "La gorra",
+    "s": "Es de un niño que vende periódicos. Tiene diez años y se sabe el titular de memoria."
+   },
+   {
+    "t": "La hoja suelta",
+    "s": "El viento ya pasa la página. En la segunda no se dice nada más."
+   },
+   {
+    "t": "El puente",
+    "s": "Debajo corre el East River. No devuelve todo lo que recibe."
+   }
+  ],
+  "verdict_h": "Esperó cuatro años.<br>Ya no espera más.",
+  "verdict_q": "Todos leen el periódico. Nadie le pregunta al río. ¡Acepte este caso, y pregunte conmigo!",
+  "verdict_who": "Johanna Lüders, remendadora de redes de Geestemünde",
+  "mother_audio": "lp/audio/f6_es_johanna.mp3",
+  "accept": "Empezar la investigación",
+  "true_kicker": "Un caso criminal real · Nueva York 1897",
+  "true_h": "Un muerto.<br>Dos periódicos.<br>Y un nombre en mayúsculas.",
+  "true_p": "En el East River aparece un muerto. Ese mismo día, el “New York Comet” imprime su nombre y la policía detiene a una mujer. Todo indica que el caso está cerrado. Pero en el muelle está Johanna Lüders con su maleta, recién llegada de Alemania, y su marido no ha venido. Una cosa no tiene nada que ver con la otra, dice el Captain. Tienes dos días para comprobarlo. Detrás de este caso hay un crimen que los mayores periódicos de Nueva York se disputaron en 1897. Los nombres se han cambiado, el fondo es real.",
+  "board_h": "Todos saben lo que pasó.<br><em>Lo han leído en el periódico.</em>",
+  "people": [
+   {
+    "id": "p_johanna",
+    "n": "Johanna Lüders",
+    "r": "Remendadora de redes, 31",
+    "b": "En América desde el sábado. Ve un nudo y sabe quién lo hizo."
+   },
+   {
+    "id": "p_rourke",
+    "n": "Captain Dennis Rourke",
+    "r": "Detective Bureau, 54",
+    "b": "Para él está resuelto. Con este calor, lo demás es pedirle demasiado."
+   },
+   {
+    "id": "p_vale",
+    "n": "Jasper Vale",
+    "r": "Reportero del “New York Comet”, 28",
+    "b": "Más rápido que la policía, y a mucha honra. Siempre pregunta si puede publicarlo."
+   },
+   {
+    "id": "p_mabel",
+    "n": "Mabel Pell",
+    "r": "Ayudante de un buceador de feria, 36",
+    "b": "Está detenida. Solo la cree quien no lee la prensa."
+   },
+   {
+    "id": "p_marsh",
+    "n": "Josiah Marsh",
+    "r": "Guarda de la morgue, 66",
+    "b": "Lleva treinta y un años con su propio libro. Nadie ha pedido verlo nunca."
+   },
+   {
+    "id": "p_boone",
+    "n": "Harriet Boone",
+    "r": "Página del hogar de la “Morning Lantern”, 58",
+    "b": "Escribe sobre tarta de limón. Echa las cuentas que otros dan por hechas."
+   }
+  ],
+  "orte_h": "Del muelle a Coney Island.",
+  "orte": [
+   {
+    "img": "barge_office",
+    "t": "La Barge Office",
+    "p": "Aquí desembarca quien quiere entrar en América. En la lista pone a quién vinieron a buscar. Y a quién no.",
+    "alt": "Una sala de llegadas hacia 1897, con un tablón lleno de papeles, un banco largo y una verja de hierro que da al puerto"
+   },
+   {
+    "img": "coney_bude",
+    "t": "La barraca de Coney Island",
+    "p": "Música, algodón de azúcar y un hombre que aguanta bajo el agua más que nadie. Cerrada desde el sábado.",
+    "alt": "Una barraca de feria en Coney Island hacia 1897, con un gran tanque de agua, un cartel viejo y un reloj colgado del poste"
+   },
+   {
+    "img": "zeitungsjungen",
+    "t": "La calle bajo el tren elevado",
+    "p": "Dos chicos, dos periódicos, dos verdades. A un centavo cada una.",
+    "alt": "Dos vendedores de periódicos con gorra vocean sus diarios bajo el tren elevado de Nueva York"
+   }
+  ],
+  "how_h": "Del lunes por la mañana al miércoles a las ocho.",
+  "steps": [
+   {
+    "img": "ev_extrablatt",
+    "alt": "Un periódico doblado sobre los adoquines",
+    "no": "I",
+    "h": "Reunir indicios",
+    "p": "39 indicios: periódicos, recibos, un trozo de cuerda. Algunos solo están en la letra pequeña."
+   },
+   {
+    "img": "ev_brief_k",
+    "alt": "Una carta manuscrita sobre una red de pesca",
+    "no": "II",
+    "h": "Interrogar a los sospechosos",
+    "p": "Once personas, 16 mentiras. Una de ellas tiene una tirada de 370.000 ejemplares."
+   },
+   {
+    "img": "ev_plakat",
+    "alt": "Un cartel de colores de un espectáculo de buceo",
+    "no": "III",
+    "h": "Presentar la acusación",
+    "p": "El miércoles a las ocho zarpa un barco. Para entonces tienes que saber más que el periódico. Después leerás lo que ocurrió de verdad."
+   }
+  ],
+  "voice_h": "Jasper Vale ya tiene el titular.",
+  "voice_p": "El caso está interpretado por completo, en cinco idiomas. Así suena el reportero del “Comet” cuando salta de la bicicleta.",
+  "voice_tag": "Muestra del acto I",
+  "audio": "lp/audio/f6_es_vale.mp3",
+  "audio_len": "0:10",
+  "file_tab": "Expediente 6",
+  "case_meta": "Nueva York 1897 · de 2 a 3 horas · de 1 a 12 personas · a partir de 16 años",
+  "case_p": "Un muerto que el periódico ya conoce, un marido que no está en el muelle y una ciudad que prefiere leer a preguntar. Tienes hasta el miércoles a las ocho.",
+  "play_free": "Jugar gratis el acto I",
+  "case_fine": "El resto cuesta 4,99 €, en un único pago. Sin cuenta, sin publicidad, sin suscripción. Con sonido se disfruta más.",
+  "fakten": [
+   [
+    "Lugar y época",
+    "Nueva York, junio de 1897"
+   ],
+   [
+    "Duración",
+    "de 2 a 3 horas, con pausas cuando quieras"
+   ],
+   [
+    "Personas",
+    "en solitario, en pareja o en grupo con 2 a 6 dispositivos"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ],
+   [
+    "Idiomas",
+    "español, inglés, francés, alemán e italiano, con todas las voces"
+   ],
+   [
+    "Dispositivos",
+    "teléfono, tableta, portátil"
+   ]
+  ],
+  "fragen_h": "Preguntas sobre este juego de true crime.",
+  "fragen": [
+   {
+    "q": "¿“La edición extra de Manhattan” se basa en un caso real?",
+    "a": "Sí. Se inspira en un caso criminal resuelto, ocurrido en Nueva York en 1897. Los nombres, los lugares y las tramas secundarias se han cambiado. Cuando presentas la acusación, descubres lo que ocurrió de verdad."
+   },
+   {
+    "q": "¿A partir de qué edad es adecuado?",
+    "a": "A partir de 16 años. Trata de un muerto en el río y de quienes ganan dinero con él. No se muestra violencia."
+   },
+   {
+    "q": "¿Puedo empezar por este caso?",
+    "a": "Sí. Los casos no dependen unos de otros, puedes empezar por el que quieras. Quien resuelve varios descubre además en el archivo una historia que los une."
+   },
+   {
+    "q": "¿Cuántas personas pueden jugar?",
+    "a": "De una a doce. En solitario diriges tú la investigación; en pareja basta una pantalla para debatir quién miente. En grupo, el expediente se reparte entre 2 y 6 dispositivos, en la misma mesa o cada cual desde su casa por videollamada. El acto I tampoco cuesta nada en grupo; a partir del acto II, una persona tiene que haber desbloqueado el caso.",
+    "link": [
+     "/g/?f=fall6&lang=es",
+     "Crear un grupo para el caso 6"
+    ]
+   },
+   {
+    "q": "¿Cuánto cuesta el juego?",
+    "a": "El acto I es gratis. El resto del caso cuesta 4,99 €, en un único pago. Sin suscripción y sin publicidad."
+   }
+  ]
+ }
+}

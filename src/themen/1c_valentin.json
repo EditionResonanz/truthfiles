@@ -73,7 +73,7 @@
    "gegen": "Gegenvorladung schreiben",
    "muster": "Vorladung zum Krimiabend am Valentinstag, Muster"
   },
-  "m_h": "Fünf Fälle, fünf Abende",
+  "m_h": "Sechs Fälle, sechs Abende",
   "m_p": "Jeder Fall bringt seine Stadt und seine Zeit mit. Das hier passt dazu auf den Tisch und in die Boxen.",
   "essen_l": "Auf den Tisch",
   "musik_l": "Dazu Musik",
@@ -94,7 +94,7 @@
    {
     "essen": "Zwiebelsuppe mit Käsekruste, danach Crème brûlée.",
     "musik": "Etwas aus „Phi-Phi“. Die Operette kam am 12. November 1918 in Paris heraus, einen Tag nach dem Waffenstillstand."
-   }, {"essen": "Tortellini in Brühe, danach torta di riso, der Bologneser Reiskuchen mit Mandeln.", "musik": "„Vissi d’arte“ aus „Tosca“, der Oper, die 1900 in Rom herauskam. Ein Phonograph spielt auch in unserem Fall mit."}
+   }, {"essen": "Tortellini in Brühe, danach torta di riso, der Bologneser Reiskuchen mit Mandeln.", "musik": "„Vissi d’arte“ aus „Tosca“, der Oper, die 1900 in Rom herauskam. Ein Phonograph spielt auch in unserem Fall mit."}, {"essen": "Clam Chowder mit Crackern, danach ein Stück New York Cheesecake.", "musik": "„The Sidewalks of New York“ von 1894, der Walzer der kleinen Leute von der East Side."}
   ],
   "a_h": "So wird ein Abend daraus",
   "abend": [
@@ -241,7 +241,7 @@
    "gegen": "Write a counter-summons",
    "muster": "Summons to a Valentine’s Day murder mystery night, example"
   },
-  "m_h": "Five cases, five evenings",
+  "m_h": "Six cases, six evenings",
   "m_p": "Every case comes with its own city and year. Here is what to put on the table and what to play.",
   "essen_l": "On the table",
   "musik_l": "With music",
@@ -262,7 +262,7 @@
    {
     "essen": "Onion soup under a crust of cheese, then crème brûlée.",
     "musik": "Something from “Phi-Phi”, the operetta that opened in Paris on November 12, 1918, one day after the Armistice."
-   }, {"essen": "Tortellini in broth, then torta di riso, the Bolognese rice cake with almonds.", "musik": "“Vissi d’arte” from “Tosca”, the opera that premiered in Rome in 1900. A phonograph plays a part in our case, too."}
+   }, {"essen": "Tortellini in broth, then torta di riso, the Bolognese rice cake with almonds.", "musik": "“Vissi d’arte” from “Tosca”, the opera that premiered in Rome in 1900. A phonograph plays a part in our case, too."}, {"essen": "Clam chowder with crackers, then a slice of New York cheesecake.", "musik": "“The Sidewalks of New York” from 1894, the East Side’s own waltz."}
   ],
   "a_h": "How the evening goes",
   "abend": [
@@ -409,7 +409,7 @@
    "gegen": "Rédiger une contre-convocation",
    "muster": "Convocation pour une soirée enquête de Saint-Valentin, exemple"
   },
-  "m_h": "Cinq affaires, cinq soirées",
+  "m_h": "Six affaires, six soirées",
   "m_p": "Chaque affaire a sa ville et son époque. Voici ce qui va avec, dans l’assiette et dans les enceintes.",
   "essen_l": "Au menu",
   "musik_l": "En musique",
@@ -430,7 +430,7 @@
    {
     "essen": "Soupe à l’oignon gratinée, puis une crème brûlée.",
     "musik": "Un air de « Phi-Phi », l’opérette créée aux Bouffes-Parisiens le 12 novembre 1918, au lendemain de l’armistice."
-   }, {"essen": "Tortellini en bouillon, puis torta di riso, le gâteau de riz bolonais aux amandes.", "musik": "« Vissi d’arte », l’air de « Tosca », opéra créé à Rome en 1900. Un phonographe joue aussi un rôle dans notre affaire."}
+   }, {"essen": "Tortellini en bouillon, puis torta di riso, le gâteau de riz bolonais aux amandes.", "musik": "« Vissi d’arte », l’air de « Tosca », opéra créé à Rome en 1900. Un phonographe joue aussi un rôle dans notre affaire."}, {"essen": "Une soupe de palourdes avec des crackers, puis une part de cheesecake new-yorkais.", "musik": "« The Sidewalks of New York », de 1894, la valse des petites gens de l’East Side."}
   ],
   "a_h": "Comment se passe la soirée",
   "abend": [
@@ -577,7 +577,7 @@
    "gegen": "Scrivi una controconvocazione",
    "muster": "Convocazione per una serata in giallo a San Valentino, esempio"
   },
-  "m_h": "Cinque casi, cinque serate",
+  "m_h": "Sei casi, sei serate",
   "m_p": "Ogni caso ha la sua città e la sua epoca. Ecco che cosa mettere in tavola e che musica scegliere.",
   "essen_l": "In tavola",
   "musik_l": "Con la musica",
@@ -598,7 +598,7 @@
    {
     "essen": "Zuppa di cipolle gratinata, poi crème brûlée.",
     "musik": "Un’aria da «Phi-Phi», l’operetta che debuttò a Parigi il 12 novembre 1918, il giorno dopo l’armistizio."
-   }, {"essen": "Tortellini in brodo, poi la torta di riso bolognese con le mandorle.", "musik": "«Vissi d’arte» dalla «Tosca», l’opera che debuttò a Roma nel 1900. Anche nel nostro caso c’è di mezzo un fonografo."}
+   }, {"essen": "Tortellini in brodo, poi la torta di riso bolognese con le mandorle.", "musik": "«Vissi d’arte» dalla «Tosca», l’opera che debuttò a Roma nel 1900. Anche nel nostro caso c’è di mezzo un fonografo."}, {"essen": "Zuppa di vongole all’americana con i cracker, poi una fetta di cheesecake newyorkese.", "musik": "«The Sidewalks of New York», del 1894, il valzer della gente semplice dell’East Side."}
   ],
   "a_h": "Come va la serata",
   "abend": [
@@ -745,7 +745,7 @@
    "gegen": "Escribir una contracitación",
    "muster": "Citación para una noche de misterio en San Valentín, ejemplo"
   },
-  "m_h": "Cinco casos, cinco noches",
+  "m_h": "Seis casos, seis noches",
   "m_p": "Cada caso trae su ciudad y su época. Esto es lo que le va bien a la mesa y al altavoz.",
   "essen_l": "En la mesa",
   "musik_l": "Con música",
@@ -766,7 +766,7 @@
    {
     "essen": "Sopa de cebolla gratinada, y después crème brûlée.",
     "musik": "Algo de «Phi-Phi», la opereta que se estrenó en París el 12 de noviembre de 1918, un día después del armisticio."
-   }, {"essen": "Tortellini en caldo, y después torta di riso, el pastel de arroz boloñés con almendras.", "musik": "«Vissi d’arte», de «Tosca», la ópera estrenada en Roma en 1900. En nuestro caso también interviene un fonógrafo."}
+   }, {"essen": "Tortellini en caldo, y después torta di riso, el pastel de arroz boloñés con almendras.", "musik": "«Vissi d’arte», de «Tosca», la ópera estrenada en Roma en 1900. En nuestro caso también interviene un fonógrafo."}, {"essen": "Sopa de almejas con galletas saladas, y después una porción de tarta de queso neoyorquina.", "musik": "«The Sidewalks of New York», de 1894, el vals de la gente sencilla del East Side."}
   ],
   "a_h": "Así es la noche",
   "abend": [

@@ -15,6 +15,7 @@ const F = [
   {f: 'fall3', k: 'truthfiles_fall3_v1', t: d.f3, u: '/fall3/?lang=' + lang},
   {f: 'fall4', k: 'truthfiles_fall4_v1', t: d.f4, u: '/fall4/?lang=' + lang},
   {f: 'fall5', k: 'truthfiles_fall5_v1', t: d.f5, u: '/fall5/?lang=' + lang},
+  {f: 'fall6', k: 'truthfiles_fall6_v1', t: d.f6, u: '/fall6/?lang=' + lang},
 ];
 // Zuletzt geöffnete Akte zuerst, sonst die erste noch offene.
 let da = [], zuletzt = '', weg = {};

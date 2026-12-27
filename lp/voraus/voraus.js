@@ -22,7 +22,7 @@ function erster(b){for(let i=0;i<Math.min(b.length-4,7000);i++){const a=rahmen(b
    Passt beides nicht genau, bleibt die Datei auf dem alten Weg: lieber später als falsch geschnitten. */
 function nummer(p,f){const l=144e3*f.r/f.h;let o=null;for(const k of[45,5847]){const n=(p-k)/l,a=Math.abs(n-Math.round(n))*l;if(n>-.01&&a<3&&(!o||a<o.a))o={n:Math.round(n),a}}return o}
 /* Fall 1 bis 3 deutsch, englisch, französisch in 128 kbit/s, der Rest in 96; stimmt es nicht, lernt lies() es je Datei */
-const kbps=u=>KB[u]||(/audio\/(it|es)\//.test(u)||/^\/fall[45]/.test(location.pathname)?96:128);
+const kbps=u=>KB[u]||(/audio\/(it|es)\//.test(u)||/^\/fall[4-6]/.test(location.pathname)?96:128);
 const weck=x=>x.wach.forEach(f=>f());
 async function lies(x,eil){const v=x.v,sig=x.c.signal;for(let mal=0;mal<2;mal++){const r=kbps(v.src),bs=r*125,a=Math.max(0,Math.floor(45+(v.off-VORLAUF)*bs)),z=Math.ceil(45+(v.off+x.dur+NACHLAUF)*bs);
     const t0=performance.now(),q=await fetch(v.src,{headers:{Range:'bytes='+a+'-'+z},signal:sig,priority:eil?'high':'low'});
