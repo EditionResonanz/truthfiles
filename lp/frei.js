@@ -78,13 +78,13 @@
   }
   knopf();
   function auf(ev){
-    var b = ev.target.closest && ev.target.closest('[data-kauf],[data-tf-kaufen]');
+    var b = ev.target.closest && ev.target.closest('[data-kauf],[data-tf-kaufen],[data-tf-einloesen]');
     if (!b) return;
     if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
     /* Ist der Kaufbaustein schon da, öffnet er den Laden selbst (lp/kauf.js); hier nur die Karten auffrischen lassen. */
     if (window.tfKauf && !b.hasAttribute('data-kauf')){ if (!auf.an){ auf.an = 1; window.tfKauf.wennFrei(zeigen); window.tfKauf.wennFrei(knopf); } return; }
     ev.preventDefault(); ev.stopPropagation();
-    function los(){ window.tfKauf.wennFrei(zeigen); window.tfKauf.wennFrei(knopf); if (!b.hasAttribute('data-kauf')) return window.tfKauf.laden({lang: lang, onFrei: zeigen}); window.tfKauf.schranke({fall: b.getAttribute('data-kauf'), lang: lang, quelle: 'karte', onFrei: zeigen}); }
+    function los(){ window.tfKauf.wennFrei(zeigen); window.tfKauf.wennFrei(knopf); if (b.hasAttribute('data-tf-einloesen')) return b.click(); if (!b.hasAttribute('data-kauf')) return window.tfKauf.laden({lang: lang, onFrei: zeigen}); window.tfKauf.schranke({fall: b.getAttribute('data-kauf'), lang: lang, quelle: 'karte', onFrei: zeigen}); }
     if (window.tfKauf) return los();
     var s = document.createElement('script'); s.src = '/lp/kauf.js?v=9'; s.onload = function(){ if (window.tfKauf) los(); }; document.head.appendChild(s);
   }
