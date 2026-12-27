@@ -2,13 +2,18 @@
    Ein <canvas> ersetzt das Porträtbild. Grundlage ist das Gemälde selbst; dazu kommen je Figur ein Blatt mit
    Mund- und Augenteilen (…_teile.webp) und ein Bewegungsgitter für den Kopf (….json).
    …_grund.webp (wenn gd in der json steht) trennt Figur und Hintergrund: Nur die Figur bewegt sich, das Gemälde dahinter steht still.
+   Mit opt.frei bleibt der Hintergrund ganz weg (durchsichtig), unten und an den Schultern hält die Figur still: So steht sie als Mensch in einem begehbaren Raum (lp/tatort).
    figur.spiele({dauer, spur, regie}) spricht eine Aufnahme, die Zeit kommt je Bild von außen: figur.bild(sekunden).
    spur ist die Lautspur (siehe LAUT). Ohne spur folgt der Mund figur.live = {o, w, e} aus dem Klang (hoerer).
    b ist die Betonungsspur (siehe betont): Kopf, Brauen, Blick und Atem folgen der Sprachmelodie. Fehlt sie, wird sie aus der Lautspur geschätzt. */
 const RA=['r','m','b'], ST=[-.2,.03,.22,.42,.66,.96], MU=[...RA.flatMap(b=>ST.map((x,i)=>b+i)),'laech','bitter'], NM=8, MI=['ernst','hart','zorn','trauer','schreck','angst','kalt','spott','grueb'], AU=['lid1','lid2','gl','gr','gu',...MI,'hoch','skepl','skepr','freu','zug'], NA=8;
 const VS=`attribute vec2 p,y,n,r,o;uniform vec3 k,zo;uniform vec2 s;uniform vec3 b;varying vec2 u,x;
 /* Kopf auf dem Hals (y n r, auf der Kleidung null), Schultern beim Atmen (b.x), dann der ganze Oberkörper als EIN Stück um die Hüfte weit unter dem Bild (b.y) */
-void main(){u=p/s;vec2 q=p+o+y*k.x+n*k.y+r*k.z;q.y-=b.x*mix(.45,1.,smoothstep(.34,.6,u.y))*smoothstep(1.08,.6,u.y);vec2 h=vec2(360.,1555.),d=q-h;q=h+d+vec2(-d.y,d.x)*b.y;q=(q-zo.xy)*zo.z+zo.xy;x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
+void main(){u=p/s;vec2 q=p+o+y*k.x+n*k.y+r*k.z;q.y-=b.x*mix(.45,1.,smoothstep(.34,.6,u.y))*smoothstep(1.08,.6,u.y);vec2 h=vec2(360.,1555.),d=q-h;q=h+d+vec2(-d.y,d.x)*b.y;q=(q-zo.xy)*zo.z+zo.xy;
+#ifdef FREI
+q=mix(p,q,(1.-smoothstep(.74,.97,u.y))*mix(1.,smoothstep(0.,.14,u.x)*(1.-smoothstep(.86,1.,u.x)),smoothstep(.45,.6,u.y)));
+#endif
+x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
 const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V,E;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mz,mo[8],ao[8],lo[2];uniform float mw[8],mi[8],aw[8],ai[8],ef;uniform vec4 l;uniform float l2,li,le;
 float m(vec2 q,vec2 g){vec2 a=q/g,e=min(a,1.-a);vec2 f=smoothstep(0.,.17,e);return f.x*f.y;}
 vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
@@ -30,6 +35,10 @@ vec3 n=t(an,clamp(q-D,vec2(-1),ab.zw+1.)),d=vec3(0),u0=n,u1=n;for(int i=0;i<8;i+
 d=clamp(n+d,u0,u1)-n;M=clamp(q-M,vec2(-1),ab.zw+1.);
 vec3 e=mix(n+d,mix(t(lo[0],M),t(lo[1],M),clamp(li*2.-1.,0.,1.)),clamp(li*2.,0.,1.)*smoothstep(le-.17,le-.05,M.y/ab.w));k=mix(k,e,m(q,ab.zw)*l2);}
 /* Der Umriss geht mit dem Kiefer mit (J). Wo eine Mundform trotzdem über ihn hinausragt, blendet sie weich in den Hintergrund, sonst entsteht eine gezackte Kante */
+#ifdef FREI
+/* Farbe der Figur ohne den gemalten Grund, dazu ihr Anteil als Deckung */
+{float w=a(u-J*c.z/512./s),e=smoothstep(0.,.85,w),d=clamp((w-.08)*1.19,0.,1.),j=clamp(jm*4.,0.,1.),A=mix(d,e,j);k=mix(max(k-(1.-w)*h(u),0.)*(d/max(w,.004)),k*e,j)*l.z;gl_FragColor=vec4(min(k,vec3(A)),A);return;}
+#endif
 if(gd>0.){float w=a(u-J*c.z/512./s);k=w<.004?h(x):mix(k+(1.-w)*(h(x)-h(u)),mix(h(x),k,smoothstep(0.,.85,w)),clamp(jm*4.,0.,1.));}
 if(vm>0.)k=mix(k,texture2D(V,x).rgb,vm);
 float g2=distance(x,l.xy);k*=l.z+l.w*exp(-g2*g2*5.);gl_FragColor=vec4(k,1);}`;
@@ -87,9 +96,9 @@ export class Figur{
   this.cv=cv;this.J=J;this.o={kopf:1,...opt};this.t0=performance.now()/1000;this.lebt=true;
   this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};this.x={y:0,n:0,r:0};this.hal={y:0,n:0,r:0};this.kraft=.85;this.lz={n:0,v:.3};this.lg={n:0,v:.3,a:0,b:0};this.at=0;this.nach=0;this.neben={k:'',t:0,d:0,z:0,in:3+Math.random()*3};this.H=this.luft=this.lach=this.vor=0;this.seite=[...(this.o.name||'a').split('_')[0]].reduce((a,c)=>a+c.charCodeAt(0),0)%2?'skepl':'skepr';
   cv.width=opt.breite||900;cv.height=Math.round(cv.width*4/3);
-  const G=this.gl=cv.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:!!opt.probe});if(!G)throw Error('kein WebGL');
+  if(opt.frei&&!grund)throw Error('kein Freisteller');const vor=opt.frei?'#define FREI\n':'',G=this.gl=cv.getContext('webgl',{alpha:!!opt.frei,antialias:true,preserveDrawingBuffer:!!opt.probe});if(!G)throw Error('kein WebGL');
   const sh=(y,q)=>{const s=G.createShader(y);G.shaderSource(s,q);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};
-  const P=this.P=G.createProgram();G.attachShader(P,sh(G.VERTEX_SHADER,VS));G.attachShader(P,sh(G.FRAGMENT_SHADER,FS));G.linkProgram(P);G.useProgram(P);
+  const P=this.P=G.createProgram();G.attachShader(P,sh(G.VERTEX_SHADER,vor+VS));G.attachShader(P,sh(G.FRAGMENT_SHADER,vor+FS));G.linkProgram(P);G.useProgram(P);
   this.U={};for(let i=0,n=G.getProgramParameter(P,G.ACTIVE_UNIFORMS);i<n;i++){const x=G.getActiveUniform(P,i).name.replace('[0]','');this.U[x]=G.getUniformLocation(P,x)}
   /* Netz über das ganze Bild und ein Feld darüber hinaus (damit beim Atmen am Rand nichts aufreißt), Verschiebung aus dem Bewegungsgitter */
   /* kb = Lage und Teilung des Gitters, ks = Einheiten je Bildpunkt, kf = Werte: Kopf samt Haar, Hut und Helm bewegt sich als ein Stück.
