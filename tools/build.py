@@ -70,6 +70,7 @@ def soon(l):
     return [(c, n, ORT.get(l, {}).get(o, o)) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
 # Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
 PLAKAT = {2: 'lp/f2/stella-london-1910-hoch', 3: 'lp/f3/flora-chicago-1924-hoch', 4: 'lp/f4/mathilde-paris-1919-hoch'}   # Hochformat für die Fallkarten der Startseite
+KACHEL = {5: 'lp/covers/cover_bologna_professor'}   # eigenes Bild der Fälle in Vorbereitung auf der Startseite; die Übersichtsseiten behalten das alte
 MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/'), 4: ('lp/covers/cover_zug', 'fall4/')}
 FAELLE = [1] + sorted(F)
 def txt(l, n=1):
@@ -209,7 +210,7 @@ def home(l):
         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
         'HOW': '\n        '.join(f'<li><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
         'CASE1_NO': e(t['case_no'].replace('{n}', '1')), 'BAND1': band(l, 1),
-        'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l) if n not in MORE),
+        'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{KACHEL.get(n, c)}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l) if n not in MORE),
         'MORE': more(l, R),
         'GRP': '\n        '.join(f'<div class="grp" data-fuer="{i + 1}"><h3>{e(g["h"])} <span>{e(g["n"])}</span></h3><p>{e(g["p"])}</p></div>' for i, g in enumerate(t['grp'])),
         'MAPPEN': ''.join(f'<div class="mappe" data-m="{i}"><b>{e(x)}</b><i></i></div>' for i, x in enumerate(t['mappen'])),
