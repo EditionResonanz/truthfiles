@@ -1,0 +1,114 @@
+/* Seite zum Escape-Room „Die Nachtglocke“ (tools/themen.py, Methode flucht). Das Spiel selbst bringt seine Gestaltung in flucht.js mit.
+   Alle Bilder in lp/flucht/seite/ sind Ansichten des Spielraums. */
+
+/* Kopf: Man steht nachts in der Apotheke, draußen wartet die Frau. Quer liegt der Text auf der dunklen Wand, hochkant auf der Türfüllung. */
+.fkopf{position:relative;min-height:min(100svh,920px);display:flex;align-items:center;padding:110px 22px 64px;overflow:hidden;background:#120c09}
+.fbild,.fbild img{position:absolute;inset:0;width:100%;height:100%}
+.fbild img{object-fit:cover;object-position:100% 40%}
+.fbild::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,8,6,.8) 0,rgba(11,8,6,.5) 34%,transparent 56%),linear-gradient(180deg,rgba(11,9,8,.55) 0,transparent 18%,transparent 80%,var(--ink) 100%)}
+.fkopf .inner{position:relative;width:100%}
+.fkopf h1{max-width:9.6em;font:900 clamp(38px,5.1vw,74px)/1.03 var(--serif);letter-spacing:-.012em;text-shadow:0 3px 30px rgba(0,0,0,.9)}
+.fkopf h1 span{display:block;margin-bottom:.5em;font:clamp(18px,1.5vw,23px)/1.3 var(--type);letter-spacing:0;color:var(--brass)}
+.fkopf h1 b{display:block;font-weight:inherit;text-wrap:balance}
+.fkopf h1 b::first-letter{text-transform:uppercase}
+.fkopf .lead{max-width:min(27em,37vw);color:#eadfcb;text-shadow:0 1px 14px #000}
+.ffein{max-width:min(27em,37vw);margin-top:18px;color:#cdbfa6;font-size:15.5px;line-height:1.5;text-shadow:0 1px 10px #000}
+.tknopf button.btn{margin:0;cursor:pointer}
+.fmeld{max-width:34em;margin-top:16px;padding:12px 16px;background:#eadfc9;color:#2a1c10;font:16.5px/1.45 var(--type)}
+.fmeld[hidden]{display:none}
+
+/* Nebel hinter der Türscheibe; das Skript legt das Feld genau auf das Glas */
+.fglas{position:absolute;overflow:hidden;opacity:0;transition:opacity 2.4s}
+.fglas.an{opacity:1}
+.fglas i{position:absolute;left:0;bottom:-6%;width:400%;height:74%;background:url(seite/nebel.webp) 0 0/50% 100%;opacity:.5;animation:fzieh 46s linear infinite}
+.fglas i+i{bottom:-22%;height:88%;opacity:.34;animation-duration:71s;animation-direction:reverse}
+@keyframes fzieh{to{transform:translate3d(-50%,0,0)}}
+
+/* Rundblick: der ganze Raum als langer Streifen zum Ziehen */
+.frund{padding:clamp(56px,7vw,104px) 0 clamp(44px,5vw,72px);background:var(--ink)}
+.frund>.inner{box-sizing:content-box;padding:0 22px}
+.frund h2{font:900 clamp(30px,4.2vw,56px)/1.06 var(--serif);text-wrap:balance}
+.fschau{margin-top:clamp(26px,3.4vw,44px);overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(201,162,92,.55) transparent;cursor:grab;-webkit-user-select:none;user-select:none}
+.fschau.zieht{cursor:grabbing}
+.fschau:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
+.fstreif{position:relative;height:clamp(400px,66svh,720px);aspect-ratio:3752/900;width:max-content}
+.fstreif img{display:block;width:100%;height:100%;pointer-events:none}
+.fstreif ul{list-style:none}
+.fstreif li{position:absolute;width:max-content;max-width:210px;padding:10px 13px 9px;background:#eadfc9;color:#2a1c10;font:16px/1.36 var(--type);box-shadow:0 10px 22px rgba(0,0,0,.55);transform:translate(-50%,-50%) rotate(-1.2deg)}
+.fstreif li:nth-child(even){transform:translate(-50%,-50%) rotate(1deg)}
+.fstreif li:last-child{max-width:320px;transform:translate(-50%,0) rotate(-.8deg)}
+
+/* Sechs Rätsel und Was daran stimmt: Bild neben Liste, auf Papier */
+.fspiel .zwei,.fwahr .zwei{align-items:center}
+.fspiel .zwei{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}
+.fwahr .zwei{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}
+.fspiel img,.fwahr img{display:block;width:100%;height:auto;box-shadow:0 24px 50px rgba(60,40,20,.45)}
+.fpunkte{list-style:none;margin-top:clamp(20px,2.4vw,32px)}
+.fpunkte li{padding:18px 0;border-top:1px solid rgba(60,34,12,.3)}
+.fpunkte h3{font:900 clamp(20px,1.8vw,25px)/1.2 var(--serif);color:#1a120c}
+.fpunkte p{margin-top:6px;color:#4a3b2c}
+.fquelle{font-size:15px}
+.fquelle a{color:#7a1717;text-underline-offset:3px}
+.fwahr details{border-top:1px solid rgba(60,34,12,.3);border-bottom:1px solid rgba(60,34,12,.3)}
+.fwahr summary{padding:18px 0;cursor:pointer;font:18px/1.35 var(--type);color:#7a1717}
+.fwahr details p{color:#4a3b2c}
+.fwahr details .fquelle{margin:6px 0 18px}
+.fnotiz{margin-top:26px;padding-left:16px;border-left:3px solid var(--blood);font:17px/1.5 var(--type);color:#3a2a1c}
+
+/* Allein, zu zweit, im Team, in der Klasse */
+.fteam{background:radial-gradient(ellipse 70% 80% at 84% 16%,#2f1712,var(--ink) 70%)}
+.fzeilen{list-style:none;max-width:960px;margin-top:clamp(26px,3.4vw,46px)}
+.fzeilen li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:8px clamp(20px,4vw,56px);padding:22px 0;border-top:1px solid rgba(201,162,92,.28)}
+.fzeilen h3{font:900 clamp(21px,2vw,27px)/1.2 var(--serif)}
+.fzeilen p{color:#dccfb9}
+.ffall .zwei{align-items:center}
+.ffall img{display:block;width:100%;height:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+
+@media (max-aspect-ratio:4/5){
+  .fkopf .lead,.ffein{max-width:34em}
+  .fkopf{min-height:min(100svh,980px);align-items:flex-end;padding:64vw 22px 34px}   /* oben bleibt das Gesicht frei, auch wenn die Adresszeile Platz nimmt */
+  .fbild{height:auto;bottom:auto;aspect-ratio:9/16}
+  .fbild img{object-position:50% 0}
+  .fbild::after{background:linear-gradient(180deg,rgba(11,9,8,.55) 0,transparent 14%,transparent 58%,#120c09 90%)}
+  .fkopf .inner{isolation:isolate}
+  .fkopf .inner::before{content:"";position:absolute;z-index:-1;inset:-70px calc(50% - 50vw) -34px;background:linear-gradient(180deg,transparent,rgba(16,11,8,.6) 80px,rgba(18,12,9,.84) 190px,rgba(18,12,9,.94) 300px)}
+  .fkopf h1{font-size:clamp(34px,10.4vw,72px)}
+  .fkopf h1 span{margin-bottom:.35em}
+  .fkopf .lead{margin-top:12px}
+  .fkopf .tknopf{margin-top:20px}
+}
+@media (max-aspect-ratio:4/5) and (max-height:620px){
+  .fkopf{padding-top:58vw}
+  .fkopf h1{font-size:clamp(28px,9vw,40px)}
+  .fkopf .lead{font-size:15.5px;line-height:1.45;margin-top:9px}
+  .fkopf .tknopf{margin-top:15px}
+}
+@media (max-width:820px){
+  .fspiel .zwei,.fwahr .zwei{grid-template-columns:minmax(0,1fr)}
+  .fspiel img,.fwahr img{max-width:460px;margin:0 auto}
+  .fwahr img{order:-1}
+  .fzeilen li{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .fstreif li{max-width:158px;font-size:15px}
+  .fstreif li:last-child{max-width:236px}
+}
+/* quer gehaltenes Handy */
+@media (min-aspect-ratio:4/5) and (max-height:480px){
+  .fkopf{min-height:100svh;padding:64px 22px 26px}
+  body:has(.langbar) .fkopf{padding-top:calc(70px + var(--sprachschild,56px));padding-bottom:12px}
+  body:has(.langbar) .fkopf h1 span{display:none}   /* das Sprachschild läge sonst darauf, wie auf der Startseite */
+  .fkopf h1{font-size:clamp(26px,4.4vw,36px);max-width:none;width:44vw}
+  .fkopf h1 span{margin-bottom:.25em;font-size:16px}
+  .fkopf .lead,.ffein{width:44vw;max-width:none;font-size:15px;line-height:1.45;margin-top:10px}
+  .fkopf .tknopf{width:46vw;margin-top:14px;gap:10px}
+  .fkopf .btn{padding:11px 16px;font-size:15px}
+  body:has(.langbar) .fkopf .lead{font-size:14.5px;line-height:1.38;margin-top:7px}
+  body:has(.langbar) .fkopf .tknopf{margin-top:11px}
+  .fstreif{height:max(270px,78svh)}
+  .fstreif li{font-size:14.5px;max-width:170px}
+  .fspiel .zwei{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:34px}
+  .fwahr .zwei{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:34px}
+  .fwahr img{order:0}
+}
+@media (prefers-reduced-motion:reduce){.fglas i{animation:none}}

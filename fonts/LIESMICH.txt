@@ -5,4 +5,5 @@ Quelle: Google Fonts (fonts.gstatic.com), nur Latein und Latein erweitert, WOFF2
 - Special Elite (specialelite-*.woff2), Apache License 2.0
 - UnifrakturCook (unifrakturcook-latin.woff2), SIL Open Font License 1.1
 - TF Clara (/lp/zettel/clara.woff2), gekürzte und umbenannte Fassung von Bilbo Swash Caps (TypeSETit), SIL Open Font License 1.1, Lizenztext daneben: clara_OFL.txt
+- La Belle Aurore (labelleaurore-latin.woff2), Handschrift im Escape-Room „Die Nachtglocke“ (lp/flucht/), SIL Open Font License 1.1, Lizenztext daneben: OFL_LaBelleAurore.txt
 Die @font-face-Regeln stehen im Kopf von index.html (Vorlage werkzeug/fassung8/fonts88.css), Pfad relativ: fonts/<datei>.woff2.

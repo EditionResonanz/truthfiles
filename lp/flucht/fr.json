@@ -1,0 +1,123 @@
+{
+"titel": "La sonnette de nuit",
+"unter": "Un escape game où tu ouvres la porte à quelqu’un d’autre.",
+"alter": "5 ANS",
+"brief": {
+"kopf": "Pour ta première nuit.",
+"vorn": "Tu trouveras la porte fermée, et pas de clé. C’est voulu. Pour ouvrir ici la nuit, il faut savoir lire, compter et peser, même quand quelqu’un pleure dehors.\nLe chemin vers la clé, je l’ai écrit au dos. L’encre rouge est pour les curieux, la bleue est pour toi. Le rouge disparaît là où tout est rouge.\nEt tiens-t’en aux chiffres. Ce qui fait du bien à un homme est de trop pour un enfant.\nTon maître",
+"rueck": "J’ai arrêté l’horloge murale. Mets-la à l’heure où l’on a sonné, la nuit de mes débuts. L’enfant a eu une cuillerée tout de suite, puis une toutes les trois heures. À la quatrième, il était sept heures et demie du matin.",
+"rot": "Lire jusqu’ici, quelle curiosité."
+},
+"rezept": {"kopf": "Tisane pectorale contre la toux", "mittel": ["Rad. Althaeae 15 g", "Flor. Malvae 21 g", "Fruct. Anisi 6 g"], "fuss": "Quantités pour adultes. Pour un enfant, réduire selon son âge."},
+"karte": ["Dix heures et demie, c’est bien ça. Tu sais compter.", "Depuis trente ans, mes tiroirs sont rangés d’après le nom des plantes, de gauche à droite, d’abord la rangée du haut, puis celle du bas. Aujourd’hui, j’ai échangé deux étiquettes. La clé se trouve juste au milieu entre les deux, sous les plantes.", "Et retiens bien lesquelles. Avec les remèdes, on ne confond pas."],
+"buch": {
+"titel": "Doses pour enfants",
+"satz": "L’ordonnance indique la quantité pour un adulte. Selon Gaubius, un enfant n’en reçoit qu’une partie.",
+"tafel": [["de 14 à 21 ans", "2/3"], ["de 7 à 14 ans", "1/2"], ["de 4 à 7 ans", "1/3"], ["à 4 ans", "1/4"], ["à 3 ans", "1/6"], ["à 2 ans", "1/8"], ["à 1 an", "1/12"]]
+},
+"schublade": "Ouvrir le tiroir §",
+"gross": "Grande aiguille, avancer de cinq minutes",
+"klein": "Petite aiguille, avancer d’une demi-heure",
+"gewicht": "Déplacer le poids de § g",
+"orte": {
+"n_tuer": ["Porte d’entrée", ""], "n_brief": ["Lettre", "lire"], "n_buch": ["Manuel", "ouvrir"], "n_waage": ["Balance", ""],
+"n_kugel": ["Globe rouge", ""], "n_schrank": ["Meuble à tiroirs", ""], "n_uhr": ["Horloge murale", ""], "n_fenster": ["Vitrine", ""]
+},
+"los": {
+"text": ["Novembre 1904, onze heures du soir, brouillard. C’est ta première nuit de garde dans la pharmacie, et il n’y a personne pour t’aider.", "Le vieux pharmacien est parti à huit heures. Il a verrouillé la porte et caché la clé. Sur le comptoir, une lettre t’attend.", "Puis la sonnette de nuit retentit."],
+"laden": "On allume la lampe …", "an": "Entrer", "weiter": "Continuer", "neu": "Recommencer", "raus": "Retour à la page",
+"finger": "Glisse pour regarder autour de toi. Touche pour t’approcher.", "maus": "Glisse pour regarder autour de toi. Clique pour t’approcher. Les flèches marchent aussi.",
+"nicht": "Désolé, cet appareil ne peut pas afficher la pièce. Essaie sur un téléphone ou avec un autre navigateur.", "fehler": "La pièce ne s’est pas ouverte. Vérifie ta connexion et réessaie.", "nochmal": "Réessayer"
+},
+"ziel": {"tuer": "Va voir qui sonne.", "beides": "Trouve la clé de la porte et prépare le remède.", "arznei": "Tu as la clé. Prépare le remède.", "schluessel": "Le remède est prêt. Trouve la clé.", "auf": "Ouvre-lui la porte."},
+"k": {
+"mappe": "Dossier", "tipp": "Indice", "ton_aus": "Couper le son", "ton_an": "Activer le son", "zurueck": "Retour dans la pièce", "raus": "Quitter l’escape game", "zu": "Fermer", "nimm": "Ramasser", "lies": "Lire", "umdrehen": "Retourner", "einstecken": "Dans le dossier",
+"abschreiben": "Recopier", "druck": "Texte imprimé", "hand": "Texte manuscrit", "weiter": "Suite", "zielT": "Objectif", "min": " min", "tipps1": "1 indice", "tippsn": "§ indices", "stand": "§ énigmes résolues sur 6", "links": "Tourner à gauche", "rechts": "Tourner à droite", "pfeil": "Se tourner par là", "flaeche": "La pharmacie la nuit. Glisse pour regarder autour de toi, touche pour t’approcher."
+},
+"hinweis": {"wischen": "Glisse le doigt pour regarder autour de toi", "ziehen": "Garde le bouton gauche de la souris enfoncé et glisse pour regarder autour de toi", "tippLeuchten": "Touche une lueur pour t’approcher", "klickLeuchten": "Clique sur une lueur pour t’approcher"},
+"tuer": {
+"ruf": "Une jeune femme, encore en tablier. Elle crie quelque chose, mais la vitre avale chaque mot.",
+"zettel": "Elle a glissé un papier sous la porte.",
+"sieht": "Elle froisse son tablier et attend. À travers la porte, elle te comprend, mais toi, tu n’entends rien.",
+"wer": "Pour qui est le remède ?",
+"wer_a": "Elle montre la seule fenêtre éclairée, en face. Puis elle tient sa main à hauteur de hanche. Un enfant.",
+"alt": "Quel âge a l’enfant ?",
+"alt_a": "Elle le dit deux fois. Tu secoues la tête. Alors elle souffle sur la vitre et écrit avec le doigt.",
+"geschrieben": "Vu de l’intérieur, c’est à l’envers.",
+"wartet": "Elle attend. Son souffle embue la vitre.",
+"schluessel": "Tu as la clé. Mais sans le remède, elle ne lui sert à rien.",
+"paket": "Le paquet est prêt. Il ne manque plus que la clé.",
+"beides": "Le paquet dans une main, la clé dans l’autre.",
+"auf": "Ouvrir la porte",
+"auf_a": "La clé tourne. De l’air froid, du brouillard. Elle prend le paquet.",
+"danke": "Pour la première fois, tu entends sa voix. « Merci », dit-elle, et déjà elle traverse la ruelle en courant."
+},
+"fenster": {"nebel": "Du brouillard dans la ruelle. En face, une seule fenêtre est éclairée.", "kind": "En face, il y a encore de la lumière. C’est là que l’enfant est couché.", "geht": "Tu restes à la fenêtre. En face, quelqu’un fait les cent pas un long moment.", "aus": "Une heure plus tard, la lumière s’éteint. L’enfant dort."},
+"kugel": {
+"sieht": "Un globe de verre, rempli aux deux tiers d’un liquide rouge. Ce qui se trouve derrière, tu ne le vois plus qu’en rouge.",
+"halten": "Tenir quelque chose derrière", "was": "Que tiens-tu derrière le globe ?",
+"vorn": "De l’encre noire. Derrière le verre rouge, elle est tout aussi noire.",
+"gleich": "L’encre noire reste noire, même derrière du verre rouge.",
+"schieb": "Déplace la lettre derrière le globe jusqu’à ce que tu aies lu chaque ligne.",
+"fertig": "C’était la dernière ligne."
+},
+"uhr": {
+"steht": "L’horloge murale indique {z}. On peut bouger les aiguilles.", "zeigt": "Les aiguilles indiquent {z}.",
+"stoss": "Lancer le balancier", "falsch": "Le balancier oscille quelques fois, puis s’arrête. Ce n’était pas {z}.",
+"geht": "Le balancier continue d’osciller. L’horloge sonne un coup, et quelque chose se détache à l’intérieur.",
+"zettel": "Une feuille pliée est tombée de l’horloge.", "laeuft": "L’horloge marche de nouveau. Elle indique {z}."
+},
+"schrank": {
+"sieht": "Dix-huit tiroirs, étiquetés en latin de pharmacie.",
+"nimm": "En prendre", "zu": "Refermer", "greif": "Chercher dessous",
+"hat": "§. Tu en emportes un bocal à la balance.", "alle": "§. Tu as maintenant les trois plantes. À la balance.", "schon": "Tu en as assez.",
+"falsch": "Ce n’est pas sur l’ordonnance. Tu remets tout en place.",
+"trug": "L’étiquette dit mauve. Mais ce sont des feuilles, pas des fleurs. Tu les remets en place.",
+"leer": "Rien que des plantes, jusqu’au fond.",
+"da": "Sous les feuilles, il y a quelque chose de froid et de lourd. La clé de la porte.", "ein": "Empocher la clé", "hab": "La clé est dans ta poche.",
+"inhalt": ["Une racine blanche, coupée en petits dés. De la guimauve.", "De petites graines gris-vert. Elles sentent bon le sucre et l’anis.", "Des fleurs jaunes, ébouriffées, à l’odeur épicée. De l’arnica.", "Des pétales orange. Du souci.", "Des graines sombres et courbées. Du carvi.", "De petites fleurs jaunes et blanches. De la camomille.", "De l’écorce enroulée. De la cannelle, tout le tiroir sent Noël.", "Des graines claires et rondes. De la coriandre.", "Des graines verdâtres, finement striées. Du fenouil.",
+"Des morceaux de racine brune, amers rien qu’à l’odeur. De la gentiane.", "Des baies d’un bleu presque noir. Du genièvre.", "Des épis violets. De la lavande, le parfum monte aussitôt.", "Des fleurs séchées, d’un violet pâle, presque sans odeur.", "Des feuilles vertes. Elles sentent le citron. De la mélisse.", "Des feuilles vert foncé. Une odeur fraîche de menthe poivrée.", "Des aiguilles étroites et dures. Du romarin.", "Des feuilles gris-vert, duveteuses. De la sauge.", "Des fleurs claires avec de fines feuilles en forme d’aile. Du tilleul."]
+},
+"kraut": {"eibisch": "Racine de guimauve", "malve": "Fleurs de mauve", "anis": "Anis"},
+"krautk": {"eibisch": "Guimauve", "malve": "Mauve", "anis": "Anis"},
+"waage": {
+"leer": "Une balance. Il reste trois poids : 1, 3 et 9 grammes.",
+"wahl": "Que veux-tu peser ?", "stell": "§, sur le plateau de gauche. Place les poids, puis pèse.",
+"wiegen": "Peser", "geht_nicht": "Comme ça, le plateau reste vide. Il faut plus de poids à droite qu’à gauche.",
+"da": "La balance est en équilibre. À gauche, {g} grammes : {k}.", "ein": "Emballer", "aus": "Remettre dans le bocal",
+"gut": "{g} grammes emballés : {k}.", "fertig": "Trois plantes, un paquet. La tisane pectorale est prête.",
+"erw": "Ce serait la quantité pour un adulte.", "alter": "Tu ne sais pas encore quel âge a l’enfant. Sans son âge, impossible de calculer la quantité.", "viel": "Tu refais le calcul. C’est trop pour l’enfant.", "wenig": "Tu refais le calcul. C’est trop peu pour faire effet.",
+"voll": "Le paquet est ficelé. Elle n’a besoin de rien d’autre."
+},
+"mappe": {
+"leer": "Le dossier est encore vide. Sur le comptoir, une lettre t’attend.",
+"brief": "Lettre", "rueck": "Verso", "rezept": "Ordonnance", "alter": "Sur la vitre", "buch": "Manuel", "karte": "Papier de l’horloge", "schilder": "Tiroirs", "dabei": "Sur toi",
+"wirr": "Des lignes rouges et bleues, enchevêtrées dans tous les sens. Impossible de déchiffrer quoi que ce soit.",
+"blau": "Seulement l’écriture bleue, recopiée :", "oben": "Rangée du haut", "unten": "Rangée du bas", "schluessel": "La clé de la porte", "paket": "Le paquet de tisane pectorale"
+},
+"tipp": {
+"h": "Indices", "p": "Les indices ne coûtent pas de temps. À la fin, on voit seulement combien tu en as demandé.", "n": "Voir l’indice {n} sur 3", "wo": "Montre-moi où", "keine": "Va à la porte et regarde qui sonne. Ensuite, je peux t’aider ici.", "steckt": "Ça coince ? Il y a des indices en haut à droite.",
+"steuer": "Commandes",
+"r": {
+"rueck": ["Le verso de la lettre", "Le rouge disparaît là où tout est rouge. Où tout est-il rouge dans cette pièce ?", "Dans le passage, à côté du meuble à tiroirs, il y a un globe de verre rouge.", "Tiens le verso de la lettre derrière le globe et déplace-le jusqu’à ce que tu aies lu chaque ligne."],
+"uhr": ["L’horloge arrêtée", "La première cuillerée est venue tout de suite. Combien de pauses y a-t-il entre quatre cuillerées ?", "Trois pauses de trois heures font neuf heures. Pars de sept heures et demie et remonte de neuf heures.", "On a sonné à dix heures et demie. Mets les aiguilles sur 10 h 30 et lance le balancier."],
+"schluessel": ["Les étiquettes échangées", "Lis les noms des plantes comme dans un dictionnaire. Le mot placé devant ne compte pas.", "Dans la rangée du bas, les noms en M ne sont plus dans l’ordre.", "Menthae et Malvae sont échangées. Juste au milieu se trouve Melissae. Cherche là, sous les feuilles."],
+"alter": ["Pour qui est le remède ?", "L’ordonnance donne la quantité pour un adulte. Demande à la femme pour qui il est.", "À la porte, demande-lui pour qui c’est, puis l’âge de l’enfant. Elle te l’écrira.", "Vu de l’intérieur, c’est écrit à l’envers. Lis de droite à gauche : l’enfant a 5 ans."],
+"kraut": ["Les plantes de l’ordonnance", "Ouvre les tiroirs et regarde dedans. Deux étiquettes sont trompeuses.", "Flor. veut dire fleurs, Rad. veut dire racine, Fruct. veut dire fruits. Mais dans le tiroir marqué Malvae, il y a des feuilles.", "La guimauve et l’anis sont en haut à gauche. Les fleurs de mauve sont dans le tiroir marqué Menthae."],
+"paket": ["La bonne quantité", "Le manuel sur le comptoir dit quelle part de la quantité suffit à un enfant.", "À 5 ans, c’est un tiers. On peut poser des poids des deux côtés : ceux de gauche, à côté des plantes, se retranchent.", "Guimauve 5 g : à droite 9, à gauche 3 et 1. Mauve 7 g : à droite 9 et 1, à gauche 3. Anis 2 g : à droite 3, à gauche 1."]
+}
+},
+"ende": {
+"anhaenger": "Un mot est attaché à la clé. Tu ne le lis que maintenant.",
+"zettel": "Si tu lis ceci, c’est qu’on a sonné et que tu as ouvert. Un pharmacien n’a pas besoin d’en savoir plus. La clé est à toi.",
+"h": "Tu as ouvert la porte à {z}.",
+"bilanz": ["Temps", "Indices", "Erreurs"], "minuten": "{n} min",
+"teilen": "Partager le résultat", "kopiert": "Copié. Tu peux le coller maintenant.",
+"teiltext": "🔔 La sonnette de nuit : j’ai ouvert la porte à {z}. {t} Tu feras plus vite ?",
+"tipps0": "Sans un seul indice.", "tipps1": "Avec un indice.", "tippsn": "Avec {n} indices.",
+"mehr_h": "La prochaine affaire a un coupable.", "mehr_p": "Truth Files, ce sont des affaires criminelles entièrement jouées en voix, d’après des faits réels. Tu lis les dossiers, tu interroges les suspects et tu accuses. Le premier acte est gratuit. À partir de 16 ans.",
+"mehr": "Jouer l’acte I, gratuit", "store": "Sur Google Play", "nochmal": "Rejouer", "raus": "Retour à la page"
+},
+"zeit": "{h} h {m}",
+"zifferblatt": ["{h} h {m}", "{h} h {m}"]
+}

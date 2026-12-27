@@ -34,6 +34,7 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Evidence board maker](https://truthfiles.app/en/evidence-board-maker/): Build a murder board with photos, notes and red string right in your browser. Use painted characters or your own pictures, then save or print it. Free.
 - [5-minute mysteries to solve yourself](https://truthfiles.app/en/5-minute-mysteries/): Four short detective riddles for adults. Read the statement and tap the one sentence that can’t be true. About five minutes each, free, with solutions.
 - [Murder mystery game online: the interrogation is on](https://truthfiles.app/en/murder-mystery-game-online-free/): A free murder mystery game that starts right on the page: interrogate a witness with a face and a voice. No download, no sign-up. Then play Act I free.
+- [Free online escape room: the bell rings at eleven](https://truthfiles.app/en/free-online-escape-room/): Eleven at night, the pharmacy bell rings and the key is hidden. Six puzzles in a painted 3D room, about half an hour. Free online escape room, no sign-up.
 
 ## Deutsch
 
@@ -54,6 +55,7 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Ermittlungstafel selbst bauen](https://truthfiles.app/de/ermittlungstafel-online/): Ermittlungstafel mit Fotos, Zetteln und rotem Faden direkt im Browser bauen. Gemalte Figuren oder eigene Bilder, als Bild speichern oder drucken. Gratis.
 - [Kurze Krimirätsel zum Selbstlösen](https://truthfiles.app/de/kurze-krimiraetsel/): Vier kurze Krimirätsel für Erwachsene: Lies das Protokoll und tippe den Satz an, der nicht wahr sein kann. Je fünf Minuten, gratis, mit Auflösung.
 - [Krimispiel online: Das Verhör läuft schon](https://truthfiles.app/de/krimispiel-online-kostenlos/): Ein Krimispiel, das auf der Seite beginnt: Verhöre eine Zeugin mit Gesicht und Stimme. Kostenlos, ohne Download, ohne Anmeldung. Danach Akt I gratis.
+- [Online-Escape-Room: Nachts um elf läutet es](https://truthfiles.app/de/online-escape-room-kostenlos/): Nachts um elf läutet es an der Apotheke, und der Schlüssel ist versteckt. Sechs Rätsel in einem gemalten 3D-Raum, etwa eine halbe Stunde, kostenlos.
 
 ## Français
 
@@ -74,6 +76,7 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Créez votre tableau d’enquête policière](https://truthfiles.app/fr/tableau-enquete-policiere/): Créez un tableau d’enquête avec photos, notes et fil rouge dans votre navigateur. Personnages peints ou vos photos, à enregistrer ou imprimer. Gratuit.
 - [Quatre petites enquêtes à résoudre](https://truthfiles.app/fr/enquetes-a-resoudre/): Quatre énigmes policières pour adultes : lisez la déposition et touchez la phrase qui ne peut pas être vraie. Cinq minutes par enquête, gratuit.
 - [Jeu d’enquête en ligne : l’interrogatoire commence](https://truthfiles.app/fr/jeu-enquete-en-ligne-gratuit/): Un jeu d’enquête qui commence sur la page : interrogez un témoin qui a un visage et une voix. Gratuit, sans téléchargement ni inscription.
+- [Escape game en ligne : à onze heures du soir, on sonne](https://truthfiles.app/fr/escape-game-en-ligne-gratuit/): Onze heures du soir : on sonne à la pharmacie et la clé est cachée. Six énigmes dans une pièce peinte en 3D, une demi-heure environ, gratuit.
 
 ## Italiano
 
@@ -94,6 +97,7 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Crea la tua bacheca investigativa](https://truthfiles.app/it/bacheca-investigativa/): Crea una bacheca investigativa con foto, biglietti e filo rosso nel browser. Personaggi dipinti o foto tue, da salvare o stampare. Gratis, senza account.
 - [Quattro piccoli casi da risolvere](https://truthfiles.app/it/casi-da-risolvere/): Quattro brevi casi da risolvere: leggi la deposizione e tocca la frase che non può essere vera. Cinque minuti per caso, gratis e con soluzione.
 - [Gioco investigativo online: l’interrogatorio è già iniziato](https://truthfiles.app/it/gioco-investigativo-online/): Un gioco investigativo che comincia sulla pagina: interroga una testimone con volto e voce. Gratis, senza download né registrazione. Poi l’atto I gratis.
+- [Escape room online: alle undici di sera suona il campanello](https://truthfiles.app/it/escape-room-online-gratis/): Le undici di sera: suonano alla farmacia e la chiave è nascosta. Sei enigmi in una stanza dipinta in 3D, circa mezz’ora, gratis e senza registrazione.
 
 ## Español
 
@@ -114,3 +118,4 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Crea tu tablero de detectives](https://truthfiles.app/es/tablero-de-detectives/): Crea un tablero de detectives con fotos, notas e hilo rojo en tu navegador. Usa personajes pintados o tus fotos, guárdalo o imprímelo. Gratis.
 - [Casos policiales cortos para resolver](https://truthfiles.app/es/casos-policiales-para-resolver/): Cuatro casos policiales cortos para resolver: lee la declaración y toca la frase que no puede ser cierta. Cinco minutos por caso, gratis y con solución.
 - [Juego de detectives online: el interrogatorio ya empezó](https://truthfiles.app/es/juego-de-detectives-online/): Un juego de detectives que empieza en la página: interroga a una testigo con rostro y voz. Gratis, sin descarga ni registro. Después, Acto I gratis.
+- [Escape room online: a las once de la noche suena el timbre](https://truthfiles.app/es/escape-room-online-gratis/): Las once de la noche: llaman a la farmacia y la llave está escondida. Seis enigmas en una sala pintada en 3D, media hora más o menos, gratis y sin registro.

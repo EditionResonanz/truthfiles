@@ -1,0 +1,123 @@
+{
+"titel": "The Night Bell",
+"unter": "An escape room where you open the door for someone else.",
+"alter": "AGE 5",
+"brief": {
+"kopf": "For your first night.",
+"vorn": "You will find the door locked and no key. That is on purpose. Whoever opens up here at night must be able to read, count and weigh, even with someone crying outside.\nI have written the way to the key on the back. The red ink is for the nosy, the blue is for you. Red disappears where everything is red.\nAnd keep to the numbers. What does a grown man good is too much for a child.\nYour master",
+"rueck": "I have stopped the wall clock. Set it to the hour the bell rang on my first night. The child was given one spoonful at once, then one every three hours. At the fourth it was half past seven in the morning.",
+"rot": "Whoever reads this far is nosy."
+},
+"rezept": {"kopf": "Tea for the cough", "mittel": ["Rad. Althaeae 15 g", "Flor. Malvae 21 g", "Fruct. Anisi 6 g"], "fuss": "Amounts for an adult. For children, reduce according to age."},
+"karte": ["Half past ten, that was it. You can count.", "For thirty years my drawers have been in order of the plants’ names, from left to right, first the top row, then the bottom row. Today I swapped two labels. The key lies exactly halfway between the two, under the herbs.", "And remember which two they are. With medicine there must be no mix-ups."],
+"buch": {
+"titel": "Doses for Children",
+"satz": "The prescription gives the amount for adults. According to Gaubius, a child receives only part of it.",
+"tafel": [["14 to 21 years", "2/3"], ["7 to 14 years", "1/2"], ["4 to 7 years", "1/3"], ["at 4 years", "1/4"], ["at 3 years", "1/6"], ["at 2 years", "1/8"], ["at 1 year", "1/12"]]
+},
+"schublade": "Open drawer §",
+"gross": "Minute hand, five minutes forward",
+"klein": "Hour hand, half an hour forward",
+"gewicht": "Move the § gram weight",
+"orte": {
+"n_tuer": ["Shop door", ""], "n_brief": ["Letter", "read"], "n_buch": ["Handbook", "open"], "n_waage": ["Scales", ""],
+"n_kugel": ["Red glass globe", ""], "n_schrank": ["Herb cabinet", ""], "n_uhr": ["Wall clock", ""], "n_fenster": ["Shop window", ""]
+},
+"los": {
+"text": ["November 1904, eleven at night, fog. It is your first night alone in the pharmacy.", "The old pharmacist left at eight. He locked the shop door and hid the key. On the counter there is a letter for you.", "Then the night bell rings."],
+"laden": "Lighting the lamp …", "an": "Step inside", "weiter": "Continue", "neu": "Start over", "raus": "Back to the page",
+"finger": "Swipe to look around. Tap to go there.", "maus": "Drag to look around. Click to go there. Arrow keys work too.",
+"nicht": "Sorry, this device cannot show the room. Try a phone or another browser.", "fehler": "The room would not open. Check your connection and try again.", "nochmal": "Try again"
+},
+"ziel": {"tuer": "See who is ringing.", "beides": "Find the door key and mix the remedy.", "arznei": "You have the key. Mix the remedy.", "schluessel": "The remedy is ready. Find the key.", "auf": "Unlock the door for her."},
+"k": {
+"mappe": "Folder", "tipp": "Hint", "ton_aus": "Turn sound off", "ton_an": "Turn sound on", "zurueck": "Back to the room", "raus": "Leave the escape room", "zu": "Close", "nimm": "Pick it up", "lies": "Read", "umdrehen": "Turn over", "einstecken": "Put in folder",
+"abschreiben": "Copy it down", "druck": "Printed text", "hand": "Handwriting", "weiter": "Next", "zielT": "Goal", "min": " min", "tipps1": "1 hint", "tippsn": "§ hints", "stand": "§ of 6 puzzles solved", "links": "Turn left", "rechts": "Turn right", "pfeil": "Turn that way", "flaeche": "The pharmacy at night. Swipe to look around, tap to go there."
+},
+"hinweis": {"wischen": "Swipe to look around", "ziehen": "Hold the left mouse button and drag to look around", "tippLeuchten": "Tap a glow to go there", "klickLeuchten": "Click a glow to go there"},
+"tuer": {
+"ruf": "A young woman, still in her apron. She is calling out, but the glass swallows every word.",
+"zettel": "She has pushed a note under the door.",
+"sieht": "She kneads her apron and waits. She can hear you through the door, but you cannot make out a word of hers.",
+"wer": "Who is the remedy for?",
+"wer_a": "She points across at the only lighted window. Then she holds her hand at hip height. A child.",
+"alt": "How old is the child?",
+"alt_a": "She says it twice. You shake your head. Then she breathes on the glass and writes with her finger.",
+"geschrieben": "From the inside it is back to front.",
+"wartet": "She waits. Her breath fogs the glass.",
+"schluessel": "You have the key. But without the remedy it is no help to her.",
+"paket": "The packet is ready. Now only the key is missing.",
+"beides": "The packet in one hand, the key in the other.",
+"auf": "Unlock the door",
+"auf_a": "The key turns. Cold air and fog. She takes the packet.",
+"danke": "For the first time you hear her voice. “Thank you,” she says, already running across the lane."
+},
+"fenster": {"nebel": "Fog in the lane. Across the way a single window is lit.", "kind": "The light across the way is still on. That is where the child is lying.", "geht": "You stay at the window. Over there someone walks up and down for a while.", "aus": "An hour later the light goes out. The child is asleep."},
+"kugel": {
+"sieht": "A glass globe, two thirds full of red liquid. Whatever is behind it, you see only in red.",
+"halten": "Hold something behind it", "was": "What do you hold behind the globe?",
+"vorn": "Black ink. Behind the red glass it is just as black.",
+"gleich": "Black ink stays black, even behind red glass.",
+"schieb": "Move the letter around behind the globe until you have read every line.",
+"fertig": "That was the last line."
+},
+"uhr": {
+"steht": "The wall clock shows {z}. The hands can be moved.", "zeigt": "The hands are at {z}.",
+"stoss": "Push the pendulum", "falsch": "The pendulum swings a few times and stops. It was not {z}.",
+"geht": "The pendulum keeps swinging. The clock strikes once, and something comes loose inside the case.",
+"zettel": "A folded sheet has dropped out of the clock.", "laeuft": "The clock is running again. It shows {z}."
+},
+"schrank": {
+"sieht": "Eighteen drawers, their labels in pharmacists’ Latin.",
+"nimm": "Take some", "zu": "Push it shut", "greif": "Reach underneath",
+"hat": "§. You take a jar of it to the scales.", "alle": "§. That makes all three herbs. Now to the scales.", "schon": "You have enough of that.",
+"falsch": "That is not on the prescription. You put it back.",
+"trug": "The label says mallow. But these are leaves, not flowers. You put them back.",
+"leer": "Nothing but herbs, right down to the bottom.",
+"da": "Under the leaves lies something cold and heavy. The door key.", "ein": "Pocket the key", "hab": "The key is in your pocket.",
+"inhalt": ["A white root, cut into small cubes. Marshmallow root.", "Small dusty green seeds. They smell sweet. Anise.", "Yellow flower heads, tousled and spicy. Arnica.", "Orange petals. Marigold.", "Dark, curved seeds. Caraway.", "Small flower heads, yellow and white. Chamomile.", "Curled bark. Cinnamon, the whole drawer smells of Christmas.", "Pale, round seeds. Coriander.", "Greenish seeds with fine ridges. Fennel.",
+"Pieces of brown root, and even the smell is bitter. Gentian.", "Blue-black berries. Juniper.", "Violet spikes. Lavender, the scent rises at once.", "Dried flowers, pale violet, almost without scent.", "Green leaves. They smell of lemon. Lemon balm.", "Dark green leaves. A cool smell of peppermint.", "Narrow, hard needles. Rosemary.", "Soft, dusty green leaves. Sage.", "Pale flowers with narrow, wing-like leaves. Linden."]
+},
+"kraut": {"eibisch": "Marshmallow root", "malve": "Mallow flowers", "anis": "Anise"},
+"krautk": {"eibisch": "Marshmallow", "malve": "Mallow", "anis": "Anise"},
+"waage": {
+"leer": "A pair of scales. Three of the weights are left: 1, 3 and 9 grams.",
+"wahl": "What do you want to weigh?", "stell": "§ goes on the left. Set the weights, then weigh.",
+"wiegen": "Weigh it", "geht_nicht": "This way the pan stays empty. There has to be more on the right than on the left.",
+"da": "The scales are level. On the left lie {g} grams of {k}.", "ein": "Wrap it up", "aus": "Back in the jar",
+"gut": "{g} grams of {k}, wrapped up.", "fertig": "Three herbs, one packet. The cough tea is ready.",
+"erw": "That would be the amount for an adult.", "alter": "You do not yet know how old the child is. Without the age you cannot work out the amount.", "viel": "You go over the sum. That is too much for the child.", "wenig": "You go over the sum. That is too little to help.",
+"voll": "The packet is tied up. She needs nothing more."
+},
+"mappe": {
+"leer": "The folder is still empty. On the counter there is a letter for you.",
+"brief": "Letter", "rueck": "Back of letter", "rezept": "Prescription", "alter": "On the glass", "buch": "Handbook", "karte": "Note from the clock", "schilder": "Drawers", "dabei": "With you",
+"wirr": "Red and blue lines, crisscross on top of each other. You cannot make out a thing.",
+"blau": "Only the blue writing, copied down:", "oben": "Top row", "unten": "Bottom row", "schluessel": "The door key", "paket": "The packet of cough tea"
+},
+"tipp": {
+"h": "Hints", "p": "Hints cost no time. At the end you only see how many you used.", "n": "Show hint {n} of 3", "wo": "Show me where", "keine": "Go to the shop door and see who is ringing. After that I can help you here.", "steckt": "Stuck? There are hints at the top right.",
+"steuer": "Controls",
+"r": {
+"rueck": ["The back of the letter", "Red disappears where everything is red. Where in this room is everything red?", "In the passage beside the herb cabinet stands a red glass globe.", "Hold the back of the letter behind the globe and move it around until you have read every line."],
+"uhr": ["The stopped clock", "The first spoonful came at once. How many gaps are there between four spoonfuls?", "Three gaps of three hours make nine hours. Go back nine hours from half past seven.", "The bell rang at half past ten. Set the hands to 10:30 and push the pendulum."],
+"schluessel": ["The swapped labels", "Read the names of the plants as in a dictionary. The word in front of them does not count.", "In the bottom row the names with M are out of order.", "Menthae and Malvae are swapped. Exactly between them is Melissae. Reach under the leaves there."],
+"alter": ["Who is the remedy for?", "The prescription gives the amount for adults. Ask the woman who it is meant for.", "Ask her at the shop door about the child and its age. She will write it down for you.", "From the inside the writing is back to front. Read it from right to left: the child is 5 years old."],
+"kraut": ["The herbs on the prescription", "Pull the drawers open and look inside. Two of the labels are not to be trusted.", "Flor. means flowers, Rad. means root, Fruct. means fruits. But in the drawer that says Malvae there are leaves.", "Marshmallow root and anise are at the top left. The mallow flowers are in the drawer that says Menthae."],
+"paket": ["The right amount", "The handbook on the counter says what part of the amount is enough for a child.", "At the age of 5 it is one third. Weights can go on both pans: whatever stands on the left beside the herb is taken off.", "Marshmallow root 5 g: right 9, left 3 and 1. Mallow 7 g: right 9 and 1, left 3. Anise 2 g: right 3, left 1."]
+}
+},
+"ende": {
+"anhaenger": "A note is tied to the key. Only now do you read it.",
+"zettel": "If you are reading this, the bell rang and you opened the door. A pharmacist needs to know no more than that. The key is yours to keep.",
+"h": "You unlocked the door at {z}.",
+"bilanz": ["Played", "Hints", "Mistakes"], "minuten": "{n} min",
+"teilen": "Share your result", "kopiert": "Copied. You can paste it now.",
+"teiltext": "🔔 The Night Bell: I unlocked the door at {z}. {t} Can you get there sooner?",
+"tipps0": "Without a single hint.", "tipps1": "With one hint.", "tippsn": "With {n} hints.",
+"mehr_h": "The next case has a culprit.", "mehr_p": "Truth Files are fully voiced crime cases based on true events. You read the files, question suspects and make your accusation. The first act is free. Ages 16 and up.",
+"mehr": "Play Act I free", "store": "Get it on Google Play", "nochmal": "Play again", "raus": "Back to the page"
+},
+"zeit": "{h12}:{m} {ap}",
+"zifferblatt": ["{h}:{m}", "{h}:{m}"]
+}

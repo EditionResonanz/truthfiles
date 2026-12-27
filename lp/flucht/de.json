@@ -1,0 +1,123 @@
+{
+"titel": "Die Nachtglocke",
+"unter": "Ein Escape-Room, in dem du die Tür für jemand anderen öffnest.",
+"alter": "5 JAHRE",
+"brief": {
+"kopf": "Für deine erste Nacht.",
+"vorn": "Du wirst die Tür verschlossen finden und den Schlüssel nicht. Das ist Absicht. Wer hier nachts aufmacht, muss lesen, rechnen und wiegen können, auch wenn draußen jemand weint.\nDen Weg zum Schlüssel habe ich auf die Rückseite geschrieben. Die rote Tinte ist für Neugierige, die blaue ist für dich. Rot verschwindet dort, wo alles rot ist.\nUnd halte dich an die Zahlen. Was einem Mann guttut, ist für ein Kind zu viel.\nDein Lehrherr",
+"rueck": "Die Wanduhr habe ich angehalten. Stell sie auf die Zeit, zu der es in meiner ersten Nacht geläutet hat. Das Kind bekam sofort einen Löffel, dann alle drei Stunden einen. Beim vierten war es halb acht in der Früh.",
+"rot": "Wer so weit liest, ist neugierig."
+},
+"rezept": {"kopf": "Brusttee gegen den Husten", "mittel": ["Rad. Althaeae 15 g", "Flor. Malvae 21 g", "Fruct. Anisi 6 g"], "fuss": "Menge für Erwachsene. Für Kinder nach dem Alter verringern."},
+"karte": ["Halb elf, so war es. Du kannst rechnen.", "Meine Schubladen sind seit dreißig Jahren nach den Namen der Pflanzen geordnet, von links nach rechts, erst die obere Reihe, dann die untere. Heute habe ich zwei Schilder vertauscht. Der Schlüssel liegt genau in der Mitte zwischen den beiden, unter den Kräutern.", "Und merk dir, welche zwei es sind. In der Arznei gibt es kein Vertauschen."],
+"buch": {
+"titel": "Gaben für Kinder",
+"satz": "Die Verordnung nennt die Menge für Erwachsene. Davon erhält ein Kind nach Gaubius nur einen Teil.",
+"tafel": [["14. bis 21. Jahr", "2/3"], ["7. bis 14. Jahr", "1/2"], ["4. bis 7. Jahr", "1/3"], ["mit 4 Jahren", "1/4"], ["mit 3 Jahren", "1/6"], ["mit 2 Jahren", "1/8"], ["mit 1 Jahr", "1/12"]]
+},
+"schublade": "Schublade § öffnen",
+"gross": "Großer Zeiger, fünf Minuten vor",
+"klein": "Kleiner Zeiger, eine halbe Stunde vor",
+"gewicht": "Gewicht § Gramm umstellen",
+"orte": {
+"n_tuer": ["Ladentür", ""], "n_brief": ["Brief", "lesen"], "n_buch": ["Handbuch", "aufschlagen"], "n_waage": ["Waage", ""],
+"n_kugel": ["Rote Glaskugel", ""], "n_schrank": ["Kräuterschrank", ""], "n_uhr": ["Wanduhr", ""], "n_fenster": ["Schaufenster", ""]
+},
+"los": {
+"text": ["November 1904, elf Uhr nachts, Nebel. Es ist deine erste Nacht allein in der Apotheke.", "Der alte Apotheker ist um acht gegangen. Die Ladentür hat er abgeschlossen und den Schlüssel versteckt. Auf der Theke liegt ein Brief für dich.", "Dann läutet die Nachtglocke."],
+"laden": "Drinnen wird Licht gemacht …", "an": "Eintreten", "weiter": "Weiterspielen", "neu": "Von vorn beginnen", "raus": "Zurück zur Seite",
+"finger": "Wischen: umsehen. Antippen: hingehen.", "maus": "Ziehen: umsehen. Klicken: hingehen. Pfeiltasten gehen auch.",
+"nicht": "Dieses Gerät kann den Raum leider nicht zeigen. Versuch es am Handy oder mit einem anderen Browser.", "fehler": "Der Raum hat sich nicht öffnen lassen. Prüf die Verbindung und versuch es noch einmal.", "nochmal": "Noch einmal versuchen"
+},
+"ziel": {"tuer": "Sieh nach, wer läutet.", "beides": "Finde den Türschlüssel und mische die Arznei.", "arznei": "Den Schlüssel hast du. Mische die Arznei.", "schluessel": "Die Arznei ist fertig. Finde den Schlüssel.", "auf": "Schließ ihr auf."},
+"k": {
+"mappe": "Mappe", "tipp": "Tipp", "ton_aus": "Ton ausschalten", "ton_an": "Ton einschalten", "zurueck": "Zurück in den Raum", "raus": "Escape-Room verlassen", "zu": "Schließen", "nimm": "Aufheben", "lies": "Lesen", "umdrehen": "Umdrehen", "einstecken": "In die Mappe",
+"abschreiben": "Abschreiben", "druck": "In Druckschrift", "hand": "In Handschrift", "weiter": "Weiter", "zielT": "Ziel", "min": " Min.", "tipps1": "1 Tipp", "tippsn": "§ Tipps", "stand": "§ von 6 Rätseln gelöst", "links": "Nach links drehen", "rechts": "Nach rechts drehen", "pfeil": "Dorthin drehen", "flaeche": "Die Apotheke bei Nacht. Wischen zum Umsehen, antippen zum Hingehen."
+},
+"hinweis": {"wischen": "Wische, um dich umzusehen", "ziehen": "Halte die linke Maustaste gedrückt und zieh, um dich umzusehen", "tippLeuchten": "Tippe auf ein Leuchten, um hinzugehen", "klickLeuchten": "Klicke auf ein Leuchten, um hinzugehen"},
+"tuer": {
+"ruf": "Eine junge Frau, noch in der Schürze. Sie ruft etwas, doch das Glas schluckt jedes Wort.",
+"zettel": "Sie hat einen Zettel unter der Tür durchgeschoben.",
+"sieht": "Sie knetet ihre Schürze und wartet. Dich versteht sie durch die Tür, du sie nicht.",
+"wer": "Für wen ist die Arznei?",
+"wer_a": "Sie zeigt hinüber auf das einzige helle Fenster. Dann hält sie die Hand auf Hüfthöhe. Ein Kind.",
+"alt": "Wie alt ist das Kind?",
+"alt_a": "Sie sagt es zweimal. Du schüttelst den Kopf. Da haucht sie an die Scheibe und schreibt mit dem Finger.",
+"geschrieben": "Von innen steht es verkehrt herum.",
+"wartet": "Sie wartet. Ihr Atem beschlägt die Scheibe.",
+"schluessel": "Den Schlüssel hast du. Aber ohne die Arznei ist ihr nicht geholfen.",
+"paket": "Das Päckchen ist fertig. Jetzt fehlt nur noch der Schlüssel.",
+"beides": "Das Päckchen in der einen Hand, den Schlüssel in der anderen.",
+"auf": "Aufschließen",
+"auf_a": "Der Schlüssel dreht sich. Kalte Luft und Nebel. Sie nimmt das Päckchen.",
+"danke": "Zum ersten Mal hörst du ihre Stimme. „Danke“, sagt sie, und läuft schon über die Gasse."
+},
+"fenster": {"nebel": "Nebel in der Gasse. Gegenüber brennt ein einziges Fenster.", "kind": "Gegenüber brennt noch Licht. Dort liegt das Kind.", "geht": "Du bleibst am Fenster stehen. Drüben geht eine Weile jemand auf und ab.", "aus": "Eine Stunde später geht das Licht aus. Das Kind schläft."},
+"kugel": {
+"sieht": "Eine Glaskugel, zu zwei Dritteln mit roter Flüssigkeit gefüllt. Was dahinter ist, siehst du nur noch in Rot.",
+"halten": "Etwas dahinterhalten", "was": "Was hältst du hinter die Kugel?",
+"vorn": "Schwarze Tinte. Hinter dem roten Glas ist sie genauso schwarz.",
+"gleich": "Schwarze Tinte bleibt schwarz, auch hinter rotem Glas.",
+"schieb": "Schieb den Brief hinter der Kugel herum, bis du jede Zeile gelesen hast.",
+"fertig": "Das war die letzte Zeile."
+},
+"uhr": {
+"steht": "Die Wanduhr steht auf {z}. Die Zeiger lassen sich bewegen.", "zeigt": "Die Zeiger stehen auf {z}.",
+"stoss": "Pendel anstoßen", "falsch": "Das Pendel schwingt ein paarmal aus und bleibt stehen. {z} war es nicht.",
+"geht": "Das Pendel schwingt weiter. Die Uhr schlägt einmal, und im Kasten löst sich etwas.",
+"zettel": "Ein gefaltetes Blatt ist aus dem Uhrkasten gefallen.", "laeuft": "Die Uhr läuft wieder. Sie zeigt {z}."
+},
+"schrank": {
+"sieht": "Achtzehn Schubladen, beschriftet in Apothekerlatein.",
+"nimm": "Mitnehmen", "zu": "Zuschieben", "greif": "Darunter greifen",
+"hat": "§. Du nimmst ein Glas davon mit zur Waage.", "alle": "§. Damit hast du alle drei Kräuter. Jetzt zur Waage.", "schon": "Davon hast du genug.",
+"falsch": "Das steht nicht auf dem Rezept. Du legst es zurück.",
+"trug": "Auf dem Schild steht Malve. Aber das sind Blätter, keine Blüten. Du legst sie zurück.",
+"leer": "Nichts als Kräuter, bis auf den Boden.",
+"da": "Unter den Blättern liegt etwas Kaltes, Schweres. Der Türschlüssel.", "ein": "Schlüssel einstecken", "hab": "Der Schlüssel steckt in deiner Tasche.",
+"inhalt": ["Eine weiße Wurzel, in kleine Würfel geschnitten. Eibisch.", "Kleine graugrüne Körner. Sie riechen süß, nach Anis.", "Gelbe Blütenköpfe, zerzaust und würzig. Arnika.", "Orangefarbene Blütenblätter. Ringelblume.", "Dunkle, gebogene Körner. Kümmel.", "Kleine Blütenköpfe, gelb und weiß. Kamille.", "Eingerollte Rinde. Zimt, der ganze Kasten riecht nach Advent.", "Helle, runde Körner. Koriander.", "Grünliche Körner mit feinen Rillen. Fenchel.",
+"Braune Wurzelstücke, schon der Geruch ist bitter. Enzian.", "Schwarzblaue Beeren. Wacholder.", "Violette Ähren. Lavendel, der Duft steigt sofort auf.", "Getrocknete Blüten, blassviolett, fast ohne Geruch.", "Grüne Blätter. Sie riechen nach Zitrone. Melisse.", "Dunkelgrüne Blätter. Es riecht kühl nach Pfefferminze.", "Schmale, harte Nadeln. Rosmarin.", "Graugrüne, filzige Blätter. Salbei.", "Helle Blüten mit schmalen Flügelblättern. Linde."]
+},
+"kraut": {"eibisch": "Eibischwurzel", "malve": "Malvenblüten", "anis": "Anis"},
+"krautk": {"eibisch": "Eibisch", "malve": "Malve", "anis": "Anis"},
+"waage": {
+"leer": "Eine Waage. Von den Gewichten sind noch drei da: 1, 3 und 9 Gramm.",
+"wahl": "Was willst du abwiegen?", "stell": "§ kommt links hinein. Stell die Gewichte und wiege ab.",
+"wiegen": "Abwiegen", "geht_nicht": "So bleibt die Schale leer. Rechts muss mehr stehen als links.",
+"da": "Die Waage steht gerade. Links liegen {g} Gramm {k}.", "ein": "Einpacken", "aus": "Zurück ins Glas",
+"gut": "{g} Gramm {k}, eingepackt.", "fertig": "Drei Kräuter, ein Päckchen. Der Brusttee ist fertig.",
+"erw": "Das wäre die Menge für einen Erwachsenen.", "alter": "Du weißt noch nicht, wie alt das Kind ist. Ohne das Alter kannst du die Menge nicht bestimmen.", "viel": "Du rechnest nach. Das ist zu viel für das Kind.", "wenig": "Du rechnest nach. Das ist zu wenig, um zu helfen.",
+"voll": "Das Päckchen ist verschnürt. Mehr braucht sie nicht."
+},
+"mappe": {
+"leer": "Noch ist die Mappe leer. Auf der Theke liegt ein Brief für dich.",
+"brief": "Brief", "rueck": "Rückseite", "rezept": "Rezept", "alter": "Auf der Scheibe", "buch": "Handbuch", "karte": "Zettel aus der Uhr", "schilder": "Schubladen", "dabei": "Dabei",
+"wirr": "Rote und blaue Zeilen, kreuz und quer übereinander. So ist nichts zu entziffern.",
+"blau": "Nur die blaue Schrift, abgeschrieben:", "oben": "Obere Reihe", "unten": "Untere Reihe", "schluessel": "Der Türschlüssel", "paket": "Das Päckchen mit dem Brusttee"
+},
+"tipp": {
+"h": "Tipps", "p": "Tipps kosten keine Zeit. Am Ende steht nur, wie viele es waren.", "n": "Tipp {n} von 3 zeigen", "wo": "Zeig mir, wo", "keine": "Geh zur Ladentür und sieh nach, wer läutet. Danach helfe ich dir hier weiter.", "steckt": "Steckst du fest? Oben rechts gibt es Tipps.",
+"steuer": "Steuerung",
+"r": {
+"rueck": ["Die Rückseite des Briefs", "Rot verschwindet dort, wo alles rot ist. Wo in diesem Raum ist alles rot?", "Im Durchgang neben dem Kräuterschrank steht eine rote Glaskugel.", "Halte die Rückseite des Briefs hinter die Glaskugel und schieb ihn hin und her, bis du jede Zeile gelesen hast."],
+"uhr": ["Die angehaltene Uhr", "Der erste Löffel kam sofort. Wie viele Pausen liegen zwischen vier Löffeln?", "Drei Pausen zu je drei Stunden sind neun Stunden. Geh von halb acht neun Stunden zurück.", "Es hat um halb elf geläutet. Stell die Zeiger auf 10:30 und stoß das Pendel an."],
+"schluessel": ["Die vertauschten Schilder", "Lies die Namen der Pflanzen wie im Wörterbuch, der Teil davor zählt nicht.", "In der unteren Reihe geraten die Namen mit M durcheinander.", "Vertauscht sind Menthae und Malvae. Genau dazwischen liegt Melissae. Greif dort unter die Blätter."],
+"alter": ["Für wen ist die Arznei?", "Auf dem Rezept steht die Menge für Erwachsene. Frag die Frau, für wen sie gedacht ist.", "Frag sie an der Ladentür nach dem Kind und nach seinem Alter. Sie wird es dir aufschreiben.", "Von innen steht die Schrift verkehrt herum. Lies sie von rechts nach links: Das Kind ist 5 Jahre alt."],
+"kraut": ["Die Kräuter vom Rezept", "Zieh die Schubladen auf und sieh hinein. Zwei Schildern kannst du nicht trauen.", "Flor. heißt Blüten, Rad. heißt Wurzel, Fruct. heißt Früchte. In der Lade mit dem Schild Malvae liegen aber Blätter.", "Eibisch und Anis liegen oben links. Die Malvenblüten liegen unter dem Schild Menthae."],
+"paket": ["Die richtige Menge", "Das Handbuch auf der Theke sagt, welcher Teil der Menge für ein Kind reicht.", "Mit 5 Jahren ist es ein Drittel. Gewichte dürfen auf beide Schalen: Was links neben dem Kraut steht, wird abgezogen.", "Eibisch 5 g: rechts 9, links 3 und 1. Malve 7 g: rechts 9 und 1, links 3. Anis 2 g: rechts 3, links 1."]
+}
+},
+"ende": {
+"anhaenger": "Am Schlüssel hängt ein Zettel. Du liest ihn erst jetzt.",
+"zettel": "Wenn du das liest, hat es geläutet, und du hast aufgemacht. Mehr muss ein Apotheker nicht können. Den Schlüssel behältst du.",
+"h": "Du hast um {z} aufgeschlossen.",
+"bilanz": ["Gespielt", "Tipps", "Fehlgriffe"], "minuten": "{n} Min.",
+"teilen": "Ergebnis teilen", "kopiert": "Kopiert. Du kannst es jetzt einfügen.",
+"teiltext": "🔔 Die Nachtglocke: Ich habe um {z} aufgeschlossen. {t} Bist du früher an der Tür?",
+"tipps0": "Ohne einen einzigen Tipp.", "tipps1": "Mit einem Tipp.", "tippsn": "Mit {n} Tipps.",
+"mehr_h": "Der nächste Fall hat einen Täter.", "mehr_p": "Truth Files sind vertonte Kriminalfälle nach wahren Begebenheiten. Du liest Akten, verhörst Verdächtige und klagst an. Der erste Akt ist kostenlos. Ab 16 Jahren.",
+"mehr": "Akt I kostenlos spielen", "store": "Als App bei Google Play", "nochmal": "Noch einmal spielen", "raus": "Zurück zur Seite"
+},
+"zeit": "{h}:{m} Uhr",
+"zifferblatt": ["{h}:{m}", "{h}:{m}"]
+}

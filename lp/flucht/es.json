@@ -1,0 +1,123 @@
+{
+"titel": "El timbre de noche",
+"unter": "Un escape room en el que le abres la puerta a otra persona.",
+"alter": "5 AÑOS",
+"brief": {
+"kopf": "Para tu primera noche.",
+"vorn": "Encontrarás la puerta cerrada y la llave no. Es a propósito. Quien abre aquí de noche tiene que saber leer, contar y pesar, aunque fuera alguien esté llorando.\nEl camino hasta la llave lo he escrito en el dorso. La tinta roja es para los curiosos, la azul es para ti. El rojo desaparece donde todo es rojo.\nY atente a los números. Lo que le sienta bien a un hombre es demasiado para un niño.\nTu maestro",
+"rueck": "He parado el reloj de pared. Ponlo a la hora en que llamaron en mi primera noche. El niño tomó una cucharada enseguida y luego una cada tres horas. Con la cuarta eran las siete y media de la mañana.",
+"rot": "Quien lee hasta aquí es curioso."
+},
+"rezept": {"kopf": "Tisana pectoral contra la tos", "mittel": ["Rad. Althaeae 15 g", "Flor. Malvae 21 g", "Fruct. Anisi 6 g"], "fuss": "Cantidades para adultos. Para niños, reducir según la edad."},
+"karte": ["Las diez y media, eso es. Sabes contar.", "Desde hace treinta años, mis cajones están ordenados por el nombre de las plantas, de izquierda a derecha, primero la fila de arriba y después la de abajo. Hoy he cambiado dos etiquetas. La llave está justo en medio de las dos, debajo de las hierbas.", "Y recuerda cuáles son. Con los remedios no puede haber confusiones."],
+"buch": {
+"titel": "Dosis para niños",
+"satz": "La receta indica la cantidad para adultos. Según Gaubius, un niño recibe solo una parte.",
+"tafel": [["de 14 a 21 años", "2/3"], ["de 7 a 14 años", "1/2"], ["de 4 a 7 años", "1/3"], ["con 4 años", "1/4"], ["con 3 años", "1/6"], ["con 2 años", "1/8"], ["con 1 año", "1/12"]]
+},
+"schublade": "Abrir el cajón §",
+"gross": "Aguja grande, cinco minutos adelante",
+"klein": "Aguja pequeña, media hora adelante",
+"gewicht": "Mover la pesa de § g",
+"orte": {
+"n_tuer": ["Puerta de entrada", ""], "n_brief": ["Carta", "leer"], "n_buch": ["Manual", "abrir"], "n_waage": ["Balanza", ""],
+"n_kugel": ["Esfera roja", ""], "n_schrank": ["Cajonera", ""], "n_uhr": ["Reloj de pared", ""], "n_fenster": ["Ventana", ""]
+},
+"los": {
+"text": ["Noviembre de 1904, las once de la noche, niebla. Es tu primera noche de guardia en la farmacia, y no hay nadie para ayudarte.", "El viejo farmacéutico se fue a las ocho. Cerró la puerta y escondió la llave. Sobre el mostrador hay una carta para ti.", "Entonces suena el timbre de noche."],
+"laden": "Se enciende la lámpara …", "an": "Entrar", "weiter": "Continuar", "neu": "Empezar de nuevo", "raus": "Volver a la página",
+"finger": "Desliza para mirar a tu alrededor. Toca para acercarte.", "maus": "Arrastra para mirar a tu alrededor. Haz clic para acercarte. También sirven las flechas.",
+"nicht": "Lo sentimos, este dispositivo no puede mostrar la sala. Prueba con el teléfono o con otro navegador.", "fehler": "La sala no se abrió. Revisa la conexión e inténtalo otra vez.", "nochmal": "Intentar de nuevo"
+},
+"ziel": {"tuer": "Mira quién llama.", "beides": "Encuentra la llave de la puerta y prepara el remedio.", "arznei": "Ya tienes la llave. Prepara el remedio.", "schluessel": "El remedio está listo. Encuentra la llave.", "auf": "Ábrele la puerta."},
+"k": {
+"mappe": "Carpeta", "tipp": "Pista", "ton_aus": "Quitar el sonido", "ton_an": "Activar el sonido", "zurueck": "Volver a la sala", "raus": "Salir del escape room", "zu": "Cerrar", "nimm": "Recoger", "lies": "Leer", "umdrehen": "Dar la vuelta", "einstecken": "A la carpeta",
+"abschreiben": "Copiar", "druck": "Texto impreso", "hand": "Texto a mano", "weiter": "Siguiente", "zielT": "Objetivo", "min": " min", "tipps1": "1 pista", "tippsn": "§ pistas", "stand": "§ de 6 enigmas resueltos", "links": "Girar a la izquierda", "rechts": "Girar a la derecha", "pfeil": "Girar hacia allí", "flaeche": "La farmacia de noche. Desliza para mirar a tu alrededor, toca para acercarte."
+},
+"hinweis": {"wischen": "Desliza para mirar a tu alrededor", "ziehen": "Mantén pulsado el botón izquierdo del ratón y arrastra para mirar a tu alrededor", "tippLeuchten": "Toca un resplandor para acercarte", "klickLeuchten": "Haz clic en un resplandor para acercarte"},
+"tuer": {
+"ruf": "Una mujer joven, todavía con el delantal puesto. Grita algo, pero el cristal se traga cada palabra.",
+"zettel": "Ha pasado una nota por debajo de la puerta.",
+"sieht": "Retuerce el delantal y espera. A través de la puerta ella te entiende, pero tú no oyes nada.",
+"wer": "¿Para quién es el remedio?",
+"wer_a": "Señala la única ventana con luz, enfrente. Luego pone la mano a la altura de la cadera. Un niño.",
+"alt": "¿Cuántos años tiene el niño?",
+"alt_a": "Lo dice dos veces. Tú niegas con la cabeza. Entonces echa el aliento en el cristal y escribe con el dedo.",
+"geschrieben": "Desde dentro se lee al revés.",
+"wartet": "Espera. Su aliento empaña el cristal.",
+"schluessel": "Ya tienes la llave. Pero sin el remedio no le sirve de nada.",
+"paket": "El paquetito está listo. Ahora solo falta la llave.",
+"beides": "El paquetito en una mano, la llave en la otra.",
+"auf": "Abrir la puerta",
+"auf_a": "La llave gira. Aire frío y niebla. Ella toma el paquetito.",
+"danke": "Por primera vez oyes su voz. «Gracias», dice, y ya cruza corriendo la callejuela."
+},
+"fenster": {"nebel": "Niebla en la callejuela. Enfrente hay una sola ventana con luz.", "kind": "Enfrente sigue encendida la luz. Allí está el niño.", "geht": "Te quedas junto a la ventana. Enfrente alguien camina de un lado a otro durante un rato.", "aus": "Una hora después se apaga la luz. El niño duerme."},
+"kugel": {
+"sieht": "Una esfera de cristal, llena de líquido rojo hasta dos tercios. Lo que hay detrás solo lo ves en rojo.",
+"halten": "Poner algo detrás", "was": "¿Qué pones detrás de la esfera?",
+"vorn": "Tinta negra. Detrás del cristal rojo es igual de negra.",
+"gleich": "La tinta negra sigue siendo negra, también detrás del cristal rojo.",
+"schieb": "Mueve la carta detrás de la esfera hasta que hayas leído todas las líneas.",
+"fertig": "Esa era la última línea."
+},
+"uhr": {
+"steht": "El reloj de pared marca {z}. Las agujas se pueden mover.", "zeigt": "Las agujas marcan {z}.",
+"stoss": "Empujar el péndulo", "falsch": "El péndulo oscila unas cuantas veces y se detiene. No fue a {z}.",
+"geht": "El péndulo sigue oscilando. El reloj da una campanada, y algo se suelta dentro de la caja.",
+"zettel": "Del reloj ha caído una hoja doblada.", "laeuft": "El reloj vuelve a andar. Marca {z}."
+},
+"schrank": {
+"sieht": "Dieciocho cajones, rotulados en latín de botica.",
+"nimm": "Tomar un poco", "zu": "Cerrar", "greif": "Buscar debajo",
+"hat": "§. Te llevas un frasco a la balanza.", "alle": "§. Con esto tienes las tres hierbas. Ahora, a la balanza.", "schon": "De eso ya tienes bastante.",
+"falsch": "Eso no está en la receta. Lo dejas en su sitio.",
+"trug": "La etiqueta dice malva. Pero son hojas, no flores. Las dejas en su sitio.",
+"leer": "Nada más que hierbas, hasta el fondo.",
+"da": "Debajo de las hojas hay algo frío y pesado. La llave de la puerta.", "ein": "Guardar la llave", "hab": "Llevas la llave en el bolsillo.",
+"inhalt": ["Una raíz blanca, cortada en daditos. Malvavisco.", "Semillas pequeñas, de un verde grisáceo. Huelen dulce, a anís.", "Flores amarillas, despeinadas y aromáticas. Árnica.", "Pétalos anaranjados. Caléndula.", "Semillas oscuras y curvadas. Alcaravea.", "Florecitas amarillas y blancas. Manzanilla.", "Corteza enrollada. Canela, todo el cajón huele a Navidad.", "Semillas claras y redondas. Cilantro.", "Semillas verdosas con finas estrías. Hinojo.",
+"Trozos de raíz parda, hasta el olor es amargo. Genciana.", "Bayas de un azul casi negro. Enebro.", "Espigas violetas. Lavanda, el aroma sube enseguida.", "Flores secas, de un violeta pálido, casi sin olor.", "Hojas verdes. Huelen a limón. Melisa.", "Hojas de un verde oscuro. Un olor fresco a menta.", "Agujas estrechas y duras. Romero.", "Hojas aterciopeladas, de un verde grisáceo. Salvia.", "Flores claras con hojas estrechas en forma de ala. Tilo."]
+},
+"kraut": {"eibisch": "Raíz de malvavisco", "malve": "Flores de malva", "anis": "Anís"},
+"krautk": {"eibisch": "Malvavisco", "malve": "Malva", "anis": "Anís"},
+"waage": {
+"leer": "Una balanza. De las pesas quedan tres: 1, 3 y 9 gramos.",
+"wahl": "¿Qué quieres pesar?", "stell": "§, en el platillo izquierdo. Coloca las pesas y luego pesa.",
+"wiegen": "Pesar", "geht_nicht": "Así el platillo se queda vacío. A la derecha tiene que haber más peso que a la izquierda.",
+"da": "La balanza está en equilibrio. A la izquierda hay {g} gramos de {k}.", "ein": "Envolver", "aus": "Devolver al frasco",
+"gut": "{g} gramos de {k}, envueltos.", "fertig": "Tres hierbas, un paquetito. La tisana pectoral está lista.",
+"erw": "Esa sería la cantidad para un adulto.", "alter": "Aún no sabes cuántos años tiene el niño. Sin la edad no puedes calcular la cantidad.", "viel": "Repasas la cuenta. Es demasiado para el niño.", "wenig": "Repasas la cuenta. Es muy poco para hacer efecto.",
+"voll": "El paquetito está atado. No necesita nada más."
+},
+"mappe": {
+"leer": "La carpeta aún está vacía. Sobre el mostrador hay una carta para ti.",
+"brief": "Carta", "rueck": "Dorso", "rezept": "Receta", "alter": "En el cristal", "buch": "Manual", "karte": "Nota del reloj", "schilder": "Cajones", "dabei": "Contigo",
+"wirr": "Líneas rojas y azules, unas sobre otras en todas direcciones. Así no se descifra nada.",
+"blau": "Solo la letra azul, copiada:", "oben": "Fila de arriba", "unten": "Fila de abajo", "schluessel": "La llave de la puerta", "paket": "El paquetito con la tisana pectoral"
+},
+"tipp": {
+"h": "Pistas", "p": "Las pistas no cuestan tiempo. Al final solo se ve cuántas pediste.", "n": "Ver la pista {n} de 3", "wo": "Muéstrame dónde", "keine": "Ve a la puerta y mira quién llama. Después puedo ayudarte aquí.", "steckt": "¿No avanzas? Arriba a la derecha hay pistas.",
+"steuer": "Controles",
+"r": {
+"rueck": ["El dorso de la carta", "El rojo desaparece donde todo es rojo. ¿En qué lugar de esta sala es todo rojo?", "En el paso, junto a la cajonera, hay una esfera de cristal roja.", "Pon el dorso de la carta detrás de la esfera y muévelo hasta que hayas leído todas las líneas."],
+"uhr": ["El reloj parado", "La primera cucharada fue enseguida. ¿Cuántas pausas hay entre cuatro cucharadas?", "Tres pausas de tres horas son nueve horas. Retrocede nueve horas desde las siete y media.", "Llamaron a las diez y media. Pon las agujas en las 10:30 y empuja el péndulo."],
+"schluessel": ["Las etiquetas cambiadas", "Lee los nombres de las plantas como en un diccionario. La palabra de delante no cuenta.", "En la fila de abajo, los nombres con M están desordenados.", "Están cambiadas Menthae y Malvae. Justo en medio está Melissae. Busca allí, debajo de las hojas."],
+"alter": ["¿Para quién es el remedio?", "En la receta está la cantidad para adultos. Pregúntale a la mujer para quién es.", "En la puerta, pregúntale por el niño y por su edad. Te la escribirá.", "Desde dentro la letra está al revés. Léela de derecha a izquierda: el niño tiene 5 años."],
+"kraut": ["Las hierbas de la receta", "Abre los cajones y mira dentro. De dos etiquetas no te puedes fiar.", "Flor. significa flores, Rad. raíz, Fruct. frutos. Pero en el cajón con la etiqueta Malvae hay hojas.", "El malvavisco y el anís están arriba a la izquierda. Las flores de malva están en el cajón con la etiqueta Menthae."],
+"paket": ["La cantidad justa", "El manual del mostrador dice qué parte de la cantidad basta para un niño.", "Con 5 años es un tercio. Puedes poner pesas en los dos platillos: las de la izquierda, junto a la hierba, se restan.", "Malvavisco 5 g: derecha 9, izquierda 3 y 1. Malva 7 g: derecha 9 y 1, izquierda 3. Anís 2 g: derecha 3, izquierda 1."]
+}
+},
+"ende": {
+"anhaenger": "De la llave cuelga una nota. No la lees hasta ahora.",
+"zettel": "Si lees esto, es que llamaron y tú abriste. Un farmacéutico no necesita saber más. La llave es tuya.",
+"h": "Abriste la puerta a las {z}.",
+"bilanz": ["Tiempo", "Pistas", "Fallos"], "minuten": "{n} min",
+"teilen": "Compartir el resultado", "kopiert": "Copiado. Ya puedes pegarlo.",
+"teiltext": "🔔 El timbre de noche: abrí la puerta a las {z}. {t} ¿Llegas tú antes?",
+"tipps0": "Sin una sola pista.", "tipps1": "Con una pista.", "tippsn": "Con {n} pistas.",
+"mehr_h": "El próximo caso tiene un culpable.", "mehr_p": "Truth Files son casos criminales con voces de principio a fin, basados en hechos reales. Lees los expedientes, interrogas a sospechosos y acusas. El primer acto es gratis. A partir de 16 años.",
+"mehr": "Jugar el Acto I gratis", "store": "En Google Play", "nochmal": "Jugar otra vez", "raus": "Volver a la página"
+},
+"zeit": "{h}:{m}",
+"zifferblatt": ["las {h}:{m}", "la {h}:{m}"]
+}

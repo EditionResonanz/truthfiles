@@ -23,7 +23,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -78,6 +78,7 @@ class Themen:
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
         if d['id'] == 'hoeren': return f'<a class="btn big" href="{self.los(d["ton"], 2)}">{e(t["btn"])}</a>'
+        if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
     # ---------- der eigene Teil je Thema ----------
@@ -484,9 +485,54 @@ class Themen:
   <div class="rv"><h2>{e(t["blatt_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["blatt"])}<p class="tknopf"><a class="btn" href="{R}{pdf}" download data-blatt>{e(t["blatt_btn"])}</a> <span>{e(groesse)}</span></p></div></div>
 </section>
 <section class="band hspiel">
-  <div class="inner zwei"><div class="rv"><h2>{e(t["spiel_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["spiel"])}<p class="tknopf"><a class="btn" href="{self.los(ton, 2)}">{e(t["btn"])}</a> <a class="btn ghost" href="../#board">{e(t["spiel_btn2"])}</a></p></div>
+  <div class="inner zwei"><div class="rv"><h2>{e(t["spiel_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["spiel"])}<p class="tknopf"><a class="btn" href="{self.los(ton, 2)}">{e(t["btn"])}</a> <a class="btn ghost" href="../#faelle">{e(t["spiel_btn2"])}</a></p></div>
   <a class="rv" href="../{b["slug"](l, 2)}/" tabindex="-1" aria-hidden="true"><img src="{R}{b["COVER"][2]}.webp" alt="" width="800" height="450" loading="lazy"></a></div>
 </section>'''
+
+    # ---------- Escape-Room „Die Nachtglocke“ ----------
+    # Das Spiel steckt in lp/flucht/flucht.js (Texte lp/flucht/<l>.json, Raum lp/tatort/orte/nachtglocke.js); die Seite liefert nur die Knöpfe mit data-flucht. Die Bilder in lp/flucht/seite/ sind Ansichten desselben Raums.
+    def flucht(self, t, l):
+        b = self.b; d = next(x for x in self.D if x['id'] == 'flucht'); q = d['quellen']; n0 = LAND[l][0]; B = f'{R}lp/flucht/seite/'; knopf = self.knopf(d, l); vor, haupt = re.split(r'(?<=:)\s', t['h1'], maxsplit=1)
+        platz = ('left:19%;top:57%', 'left:33.6%;top:38%', 'left:54%;top:79%', 'left:71%;top:17%', 'left:85.6%;bottom:4%')   # Zettel im Rundblick: Mitte in Prozent, neben Uhr, Tür, Schaufenster, Kräuterschrank und Theke (der letzte steht auf dem unteren Rand)
+        zettel = ''.join(f'<li style="{x}">{e(s)}</li>' for x, s in zip(platz, t['notiz']))
+        zeilen = lambda a: ''.join(f'<li class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in a)
+        quelle = lambda i, x: f'<a href="{e(q[i])}" rel="noopener">{e(x)}</a>'
+        wahr = ''.join(f'<li class="rv"><h3>{e(h)}</h3><p>{e(p)}</p><p class="fquelle">{quelle(i, x)}</p></li>' for i, (h, p, x) in enumerate(t['w'])); s, p, x = t['w_d']
+        return f'''<section class="fkopf">
+  <div class="fbild"><picture><source media="(max-aspect-ratio:4/5)" srcset="{B}tuer_h.webp" width="900" height="1600"><img src="{B}tuer_q.webp" alt="{e(t["bild_alt"])}" width="1920" height="1080" fetchpriority="high"></picture><div class="fglas" aria-hidden="true"><i></i><i></i></div></div>
+  <div class="inner">
+    <h1><span>{e(vor)}</span> <b>{e(haupt)}</b></h1>
+    <p class="lead">{e(t["lead"])}</p>
+    <p class="tknopf">{knopf} <a class="btn ghost" href="#raum">{e(t["umsehen"])}</a></p>
+    <p class="fmeld" role="alert" data-flucht-meldung data-netz="{e(t["netz"])}" hidden></p>
+    <noscript><p class="fmeld">{e(t["ohne"])}</p></noscript>
+    <p class="ffein">{e(t["fein"])}</p>
+  </div>
+</section>
+<section class="frund" id="raum">
+  <div class="inner"><h2 class="rv">{e(t["rund_h"])}</h2><p class="lead rv">{e(t["rund_p"])}</p></div>
+  <div class="fschau" role="region" aria-label="{e(t["rund_was"])}" tabindex="0"><div class="fstreif">
+    <picture><source media="(max-width:700px)" srcset="{B}rund_k.webp" width="2501" height="600"><img src="{B}rund_g.webp" alt="{e(t["rund_alt"])}" width="3752" height="900" loading="lazy" draggable="false"></picture>
+    <ul>{zettel}</ul>
+  </div></div>
+  <div class="inner"><p class="tknopf">{knopf}</p></div>
+</section>
+<section class="band paper fspiel"><div class="inner zwei">
+  <img class="rv" src="{B}waage.webp" alt="" width="1040" height="1300" loading="lazy">
+  <div><h2 class="rv">{e(t["r_h"])}</h2><p class="lead rv">{e(t["r_p"])}</p><ul class="fpunkte">{zeilen(t["r"])}</ul></div>
+</div></section>
+<section class="band fteam"><div class="inner">
+  <h2 class="rv">{e(t["t_h"])}</h2><p class="lead rv">{e(t["t_p"])}</p><ul class="fzeilen">{zeilen(t["t"])}</ul>
+</div></section>
+<section class="band paper fwahr"><div class="inner zwei">
+  <div><h2 class="rv">{e(t["w_h"])}</h2><p class="lead rv">{e(t["w_p"])}</p><ul class="fpunkte">{wahr}</ul>
+    <details class="rv"><summary>{e(s)}</summary><p>{e(p)}</p><p class="fquelle">{quelle(3, x)}</p></details><p class="fnotiz rv">{e(t["w_n"])}</p></div>
+  <img class="rv" src="{B}kugel.webp" alt="" width="880" height="1100" loading="lazy">
+</div></section>
+<section class="band ffall"><div class="inner zwei">
+  <a class="rv" href="../{b["slug"](l, n0)}/" tabindex="-1" aria-hidden="true"><img src="{R}{b["COVER"][n0]}.webp" alt="" width="800" height="450" loading="lazy"></a>
+  <div class="rv"><h2>{e(t["m_h"])}</h2><p class="lead">{e(t["m_p"])}</p><p class="tknopf"><a class="btn" href="{self.los(l, n0)}">{e(t["m_btn"])}</a> <a class="btn ghost" href="../#faelle">{e(t["m_btn2"])}</a> {b["play_knopf"](b["T"][l], "escape_room")}</p></div>
+</div></section>'''
 
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
@@ -562,10 +608,14 @@ class Themen:
             g.append({'@type': 'LearningResource', '@id': url + '#uebungen', 'name': t['h1'], 'description': t['description'], 'url': url, 'inLanguage': ton, 'educationalLevel': sorted({p['stufe'] for p in h['leute'].values()}), 'learningResourceType': ['Listening exercise', 'Worksheet'],
                       'teaches': 'English listening comprehension', 'isAccessibleForFree': True, 'typicalAgeRange': '16-', 'publisher': {'@id': f'{b["BASE"]}/#org'},
                       'hasPart': [{'@type': 'AudioObject', 'name': t['leute'][i][2], 'contentUrl': f'{b["BASE"]}/lp/hoeren/{ton}/{i}.mp3', 'encodingFormat': 'audio/mpeg', 'duration': f'PT{round(p["dauer"])}S', 'inLanguage': ton, 'transcript': ' '.join(' '.join(x['w']) for x in p['teile'])} for i, p in ((i, h['leute'][i]) for i in h['reihe'])]})
+        if d['id'] == 'flucht':
+            name = json.load(open(os.path.join(b['ROOT'], 'lp', 'flucht', l + '.json'), encoding='utf-8'))['titel']
+            g.append({'@type': ['VideoGame', 'WebApplication'], '@id': url + '#escape-room', 'name': name, 'description': t['description'], 'url': url, 'image': f'{b["BASE"]}/{d["bild"]}.webp', 'inLanguage': self.L, 'genre': 'Escape room', 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'browserRequirements': 'JavaScript, WebGL',
+                      'gamePlatform': 'Web browser', 'playMode': ['SinglePlayer', 'CoOp'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 6}, 'timeRequired': 'PT30M', 'typicalAgeRange': '12-', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'publisher': {'@id': f'{b["BASE"]}/#org'}})
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -582,6 +632,9 @@ class Themen:
             out = out.replace('<script src="../../lp/zaehl.js"', js + '\n<script src="../../lp/zaehl.js"')
         if d['id'] == 'tag': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}img/tisch_h.webp" as="image" media="(max-width:700px)">\n<link rel="preload" href="{R}img/tisch_g.webp" as="image" media="(min-width:701px)">', out, count=1)   # die Seite beginnt mit dem Rätsel
         if d['id'] == 'hoeren': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}lp/hoeren/tisch_h.webp" as="image" media="(max-width:639px),(max-width:879px) and (min-height:481px)">\n<link rel="preload" href="{R}lp/hoeren/tisch_g.webp" as="image" media="(min-width:880px),(min-width:640px) and (max-height:480px)">', out, count=1)   # die Seite beginnt mit dem Tonbandgerät
+        if d['id'] == 'flucht':   # die Seite beginnt mit der Ladentür; am Schluss steht nur der Escape-Room, die App hat ihren Platz beim nächsten Fall
+            out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}lp/flucht/seite/tuer_h.webp" as="image" media="(max-aspect-ratio:4/5)" fetchpriority="high">\n<link rel="preload" href="{R}lp/flucht/seite/tuer_q.webp" as="image" media="(min-aspect-ratio:4/5)" fetchpriority="high">', out, count=1)
+            out, n = re.subn(r'(</button>) <a class="btn ghost gplay" href="[^"]*" rel="noopener">[^<]*</a> <a class="btn gpl big".*?</a>(</p>\s*<nav class="tmehr)', r'\1\2', out, count=1, flags=re.S); assert n == 1
         if d['id'] in EIGENE:
             i = EIGENE[d['id']]
             for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v=1"></script>')):

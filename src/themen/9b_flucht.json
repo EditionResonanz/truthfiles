@@ -1,0 +1,761 @@
+{
+ "id": "flucht",
+ "bild": "lp/flucht/seite/tuer_q",
+ "og": "lp/flucht/seite/og_{l}.jpg",
+ "quellen": [
+  "https://patents.google.com/patent/DE325205C/de",
+  "https://chestofbooks.com/health/materia-medica-drugs/Manual-Of-Dental-Materia-Medica-And-Therapeutics/Rules-For-Regulating-Doses.html",
+  "https://en.wikipedia.org/wiki/Show_globe",
+  "https://mathworld.wolfram.com/BachetsWeightsProblem.html"
+ ],
+ "de": {
+  "slug": "online-escape-room-kostenlos",
+  "fuss": "Online-Escape-Room",
+  "title": "Online-Escape-Room: kostenlos, ohne Anmeldung, in 3D",
+  "description": "Nachts um elf läutet es an der Apotheke, und der Schlüssel ist versteckt. Sechs Rätsel in einem gemalten 3D-Raum, etwa eine halbe Stunde, kostenlos.",
+  "h1": "Online-Escape-Room: Nachts um elf läutet es",
+  "lead": "Es ist deine erste Nacht allein in der Apotheke. Draußen im Nebel steht eine Frau und braucht Hilfe. Die Tür ist abgeschlossen, und den Schlüssel hat jemand mit Absicht versteckt.",
+  "bild_alt": "Eine junge Frau mit Haube und Schürze steht nachts im Nebel vor der Glastür einer Apotheke und sieht besorgt herein",
+  "btn": "Jetzt spielen",
+  "weiter": "Weiterspielen",
+  "umsehen": "Erst einmal umsehen",
+  "fein": "Kostenlos, ohne Anmeldung, direkt im Browser. Etwa eine halbe Stunde, am besten mit Ton.",
+  "netz": "Der Raum hat sich nicht öffnen lassen. Prüf die Verbindung und versuch es noch einmal.",
+  "ohne": "Zum Spielen muss JavaScript eingeschaltet sein.",
+  "rund_h": "Einmal um dich herum",
+  "rund_p": "Das ist die ganze Apotheke. Alles, was du brauchst, ist schon hier drin.",
+  "rund_was": "Rundblick durch die Apotheke, seitlich verschiebbar",
+  "rund_alt": "Gemalter Rundblick durch eine Apotheke um 1904: Wanduhr, Ladentür mit der wartenden Frau, Schaufenster, Kräuterschrank, rote Glaskugel und die Theke mit Öllampe, Handbuch und Waage",
+  "notiz": [
+   "Die Wanduhr steht. Mit Absicht.",
+   "Hier läutet es.",
+   "Gegenüber brennt noch Licht.",
+   "Achtzehn Schubladen, beschriftet auf Latein.",
+   "Ein Brief für dich, ein Handbuch und eine Waage, zu der nur noch drei Gewichte da sind."
+  ],
+  "r_h": "Sechs Rätsel bis zur offenen Tür",
+  "r_p": "Zwei Spuren laufen nebeneinander her. Die eine führt zum Schlüssel, die andere zu dem, was die Frau an der Tür braucht. Womit du anfängst, entscheidest du.",
+  "r": [
+   [
+    "Umsehen",
+    "Du drehst dich im Raum, gehst auf die Dinge zu und nimmst sie in die Hand. Manche Zettel haben eine Rückseite."
+   ],
+   [
+    "Zusammenreimen",
+    "Was du an einer Stelle liest, brauchst du an einer anderen. Vorwissen ist nicht nötig, auch kein Latein."
+   ],
+   [
+    "Tipps, wenn es klemmt",
+    "Zu jedem Rätsel gibt es drei. Der erste stupst dich an, der dritte sagt es dir. Sie kosten keine Zeit. Nur ein falscher Handgriff kostet eine Minute."
+   ]
+  ],
+  "t_h": "Allein, zu zweit oder als Team im Videoanruf",
+  "t_p": "Der Escape-Room läuft auf einem Gerät. Wie viele davor sitzen, ist eure Sache.",
+  "t": [
+   [
+    "Allein",
+    "Licht aus, Kopfhörer auf. Du kannst jederzeit aufhören und später an derselben Stelle weiterspielen."
+   ],
+   [
+    "Zu zweit",
+    "Eine Person führt, die andere liest vor und schreibt mit. Nach jedem Rätsel tauscht ihr. Vier Augen sehen hier wirklich mehr."
+   ],
+   [
+    "Virtuell im Team",
+    "Eine Person teilt im Videoanruf Bildschirm und Ton, alle anderen sagen, wo es hingeht. Das klappt gut mit bis zu sechs Leuten. Größere Teams teilen sich auf und vergleichen am Ende, wer zuerst aufgeschlossen hat."
+   ],
+   [
+    "In der Klasse",
+    "Empfohlen ab etwa 12 Jahren. Gebraucht werden Bruchteile, die Uhr, das Alphabet und genaues Lesen. Es gibt keinen Mord, kein Blut und kein Benutzerkonto."
+   ]
+  ],
+  "w_h": "Was daran stimmt",
+  "w_p": "Die Apotheke ist erfunden. Diese Dinge gab es wirklich.",
+  "w": [
+   [
+    "Die Nachtglocke",
+    "1915 wurde in Deutschland eine Nachtglocke für Apotheken zum Patent angemeldet, die erst läutete, wenn man eine Münze einwarf. Der Grund steht in der Patentschrift: Zu viele klingelten aus Übermut oder ohne Not.",
+    "Patentschrift 325205"
+   ],
+   [
+    "Die Mengen für Kinder",
+    "Kinder bekamen je nach Alter einen Bruchteil der Menge für Erwachsene. Unsere Tabelle folgt den Regeln von Hieronymus Gaubius, im 18. Jahrhundert Professor in Leiden. Ein amerikanisches Lehrbuch druckte sie noch am Ende des 19. Jahrhunderts ab.",
+    "Gorgas, Dental Medicine (englisch)"
+   ],
+   [
+    "Die rote Glaskugel",
+    "In England und in den USA zeigten Glasgefäße mit gefärbtem Wasser im Schaufenster, dass hier eine Apotheke ist, auch denen, die nicht lesen konnten. Unsere steht im Durchgang statt im Fenster. Diese Freiheit haben wir uns genommen.",
+    "Show globe bei Wikipedia (englisch)"
+   ]
+  ],
+  "w_d": [
+   "Erst nach dem Spielen lesen: die drei Gewichte",
+   "Mit 1, 3 und 9 Gramm lässt sich jede ganze Menge von 1 bis 13 Gramm abwiegen, weil die Gewichte auf beide Schalen dürfen. Dieselbe Aufgabe mit vier Gewichten steht schon 1202 im Rechenbuch des Leonardo von Pisa, den man Fibonacci nennt.",
+   "Mehr über die Gewichte (englisch)"
+  ],
+  "w_n": "Der Tee im Spiel ist ein Rätsel und kein Rezept. Wenn ein Kind hustet, fragt man in einer Apotheke von heute.",
+  "m_h": "Der nächste Fall hat einen Täter",
+  "m_p": "Truth Files sind ganze Kriminalfälle nach wahren Begebenheiten, mit Stimmen, Akten und Verdächtigen, die lügen. Du verhörst, vergleichst und klagst an. Der erste Akt jedes Falls ist kostenlos. Ab 16 Jahren.",
+  "m_btn": "Akt I kostenlos spielen",
+  "m_btn2": "Alle Fälle ansehen",
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   [
+    "Preis",
+    "Kostenlos, bis zur offenen Tür"
+   ],
+   [
+    "Dauer",
+    "Etwa eine halbe Stunde, Pause jederzeit"
+   ],
+   [
+    "Personen",
+    "1 bis 6 an einem Bildschirm"
+   ],
+   [
+    "Alter",
+    "Empfohlen ab 12 Jahren"
+   ],
+   [
+    "Geräte",
+    "Handy, Tablet und Computer, im Browser"
+   ],
+   [
+    "Anmeldung",
+    "Keine"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch, Spanisch"
+   ]
+  ],
+  "faq_h": "Fragen zum Escape-Room",
+  "faq": [
+   {
+    "q": "Ist der Online-Escape-Room wirklich kostenlos?",
+    "a": "Ja, von der ersten Minute bis zur offenen Tür. Es gibt keine Anmeldung, keine Anzeigen und nichts zu kaufen. Geld verdienen wir mit unseren Kriminalfällen. Wer danach Lust darauf hat, spielt auch dort den ersten Akt kostenlos."
+   },
+   {
+    "q": "Wie lange dauert er?",
+    "a": "Etwa eine halbe Stunde, mit viel Grübeln auch länger. Dein Stand bleibt in diesem Browser gespeichert. Du kannst die Seite schließen und später weiterspielen."
+   },
+   {
+    "q": "Können wir zu zweit oder als Team spielen?",
+    "a": "Ja. Setzt euch gemeinsam vor ein Gerät oder teilt im Videoanruf den Bildschirm. Am meisten Spaß macht es mit zwei bis vier Leuten."
+   },
+   {
+    "q": "Was ist, wenn wir nicht weiterkommen?",
+    "a": "Oben rechts im Spiel gibt es zu jedem Rätsel drei Tipps. Auf Wunsch zeigt dir das Spiel auch die Stelle im Raum. Tipps kosten keine Zeit, am Ende steht nur, wie viele es waren."
+   },
+   {
+    "q": "Ist das etwas für Kinder?",
+    "a": "Wir empfehlen ihn ab 12 Jahren. Es gibt keinen Mord und kein Blut, aber eine dunkle Nacht und Rätsel, die auch Erwachsene beschäftigen. Unsere Kriminalfälle sind ab 16."
+   },
+   {
+    "q": "Läuft er auf dem Handy?",
+    "a": "Ja, auf Handy, Tablet und Computer, im Browser und ohne Installation. Am Handy geht es hochkant und quer. Mit Kopfhörern hörst du mehr."
+   }
+  ],
+  "schluss_h": "Sie läutet noch immer."
+ },
+ "en": {
+  "slug": "free-online-escape-room",
+  "fuss": "Free online escape room",
+  "title": "Free Online Escape Room in 3D, No Sign-Up: The Night Bell",
+  "description": "Eleven at night, the pharmacy bell rings and the key is hidden. Six puzzles in a painted 3D room, about half an hour. Free online escape room, no sign-up.",
+  "h1": "Free online escape room: the bell rings at eleven",
+  "lead": "It is your first night alone in the pharmacy. A woman is standing outside in the fog, and she needs help. The door is locked, and someone has hidden the key on purpose.",
+  "bild_alt": "A young woman in a cap and apron stands in the fog outside the glass door of a pharmacy at night, looking worried",
+  "btn": "Play now",
+  "weiter": "Continue playing",
+  "umsehen": "Look around first",
+  "fein": "Free, no sign-up, right in your browser. About half an hour, best with sound.",
+  "netz": "The room would not open. Check your connection and try again.",
+  "ohne": "You need JavaScript switched on to play.",
+  "rund_h": "Take a look around",
+  "rund_p": "This is the whole pharmacy. Everything you need is already in here.",
+  "rund_was": "All-round view of the pharmacy, moves sideways",
+  "rund_alt": "Painted all-round view of a pharmacy around 1904: wall clock, shop door with the woman waiting outside, shop window, herb cabinet, red glass globe and the counter with an oil lamp, a handbook and a pair of scales",
+  "notiz": [
+   "The clock has stopped. On purpose.",
+   "This is where it rings.",
+   "Across the street, one light is still on.",
+   "Eighteen drawers, labelled in Latin.",
+   "A letter for you, a handbook, and a pair of scales with only three weights left."
+  ],
+  "r_h": "Six puzzles to an open door",
+  "r_p": "Two trails run side by side. One leads to the key, the other to what the woman at the door needs. You decide where to start.",
+  "r": [
+   [
+    "Look around",
+    "Turn on the spot, walk up to things and pick them up. Some notes have writing on the back."
+   ],
+   [
+    "Put it together",
+    "What you read in one place is what you need in another. No special knowledge required, and no Latin either."
+   ],
+   [
+    "Hints when you are stuck",
+    "There are three for every puzzle. The first gives you a nudge, the third tells you outright. Hints cost no time. Only a wrong move costs you a minute."
+   ]
+  ],
+  "t_h": "A virtual escape room for one, for two or for a team",
+  "t_p": "It runs on one device. How many of you sit in front of it is up to you.",
+  "t": [
+   [
+    "On your own",
+    "Lights off, headphones on. Stop whenever you like and pick up later exactly where you left off."
+   ],
+   [
+    "For two",
+    "One of you steers, the other reads aloud and takes notes. Swap after every puzzle. Four eyes really do see more in here."
+   ],
+   [
+    "Virtual, with a team",
+    "One person shares screen and sound on a video call, everyone else says where to go. This works well with up to six people. Bigger teams split up and compare who unlocked the door first."
+   ],
+   [
+    "In the classroom",
+    "Recommended from about age 12. It takes fractions, telling the time, the alphabet and careful reading. There is no murder, no blood and no account to create."
+   ]
+  ],
+  "w_h": "How much of it is true",
+  "w_p": "The pharmacy is made up. These things were real.",
+  "w": [
+   [
+    "The night bell",
+    "In 1915 a patent was filed in Germany for a pharmacy night bell that only rang once you had put in a coin. The patent gives the reason: too many people were ringing for fun or for nothing.",
+    "German patent 325205 (in German)"
+   ],
+   [
+    "Doses for children",
+    "Children used to be given a fraction of the adult dose, depending on their age. Our table follows the rules of Hieronymus Gaubius, an 18th-century professor in Leiden. An American textbook was still printing them at the end of the 19th century.",
+    "Gorgas, Dental Medicine"
+   ],
+   [
+    "The red glass globe",
+    "In England and the United States, glass vessels full of tinted water in the window told everyone that this was a pharmacy, even people who could not read. Ours stands in a passage instead of the window. That is a liberty we took.",
+    "Show globes on Wikipedia"
+   ]
+  ],
+  "w_d": [
+   "Read this only after playing: the three weights",
+   "With 1, 3 and 9 grams you can weigh out every whole amount from 1 to 13 grams, because the weights may go on either pan. Leonardo of Pisa, known as Fibonacci, set the same puzzle with four weights in his book of 1202.",
+   "More about the weights"
+  ],
+  "w_n": "The tea in the game is a puzzle, not a recipe. If a child has a cough, ask a real pharmacist.",
+  "m_h": "The next case has a culprit",
+  "m_p": "Truth Files are complete crime cases based on true events, with voices, files and suspects who lie. You question them, compare what they say and make your accusation. The first act of every case is free. Ages 16 and up.",
+  "m_btn": "Play Act I free",
+  "m_btn2": "See all cases",
+  "fakten_h": "At a glance",
+  "fakten": [
+   [
+    "Price",
+    "Free, all the way to the open door"
+   ],
+   [
+    "Length",
+    "About half an hour, pause at any time"
+   ],
+   [
+    "Players",
+    "1 to 6 at one screen"
+   ],
+   [
+    "Age",
+    "Recommended from 12"
+   ],
+   [
+    "Devices",
+    "Phone, tablet and computer, in the browser"
+   ],
+   [
+    "Sign-up",
+    "None"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian, Spanish"
+   ]
+  ],
+  "faq_h": "Questions about the escape room",
+  "faq": [
+   {
+    "q": "Is this online escape room really free?",
+    "a": "Yes, from the first minute to the open door. There is no sign-up, there are no ads and there is nothing to buy. We make our money with our crime cases. If you feel like one afterwards, the first act is free there too."
+   },
+   {
+    "q": "How long does it take?",
+    "a": "About half an hour, longer if you like to ponder. Your progress is saved in this browser, so you can close the page and carry on later."
+   },
+   {
+    "q": "Can we play as a couple or as a team?",
+    "a": "Yes. Sit down at one device together or share your screen on a video call. It is most fun with two to four people."
+   },
+   {
+    "q": "What if we get stuck?",
+    "a": "At the top right of the game there are three hints for every puzzle. If you like, the game also shows you the right spot in the room. Hints cost no time. At the end you only see how many you used."
+   },
+   {
+    "q": "Is it suitable for kids?",
+    "a": "We recommend it from age 12. There is no murder and no blood, but there is a dark night, and the puzzles keep adults busy too. Our crime cases are for ages 16 and up."
+   },
+   {
+    "q": "Does it work on a phone?",
+    "a": "Yes, on phones, tablets and computers, in the browser, with nothing to install. You can hold your phone upright or sideways. With headphones you will hear more."
+   }
+  ],
+  "schluss_h": "The bell is still ringing."
+ },
+ "fr": {
+  "slug": "escape-game-en-ligne-gratuit",
+  "fuss": "Escape game en ligne",
+  "title": "Escape game en ligne gratuit, sans inscription, en 3D",
+  "description": "Onze heures du soir : on sonne à la pharmacie et la clé est cachée. Six énigmes dans une pièce peinte en 3D, une demi-heure environ, gratuit.",
+  "h1": "Escape game en ligne : à onze heures du soir, on sonne",
+  "lead": "C’est votre première nuit de garde à la pharmacie, et il n’y a personne d’autre. Dehors, dans le brouillard, une femme a besoin d’aide. La porte est verrouillée, et quelqu’un a caché la clé exprès.",
+  "bild_alt": "Une jeune femme en coiffe et tablier attend la nuit, dans le brouillard, derrière la porte vitrée d’une pharmacie, l’air inquiet",
+  "btn": "Jouer maintenant",
+  "weiter": "Reprendre la partie",
+  "umsehen": "Regarder d’abord",
+  "fein": "Gratuit, sans inscription, directement dans le navigateur. Une demi-heure environ, de préférence avec le son.",
+  "netz": "La pièce ne s’est pas ouverte. Vérifiez votre connexion et réessayez.",
+  "ohne": "Pour jouer, JavaScript doit être activé.",
+  "rund_h": "Un tour sur vous-même",
+  "rund_p": "Voici toute la pharmacie. Tout ce qu’il vous faut s’y trouve déjà.",
+  "rund_was": "Vue circulaire de la pharmacie, à faire glisser sur le côté",
+  "rund_alt": "Vue circulaire peinte d’une pharmacie vers 1904 : horloge murale, porte avec la femme qui attend dehors, vitrine, meuble à tiroirs, globe de verre rouge et comptoir avec une lampe à huile, un manuel et une balance",
+  "notiz": [
+   "L’horloge est arrêtée. Exprès.",
+   "C’est ici qu’on sonne.",
+   "En face, une fenêtre est encore éclairée.",
+   "Dix-huit tiroirs, étiquetés en latin.",
+   "Une lettre pour vous, un manuel et une balance à laquelle il ne reste que trois poids."
+  ],
+  "r_h": "Six énigmes avant d’ouvrir la porte",
+  "r_p": "Deux pistes avancent côte à côte. L’une mène à la clé, l’autre à ce dont la femme a besoin. Vous commencez par où vous voulez.",
+  "r": [
+   [
+    "Regarder autour de vous",
+    "Vous tournez sur vous-même, vous vous approchez des objets et vous les prenez en main. Certains papiers ont un verso."
+   ],
+   [
+    "Faire le lien",
+    "Ce que vous lisez à un endroit vous servira à un autre. Aucune connaissance n’est nécessaire, pas même le latin."
+   ],
+   [
+    "Des indices si ça coince",
+    "Il y en a trois par énigme. Le premier vous met sur la voie, le troisième vous dit tout. Ils ne coûtent pas de temps. Seul un faux geste coûte une minute."
+   ]
+  ],
+  "t_h": "En solo, à deux ou en équipe : un escape game virtuel",
+  "t_p": "Le jeu tourne sur un seul appareil. Le nombre de personnes devant l’écran, c’est vous qui voyez.",
+  "t": [
+   [
+    "En solo",
+    "Lumière éteinte, casque sur les oreilles. Vous pouvez vous arrêter à tout moment et reprendre plus tard au même endroit."
+   ],
+   [
+    "À deux",
+    "Une personne dirige, l’autre lit à voix haute et prend des notes. On échange après chaque énigme. Ici, quatre yeux voient vraiment mieux que deux."
+   ],
+   [
+    "En équipe, à distance",
+    "Une personne partage son écran et le son pendant un appel vidéo, les autres disent où aller. Cela marche bien jusqu’à six personnes. Les équipes plus grandes forment des petits groupes et comparent à la fin qui a ouvert la porte en premier."
+   ],
+   [
+    "En classe",
+    "Conseillé à partir de 12 ans environ. Il faut des fractions, l’heure, l’alphabet et une lecture attentive. Pas de meurtre, pas de sang, pas de compte à créer."
+   ]
+  ],
+  "w_h": "Ce qui est vrai",
+  "w_p": "La pharmacie est inventée. Ceci a vraiment existé.",
+  "w": [
+   [
+    "La sonnette de nuit",
+    "En 1915, un brevet a été déposé en Allemagne pour une sonnette de nuit de pharmacie qui ne sonnait qu’une fois une pièce introduite. Le brevet en donne la raison : trop de gens sonnaient pour s’amuser ou pour rien.",
+    "Brevet allemand 325205 (en allemand)"
+   ],
+   [
+    "Les doses des enfants",
+    "Selon leur âge, les enfants recevaient une fraction de la dose d’un adulte. Notre tableau suit les règles de Hieronymus Gaubius, professeur à Leyde au XVIIIe siècle. Un manuel américain les imprimait encore à la fin du XIXe siècle.",
+    "Gorgas, Dental Medicine (en anglais)"
+   ],
+   [
+    "Le globe de verre rouge",
+    "En Angleterre et aux États-Unis, des récipients de verre remplis d’eau teintée signalaient la pharmacie dans la vitrine, même à ceux qui ne savaient pas lire. Le nôtre se trouve dans un passage et non dans la vitrine. C’est une liberté que nous avons prise.",
+    "Show globe sur Wikipédia (en anglais)"
+   ]
+  ],
+  "w_d": [
+   "À lire seulement après la partie : les trois poids",
+   "Avec 1, 3 et 9 grammes, on peut peser toute quantité entière de 1 à 13 grammes, parce que les poids peuvent aller sur les deux plateaux. Léonard de Pise, dit Fibonacci, posait déjà le problème avec quatre poids en 1202.",
+   "En savoir plus sur les poids (en anglais)"
+  ],
+  "w_n": "La tisane du jeu est une énigme, pas un remède. Si un enfant tousse, demandez conseil dans une pharmacie d’aujourd’hui.",
+  "m_h": "La prochaine affaire a un coupable",
+  "m_p": "Truth Files, ce sont des affaires criminelles complètes d’après des faits réels, avec des voix, des dossiers et des suspects qui mentent. Vous interrogez, vous comparez, vous accusez. Le premier acte de chaque affaire est gratuit. À partir de 16 ans.",
+  "m_btn": "Jouer l’acte I, gratuit",
+  "m_btn2": "Voir toutes les affaires",
+  "fakten_h": "En bref",
+  "fakten": [
+   [
+    "Prix",
+    "Gratuit, jusqu’à la porte ouverte"
+   ],
+   [
+    "Durée",
+    "Une demi-heure environ, pause à tout moment"
+   ],
+   [
+    "Joueurs",
+    "De 1 à 6 devant un écran"
+   ],
+   [
+    "Âge",
+    "Conseillé à partir de 12 ans"
+   ],
+   [
+    "Appareils",
+    "Téléphone, tablette et ordinateur, dans le navigateur"
+   ],
+   [
+    "Inscription",
+    "Aucune"
+   ],
+   [
+    "Langues",
+    "Français, allemand, anglais, italien, espagnol"
+   ]
+  ],
+  "faq_h": "Questions sur l’escape game",
+  "faq": [
+   {
+    "q": "Cet escape game en ligne est-il vraiment gratuit ?",
+    "a": "Oui, de la première minute jusqu’à la porte ouverte. Pas d’inscription, pas de publicité, rien à acheter. Nous gagnons notre vie avec nos affaires criminelles. Si l’envie vous en prend ensuite, le premier acte y est gratuit aussi."
+   },
+   {
+    "q": "Combien de temps dure-t-il ?",
+    "a": "Une demi-heure environ, plus si vous aimez réfléchir. Votre progression est enregistrée dans ce navigateur : vous pouvez fermer la page et reprendre plus tard."
+   },
+   {
+    "q": "Peut-on jouer à deux ou en équipe ?",
+    "a": "Oui. Installez-vous devant le même appareil ou partagez l’écran pendant un appel vidéo. C’est entre deux et quatre personnes qu’on s’amuse le plus."
+   },
+   {
+    "q": "Et si on reste bloqué ?",
+    "a": "En haut à droite du jeu, vous trouverez trois indices par énigme. Si vous le souhaitez, le jeu vous montre aussi l’endroit dans la pièce. Les indices ne coûtent pas de temps. À la fin, on voit seulement combien il y en a eu."
+   },
+   {
+    "q": "Est-ce pour les enfants ?",
+    "a": "Nous le conseillons à partir de 12 ans. Il n’y a ni meurtre ni sang, mais une nuit sombre et des énigmes qui occupent aussi les adultes. Nos affaires criminelles sont conseillées à partir de 16 ans."
+   },
+   {
+    "q": "Est-ce que ça marche sur un téléphone ?",
+    "a": "Oui, sur téléphone, tablette et ordinateur, dans le navigateur et sans installation. Le téléphone se tient dans les deux sens. Avec un casque, vous entendrez mieux les bruits de la nuit."
+   }
+  ],
+  "schluss_h": "On sonne toujours."
+ },
+ "it": {
+  "slug": "escape-room-online-gratis",
+  "fuss": "Escape room online",
+  "title": "Escape room online gratis, senza registrazione, in 3D",
+  "description": "Le undici di sera: suonano alla farmacia e la chiave è nascosta. Sei enigmi in una stanza dipinta in 3D, circa mezz’ora, gratis e senza registrazione.",
+  "h1": "Escape room online: alle undici di sera suona il campanello",
+  "lead": "È la tua prima notte di turno in farmacia, e non c’è nessun altro. Fuori, nella nebbia, una donna ha bisogno di aiuto. La porta è chiusa, e qualcuno ha nascosto la chiave di proposito.",
+  "bild_alt": "Una giovane donna con cuffia e grembiule aspetta di notte, nella nebbia, dietro la porta a vetri di una farmacia, con aria preoccupata",
+  "btn": "Gioca ora",
+  "weiter": "Continua a giocare",
+  "umsehen": "Prima dai un’occhiata",
+  "fein": "Gratis, senza registrazione, direttamente nel browser. Circa mezz’ora, meglio con l’audio.",
+  "netz": "La stanza non si è aperta. Controlla la connessione e riprova.",
+  "ohne": "Per giocare serve JavaScript attivo.",
+  "rund_h": "Guardati intorno",
+  "rund_p": "Questa è tutta la farmacia. Quello che ti serve è già qui dentro.",
+  "rund_was": "Vista a tutto tondo della farmacia, da spostare di lato",
+  "rund_alt": "Vista a tutto tondo dipinta di una farmacia intorno al 1904: orologio a muro, porta con la donna che aspetta fuori, vetrina, cassettiera, sfera di vetro rossa e bancone con lampada a olio, manuale e bilancia",
+  "notiz": [
+   "L’orologio è fermo. Di proposito.",
+   "È qui che suonano.",
+   "Di fronte c’è ancora una luce accesa.",
+   "Diciotto cassetti, con le etichette in latino.",
+   "Una lettera per te, un manuale e una bilancia a cui restano solo tre pesi."
+  ],
+  "r_h": "Sei enigmi prima di aprire la porta",
+  "r_p": "Due piste corrono fianco a fianco. Una porta alla chiave, l’altra a quello che serve alla donna. Da dove cominciare, lo decidi tu.",
+  "r": [
+   [
+    "Guardarsi intorno",
+    "Ti giri nella stanza, ti avvicini agli oggetti e li prendi in mano. Alcuni fogli sono scritti anche sul retro."
+   ],
+   [
+    "Collegare gli indizi",
+    "Quello che leggi in un punto ti serve in un altro. Non occorrono conoscenze particolari, nemmeno il latino."
+   ],
+   [
+    "Aiuti, se ti blocchi",
+    "Ce ne sono tre per ogni enigma. Il primo ti dà una spinta, il terzo ti dice tutto. Non costano tempo. Solo una mossa sbagliata costa un minuto."
+   ]
+  ],
+  "t_h": "Da soli, in due o in squadra: una escape room virtuale",
+  "t_p": "Si gioca su un solo dispositivo. Quante persone ci sono davanti, lo decidete voi.",
+  "t": [
+   [
+    "Da soli",
+    "Luci spente, cuffie in testa. Puoi fermarti quando vuoi e riprendere più tardi dallo stesso punto."
+   ],
+   [
+    "In due",
+    "Una persona guida, l’altra legge ad alta voce e prende appunti. Dopo ogni enigma vi date il cambio. Qui quattro occhi vedono davvero meglio di due."
+   ],
+   [
+    "In squadra, a distanza",
+    "Una persona condivide schermo e audio in videochiamata, le altre dicono dove andare. Funziona bene fino a sei persone. Le squadre più grandi si dividono in gruppetti e alla fine confrontano chi ha aperto prima la porta."
+   ],
+   [
+    "In classe",
+    "Consigliata dai 12 anni circa. Servono le frazioni, l’orologio, l’alfabeto e una lettura attenta. Niente omicidi, niente sangue, nessun account."
+   ]
+  ],
+  "w_h": "Che cosa c’è di vero",
+  "w_p": "La farmacia è inventata. Queste cose sono esistite davvero.",
+  "w": [
+   [
+    "Il campanello di notte",
+    "Nel 1915 in Germania fu depositato il brevetto di un campanello notturno da farmacia che suonava solo dopo aver inserito una moneta. Il brevetto spiega il perché: troppa gente suonava per scherzo o senza bisogno.",
+    "Brevetto tedesco 325205 (in tedesco)"
+   ],
+   [
+    "Le dosi per i bambini",
+    "Ai bambini si dava, secondo l’età, una frazione della dose per adulti. La nostra tabella segue le regole di Hieronymus Gaubius, professore a Leida nel Settecento. A fine Ottocento un manuale americano le stampava ancora.",
+    "Gorgas, Dental Medicine (in inglese)"
+   ],
+   [
+    "La sfera di vetro rossa",
+    "In Inghilterra e negli Stati Uniti, recipienti di vetro pieni d’acqua colorata indicavano la farmacia in vetrina, anche a chi non sapeva leggere. La nostra sta in un passaggio e non in vetrina. È una libertà che ci siamo presi.",
+    "Show globe su Wikipedia (in inglese)"
+   ]
+  ],
+  "w_d": [
+   "Da leggere solo dopo aver giocato: i tre pesi",
+   "Con 1, 3 e 9 grammi si può pesare ogni quantità intera da 1 a 13 grammi, perché i pesi possono stare su entrambi i piatti. Leonardo Pisano, detto Fibonacci, propose lo stesso problema con quattro pesi già nel 1202.",
+   "Di più sui pesi (in inglese)"
+  ],
+  "w_n": "La tisana del gioco è un enigma, non una ricetta. Se un bambino ha la tosse, chiedi in una farmacia di oggi.",
+  "m_h": "Il prossimo caso ha un colpevole",
+  "m_p": "Truth Files sono casi criminali completi, tratti da fatti veri, con voci, fascicoli e sospettati che mentono. Interroghi, confronti e accusi. Il primo atto di ogni caso è gratis. Dai 16 anni in su.",
+  "m_btn": "Gioca l’Atto I gratis",
+  "m_btn2": "Guarda tutti i casi",
+  "fakten_h": "In breve",
+  "fakten": [
+   [
+    "Prezzo",
+    "Gratis, fino alla porta aperta"
+   ],
+   [
+    "Durata",
+    "Circa mezz’ora, pausa quando vuoi"
+   ],
+   [
+    "Giocatori",
+    "Da 1 a 6 davanti a uno schermo"
+   ],
+   [
+    "Età",
+    "Consigliata dai 12 anni"
+   ],
+   [
+    "Dispositivi",
+    "Telefono, tablet e computer, nel browser"
+   ],
+   [
+    "Registrazione",
+    "Nessuna"
+   ],
+   [
+    "Lingue",
+    "Italiano, tedesco, inglese, francese, spagnolo"
+   ]
+  ],
+  "faq_h": "Domande sulla escape room",
+  "faq": [
+   {
+    "q": "Questa escape room online è davvero gratis?",
+    "a": "Sì, dal primo minuto fino alla porta aperta. Nessuna registrazione, nessuna pubblicità, niente da comprare. Noi guadagniamo con i nostri casi criminali. Se dopo ti viene voglia di provarne uno, anche lì il primo atto è gratis."
+   },
+   {
+    "q": "Quanto dura?",
+    "a": "Circa mezz’ora, di più se ti piace ragionare con calma. I progressi restano salvati in questo browser: puoi chiudere la pagina e continuare più tardi."
+   },
+   {
+    "q": "Si può giocare in due o in squadra?",
+    "a": "Sì. Mettetevi davanti allo stesso dispositivo o condividete lo schermo in videochiamata. Ci si diverte di più tra due e quattro persone."
+   },
+   {
+    "q": "E se restiamo bloccati?",
+    "a": "In alto a destra nel gioco trovi tre aiuti per ogni enigma. Se vuoi, il gioco ti mostra anche il punto giusto della stanza. Gli aiuti non costano tempo. Alla fine si vede solo quanti ne hai chiesti."
+   },
+   {
+    "q": "È adatta ai bambini?",
+    "a": "La consigliamo dai 12 anni. Non ci sono omicidi né sangue, ma una notte buia ed enigmi che impegnano anche gli adulti. I nostri casi criminali sono dai 16 anni in su."
+   },
+   {
+    "q": "Funziona sul telefono?",
+    "a": "Sì, su telefono, tablet e computer, nel browser e senza installare nulla. Il telefono si può tenere in verticale o in orizzontale. Con le cuffie si sente di più."
+   }
+  ],
+  "schluss_h": "Stanno ancora suonando."
+ },
+ "es": {
+  "slug": "escape-room-online-gratis",
+  "fuss": "Escape room online",
+  "title": "Escape room online gratis, sin registro: El timbre de noche",
+  "description": "Las once de la noche: llaman a la farmacia y la llave está escondida. Seis enigmas en una sala pintada en 3D, media hora más o menos, gratis y sin registro.",
+  "h1": "Escape room online: a las once de la noche suena el timbre",
+  "lead": "Es tu primera noche de guardia en la farmacia y no hay nadie más. Fuera, en la niebla, una mujer necesita ayuda. La puerta está cerrada y alguien escondió la llave a propósito.",
+  "bild_alt": "Una joven con cofia y delantal espera de noche, entre la niebla, tras la puerta de cristal de una farmacia, con gesto preocupado",
+  "btn": "Jugar ahora",
+  "weiter": "Seguir jugando",
+  "umsehen": "Primero echar un vistazo",
+  "fein": "Gratis, sin registro, directamente en el navegador. Media hora más o menos, mejor con sonido.",
+  "netz": "La sala no se abrió. Revisa la conexión e inténtalo otra vez.",
+  "ohne": "Para jugar necesitas tener JavaScript activado.",
+  "rund_h": "Mira a tu alrededor",
+  "rund_p": "Esta es toda la farmacia. Lo que necesitas ya está aquí dentro.",
+  "rund_was": "Vista circular de la farmacia, se desliza hacia los lados",
+  "rund_alt": "Vista circular pintada de una farmacia hacia 1904: reloj de pared, puerta con la mujer que espera fuera, escaparate, cajonera, esfera de cristal roja y mostrador con una lámpara de aceite, un manual y una balanza",
+  "notiz": [
+   "El reloj está parado. A propósito.",
+   "Aquí es donde llaman.",
+   "Enfrente sigue encendida una luz.",
+   "Dieciocho cajones, rotulados en latín.",
+   "Una carta para ti, un manual y una balanza a la que solo le quedan tres pesas."
+  ],
+  "r_h": "Seis enigmas hasta abrir la puerta",
+  "r_p": "Hay dos caminos que avanzan a la vez. Uno lleva a la llave y el otro a lo que necesita la mujer. Tú decides por dónde empezar.",
+  "r": [
+   [
+    "Mirar",
+    "Giras en la sala, te acercas a los objetos y los tomas en la mano. Algunos papeles están escritos también por detrás."
+   ],
+   [
+    "Atar cabos",
+    "Lo que lees en un sitio lo necesitas en otro. No hacen falta conocimientos previos, ni siquiera latín."
+   ],
+   [
+    "Pistas, si te atascas",
+    "Hay tres para cada enigma. La primera te da un empujón, la tercera te lo dice todo. No cuestan tiempo. Solo un movimiento equivocado cuesta un minuto."
+   ]
+  ],
+  "t_h": "A solas, en pareja o en equipo: un escape room virtual",
+  "t_p": "Se juega en un solo dispositivo. Cuántas personas haya delante, lo eliges tú.",
+  "t": [
+   [
+    "A solas",
+    "Luces apagadas y auriculares puestos. Puedes parar cuando quieras y seguir más tarde en el mismo punto."
+   ],
+   [
+    "En pareja",
+    "Una persona guía, la otra lee en voz alta y toma notas. Después de cada enigma se cambian los papeles. Aquí cuatro ojos ven de verdad más que dos."
+   ],
+   [
+    "En equipo, a distancia",
+    "Una persona comparte pantalla y sonido en una videollamada y las demás dicen adónde ir. Funciona bien con hasta seis personas. Los equipos más grandes se reparten en grupos pequeños y al final comparan quién abrió antes la puerta."
+   ],
+   [
+    "En clase",
+    "Recomendado a partir de unos 12 años. Hacen falta fracciones, la hora, el abecedario y una lectura atenta. No hay asesinatos, ni sangre, ni cuentas que crear."
+   ]
+  ],
+  "w_h": "Qué hay de cierto",
+  "w_p": "La farmacia es inventada. Estas cosas existieron de verdad.",
+  "w": [
+   [
+    "El timbre de noche",
+    "En 1915 se solicitó en Alemania la patente de un timbre nocturno para farmacias que solo sonaba después de introducir una moneda. La patente explica el motivo: demasiada gente llamaba por diversión o sin necesidad.",
+    "Patente alemana 325205 (en alemán)"
+   ],
+   [
+    "Las dosis para niños",
+    "Según su edad, los niños recibían una fracción de la dosis de un adulto. Nuestra tabla sigue las reglas de Hieronymus Gaubius, profesor en Leiden en el siglo XVIII. A finales del XIX todavía las imprimía un manual estadounidense.",
+    "Gorgas, Dental Medicine (en inglés)"
+   ],
+   [
+    "La esfera de cristal roja",
+    "En Inglaterra y Estados Unidos, recipientes de cristal llenos de agua teñida señalaban la farmacia en el escaparate, también a quienes no sabían leer. La nuestra está en un pasillo y no en el escaparate. Es una licencia que nos hemos tomado.",
+    "Show globe en Wikipedia (en inglés)"
+   ]
+  ],
+  "w_d": [
+   "Léelo solo después de jugar: las tres pesas",
+   "Con 1, 3 y 9 gramos se puede pesar cualquier cantidad entera de 1 a 13 gramos, porque las pesas pueden ir en los dos platillos. Leonardo de Pisa, llamado Fibonacci, ya planteó el mismo problema con cuatro pesas en 1202.",
+   "Más sobre las pesas (en inglés)"
+  ],
+  "w_n": "La tisana del juego es un enigma, no una receta. Si un niño tiene tos, pregunta en una farmacia de hoy.",
+  "m_h": "El próximo caso tiene un culpable",
+  "m_p": "Truth Files son casos criminales completos, basados en hechos reales, con voces, expedientes y sospechosos que mienten. Interrogas, comparas y acusas. El primer acto de cada caso es gratis. A partir de 16 años.",
+  "m_btn": "Jugar el Acto I gratis",
+  "m_btn2": "Ver todos los casos",
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   [
+    "Precio",
+    "Gratis, hasta abrir la puerta"
+   ],
+   [
+    "Duración",
+    "Media hora más o menos, con pausa cuando quieras"
+   ],
+   [
+    "Jugadores",
+    "De 1 a 6 delante de una pantalla"
+   ],
+   [
+    "Edad",
+    "Recomendado a partir de 12 años"
+   ],
+   [
+    "Dispositivos",
+    "Teléfono, tableta y PC, en el navegador"
+   ],
+   [
+    "Registro",
+    "Ninguno"
+   ],
+   [
+    "Idiomas",
+    "Español, alemán, inglés, francés, italiano"
+   ]
+  ],
+  "faq_h": "Preguntas sobre el escape room",
+  "faq": [
+   {
+    "q": "¿Este escape room online es gratis de verdad?",
+    "a": "Sí, desde el primer minuto hasta abrir la puerta. No hay registro, ni anuncios, ni nada que comprar. Nosotros ganamos dinero con nuestros casos criminales. Si después te apetece uno, allí también es gratis el primer acto."
+   },
+   {
+    "q": "¿Cuánto dura?",
+    "a": "Media hora más o menos, y más si te gusta darle vueltas. Tu avance queda guardado en este navegador, así que puedes cerrar la página y seguir más tarde."
+   },
+   {
+    "q": "¿Se puede jugar en pareja o en equipo?",
+    "a": "Sí. Basta con sentarse delante del mismo dispositivo o compartir pantalla en una videollamada. Lo más divertido es entre dos y cuatro personas."
+   },
+   {
+    "q": "¿Y si nos atascamos?",
+    "a": "Arriba a la derecha del juego hay tres pistas para cada enigma. Si quieres, el juego también te enseña el lugar de la sala. Las pistas no cuestan tiempo. Al final solo se ve cuántas pediste."
+   },
+   {
+    "q": "¿Es para niños?",
+    "a": "Lo recomendamos a partir de 12 años. No hay asesinatos ni sangre, pero sí una noche oscura y enigmas que también ocupan a los adultos. Nuestros casos criminales son a partir de 16 años."
+   },
+   {
+    "q": "¿Funciona en el teléfono?",
+    "a": "Sí, en el teléfono, la tableta y el PC, en el navegador y sin instalar nada. El teléfono se puede sujetar en vertical o en horizontal. Con auriculares oirás más."
+   }
+  ],
+  "schluss_h": "Siguen llamando."
+ }
+}
