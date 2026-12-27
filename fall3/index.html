@@ -3098,7 +3098,25 @@ function ortCap(){const sp=SPOTS.filter(s=>s.loc===ortL&&spotOn(s)),d=sp.filter(
    Nur Ansicht: Uhr, Kosten, Texte und Spielstand bleiben. Fehlt das Modul, sieht alles aus wie vorher. */
 const ortX=(n,...a)=>{try{return window.tfOrt?tfOrt[n](...a):''}catch(e){return''}};
 const ortFotos=(s,fest)=>s.u?ortX('fotos',s.u.map(k=>({k,t:EV[k].t,img:EV[k].img&&IMG(EV[k].img)})),{zeig:evOpen,fest}):'';
-const ortFund=(s,neu,fest)=>{if(!s.u)return ortX('weiter');const f=ortFotos(s,fest);return f?f+(neu?tfOrt.knopf():''):Lh`<button class="btn gold" data-close>Einstecken: ${s.u.map(u=>esc(EV[u].t)).join(Lt(' und '))}</button>`};
+/* =========== Schon eingesteckt (27.12.2026) ===========
+   Wer eine Stelle noch einmal öffnet, sieht, dass das Indiz schon in der Akte liegt, statt es wieder einstecken zu sollen. Es zählt, was man besitzt, nicht ob man hier schon war.
+   ortDa(['kennung'],1) = grüne Zeile, mit 1 samt Namen des Indizes; ohne Besitz leer. ortKn(['kennung']) = Knopf „Einstecken“ oder, wenn nichts mehr offen ist, Zeile und „Weiter suchen“. */
+const ODT=()=>({de:['Schon eingesteckt','Im Reiter „Indizien“','Weiter suchen'],en:['Already taken','In the “Evidence” tab','Keep searching'],fr:['Déjà en ta possession','Dans l’onglet «\u202fIndices\u202f»','Continuer à chercher'],
+  it:['Già in tuo possesso','Nella scheda «Indizi»','Continua a cercare'],es:['Ya está en tu poder','En la pestaña «Indicios»','Seguir buscando']})[LANG]||['Already taken','In the “Evidence” tab','Keep searching'];
+const ortNeu=u=>u.filter(k=>!has(k)),ortWei=()=>`<button class="btn gold" data-close>${ODT()[2]}</button>`,
+  ortDa=(u,name)=>{const d=(u||[]).filter(has),t=ODT();return d.length?`<div class="oda${d.length===u.length?' alle':''}"><i aria-hidden="true">✓</i><div><b>${t[0]}</b>${name?`<span>${d.map(k=>esc(EV[k].t)).join('<br>')}</span>`:''}<small>${t[1]}</small></div></div>`:''},
+  ortEin=u=>{const n=ortNeu(u);return n.length?Lh`<button class="btn gold" data-close>Einstecken: ${n.map(k=>esc(EV[k].t)).join(Lt(' und '))}</button>`:ortWei()},ortKn=u=>ortDa(u,1)+ortEin(u);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#sheet .oda{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 14px;border:1.5px solid #2c6b3a;border-radius:12px;background:#eef3dfd9;color:#1d4d29;text-align:left}
+#sheet .oda i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2c6b3a;color:#fff;font:700 18px/1 Inter,sans-serif}
+#sheet .oda div{min-width:0}#sheet .oda b,#sheet .oda span,#sheet .oda small{display:block;overflow-wrap:break-word}#sheet .oda b{font:700 16.5px/1.3 Inter,sans-serif}#sheet .oda span{font:400 15px/1.35 Inter,sans-serif;color:#24170d}#sheet .oda small{font:400 14px/1.35 Inter,sans-serif;color:#3a4a30}
+html.big #sheet .oda b{font-size:18.5px}html.big #sheet .oda span{font-size:17px}html.big #sheet .oda small{font-size:16px}
+#sheet.ttr .oda{background:#17301d;border-color:#5fae73;color:#a9e2b6}#sheet.ttr .oda span{color:#f3ebe1}#sheet.ttr .oda small{color:#b9cdb9}
+#sheet .oda.alle+.ofo>*::after{content:"✓";position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2c6b3a;border:2px solid #f1e8d3;color:#fff;font:700 18px/1 Inter,sans-serif;box-shadow:0 2px 6px #0008}
+@media(max-height:820px){#sheet #shBody:has(>.ttm):has(>.oda+.ofo)>:is(.grab,.ttm,.shx){order:-2}#sheet #shBody:has(>.ttm):has(>.oda+.ofo)>.oda{order:-1;margin:0 0 10px;padding:7px 12px}#sheet #shBody:has(>.ttm)>.oda:has(+.ofo) small{display:none}}
+@media(max-height:480px){#sheet .oda{margin:8px 0;padding:7px 12px}#sheet .oda small{display:none}}
+</style>`);
+const ortFund=(s,fest)=>{if(!s.u)return ortX('weiter')||ortWei();const f=ortFotos(s,fest),n=ortNeu(s.u).length;return !f?ortKn(s.u):!n?ortDa(s.u)+f+(ortX('weiter')||ortWei()):n===s.u.length?f+tfOrt.knopf():ortDa(s.u,1)+f+ortEin(s.u)};
 /* Was eine Nachforschung bringt (Hersteller, Labor, Werkstatt), liegt als Foto im Blatt, auch wenn man es später wieder aufschlägt. */
 const exFoto=(k,neu)=>{const p=$('#exOut'),f=p&&S.found.includes(k)&&ortFotos({u:[k]});if(!f)return;if(neu){p.textContent=Lt('Neues Indiz: ').trim();p.style.textAlign='center'}p.insertAdjacentHTML('afterend',f);
   if(neu)setTimeout(()=>{const b=$('#shBody');if(p.isConnected)b.scrollTo({top:b.scrollHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},80)};
@@ -3117,7 +3135,7 @@ $('#p-ort').addEventListener('click',e=>{const t=e.target.closest('[data-tt]');i
   ortAuf(s)});
 function ortAuf(s,raum){const b=$('#p-ort [data-s="'+s.id+'"]');
   const neu=!S.spots.includes(s.id),im=$('#p-ort .scene img');if(neu){if(outOfTime())return toast(Lt('Keine Zeit mehr.'),1);S.spots.push(s.id);spend(COST.spot);if(b)b.classList.add('done');snd('paper');if(!s.u)gain(5);else medals()}
-  openSheet(`${raum?'<i class="ttm"></i>':im?ortX('nah',im.getAttribute('src'),s.x,s.y):''}<div class="shx"><h2 style="font-size:24px">${s.l}</h2>${X}</div><p style="font-size:17px">${esc(s.a)}</p>${raum?raumFund(s,neu):ortFund(s,neu)}`);
+  openSheet(`${raum?'<i class="ttm"></i>':im?ortX('nah',im.getAttribute('src'),s.x,s.y):''}<div class="shx"><h2 style="font-size:24px">${s.l}</h2>${X}</div><p style="font-size:17px">${esc(s.a)}</p>${ortFund(s,raum)}`);
   voSay('spot.'+s.id,{ctx:'sheet'});
   if(s.u){if(neu)fxHalt();ttFund=ttAuf();unlock(s.u);ttFund=false}const gn=$('#p-ort .gn');if(gn)gn.remove();
   $('#p-ort .cap2').textContent=ortCap();ortX('neu');
@@ -3143,7 +3161,6 @@ const ttSp=ort=>TTR[ort].sp().filter(s=>spotOn(s)&&!(TTR[ort].neben||[]).include
 function raumTor(){const R=TTR[ortL];return `<button class="ttb" data-tt="geh" data-ort="${ortL}"><img src="${R.bild()}" alt=""><span class="btn gold">${ttSp(ortL).some(s=>S.spots.includes(s.id))?Lt('Noch einmal umsehen'):R.rein()}</span></button><i class="hs" hidden style="display:none"></i>`}
 function raumWahl(raum){const R=TTR[ortL];if(!R||!ttKann())return '';const N=raum?R.sp().filter(s=>spotOn(s)&&(R.neben||[]).includes(s.id)):[];
   return (N.length?`<div class="ttn"><p>${Lt('Im übrigen Haus')}</p>${N.map(s=>`<button class="btn ghost ${S.spots.includes(s.id)?'done':''}" data-s="${s.id}">${esc(s.l)}</button>`).join('')}</div>`:'')+(raum?`<button class="tlink ttl" data-tt="bild">${Lt('Lieber als Bild ansehen')}</button>`:`<button class="tlink ttl" data-tt="raum">${R.rein()}</button>`)}
-function raumFund(s,neu){const f=ortFotos(s,1);return s.u&&neu?f?f+ortX('knopf'):ortFund(s,neu):f+ortX('weiter')}
 function raumGeh(){const ort=ortL,R=TTR[ort];if(!R||!ttKann()||ttAuf())return;const SP=ttSp(ort),bl=()=>{const b=$('#shBody');return{x:b.offsetLeft,y:b.offsetTop}};
   ttTon();voEnd('guide');fRuhe(true);ambSet('kino',1);
   tfTatort.oeffne({lang:LANG,ort,gross:!!S.big,vorschau:R.bild(),bild:R.bild(),

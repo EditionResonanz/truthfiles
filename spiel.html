@@ -2352,7 +2352,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.82';
+const TFVER='8.83';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -3403,14 +3403,32 @@ $('#shBody').addEventListener('click',e=>{if(e.target.closest('[data-russ]'))rus
    Nur Ansicht: Uhr, Kosten, Texte und Spielstand bleiben. Fehlt das Modul, sieht alles aus wie vorher. */
 const ortX=(n,...a)=>{try{return window.tfOrt?tfOrt[n](...a):''}catch(e){return''}};
 const ortFotos=(s,fest)=>s.u?ortX('fotos',s.u.map(k=>({k,t:EV[k].t,img:EV[k].img&&IMG(EV[k].img)})),{zeig:evOpen,fest}):'';
-const ortFund=(s,neu,fest)=>{if(!s.u)return ortX('weiter');const f=ortFotos(s,fest);return f?f+(neu?tfOrt.knopf():''):Lh`<button class="btn gold" data-close>Einstecken: ${s.u.map(u=>esc(EV[u].t)).join(Lt(' und '))}</button>`};
+/* =========== Schon eingesteckt (27.12.2026) ===========
+   Wer eine Stelle noch einmal öffnet, sieht, dass das Indiz schon in der Akte liegt, statt es wieder einstecken zu sollen. Es zählt, was man besitzt, nicht ob man hier schon war.
+   ortDa(['kennung'],1) = grüne Zeile, mit 1 samt Namen des Indizes; ohne Besitz leer. ortKn(['kennung']) = Knopf „Einstecken“ oder, wenn nichts mehr offen ist, Zeile und „Weiter suchen“. */
+const ODT=()=>({de:['Schon eingesteckt','Im Reiter „Indizien“','Weiter suchen'],en:['Already taken','In the “Evidence” tab','Keep searching'],fr:['Déjà en ta possession','Dans l’onglet «\u202fIndices\u202f»','Continuer à chercher'],
+  it:['Già in tuo possesso','Nella scheda «Indizi»','Continua a cercare'],es:['Ya está en tu poder','En la pestaña «Indicios»','Seguir buscando']})[LANG]||['Already taken','In the “Evidence” tab','Keep searching'];
+const ortNeu=u=>u.filter(k=>!has(k)),ortWei=()=>`<button class="btn gold" data-close>${ODT()[2]}</button>`,
+  ortDa=(u,name)=>{const d=(u||[]).filter(has),t=ODT();return d.length?`<div class="oda${d.length===u.length?' alle':''}"><i aria-hidden="true">✓</i><div><b>${t[0]}</b>${name?`<span>${d.map(k=>esc(EV[k].t)).join('<br>')}</span>`:''}<small>${t[1]}</small></div></div>`:''},
+  ortEin=u=>{const n=ortNeu(u);return n.length?Lh`<button class="btn gold" data-close>Einstecken: ${n.map(k=>esc(EV[k].t)).join(Lt(' und '))}</button>`:ortWei()},ortKn=u=>ortDa(u,1)+ortEin(u);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#sheet .oda{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 14px;border:1.5px solid #2c6b3a;border-radius:12px;background:#eef3dfd9;color:#1d4d29;text-align:left}
+#sheet .oda i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2c6b3a;color:#fff;font:700 18px/1 Inter,sans-serif}
+#sheet .oda div{min-width:0}#sheet .oda b,#sheet .oda span,#sheet .oda small{display:block;overflow-wrap:break-word}#sheet .oda b{font:700 16.5px/1.3 Inter,sans-serif}#sheet .oda span{font:400 15px/1.35 Inter,sans-serif;color:#24170d}#sheet .oda small{font:400 14px/1.35 Inter,sans-serif;color:#3a4a30}
+html.big #sheet .oda b{font-size:18.5px}html.big #sheet .oda span{font-size:17px}html.big #sheet .oda small{font-size:16px}
+#sheet.ttr .oda{background:#17301d;border-color:#5fae73;color:#a9e2b6}#sheet.ttr .oda span{color:#f3ebe1}#sheet.ttr .oda small{color:#b9cdb9}
+#sheet .oda.alle+.ofo>*::after{content:"✓";position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2c6b3a;border:2px solid #f1e8d3;color:#fff;font:700 18px/1 Inter,sans-serif;box-shadow:0 2px 6px #0008}
+@media(max-height:820px){#sheet #shBody:has(>.ttm):has(>.oda+.ofo)>:is(.grab,.ttm,.shx){order:-2}#sheet #shBody:has(>.ttm):has(>.oda+.ofo)>.oda{order:-1;margin:0 0 10px;padding:7px 12px}#sheet #shBody:has(>.ttm)>.oda:has(+.ofo) small{display:none}}
+@media(max-height:480px){#sheet .oda{margin:8px 0;padding:7px 12px}#sheet .oda small{display:none}}
+</style>`);
+const ortFund=(s,fest)=>{if(!s.u)return ortX('weiter')||ortWei();const f=ortFotos(s,fest),n=ortNeu(s.u).length;return !f?ortKn(s.u):!n?ortDa(s.u)+f+(ortX('weiter')||ortWei()):n===s.u.length?f+tfOrt.knopf():ortDa(s.u,1)+f+ortEin(s.u)};
 /* Was eine Nachforschung bringt (Hersteller, Labor, Werkstatt), liegt als Foto im Blatt, auch wenn man es später wieder aufschlägt. */
 const exFoto=(k,neu)=>{const p=$('#exOut'),f=p&&S.found.includes(k)&&ortFotos({u:[k]});if(!f)return;if(neu){p.textContent=Lt('Neues Indiz: ').trim();p.style.textAlign='center'}p.insertAdjacentHTML('afterend',f);
   if(neu)setTimeout(()=>{const b=$('#shBody');if(p.isConnected)b.scrollTo({top:b.scrollHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},80)};
 function ortTu(id,raum){const s=SPOTS.find(x=>x.id===id),neu=!S.spots.includes(id);
   if(id==='s_tisch'&&neu){if(outOfTime())return void toast(Lt('Keine Zeit mehr.'),1);return void deskOpen()}
   if(neu){if(outOfTime())return void toast(Lt('Keine Zeit mehr.'),1);S.spots.push(id);spend(COST.spot);snd('paper');if(!s.u)gain(5);else medals()}
-  openSheet(`${raum?'<i class="ttm"></i>':''}<div class="shx"><h2 style="font-size:24px">${raum&&id==='s_rev'?Lt('Kreidespur'):s.l}</h2>${X}</div><p style="font-size:17px">${esc(s.a)}</p>${!raum?ortFund(s,1):s.u&&neu?Lh`<button class="btn gold" data-close>Einstecken: ${s.u.map(u=>esc(EV[u].t)).join(Lt(' und '))}</button>`:Lt('<button class="btn gold" data-close>Weiter suchen</button>')}${id==='s_tasse'?russKn():''}`);
+  openSheet(`${raum?'<i class="ttm"></i>':''}<div class="shx"><h2 style="font-size:24px">${raum&&id==='s_rev'?Lt('Kreidespur'):s.l}</h2>${X}</div><p style="font-size:17px">${esc(s.a)}</p>${!raum?ortFund(s):s.u?ortKn(s.u):ortWei()}${id==='s_tasse'?russKn():''}`);
   voSay('spot.'+id,{ctx:'sheet'});
   if(s.u){if(neu)fxHalt();ttFund=!!raum;unlock(s.u);ttFund=false}return s}
 /* =========== Weitere begehbare Orte (8.50) ===========
@@ -3437,7 +3455,7 @@ function ortGeh(id){const o=ORTR[id];if(!o||!raumGeht(id)||ttAuf())return;audioO
 const APOWO=()=>Lt('Seidel, aus dem Labor');
 function apoBuch(){const neu=!has('giftbuch'),ex=EV.giftbuch.ex;if(neu&&outOfTime())return void toast(Lt('Keine Zeit mehr.'),1);
   if(neu){spend(COST.q);snd('paper')}oeMerk('buch');ortGesagt('seidel',1);if(!askedQ('seidel',0)){S.asked.seidel=[...S.asked.seidel,0];save()}
-  const r=ortBlatt(Lt('Giftbuch'),`<div class="paper">${esc(EV.giftbuch.txt.split('\n\n')[0])}</div>${ortRuf('seidel',1,APOWO())}<div class="kng">${neu?Lh`<button class="btn gold" data-close>Einstecken: ${esc(EV.giftbuch.t)}</button>`:ortWeiter()}${S.ex.includes('giftbuch')?'':`<button class="btn ghost" data-ex="giftbuch">${ex.l+Lt(' (15 Min.)')}</button>`}</div>`);
+  const r=ortBlatt(Lt('Giftbuch'),`${neu?'':ortDa(['giftbuch'],1)}<div class="paper">${esc(EV.giftbuch.txt.split('\n\n')[0])}</div>${ortRuf('seidel',1,APOWO())}<div class="kng">${neu?Lh`<button class="btn gold" data-close>Einstecken: ${esc(EV.giftbuch.t)}</button>`:ortWeiter()}${S.ex.includes('giftbuch')?'':`<button class="btn ghost" data-ex="giftbuch">${ex.l+Lt(' (15 Min.)')}</button>`}</div>`);
   voSay('p.seidel.q.1',{ctx:'sheet'});if(neu){ttFund=true;unlock(['giftbuch']);ttFund=false}return r}
 let wgT=0;
 function apoWaage(){if(!has('giftbuch')){const r=ortBlatt(Lt('Waage'),ortText(Lt('Wozu abwiegen? Erst ins Giftbuch sehen.'))+ortWeiter());voSay('spot.a_wozu',{ctx:'sheet'});return r}
@@ -3461,15 +3479,15 @@ ORTR.lotte={raum:()=>({spuren:[{id:'l_schrank',l:Lt('Kleiderschrank')},{id:'l_la
   extras:[{id:'l_ofen',l:Lt('Kachelofen'),lab:Lt('In den Kachelofen sehen'),tun:Lt('ansehen')},{id:'l_fenster',l:Lt('Fenster zum Garten'),lab:Lt('Aus dem Fenster sehen'),tun:Lt('ansehen')}],
   extra:id=>id==='l_ofen'?lotOfen():lotFenster(),extraDa:id=>oeHat(id==='l_ofen'?'ofen':'garten')})};
 function lotSchrank(){if(lotOffen('l_schrank')&&outOfTime())return void toast(Lt('Keine Zeit mehr.'),1);lotFrage(3);oeMerk('schrank');const f=lotFund(),
-  r=ortBlatt(Lt('Kleiderschrank'),ortText(Lt('Vorn hängt ein hellblaues Kostüm, frisch gebürstet. Auf dem Brett darüber liegt ein Hut mit dichtem Schleier.'))+ortRuf('minna',3,MINWO(),1)+(f||lotTipp(Lt('Und was liegt in der Kommode?')))+(f?'':ortWeiter()));voSay('p.minna.q.3',{ctx:'sheet'});return r}
+  r=ortBlatt(Lt('Kleiderschrank'),ortDa(['kostuem'],1)+ortText(Lt('Vorn hängt ein hellblaues Kostüm, frisch gebürstet. Auf dem Brett darüber liegt ein Hut mit dichtem Schleier.'))+ortRuf('minna',3,MINWO(),1)+(f||lotTipp(Lt('Und was liegt in der Kommode?')))+(f?'':ortWeiter()));voSay('p.minna.q.3',{ctx:'sheet'});return r}
 let ldN=0,nkT=0;const LADEN=[()=>Lt('Handschuhe, Bänder, ein Fläschchen Parfüm.'),()=>Lt('Leinen für die Aussteuer, jedes Stück bestickt.'),()=>Lt('Notenblätter und alte Tanzkarten. Kein Apparat, keine Platten, keine Chemikalien.')];
 function lotLade(){if(lotOffen('l_lade')&&outOfTime())return void toast(Lt('Keine Zeit mehr.'),1);ldN=0;return ortBlatt(Lt('Kommode'),`<div id="ldT">${ortText(LADEN[0]())}</div><div id="ldK"><button class="btn gold" data-ld>${Lt('Mittlere Schublade')}</button></div>`)}
 function lotKasten(){if(lotOffen('l_kasten')&&outOfTime())return void toast(Lt('Keine Zeit mehr.'),1);return ortBlatt(Lt('Nähkästchen'),`<div id="nkT">${ortText(Lt('Garn, Nadelkissen, Fingerhut, alles an seinem Platz. Der Einsatz sitzt locker.'))}</div><div id="nkK"><button class="btn gold" data-nk>${Lt('Einsatz herausheben')}</button></div>`)}
 $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-ld],[data-nk]');if(!b||!ttAuf())return;
   if('ld'in b.dataset){ldN++;tfTatort.melde('lade',ldN);$('#ldT').innerHTML=ortText(LADEN[ldN]());if(ldN<2){b.textContent=Lt('Unterste Schublade');return}
-    lotFrage(2);oeMerk('lade');const f=lotFund();$('#ldT').innerHTML+=ortRuf('minna',2,MINWO(),1);$('#ldK').innerHTML=(f||lotTipp(Lt('Und was hängt im Schrank?')))+(f?'':ortWeiter());voSay('p.minna.q.2',{ctx:'sheet'});return}
+    lotFrage(2);oeMerk('lade');const f=lotFund();$('#ldT').innerHTML=ortDa(['kostuem'],1)+$('#ldT').innerHTML+ortRuf('minna',2,MINWO(),1);$('#ldK').innerHTML=(f||lotTipp(Lt('Und was hängt im Schrank?')))+(f?'':ortWeiter());voSay('p.minna.q.2',{ctx:'sheet'});return}
   b.disabled=true;tfTatort.melde('einsatz',1);clearTimeout(nkT);nkT=setTimeout(()=>{const T=$('#nkT');if(!T||!$('#sheet').classList.contains('on'))return;const neu=!has('zeitung');if(neu){spend(COST.q);snd('paper')}ortGesagt('minna',4);oeMerk('kasten');
-    T.innerHTML=ortText(Lt('Darunter liegt ein Zeitungsausschnitt, sorgsam gefaltet.'))+`<div class="paper" style="margin-bottom:14px">${esc(EV.zeitung.txt).replace(/\n\n/g,'<br><br>')}</div>`;$('#nkK').innerHTML=neu?Lh`<button class="btn gold" data-close>In die Akte: ${esc(EV.zeitung.t)}</button>`:ortWeiter();voSay('ev.zeitung',{ctx:'sheet'});if(neu){ttFund=true;unlock(['zeitung']);ttFund=false}},2100)});
+    T.innerHTML=(neu?'':ortDa(['zeitung'],1))+ortText(Lt('Darunter liegt ein Zeitungsausschnitt, sorgsam gefaltet.'))+`<div class="paper" style="margin-bottom:14px">${esc(EV.zeitung.txt).replace(/\n\n/g,'<br><br>')}</div>`;$('#nkK').innerHTML=neu?Lh`<button class="btn gold" data-close>In die Akte: ${esc(EV.zeitung.t)}</button>`:ortWeiter();voSay('ev.zeitung',{ctx:'sheet'});if(neu){ttFund=true;unlock(['zeitung']);ttFund=false}},2100)});
 function lotOfen(){oeMerk('ofen');return ortBlatt(Lt('Kachelofen'),ortText(has('asche')?Lt('Hier ist der Bogen verbrannt, auf dem jemand Carls Unterschrift geübt hat. Der Rost ist leer gefegt.'):(S.evs||[]).includes(1)?Lt('Leer gefegt. Vor Kurzem hat hier noch jemand geheizt, mitten im Mai. Wohin kam die Asche?'):Lt('Kalt und leer gefegt. Im Mai heizt hier niemand mehr.'))+ortWeiter())}
 function lotFenster(){oeMerk('garten');return ortBlatt(Lt('Fenster zum Garten'),ortText(Lt('Unten liegt der Garten, still und leer. Vom Tor führt der Weg geradewegs zum Haus.'))+(askedQ('minna',5)?ortText(Lt('Dort unten stand sie am Abend des 13. noch mit jemandem.')):'')+ortWeiter())}
 /* Dunkelkammer im Photoatelier (Akt II, sobald Rosa nichts mehr zu verbergen hat): Aus einer alten Glasplatte entsteht im Rotlicht ein Abzug, im Spiegel hinter der Kundin sieht Lotte dem Meister beim Tonen zu. Gift bekommt sie hier keins, nur die Idee; gekauft wird es am 8. Mai in der Löwen-Apotheke.
@@ -3492,13 +3510,13 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-pl],[d
   T.innerHTML=kopf+(i===2?ortSagt('rosa',ROSWO(),Lt('Die habe ich selbst aufgenommen. Der Meister war hinten beim Tonen.'))+(oeHat('abzug')?'':`<p style="margin:0 0 ${flach()?8:14}px;color:var(--mute)">${Lt('Auf dem Glas ist alles verkehrt, Helles dunkel und Dunkles hell. Erst ein Abzug zeigt, was wirklich darauf ist.')}</p>`):ortText(Lt('Auf dem Glas ist alles verkehrt, Helles dunkel und Dunkles hell. Erst ein Abzug zeigt, was wirklich darauf ist.')))+`<div class="kng"><button class="btn gold" data-ab>${Lt('Abzug machen')+(dunFrei()?'':' ('+COST.q+Lt(' Min.')+')')}</button>${zur}</div>`;
   voSay(i===2?'ort.k_nestler':'spot.k_glas',{ctx:'sheet'})});
 const dunSatz=()=>ortText(Lt('Im Spiegel steht die Tür zur Dunkelkammer offen. Der Meister beugt sich über die Schale. Hinter ihm steht Lotte Krämer.'))+ortRuf('rosa',4,ROSWO())+`<p class="dhw">${has('giftbuch')?Lt('Genommen hat sie hier nichts. Doch im Giftbuch der Löwen-Apotheke steht derselbe Zweck: Tonbad.'):Lt('Genommen hat sie hier nichts. Woher kam das Gift dann?')}</p>`;
-function dunBild(){let r;if(dunN<0||dunN===2){dunN=2;if(oeHat('spiegel')){r=ortBlatt(Lt('Abzug'),dunSatz()+ortWeiter());tfTatort.melde('lupe',1);return r}
+function dunBild(){let r;if(dunN<0||dunN===2){dunN=2;if(oeHat('spiegel')){r=ortBlatt(Lt('Abzug'),ortDa(['atelier'],1)+dunSatz()+ortWeiter());tfTatort.melde('lupe',1);return r}
     r=ortBlatt(Lt('Abzug'),`<div id="duT">${ortText(Lt('Frau Direktor Nestler vor dem großen Spiegel. Etwas darin gehört nicht zu ihr.'))}<p style="margin:0;color:var(--mute)">${Lt('Zieh die Lupe über das Bild.')}</p></div>`);tfTatort.melde('lupe',1);voSay('spot.k_lupe',{ctx:'sheet'});return r}
   r=ortBlatt(Lt('Abzug'),ortText(dunN===1?Lt('Carl Wendler, zwei Monate vor seinem Tod. Sonst ist niemand im Bild.'):Lt('Der Bürgermeister, sehr aufrecht. Sonst ist niemand im Bild.'))+`<button class="btn gold" data-an>${Lt('Andere Platte')}</button>`);voSay(dunN===1?'spot.k_carl':'spot.k_kraemer',{ctx:'sheet'});return r}
 /* Die Lupe steht auf dem Spiegel: Jetzt nennt Rosa den Namen, den sie vorher nicht nennen wollte */
 /* Passt der Fund nicht ganz ins Blatt, rollt es mit der Stimme weiter: nach dem Erzähler zu Rosas Worten, danach zum Hinweis */
 const dunRoll=w=>()=>{const e=$('#duT '+w),s=e&&e.closest('.sh'),b=s&&s.querySelector('.btn.gold');if(!b)return;const d=e.getBoundingClientRect().bottom-b.getBoundingClientRect().top+10;if(d>0)s.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-function dunFund(){const neu=!has('atelier'),T=$('#duT');ortGesagt('rosa',4);if(T)T.closest('.sh').scrollTop=0,T.innerHTML=dunSatz()+(neu?Lh`<button class="btn gold" data-close>In die Akte: ${esc(EV.atelier.t)}</button>`:ortWeiter());
+function dunFund(){const neu=!has('atelier'),T=$('#duT');ortGesagt('rosa',4);if(T)T.closest('.sh').scrollTop=0,T.innerHTML=(neu?'':ortDa(['atelier'],1))+dunSatz()+(neu?Lh`<button class="btn gold" data-close>In die Akte: ${esc(EV.atelier.t)}</button>`:ortWeiter());
   voSay('spot.k_spiegel',{ctx:'sheet',end:dunRoll('.orf')});voSay('p.rosa.q.4',{ctx:'sheet',q:1,end:dunRoll('.dhw')});if(neu){ttFund=true;unlock(['atelier']);ttFund=false}}
 function dunSchrank(){oeMerk('gift');ortGesagt('rosa',3);const r=ortBlatt(Lt('Giftschrank'),ortText(Lt('Abgeschlossen.'))+ortRuf('rosa',3,ROSWO())+ortWeiter());voSay('p.rosa.q.3',{ctx:'sheet'});return r}
 function dunLampe(){oeMerk('laterne');const r=ortBlatt(Lt('Rote Laterne'),ortText(Lt('Rotes Licht schwärzt das Papier nicht. Ein Spalt Tageslicht, und alles wäre verdorben.'))+ortWeiter());voSay('spot.k_lampe',{ctx:'sheet'});return r}
