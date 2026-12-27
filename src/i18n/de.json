@@ -349,7 +349,7 @@
       "h": "Das Lösegeld von Kenwood",
       "ort": "Chicago · 1924",
       "p": "Ein Vierzehnjähriger verschwindet auf dem Heimweg. Dann kommt eine Lösegeldforderung, und jede Stunde zählt."
-    }, {"h": "Die Vermissten von Montmartre", "ort": "Paris · 1919", "p": "Eine Frau fährt mit ihrem Verlobten aufs Land. Neunzehn Monate später gibt es von ihr nur eine Postkarte. Ihre Schwester glaubt davon kein Wort."}
+    }, {"h": "Die Vermissten von Montmartre", "ort": "Paris · 1919", "p": "Eine Frau fährt mit ihrem Verlobten aufs Land. Neunzehn Monate später gibt es von ihr nur eine Postkarte. Ihre Schwester glaubt davon kein Wort."}, {"h": "Das Schweigen von Bologna", "ort": "Bologna · 1902", "p": "Ein Mann verreist, sein Koffer bleibt stehen. Sein Schwager nennt der Polizei keinen Täter. Er sagt nur, nach wem er nicht gefragt werden will."}
   ],
   "buy_tag": "Akt I gratis",
   "buy_line": "Ganzer Fall zum Freischalten",
@@ -357,7 +357,7 @@
   "prices_note": "Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Einmalig, kein Abo.",
   "more_kicker": "Weitere Akten",
   "f2_h": "Die Sängerin von Islington",
-  "f3_h": "Das Lösegeld von Kenwood", "f4_h": "Die Vermissten von Montmartre",
+  "f3_h": "Das Lösegeld von Kenwood", "f4_h": "Die Vermissten von Montmartre", "f5_h": "Das Schweigen von Bologna",
   "buy_btn": "Ganzen Fall freischalten",
   "akten_h": "Eine andere Akte",
   "akten_p": "Auch hier ist der erste Akt gratis. Den Bräutigam von Silberberg findest du später im Archiv.",

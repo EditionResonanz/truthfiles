@@ -3,7 +3,7 @@
 "de": {
  "slug": "wahre-kriminalfaelle-zum-selbstloesen", "fuss": "Wahre Kriminalfälle zum Selbstlösen",
  "title": "Wahre Kriminalfälle zum Selbstlösen, Akt I gratis",
- "description": "Vier wahre historische Kriminalfälle zum Selbstlösen: Sachsen 1907, London 1910, Chicago 1924, Paris 1919. True-Crime-Spiel im Browser, erster Akt gratis.",
+ "description": "Fünf wahre Kriminalfälle zum Selbstlösen: Sachsen 1907, London 1910, Chicago 1924, Paris 1919, Bologna 1902. True-Crime-Spiel im Browser, erster Akt gratis.",
  "h1": "Wahre Kriminalfälle zum Selbstlösen",
  "lead": "True Crime hören viele. Hier sitzt ihr selbst am Schreibtisch des Ermittlers. Alle Fälle sind wirklich geschehen, alle wurden damals aufgeklärt, und keiner verrät euch vorher, wie.",
  "btn": "Mit Fall 1 gratis beginnen",
@@ -22,13 +22,13 @@
   {"q": "Warum nennt ihr das Vorbild nicht?", "a": "Weil der Name die Lösung verraten würde. Nach eurer Anklage erfahrt ihr alles über den historischen Fall."},
   {"q": "Wie grausam ist das Spiel?", "a": "Es geht um Mord, und die Fälle nehmen das ernst. Bilder und Texte verzichten auf Schockeffekte. Empfohlen ist das Spiel ab 16."},
   {"q": "In welcher Reihenfolge soll ich spielen?", "a": "Wie ihr mögt, jeder Fall ist in sich abgeschlossen. Fall 1 ist ein guter Anfang und auch der günstigste."},
-  {"q": "Kommen neue Fälle dazu?", "a": "Ja. Paris 1919 ist gerade dazugekommen, Bologna 1902 ist in Vorbereitung."}],
+  {"q": "Kommen neue Fälle dazu?", "a": "Ja. Bologna 1902 ist gerade dazugekommen, New York 1897 ist in Vorbereitung."}],
  "schluss_h": "Ein Fall wartet auf euch."
 },
 "en": {
  "slug": "true-crime-cases-to-solve", "fuss": "True crime cases to solve",
  "title": "True Crime Cases You Can Solve Yourself, Free | Truth Files",
- "description": "Four historical true crime cases to solve yourself: Saxony 1907, London 1910, Chicago 1924, Paris 1919. A true crime game in your browser, first act free.",
+ "description": "Five historical true crime cases to solve yourself: Saxony 1907, London 1910, Chicago 1924, Paris 1919, Bologna 1902. In your browser, first act free.",
  "h1": "True crime cases you can solve yourself",
  "lead": "Plenty of people listen to true crime. Here you sit at the detective’s desk. Every case really happened, every one was solved at the time, and nobody tells you how in advance.",
  "btn": "Start case 1 free",
@@ -47,13 +47,13 @@
   {"q": "Why don’t you name the original case?", "a": "Because the name would give the solution away. After your charge you learn all about the historical case."},
   {"q": "How graphic is the game?", "a": "It is about murder, and the cases take that seriously. Pictures and texts avoid shock effects. We recommend it for ages 16 and up."},
   {"q": "Which order should I play them in?", "a": "Any order you like, each case stands alone. Case 1 is a good place to start and also the least expensive."},
-  {"q": "Are new cases coming?", "a": "Yes. Paris 1919 has just been added, and Bologna 1902 is in preparation."}],
+  {"q": "Are new cases coming?", "a": "Yes. Bologna 1902 has just been added, and New York 1897 is in preparation."}],
  "schluss_h": "A case is waiting for you."
 },
 "fr": {
  "slug": "affaires-criminelles-a-resoudre", "fuss": "Affaires criminelles à résoudre",
  "title": "Affaires criminelles vraies à résoudre soi-même | Truth Files",
- "description": "Quatre affaires criminelles vraies à résoudre : Saxe 1907, Londres 1910, Chicago 1924, Paris 1919. Jeu true crime dans le navigateur, premier acte gratuit.",
+ "description": "Cinq affaires criminelles vraies à résoudre : Saxe 1907, Londres 1910, Chicago 1924, Paris 1919, Bologne 1902. Jeu en ligne, premier acte gratuit.",
  "h1": "Des affaires criminelles vraies à résoudre",
  "lead": "Beaucoup écoutent du true crime. Ici, vous prenez place au bureau de l’enquêteur. Toutes les affaires ont eu lieu, toutes ont été élucidées à l’époque, et personne ne vous dit d’avance comment.",
  "btn": "Commencer l’affaire 1 gratuitement",
@@ -72,14 +72,14 @@
   {"q": "Pourquoi ne pas nommer l’affaire d’origine ?", "a": "Parce que le nom trahirait la solution. Après votre accusation, vous apprenez tout de l’affaire historique."},
   {"q": "Le jeu est-il violent ?", "a": "Il y est question de meurtre, et les affaires le prennent au sérieux. Les images et les textes évitent les effets de choc. Le jeu est conseillé dès 16 ans."},
   {"q": "Dans quel ordre jouer ?", "a": "Dans l’ordre que vous voulez, chaque affaire est indépendante. L’affaire 1 est un bon début, et aussi la moins chère."},
-  {"q": "Y aura-t-il d’autres affaires ?", "a": "Oui. Paris 1919 vient d’arriver, et Bologne 1902 est en préparation."}],
+  {"q": "Y aura-t-il d’autres affaires ?", "a": "Oui. Bologne 1902 vient d’arriver, et New York 1897 est en préparation."}],
  "schluss_h": "Une affaire vous attend."
 },
  "it": {
   "slug": "veri-casi-criminali-da-risolvere",
   "fuss": "Veri casi criminali da risolvere",
   "title": "Veri casi criminali da risolvere, atto I gratis | Truth Files",
-  "description": "Quattro veri casi criminali da risolvere: Sassonia 1907, Londra 1910, Chicago 1924, Parigi 1919. Gioco true crime nel browser, primo atto gratis.",
+  "description": "Cinque veri casi criminali da risolvere: Sassonia 1907, Londra 1910, Chicago 1924, Parigi 1919, Bologna 1902. Gioco nel browser, primo atto gratis.",
   "h1": "Veri casi criminali da risolvere",
   "lead": "Il true crime lo ascoltano in tanti. Qui alla scrivania di chi indaga ci siete voi. Tutti i casi sono accaduti davvero, tutti furono risolti all’epoca, e nessuno vi dice prima come.",
   "btn": "Cominciate gratis dal caso 1",
@@ -97,14 +97,14 @@
   "fakten_h": "L’essenziale in breve",
   "fakten": [["Durata", "da 1,5 a 3 ore per caso, pausa quando volete"], ["Prezzo", "atto I di ogni caso gratis, poi un unico pagamento di 2,99 € per il caso 1 o di 4,99 € per ogni altro caso, i casi 1–3 insieme 9,99 €"], ["Dispositivi", "cellulare, tablet o computer, nel browser o come app Android"], ["Persone", "in solitaria, in due o in gruppo fino a dodici"], ["Età", "dai 16 anni"], ["Registrazione", "nessuna, e nemmeno pubblicità o abbonamenti"]],
   "faq_h": "Domande sui casi",
-  "faq": [{"q": "I casi sono accaduti davvero?", "a": "Sì. Ognuno si basa su un vero caso criminale del passato, poi risolto. Sono cambiati i nomi e alcuni luoghi secondari, il nucleo è vero."}, {"q": "Perché non dite qual è il caso originale?", "a": "Perché il nome rivelerebbe la soluzione. Dopo la vostra accusa scoprite tutto sul caso storico."}, {"q": "Quanto è cruento il gioco?", "a": "Si parla di omicidio, e i casi lo prendono sul serio. Immagini e testi rinunciano agli effetti shock. Il gioco è consigliato dai 16 anni."}, {"q": "In che ordine conviene giocare?", "a": "Come preferite, ogni caso è a sé. Il caso 1 è un buon inizio e anche il più economico."}, {"q": "Arriveranno nuovi casi?", "a": "Sì. Parigi 1919 è appena arrivato e Bologna 1902 è in preparazione."}],
+  "faq": [{"q": "I casi sono accaduti davvero?", "a": "Sì. Ognuno si basa su un vero caso criminale del passato, poi risolto. Sono cambiati i nomi e alcuni luoghi secondari, il nucleo è vero."}, {"q": "Perché non dite qual è il caso originale?", "a": "Perché il nome rivelerebbe la soluzione. Dopo la vostra accusa scoprite tutto sul caso storico."}, {"q": "Quanto è cruento il gioco?", "a": "Si parla di omicidio, e i casi lo prendono sul serio. Immagini e testi rinunciano agli effetti shock. Il gioco è consigliato dai 16 anni."}, {"q": "In che ordine conviene giocare?", "a": "Come preferite, ogni caso è a sé. Il caso 1 è un buon inizio e anche il più economico."}, {"q": "Arriveranno nuovi casi?", "a": "Sì. Bologna 1902 è appena arrivato e New York 1897 è in preparazione."}],
   "schluss_h": "Un caso vi aspetta."
  },
  "es": {
  "slug": "casos-reales-para-resolver",
  "fuss": "Casos reales para resolver",
  "title": "Casos criminales reales para resolver tú | Truth Files",
- "description": "Cuatro casos criminales reales para resolver tú: Sajonia 1907, Londres 1910, Chicago 1924 y París 1919. Juego de true crime en el navegador, acto I gratis.",
+ "description": "Cinco casos criminales reales para resolver tú: Sajonia 1907, Londres 1910, Chicago 1924, París 1919 y Bolonia 1902. Juego en el navegador, acto I gratis.",
  "h1": "Casos criminales reales para resolver tú",
  "lead": "Mucha gente escucha true crime. Aquí te sientas al escritorio de quien investiga. Todos los casos ocurrieron de verdad, todos se resolvieron en su día y ninguno te dice de antemano cómo.",
  "btn": "Empezar gratis por el caso 1",
@@ -183,7 +183,7 @@
   },
   {
    "q": "¿Habrá casos nuevos?",
-   "a": "Sí. París, 1919, acaba de llegar, y Bolonia, 1902, está en preparación."
+   "a": "Sí. Bolonia, 1902, acaba de llegar, y Nueva York, 1897, está en preparación."
   }
  ],
  "schluss_h": "Un caso te espera."

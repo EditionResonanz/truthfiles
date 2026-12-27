@@ -351,7 +351,7 @@
       "h": "La Rançon de Kenwood",
       "ort": "Chicago · 1924",
       "p": "Un garçon de quatorze ans disparaît sur le chemin du retour. Puis arrive une demande de rançon, et chaque heure compte."
-    }, {"h": "Les Disparues de Montmartre", "ort": "Paris · 1919", "p": "Une femme part à la campagne avec son fiancé. Dix-neuf mois plus tard, il ne reste d’elle qu’une carte postale. Sa sœur n’en croit pas un mot."}
+    }, {"h": "Les Disparues de Montmartre", "ort": "Paris · 1919", "p": "Une femme part à la campagne avec son fiancé. Dix-neuf mois plus tard, il ne reste d’elle qu’une carte postale. Sa sœur n’en croit pas un mot."}, {"h": "Le Silence de Bologne", "ort": "Bologne · 1902", "p": "Un homme part en voyage, sa valise reste là. Son beau-frère ne désigne aucun coupable. Il dit seulement de qui il ne veut pas parler."}
   ],
   "buy_tag": "Acte I gratuit",
   "buy_line": "Affaire complète à débloquer",
@@ -359,7 +359,7 @@
   "prices_note": "L’acte I de chaque affaire est gratuit. Tu débloques la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Un seul paiement, sans abonnement.",
   "more_kicker": "Autres dossiers",
   "f2_h": "La Chanteuse d’Islington",
-  "f3_h": "La Rançon de Kenwood", "f4_h": "Les Disparues de Montmartre",
+  "f3_h": "La Rançon de Kenwood", "f4_h": "Les Disparues de Montmartre", "f5_h": "Le Silence de Bologne",
   "buy_btn": "Débloquer l’affaire complète",
   "akten_h": "Un autre dossier",
   "akten_p": "Là aussi, le premier acte est gratuit. Tu retrouveras le Fiancé de Silberberg plus tard, aux archives.",

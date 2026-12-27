@@ -349,7 +349,7 @@
    "h": "El rescate de Kenwood",
    "ort": "Chicago, 1924",
    "p": "Un muchacho de catorce años desaparece camino de casa. Después llega una carta que pide un rescate, y cada hora cuenta."
-  }, {"h": "Las desaparecidas de Montmartre", "ort": "París, 1919", "p": "Una mujer se va al campo con su prometido. Diecinueve meses después, de ella solo queda una postal. Su hermana no se cree ni una palabra."}
+  }, {"h": "Las desaparecidas de Montmartre", "ort": "París, 1919", "p": "Una mujer se va al campo con su prometido. Diecinueve meses después, de ella solo queda una postal. Su hermana no se cree ni una palabra."}, {"h": "El silencio de Bolonia", "ort": "Bolonia, 1902", "p": "Un hombre sale de viaje, pero su maleta se queda en casa. Su cuñado no señala a ningún culpable. Solo dice por quién no quiere que le pregunten."}
  ],
  "buy_tag": "Acto I gratis",
  "buy_line": "Caso completo para desbloquear",
@@ -357,7 +357,7 @@
  "prices_note": "El acto I de cada caso es gratis. El resto del caso 1 se desbloquea por 2,99 €, cada uno de los demás por 4,99 €, los casos 1 a 3 juntos por 9,99 €. Un único pago, sin suscripción.",
  "more_kicker": "Otros expedientes",
  "f2_h": "La cantante de Islington",
- "f3_h": "El rescate de Kenwood", "f4_h": "Las desaparecidas de Montmartre",
+ "f3_h": "El rescate de Kenwood", "f4_h": "Las desaparecidas de Montmartre", "f5_h": "El silencio de Bolonia",
  "buy_btn": "Desbloquear el caso completo",
  "akten_h": "Otro expediente",
  "akten_p": "También aquí el primer acto es gratis. El novio de Silberberg te espera después en el archivo.",

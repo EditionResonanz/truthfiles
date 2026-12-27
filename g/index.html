@@ -819,6 +819,7 @@ const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://
 const recht = () => { const r = RECHT[L] || RECHT.en; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a> · <a href="${r[4]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[5]}</a>${r[6]?` · <a href="${r[6]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[7]}</a>`:''}</p>`; };
 const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
 let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0, tonLauf = false;   // tonLauf: Es wird gesprochen oder gerade geladen
+window.tfArchivCtx = () => ({ lang: L, ton: () => tonAn, stimme: () => tonAn, still: tonStop });   // Claras Tafel (/lp/archiv/) hält sich an den Tonknopf der Gruppe und übertönt keine Aufnahme
 let melCtx = null, melZeit = [];   // laufende Melodie eines Tonrätsels
 function tonStop() { tonQ = []; tonLauf = false; if (melCtx) melodieStop(); if (typeof hoerSpiel === 'function' && hoerSpiel.a) { try { hoerSpiel.a.pause(); } catch {} } if (tonEl) { try { tonEl.pause(); } catch {} } }
 function ton(keys) {
@@ -1407,7 +1408,7 @@ function endeSeite2(i) {
     const V = F.VORF[sh.vorher], q = e.gruppe[V.k]; if (V.x[q]) h += `<div class="evtext">${esc(V.x[q])}${hoer('vorf.' + sh.vorher + '.' + q)}</div>`;
   } else if (sh.verlauf) {
     h += showZeilen(sh).h;
-    if (sieg) h += `<div class="sprech sys" style="text-align:left">${esc(F.FIN.verdikt)}${hoer('fin.verdikt')}</div><div style="text-align:center"><span class="stempel">${esc(F.FIN.stempel || '')}</span></div>${e.satz && F.FIN[e.satz] ? `<div class="sprech sys">${esc(F.FIN[e.satz])}${hoer('fin.' + e.satz)}</div>` : ''}${e.weak && F.FIN.weak && e.satz !== 'weak' ? `<div class="sprech sys">${esc(F.FIN.weak)}${hoer('fin.weak')}</div>` : ''}`;
+    if (sieg) h += `<div class="sprech sys" style="text-align:left">${esc(F.FIN.verdikt)}${hoer('fin.verdikt')}</div>${(e.urt || []).map(k => (F.URTEILZ || [])[k] ? `<div class="sprech sys" style="text-align:left">${esc(F.URTEILZ[k])}${hoer('urteilz.' + k)}</div>` : '').join('')}<div style="text-align:center"><span class="stempel">${esc(F.FIN.stempel || '')}</span></div>${e.satz && F.FIN[e.satz] ? `<div class="sprech sys">${esc(F.FIN[e.satz])}${hoer('fin.' + e.satz)}</div>` : ''}${e.weak && F.FIN.weak && e.satz !== 'weak' ? `<div class="sprech sys">${esc(F.FIN.weak)}${hoer('fin.weak')}</div>` : ''}`;
     else h += `<div class="sprech sys">${esc(F.FIN.frei)}${hoer('fin.frei')}</div>`;
   }
   const N = F.NEWS[e.nk] || F.NEWS[e.out] || F.NEWS.wrong_x;
@@ -1586,7 +1587,7 @@ function bemerke(alt, neu, altIch) {
       else keys.push(fehlSatz(v)[1], v2() ? 'fin.miss' + Math.min(v.s, 3) : v.s >= 3 ? 'fin.miss3' : v.s === 2 && F.VP.k['fin.miss.1'] ? 'fin.miss.1' : 'fin.miss');
     }
     if (neu.runde === 'show' && !vorspann && (!a || sh.round !== a.round) && sh.q != null) keys.push('show.' + sh.q + '.s');
-    if (neu.runde === 'ende' && alt && alt.runde === 'show') keys.push(...(v2() ? (neu.g.erg.out === 'confess' ? ['fin.verdikt', 'epilog', 'epilog.dazu'] : ['fin.frei']) : [neu.g.erg.out === 'confess' ? 'fin.confess' : 'fin.free']));
+    if (neu.runde === 'ende' && alt && alt.runde === 'show') keys.push(...(v2() ? (neu.g.erg.out === 'confess' ? ['fin.verdikt', ...(neu.g.erg.urt || []).map(k => 'urteilz.' + k), 'epilog', 'epilog.dazu'] : ['fin.frei']) : [neu.g.erg.out === 'confess' ? 'fin.confess' : 'fin.free']));
     if (keys.length) setTimeout(() => ton(keys), 300);
   }
   if (F && alt && alt.runde !== 'ende' && neu.runde === 'ende' && neu.g.show && neu.g.show.alibi && leitetStand(neu)) { const acc = neu.g.erg.acc; setTimeout(() => ton(F.ALIBI[acc] ? ['alibi.' + acc + '.s', 'alibi.' + acc + '.r'] : ['alibix']), 300); }

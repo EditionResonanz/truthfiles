@@ -10,9 +10,9 @@ import tag_orte, tag_titel
 
 e = lambda s: html.escape(s, quote=True)
 R = '../../'
-ZAHLEN = {1: (29, 11, 15), 2: (35, 10, 15), 3: (26, 10, 17), 4: (36, 10, 15)}   # Indizien, Personen, Lügen, wie auf den Fallseiten und im Spiel gezählt
-SEITEN = {1: 39, 2: 45, 3: 36, 4: 46}                                   # Seiten der Druck-PDFs, in allen Sprachen gleich
-LAND = {'de': (1, 2, 3, 4), 'en': (2, 3, 1, 4), 'fr': (4, 2, 1, 3), 'it': (1, 2, 3, 4), 'es': (1, 2, 3, 4)}       # Reihenfolge der Fälle: der aus dem eigenen Land zuerst
+ZAHLEN = {1: (29, 11, 15), 2: (35, 10, 15), 3: (26, 10, 17), 4: (36, 10, 15), 5: (40, 10, 16)}   # Indizien, Personen, Lügen, wie auf den Fallseiten und im Spiel gezählt
+SEITEN = {1: 39, 2: 45, 3: 36, 4: 46, 5: 50}                                   # Seiten der Druck-PDFs, in allen Sprachen gleich
+LAND = {'de': (1, 2, 3, 4, 5), 'en': (2, 3, 1, 4, 5), 'fr': (4, 2, 1, 3, 5), 'it': (5, 1, 2, 3, 4), 'es': (1, 2, 3, 4, 5)}       # Reihenfolge der Fälle: der aus dem eigenen Land zuerst
 ABEND = ['fall2/img/titel', 'lp/zeugen2', 'lp/ev_briefe', 'img/amtszimmer']
 # Hörproben aus Akt I, dieselben Sätze wie im Spiel
 STIMMEN = [
@@ -287,8 +287,8 @@ class Themen:
         reihe = [l] + [x for x in self.L if x != l]
         spr = ''.join(f'<option value="{x}">{e(T[x]["name"])}</option>' for x in reihe)
         antw = ''.join(f'<button type="button">{e(a)}</button>' for a in v['antworten'])
-        daten = json.dumps({'l': {x: {**d[x]['v']['doc'], 'u': self.url(d, x), 'gruende': d[x]['v']['gruende'], 'faelle': [f'{name(n, x)}, {ort(n, x)}' for n in (1, 2, 3, 4)], 'ort_p': d[x]['v']['ort_p'], 'nachricht': d[x]['v']['nachricht'], 'datei': d[x]['v']['datei']} for x in self.L},
-                            'weg': [f'../{b["slug"](l, n)}/' for n in (1, 2, 3, 4)], 'antw': v['antw'], 'kopiert': v['kopiert'], 'gesichert': v['gesichert'], 'papier': R + 'img/papier.webp', 'siegel': R + 'lp/buch/siegel_w.webp'}, ensure_ascii=False).replace('<', '\\u003c')
+        daten = json.dumps({'l': {x: {**d[x]['v']['doc'], 'u': self.url(d, x), 'gruende': d[x]['v']['gruende'], 'faelle': [f'{name(n, x)}, {ort(n, x)}' for n in (1, 2, 3, 4, 5)], 'ort_p': d[x]['v']['ort_p'], 'nachricht': d[x]['v']['nachricht'], 'datei': d[x]['v']['datei']} for x in self.L},
+                            'weg': [f'../{b["slug"](l, n)}/' for n in (1, 2, 3, 4, 5)], 'antw': v['antw'], 'kopiert': v['kopiert'], 'gesichert': v['gesichert'], 'papier': R + 'img/papier.webp', 'siegel': R + 'lp/buch/siegel_w.webp'}, ensure_ascii=False).replace('<', '\\u003c')
         karten = ''.join(f'<li class="rv"><img src="{R}{b["COVER"][n]}.webp" alt="" width="800" height="450" loading="lazy"><h3>{e(ort(n))}</h3><p class="vname">{e(name(n))}</p><dl><dt>{e(t["essen_l"])}</dt><dd>{e(t["menue"][n - 1]["essen"])}</dd><dt>{e(t["musik_l"])}</dt><dd>{e(t["menue"][n - 1]["musik"])}</dd></dl><a href="../{b["slug"](l, n)}/">{e(t["akte_l"])}</a></li>' for n in LAND[l])
         abend = ''.join(f'<li><h3>{e(a["h"])}</h3><p>{e(a["p"])}</p></li>' for a in t['abend'])
         return f'''<section class="band vband" id="vorladung">

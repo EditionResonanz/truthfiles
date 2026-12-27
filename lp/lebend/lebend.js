@@ -1,7 +1,7 @@
 /* Truth Files · Lebende Porträts im Verhör und in der Gegenüberstellung
    Hängt sich an das Porträtbild (img bleibt als Grundlage und Rückfall stehen) und lässt die Figur zu den vorhandenen
    Aufnahmen sprechen. Ändert nichts am Spielstand. Fehlt etwas (kein WebGL, Datei nicht da, altes Gerät), bleibt das Gemälde.
-   Die Daten liegen je Fall in fall1/ bis fall4/ (Bilder, Teile, Lautspuren je Sprache).
+   Die Daten liegen je Fall in fall1/ bis fall5/ (Bilder, Teile, Lautspuren je Sprache).
    Aufruf durch das Spiel:
      tfLebend.an({ort:'chat', img, bild:'lotte', lang:'de', jetzt:()=>({k:'p.lotte.q.1-0', t:1.23, l:true}) | null})
      tfLebend.aus('chat')
@@ -16,7 +16,8 @@ const B=new URL('./',import.meta.url).href,FALL=new Map();
 ['auguste wenzel hofmann krause lotte emil kraemer seidel minna paul rosa lotte_nervoes lotte_gebrochen',
  'callahan callahan_hand dobbs nora reiss briggs maud prewitt ashby ferris pym prewitt_nervoes prewitt_gebrochen',
  'ames julius kitty olaf keough hollis elliot rex flora whitcomb elliot_nervoes elliot_gebrochen rex_nervoes rex_gebrochen',
- 'mathilde lucien castel eugenie bastide fournier lasalle irene odile odile_ohne rosalie fournier_nervoes fournier_gebrochen'].forEach((x,i)=>x.split(' ').forEach(n=>FALL.set(n,'fall'+(i+1)+'/')));
+ 'mathilde lucien castel eugenie bastide fournier lasalle irene odile odile_ohne rosalie fournier_nervoes fournier_gebrochen',
+ 'argia baruzzi bellei bruna conti ginevra livia nerina professor ruggero ruggero_nervoes ruggero_gebrochen'].forEach((x,i)=>x.split(' ').forEach(n=>FALL.set(n,'fall'+(i+1)+'/')));
 /* Wer im Gemälde etwas im Mund hat, nimmt es heraus, bevor er antwortet: erst der Film …_geste.mp4, dann spricht das zweite Bild (…_hand).
    Bis zur ersten Frage und in allen Listen bleibt das Gemälde. */
 const GESTE={callahan:'callahan_hand'};
@@ -59,6 +60,7 @@ setTimeout(vorab,4000);addEventListener('click',()=>setTimeout(vorab,700),{passi
 async function frei(x){const d=FALL.get(x.bild);weg(x.ort);if(!d||!kann())return;const o={...x,wer:x.bild.split('_')[0],sonst:x.jetzt,u:{}},cv=document.createElement('canvas');O[x.ort]=o;cv.addEventListener('webglcontextlost',()=>{if(!o.tot)weg(o.ort)});
   try{const[f,S]=await Promise.all([Figur.lade(cv,B+d,x.bild,{breite:x.breite||576,kopf:ruhig()?.35:1,frei:true,licht:[.5,.4,1,0]}),spuren(d,x.lang)]);if(o.tot){f.ende();return}o.f=f;o.cv=cv;o.S=S;f.bild(null);o.frei(cv);start()}catch(e){if(!o.tot)weg(o.ort)}}
 async function an(x){if(x.frei)return frei(x);try{
+  x={...x,bild:String(x.bild).replace(/_gefasst$/,'')};   /* „gefasst“ ist das gewöhnliche Porträt */
   const r=Object.values(O).find(o=>o.frei&&o.bild===x.bild);if(r){if(O[x.ort]!==r){weg(x.ort);O[x.ort]=r;const e=x.img.parentElement;r.mo=new MutationObserver(()=>{if(e.classList.contains('hit')&&!r.hit&&r.f){r.hit=1;r.f.zucke();setTimeout(()=>r.hit=0,900)}});r.mo.observe(e,{attributes:true,attributeFilter:['class']})}r.jetzt=x.jetzt;return}
   const alt=O[x.ort];if(alt&&alt.bild===x.bild&&alt.img===x.img){alt.jetzt=x.jetzt;return}
   const d=FALL.get(x.bild);if(!d||!kann())return weg(x.ort);

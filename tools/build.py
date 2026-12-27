@@ -48,10 +48,11 @@ HTML_KEYS = {'true_h', 'board_h', 'hero_h'}
 ROTS = [-4, 3, -2, 2.5, -3, 4]
 # Kommende Fälle: (Bild, Nummer, Ort, Land). Je Sprache stehen Fälle aus den eigenen Ländern vorn (Bernd, 16.12.).
 SOON_ALL = [('lp/covers/cover_london', 2, 'London · 1910', 'gb'), ('lp/covers/cover_chicago', 3, 'Chicago · 1924', 'us'),
-            ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bologna', 5, 'Bologna · 1902', 'it')]
+            ('lp/covers/cover_zug', 4, 'Paris · 1919', 'fr'), ('lp/covers/cover_bologna', 5, 'Bologna · 1902', 'it'),
+            ('lp/covers/cover_newyork', 6, 'New York · 1897', 'us')]
 HEIMAT = {'de': ['de', 'at', 'ch'], 'en': ['gb', 'us', 'ie', 'ca', 'au'], 'fr': ['fr', 'be', 'ch', 'ca'], 'es': ['es', 'mx', 'ar'], 'it': ['it', 'sm', 'ch']}
 GROUP_URL = '/g/'
-GRUPPE = (1, 2, 3, 4)   # Fälle mit Gruppenmodus
+GRUPPE = (1, 2, 3, 4, 5)   # Fälle mit Gruppenmodus
 PLAY_URL = 'https://play.google.com/store/apps/details?id=app.truthfiles'
 def play_knopf(t, ort, gross=False):
     """Knopf „Bei Google Play laden“. Steht versteckt in der Seite, lp/pwa.js zeigt ihn nur auf Android und nie in der App.
@@ -64,14 +65,14 @@ def play_knopf(t, ort, gross=False):
 FACEBOOK = {'de': 'https://www.facebook.com/truthfiles.krimispiele', 'en': 'https://www.facebook.com/truthfiles.truecrime'}
 HEIM_TXT = {'de': {'de': 'Aus Deutschland'}, 'en': {'gb': 'From Britain', 'us': 'From the USA'}, 'fr': {'fr': 'Affaire française'}, 'it': {'it': 'Un caso italiano'}, 'es': {}}
 ORT = {'fr': {'London · 1910': 'Londres · 1910', 'Bologna · 1902': 'Bologne · 1902'},
-       'it': {'London · 1910': 'Londra · 1910', 'Paris · 1919': 'Parigi · 1919'}, 'es': {'Bologna · 1902': 'Bolonia · 1902', 'London · 1910': 'Londres · 1910', 'Paris · 1919': 'París · 1919'}}   # Ortsnamen, die in einer Sprache anders heißen
+       'it': {'London · 1910': 'Londra · 1910', 'Paris · 1919': 'Parigi · 1919'}, 'es': {'New York · 1897': 'Nueva York · 1897', 'Bologna · 1902': 'Bolonia · 1902', 'London · 1910': 'Londres · 1910', 'Paris · 1919': 'París · 1919'}}   # Ortsnamen, die in einer Sprache anders heißen
 def soon(l):
-    # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
+    # Immer aufsteigend nach Nummer; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, ORT.get(l, {}).get(o, o)) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
 # Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
-PLAKAT = {2: 'lp/f2/stella-london-1910-hoch', 3: 'lp/f3/flora-chicago-1924-hoch', 4: 'lp/f4/mathilde-paris-1919-hoch'}   # Hochformat für die Fallkarten der Startseite
-KACHEL = {5: 'lp/covers/cover_bologna_professor'}   # eigenes Bild der Fälle in Vorbereitung auf der Startseite; die Übersichtsseiten behalten das alte
-MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/'), 4: ('lp/covers/cover_zug', 'fall4/')}
+PLAKAT = {2: 'lp/f2/stella-london-1910-hoch', 3: 'lp/f3/flora-chicago-1924-hoch', 4: 'lp/f4/mathilde-paris-1919-hoch', 5: 'lp/f5/professor-bologna-1902-hoch'}   # Hochformat für die Fallkarten der Startseite
+KACHEL = {}   # eigenes Bild der Fälle in Vorbereitung auf der Startseite; die Übersichtsseiten behalten das alte
+MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/'), 4: ('lp/covers/cover_zug', 'fall4/'), 5: ('lp/covers/cover_bologna', 'fall5/')}
 FAELLE = [1] + sorted(F)
 def txt(l, n=1):
     """Texte einer Fallseite: Grundtexte der Sprache, darüber die des Falls."""
@@ -124,7 +125,7 @@ def fallspiel(l, n):
     g = {**SPIELTYP, '@id': url + '#case', 'name': t['case_h'], 'url': url, 'description': t['case_description'], 'image': f'{BASE}/{OG[n]}', 'genre': t['genre'],
          'playMode': ['SinglePlayer', 'MultiPlayer'] if n in GRUPPE else 'SinglePlayer',
          'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, **({'maxValue': 12} if n in GRUPPE else {})},
-         'timeRequired': 'PT2H30M' if n == 4 else 'PT2H', 'isPartOf': {'@id': f'{BASE}/#game'}, 'publisher': {'@id': f'{BASE}/#org'},
+         'timeRequired': 'PT2H30M' if n in (4, 5) else 'PT2H', 'isPartOf': {'@id': f'{BASE}/#game'}, 'publisher': {'@id': f'{BASE}/#org'},
          'offers': [angebot(t['buy_tag'], '0', url), angebot(t['case_h'], PREIS[n], url)]}
     if n > 1: g['contentLocation'] = {'@type': 'Place', 'name': t['ort']}; g['temporalCoverage'] = F[n]['zeit']
     return g

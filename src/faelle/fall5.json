@@ -1,0 +1,1040 @@
+{
+ "nr": 5,
+ "spiel": "fall5/",
+ "bild": "lp/f5/hof-bologna-1902",
+ "og": "lp/f5/og.jpg",
+ "bg_wahr": "fall5/img/stadt.webp",
+ "bg_akte": "fall5/img/titel.webp",
+ "stimme_bild": "fall5/img/p_bruna.webp",
+ "preis": "4.99",
+ "zeit": "1902-09",
+ "pos": [
+  [
+   0.471,
+   0.37,
+   -3
+  ],
+  [
+   0.405,
+   0.71,
+   2
+  ],
+  [
+   0.512,
+   0.76,
+   -2
+  ],
+  [
+   0.666,
+   0.79,
+   3
+  ]
+ ],
+ "pos_hoch": [
+  [
+   0.335,
+   0.37,
+   -3
+  ],
+  [
+   0.17,
+   0.71,
+   2
+  ],
+  [
+   0.43,
+   0.75,
+   -2
+  ],
+  [
+   0.8,
+   0.79,
+   3
+  ]
+ ],
+ "bild_x": "54%",
+ "start": [
+  0.2,
+  0.55
+ ],
+ "de": {
+  "case_slug": "das-schweigen-von-bologna",
+  "case_h": "Das Schweigen von Bologna",
+  "h1": "Das Schweigen von Bologna: True-Crime-Spiel nach einem wahren Fall, Bologna 1902",
+  "case_title": "Das Schweigen von Bologna – True-Crime-Spiel, 1902",
+  "case_description": "Bologna 1902: Ein Baron liegt tot hinter einer Tür, die von innen verschlossen war. True-Crime-Spiel nach wahrem Fall, voll vertont. Akt I gratis im Browser.",
+  "og_title": "Truth Files – Das Schweigen von Bologna",
+  "og_description": "Die Tür war von innen verschlossen. Gestehen wollen hier trotzdem mehrere. Ein wahrer Fall, Bologna 1902.",
+  "search": "Vorstellungsseite des fünften Falls von Truth Files, einem Krimispiel nach wahren historischen Fällen. Bologna 1902: Ein Baron liegt tot in seiner verschlossenen Wohnung. Mit einer Lampe sucht man den nächtlichen Hof ab, danach folgen Personen, Schauplätze, Spielablauf, Hörprobe und Fragen zum Fall.",
+  "ort": "Bologna",
+  "scene_label": "Im Hof in der Via Galliera",
+  "hero_alt": "Ein Innenhof in Bologna bei Nacht, 1902. Neben einem Brunnen steht ein Wachmann mit Laterne, vor der Portiersloge sitzt eine alte Frau, daneben lehnt Reisig an der Wand.",
+  "based": "Nach einem wahren Fall · Bologna 1902",
+  "lines": [
+   "Bologna, im September 1902.",
+   "Unter den Arkaden ist es auch nachts noch heiß.",
+   "Fünf Tage lang hat niemand an die Tür im zweiten Stock geklopft."
+  ],
+  "big": "Dahinter lag ein Baron.",
+  "task": "Leuchte über den Hof.",
+  "task_touch": "Fahr mit dem Finger über das Bild. Sieh dir den Hof an.",
+  "task2": "Weiter. Hier ist noch etwas.",
+  "clues": [
+   {
+    "t": "Das Gitter",
+    "s": "Wer hier hinein wollte, brauchte einen Schlüssel. Oder jemanden, der ihm aufmacht."
+   },
+   {
+    "t": "Das Reisig",
+    "s": "Trocken nach sechs Wochen ohne Regen. Donnerstag früh soll es brennen."
+   },
+   {
+    "t": "Die Loge",
+    "s": "Hier sieht man jeden, der kommt und geht. Man muss nur hinsehen wollen."
+   },
+   {
+    "t": "Die Laterne",
+    "s": "Gesucht wird erst jetzt. Der Baron kam schon am Donnerstag nach Hause."
+   }
+  ],
+  "verdict_h": "Er hört auf zuzuhören. Und sieht hin.",
+  "verdict_q": "Ich höre auf, ihm zuzuhören, und sehe hin. Kranke lügen. Sie lügen aus Scham, aus Liebe, aus Höflichkeit. Die Symptome lügen nie. Und das Wichtigste ist oft nicht das Symptom, das da ist. Es ist das, welches fehlt.",
+  "verdict_who": "Professor Ercole Valdori, Arzt und Schwiegervater des Toten",
+  "mother_audio": "lp/audio/f5_de_professor.mp3",
+  "accept": "Ermittlung starten",
+  "true_kicker": "Wahrer Kriminalfall · Bologna 1902",
+  "true_h": "Zwei Gläser.<br>Und kein Gast.",
+  "true_p": "Baron Corrado Fantelli kommt Ende August allein nach Hause, obwohl seine Familie noch am Meer ist. Fünf Tage später bricht ein Schlosser die Tür auf. Auf dem Tisch stehen zwei Gläser, daneben liegt ein Zettel mit einem B, und das Gericht hat seine Schuldige schon gefunden. Nur war die Tür von innen verschlossen. Du hast bis Donnerstag früh um sieben. Dann verbrennt das Gesundheitsamt alles, was in der Wohnung ist. Hinter diesem Fall steht ein Verbrechen, über das ganz Italien stritt. Namen sind verändert, der Kern ist echt.",
+  "board_h": "Alle reden gern über den Baron.<br><em>Achte auf das, was sie auslassen.</em>",
+  "people": [
+   {
+    "id": "p_professor",
+    "n": "Ercole Valdori",
+    "r": "Klinikchef und Schwiegervater, 61",
+    "b": "Gibt dir den Auftrag. Er hält viel von Symptomen und wenig von Aussagen."
+   },
+   {
+    "id": "p_bellei",
+    "n": "Settimio Bellei",
+    "r": "Untersuchungsrichter, 52",
+    "b": "Vier Bleistifte, eine Theorie. Und die steht schon in der Akte."
+   },
+   {
+    "id": "p_argia",
+    "n": "Argia Bonfiglioli",
+    "r": "Portiersfrau, 70",
+    "b": "Hört schlecht, weiß alles und spielt ihre Träume im Lotto."
+   },
+   {
+    "id": "p_ginevra",
+    "n": "Ginevra Malvolti",
+    "r": "Automobilistin, 45",
+    "b": "Fuhr am Donnerstag vor dem Haus ein Pferd an. Das Pferd hatte Schuld, sagt sie."
+   },
+   {
+    "id": "p_bruna",
+    "n": "Bruna Tassi",
+    "r": "Puppenmacherin, 50",
+    "b": "Ihr Name fängt mit B an. Mehr braucht das Gericht nicht."
+   },
+   {
+    "id": "p_livia",
+    "n": "Livia Fantelli",
+    "r": "Witwe des Barons, 29",
+    "b": "War mit den Kindern am Meer. Sie kommt mit dem Nachmittagszug."
+   }
+  ],
+  "orte_h": "Vom Hof bis unters Dach.",
+  "orte": [
+   {
+    "img": "wohnung",
+    "t": "Die Wohnung des Barons",
+    "p": "Zweiter Stock, von innen verschlossen. Hier sieht alles nach einem Abend zu zweit aus. Zu sehr.",
+    "alt": "Eine vornehme Wohnung um 1902, mitten in der Diele steht ein gelber Koffer mit Hut, dahinter ein Esstisch"
+   },
+   {
+    "img": "puppenwerkstatt",
+    "t": "Die Puppenwerkstatt",
+    "p": "Köpfe auf Regalen, Augen in Schalen. Jeden Mittwoch um vier kam der Baron hierher.",
+    "alt": "Eine Puppenwerkstatt mit Porzellanköpfen auf Regalen und einer Werkbank"
+   },
+   {
+    "img": "klinik",
+    "t": "Die Klinik des Professors",
+    "p": "Vierzehn Betten, ein Phonograph und junge Ärzte, die sehr leise werden, wenn man fragt.",
+    "alt": "Ein langer Klinikflur um 1902 mit einem Phonographen, rechts ein Zimmer mit einem weißen Bett"
+   }
+  ],
+  "how_h": "Von Dienstag bis Donnerstag früh um sieben.",
+  "steps": [
+   {
+    "img": "ev_koffer",
+    "alt": "Ein gelber Koffer im Flur einer Wohnung",
+    "no": "I",
+    "h": "Spuren sichern",
+    "p": "40 Indizien: ein Koffer, ein Lottozettel, eine Tonwalze. Bei manchen zählt, was fehlt."
+   },
+   {
+    "img": "ev_puppe",
+    "alt": "Eine Puppe im blauen Kleid sitzt unter einem Tuch auf einer Werkbank",
+    "no": "II",
+    "h": "Verdächtige befragen",
+    "p": "Zehn Menschen, 16 Lügen. Gelogen wird hier auch aus Liebe."
+   },
+   {
+    "img": "zeitung_bologna",
+    "alt": "Ein Zeitungsjunge läuft unter den Arkaden von Bologna",
+    "no": "III",
+    "h": "Anklage erheben",
+    "p": "Am Donnerstag um sieben kommen die Karren. Bis dahin musst du wissen, wem du glaubst. Danach liest du, was damals wirklich geschah."
+   }
+  ],
+  "voice_h": "Bruna Tassi hat achtundzwanzig Zeugen.",
+  "voice_p": "Der Fall ist komplett vertont, in fünf Sprachen. So klingt es, wenn du die Puppenmacherin fragst, wo sie am Donnerstagabend war.",
+  "voice_tag": "Hörprobe aus Akt I",
+  "audio": "lp/audio/f5_de_bruna.mp3",
+  "audio_len": "0:07",
+  "file_tab": "Akte 5",
+  "case_meta": "Bologna 1902 · 2 bis 3 Stunden · 1 bis 12 Personen · ab 16",
+  "case_p": "Eine verschlossene Tür, zwei Gläser und mehr Geständnisse, als der Fall braucht. Du hast Zeit bis Donnerstag früh um sieben.",
+  "play_free": "Akt I gratis spielen",
+  "case_fine": "Der Rest kostet einmalig 4,99 €. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
+  "fakten": [
+   [
+    "Ort und Zeit",
+    "Bologna, September 1902"
+   ],
+   [
+    "Spieldauer",
+    "2 bis 3 Stunden, jederzeit unterbrechen"
+   ],
+   [
+    "Personen",
+    "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"
+   ],
+   [
+    "Geräte",
+    "Handy, Tablet, Laptop"
+   ]
+  ],
+  "fragen_h": "Fragen zu diesem True-Crime-Spiel.",
+  "fragen": [
+   {
+    "q": "Beruht „Das Schweigen von Bologna“ auf einem wahren Fall?",
+    "a": "Ja. Vorlage ist ein gelöster Kriminalfall aus Italien von 1902. Namen, Orte und Nebenhandlungen sind verändert. Hast du Anklage erhoben, erfährst du, was damals wirklich geschah."
+   },
+   {
+    "q": "Ab welchem Alter ist der Fall geeignet?",
+    "a": "Ab 16 Jahren. Es geht um ein Verbrechen in der Familie. Gewalt wird nicht gezeigt."
+   },
+   {
+    "q": "Kann ich mit diesem Fall anfangen?",
+    "a": "Ja. Die Fälle hängen nicht voneinander ab, du kannst mit jedem beginnen. Wer mehrere löst, entdeckt im Archiv zusätzlich eine Geschichte, die sie verbindet."
+   },
+   {
+    "q": "Wie viele können mitspielen?",
+    "a": "Eine Person bis zwölf. Allein führst du die Ermittlung selbst, zu zweit reicht ein Bildschirm, an dem ihr beratet, wer lügt. Als Gruppe verteilt ihr die Akte auf 2 bis 6 Geräte, am selben Tisch oder alle von zu Hause aus per Videoanruf. Akt I kostet auch in der Gruppe nichts, ab Akt II braucht eine Person den freigeschalteten Fall.",
+    "link": [
+     "/g/?f=fall5&lang=de",
+     "Gruppe für Fall 5 eröffnen"
+    ]
+   },
+   {
+    "q": "Was kostet das Spiel?",
+    "a": "Akt I ist gratis. Der Rest des Falls kostet einmalig 4,99 €. Es gibt kein Abo und keine Werbung."
+   }
+  ]
+ },
+ "en": {
+  "case_slug": "the-silence-of-bologna",
+  "case_h": "The Silence of Bologna",
+  "h1": "The Silence of Bologna: a true crime game based on a real case, Bologna 1902",
+  "case_title": "The Silence of Bologna – True Crime Game, 1902",
+  "case_description": "Bologna, 1902: a baron lies dead behind a door locked from the inside. A true crime game based on a real case, fully voiced. Play Act I free online.",
+  "og_title": "Truth Files – The Silence of Bologna",
+  "og_description": "The door was locked from the inside. All the same, there is no shortage of confessions. A true case, Bologna 1902.",
+  "search": "Page introducing the fifth case of Truth Files, a murder mystery game based on true historical cases. Bologna, 1902: a baron lies dead in his locked apartment. Visitors search the courtyard at night with a lamp, then meet the people, the places, how the game works, a voice sample and questions about the case.",
+  "ort": "Bologna",
+  "scene_label": "In the courtyard on Via Galliera",
+  "hero_alt": "A courtyard in Bologna at night, 1902. A watchman with a lantern stands beside a well, an old woman sits outside the porter’s lodge, and brushwood leans against the wall.",
+  "based": "Based on a true case · Bologna 1902",
+  "lines": [
+   "Bologna, September 1902.",
+   "Under the arcades it is still hot, even at night.",
+   "For five days nobody knocked on the door upstairs."
+  ],
+  "big": "Behind it lay a baron.",
+  "task": "Shine the lamp across the courtyard.",
+  "task_touch": "Move your finger across the picture. Look at the courtyard.",
+  "task2": "Keep going. There is something else here.",
+  "clues": [
+   {
+    "t": "The bars",
+    "s": "Anyone who wanted in needed a key. Or someone to open the door."
+   },
+   {
+    "t": "The brushwood",
+    "s": "Dry after six weeks without rain. On Thursday morning it is meant to burn."
+   },
+   {
+    "t": "The lodge",
+    "s": "From here you see everyone who comes and goes. You only have to want to look."
+   },
+   {
+    "t": "The lantern",
+    "s": "They are only searching now. The baron came home last Thursday."
+   }
+  ],
+  "verdict_h": "He stops listening. And looks.",
+  "verdict_q": "I stop listening to him and look. Patients lie. They lie out of shame, out of love, out of courtesy. Symptoms never lie. And often the most important symptom isn’t one that is there. It is the one that is missing.",
+  "verdict_who": "Professor Ercole Valdori, doctor and the dead man’s father-in-law",
+  "mother_audio": "lp/audio/f5_en_professor.mp3",
+  "accept": "Start investigating",
+  "true_kicker": "A true case · Bologna 1902",
+  "true_h": "Two glasses.<br>And no guest.",
+  "true_p": "At the end of August Baron Corrado Fantelli comes home alone, although his family is still at the seaside. Five days later a locksmith breaks open the door. There are two glasses on the table and a note signed with a B, and the court has already found its culprit. Except that the door was locked from the inside. You have until seven on Thursday morning. Then the Health Office burns everything in the apartment. Behind this case lies a crime that all of Italy argued about. Names have been changed, the core is real.",
+  "board_h": "Everyone likes to talk about the baron.<br><em>Listen for what they leave out.</em>",
+  "people": [
+   {
+    "id": "p_professor",
+    "n": "Ercole Valdori",
+    "r": "head of the clinic and father-in-law, 61",
+    "b": "Puts you on the case. Thinks highly of symptoms and little of statements."
+   },
+   {
+    "id": "p_bellei",
+    "n": "Settimio Bellei",
+    "r": "examining magistrate, 52",
+    "b": "Four pencils, one theory. And it is already in the file."
+   },
+   {
+    "id": "p_argia",
+    "n": "Argia Bonfiglioli",
+    "r": "doorkeeper, 70",
+    "b": "Hard of hearing, knows everything and plays her dreams in the lottery."
+   },
+   {
+    "id": "p_ginevra",
+    "n": "Ginevra Malvolti",
+    "r": "motorist, 45",
+    "b": "Ran into a horse outside the house on Thursday. The horse’s fault, she says."
+   },
+   {
+    "id": "p_bruna",
+    "n": "Bruna Tassi",
+    "r": "dollmaker, 50",
+    "b": "Her name starts with a B. That is all the court needs."
+   },
+   {
+    "id": "p_livia",
+    "n": "Livia Fantelli",
+    "r": "the baron’s widow, 29",
+    "b": "Was at the seaside with the children. She arrives on the afternoon train."
+   }
+  ],
+  "orte_h": "From the courtyard up.",
+  "orte": [
+   {
+    "img": "wohnung",
+    "t": "The baron’s apartment",
+    "p": "Upstairs, locked from the inside. Everything here looks like an evening for two. A little too much so.",
+    "alt": "An elegant apartment around 1902, a yellow suitcase with a hat on it in the middle of the hallway, a dining table behind"
+   },
+   {
+    "img": "puppenwerkstatt",
+    "t": "The doll workshop",
+    "p": "Heads on shelves, eyes in bowls. The baron came here every Wednesday at four.",
+    "alt": "A doll workshop with porcelain heads on shelves and a workbench"
+   },
+   {
+    "img": "klinik",
+    "t": "The professor’s clinic",
+    "p": "Fourteen beds, a phonograph and young doctors who go very quiet when you ask.",
+    "alt": "A long hospital corridor around 1902 with a phonograph, on the right a room with a white bed"
+   }
+  ],
+  "how_h": "From Tuesday to seven on Thursday morning.",
+  "steps": [
+   {
+    "img": "ev_koffer",
+    "alt": "A yellow suitcase in the hallway of an apartment",
+    "no": "I",
+    "h": "Secure the evidence",
+    "p": "40 clues: a suitcase, a lottery ticket, a wax cylinder. With some, what counts is what is missing."
+   },
+   {
+    "img": "ev_puppe",
+    "alt": "A doll in a blue dress sits under a cloth on a workbench",
+    "no": "II",
+    "h": "Question the suspects",
+    "p": "Ten people, 16 lies. Here, some of them lie out of love."
+   },
+   {
+    "img": "zeitung_bologna",
+    "alt": "A newspaper boy runs beneath the arcades of Bologna",
+    "no": "III",
+    "h": "Make your accusation",
+    "p": "On Thursday at seven the carts arrive. By then you must know whom you believe. Then you read what really happened."
+   }
+  ],
+  "voice_h": "Bruna Tassi has twenty-eight witnesses.",
+  "voice_p": "The whole case is voiced, in five languages. This is what it sounds like when you ask the dollmaker where she was on Thursday evening.",
+  "voice_tag": "Voice sample from Act I",
+  "audio": "lp/audio/f5_en_bruna.mp3",
+  "audio_len": "0:07",
+  "file_tab": "File 5",
+  "case_meta": "Bologna 1902 · 2 to 3 hours · 1 to 12 people · 16+",
+  "case_p": "A locked door, two glasses and more confessions than the case needs. You have until seven on Thursday morning.",
+  "play_free": "Play Act I free",
+  "case_fine": "The rest is a one-off €4.99. No account, no ads, no subscription. Best with sound on.",
+  "fakten": [
+   [
+    "Place and time",
+    "Bologna, September 1902"
+   ],
+   [
+    "Playing time",
+    "2 to 3 hours, pause whenever you like"
+   ],
+   [
+    "Players",
+    "solo, for two or as a group with 2 to 6 devices"
+   ],
+   [
+    "Age",
+    "16+"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian and Spanish, fully voiced"
+   ],
+   [
+    "Devices",
+    "phone, tablet, laptop"
+   ]
+  ],
+  "fragen_h": "Questions about this true crime game.",
+  "fragen": [
+   {
+    "q": "Is “The Silence of Bologna” based on a real case?",
+    "a": "Yes. It is modeled on a solved criminal case from Italy in 1902. Names, places and side plots have been changed. Once you have made your accusation, you find out what really happened."
+   },
+   {
+    "q": "What age is this case suitable for?",
+    "a": "Ages 16 and up. It is about a crime within a family. No violence is shown."
+   },
+   {
+    "q": "Can I start with this case?",
+    "a": "Yes. The cases do not depend on each other, so you can begin with any of them. If you solve more than one, you also discover a story in the archive that connects them."
+   },
+   {
+    "q": "How many people can play?",
+    "a": "One to twelve. On your own you run the whole investigation, and for two, one screen is enough to argue about who is lying. As a group you split the case file across 2 to 6 devices, at one table or from home on a video call. Act I costs a group nothing either; from Act II on, one person needs to have unlocked the case.",
+    "link": [
+     "/g/?f=fall5&lang=en",
+     "Start a group for Case 5"
+    ]
+   },
+   {
+    "q": "How much does the game cost?",
+    "a": "Act I is free. The rest of the case is a one-off €4.99. There is no subscription and there are no ads."
+   }
+  ]
+ },
+ "fr": {
+  "case_slug": "le-silence-de-bologne",
+  "case_h": "Le Silence de Bologne",
+  "h1": "Le Silence de Bologne : un jeu d’enquête tiré d’une histoire vraie, Bologne 1902",
+  "case_title": "Le Silence de Bologne – Jeu d’enquête, 1902",
+  "case_description": "Bologne, 1902 : un baron est retrouvé mort derrière une porte fermée de l’intérieur. Jeu d’enquête tiré d’une histoire vraie, avec voix. Acte I gratuit.",
+  "og_title": "Truth Files – Le Silence de Bologne",
+  "og_description": "La porte était fermée de l’intérieur. Et pourtant, ici, les aveux ne manquent pas. Une histoire vraie, Bologne 1902.",
+  "search": "Page de présentation de la cinquième affaire de Truth Files, un jeu d’enquête tiré de vraies affaires historiques. Bologne, 1902 : un baron est mort dans son appartement fermé à clé. On explore la cour de nuit à la lampe, puis viennent les personnages, les lieux, le déroulement, un extrait sonore et les questions.",
+  "ort": "Bologne",
+  "scene_label": "Dans la cour de la Via Galliera",
+  "hero_alt": "Une cour de Bologne la nuit, en 1902. Un garde tient une lanterne près d’un puits, une vieille femme est assise devant la loge, des fagots sont appuyés contre le mur.",
+  "based": "D’après une histoire vraie · Bologne 1902",
+  "lines": [
+   "Bologne, septembre 1902.",
+   "Sous les arcades, il fait encore chaud, même la nuit.",
+   "Pendant cinq jours, personne n’a frappé à la porte du deuxième étage."
+  ],
+  "big": "Derrière, il y avait un baron.",
+  "task": "Éclaire la cour.",
+  "task_touch": "Passe le doigt sur l’image. Examine la cour.",
+  "task2": "Continue. Il y a encore quelque chose.",
+  "clues": [
+   {
+    "t": "La grille",
+    "s": "Pour entrer ici, il fallait une clé. Ou quelqu’un pour ouvrir."
+   },
+   {
+    "t": "Les fagots",
+    "s": "Secs, après six semaines sans pluie. Jeudi matin, ils doivent brûler."
+   },
+   {
+    "t": "La loge",
+    "s": "D’ici, on voit tous ceux qui entrent et sortent. Encore faut-il vouloir regarder."
+   },
+   {
+    "t": "La lanterne",
+    "s": "On ne cherche que maintenant. Le baron est rentré jeudi dernier."
+   }
+  ],
+  "verdict_h": "Il cesse d’écouter. Et il regarde.",
+  "verdict_q": "Je cesse de l’écouter et je regarde. Les malades mentent. Ils mentent par honte, par amour, par politesse. Les symptômes ne mentent jamais. Et souvent, le plus important n’est pas le symptôme qui est là. C’est celui qui manque.",
+  "verdict_who": "Professeur Ercole Valdori, médecin et beau-père du mort",
+  "mother_audio": "lp/audio/f5_fr_professor.mp3",
+  "accept": "Commencer l’enquête",
+  "true_kicker": "Affaire criminelle authentique · Bologne 1902",
+  "true_h": "Deux verres.<br>Et pas d’invité.",
+  "true_p": "Fin août, le baron Corrado Fantelli rentre seul chez lui, alors que sa famille est encore à la mer. Cinq jours plus tard, un serrurier force la porte. Sur la table, deux verres et un billet signé d’un B, et la justice tient déjà sa coupable. Seulement, la porte était fermée de l’intérieur. Tu as jusqu’à jeudi matin, sept heures. Ensuite, le service d’hygiène brûlera tout ce que contient l’appartement. Derrière cette affaire se cache un crime qui a divisé toute l’Italie. Les noms ont changé, le fond est vrai.",
+  "board_h": "Tout le monde aime parler du baron.<br><em>Écoute ce qu’on ne te dit pas.</em>",
+  "people": [
+   {
+    "id": "p_professor",
+    "n": "Ercole Valdori",
+    "r": "chef de clinique et beau-père, 61 ans",
+    "b": "Te confie l’enquête. Il croit aux symptômes, moins aux déclarations."
+   },
+   {
+    "id": "p_bellei",
+    "n": "Settimio Bellei",
+    "r": "juge d’instruction, 52 ans",
+    "b": "Quatre crayons, une théorie. Et elle est déjà dans le dossier."
+   },
+   {
+    "id": "p_argia",
+    "n": "Argia Bonfiglioli",
+    "r": "concierge, 70 ans",
+    "b": "Entend mal, sait tout et joue ses rêves au loto."
+   },
+   {
+    "id": "p_ginevra",
+    "n": "Ginevra Malvolti",
+    "r": "automobiliste, 45 ans",
+    "b": "A heurté un cheval devant la maison jeudi. C’était la faute du cheval, dit-elle."
+   },
+   {
+    "id": "p_bruna",
+    "n": "Bruna Tassi",
+    "r": "faiseuse de poupées, 50 ans",
+    "b": "Son nom commence par un B. La justice n’en demande pas plus."
+   },
+   {
+    "id": "p_livia",
+    "n": "Livia Fantelli",
+    "r": "veuve du baron, 29 ans",
+    "b": "Était à la mer avec les enfants. Elle arrive par le train de l’après-midi."
+   }
+  ],
+  "orte_h": "De la cour jusqu’aux étages.",
+  "orte": [
+   {
+    "img": "wohnung",
+    "t": "L’appartement du baron",
+    "p": "Deuxième étage, fermé de l’intérieur. Ici, tout évoque une soirée à deux. Un peu trop.",
+    "alt": "Un appartement élégant vers 1902, une valise jaune et un chapeau au milieu de l’entrée, une table à manger au fond"
+   },
+   {
+    "img": "puppenwerkstatt",
+    "t": "L’atelier de poupées",
+    "p": "Des têtes sur les étagères, des yeux dans des coupelles. Le baron venait ici tous les mercredis à quatre heures.",
+    "alt": "Un atelier de poupées, avec des têtes de porcelaine sur les étagères et un établi"
+   },
+   {
+    "img": "klinik",
+    "t": "La clinique du professeur",
+    "p": "Quatorze lits, un phonographe et de jeunes médecins qui baissent la voix dès qu’on les interroge.",
+    "alt": "Un long couloir de clinique vers 1902, avec un phonographe et, à droite, une chambre au lit blanc"
+   }
+  ],
+  "how_h": "De mardi à jeudi matin, sept heures.",
+  "steps": [
+   {
+    "img": "ev_koffer",
+    "alt": "Une valise jaune dans l’entrée d’un appartement",
+    "no": "I",
+    "h": "Relever les indices",
+    "p": "40 indices : une valise, un billet de loto, un cylindre de cire. Pour certains, c’est ce qui manque qui compte."
+   },
+   {
+    "img": "ev_puppe",
+    "alt": "Une poupée en robe bleue, assise sous un linge sur un établi",
+    "no": "II",
+    "h": "Interroger les suspects",
+    "p": "Dix personnes, 16 mensonges. Ici, on ment aussi par amour."
+   },
+   {
+    "img": "zeitung_bologna",
+    "alt": "Un crieur de journaux court sous les arcades de Bologne",
+    "no": "III",
+    "h": "Désigner le coupable",
+    "p": "Jeudi à sept heures, les charrettes arrivent. D’ici là, tu dois savoir qui croire. Ensuite, tu liras ce qui s’est vraiment passé."
+   }
+  ],
+  "voice_h": "Bruna Tassi a vingt-huit témoins.",
+  "voice_p": "L’affaire est entièrement jouée par des voix, en cinq langues. Voilà ce qu’on entend quand on demande à la faiseuse de poupées où elle était jeudi soir.",
+  "voice_tag": "Extrait de l’acte I",
+  "audio": "lp/audio/f5_fr_bruna.mp3",
+  "audio_len": "0:06",
+  "file_tab": "Dossier 5",
+  "case_meta": "Bologne 1902 · 2 à 3 heures · 1 à 12 personnes · dès 16 ans",
+  "case_p": "Une porte fermée, deux verres et plus d’aveux qu’il n’en faut. Tu as jusqu’à jeudi matin, sept heures.",
+  "play_free": "Jouer l’acte I gratuitement",
+  "case_fine": "Le reste coûte 4,99 €, une seule fois. Sans compte, sans publicité, sans abonnement. Encore mieux avec le son.",
+  "fakten": [
+   [
+    "Lieu et date",
+    "Bologne, septembre 1902"
+   ],
+   [
+    "Durée",
+    "2 à 3 heures, pause quand tu veux"
+   ],
+   [
+    "Joueurs",
+    "en solo, à deux ou en groupe avec 2 à 6 appareils"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien et espagnol, avec toutes les voix"
+   ],
+   [
+    "Appareils",
+    "téléphone, tablette, ordinateur"
+   ]
+  ],
+  "fragen_h": "Questions sur ce jeu true crime.",
+  "fragen": [
+   {
+    "q": "« Le Silence de Bologne », est-ce une histoire vraie ?",
+    "a": "Oui. Le jeu s’inspire d’une affaire criminelle élucidée, en Italie, en 1902. Les noms, les lieux et les intrigues secondaires ont été modifiés. Une fois ton accusation portée, tu découvres ce qui s’est vraiment passé."
+   },
+   {
+    "q": "À partir de quel âge peut-on jouer ?",
+    "a": "À partir de 16 ans. Il est question d’un crime au sein d’une famille. Aucune violence n’est montrée."
+   },
+   {
+    "q": "Puis-je commencer par cette affaire ?",
+    "a": "Oui. Les affaires ne dépendent pas les unes des autres, tu peux commencer par celle que tu veux. En en résolvant plusieurs, on découvre aux archives une histoire qui les relie."
+   },
+   {
+    "q": "Combien de personnes peuvent jouer ?",
+    "a": "D’une à douze. En solo, tu mènes toi-même l’enquête ; à deux, un seul écran suffit pour décider ensemble qui ment. En groupe, vous répartissez le dossier sur 2 à 6 appareils, autour d’une même table ou chacun chez soi en visio. L’acte I est gratuit en groupe aussi ; à partir de l’acte II, il faut qu’une personne ait débloqué l’affaire.",
+    "link": [
+     "/g/?f=fall5&lang=fr",
+     "Créer un groupe pour l’affaire 5"
+    ]
+   },
+   {
+    "q": "Combien coûte le jeu ?",
+    "a": "L’acte I est gratuit. Le reste de l’affaire coûte 4,99 €, une seule fois. Pas d’abonnement, pas de publicité."
+   }
+  ]
+ },
+ "it": {
+  "case_slug": "il-silenzio-di-bologna",
+  "case_h": "Il silenzio di Bologna",
+  "h1": "Il silenzio di Bologna: un gioco investigativo tratto da una storia vera, Bologna 1902",
+  "case_title": "Il silenzio di Bologna – Gioco investigativo, 1902",
+  "case_description": "Bologna 1902: un barone è morto dietro una porta chiusa dall’interno. Gioco investigativo da una storia vera, con voci. Atto I gratis online.",
+  "og_title": "Truth Files – Il silenzio di Bologna",
+  "og_description": "La porta era chiusa dall’interno. Eppure qui le confessioni non mancano. Una storia vera, Bologna 1902.",
+  "search": "Pagina di presentazione del quinto caso di Truth Files, un gioco investigativo tratto da veri casi storici. Bologna 1902: un barone è morto nel suo appartamento chiuso a chiave. Con una lampada si esplora il cortile di notte, poi vengono i personaggi, i luoghi, lo svolgimento, un estratto audio e le domande sul caso.",
+  "ort": "Bologna",
+  "scene_label": "Nel cortile di via Galliera",
+  "hero_alt": "Un cortile di Bologna di notte, nel 1902. Una guardia con la lanterna sta accanto a un pozzo, una vecchia siede davanti alla portineria, alcune fascine sono appoggiate al muro.",
+  "based": "Tratto da una storia vera · Bologna 1902",
+  "lines": [
+   "Bologna, settembre 1902.",
+   "Sotto i portici fa ancora caldo, anche di notte.",
+   "Per cinque giorni nessuno ha bussato alla porta del secondo piano."
+  ],
+  "big": "Dietro c’era un barone.",
+  "task": "Illumina il cortile.",
+  "task_touch": "Passa il dito sull’immagine. Guarda bene il cortile.",
+  "task2": "Continua. Qui c’è ancora qualcosa.",
+  "clues": [
+   {
+    "t": "L’inferriata",
+    "s": "Per entrare qui serviva una chiave. Oppure qualcuno che aprisse."
+   },
+   {
+    "t": "Le fascine",
+    "s": "Secche, dopo sei settimane senza pioggia. Giovedì mattina devono bruciare."
+   },
+   {
+    "t": "La portineria",
+    "s": "Da qui si vede chiunque entri ed esca. Basta voler guardare."
+   },
+   {
+    "t": "La lanterna",
+    "s": "Si cerca soltanto adesso. Il barone è tornato a casa giovedì scorso."
+   }
+  ],
+  "verdict_h": "Smette di ascoltare. E guarda.",
+  "verdict_q": "Smetto di ascoltarlo e guardo. I malati mentono. Mentono per vergogna, per amore, per cortesia. I sintomi non mentono mai. E spesso la cosa più importante non è il sintomo che c’è. È quello che manca.",
+  "verdict_who": "Professor Ercole Valdori, medico e suocero del morto",
+  "mother_audio": "lp/audio/f5_it_professor.mp3",
+  "accept": "Inizia l’indagine",
+  "true_kicker": "Un vero caso criminale · Bologna 1902",
+  "true_h": "Due bicchieri.<br>E nessun ospite.",
+  "true_p": "A fine agosto il barone Corrado Fantelli torna a casa da solo, anche se la famiglia è ancora al mare. Cinque giorni dopo un fabbro forza la porta. Sul tavolo ci sono due bicchieri e un biglietto firmato con una B, e il tribunale ha già trovato la sua colpevole. Solo che la porta era chiusa dall’interno. Hai tempo fino alle sette di giovedì mattina. Poi l’Ufficio d’Igiene brucerà tutto quello che c’è nell’appartamento. Dietro questo caso c’è un delitto che divise tutta l’Italia. I nomi sono cambiati, il nocciolo è vero.",
+  "board_h": "Tutti parlano volentieri del barone.<br><em>Fai caso a quello che non dicono.</em>",
+  "people": [
+   {
+    "id": "p_professor",
+    "n": "Ercole Valdori",
+    "r": "direttore di clinica e suocero, 61 anni",
+    "b": "Ti affida l’incarico. Crede ai sintomi, meno alle dichiarazioni."
+   },
+   {
+    "id": "p_bellei",
+    "n": "Settimio Bellei",
+    "r": "giudice istruttore, 52 anni",
+    "b": "Quattro matite, una teoria. Ed è già agli atti."
+   },
+   {
+    "id": "p_argia",
+    "n": "Argia Bonfiglioli",
+    "r": "portinaia, 70 anni",
+    "b": "Ci sente poco, sa tutto e gioca i suoi sogni al lotto."
+   },
+   {
+    "id": "p_ginevra",
+    "n": "Ginevra Malvolti",
+    "r": "automobilista, 45 anni",
+    "b": "Giovedì ha urtato un cavallo davanti alla casa. Colpa del cavallo, dice lei."
+   },
+   {
+    "id": "p_bruna",
+    "n": "Bruna Tassi",
+    "r": "fabbricante di bambole, 50 anni",
+    "b": "Il suo nome comincia con la B. Al tribunale basta questo."
+   },
+   {
+    "id": "p_livia",
+    "n": "Livia Fantelli",
+    "r": "vedova del barone, 29 anni",
+    "b": "Era al mare con i bambini. Arriva con il treno del pomeriggio."
+   }
+  ],
+  "orte_h": "Dal cortile ai piani alti.",
+  "orte": [
+   {
+    "img": "wohnung",
+    "t": "L’appartamento del barone",
+    "p": "Secondo piano, chiuso dall’interno. Qui tutto fa pensare a una serata a due. Un po’ troppo.",
+    "alt": "Un appartamento elegante intorno al 1902, una valigia gialla con un cappello in mezzo all’ingresso, un tavolo da pranzo sullo sfondo"
+   },
+   {
+    "img": "puppenwerkstatt",
+    "t": "Il laboratorio di bambole",
+    "p": "Teste sugli scaffali, occhi nelle ciotole. Il barone veniva qui ogni mercoledì alle quattro.",
+    "alt": "Un laboratorio di bambole con teste di porcellana sugli scaffali e un banco da lavoro"
+   },
+   {
+    "img": "klinik",
+    "t": "La clinica del professore",
+    "p": "Quattordici letti, un fonografo e giovani medici che abbassano la voce quando fai domande.",
+    "alt": "Un lungo corridoio di clinica intorno al 1902 con un fonografo, a destra una stanza con un letto bianco"
+   }
+  ],
+  "how_h": "Da martedì alle sette di giovedì mattina.",
+  "steps": [
+   {
+    "img": "ev_koffer",
+    "alt": "Una valigia gialla nell’ingresso di un appartamento",
+    "no": "I",
+    "h": "Raccogli le tracce",
+    "p": "40 indizi: una valigia, una giocata del lotto, un cilindro di cera. Di alcuni conta quello che manca."
+   },
+   {
+    "img": "ev_puppe",
+    "alt": "Una bambola con il vestito blu siede sotto un telo su un banco da lavoro",
+    "no": "II",
+    "h": "Interroga i sospettati",
+    "p": "Dieci persone, 16 bugie. Qui si mente anche per amore."
+   },
+   {
+    "img": "zeitung_bologna",
+    "alt": "Uno strillone corre sotto i portici di Bologna",
+    "no": "III",
+    "h": "Formula l’accusa",
+    "p": "Giovedì alle sette arrivano i carri. Per quell’ora devi sapere a chi credere. Dopo leggi che cosa accadde davvero."
+   }
+  ],
+  "voice_h": "Bruna Tassi ha ventotto testimoni.",
+  "voice_p": "Il caso è interamente recitato, anche in italiano. Ecco come suona quando chiedi alla fabbricante di bambole dov’era giovedì sera.",
+  "voice_tag": "Estratto dall’Atto I",
+  "audio": "lp/audio/f5_it_bruna.mp3",
+  "audio_len": "0:06",
+  "file_tab": "Fascicolo 5",
+  "case_meta": "Bologna 1902 · da 2 a 3 ore · da 1 a 12 persone · dai 16 anni",
+  "case_p": "Una porta chiusa, due bicchieri e più confessioni del necessario. Hai tempo fino alle sette di giovedì mattina.",
+  "play_free": "Gioca gratis l’atto I",
+  "case_fine": "Il resto costa 4,99 €, una volta sola. Senza account, senza pubblicità, senza abbonamento. Con l’audio è ancora più bello.",
+  "fakten": [
+   [
+    "Luogo ed epoca",
+    "Bologna, settembre 1902"
+   ],
+   [
+    "Durata",
+    "da 2 a 3 ore, con pause quando vuoi"
+   ],
+   [
+    "Persone",
+    "in solitaria, in due o in gruppo con 2–6 dispositivi"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"
+   ],
+   [
+    "Dispositivi",
+    "cellulare, tablet, computer"
+   ]
+  ],
+  "fragen_h": "Domande su questo gioco true crime.",
+  "fragen": [
+   {
+    "q": "«Il silenzio di Bologna» è tratto da una storia vera?",
+    "a": "Sì. Il modello è un caso criminale risolto, avvenuto in Italia nel 1902. Nomi, luoghi e vicende secondarie sono stati cambiati. Dopo aver formulato l’accusa, scopri che cosa accadde davvero."
+   },
+   {
+    "q": "Da quale età è adatto il caso?",
+    "a": "Dai 16 anni in su. Si parla di un delitto in famiglia. La violenza non viene mostrata."
+   },
+   {
+    "q": "Posso cominciare da questo caso?",
+    "a": "Sì. I casi non dipendono l’uno dall’altro, puoi cominciare da quello che vuoi. Chi ne risolve più di uno scopre in archivio anche una storia che li unisce."
+   },
+   {
+    "q": "In quanti si può giocare?",
+    "a": "Da una persona a dodici. In solitaria conduci tu l’indagine, in due basta uno schermo davanti al quale discutere su chi mente. In gruppo dividete il fascicolo su 2–6 dispositivi, allo stesso tavolo o ciascuno da casa propria in videochiamata. L’atto I è gratis anche in gruppo, dall’atto II basta che una persona abbia sbloccato il caso.",
+    "link": [
+     "/g/?f=fall5&lang=it",
+     "Crea un gruppo per il caso 5"
+    ]
+   },
+   {
+    "q": "Quanto costa il gioco?",
+    "a": "L’Atto I è gratis. Il resto del caso costa 4,99 €, una volta sola. Niente abbonamento e niente pubblicità."
+   }
+  ]
+ },
+ "es": {
+  "case_slug": "el-silencio-de-bolonia",
+  "case_h": "El silencio de Bolonia",
+  "h1": "El silencio de Bolonia: un juego de investigación basado en un caso real, Bolonia 1902",
+  "case_title": "El silencio de Bolonia – Juego de detectives, 1902",
+  "case_description": "Bolonia, 1902: un barón yace muerto tras una puerta cerrada por dentro. Juego de investigación basado en un caso real, con voces. Acto I gratis.",
+  "og_title": "Truth Files – El silencio de Bolonia",
+  "og_description": "La puerta estaba cerrada por dentro. Y aun así, aquí no faltan confesiones. Un caso real, Bolonia 1902.",
+  "search": "Página de presentación del quinto caso de Truth Files, un juego de investigación basado en casos históricos reales. Bolonia, 1902: un barón ha muerto en su piso cerrado con llave. Con una lámpara se explora el patio de noche; después vienen los personajes, los lugares, cómo se juega, una muestra de voz y las preguntas sobre el caso.",
+  "ort": "Bolonia",
+  "scene_label": "En el patio de la Via Galliera",
+  "hero_alt": "Un patio de Bolonia de noche, en 1902. Un guardia con un farol está junto a un pozo, una anciana se sienta ante la portería y hay haces de leña contra la pared.",
+  "based": "Basado en un caso real · Bolonia 1902",
+  "lines": [
+   "Bolonia, septiembre de 1902.",
+   "Bajo los soportales sigue haciendo calor, incluso de noche.",
+   "Durante cinco días nadie llamó a la puerta del segundo piso."
+  ],
+  "big": "Detrás había un barón.",
+  "task": "Ilumina el patio.",
+  "task_touch": "Pasa el dedo por la imagen. Examina el patio.",
+  "task2": "Sigue. Aquí hay algo más.",
+  "clues": [
+   {
+    "t": "La reja",
+    "s": "Para entrar aquí hacía falta una llave. O alguien que abriera."
+   },
+   {
+    "t": "La leña",
+    "s": "Seca, tras seis semanas sin lluvia. El jueves por la mañana tiene que arder."
+   },
+   {
+    "t": "La portería",
+    "s": "Desde aquí se ve a todo el que entra y sale. Solo hay que querer mirar."
+   },
+   {
+    "t": "El farol",
+    "s": "No se busca hasta ahora. El barón volvió a casa el jueves pasado."
+   }
+  ],
+  "verdict_h": "Deja de escuchar. Y mira.",
+  "verdict_q": "Dejo de escucharlo y miro. Los enfermos mienten. Mienten por vergüenza, por amor, por cortesía. Los síntomas no mienten nunca. Y lo más importante, muchas veces, no es el síntoma que está. Es el que falta.",
+  "verdict_who": "Profesor Ercole Valdori, médico y suegro del muerto",
+  "mother_audio": "lp/audio/f5_es_professor.mp3",
+  "accept": "Empezar la investigación",
+  "true_kicker": "Un caso criminal real · Bolonia 1902",
+  "true_h": "Dos copas.<br>Y ningún invitado.",
+  "true_p": "A finales de agosto, el barón Corrado Fantelli vuelve solo a casa, aunque su familia sigue en el mar. Cinco días después, un cerrajero fuerza la puerta. En la mesa hay dos copas y una nota firmada con una B, y el juzgado ya tiene a su culpable. Solo que la puerta estaba cerrada por dentro. Tienes hasta las siete de la mañana del jueves. Entonces la Oficina de Sanidad quemará todo lo que hay en el piso. Detrás de este caso hay un crimen que dividió a toda Italia. Los nombres han cambiado, el fondo es real.",
+  "board_h": "A todos les gusta hablar del barón.<br><em>Fíjate en lo que se callan.</em>",
+  "people": [
+   {
+    "id": "p_professor",
+    "n": "Ercole Valdori",
+    "r": "director de clínica y suegro, 61 años",
+    "b": "Te encarga el caso. Cree en los síntomas y poco en las declaraciones."
+   },
+   {
+    "id": "p_bellei",
+    "n": "Settimio Bellei",
+    "r": "juez de instrucción, 52 años",
+    "b": "Cuatro lápices, una teoría. Y ya está en el expediente."
+   },
+   {
+    "id": "p_argia",
+    "n": "Argia Bonfiglioli",
+    "r": "portera, 70 años",
+    "b": "Oye mal, lo sabe todo y juega sus sueños a la lotería."
+   },
+   {
+    "id": "p_ginevra",
+    "n": "Ginevra Malvolti",
+    "r": "automovilista, 45 años",
+    "b": "El jueves chocó con un caballo delante de la casa. La culpa fue del caballo, dice."
+   },
+   {
+    "id": "p_bruna",
+    "n": "Bruna Tassi",
+    "r": "artesana de muñecas, 50 años",
+    "b": "Su nombre empieza por B. Al juzgado le basta con eso."
+   },
+   {
+    "id": "p_livia",
+    "n": "Livia Fantelli",
+    "r": "viuda del barón, 29 años",
+    "b": "Estaba en el mar con los niños. Llega en el tren de la tarde."
+   }
+  ],
+  "orte_h": "Del patio a los pisos de arriba.",
+  "orte": [
+   {
+    "img": "wohnung",
+    "t": "El piso del barón",
+    "p": "Segundo piso, cerrado por dentro. Aquí todo parece una velada para dos. Demasiado.",
+    "alt": "Un piso elegante hacia 1902, una maleta amarilla con un sombrero en medio del recibidor y una mesa de comedor al fondo"
+   },
+   {
+    "img": "puppenwerkstatt",
+    "t": "El taller de muñecas",
+    "p": "Cabezas en los estantes, ojos en cuencos. El barón venía aquí todos los miércoles a las cuatro.",
+    "alt": "Un taller de muñecas con cabezas de porcelana en los estantes y un banco de trabajo"
+   },
+   {
+    "img": "klinik",
+    "t": "La clínica del profesor",
+    "p": "Catorce camas, un fonógrafo y médicos jóvenes que bajan la voz cuando preguntas.",
+    "alt": "Un largo pasillo de clínica hacia 1902 con un fonógrafo y, a la derecha, una habitación con una cama blanca"
+   }
+  ],
+  "how_h": "Del martes al jueves a las siete de la mañana.",
+  "steps": [
+   {
+    "img": "ev_koffer",
+    "alt": "Una maleta amarilla en el recibidor de un piso",
+    "no": "I",
+    "h": "Reunir indicios",
+    "p": "40 indicios: una maleta, un billete de lotería, un cilindro de cera. En algunos cuenta lo que falta."
+   },
+   {
+    "img": "ev_puppe",
+    "alt": "Una muñeca con vestido azul, sentada bajo un paño en un banco de trabajo",
+    "no": "II",
+    "h": "Interrogar a los sospechosos",
+    "p": "Diez personas, 16 mentiras. Aquí también se miente por amor."
+   },
+   {
+    "img": "zeitung_bologna",
+    "alt": "Un vendedor de periódicos corre bajo los soportales de Bolonia",
+    "no": "III",
+    "h": "Presentar la acusación",
+    "p": "El jueves a las siete llegan los carros. Para entonces tienes que saber a quién crees. Después lees lo que ocurrió de verdad."
+   }
+  ],
+  "voice_h": "Bruna Tassi tiene veintiocho testigos.",
+  "voice_p": "El caso está interpretado con voces de principio a fin, también en español. Así suena cuando le preguntas a la artesana de muñecas dónde estaba el jueves por la noche.",
+  "voice_tag": "Muestra del acto I",
+  "audio": "lp/audio/f5_es_bruna.mp3",
+  "audio_len": "0:07",
+  "file_tab": "Expediente 5",
+  "case_meta": "Bolonia 1902 · de 2 a 3 horas · de 1 a 12 personas · a partir de 16 años",
+  "case_p": "Una puerta cerrada, dos copas y más confesiones de las necesarias. Tienes hasta el jueves a las siete de la mañana.",
+  "play_free": "Jugar gratis el acto I",
+  "case_fine": "El resto cuesta 4,99 €, en un único pago. Sin cuenta, sin publicidad, sin suscripción. Con sonido se disfruta más.",
+  "fakten": [
+   [
+    "Lugar y época",
+    "Bolonia, septiembre de 1902"
+   ],
+   [
+    "Duración",
+    "de 2 a 3 horas, con pausas cuando quieras"
+   ],
+   [
+    "Personas",
+    "en solitario, en pareja o en grupo con 2 a 6 dispositivos"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ],
+   [
+    "Idiomas",
+    "español, inglés, francés, alemán e italiano, con todas las voces"
+   ],
+   [
+    "Dispositivos",
+    "teléfono, tableta, portátil"
+   ]
+  ],
+  "fragen_h": "Preguntas sobre este juego de true crime.",
+  "fragen": [
+   {
+    "q": "¿“El silencio de Bolonia” se basa en un caso real?",
+    "a": "Sí. Se inspira en un caso criminal resuelto, ocurrido en Italia en 1902. Los nombres, los lugares y las tramas secundarias se han cambiado. Cuando presentas la acusación, descubres lo que ocurrió de verdad."
+   },
+   {
+    "q": "¿A partir de qué edad es adecuado?",
+    "a": "A partir de 16 años. Trata de un crimen en el seno de una familia. No se muestra violencia."
+   },
+   {
+    "q": "¿Puedo empezar por este caso?",
+    "a": "Sí. Los casos no dependen unos de otros, puedes empezar por el que quieras. Quien resuelve varios descubre además en el archivo una historia que los une."
+   },
+   {
+    "q": "¿Cuántas personas pueden jugar?",
+    "a": "De una a doce. En solitario diriges tú la investigación; en pareja basta una pantalla para debatir quién miente. En grupo, el expediente se reparte entre 2 y 6 dispositivos, en la misma mesa o cada cual desde su casa por videollamada. El acto I tampoco cuesta nada en grupo; a partir del acto II, una persona tiene que haber desbloqueado el caso.",
+    "link": [
+     "/g/?f=fall5&lang=es",
+     "Crear un grupo para el caso 5"
+    ]
+   },
+   {
+    "q": "¿Cuánto cuesta el juego?",
+    "a": "El acto I es gratis. El resto del caso cuesta 4,99 €, en un único pago. Sin suscripción y sin publicidad."
+   }
+  ]
+ }
+}

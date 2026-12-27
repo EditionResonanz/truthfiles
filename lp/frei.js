@@ -38,8 +38,8 @@
       var fa = els[i].getAttribute('data-fall');
       if (f.indexOf(fa) < 0 || warten.indexOf(fa) >= 0) continue;
       /* Wer einen Fall besitzt, kommt von der Karte direkt ins Spiel statt auf die Vorstellungsseite. */
-      var spiel = {fall1: '/spiel.html', fall2: '/fall2/', fall3: '/fall3/', fall4: '/fall4/'}[fa];
-      if (spiel && els[i].tagName === 'A' && /silberberg|islington|kenwood|montmartre/.test(els[i].getAttribute('href') || '')) els[i].setAttribute('href', spiel + '?lang=' + lang);
+      var spiel = {fall1: '/spiel.html', fall2: '/fall2/', fall3: '/fall3/', fall4: '/fall4/', fall5: '/fall5/'}[fa];
+      if (spiel && els[i].tagName === 'A' && /silberberg|islington|kenwood|montmartre|bolog|bolon/.test(els[i].getAttribute('href') || '')) els[i].setAttribute('href', spiel + '?lang=' + lang);
       els[i].classList.add('frei');
       var o = els[i].querySelectorAll('[data-owned]');
       for (var k = 0; k < o.length; k++) o[k].textContent = o[k].getAttribute('data-owned');
@@ -54,7 +54,7 @@
     if (!f.length) return;
     var z = ''; try { z = localStorage.getItem('tf_zuletzt') || ''; } catch (e) {}
     var w = f.indexOf(z) >= 0 ? z : f.slice().sort()[0];
-    var K = {fall1: 'kaltakte_fall1_v2', fall2: 'truthfiles_fall2_v1', fall3: 'truthfiles_fall3_v1', fall4: 'truthfiles_fall4_v1'}, S = null;
+    var K = {fall1: 'kaltakte_fall1_v2', fall2: 'truthfiles_fall2_v1', fall3: 'truthfiles_fall3_v1', fall4: 'truthfiles_fall4_v1', fall5: 'truthfiles_fall5_v1'}, S = null;
     try { S = JSON.parse(localStorage.getItem(K[w]) || 'null'); } catch (e) {}
     var lief = !!(S && (S.started || S.solved));
     var t = {de: ['Deinen Fall spielen', 'Deinen Fall weiterspielen'], en: ['Play your case', 'Continue your case'], fr: ['Jouer ton affaire', 'Reprendre ton affaire'], it: ["Gioca il tuo caso", "Riprendi il tuo caso"], es: ["Jugar tu caso", "Seguir con tu caso"]}[lang][lief ? 1 : 0];

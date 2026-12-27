@@ -3,7 +3,7 @@
 "de": {
  "slug": "krimispiel-zu-zweit", "fuss": "Krimispiel zu zweit",
  "title": "Krimispiel zu zweit: Löst einen wahren Fall | Truth Files",
- "description": "Krimispiel für zwei im Browser: Ihr verhört Zeugen, prüft Alibis und klagt an. Vier wahre historische Fälle, voll vertont, der erste Akt ist gratis.",
+ "description": "Krimispiel für zwei im Browser: Ihr verhört Zeugen, prüft Alibis und klagt an. Fünf wahre historische Fälle, voll vertont, der erste Akt ist gratis.",
  "h1": "Krimispiel zu zweit",
  "lead": "Zwei Stühle, eine Akte und jemand, der lügt. Truth Files ist ein Krimispiel für Paare und Freunde, das ihr sofort im Browser beginnt. Ein Fall füllt einen Abend, der erste Akt kostet nichts.",
  "btn": "Gratis zu zweit anfangen",
@@ -14,7 +14,7 @@
   {"h": "Zwei Geräte", "p": "Im Gruppenmodus nimmt jeder sein eigenes Handy. Die sechs Rollen des Falls verteilen sich auf euch beide, und jeder hat Akten, die der andere nicht kennt. Weiter kommt ihr nur, wenn ihr euch erzählt, was ihr gefunden habt.", "gut": "Passt auch, wenn ihr an zwei Orten seid und telefoniert."}],
  "abend_h": "So läuft der Abend",
  "abend": [
-  {"h": "Fall aussuchen", "p": "Sachsen 1907, London 1910, Chicago 1924 oder Paris 1919. Es gibt nichts aufzubauen und keine Anleitung zu lesen."},
+  {"h": "Fall aussuchen", "p": "Sachsen 1907, London 1910, Chicago 1924, Paris 1919 oder Bologna 1902. Es gibt nichts aufzubauen und keine Anleitung zu lesen."},
   {"h": "Akt I spielen", "p": "Ihr seht euch am Tatort um und sprecht mit den ersten Zeugen. Jede Figur hat eine Stimme. Bis hierher ist alles gratis."},
   {"h": "Streiten, wer lügt", "p": "In jedem Fall stecken mindestens 15 Lügen. Beweisstücke und Aussagen verknüpft ihr an der Pinnwand. Die Uhr des Falls läuft nur weiter, wenn ihr etwas tut, für Gespräche ist also immer Zeit."},
   {"h": "Anklage erheben", "p": "Am Ende legt ihr euch auf Täter, Motiv und Beweise fest. Danach erfahrt ihr, was damals wirklich geschah."}],
@@ -42,7 +42,7 @@
   {"h": "Two devices", "p": "In group mode you each use your own phone. The six roles of the case are split between you, and each of you holds files the other has never seen. You only get further by telling each other what you found.", "gut": "Also works when you are in two different places and on a call."}],
  "abend_h": "How the evening goes",
  "abend": [
-  {"h": "Pick a case", "p": "Saxony 1907, London 1910, Chicago 1924 or Paris 1919. There is nothing to set up and no rulebook to read."},
+  {"h": "Pick a case", "p": "Saxony 1907, London 1910, Chicago 1924, Paris 1919 or Bologna 1902. There is nothing to set up and no rulebook to read."},
   {"h": "Play Act I", "p": "You look around the scene and talk to the first witnesses. Every character has a voice. Everything up to this point is free."},
   {"h": "Argue about who is lying", "p": "Every case hides at least 15 lies. You connect evidence and statements on the pinboard. The clock in the case only moves when you act, so there is always time to talk."},
   {"h": "Make the charge", "p": "At the end you commit to a culprit, a motive and the evidence. Then you learn what really happened back then."}],
@@ -70,7 +70,7 @@
   {"h": "Deux appareils", "p": "En mode groupe, chacun prend son téléphone. Les six rôles de l’affaire se répartissent entre vous deux, et chacun possède des pièces que l’autre n’a jamais vues. Pour avancer, il faut se raconter ce qu’on a trouvé.", "gut": "Fonctionne aussi à distance, au téléphone ou en visio."}],
  "abend_h": "Comment se passe la soirée",
  "abend": [
-  {"h": "Choisir une affaire", "p": "La Saxe en 1907, Londres en 1910, Chicago en 1924 ou Paris en 1919. Rien à installer sur la table, aucune règle à lire."},
+  {"h": "Choisir une affaire", "p": "La Saxe en 1907, Londres en 1910, Chicago en 1924, Paris en 1919 ou Bologne en 1902. Rien à installer sur la table, aucune règle à lire."},
   {"h": "Jouer l’acte I", "p": "Vous examinez les lieux et vous parlez aux premiers témoins. Chaque personnage a sa voix. Jusqu’ici, tout est gratuit."},
   {"h": "Débattre : qui ment ?", "p": "Chaque affaire cache au moins 15 mensonges. Vous reliez les pièces et les déclarations sur le tableau. L’horloge de l’affaire n’avance que lorsque vous agissez : vous avez toujours le temps de discuter."},
   {"h": "Porter l’accusation", "p": "À la fin, vous désignez un coupable, un mobile et des preuves. Vous apprenez ensuite ce qui s’est vraiment passé à l’époque."}],
@@ -88,7 +88,7 @@
   "slug": "gioco-investigativo-in-due",
   "fuss": "Gioco investigativo in due",
   "title": "Gioco investigativo in due: risolvete un caso vero",
-  "description": "Gioco investigativo per due, nel browser: interrogate i testimoni, verificate gli alibi, accusate. Quattro veri casi storici, tutti recitati, primo atto gratis.",
+  "description": "Gioco investigativo per due, nel browser: interrogate i testimoni, verificate gli alibi, accusate. Cinque veri casi storici, tutti recitati, primo atto gratis.",
   "h1": "Gioco investi­gativo in due",
   "lead": "Due sedie, un fascicolo e qualcuno che mente. Truth Files è un gioco investigativo per coppie e amici che comincia subito, nel browser. Un caso riempie una serata, il primo atto non costa nulla.",
   "btn": "Cominciate gratis in due",
@@ -96,7 +96,7 @@
   "wege_h": "Due modi di indagare insieme",
   "wege": [{"h": "Un solo schermo", "p": "Siete fianco a fianco davanti al computer o al tablet. Uno conduce il colloquio con i testimoni, l’altro fa attenzione alle contraddizioni. Che cosa chiedere, quale prova mettere sul tavolo e di chi non fidarvi lo decidete insieme.", "gut": "Ideale se vi piace la calma e state insieme sul divano."}, {"h": "Due dispositivi", "p": "Nella modalità di gruppo ognuno usa il proprio cellulare. I sei ruoli del caso si dividono fra voi due, e ognuno ha documenti che l’altro non conosce. Andate avanti solo se vi raccontate che cosa avete trovato.", "gut": "Ideale anche se siete in due posti diversi e vi telefonate."}],
   "abend_h": "Come si svolge la serata",
-  "abend": [{"h": "Scegliete il caso", "p": "Sassonia 1907, Londra 1910, Chicago 1924 o Parigi 1919. Non c’è niente da preparare e nessun regolamento da leggere."}, {"h": "Giocate l’atto I", "p": "Esplorate la scena del delitto e parlate con i primi testimoni. Ogni personaggio ha una voce. Fin qui è tutto gratis."}, {"h": "Discutete su chi mente", "p": "In ogni caso si nascondono almeno 15 bugie. Prove e deposizioni le collegate sulla bacheca. L’orologio del caso va avanti solo quando fate qualcosa, quindi il tempo per parlarne c’è sempre."}, {"h": "Formulate l’accusa", "p": "Alla fine vi impegnate su colpevole, movente e prove. Poi scoprite che cosa accadde davvero."}],
+  "abend": [{"h": "Scegliete il caso", "p": "Sassonia 1907, Londra 1910, Chicago 1924, Parigi 1919 o Bologna 1902. Non c’è niente da preparare e nessun regolamento da leggere."}, {"h": "Giocate l’atto I", "p": "Esplorate la scena del delitto e parlate con i primi testimoni. Ogni personaggio ha una voce. Fin qui è tutto gratis."}, {"h": "Discutete su chi mente", "p": "In ogni caso si nascondono almeno 15 bugie. Prove e deposizioni le collegate sulla bacheca. L’orologio del caso va avanti solo quando fate qualcosa, quindi il tempo per parlarne c’è sempre."}, {"h": "Formulate l’accusa", "p": "Alla fine vi impegnate su colpevole, movente e prove. Poi scoprite che cosa accadde davvero."}],
   "fakten_h": "L’essenziale per due",
   "fakten": [["Durata", "da 1,5 a 3 ore per caso, pausa quando volete"], ["Prezzo", "atto I gratis, poi un unico pagamento di 2,99 € per il caso 1 o di 4,99 € per ogni altro caso, i casi 1–3 insieme 9,99 €"], ["Dispositivi", "cellulare, tablet o computer, un acquisto basta per tutti e due"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo"], ["Registrazione", "nessuna, e nemmeno pubblicità o abbonamenti"]],
   "faq_h": "Domande sul gioco in due",
@@ -107,7 +107,7 @@
  "slug": "juego-de-detectives-para-dos",
  "fuss": "Juego de detectives para dos",
  "title": "Juego de detectives para dos: un caso real | Truth Files",
- "description": "Juego de detectives en pareja, en el navegador: interrogar a testigos, comprobar coartadas y acusar. Cuatro casos históricos reales con voces, acto I gratis.",
+ "description": "Juego de detectives en pareja, en el navegador: interrogar a testigos, comprobar coartadas y acusar. Cinco casos históricos reales con voces, acto I gratis.",
  "h1": "Juego de detectives para dos",
  "lead": "Dos sillas, un expediente y alguien que miente. Truth Files es un juego de detectives para parejas y amigos que empieza al momento en el navegador. Un caso llena una velada y el primer acto no cuesta nada.",
  "btn": "Empezar gratis en pareja",
@@ -144,7 +144,7 @@
  "abend": [
   {
    "h": "Elegir un caso",
-   "p": "Sajonia, 1907; Londres, 1910; Chicago, 1924, o París, 1919. No hay nada que montar ni instrucciones que leer."
+   "p": "Sajonia, 1907; Londres, 1910; Chicago, 1924; París, 1919, o Bolonia, 1902. No hay nada que montar ni instrucciones que leer."
   },
   {
    "h": "Jugar el acto I",

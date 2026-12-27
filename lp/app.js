@@ -14,6 +14,7 @@ const F = [
   {f: 'fall2', k: 'truthfiles_fall2_v1', t: d.f2, u: '/fall2/?lang=' + lang},
   {f: 'fall3', k: 'truthfiles_fall3_v1', t: d.f3, u: '/fall3/?lang=' + lang},
   {f: 'fall4', k: 'truthfiles_fall4_v1', t: d.f4, u: '/fall4/?lang=' + lang},
+  {f: 'fall5', k: 'truthfiles_fall5_v1', t: d.f5, u: '/fall5/?lang=' + lang},
 ];
 // Zuletzt geöffnete Akte zuerst, sonst die erste noch offene.
 let da = [], zuletzt = '', weg = {};
@@ -49,10 +50,11 @@ function heimat(){
   if (/^Europe\/(London|Dublin|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz) || /^(Australia\/|Pacific\/Auckland)/.test(tz)) return ['fall2', 'GB'];
   if (/^(America\/|US\/|Canada\/|Pacific\/Honolulu)/.test(tz)) return ['fall3', 'US'];
   if (/^Europe\/(Paris|Brussels|Luxembourg|Monaco)$/.test(tz)) return ['fall4', 'FR'];
+  if (/^Europe\/(Rome|San_Marino|Vatican)$/.test(tz)) return ['fall5', 'IT'];   // Italien → Bologna (Fall 5)
   const ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
   for (const x of ls){ const r = (String(x).split('-')[1] || '').toUpperCase();
-    if (/^(DE|AT|CH|LI)$/.test(r)) return ['fall1', 'DACH']; if (/^(GB|IE|AU|NZ)$/.test(r)) return ['fall2', 'GB']; if (/^(US|CA)$/.test(r)) return ['fall3', 'US']; if (/^(FR|BE|LU|MC)$/.test(r)) return ['fall4', 'FR']; }
-  return [lang === 'en' ? 'fall2' : lang === 'fr' ? 'fall4' : 'fall1', 'Sprache ' + lang];
+    if (/^(DE|AT|CH|LI)$/.test(r)) return ['fall1', 'DACH']; if (/^(GB|IE|AU|NZ)$/.test(r)) return ['fall2', 'GB']; if (/^(US|CA)$/.test(r)) return ['fall3', 'US']; if (/^(FR|BE|LU|MC)$/.test(r)) return ['fall4', 'FR']; if (/^(IT|SM|VA)$/.test(r)) return ['fall5', 'IT']; }
+  return [lang === 'en' ? 'fall2' : lang === 'fr' ? 'fall4' : lang === 'it' ? 'fall5' : 'fall1', 'Sprache ' + lang];
 }
 const zaehl = (a, n) => { try { if (window._paq) window._paq.push(['trackEvent', 'App-Eingang', a, n]); } catch (e) {} };
 const liste = document.getElementById('akliste'), wahl = document.getElementById('akten');

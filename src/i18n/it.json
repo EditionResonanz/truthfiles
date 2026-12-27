@@ -349,7 +349,7 @@
       "h": "Il riscatto di Kenwood",
       "ort": "Chicago · 1924",
       "p": "Un quattordicenne scompare sulla via di casa. Poi arriva una richiesta di riscatto, e ogni ora conta."
-    }, {"h": "Le scomparse di Montmartre", "ort": "Parigi · 1919", "p": "Una donna parte per la campagna con il fidanzato. Diciannove mesi dopo, di lei resta solo una cartolina. Sua sorella non ne crede una parola."}
+    }, {"h": "Le scomparse di Montmartre", "ort": "Parigi · 1919", "p": "Una donna parte per la campagna con il fidanzato. Diciannove mesi dopo, di lei resta solo una cartolina. Sua sorella non ne crede una parola."}, {"h": "Il silenzio di Bologna", "ort": "Bologna · 1902", "p": "Un uomo parte, ma la sua valigia resta a casa. Suo cognato non indica nessun colpevole. Dice solo di chi non vuole parlare."}
   ],
   "buy_tag": "Atto I gratis",
   "buy_line": "Caso completo da sbloccare",
@@ -357,7 +357,7 @@
   "prices_note": "L’atto I di ogni caso è gratis. Il resto del caso 1 si sblocca per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Un unico pagamento, nessun abbonamento.",
   "more_kicker": "Altri fascicoli",
   "f2_h": "La cantante di Islington",
-  "f3_h": "Il riscatto di Kenwood", "f4_h": "Le scomparse di Montmartre",
+  "f3_h": "Il riscatto di Kenwood", "f4_h": "Le scomparse di Montmartre", "f5_h": "Il silenzio di Bologna",
   "buy_btn": "Sblocca il caso completo",
   "akten_h": "Un altro fascicolo",
   "akten_p": "Anche qui il primo atto è gratis. Lo sposo di Silberberg lo ritrovi più tardi in archivio.",
