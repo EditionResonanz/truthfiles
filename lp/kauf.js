@@ -321,15 +321,19 @@ function offenSetzen(o){
   try { if (o.length) localStorage.setItem('tf_kauf_offen', JSON.stringify(o)); else localStorage.removeItem('tf_kauf_offen'); const z = JSON.parse(localStorage.getItem('tf_kauf_offen') || '[]'); return o.every(x => z.some(y => y.id === x.id)); } catch (e) { return false; }
 }
 // Klärfall: bezahlt, aber die Kasse konnte keinen Fall zuordnen. Bleibt im Gerät, bis die Kasse den Kauf bestätigt.
-function klaerung(){
-  let k = ''; try { k = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (e) {}
-  if (!k) return klaerMem;
-  try { const j = JSON.parse(k); if (j && j.id) return j; } catch (e) {}
-  return /^cs_/.test(k) ? {id: k} : klaerMem;
+// Prüfung 27.12. (H6): eine Liste je Bestellnummer (ältere Geräte haben einen einzelnen Eintrag, der wird übernommen).
+function klaerListe(){
+  let k = ''; try { k = localStorage.getItem('tf_kauf_klaerung') || ''; } catch (e) { return klaerMem.slice(); }
+  if (!k) return klaerMem.slice();
+  try { const j = JSON.parse(k); if (Array.isArray(j)) return j.filter(x => x && x.id); if (j && j.id) return [j]; } catch (e) {}
+  return /^cs_/.test(k) ? [{id: k}] : klaerMem.slice();
 }
-let klaerMem = null;
+function klaerung(){ const l = klaerListe(); return l.length ? l[l.length - 1] : null; }   // die jüngste wird angezeigt
+let klaerMem = [];
 const klaerText = k => T[sprache()][k.teil ? 'klaerS' : 'klaer'].replace('{id}', k.id || '');
-function klaerSetzen(x){ klaerMem = x; try { if (x) localStorage.setItem('tf_kauf_klaerung', JSON.stringify(x)); else localStorage.removeItem('tf_kauf_klaerung'); } catch (e) {} }
+function klaerSchreiben(l){ klaerMem = l.slice(-5); try { if (klaerMem.length) localStorage.setItem('tf_kauf_klaerung', JSON.stringify(klaerMem)); else localStorage.removeItem('tf_kauf_klaerung'); } catch (e) {} }
+function klaerSetzen(x){ klaerSchreiben(klaerListe().filter(y => y.id !== x.id).concat([x])); }
+function klaerWeg(id){ const l = klaerListe(); if (l.some(y => y.id === id)) klaerSchreiben(l.filter(y => y.id !== id)); }
 // → 'ok' | 'netz' (später erneut) | 'wartet' (noch nicht bezahlt) | 'klaerung' | 'nein'
 // belege: in diesem Fenster bestätigte Bestellnummern (für den Weg in den Fall, wenn das Gerät nicht speichern kann).
 let belege = [];
@@ -343,10 +347,10 @@ async function sitzungPruefen(id){
     paketMerken(d.paket); if (d.geschenk){ bezahltG = d.geschenk; gutscheinMerken(d.geschenk); }
     bezahlt = [...new Set(bezahlt.concat(fa))]; bezahltS = [...new Set(bezahltS.concat(st))]; if (!belege.includes(id)) belege.push(id); belegFuer[id] = fa.concat(st);
     merken(fa, d.gutschriften, 'web', st);
-    const k = klaerung();
+    const k = klaerListe().find(y => y.id === id);
     // H02: Fall bezahlt und offen, die Live-Stimme aus derselben Zahlung wird noch geklärt. Das bleibt gemerkt (H09, 23.12.), bis die Kasse es auflöst.
-    if (d.klaerung){ if (!(k && k.id === id && k.teil)) hinweis(T[sprache()].klaerS.replace('{id}', id), 20000); if (!k || k.id === id) klaerSetzen({id, t: Date.now(), teil: 1, f: [], s: fa.length ? fa : st}); }
-    else if (k && k.id === id) klaerSetzen(null);
+    if (d.klaerung){ if (!(k && k.teil)) hinweis(T[sprache()].klaerS.replace('{id}', id), 20000); klaerSetzen({id, t: (k && k.t) || Date.now(), teil: 1, f: [], s: fa.length ? fa : st}); }
+    else klaerWeg(id);
     // Liegt die Freischaltung nicht sicher im Gerät, bleibt der Beleg erhalten: Der nächste Seitenaufruf holt sie damit erneut.
     const z = lesen();
     // spaeter: Die Zahlung ist bestätigt, die Kasse konnte sie aber noch nicht speichern. Der Beleg bleibt und wird beim nächsten Aufruf erneut gezeigt.
@@ -358,7 +362,7 @@ async function sitzungPruefen(id){
   if (r.status === 402) return 'wartet';
   // Nur eindeutige Endzustände beenden den Vorgang: ungültig (400), unbekannt (404), abgelaufen oder erstattet (410).
   // Alles andere (408, 429, 5xx, Unerwartetes) ist vorübergehend: Der Beleg bleibt und wird später erneut geprüft (H09).
-  if (r.status === 400 || r.status === 404 || r.status === 410){ offenSetzen(ohne()); return 'nein'; }
+  if (r.status === 400 || r.status === 404 || r.status === 410){ offenSetzen(ohne()); klaerWeg(id); return 'nein'; }
   return 'netz';
 }
 let laeuft = null;
@@ -564,18 +568,26 @@ async function geraetPruefen(sofort){
   try {
     const r = await mitFrist(KASSE + '/geraet?spieler=' + spieler(), {}, 15000), d = await r.json();
     if (!r.ok || !d || typeof d !== 'object') return;   // H03: Störung der Kasse ist keine Antwort; später erneut fragen
-    try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {}
     const s = lesen();   // H03: frisch lesen, ein Kauf während der Anfrage darf nicht überschrieben werden
+    // Prüfung 27.12. (H2): Gerät freigegeben UND ein Kauf erstattet können in derselben Antwort stehen. Beides gilt.
+    let wegF = [], wegS = [];
     if (d.gesperrt){ const nur = Array.isArray(d.faelle) ? d.faelle : null, nurS = Array.isArray(d.stimme) ? d.stimme : null;
-      s.web = nur ? s.web.filter(f => !nur.includes(f)) : []; s.sw = nurS ? s.sw.filter(f => !nurS.includes(f)) : nur ? s.sw : [];
-      schreiben(vereint(s)); passWeg(); hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} }); }
+      wegF = nur ? s.web.filter(f => nur.includes(f)) : s.web.slice(); wegS = nurS ? s.sw.filter(f => nurS.includes(f)) : nur ? [] : s.sw.slice(); }
     // Erstattet (Kasse 19e meldet weg:{faelle, stimme}): nur die Quelle Website fällt weg, ein Play-Kauf desselben Falls gilt weiter (H03).
-    else if (d.weg && (Array.isArray(d.weg.faelle) || Array.isArray(d.weg.stimme))){
+    if (d.weg && (Array.isArray(d.weg.faelle) || Array.isArray(d.weg.stimme))){
       const wf = Array.isArray(d.weg.faelle) ? d.weg.faelle : [], ws = Array.isArray(d.weg.stimme) ? d.weg.stimme : [];
-      if (s.web.some(f => wf.includes(f)) || s.sw.some(f => ws.includes(f))){
-        s.web = s.web.filter(f => !wf.includes(f)); s.sw = s.sw.filter(f => !ws.includes(f)); schreiben(vereint(s)); passWeg(); hoerer.forEach(fn => { try { fn([]); } catch (e) {} });
-      }
+      wegF = [...new Set(wegF.concat(s.web.filter(f => wf.includes(f))))]; wegS = [...new Set(wegS.concat(s.sw.filter(f => ws.includes(f))))];
     }
+    if (wegF.length || wegS.length){
+      s.web = s.web.filter(f => !wegF.includes(f)); s.sw = s.sw.filter(f => !wegS.includes(f)); vereint(s);
+      // H3: auch was diese Sitzung nur im Arbeitsspeicher hält, sofern keine andere Quelle den Fall deckt
+      wegF.forEach(f => { if (!s.faelle.includes(f)) fluechtig.delete(f); }); wegS.forEach(f => { if (!s.stimme.includes(f)) fluechtigS.delete(f); });
+      let gut = schreiben(s); if (gut){ const z = lesen(); gut = !wegF.some(f => z.web.includes(f)) && !wegS.some(f => z.sw.includes(f)); }
+      passWeg(); if (d.gesperrt) hinweis(T[sprache()].gesperrt, 12000); hoerer.forEach(fn => { try { fn([]); } catch (e) {} });
+      if (ladeL('tf_paket', null)) paketFrei().catch(() => {});   // ein erstattetes Paket zeigt sonst weiter „Noch n frei“
+      if (!gut) return;   // H3: nicht sicher gespeichert, also beim nächsten Start erneut fragen statt 20 Stunden zu warten
+    }
+    try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {}
   } catch (e) {}
 }
 // Freischaltcode (z. B. für die Prüfung durch Google Play): die Kasse prüft ihn, hier steht keiner.
@@ -748,7 +760,8 @@ async function schranke(o){
   // Ebenso, wenn das Fenster nach dem Bezahlen geschlossen wurde: erst nachsehen, dann erst Kaufknöpfe zeigen.
   if (wahlFehlt()){ await nachsehen(true); if (satt()) return frei(); }
   // Ein offener Klärfall wird bei jedem Öffnen erneut bei der Kasse angefragt: Ist er dort gelöst, schaltet er hier frei.
-  let kl = klaerung(); if (kl && kl.id){ await sitzungPruefen(kl.id); kl = klaerung(); if (satt()) return frei(); }
+  if (klaerListe().length){ for (const x of klaerListe()) await sitzungPruefen(x.id); if (satt()) return frei(); }
+  let kl = klaerung();
   const imApp = !!(await play());
   const playWeg = STORE && !imApp;   // Store-App, aber Google Play antwortet nicht: nie die Browser-Kasse zeigen
   const pr = (imApp && await playPreise()) || {};

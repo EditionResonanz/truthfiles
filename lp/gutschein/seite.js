@@ -8,38 +8,38 @@ const GESCHENKSEITE = { de: '/de/krimi-geschenk/', en: '/en/gifts-for-true-crime
 const T = {
 de: { titel: 'Gutschein gestalten', sprache: 'Sprache', h1: 'Mach ein Geschenk daraus', mit: 'Dein Code {code} steht schon drauf. Such dir eine Vorlage aus, schreib einen Namen dazu und druck den Gutschein aus.', ohne: 'Such dir eine Vorlage aus und schreib einen Namen dazu. Ohne Code entsteht ein Muster zum Ausprobieren.', kauf: 'Gutschein kaufen',
   vorlage: 'Vorlage', vz: 'Extrablatt', vn: 'Gemälde', vt: 'Telegramm', vu: 'Ernennung', motiv: 'Bild', mm: ['London', 'Bahnhof', 'Altstadt', 'Chicago'],
-  name: 'Für wen?', von: 'Von wem?', anlass: 'Anlass', selbst: 'Eigener Anlass …', eigen: 'Dein Anlass', text: 'Gruß', zurueck: 'Vorschlag wieder einsetzen', datum: 'Datum', code: 'Code', codeh: 'Er steht in deiner Kaufbestätigung und beginnt mit TF.', codeok: 'Der Code ist vollständig.', codenein: 'Der Code ist noch nicht vollständig oder enthält einen Tippfehler. 0, O, 1, I und L kommen nie vor.',
+  name: 'Für wen?', von: 'Von wem?', anlass: 'Anlass', selbst: 'Eigener Anlass …', eigen: 'Dein Anlass', text: 'Gruß', zurueck: 'Vorschlag wieder einsetzen', datum: 'Datum', code: 'Code', codeh: 'Er steht in deiner Kaufbestätigung und beginnt mit TF.', codeok: 'Der Code ist vollständig.', codeweg: 'Diesen Code kennen wir nicht. Bitte prüf ihn in deiner Kaufbestätigung.', codenein: 'Der Code ist noch nicht vollständig oder enthält einen Tippfehler. 0, O, 1, I und L kommen nie vor.',
   format: 'Was möchtest du drucken?', blatt: 'Ein Blatt', blatt2: 'Zum Einrahmen, Aufrollen oder für den Umschlag', karte: 'Eine Klappkarte', karte2: 'Einseitig drucken, zweimal falten, fertig',
   f1: 'Klapp die obere Hälfte nach hinten.', f2: 'Klapp die linke Hälfte nach hinten.', f3: 'Fertig ist die Karte. Der Code steht innen.', papier: 'Papier', aussen: 'Außen', innen: 'Innen', ganz: 'So kommt er aus dem Drucker',
-  drucken: 'Drucken', muster: 'Muster drucken', pdf: 'PDF', bild: 'Bild teilen', bildw: 'Bild', tipp: 'Am schönsten wird es auf festem Papier und mit der Druckereinstellung „100 %“ oder „Tatsächliche Größe“. Kein Drucker da? Speichere das PDF und lass es im Copyshop ausdrucken, oder verschick das Bild.', privat: 'Namen und Gruß bleiben auf deinem Gerät. Es wird nichts verschickt und nichts gespeichert außer deinem Entwurf in diesem Browser.',
+  drucken: 'Drucken', muster: 'Muster drucken', pdf: 'PDF', bild: 'Bild teilen', bildw: 'Bild', tipp: 'Am schönsten wird es auf festem Papier und mit der Druckereinstellung „100 %“ oder „Tatsächliche Größe“. Kein Drucker da? Speichere das PDF und lass es im Copyshop ausdrucken, oder verschick das Bild.', privat: 'Namen und Gruß bleiben auf deinem Gerät. Nur der Code geht zur Prüfung an unsere Kasse. Gespeichert wird allein dein Entwurf in diesem Browser.',
   warte: 'Einen Moment, der Gutschein wird fertig gemacht.', fehl: 'Das hat nicht geklappt. Versuch es bitte noch einmal oder öffne die Seite in Chrome oder Safari.', druckhilfe: 'Öffnet sich kein Druckfenster? Dann speichere das PDF und druck es von dort.', imp: 'Impressum', dat: 'Datenschutz', schau: 'Vorschau', datei: 'Gutschein' },
 en: { titel: 'Design your voucher', sprache: 'Language', h1: 'Turn it into a present', mit: 'Your code {code} is already on it. Pick a design, add a name and print the voucher.', ohne: 'Pick a design and add a name. Without a code you get a sample to play with.', kauf: 'Buy a voucher',
   vorlage: 'Design', vz: 'Newspaper', vn: 'Painting', vt: 'Telegram', vu: 'Appointment', motiv: 'Picture', mm: ['London', 'Station', 'Old town', 'Chicago'],
-  name: 'Who is it for?', von: 'Who is it from?', anlass: 'Occasion', selbst: 'Your own occasion …', eigen: 'Your occasion', text: 'Message', zurueck: 'Bring back the suggestion', datum: 'Date', code: 'Code', codeh: 'You’ll find it in your purchase confirmation. It starts with TF.', codeok: 'The code is complete.', codenein: 'The code is incomplete or contains a typo. It never uses 0, O, 1, I or L.',
+  name: 'Who is it for?', von: 'Who is it from?', anlass: 'Occasion', selbst: 'Your own occasion …', eigen: 'Your occasion', text: 'Message', zurueck: 'Bring back the suggestion', datum: 'Date', code: 'Code', codeh: 'You’ll find it in your purchase confirmation. It starts with TF.', codeok: 'The code is complete.', codeweg: 'We don’t recognise this code. Please check it against your purchase confirmation.', codenein: 'The code is incomplete or contains a typo. It never uses 0, O, 1, I or L.',
   format: 'What would you like to print?', blatt: 'A single sheet', blatt2: 'To frame, roll up or slip into an envelope', karte: 'A folded card', karte2: 'Print one side, fold twice, done',
   f1: 'Fold the top half back.', f2: 'Fold the left half back.', f3: 'That’s your card. The code is inside.', papier: 'Paper', aussen: 'Outside', innen: 'Inside', ganz: 'This is how it will print',
-  drucken: 'Print', muster: 'Print sample', pdf: 'PDF', bild: 'Share image', bildw: 'Image', tipp: 'It looks best on heavy paper, printed at “100%” or “Actual size”. No printer? Save the PDF and take it to a copy shop, or send the image.', privat: 'Names and message stay on your device. Nothing is sent, and nothing is stored except your draft in this browser.',
+  drucken: 'Print', muster: 'Print sample', pdf: 'PDF', bild: 'Share image', bildw: 'Image', tipp: 'It looks best on heavy paper, printed at “100%” or “Actual size”. No printer? Save the PDF and take it to a copy shop, or send the image.', privat: 'Names and message stay on your device. Only the code goes to our checkout to be checked. The only thing stored is your draft in this browser.',
   warte: 'One moment, your voucher is being prepared.', fehl: 'That didn’t work. Please try again, or open this page in Chrome or Safari.', druckhilfe: 'No print window? Save the PDF and print it from there.', imp: 'Legal notice', dat: 'Privacy', schau: 'Preview', datei: 'Gift-voucher' },
 fr: { titel: 'Créer le bon cadeau', sprache: 'Langue', h1: 'Faites-en un vrai cadeau', mit: 'Votre code {code} y figure déjà. Choisissez un modèle, ajoutez un prénom et imprimez le bon cadeau.', ohne: 'Choisissez un modèle et ajoutez un prénom. Sans code, vous obtenez un spécimen pour essayer.', kauf: 'Acheter un bon cadeau',
   vorlage: 'Modèle', vz: 'Journal', vn: 'Tableau', vt: 'Télégramme', vu: 'Nomination', motiv: 'Image', mm: ['Londres', 'Gare', 'Vieille ville', 'Chicago'],
-  name: 'Pour qui ?', von: 'De la part de qui ?', anlass: 'Occasion', selbst: 'Autre occasion…', eigen: 'Votre occasion', text: 'Message', zurueck: 'Remettre la suggestion', datum: 'Date', code: 'Code', codeh: 'Il figure dans votre confirmation d’achat et commence par TF.', codeok: 'Le code est complet.', codenein: 'Le code est incomplet ou contient une faute de frappe. Il n’utilise jamais 0, O, 1, I ni L.',
+  name: 'Pour qui ?', von: 'De la part de qui ?', anlass: 'Occasion', selbst: 'Autre occasion…', eigen: 'Votre occasion', text: 'Message', zurueck: 'Remettre la suggestion', datum: 'Date', code: 'Code', codeh: 'Il figure dans votre confirmation d’achat et commence par TF.', codeok: 'Le code est complet.', codeweg: 'Nous ne reconnaissons pas ce code. Vérifiez-le dans votre confirmation d’achat.', codenein: 'Le code est incomplet ou contient une faute de frappe. Il n’utilise jamais 0, O, 1, I ni L.',
   format: 'Que voulez-vous imprimer ?', blatt: 'Une feuille', blatt2: 'À encadrer, à rouler ou à glisser dans une enveloppe', karte: 'Une carte pliée', karte2: 'Imprimez un seul côté, pliez deux fois, c’est prêt',
   f1: 'Rabattez la moitié du haut vers l’arrière.', f2: 'Rabattez la moitié gauche vers l’arrière.', f3: 'La carte est prête. Le code est à l’intérieur.', papier: 'Papier', aussen: 'Extérieur', innen: 'Intérieur', ganz: 'Voici ce qui sera imprimé',
-  drucken: 'Imprimer', muster: 'Imprimer le spécimen', pdf: 'PDF', bild: 'Partager l’image', bildw: 'Image', tipp: 'Le plus beau résultat : un papier épais et l’impression à « 100 % » ou « Taille réelle ». Pas d’imprimante ? Enregistrez le PDF et faites-le imprimer en boutique, ou envoyez l’image.', privat: 'Les noms et le message restent sur votre appareil. Rien n’est envoyé, et seul votre brouillon est conservé dans ce navigateur.',
+  drucken: 'Imprimer', muster: 'Imprimer le spécimen', pdf: 'PDF', bild: 'Partager l’image', bildw: 'Image', tipp: 'Le plus beau résultat : un papier épais et l’impression à « 100 % » ou « Taille réelle ». Pas d’imprimante ? Enregistrez le PDF et faites-le imprimer en boutique, ou envoyez l’image.', privat: 'Les noms et le message restent sur votre appareil. Seul le code est envoyé à notre caisse pour vérification, et seul votre brouillon est conservé dans ce navigateur.',
   warte: 'Un instant, le bon cadeau se prépare.', fehl: 'Cela n’a pas fonctionné. Réessayez ou ouvrez cette page dans Chrome ou Safari.', druckhilfe: 'Pas de fenêtre d’impression ? Enregistrez le PDF et imprimez-le.', imp: 'Mentions légales', dat: 'Confidentialité', schau: 'Aperçu', datei: 'Bon-cadeau' },
 it: { titel: 'Crea il buono regalo', sprache: 'Lingua', h1: 'Trasformalo in un regalo', mit: 'Il tuo codice {code} è già sul buono. Scegli un modello, aggiungi un nome e stampalo.', ohne: 'Scegli un modello e aggiungi un nome. Senza codice ottieni un esempio per provare.', kauf: 'Acquista un buono',
   vorlage: 'Modello', vz: 'Giornale', vn: 'Dipinto', vt: 'Telegramma', vu: 'Nomina', motiv: 'Immagine', mm: ['Londra', 'Stazione', 'Centro storico', 'Chicago'],
-  name: 'Per chi è?', von: 'Da parte di chi?', anlass: 'Occasione', selbst: 'Un’altra occasione…', eigen: 'La tua occasione', text: 'Dedica', zurueck: 'Ripristina il suggerimento', datum: 'Data', code: 'Codice', codeh: 'Lo trovi nella conferma d’acquisto e comincia con TF.', codeok: 'Il codice è completo.', codenein: 'Il codice è incompleto o contiene un errore. Non usa mai 0, O, 1, I e L.',
+  name: 'Per chi è?', von: 'Da parte di chi?', anlass: 'Occasione', selbst: 'Un’altra occasione…', eigen: 'La tua occasione', text: 'Dedica', zurueck: 'Ripristina il suggerimento', datum: 'Data', code: 'Codice', codeh: 'Lo trovi nella conferma d’acquisto e comincia con TF.', codeok: 'Il codice è completo.', codeweg: 'Non riconosciamo questo codice. Controllalo nella conferma d’acquisto.', codenein: 'Il codice è incompleto o contiene un errore. Non usa mai 0, O, 1, I e L.',
   format: 'Che cosa vuoi stampare?', blatt: 'Un foglio', blatt2: 'Da incorniciare, arrotolare o mettere in una busta', karte: 'Un biglietto pieghevole', karte2: 'Stampa un solo lato, piega due volte, fatto',
   f1: 'Piega all’indietro la metà superiore.', f2: 'Piega all’indietro la metà sinistra.', f3: 'Il biglietto è pronto. Il codice è all’interno.', papier: 'Carta', aussen: 'Esterno', innen: 'Interno', ganz: 'Ecco come uscirà dalla stampante',
-  drucken: 'Stampa', muster: 'Stampa l’esempio', pdf: 'PDF', bild: 'Condividi immagine', bildw: 'Immagine', tipp: 'Il risultato migliore si ottiene su carta spessa, stampando al “100%” o in “Dimensioni reali”. Niente stampante? Salva il PDF e portalo in copisteria, oppure invia l’immagine.', privat: 'Nomi e dedica restano sul tuo dispositivo. Non viene inviato nulla; in questo browser resta salvata solo la tua bozza.',
+  drucken: 'Stampa', muster: 'Stampa l’esempio', pdf: 'PDF', bild: 'Condividi immagine', bildw: 'Immagine', tipp: 'Il risultato migliore si ottiene su carta spessa, stampando al “100%” o in “Dimensioni reali”. Niente stampante? Salva il PDF e portalo in copisteria, oppure invia l’immagine.', privat: 'Nomi e dedica restano sul tuo dispositivo. Solo il codice va alla nostra cassa per la verifica; in questo browser resta salvata solo la tua bozza.',
   warte: 'Un momento, il buono è in preparazione.', fehl: 'Non ha funzionato. Riprova o apri questa pagina in Chrome o Safari.', druckhilfe: 'Non si apre la finestra di stampa? Salva il PDF e stampalo da lì.', imp: 'Note legali', dat: 'Privacy', schau: 'Anteprima', datei: 'Buono-regalo' },
 es: { titel: 'Diseña el vale regalo', sprache: 'Idioma', h1: 'Conviértelo en un regalo', mit: 'Tu código {code} ya está puesto. Elige un diseño, añade un nombre e imprime el vale.', ohne: 'Elige un diseño y añade un nombre. Sin código obtienes una muestra para probar.', kauf: 'Comprar un vale',
   vorlage: 'Diseño', vz: 'Periódico', vn: 'Cuadro', vt: 'Telegrama', vu: 'Nombramiento', motiv: 'Imagen', mm: ['Londres', 'Estación', 'Casco antiguo', 'Chicago'],
-  name: '¿Para quién es?', von: '¿De parte de quién?', anlass: 'Ocasión', selbst: 'Otra ocasión…', eigen: 'Tu ocasión', text: 'Mensaje', zurueck: 'Recuperar la sugerencia', datum: 'Fecha', code: 'Código', codeh: 'Está en tu confirmación de compra y empieza por TF.', codeok: 'El código está completo.', codenein: 'El código está incompleto o tiene un error. Nunca contiene 0, O, 1, I ni L.',
+  name: '¿Para quién es?', von: '¿De parte de quién?', anlass: 'Ocasión', selbst: 'Otra ocasión…', eigen: 'Tu ocasión', text: 'Mensaje', zurueck: 'Recuperar la sugerencia', datum: 'Fecha', code: 'Código', codeh: 'Está en tu confirmación de compra y empieza por TF.', codeok: 'El código está completo.', codeweg: 'No reconocemos este código. Compruébalo en tu confirmación de compra.', codenein: 'El código está incompleto o tiene un error. Nunca contiene 0, O, 1, I ni L.',
   format: '¿Qué quieres imprimir?', blatt: 'Una hoja', blatt2: 'Para enmarcar, enrollar o meter en un sobre', karte: 'Una tarjeta plegada', karte2: 'Imprime una cara, dobla dos veces y listo',
   f1: 'Dobla hacia atrás la mitad superior.', f2: 'Dobla hacia atrás la mitad izquierda.', f3: 'La tarjeta está lista. El código va dentro.', papier: 'Papel', aussen: 'Exterior', innen: 'Interior', ganz: 'Así saldrá de la impresora',
-  drucken: 'Imprimir', muster: 'Imprimir muestra', pdf: 'PDF', bild: 'Compartir imagen', bildw: 'Imagen', tipp: 'Queda mejor en papel grueso, impreso al «100 %» o en «Tamaño real». ¿Sin impresora? Guarda el PDF y llévalo a una copistería, o envía la imagen.', privat: 'Los nombres y el mensaje se quedan en tu dispositivo. No se envía nada y solo se guarda tu borrador en este navegador.',
+  drucken: 'Imprimir', muster: 'Imprimir muestra', pdf: 'PDF', bild: 'Compartir imagen', bildw: 'Imagen', tipp: 'Queda mejor en papel grueso, impreso al «100 %» o en «Tamaño real». ¿Sin impresora? Guarda el PDF y llévalo a una copistería, o envía la imagen.', privat: 'Los nombres y el mensaje se quedan en tu dispositivo. Solo el código va a nuestra caja para comprobarlo y solo se guarda tu borrador en este navegador.',
   warte: 'Un momento, el vale se está preparando.', fehl: 'No ha funcionado. Inténtalo de nuevo o abre esta página en Chrome o Safari.', druckhilfe: '¿No se abre la ventana de impresión? Guarda el PDF e imprímelo desde ahí.', imp: 'Aviso legal', dat: 'Privacidad', schau: 'Vista previa', datei: 'Vale-regalo' }
 };
 /** Läuft die Seite in der Store-App? Dieselben Merkmale wie storeApp() in lp/kauf.js; das ganze Kaufmodul wird hier nicht geladen. */
@@ -68,7 +68,27 @@ function ausAdresse(){
   if (h.get('name')) A.name = h.get('name').slice(0, 60);
 }
 const merken = () => { const { code, datum, n, l, ...g } = A; if (g.text === null) delete g.text; try { localStorage.setItem(MERK, JSON.stringify(g)); } catch (e) {} };   // der Code wird nie gespeichert
-const echt = () => !!A.code && A.code !== G.MUSTER;
+// Prüfung 27.12. (M15): Erst die Kasse bestätigt den Code und nennt die Zahl der Fälle (POST /paket, liest nur, löst nichts ein).
+// Ein unbekannter oder erstatteter Code bleibt ein Muster. Antwortet die Kasse nicht, gilt wie bisher die Form des Codes.
+const KASSE = 'https://truthfiles-kasse.truthfiles.workers.dev', geprueft = {};
+const echt = () => !!A.code && A.code !== G.MUSTER && geprueft[A.code] !== false;
+const bild = () => ({ ...A, code: echt() ? A.code : '' });
+async function codePruefen(){
+  const c = A.code; if (!c || c === G.MUSTER || c in geprueft) return;
+  // Nie die Gerätenummer: eine Kennung nur für diese eine Abfrage (die Kasse verlangt eine, gebunden wird nichts).
+  const id = 'gs' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 14);
+  const ab = typeof AbortController === 'function' ? new AbortController() : null, uhr = ab && setTimeout(() => ab.abort(), 10000);
+  try {
+    const r = await fetch(KASSE + '/paket', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: c, spieler: id }), ...(ab ? { signal: ab.signal } : {}) });
+    const d = await r.json().catch(() => null);
+    if (r.ok && d && d.ok && (d.n === 3 || d.n === 5)) geprueft[c] = { n: d.n };
+    else if (r.status === 404 || r.status === 410) geprueft[c] = false;
+    else return;
+  } catch (e) { return; } finally { if (uhr) clearTimeout(uhr); }
+  if (A.code !== c) return;
+  if (geprueft[c]) A.n = geprueft[c].n;
+  codehilfe(); stand(T[A.l]); neu();
+}
 
 /* ---------- Oberfläche ---------- */
 const VN = { zeitung: 'vz', noir: 'vn', telegramm: 'vt', urkunde: 'vu' };
@@ -90,7 +110,7 @@ function sprache(){
   const w = GESCHENKSEITE[A.l] ? A.l : 'en'; $('heim').href = `/${w}/`; $('imp').href = `/${w}/${{ de: 'impressum', en: 'legal-notice', fr: 'mentions-legales', it: 'note-legali', es: 'aviso-legal' }[w]}/`; $('dat').href = `/${w}/${{ de: 'datenschutz', en: 'privacy', fr: 'confidentialite', it: 'privacy', es: 'privacidad' }[w]}/`;
   codehilfe(); stand(t);
 }
-function codehilfe(){ const t = T[A.l], w = $('code').value.trim(), s = $('codeh'); s.className = ''; s.textContent = !w ? t.codeh : echt() ? t.codeok : t.codenein; if (w && !echt()) s.className = 'falsch'; $('code').setAttribute('aria-invalid', w && !echt() ? 'true' : 'false'); }
+function codehilfe(){ const t = T[A.l], w = $('code').value.trim(), s = $('codeh'); s.className = ''; s.textContent = !w ? t.codeh : geprueft[A.code] === false ? t.codeweg : echt() ? t.codeok : t.codenein; if (w && !echt()) s.className = 'falsch'; codePruefen(); $('code').setAttribute('aria-invalid', w && !echt() ? 'true' : 'false'); }
 function felder(){
   for (const k of ['name', 'von', 'anlass', 'anlasstext', 'datum', 'papier']) $(k).value = A[k];
   document.querySelectorAll('input[type=radio]').forEach(r => { r.checked = A[r.name] === r.value; }); $('code').value = A.code || roh; abhaengig(); codehilfe();
@@ -106,12 +126,12 @@ let uhr = 0, uhr2 = 0; const dpr = Math.min(2, window.devicePixelRatio || 1);
 async function malen(){
   const k = A.format === 'karte', c = $('c1'), w = Math.min(1120, Math.max(560, Math.round((c.clientWidth || 340) * dpr)));
   try {
-    await Promise.all([G.zeichne(c, A, w, k ? 'front' : null), k ? G.zeichne($('c2'), A, Math.min(1400, Math.max(900, Math.round(($('c2').clientWidth || 340) * dpr))), 'innen') : 0]);
+    await Promise.all([G.zeichne(c, bild(), w, k ? 'front' : null), k ? G.zeichne($('c2'), bild(), Math.min(1400, Math.max(900, Math.round(($('c2').clientWidth || 340) * dpr))), 'innen') : 0]);
     const m = $('c3'); m.width = 114; m.height = Math.round(114 * c.height / c.width); m.getContext('2d').drawImage(c, 0, 0, m.width, m.height);
-    c.style.aspectRatio = c.width + '/' + c.height; const d = G.daten(A); c.setAttribute('aria-label', [d.fuer, d.anlass, d.faelle, echt() ? d.code : d.t.muster].join(', ')); $('c2').setAttribute('aria-label', d.gruss);
+    c.style.aspectRatio = c.width + '/' + c.height; const d = G.daten(bild()); c.setAttribute('aria-label', [d.fuer, d.anlass, d.faelle, echt() ? d.code : d.t.muster].join(', ')); $('c2').setAttribute('aria-label', d.gruss);
   } catch (e) { melde(T[A.l].fehl); }
 }
-const kleine = () => document.querySelectorAll('#v canvas').forEach(c => G.zeichne(c, { ...A, v: c.dataset.v, format: 'blatt', papier: 'a4' }, 300).catch(() => {}));
+const kleine = () => document.querySelectorAll('#v canvas').forEach(c => G.zeichne(c, { ...bild(), v: c.dataset.v, format: 'blatt', papier: 'a4' }, 300).catch(() => {}));
 function neu(){ merken(); abhaengig(); clearTimeout(uhr); uhr = setTimeout(malen, 90); clearTimeout(uhr2); uhr2 = setTimeout(kleine, 700); }
 
 /* ---------- Ausgabe ---------- */
@@ -126,14 +146,14 @@ async function tu(knopf, was){
 const seitenmass = document.head.appendChild(document.createElement('style'));
 let bildUrl = '';
 $('drucken').onclick = () => tu('drucken', async () => {
-  const b = await G.jpg({ ...A }), i = new Image(); URL.revokeObjectURL(bildUrl); bildUrl = i.src = URL.createObjectURL(b); i.alt = ''; await i.decode();
+  const b = await G.jpg(bild()), i = new Image(); URL.revokeObjectURL(bildUrl); bildUrl = i.src = URL.createObjectURL(b); i.alt = ''; await i.decode();
   $('bogen').replaceChildren(i); seitenmass.textContent = `@media print{@page{size:${A.papier === 'letter' ? 'letter' : 'A4'} portrait;margin:0}}`;
   melde(T[A.l].druckhilfe); window.print();
 });
-$('pdf').onclick = () => tu('pdf', async () => { const n = datei('pdf'); lege(await G.pdf({ ...A }), n); melde(''); });
+$('pdf').onclick = () => tu('pdf', async () => { const n = datei('pdf'); lege(await G.pdf(bild()), n); melde(''); });
 let fertig = null;   // zum Teilen braucht der Browser einen frischen Fingertipp; dauert das Zeichnen zu lange, liegt das Bild beim zweiten Tippen schon bereit
 $('bild').onclick = () => tu('bild', async () => {
-  const s = JSON.stringify(A); if (!fertig || fertig.s !== s) fertig = { s, b: await G.jpg({ ...A }) };
+  const s = JSON.stringify(A); if (!fertig || fertig.s !== s) fertig = { s, b: await G.jpg(bild()) };
   if (teilbar){ try { await navigator.share({ files: [new File([fertig.b], datei('jpg'), { type: 'image/jpeg' })] }); melde(''); return; } catch (e) { if (e.name === 'AbortError'){ melde(''); return; } } }
   lege(fertig.b, datei('jpg')); melde('');
 });

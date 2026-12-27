@@ -42,7 +42,7 @@
     if (!d || !d.ok) { m.textContent = d && d.grund === 'adresse' ? T.fehlt.email : T.stoerung; return; }
     const wann = new Date(d.zeit * 1000).toLocaleString(T.gebiet, {dateStyle: 'long', timeStyle: 'medium', timeZone: 'Europe/Berlin'});
     ok.querySelector('.wann').textContent = T.eingang.replace('{t}', wann);
-    ok.querySelector('.mail').textContent = (d.mail ? T.mail : T.mailSpaeter).replace('{e}', g.email);
+    ok.querySelector('.mail').textContent = (d.mail ? T.mail : d.unzustellbar && T.mailNein ? T.mailNein : T.mailSpaeter).replace('{e}', g.email);
     zeig(ok);
   });
 })();
