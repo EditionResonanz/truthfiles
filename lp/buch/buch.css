@@ -202,3 +202,11 @@ html.bu-zu{overflow:hidden}
 .bu-zg .bu-zw{margin-top:9px;padding-top:8px;border-top:1px solid #1d1a17;font-style:italic;font-size:14px}
 .bu-zn{margin:12px 0 0;font:italic 400 15.500px/1.45 "Playfair Display",Georgia,serif;color:#5b4735}
 .bu-res .bu-sg li b{font-size:clamp(11px,3.500vw,13.500px)}.bu-res .bu-zg{margin-bottom:12px}.bu-res .bu-zn{margin-bottom:18px}
+
+/* Gemalte Orden */
+.bu-ogm{position:relative}.bu-ogm img{display:block;width:100%;height:auto;filter:grayscale(1) sepia(.35) contrast(.55) brightness(1.250);opacity:.42}
+.bu-ogm.bu-oan img{filter:drop-shadow(0 2px 3px rgba(40,20,8,.5));opacity:1}
+.bu-ogm i{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.bu-ogm i:before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,rgba(255,246,214,0),rgba(255,246,214,.75),rgba(255,246,214,0));transform:translateX(-160%) rotate(18deg);animation:buGl 1.300s .8s ease-in-out both}
+@keyframes buGl{to{transform:translateX(330%) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.bu-ogm i{display:none}}
