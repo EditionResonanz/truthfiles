@@ -8,7 +8,7 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 
 - Players: solo, two people, or a group of 2 to 6 devices (up to 12 people); remote play works with a join code
 - Playing time: 1.5 to 3 hours per case
-- Price: Act I of every case is free. One-off unlock: case 1 EUR 2.99, every other case EUR 4.99, cases 1 to 3 together EUR 9.99. One unlock covers a whole group.
+- Price: Act I of every case is free. One-off unlock: case 1 EUR 2.99, every other case EUR 4.99, cases 1 to 3 together EUR 9.99. One unlock covers a whole group. Outside the euro area, checkout shows and charges the local currency, for example US dollars, British pounds, Canadian or Australian dollars, Swiss francs or Mexican pesos.
 - Languages: English, German, French, Italian, Spanish; all characters are voiced (AI voices) and every line can be read
 - Printable case files (PDF, standard and ink-saving) are included with an unlocked case
 - Names and some side settings are changed; the historical background is revealed after the player makes a charge
@@ -17,12 +17,14 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 
 ## English
 
-- [Murder Mystery Game Online – Solve Real True Crime Cases | Truth Files](https://truthfiles.app/en/)
+- [Murder Mystery Game Online, True Crime Cases | Truth Files](https://truthfiles.app/en/)
 - [The Bridegroom of Silberberg](https://truthfiles.app/en/the-bridegroom-of-silberberg/): Saxony, 1907: on his wedding morning, the bridegroom is found dead in his armchair. A murder mystery game for one or a group, fully voiced. Act I is free.
 - [The Singer of Islington](https://truthfiles.app/en/the-singer-of-islington/): London, 1910: a music-hall singer has been missing for five months. A true case as a murder mystery game, solo or as a group, fully voiced. Act I is free.
 - [The Kenwood Ransom](https://truthfiles.app/en/the-kenwood-ransom/): Chicago, 1924: a fourteen-year-old is missing and a letter demands $10,000. A true crime game for one or a group, fully voiced. Act I is free.
 - [The Missing of Montmartre](https://truthfiles.app/en/the-missing-of-montmartre/): Paris, 1919: a woman went to the country with her fiancé and never came back. A true crime game based on a real case, fully voiced. Play Act I free online.
 - [A murder mystery game for two](https://truthfiles.app/en/murder-mystery-game-for-two/): A murder mystery game for couples and friends, right in your browser. Question witnesses, catch the lies, make the charge. Real cases, Act I free.
+- [An online game for long-distance couples](https://truthfiles.app/en/long-distance-couples-game/): An online game for long-distance couples: each of you holds different evidence, and you catch the killer on a call. Free two-part puzzle, first act free.
+- [A Valentine’s Day murder mystery for two](https://truthfiles.app/en/valentines-day-murder-mystery/): A Valentine’s Day murder mystery for couples: send a sealed summons, cook to match the case and solve a real historical murder together. Act I is free.
 - [An online murder mystery party](https://truthfiles.app/en/online-murder-mystery-party/): Virtual murder mystery game for friends: every phone holds a different part of the file. Join with a code, no account, no host. Act I is free.
 - [A printable murder mystery game](https://truthfiles.app/en/printable-murder-mystery-game/): Print the case files as a PDF, deal the folders and investigate with the app. 36 to 46 pages per case, with an ink-saving edition. Act I is free.
 - [True crime cases you can solve yourself](https://truthfiles.app/en/true-crime-cases-to-solve/): Four historical true crime cases to solve yourself: Saxony 1907, London 1910, Chicago 1924, Paris 1919. A true crime game in your browser, first act free.
@@ -36,9 +38,11 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 - [Krimispiel für zu Hause nach wahren Fällen | Truth Files](https://truthfiles.app/de/)
 - [Der Bräutigam von Silberberg](https://truthfiles.app/de/der-braeutigam-von-silberberg/): Sachsen 1907: Am Hochzeitsmorgen sitzt der Bräutigam tot im Sessel. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis im Browser.
 - [Die Sängerin von Islington](https://truthfiles.app/de/die-saengerin-von-islington/): London 1910: Eine Varietésängerin ist seit fünf Monaten verschwunden. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis.
-- [Das Lösegeld von Kenwood](https://truthfiles.app/de/das-loesegeld-von-kenwood/): Chicago 1924: Ein Vierzehnjähriger fehlt, ein Brief fordert 10.000 Dollar. True-Crime-Spiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis.
+- [Das Lösegeld von Kenwood](https://truthfiles.app/de/das-loesegeld-von-kenwood/): Chicago 1924: Ein Vierzehnjähriger fehlt, ein Brief fordert 10.000 Dollar. True-Crime-Spiel nach wahrem Fall, solo oder als Gruppe, voll vertont. Akt I gratis.
 - [Die Vermissten von Montmartre](https://truthfiles.app/de/die-vermissten-von-montmartre/): Paris 1919: Eine Frau fuhr mit ihrem Verlobten aufs Land und kam nie zurück. True-Crime-Spiel nach wahrem Fall, voll vertont. Akt I gratis im Browser.
 - [Krimispiel zu zweit](https://truthfiles.app/de/krimispiel-zu-zweit/): Krimispiel für zwei im Browser: Ihr verhört Zeugen, prüft Alibis und klagt an. Vier wahre historische Fälle, voll vertont, der erste Akt ist gratis.
+- [Ein Onlinespiel für Paare an zwei Orten](https://truthfiles.app/de/online-spiel-fuer-paare/): Onlinespiel für Paare an zwei Orten: Jeder hat andere Beweise, am Telefon findet ihr den Täter. Mit Gratis-Rätsel in zwei Hälften, jeder in seiner Sprache.
+- [Valentinstag zu Hause, mit einem Mordfall für zwei](https://truthfiles.app/de/valentinstag-krimi-zu-zweit/): Valentinstag zu Hause, mal anders: Stell eine Vorladung mit rotem Siegel aus, koch passend zum Fall und löst zu zweit einen echten Mordfall. Akt I gratis.
 - [Krimiabend zu Hause mit Freunden](https://truthfiles.app/de/krimi-spieleabend-mit-freunden/): Krimispiel für Erwachsene und den Krimiabend zu Hause: Jedes Handy hält einen anderen Teil der Akte. Ohne Vorbereitung, mit Einladung zum Verschicken.
 - [Krimispiel zum Ausdrucken](https://truthfiles.app/de/krimispiel-zum-ausdrucken/): Krimispiel für Erwachsene zu Hause: Akten als PDF ausdrucken, Mappen verteilen, mit der App ermitteln. 36 bis 46 Seiten je Fall, auch tintensparend.
 - [Wahre Kriminalfälle zum Selbstlösen](https://truthfiles.app/de/wahre-kriminalfaelle-zum-selbstloesen/): Vier wahre historische Kriminalfälle zum Selbstlösen: Sachsen 1907, London 1910, Chicago 1924, Paris 1919. True-Crime-Spiel im Browser, erster Akt gratis.
@@ -49,13 +53,15 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 
 ## Français
 
-- [Jeu d’enquête policière en ligne – Affaires vraies | Truth Files](https://truthfiles.app/fr/)
-- [Le Fiancé de Silberberg](https://truthfiles.app/fr/le-fiance-de-silberberg/): Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.
-- [La Chanteuse d’Islington](https://truthfiles.app/fr/la-chanteuse-d-islington/): Londres, 1910 : une chanteuse de music-hall a disparu depuis cinq mois. Jeu d’enquête policière d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.
+- [Jeu d’enquête policière en ligne, cas réels | Truth Files](https://truthfiles.app/fr/)
+- [Le Fiancé de Silberberg](https://truthfiles.app/fr/le-fiance-de-silberberg/): Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, seul ou en groupe. Acte I gratuit.
+- [La Chanteuse d’Islington](https://truthfiles.app/fr/la-chanteuse-d-islington/): Londres, 1910 : une chanteuse de music-hall a disparu depuis cinq mois. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.
 - [La Rançon de Kenwood](https://truthfiles.app/fr/la-rancon-de-kenwood/): Chicago, 1924 : un garçon de 14 ans a disparu, une lettre réclame 10 000 dollars. Jeu d’enquête true crime d’après une histoire vraie. Acte I gratuit.
 - [Les Disparues de Montmartre](https://truthfiles.app/fr/les-disparues-de-montmartre/): Paris, 1919 : une femme part à la campagne avec son fiancé et ne revient pas. Jeu d’enquête tiré d’une histoire vraie, avec voix. Acte I gratuit en ligne.
 - [Jeu d’enquête à deux](https://truthfiles.app/fr/jeu-enquete-a-deux/): Un jeu d’enquête policière à deux, dans le navigateur : interrogez les témoins, démasquez les mensonges, accusez. Affaires vraies, acte I gratuit.
-- [Une soirée enquête entre amis](https://truthfiles.app/fr/jeu-enquete-entre-amis/): Soirée enquête en ligne entre amis : chaque téléphone détient une partie du dossier. On rejoint avec un code, sans compte. Acte I gratuit.
+- [Un jeu à deux en ligne pour les couples à distance](https://truthfiles.app/fr/jeu-a-deux-en-ligne/): Jeu à deux en ligne pour couples à distance : chacun a ses preuves, et vous trouvez le coupable au téléphone. Énigme gratuite en deux moitiés, acte I gratuit.
+- [Une enquête à deux pour la Saint-Valentin](https://truthfiles.app/fr/jeu-saint-valentin-enquete/): Une Saint-Valentin à la maison : envoyez une convocation au sceau rouge, cuisinez selon l’affaire et résolvez à deux un vrai crime. Acte I gratuit.
+- [Une murder party en ligne, entre amis](https://truthfiles.app/fr/jeu-enquete-entre-amis/): Murder party en ligne entre amis, sans maître du jeu : chaque téléphone détient une partie du dossier. On rejoint avec un code. Acte I gratuit.
 - [Jeu d’enquête à imprimer](https://truthfiles.app/fr/jeu-enquete-a-imprimer/): Imprimez les dossiers en PDF, distribuez les rôles et enquêtez avec l’application. 36 à 46 pages par affaire, version économe en encre.
 - [Des affaires criminelles vraies à résoudre](https://truthfiles.app/fr/affaires-criminelles-a-resoudre/): Quatre affaires criminelles vraies à résoudre : Saxe 1907, Londres 1910, Chicago 1924, Paris 1919. Jeu true crime dans le navigateur, premier acte gratuit.
 - [Une enquête audio interactive](https://truthfiles.app/fr/enquete-audio-interactive/): Une fiction audio policière où c’est toi qui enquêtes : interroge les témoins, compare les voix, repère les mensonges. Extraits ici, acte I gratuit.
@@ -65,12 +71,14 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 
 ## Italiano
 
-- [Gioco investigativo su casi veri – True crime online | Truth Files](https://truthfiles.app/it/)
-- [Lo sposo di Silberberg](https://truthfiles.app/it/lo-sposo-di-silberberg/): Sassonia 1907: la mattina delle nozze lo sposo è morto in poltrona. Gioco investigativo da una storia vera, in solitaria o in gruppo, tutto recitato. Atto I gratis.
-- [La cantante di Islington](https://truthfiles.app/it/la-cantante-di-islington/): Londra 1910: una cantante di varietà è scomparsa da cinque mesi. Gioco investigativo da una storia vera, in solitaria o in gruppo, tutto recitato. Atto I gratis.
-- [Il riscatto di Kenwood](https://truthfiles.app/it/il-riscatto-di-kenwood/): Chicago 1924: manca un quattordicenne, una lettera chiede 10.000 dollari. Gioco true crime da una storia vera, da soli o in gruppo, tutto recitato. Atto I gratis.
+- [Gioco investigativo online su casi veri | Truth Files](https://truthfiles.app/it/)
+- [Lo sposo di Silberberg](https://truthfiles.app/it/lo-sposo-di-silberberg/): Sassonia 1907: la mattina delle nozze lo sposo è morto in poltrona. Gioco investigativo da una storia vera, da soli o in gruppo, tutto recitato. Atto I gratis.
+- [La cantante di Islington](https://truthfiles.app/it/la-cantante-di-islington/): Londra 1910: una cantante di varietà è scomparsa da cinque mesi. Gioco investigativo da una storia vera, da soli o in gruppo, tutto recitato. Atto I gratis.
+- [Il riscatto di Kenwood](https://truthfiles.app/it/il-riscatto-di-kenwood/): Chicago 1924: manca un quattordicenne, una lettera chiede 10.000 dollari. Gioco true crime da una storia vera, da soli o in gruppo, recitato. Atto I gratis.
 - [Le scomparse di Montmartre](https://truthfiles.app/it/le-scomparse-di-montmartre/): Parigi 1919: una donna parte per la campagna con il fidanzato e non torna più. Gioco investigativo da una storia vera, con voci. Atto I gratis online.
 - [Gioco investigativo in due](https://truthfiles.app/it/gioco-investigativo-in-due/): Gioco investigativo per due, nel browser: interrogate i testimoni, verificate gli alibi, accusate. Quattro veri casi storici, tutti recitati, primo atto gratis.
+- [Un gioco online per due, anche a distanza](https://truthfiles.app/it/gioco-online-per-due/): Gioco online per due, anche a distanza: ognuno ha le sue prove e il colpevole lo trovate al telefono. Enigma gratis in due metà, primo atto gratis.
+- [Un giallo per due a San Valentino](https://truthfiles.app/it/gioco-san-valentino-giallo/): San Valentino a casa, ma diverso: manda una convocazione con sigillo rosso, cucina in tema e risolvete in due un vero caso storico. Primo atto gratis.
 - [Serata investigativa con gli amici](https://truthfiles.app/it/serata-investigativa-con-amici/): Gioco investigativo online da 2 a 12 amici: ogni cellulare custodisce una parte diversa del fascicolo. Si entra con un codice, senza account. Atto I gratis.
 - [Gioco investigativo da stampare](https://truthfiles.app/it/gioco-investigativo-da-stampare/): Gioco investigativo da stampare per adulti: fascicoli in PDF, cartelle per ogni ruolo, indagine con l’app. Da 36 a 46 pagine per caso, anche salvainchiostro.
 - [Veri casi criminali da risolvere](https://truthfiles.app/it/veri-casi-criminali-da-risolvere/): Quattro veri casi criminali da risolvere: Sassonia 1907, Londra 1910, Chicago 1924, Parigi 1919. Gioco true crime nel browser, primo atto gratis.
@@ -82,14 +90,16 @@ Truth Files is an online murder mystery and detective game for adults (16+), bas
 ## Español
 
 - [Juego de detectives online con casos reales | Truth Files](https://truthfiles.app/es/)
-- [El novio de Silberberg](https://truthfiles.app/es/el-novio-de-silberberg/): Sajonia, 1907: la mañana de su boda, el novio aparece muerto en su sillón. Juego de detectives basado en un caso real, para una persona o en grupo. Acto I gratis.
+- [El novio de Silberberg](https://truthfiles.app/es/el-novio-de-silberberg/): Sajonia, 1907: la mañana de su boda, el novio aparece muerto en su sillón. Juego de detectives basado en un caso real, a solas o en grupo. Acto I gratis.
 - [La cantante de Islington](https://truthfiles.app/es/la-cantante-de-islington/): Londres, 1910: una cantante de variedades lleva cinco meses desaparecida. Juego de detectives basado en un caso real, en solitario o en grupo. Acto I gratis.
-- [El rescate de Kenwood](https://truthfiles.app/es/el-rescate-de-kenwood/): Chicago, 1924: falta un muchacho de catorce años y una carta exige 10 000 dólares. Juego de true crime basado en un caso real, en solitario o en grupo. Acto I gratis.
+- [El rescate de Kenwood](https://truthfiles.app/es/el-rescate-de-kenwood/): Chicago, 1924: falta un chico de catorce años y una carta exige 10 000 dólares. Juego de true crime basado en un caso real, a solas o en grupo. Acto I gratis.
 - [Las desaparecidas de Montmartre](https://truthfiles.app/es/las-desaparecidas-de-montmartre/): París, 1919: una mujer se va al campo con su prometido y no vuelve. Juego de investigación basado en un caso real, con voces. Acto I gratis en línea.
-- [Juego de detectives para dos](https://truthfiles.app/es/juego-de-detectives-para-dos/): Juego de detectives en pareja, en el navegador: interrogar a testigos, comprobar coartadas y acusar. Cuatro casos históricos reales con voces, primer acto gratis.
+- [Juego de detectives para dos](https://truthfiles.app/es/juego-de-detectives-para-dos/): Juego de detectives en pareja, en el navegador: interrogar a testigos, comprobar coartadas y acusar. Cuatro casos históricos reales con voces, acto I gratis.
+- [Un juego online para dos, también a distancia](https://truthfiles.app/es/juego-online-para-dos/): Juego online para dos, también a distancia: cada uno tiene pruebas distintas y al culpable se le atrapa por teléfono. Enigma gratis en dos mitades.
+- [Un misterio para dos en San Valentín](https://truthfiles.app/es/juego-san-valentin-misterio/): San Valentín en casa, de otra manera: envía una citación con sello rojo, cocina según el caso y a resolver en pareja un crimen real. Acto I gratis.
 - [Noche de misterio con amigos](https://truthfiles.app/es/noche-de-misterio-con-amigos/): Juego de misterio online para 2 a 12 amigos: cada teléfono guarda una parte distinta del expediente. Se entra con un código, sin cuenta. Primer acto gratis.
 - [Juego de misterio para imprimir](https://truthfiles.app/es/juego-de-misterio-para-imprimir/): Juego de misterio para adultos en casa: imprime los expedientes en PDF, reparte las carpetas e investiga con la aplicación. De 36 a 46 páginas por caso.
-- [Casos criminales reales para resolver tú](https://truthfiles.app/es/casos-reales-para-resolver/): Cuatro casos criminales reales de la historia para resolver tú: Sajonia, 1907; Londres, 1910; Chicago, 1924; París, 1919. Juego de true crime en el navegador, primer acto gratis.
+- [Casos criminales reales para resolver tú](https://truthfiles.app/es/casos-reales-para-resolver/): Cuatro casos criminales reales para resolver tú: Sajonia 1907, Londres 1910, Chicago 1924 y París 1919. Juego de true crime en el navegador, acto I gratis.
 - [Ficción sonora interactiva de misterio](https://truthfiles.app/es/ficcion-sonora-interactiva-de-misterio/): Una historia de crímenes para escuchar en la que investigas tú: interroga a los testigos, compara las voces y descubre las mentiras. Primer acto gratis.
 - [Crea tu tablero de detectives](https://truthfiles.app/es/tablero-de-detectives/): Crea un tablero de detectives con fotos, notas e hilo rojo en tu navegador. Usa personajes pintados o tus fotos, guárdalo o imprímelo. Gratis.
 - [Casos policiales cortos para resolver](https://truthfiles.app/es/casos-policiales-para-resolver/): Cuatro casos policiales cortos para resolver: lee la declaración y toca la frase que no puede ser cierta. Cinco minutos por caso, gratis y con solución.

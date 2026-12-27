@@ -48,7 +48,7 @@
 ],
 [
 "Preis",
-"Akt I gratis, danach zahlt eine Person für den ganzen Tisch: 2,99 € für Fall 1, 4,99 € für Fall 2 oder 3"
+"Akt I gratis, danach zahlt eine Person für den ganzen Tisch: 2,99 € für Fall 1, 4,99 € für jeden anderen Fall"
 ],
 [
 "Vorbereitung",
@@ -157,7 +157,7 @@
 ],
 [
 "Price",
-"Act I free, then one person pays for the whole table: €2.99 for case 1, €4.99 for case 2 or 3"
+"Act I free, then one person pays for the whole table: €2.99 for case 1, €4.99 for any other case"
 ],
 [
 "Preparation",
@@ -223,9 +223,9 @@
 "fr": {
 "slug": "jeu-enquete-entre-amis",
 "fuss": "Soirée enquête entre amis",
-"title": "Jeu d’enquête entre amis, en ligne de 2 à 12 | Truth Files",
-"description": "Soirée enquête en ligne entre amis : chaque téléphone détient une partie du dossier. On rejoint avec un code, sans compte. Acte I gratuit.",
-"h1": "Une soirée enquête entre amis",
+"title": "Murder party en ligne entre amis, de 2 à 12 | Truth Files",
+"description": "Murder party en ligne entre amis, sans maître du jeu : chaque téléphone détient une partie du dossier. On rejoint avec un code. Acte I gratuit.",
+"h1": "Une murder party en ligne, entre amis",
 "lead": "Un meurtre, six rôles, jusqu’à douze personnes dans ton salon. Chaque téléphone détient une partie différente du dossier. Pour résoudre l’affaire, il faut se parler.",
 "btn": "Ouvrir une table",
 "btn2": "Découvrir d’abord en solo",
@@ -283,6 +283,10 @@
 ],
 "faq_h": "Vos questions sur la soirée",
 "faq": [
+{
+"q": "Est-ce une murder party classique ?",
+"a": "Pas tout à fait. Dans une murder party classique, chacun reçoit un rôle, l’un de vous est coupable et quelqu’un mène le jeu. Ici, vous êtes tous du même côté : vous enquêtez ensemble sur une affaire qui a vraiment eu lieu, et l’application s’occupe du reste."
+},
 {
 "q": "De quoi avons-nous besoin ?",
 "a": "D’un téléphone, d’une tablette ou d’un ordinateur connecté par personne ou par binôme. Le jeu se lance dans le navigateur, personne n’a rien à installer."

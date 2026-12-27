@@ -1,0 +1,135 @@
+/* Paare auf Entfernung: Rätsel in zwei Hälften (lp/fern.js), Zeugin in fünf Sprachen, Ablauf entlang der Leitung */
+/* Das Gemälde steht über dem Titel, damit beide am Telefon zu sehen sind */
+.t-fern .tkopf{--bh:min(63svh,56vw,760px);min-height:0;display:block;padding:0 22px clamp(36px,5vw,64px)}
+.t-fern .tkopf>img{position:static;width:calc(100% + 44px);max-width:none;margin:0 -22px;height:var(--bh);object-position:50% 72%}
+.t-fern .tkopf::after{inset:0 0 auto;height:calc(var(--bh) + 1px);background:linear-gradient(180deg,rgba(11,9,8,.5) 0,transparent 20%,transparent 58%,rgba(11,9,8,.72) 86%,var(--ink) 100%)}
+.t-fern .tkopf .inner{position:relative;margin-top:calc(var(--bh) * -.09);z-index:1}
+.t-fern .tkopf h1{font-size:clamp(38px,4.7vw,70px);max-width:none}
+.t-fern .tkopf .lead{max-width:46em}
+@media (max-width:820px){
+  .t-fern .tkopf{--bh:78vw}
+  .t-fern .tkopf>img{object-position:50% 50%}
+  .t-fern .tkopf .inner{margin-top:-6vw}
+}
+
+/* ---------- Das Rätsel ---------- */
+.zweist{background:linear-gradient(180deg,var(--ink),#17100d 40%,var(--ink));scroll-margin-top:0}
+.zgesch{margin-top:clamp(24px,3vw,40px);max-width:36em;font:19px/1.7 var(--type);color:#e6dac5}
+.zpaar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vw,34px);align-items:stretch;margin-top:clamp(32px,4vw,56px);filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))}
+.zh{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(26px,3vw,44px) clamp(22px,3vw,46px);background:#eadfc9 url(../img/papier.webp) center/cover;color:#241a12;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.zw{padding-right:clamp(38px,4vw,62px);transform:rotate(-1.1deg);clip-path:polygon(0 0,calc(100% - 5px) 0,calc(100% - 12px) 4%,calc(100% - 3px) 9%,calc(100% - 9px) 13%,100% 18%,calc(100% - 13px) 24%,calc(100% - 6px) 29%,calc(100% - 15px) 35%,calc(100% - 2px) 41%,calc(100% - 10px) 47%,calc(100% - 4px) 52%,calc(100% - 14px) 58%,calc(100% - 7px) 64%,calc(100% - 1px) 69%,calc(100% - 11px) 75%,calc(100% - 4px) 81%,calc(100% - 13px) 87%,calc(100% - 5px) 93%,calc(100% - 9px) 100%,0 100%)}
+.zp{padding-left:clamp(38px,4vw,62px);transform:rotate(1deg);clip-path:polygon(11px 0,100% 0,100% 100%,7px 100%,11px 93%,3px 87%,12px 81%,5px 75%,15px 69%,9px 64%,2px 58%,12px 52%,6px 47%,14px 41%,1px 35%,10px 29%,3px 24%,16px 18%,7px 13%,13px 9%,4px 4%)}
+.zh header{border-bottom:3px double #8b6f4c;padding-bottom:14px}
+.zh h3{font:900 clamp(26px,3vw,40px)/1.08 var(--serif);color:#1a120c}
+.zh header p{margin-top:6px;font:17px/1.4 var(--type);color:#8e1b1b}
+.zh .btn{align-self:flex-start;margin-top:24px}
+.zh dl{margin-top:4px}
+.zh dl div{padding:16px 0;border-bottom:1px solid rgba(70,45,25,.28)}
+.zh dl div:last-child{border-bottom:0;padding-bottom:0}
+.zh dt{font:700 20px/1.25 var(--serif);color:#1a120c}
+.zh dt span{margin-left:.5em;font:16px/1.3 var(--type);color:#6b4a2b}
+.zh dd{margin-top:5px;font:18px/1.55 var(--type);color:#33241a}
+.zneu{animation:zneu .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes zneu{from{opacity:0;translate:0 34px}}
+
+/* Am Platz der fehlenden Hälfte: verschicken oder warten */
+.zfehlt{display:none;flex-direction:column;justify-content:center;min-width:0;padding:clamp(26px,3vw,44px);border:1px dashed rgba(201,162,92,.6)}
+.zfehlt h3{font:900 clamp(24px,2.6vw,34px)/1.12 var(--serif);color:#fbf3e2;text-wrap:balance}
+.zfehlt>div>p{margin-top:8px;color:#dccfb9}
+.zfehlt label{display:block;margin-top:22px;font:17px/1.3 var(--type);color:var(--brass)}
+.zfehlt select{display:block;width:100%;max-width:19em;min-height:50px;margin-top:8px;padding:8px 40px 8px 14px;border:1px solid rgba(201,162,92,.6);border-radius:3px;font:600 17px var(--sans);color:#fbf3e2;background:#1a1310 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M3 2l7 7 7-7' fill='none' stroke='%23c9a25c' stroke-width='2.6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;appearance:none;cursor:pointer}
+.zfehlt select:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.zbrief{margin-top:18px!important;padding-left:16px;border-left:3px solid var(--blood);font:17px/1.5 var(--type);color:#e6dac5!important}
+.zknopf{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.zmeld{min-height:1.6em;color:var(--brass)!important}
+.zda{font:700 clamp(21px,2.1vw,28px)/1.35 var(--serif);color:#fbf3e2!important;text-wrap:balance}
+.zallein{margin-top:22px;text-align:center}
+.zallein button{min-height:44px;padding:8px 6px;border:0;background:none;color:#dccfb9;font:600 16px var(--sans);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.zallein button:hover{color:#fff}
+
+/* Verdacht */
+.zfrage{margin-top:clamp(38px,5vw,70px);text-align:center}
+.zfrage h3{font:900 clamp(28px,4vw,52px)/1.06 var(--serif);color:#fbf3e2}
+.zfrage>p{margin-top:8px;color:#dccfb9}
+.znamen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.znamen button{min-height:92px;padding:14px 12px;border:1px solid rgba(201,162,92,.55);border-radius:3px;background:#1a1310;color:#efe4d0;font:700 19px/1.25 var(--serif);cursor:pointer;transition:background .2s,color .2s}
+.znamen button span{display:block;margin-top:4px;font:16px/1.3 var(--type);color:var(--brass);hyphens:manual;overflow-wrap:break-word}
+.znamen button:not(:disabled):hover{background:#eadfc9;color:#1a120c}
+.znamen button:not(:disabled):hover span{color:#6b4a2b}
+.znamen button:disabled{cursor:default;color:#8f8270;text-decoration:line-through;text-decoration-color:#8e1b1b;text-decoration-thickness:2px}
+.znamen button:disabled span{color:#8f8270}
+.znamen button.hat{background:#8e1b1b;border-color:#b32a2a;color:#fff6e6;text-decoration:none}
+.znamen button.hat span{color:#f3d9c4}
+.zant{min-height:3.2em;margin:20px auto 0!important;max-width:36em;font:700 20px/1.45 var(--serif);color:#f3ead8!important}
+.zloes{max-width:46em;margin:clamp(34px,4vw,54px) auto 0}
+.zloes .zvor{margin-top:10px;color:#dccfb9}
+.zloes .zja{font:900 clamp(30px,4vw,54px)/1.08 var(--serif);color:#fbf3e2}
+.zloes .zsatz{margin-top:18px;font:italic 400 clamp(22px,2.7vw,35px)/1.35 var(--serif);color:#f3ead8;text-wrap:balance}
+.zloes details{margin-top:22px;text-align:left}
+.zloes summary{font:600 17px var(--sans);color:#dccfb9;cursor:pointer;padding:8px 0;text-align:center}
+.zloes details p{color:#e4d9c5;font-size:18px;line-height:1.6}
+.zdanach{margin:clamp(30px,4vw,56px) auto 0;max-width:40em;text-align:center}
+.zdanach p{color:#e4d9c5;font-size:18px;line-height:1.6}
+.zdanach .btn{margin-top:20px}
+
+/* Mit Skript: erst wählen, dann lesen */
+.fremd>.inner>.lead{display:none}
+.zakte.an:not([data-h]) dl,.zakte.an:not([data-h]) .zfrage{display:none}
+.zakte.an[data-h] .zh .btn{display:none}
+.zakte.an[data-h=w] .zp,.zakte.an[data-h=p] .zw{display:none}
+.zakte.an[data-h=w] .zfehlt,.zakte.an[data-h=p] .zfehlt{display:flex}
+.zakte.an[data-h=b] .zallein,.zakte.geloest .zallein{display:none}
+.zakte.geloest .zpaar{gap:0}
+.zakte.geloest .zw,.zakte.geloest .zp{transform:none}
+.zakte.geloest .zp{margin-left:-16px}
+
+/* ---------- Eine Zeugin, fünf Sprachen ---------- */
+.fspr{background:radial-gradient(ellipse 60% 80% at 15% 30%,#2c1d14,var(--ink) 72%)}
+.fspr .zwei{align-items:center}
+.fbild{margin-top:28px;max-width:330px}
+.fbild img{width:100%;height:auto;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.fbild figcaption{margin-top:10px;font:16px/1.4 var(--type);color:var(--brass)}
+.fspr .stimmen{margin-top:0;gap:0}
+.fspr .stimme,.fspr .stimme:nth-child(even),.fspr .stimme:nth-child(odd){grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:20px 0;border-top:1px solid rgba(201,162,92,.28)}
+.fspr .stimme .hoer{display:inline-flex;align-items:center;justify-self:start;gap:12px;width:auto;min-height:46px;padding:8px 20px;border:1px solid rgba(201,162,92,.6);border-radius:30px;aspect-ratio:auto;box-shadow:none;color:#fbf3e2;font:600 16px var(--sans)}
+.fspr .stimme .hoer.an{box-shadow:none;background:#8e1b1b;border-color:#b32a2a}
+.fspr .stimme .hi,.fspr .stimme .hoer.an .hi{position:static;transform:none;filter:none;opacity:1}
+.fspr .stimme .hi{border-left-width:13px;border-top-width:8px;border-bottom-width:8px}
+.fspr .stimme .hoer.an .hi{border-left-width:4px;border-top-width:0;border-bottom-width:0}
+.fspr .mitlesen{margin-top:4px;font-size:clamp(17px,1.4vw,20px)}
+
+/* ---------- Der Abend entlang der Leitung ---------- */
+.leitung{list-style:none;position:relative;margin-top:clamp(34px,4.4vw,60px)}
+.leitung::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,rgba(142,27,27,0),#8e1b1b 8%,#8e1b1b 92%,rgba(142,27,27,0))}
+.leitung li{position:relative;width:50%;padding:0 clamp(28px,5vw,70px) clamp(26px,3vw,40px) 0;text-align:right}
+.leitung li:nth-child(even){margin-left:50%;padding:0 0 clamp(26px,3vw,40px) clamp(28px,5vw,70px);text-align:left}
+.leitung li+li{margin-top:clamp(-46px,-3vw,-18px)}
+.leitung li::after{content:"";position:absolute;right:-10px;top:9px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff9a8d,#c02a22 45%,#6d100d);box-shadow:0 3px 8px rgba(60,20,10,.5)}
+.leitung li:nth-child(even)::after{right:auto;left:-10px}
+.leitung h3{font:900 clamp(23px,2.3vw,31px)/1.15 var(--serif);color:#1a120c}
+.leitung p{margin-top:6px;color:#4a3b2c}
+
+/* Breit liegen die Zeilen beider Hälften auf gleicher Höhe, damit das Blatt am Ende über den Riss hinweg passt */
+@media (min-width:821px){@supports (grid-template-rows:subgrid){
+  .zakte.an[data-h=b] .zpaar{grid-template-rows:auto repeat(4,auto)}
+  .zakte.an[data-h=b] .zh{grid-row:1/-1;display:grid;grid-template-rows:subgrid;row-gap:0}
+  .zakte.an[data-h=b] .zh dl{grid-row:2/-1;display:grid;grid-template-rows:subgrid;margin-top:0}
+  .zakte.an[data-h=b] .zfehlt{display:none}
+}}
+@media (max-width:820px){
+  .zpaar{grid-template-columns:minmax(0,1fr);gap:18px}
+  .zakte.an[data-h=p] .zfehlt{order:2}
+  .zakte.geloest .zpaar{gap:18px}.zakte.geloest .zp{margin-left:0}
+  .zh dl div{padding:14px 0}
+  .zgesch{font-size:18px}
+  .znamen{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .zknopf .btn{flex:1 1 100%;text-align:center}
+  .fbild{max-width:220px}
+  .leitung::before{left:9px}
+  .leitung li,.leitung li:nth-child(even){width:auto;margin-left:0;padding:0 0 30px 40px;text-align:left}
+  .leitung li+li{margin-top:0}
+  .leitung li::after,.leitung li:nth-child(even)::after{left:0;right:auto;top:6px}
+}
+@media (max-width:360px){.znamen button{font-size:17px;padding:12px 8px}.znamen button span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.zh{transition:none}.zneu{animation:none}}
+.btn[hidden]{display:none}

@@ -430,3 +430,6 @@ body.hasweiter .faufgabe{margin-top:36px}
 .grpmehr{display:flex;flex-wrap:wrap;gap:6px 24px}
 /* Fallkarten: Dauer, Personen, Alter */
 .case2 .meta.eck{margin:4px 0 0;opacity:.85}
+
+/* Schild auf der Fallkarte aus dem eigenen Land */
+.akten .case1 .heimp,.akten .case2 .heimp{position:absolute;z-index:2;left:14px;top:14px;padding:5px 11px;background:var(--brass);color:#1a140e;font:700 13px/1.3 var(--sans);letter-spacing:.02em;border-radius:2px;white-space:nowrap}

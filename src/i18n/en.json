@@ -5,7 +5,7 @@
   "play_url": "spiel.html?lang=en",
   "audio": "lp/audio/en_prolog.mp3",
   "audio_len": "0:22",
-  "title": "Murder Mystery Game Online – Solve Real True Crime Cases | Truth Files",
+  "title": "Murder Mystery Game Online, True Crime Cases | Truth Files",
   "description": "A murder mystery game for adults, made for a night at home: solve real historical crimes solo, as a pair or with up to 12 people. Act I of every case is free.",
   "og_title": "Truth Files – The Bridegroom of Silberberg",
   "og_description": "Today was his wedding day. Instead, the bridegroom sits dead in his armchair. A true case. Can you solve it?",
@@ -165,7 +165,7 @@
     },
     {
       "q": "Is the detective game free?",
-      "a": "Act I of every case is free, with no account and no ads. To keep investigating you unlock the case once: the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. There is no subscription."
+      "a": "Act I of every case is free, with no account and no ads. To keep investigating you unlock the case once: the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. There is no subscription. Outside the euro area, checkout shows the amount in your own currency, for example in US dollars or pounds."
     },
     {
       "q": "Can I play a purchased case on several devices?",
@@ -204,7 +204,7 @@
   "snd_tap": "Tap for sound",
   "play_free": "Start for free",
   "case_slug": "the-bridegroom-of-silberberg",
-  "case_title": "The Bridegroom of Silberberg – Murder Mystery Game, 1907 | Truth Files",
+  "case_title": "The Bridegroom of Silberberg – Murder Mystery Game, 1907",
   "case_description": "Saxony, 1907: on his wedding morning, the bridegroom is found dead in his armchair. A murder mystery game for one or a group, fully voiced. Act I is free.",
   "all_cases": "All cases",
   "hero_kicker": "True crime murder mystery game",

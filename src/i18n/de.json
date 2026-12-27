@@ -165,7 +165,7 @@
     },
     {
       "q": "Ist das Detektivspiel kostenlos?",
-      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Es gibt kein Abo."
+      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Es gibt kein Abo. Außerhalb des Euroraums, etwa in der Schweiz, zeigt dir die Kasse den Betrag in deiner Währung."
     },
     {
       "q": "Kann ich einen gekauften Fall auf mehreren Geräten spielen?",
@@ -204,7 +204,7 @@
   "snd_tap": "Für den Ton tippen",
   "play_free": "Gratis anspielen",
   "case_slug": "der-braeutigam-von-silberberg",
-  "case_title": "Der Bräutigam von Silberberg – Krimispiel nach wahrem Fall | Truth Files",
+  "case_title": "Der Bräutigam von Silberberg – Krimispiel nach wahrem Fall",
   "case_description": "Sachsen 1907: Am Hochzeitsmorgen sitzt der Bräutigam tot im Sessel. Krimispiel nach wahrem Fall, allein oder als Gruppe, voll vertont. Akt I gratis im Browser.",
   "all_cases": "Alle Fälle",
   "hero_kicker": "Krimispiel nach wahren Fällen",

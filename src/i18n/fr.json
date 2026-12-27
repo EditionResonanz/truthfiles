@@ -5,7 +5,7 @@
   "play_url": "spiel.html?lang=fr",
   "audio": "lp/audio/fr_prolog.mp3",
   "audio_len": "0:27",
-  "title": "Jeu d’enquête policière en ligne – Affaires vraies | Truth Files",
+  "title": "Jeu d’enquête policière en ligne, cas réels | Truth Files",
   "description": "Jeu d’enquête pour adultes, idéal pour une soirée à la maison : de vraies affaires criminelles à résoudre en solo, à deux ou jusqu’à 12. Acte I gratuit.",
   "og_title": "Truth Files – Le Fiancé de Silberberg",
   "og_description": "Aujourd’hui, on devait célébrer un mariage. Mais le fiancé est assis dans son fauteuil, mort. Une histoire vraie. Sauras-tu la résoudre ?",
@@ -167,7 +167,7 @@
     },
     {
       "q": "Ce jeu de détective est-il gratuit ?",
-      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Il n’y a pas d’abonnement."
+      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Il n’y a pas d’abonnement. Hors zone euro, par exemple en Suisse ou au Canada, la page de paiement affiche le montant dans ta monnaie."
     },
     {
       "q": "Puis-je jouer à une affaire achetée sur plusieurs appareils ?",
@@ -206,8 +206,8 @@
   "snd_tap": "Toucher pour activer le son",
   "play_free": "Essayer gratuitement",
   "case_slug": "le-fiance-de-silberberg",
-  "case_title": "Le Fiancé de Silberberg – Jeu d’enquête, histoire vraie | Truth Files",
-  "case_description": "Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, en solo ou en groupe. Acte I gratuit.",
+  "case_title": "Le Fiancé de Silberberg – Jeu d’enquête, histoire vraie",
+  "case_description": "Saxe, 1907 : le matin de ses noces, le fiancé est retrouvé mort dans son fauteuil. Jeu d’enquête d’après une histoire vraie, seul ou en groupe. Acte I gratuit.",
   "all_cases": "Toutes les affaires",
   "hero_kicker": "Jeu d’enquête · Histoires vraies",
   "hero_h": "De vrais crimes.<br><em>À toi d’enquêter.</em>",

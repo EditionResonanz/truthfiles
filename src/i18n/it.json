@@ -5,7 +5,7 @@
   "play_url": "spiel.html?lang=it",
   "audio": "lp/audio/it_prolog.mp3",
   "audio_len": "0:31",
-  "title": "Gioco investigativo su casi veri – True crime online | Truth Files",
+  "title": "Gioco investigativo online su casi veri | Truth Files",
   "description": "Gioco investigativo per adulti, ideale per una serata a casa: veri casi criminali da risolvere in solitaria, in due o fino a 12 persone. Atto I gratis.",
   "og_title": "Truth Files – Lo sposo di Silberberg",
   "og_description": "Oggi si dovevano celebrare le nozze. Ma lo sposo è morto, seduto nella sua poltrona. Una storia vera. Saprai risolverla?",
@@ -165,7 +165,7 @@
     },
     {
       "q": "Il gioco è gratis?",
-      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Non c’è nessun abbonamento."
+      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Non c’è nessun abbonamento. Fuori dalla zona euro, per esempio in Svizzera, la pagina di pagamento mostra l’importo nella tua valuta."
     },
     {
       "q": "Posso giocare un caso acquistato su più dispositivi?",
@@ -204,8 +204,8 @@
   "snd_tap": "Tocca per attivare l’audio",
   "play_free": "Prova gratis",
   "case_slug": "lo-sposo-di-silberberg",
-  "case_title": "Lo sposo di Silberberg – Gioco investigativo da una storia vera | Truth Files",
-  "case_description": "Sassonia 1907: la mattina delle nozze lo sposo è morto in poltrona. Gioco investigativo da una storia vera, in solitaria o in gruppo, tutto recitato. Atto I gratis.",
+  "case_title": "Lo sposo di Silberberg – Gioco investigativo, storia vera",
+  "case_description": "Sassonia 1907: la mattina delle nozze lo sposo è morto in poltrona. Gioco investigativo da una storia vera, da soli o in gruppo, tutto recitato. Atto I gratis.",
   "all_cases": "Tutti i casi",
   "hero_kicker": "Gioco investigativo tratto da casi veri",
   "hero_h": "Veri casi criminali.<br><em>Indaghi tu.</em>",

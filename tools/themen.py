@@ -22,7 +22,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
@@ -71,6 +71,8 @@ class Themen:
         t = d[l]
         if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost nurjs" href="#planen">{e(t["plan"]["knopf"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
+        if d['id'] == 'fern': return f'<a class="btn big" href="#akte">{e(t["btn"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn2"])}</a>'
+        if d['id'] == 'valentin': return f'<a class="btn big" href="#vorladung">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l, LAND[l][0])}">{e(t["btn2"])}</a>'
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
@@ -78,7 +80,8 @@ class Themen:
     def zuzweit(self, t, l):
         p = t['probe']; T = self.b['T'][l]
         platz = lambda i: f'<fieldset class="platzp" data-p="{i}"><legend>{e(p[f"p{i}"])}</legend><button type="button" data-w="e">{e(p["ja"])}</button><button type="button" data-w="z">{e(p["nein"])}</button><p class="fertig" hidden>{e(p["fertig"])}</p></fieldset>'
-        wege = ''.join(f'<article class="weg rv"><h3>{e(w["h"])}</h3><p>{e(w["p"])}</p><p class="gut">{e(w["gut"])}</p></article>' for w in t['wege'])
+        fern = lambda i, x: f'<a href="../{self.weg("fern", l)}">{e(x)}</a>' if i == 1 else e(x)   # zwei Geräte, zwei Orte: weiter zur Seite für Paare auf Entfernung
+        wege = ''.join(f'<article class="weg rv"><h3>{e(w["h"])}</h3><p>{e(w["p"])}</p><p class="gut">{fern(i, w["gut"])}</p></article>' for i, w in enumerate(t['wege']))
         abend = ''.join(f'<li><img src="{R}{ABEND[i]}.webp" alt="" loading="lazy"><h3>{e(a["h"])}</h3><p>{e(a["p"])}</p></li>' for i, a in enumerate(t['abend']))
         return f'''<section class="band probe" id="probe">
   <div class="inner">
@@ -151,7 +154,7 @@ class Themen:
 </section>
 <section class="band fernband">
   <div class="inner zwei">
-    <div class="rv"><h2>{e(t["fern_h"])}</h2><p class="lead">{e(t["fern_p"])}</p></div>
+    <div class="rv"><h2>{e(t["fern_h"])}</h2><p class="lead">{e(t["fern_p"])}</p><p>{self.links(l, "../", nur=("fern",))}</p></div>
     <div class="rv"><h2>{e(t["wer_h"])}</h2><p class="lead">{e(t["wer_p"])}</p></div>
   </div>
 </section>
@@ -213,6 +216,112 @@ class Themen:
 </section>
 <section class="band paper unterband"><div class="inner"><h2 class="rv">{e(t["unter_h"])}</h2><div class="unter">{unter}</div></div></section>
 <section class="band kiband"><div class="inner rv"><h2>{e(t["ki_h"])}</h2><p class="lead">{e(t["ki_p"])}</p></div></section>'''
+
+    def fern(self, t, l):
+        """Paare auf Entfernung: ein Rätsel in zwei Hälften (lp/fern.js). Ohne Skript stehen beide Hälften und die Auflösung lesbar da."""
+        r = t['r']; b = self.b; T = b['T']; d = next(x for x in self.D if x['id'] == 'fern')
+        def haelfte(h):
+            zeilen = ''.join(f'<div><dt>{e(x["n"])} <span>{e(x["b"])}</span></dt><dd>{e(x[h])}</dd></div>' for x in r['leute'])
+            return (f'<article class="zh z{h}"><header><h3>{e(r[h + "_h"])}</h3><p>{e(r[h + "_d"])}</p></header>'
+                    f'<button class="btn nurjs" type="button" data-nimm="{h}">{e(r[h + "_btn"])}</button><dl>{zeilen}</dl></article>')
+        namen = ''.join(f'<button type="button">{e(x["n"])}<span>{e(x["b"])}</span></button>' for x in r['leute'])
+        daten = json.dumps({'t': r['taeter'], 'f': [x.get('f', '') for x in r['leute']], 'ja_w': r['ja_w'], 'ja_p': r['ja_p'], 'ganz': r['loes'], 'kopiert': r['kopiert'],
+                            'l': {x: {'u': self.url(d, x), 'w': d[x]['r']['brief_w'], 'p': d[x]['r']['brief_p']} for x in self.L}}, ensure_ascii=False).replace('<', '\\u003c')
+        reihe = [l] + [x for x in self.L if x != l]
+        opt = ''.join(f'<option value="{x}">{e(T[x]["name"])}</option>' for x in reihe)
+        st = ''.join(f'<li class="stimme" lang="{x}"><button class="hoer" type="button" data-an="{e(T[x]["name"])}" data-aus="{e(T[x]["name"])}" data-ton="{R}lp/audio/{x}_mutter.mp3" aria-label="{e(t["play"])}: {e(T[x]["name"])}"><span class="hi" aria-hidden="true"></span><span class="hl">{e(T[x]["name"])}</span></button>'
+                     f'<blockquote class="mitlesen">{e(T[x]["verdict_q"])}</blockquote></li>' for x in reihe)
+        abend = ''.join(f'<li class="rv"><h3>{e(a["h"])}</h3><p>{e(a["p"])}</p></li>' for a in t['abend'])
+        return f'''<section class="band zweist" id="akte">
+  <div class="inner">
+    <h2 class="rv">{e(r["h"])}</h2>
+    <p class="lead rv">{e(r["p"])}</p>
+    <p class="zgesch rv">{e(r["gesch"])}</p>
+    <div class="zakte">
+      <div class="zpaar">
+        {haelfte('w')}
+        <div class="zfehlt nurjs">
+          <div class="zsend"><h3>{e(r["schick_h"])}</h3><p>{e(r["schick_p"])}</p>
+            <label>{e(r["sprache"])}<select>{opt}</select></label>
+            <p class="zbrief"></p>
+            <div class="zknopf"><button class="btn" type="button" data-teil hidden>{e(r["teil"])}</button><button class="btn ghost" type="button" data-kopier>{e(r["kopier"])}</button></div>
+            <p class="zmeld" role="status"></p></div>
+          <div><p class="zda" hidden>{e(r["da"])}</p></div>
+        </div>
+        {haelfte('p')}
+      </div>
+      <p class="zallein nurjs"><button type="button" data-beide>{e(r["allein"])}</button></p>
+      <div class="zfrage">
+        <h3>{e(r["frage"])}</h3><p>{e(r["frage_p"])}</p>
+        <div class="znamen nurjs">{namen}</div>
+        <p class="zant nurjs" role="status"></p>
+        <div class="zloes" hidden><p class="zja">{e(r["ja"])}</p><p class="zvor">{e(r["ja_vor"])}</p><p class="zsatz"></p><details><summary>{e(r["loes_h"])}</summary><p>{e(r["loes"])}</p></details></div>
+        <noscript><details><summary>{e(r["loes_h"])}</summary><p>{e(r["loes"])}</p></details></noscript>
+      </div>
+      <div class="zdanach" hidden><p>{e(r["danach"])}</p><a class="btn big" href="{self.gruppe(l)}">{e(r["danach_btn"])}</a></div>
+    </div>
+  </div>
+  <script type="application/json" id="fern-daten">{daten}</script>
+</section>
+<section class="band fspr">
+  <div class="inner zwei">
+    <div class="rv"><h2>{e(t["s_h"])}</h2><p class="lead">{e(t["s_p"])}</p><figure class="fbild"><img src="{R}lp/auguste.webp" alt="{e(T[l]["verdict_who"])}" width="560" height="746" loading="lazy"><figcaption>{e(T[l]["verdict_who"])}</figcaption></figure></div>
+    <ul class="stimmen rv">{st}</ul>
+  </div>
+</section>
+<section class="band paper"><div class="inner"><h2 class="rv">{e(t["a_h"])}</h2><ol class="leitung">{abend}</ol></div></section>'''
+
+    def valentin(self, t, l):
+        """Valentinstag zu zweit: Vorladung als Bild und Link (lp/valentin.js), je Fall Essen und Musik."""
+        b = self.b; v = t['v']; f = v['feld']; T = b['T']; d = next(x for x in self.D if x['id'] == 'valentin'); n0 = LAND[l][0]
+        name = lambda n, x=l: b['txt'](x, n)['case_h'].replace('\u00ad', ''); ort = lambda n, x=l: b['txt'](x, n)['case_meta'].split(' · ')[0]
+        faelle = ''.join(f'<label><input type="radio" name="fall" value="{n}"{" checked" if n == n0 else ""}><img src="{R}{b["COVER"][n]}.webp" alt="" width="800" height="450" loading="lazy">{e(ort(n))}</label>' for n in LAND[l])
+        gruende = ''.join(f'<option value="{i}">{e(g)}</option>' for i, g in enumerate(v['gruende'])) + f'<option value="x">{e(v["eigen"])}</option>'
+        reihe = [l] + [x for x in self.L if x != l]
+        spr = ''.join(f'<option value="{x}">{e(T[x]["name"])}</option>' for x in reihe)
+        antw = ''.join(f'<button type="button">{e(a)}</button>' for a in v['antworten'])
+        daten = json.dumps({'l': {x: {**d[x]['v']['doc'], 'u': self.url(d, x), 'gruende': d[x]['v']['gruende'], 'faelle': [f'{name(n, x)}, {ort(n, x)}' for n in (1, 2, 3, 4)], 'ort_p': d[x]['v']['ort_p'], 'nachricht': d[x]['v']['nachricht'], 'datei': d[x]['v']['datei']} for x in self.L},
+                            'weg': [f'../{b["slug"](l, n)}/' for n in (1, 2, 3, 4)], 'antw': v['antw'], 'kopiert': v['kopiert'], 'gesichert': v['gesichert'], 'papier': R + 'img/papier.webp', 'siegel': R + 'lp/buch/siegel_w.webp'}, ensure_ascii=False).replace('<', '\\u003c')
+        karten = ''.join(f'<li class="rv"><img src="{R}{b["COVER"][n]}.webp" alt="" width="800" height="450" loading="lazy"><h3>{e(ort(n))}</h3><p class="vname">{e(name(n))}</p><dl><dt>{e(t["essen_l"])}</dt><dd>{e(t["menue"][n - 1]["essen"])}</dd><dt>{e(t["musik_l"])}</dt><dd>{e(t["menue"][n - 1]["musik"])}</dd></dl><a href="../{b["slug"](l, n)}/">{e(t["akte_l"])}</a></li>' for n in LAND[l])
+        abend = ''.join(f'<li><h3>{e(a["h"])}</h3><p>{e(a["p"])}</p></li>' for a in t['abend'])
+        return f'''<section class="band vband" id="vorladung">
+  <div class="inner">
+    <h2 class="rv">{e(v["h"])}</h2>
+    <p class="lead rv">{e(v["p"])}</p>
+    <div class="vorl">
+      <div>
+        <form class="vfelder nurjs" autocomplete="off">
+          <label>{e(f["an"])}<input type="text" name="an" maxlength="30" placeholder="{e(v["doc"]["an_p"])}"></label>
+          <label>{e(f["von"])}<input type="text" name="von" maxlength="30" placeholder="{e(v["doc"]["von_p"])}"></label>
+          <label class="breit">{e(f["grund"])}<select name="grund">{gruende}</select></label>
+          <label class="breit veigen" hidden>{e(v["eigen_p"])}<input type="text" name="eigen" maxlength="90"></label>
+          <label class="vkurz">{e(f["tag"])}<input type="date" name="tag"></label>
+          <label class="vkurz">{e(f["zeit"])}<input type="time" name="zeit" value="19:30"></label>
+          <label>{e(f["ort"])}<input type="text" name="ort" maxlength="46" placeholder="{e(v["ort_p"])}"></label>
+          <label>{e(f["sprache"])}<select name="sprache">{spr}</select></label>
+          <fieldset><legend>{e(f["fall"])}</legend><div class="vfaelle">{faelle}</div></fieldset>
+        </form>
+        <div class="vda"><h3>{e(v["da_h"])}</h3><p>{e(v["da_p"])}</p><div class="vantw">{antw}</div><p class="vantwort" role="status"></p>
+          <div class="vdanach"><p>{e(v["weiter"])}</p><a class="btn vfallweg" href="../{b["slug"](l, n0)}/">{e(v["fall"])}</a></div>
+          <p><button class="btn ghost" type="button" data-gegen>{e(v["gegen"])}</button></p></div>
+      </div>
+      <div class="vblatt">
+        <canvas class="nurjs" width="1080" height="1500" role="img"></canvas>
+        <noscript><img class="vmuster" src="{R}lp/valentin/vorladung_{l}.webp" alt="{e(v["muster"])}" width="720" height="1000" loading="lazy"></noscript>
+        <p class="vknopf nurjs"><button class="btn" type="button" data-teil hidden>{e(v["teil"])}</button><button class="btn ghost" type="button" data-kopier>{e(v["kopier"])}</button><button class="btn ghost" type="button" data-bild>{e(v["bild"])}</button><button class="btn ghost" type="button" data-druck>{e(v["druck"])}</button></p>
+        <p class="vmeld" role="status"></p>
+        <img class="vdruck" alt="">
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="valentin-daten">{daten}</script>
+</section>
+<section class="band"><div class="inner"><h2 class="rv">{e(t["m_h"])}</h2><p class="lead rv">{e(t["m_p"])}</p><ul class="vkarten">{karten}</ul></div></section>
+<section class="band paper vabend"><div class="inner zwei"><img class="rv" src="{R}lp/valentin/akte.webp" alt="" width="1920" height="1080" loading="lazy"><div class="rv"><h2>{e(t["a_h"])}</h2><ol>{abend}</ol></div></div></section>
+<section class="band vwege"><div class="inner zwei">
+  <div class="rv"><h2>{e(t["z_h"])}</h2><p class="lead">{e(t["z_p"])}</p><a class="btn" href="../{self.weg("fern", l)}">{e(t["z_btn"])}</a></div>
+  <div class="rv"><h2>{e(t["g_h"])}</h2><p class="lead">{e(t["g_p"])}</p><a class="btn ghost" href="../{self.weg("gruppe", l)}">{e(t["g_btn"])}</a></div>
+</div></section>'''
 
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
@@ -285,7 +394,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d["bild"].replace("{l}", l)}.webp', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -319,7 +428,7 @@ class Themen:
             '## Facts', '',
             '- Players: solo, two people, or a group of 2 to 6 devices (up to 12 people); remote play works with a join code',
             '- Playing time: 1.5 to 3 hours per case',
-            f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, every other case EUR {b["PREIS"][2]}, cases 1 to 3 together EUR {b["PAKET"]}. One unlock covers a whole group.',
+            f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, every other case EUR {b["PREIS"][2]}, cases 1 to 3 together EUR {b["PAKET"]}. One unlock covers a whole group. Outside the euro area, checkout shows and charges the local currency, for example US dollars, British pounds, Canadian or Australian dollars, Swiss francs or Mexican pesos.',
             '- Languages: English, German, French, Italian, Spanish; all characters are voiced (AI voices) and every line can be read',
             '- Printable case files (PDF, standard and ink-saving) are included with an unlocked case',
             '- Names and some side settings are changed; the historical background is revealed after the player makes a charge',

@@ -1,0 +1,759 @@
+{
+ "id": "fern",
+ "bild": "lp/fern/zwei-staedte",
+ "de": {
+  "slug": "online-spiel-fuer-paare",
+  "fuss": "Für Paare auf Entfernung",
+  "title": "Onlinespiel zu zweit: ein Krimi für Paare auf Entfernung",
+  "description": "Onlinespiel für Paare an zwei Orten: Jeder hat andere Beweise, am Telefon findet ihr den Täter. Mit Gratis-Rätsel in zwei Hälften, jeder in seiner Sprache.",
+  "h1": "Ein Onlinespiel für Paare an zwei Orten",
+  "lead": "Ihr seid in zwei Städten und löst heute Abend denselben Mordfall. Jeder hat Beweise, die der andere nie gesehen hat. Wer den Täter finden will, muss reden.",
+  "btn": "Rätsel für euch zwei",
+  "btn2": "Gleich den ganzen Fall",
+  "r": {
+   "h": "Zwei Städte, eine Akte",
+   "p": "Ein Rätsel von drei Minuten, in der Mitte geteilt. Eine Hälfte behältst du, die andere schickst du ans andere Ende der Leitung. Dann ruft ihr euch an und lest euch vor, was ihr wisst.",
+   "gesch": "Februar 1908. Mila Orlan lebt in Wien, ihr Verlobter in Paris. Am 14. Februar wollen sie sich endlich wiedersehen. Im Nachtzug verschwindet ihr Verlobungsring. Beim Frühstück, lange nach Salzburg, trug sie ihn noch. Vier Menschen kommen infrage. In Wien hat ein Beamter notiert, was er bei der Abfahrt sah, in Paris ein anderer, was er bei der Ankunft fand.",
+   "w_ort": "Wien",
+   "p_ort": "Paris",
+   "w_h": "Wien, Abfahrt",
+   "w_d": "Westbahnhof, 13. Februar 1908, abends",
+   "p_h": "Paris, Ankunft",
+   "p_d": "Gare de l’Est, 14. Februar 1908, abends",
+   "w_btn": "Ich nehme Wien",
+   "p_btn": "Ich nehme Paris",
+   "leute": [
+    {
+     "n": "Viktor Selzer",
+     "b": "Weinhändler",
+     "w": "Steigt mit dem linken Arm in der Schlinge ein. Seine zwei Koffer trägt ein Gepäckträger.",
+     "p": "Unterschreibt mit rechts. Links kann er nichts halten, der Bahnarzt hat den Bruch gesehen.",
+     "f": "Der Arm ist wirklich gebrochen. Wien und Paris sagen dasselbe."
+    },
+    {
+     "n": "Madame Fournel",
+     "b": "Hutmacherin",
+     "w": "Bringt drei Hutschachteln mit. Die rote darf niemand anfassen.",
+     "p": "Hat nur noch zwei Hutschachteln. In der roten war ein Brauthut, den sie in Salzburg am Bahnsteig übergab. Die Braut bestätigt das per Telegramm.",
+     "f": "Eine Schachtel fehlt, das stimmt. Aber sie blieb in Salzburg, und danach trug Mila den Ring noch."
+    },
+    {
+     "n": "Josef Hruby",
+     "b": "Schlafwagen­schaffner",
+     "w": "Hat laut Dienstplan nur bis Salzburg Dienst.",
+     "p": "Nicht im Zug. Seine Ablösung sagt, er sei in Salzburg ausgestiegen.",
+     "f": "Er stieg in Salzburg aus, wie es im Dienstplan steht. Beim Frühstück danach trug Mila den Ring noch."
+    },
+    {
+     "n": "Leon Brandt",
+     "b": "Fotograf",
+     "w": "Gibt am Bahnhof seine einzige Kamera zur Reparatur, Schein Nr. 112. Steigt nur mit der leeren Kameratasche ein.",
+     "p": "Bittet, seine Kameratasche nicht zu öffnen. Darin liege ein Foto von der Fahrt, und Licht würde es zerstören."
+    }
+   ],
+   "taeter": 3,
+   "frage": "Wer hat den Ring?",
+   "frage_p": "Erst antippen, wenn ihr euch einig seid.",
+   "ja": "Ihr habt ihn.",
+   "ja_vor": "Hier ist deine Hälfte der Lösung. Lest sie euch vor, Wien zuerst.",
+   "ja_w": "„Brandts einzige Kamera steht in Wien beim Mechaniker …“",
+   "ja_p": "„… also kann er unterwegs nichts fotografiert haben. In der Tasche lag kein Foto, sondern der Ring.“",
+   "loes_h": "Auflösung",
+   "loes": "Leon Brandt hat den Ring. Seine einzige Kamera steht in Wien beim Mechaniker, also kann er unterwegs nichts fotografiert haben. In der Tasche lag kein Foto, sondern der Ring. Am Abend des 14. Februar trug Mila Orlan ihn wieder.",
+   "schick_h": "Jetzt fehlt noch die andere Hälfte",
+   "schick_p": "Schick sie dorthin, wo du gerade nicht bist.",
+   "sprache": "Dort liest man",
+   "teil": "Andere Hälfte schicken",
+   "kopier": "Link kopieren",
+   "kopiert": "Kopiert. Jetzt einfügen, abschicken, anrufen.",
+   "brief_p": "Ich habe die Notizen aus Wien, du bekommst die aus Paris. Ruf mich an, dann finden wir heraus, wer den Ring hat:",
+   "brief_w": "Ich habe die Notizen aus Paris, du bekommst die aus Wien. Ruf mich an, dann finden wir heraus, wer den Ring hat:",
+   "da": "Das ist deine Hälfte. Die andere liegt am anderen Ende der Leitung. Ruft euch an und lest euch vor, was ihr habt.",
+   "allein": "Gerade niemand am Telefon? Beide Hälften zeigen",
+   "danach": "Das war eine Lüge in drei Minuten. In einem ganzen Fall verteilen sich 26 bis 36 Beweise auf eure beiden Geräte, und mindestens zehn Menschen warten auf eure Fragen. Akt I ist für euch beide gratis.",
+   "danach_btn": "Ganzen Fall zu zweit starten"
+  },
+  "s_h": "Ein Fall, zwei Sprachen",
+  "s_p": "Du liest Deutsch, am anderen Ende der Leitung liest man Italienisch? Jedes Gerät hat seine eigene Sprache, und trotzdem ermittelt ihr im selben Fall. Hier ist dieselbe Zeugin in fünf Sprachen.",
+  "play": "Anhören",
+  "pause": "Anhalten",
+  "a_h": "So läuft euer Abend",
+  "abend": [
+   {
+    "h": "Verabreden",
+    "p": "Ein Abend, zwei Kopfhörer, etwas zu trinken auf beiden Seiten. Rechnet mit 1,5 bis 3 Stunden. Jeder Fall hat drei Akte, dazwischen ist gut Pause machen."
+   },
+   {
+    "h": "Tisch öffnen",
+    "p": "Einer öffnet den Tisch und schickt dem anderen den Code. Niemand braucht ein Konto, niemand muss etwas installieren."
+   },
+   {
+    "h": "Anrufen",
+    "p": "Telefon oder Videoanruf, wie ihr es immer macht. Das Spiel läuft daneben im Browser."
+   },
+   {
+    "h": "Ermitteln",
+    "p": "Die sechs Mappen des Falls verteilen sich auf euch beide. Was du findest, kennt der andere erst, wenn du davon erzählst oder es an die gemeinsame Pinnwand hängst."
+   },
+   {
+    "h": "Anklagen",
+    "p": "Zum Schluss füllt jeder die Anklage geheim aus. Dann deckt ihr gleichzeitig auf und seht, wie gut ihr euch kennt."
+   }
+  ],
+  "fakten_h": "Das Wichtigste vorab",
+  "fakten": [
+   [
+    "Personen",
+    "2, auf Wunsch bis zu 12 an höchstens 6 Geräten"
+   ],
+   [
+    "Dauer",
+    "1,5 bis 3 Stunden je Fall, Pausen jederzeit"
+   ],
+   [
+    "Geräte",
+    "je ein Handy, Tablet oder Computer mit Browser"
+   ],
+   [
+    "Preis",
+    "Akt I gratis, danach zahlt einer für beide: 2,99 € für Fall 1, 4,99 € für jeden anderen Fall"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch und Spanisch, für jedes Gerät einzeln"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ]
+  ],
+  "faq_h": "Fragen von Paaren auf Entfernung",
+  "faq": [
+   {
+    "q": "Müssen wir beide bezahlen?",
+    "a": "Nein. Akt I ist für euch beide gratis. Danach reicht eine einzige Freischaltung für den ganzen Tisch."
+   },
+   {
+    "q": "Kann jeder in seiner eigenen Sprache spielen?",
+    "a": "Ja. Jeder stellt an seinem Gerät Deutsch, Englisch, Französisch, Italienisch oder Spanisch ein. Texte und Stimmen wechseln mit, der Fall bleibt derselbe."
+   },
+   {
+    "q": "Ist ein Videoanruf eingebaut?",
+    "a": "Nein. Ruft euch an, wie ihr es immer tut. Am Telefon klappt es genauso gut wie mit Bild."
+   },
+   {
+    "q": "Was ist, wenn wir an einem Abend nicht fertig werden?",
+    "a": "Euer Tisch bleibt nach dem letzten Öffnen sieben Tage bestehen. Mit demselben Code macht ihr dort weiter, wo ihr aufgehört habt."
+   },
+   {
+    "q": "Geht das auch über Zeitzonen hinweg?",
+    "a": "Ja, solange ihr eine gemeinsame Stunde findet. Spielt dann an jedem Abend einen Akt."
+   }
+  ],
+  "schluss_h": "Wer ruft heute Abend wen an?"
+ },
+ "en": {
+  "slug": "long-distance-couples-game",
+  "fuss": "For long-distance couples",
+  "title": "Long-Distance Couples Game: Solve a Murder Mystery Online",
+  "description": "An online game for long-distance couples: each of you holds different evidence, and you catch the killer on a call. Free two-part puzzle, first act free.",
+  "h1": "An online game for long-distance couples",
+  "lead": "You are in two different cities, and tonight you are solving the same murder. Each of you holds evidence the other has never seen. To catch the killer, you have to talk.",
+  "btn": "Try the two-part puzzle",
+  "btn2": "Go straight to a full case",
+  "r": {
+   "h": "Two cities, one case file",
+   "p": "A three-minute puzzle, cut down the middle. You keep one half and send the other to the far end of the line. Then you get on a call and read each other what you know.",
+   "gesch": "February 1908. Mila Orlan lives in Vienna, her fiancé in Paris. On February 14 they will finally see each other again. On the night train, her engagement ring disappears. At breakfast, long after Salzburg, she was still wearing it. Four people could have taken it. In Vienna, an officer wrote down what he saw at departure. In Paris, another wrote down what he found on arrival.",
+   "w_ort": "Vienna",
+   "p_ort": "Paris",
+   "w_h": "Vienna, departure",
+   "w_d": "Westbahnhof, February 13, 1908, evening",
+   "p_h": "Paris, arrival",
+   "p_d": "Gare de l’Est, February 14, 1908, evening",
+   "w_btn": "I’ll take Vienna",
+   "p_btn": "I’ll take Paris",
+   "leute": [
+    {
+     "n": "Viktor Selzer",
+     "b": "wine merchant",
+     "w": "Boards with his left arm in a sling. A porter carries his two suitcases.",
+     "p": "Signs with his right hand. His left can’t hold a thing; the railway doctor has seen the break.",
+     "f": "The arm really is broken. Vienna and Paris agree."
+    },
+    {
+     "n": "Madame Fournel",
+     "b": "milliner",
+     "w": "Brings three hatboxes. Nobody is allowed to touch the red one.",
+     "p": "Has only two hatboxes left. The red one held a bridal hat, which she handed over on the platform in Salzburg. The bride confirms it by telegram.",
+     "f": "One box is missing, true. But it stayed in Salzburg, and after that Mila was still wearing the ring."
+    },
+    {
+     "n": "Josef Hruby",
+     "b": "sleeping-car attendant",
+     "w": "On duty only as far as Salzburg, according to the roster.",
+     "p": "Not on the train. The man who relieved him says he got off in Salzburg.",
+     "f": "He got off in Salzburg, just as the roster says. At breakfast, after that, Mila was still wearing the ring."
+    },
+    {
+     "n": "Leon Brandt",
+     "b": "photographer",
+     "w": "Hands in his only camera for repair at the station, ticket no. 112. Boards with nothing but the empty camera bag.",
+     "p": "Asks us not to open his camera bag. There is a photograph from the journey inside, he says, and light would ruin it."
+    }
+   ],
+   "taeter": 3,
+   "frage": "Who has the ring?",
+   "frage_p": "Tap a name only once you both agree.",
+   "ja": "You got him.",
+   "ja_vor": "Here is your half of the answer. Read them to each other, Vienna first.",
+   "ja_w": "“Brandt’s only camera is at the repair shop in Vienna …”",
+   "ja_p": "“… so he can’t have taken a photograph on the way. There was no picture in that bag. There was the ring.”",
+   "loes_h": "Solution",
+   "loes": "Leon Brandt has the ring. His only camera is at the repair shop in Vienna, so he can’t have taken a photograph on the way. There was no picture in that bag, there was the ring. By the evening of February 14, Mila Orlan was wearing it again.",
+   "schick_h": "Now the other half is missing",
+   "schick_p": "Send it to the place where you are not.",
+   "sprache": "Over there, they read",
+   "teil": "Send the other half",
+   "kopier": "Copy link",
+   "kopiert": "Copied. Paste it, send it, call.",
+   "brief_p": "I have the notes from Vienna, you get the ones from Paris. Call me and we’ll find out who has the ring:",
+   "brief_w": "I have the notes from Paris, you get the ones from Vienna. Call me and we’ll find out who has the ring:",
+   "da": "This is your half. The other one is at the far end of the line. Call each other and read out what you have.",
+   "allein": "Nobody on the line right now? Show both halves",
+   "danach": "That was one lie in three minutes. In a full case, 26 to 36 pieces of evidence are split between your two devices, and at least ten people are waiting for your questions. Act I is free for both of you.",
+   "danach_btn": "Start a full case together"
+  },
+  "s_h": "One case, two languages",
+  "s_p": "You read English, and the far end of the line reads Italian? Each device has its own language, and you are still working the same case. Here is one witness in five languages.",
+  "play": "Listen",
+  "pause": "Pause",
+  "a_h": "How your night goes",
+  "abend": [
+   {
+    "h": "Make it a date",
+    "p": "One evening, two pairs of headphones, something to drink at both ends. Allow 1.5 to 3 hours. Every case has three acts, and the gaps between them are good places to pause."
+   },
+   {
+    "h": "Open a table",
+    "p": "One of you opens the table and sends the other the code. Nobody needs an account, nobody has to install anything."
+   },
+   {
+    "h": "Call",
+    "p": "Phone or video, whatever you always use. The game runs next to it in the browser."
+   },
+   {
+    "h": "Investigate",
+    "p": "The six folders of the case are split between the two of you. The other one only learns what you find when you say it out loud or pin it to the shared board."
+   },
+   {
+    "h": "Accuse",
+    "p": "At the end, each of you fills in the charge in secret. Then you reveal at the same time and find out how well you know each other."
+   }
+  ],
+  "fakten_h": "The essentials",
+  "fakten": [
+   [
+    "Players",
+    "2, or up to 12 on as many as 6 devices"
+   ],
+   [
+    "Length",
+    "1.5 to 3 hours per case, pause whenever you like"
+   ],
+   [
+    "Devices",
+    "a phone, tablet or computer with a browser for each of you"
+   ],
+   [
+    "Price",
+    "Act I free, then one of you pays for both: €2.99 for case 1, €4.99 for any other case"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian and Spanish, set separately on each device"
+   ],
+   [
+    "Age",
+    "16+"
+   ]
+  ],
+  "faq_h": "Questions from long-distance couples",
+  "faq": [
+   {
+    "q": "Do we both have to pay?",
+    "a": "No. Act I is free for both of you. After that, a single unlock covers the whole table."
+   },
+   {
+    "q": "Can we each play in our own language?",
+    "a": "Yes. Each of you sets English, German, French, Italian or Spanish on your own device. Text and voices change with it, the case stays the same."
+   },
+   {
+    "q": "Is there a built-in video call?",
+    "a": "No. Call each other the way you always do. It works just as well on the phone as with a picture."
+   },
+   {
+    "q": "What if we don’t finish in one night?",
+    "a": "Your table stays open for seven days after you last used it. The same code takes you back to where you stopped."
+   },
+   {
+    "q": "Does it work across time zones?",
+    "a": "Yes, as long as you can find an hour you share. Play one act per evening."
+   }
+  ],
+  "schluss_h": "Who’s calling whom tonight?"
+ },
+ "fr": {
+  "slug": "jeu-a-deux-en-ligne",
+  "fuss": "Pour les couples à distance",
+  "title": "Jeu à deux en ligne : une enquête pour couple à distance",
+  "description": "Jeu à deux en ligne pour couples à distance : chacun a ses preuves, et vous trouvez le coupable au téléphone. Énigme gratuite en deux moitiés, acte I gratuit.",
+  "h1": "Un jeu à deux en ligne pour les couples à distance",
+  "lead": "Vous êtes dans deux villes, et ce soir vous élucidez le même meurtre. Chacun détient des preuves que l’autre n’a jamais vues. Pour trouver le coupable, il faut se parler.",
+  "btn": "Essayer l’énigme à deux",
+  "btn2": "Passer à une affaire entière",
+  "r": {
+   "h": "Deux villes, un dossier",
+   "p": "Une énigme de trois minutes, coupée en deux. Vous gardez une moitié et vous envoyez l’autre au bout du fil. Ensuite, vous vous appelez et chacun lit ce qu’il sait.",
+   "gesch": "Février 1908. Mila Orlan vit à Vienne, son fiancé à Paris. Le 14 février, ils vont enfin se revoir. Dans le train de nuit, sa bague de fiançailles disparaît. Au petit-déjeuner, bien après Salzbourg, elle la portait encore. Quatre personnes ont pu la prendre. À Vienne, un agent a noté ce qu’il a vu au départ. À Paris, un autre a noté ce qu’il a trouvé à l’arrivée.",
+   "w_ort": "Vienne",
+   "p_ort": "Paris",
+   "w_h": "Vienne, départ",
+   "w_d": "Westbahnhof, 13 février 1908, au soir",
+   "p_h": "Paris, arrivée",
+   "p_d": "Gare de l’Est, 14 février 1908, au soir",
+   "w_btn": "Je prends Vienne",
+   "p_btn": "Je prends Paris",
+   "leute": [
+    {
+     "n": "Viktor Selzer",
+     "b": "négociant en vins",
+     "w": "Monte à bord le bras gauche en écharpe. Un porteur se charge de ses deux valises.",
+     "p": "Signe de la main droite. De la gauche, il ne peut rien tenir : le médecin des chemins de fer a vu la fracture.",
+     "f": "Le bras est vraiment cassé. Vienne et Paris disent la même chose."
+    },
+    {
+     "n": "Madame Fournel",
+     "b": "modiste",
+     "w": "Apporte trois cartons à chapeaux. Personne n’a le droit de toucher au rouge.",
+     "p": "N’a plus que deux cartons à chapeaux. Le rouge contenait un chapeau de mariée, remis sur le quai à Salzbourg. La mariée le confirme par télégramme.",
+     "f": "Il manque un carton, c’est vrai. Mais il est resté à Salzbourg, et ensuite Mila portait encore la bague."
+    },
+    {
+     "n": "Josef Hruby",
+     "b": "conducteur du wagon-lit",
+     "w": "En service jusqu’à Salzbourg seulement, d’après le tableau de service.",
+     "p": "Absent du train. Son remplaçant dit qu’il est descendu à Salzbourg.",
+     "f": "Il est descendu à Salzbourg, comme l’indique le tableau de service. Au petit-déjeuner, après cela, Mila portait encore la bague."
+    },
+    {
+     "n": "Leon Brandt",
+     "b": "photographe",
+     "w": "Dépose son unique appareil photo en réparation à la gare, reçu n° 112. Ne monte qu’avec le sac vide de l’appareil.",
+     "p": "Demande qu’on n’ouvre pas son sac d’appareil photo. Il contiendrait une photo prise pendant le voyage, et la lumière la détruirait."
+    }
+   ],
+   "taeter": 3,
+   "frage": "Qui a la bague ?",
+   "frage_p": "Ne touchez un nom que lorsque vous êtes d’accord.",
+   "ja": "Vous l’avez démasqué.",
+   "ja_vor": "Voici votre moitié de la réponse. Lisez-les à voix haute, Vienne d’abord.",
+   "ja_w": "« L’unique appareil de Brandt est chez le réparateur, à Vienne… »",
+   "ja_p": "« … il n’a donc rien pu photographier en route. Dans le sac, il n’y avait pas de photo, mais la bague. »",
+   "loes_h": "Solution",
+   "loes": "C’est Leon Brandt qui a la bague. Son unique appareil est chez le réparateur, à Vienne : il n’a donc rien pu photographier en route. Dans le sac, il n’y avait pas de photo, mais la bague. Au soir du 14 février, Mila Orlan la portait de nouveau.",
+   "schick_h": "Il manque encore l’autre moitié",
+   "schick_p": "Envoyez-la là où vous n’êtes pas.",
+   "sprache": "Là-bas, on lit en",
+   "teil": "Envoyer l’autre moitié",
+   "kopier": "Copier le lien",
+   "kopiert": "Copié. Il reste à coller, envoyer, appeler.",
+   "brief_p": "J’ai les notes de Vienne, voici celles de Paris. Appelle-moi, et on trouvera qui a la bague :",
+   "brief_w": "J’ai les notes de Paris, voici celles de Vienne. Appelle-moi, et on trouvera qui a la bague :",
+   "da": "Voici votre moitié. L’autre est au bout du fil. Appelez-vous et lisez-vous ce que vous avez.",
+   "allein": "Personne au bout du fil ? Afficher les deux moitiés",
+   "danach": "C’était un mensonge en trois minutes. Dans une affaire entière, 26 à 36 pièces se répartissent entre vos deux appareils, et au moins dix personnes attendent vos questions. L’acte I est gratuit pour vous deux.",
+   "danach_btn": "Commencer une affaire à deux"
+  },
+  "s_h": "Une affaire, deux langues",
+  "s_p": "Vous lisez en français, et au bout du fil on lit en italien ? Chaque appareil a sa propre langue, et pourtant vous enquêtez sur la même affaire. Voici le même témoin en cinq langues.",
+  "play": "Écouter",
+  "pause": "Pause",
+  "a_h": "Le déroulé de votre soirée",
+  "abend": [
+   {
+    "h": "Prendre rendez-vous",
+    "p": "Une soirée, deux casques, quelque chose à boire de chaque côté. Comptez 1 h 30 à 3 h. Chaque affaire a trois actes, parfaits pour faire une pause."
+   },
+   {
+    "h": "Ouvrir une table",
+    "p": "L’un de vous ouvre la table et envoie le code à l’autre. Personne n’a besoin de compte, personne n’a rien à installer."
+   },
+   {
+    "h": "S’appeler",
+    "p": "Par téléphone ou en vidéo, comme d’habitude. Le jeu tourne à côté, dans le navigateur."
+   },
+   {
+    "h": "Enquêter",
+    "p": "Les six dossiers de l’affaire se répartissent entre vous deux. L’autre ne sait ce que vous trouvez que si vous le racontez ou si vous l’épinglez au tableau commun."
+   },
+   {
+    "h": "Accuser",
+    "p": "À la fin, chacun remplit l’acte d’accusation en secret. Puis vous révélez en même temps, et vous voyez à quel point vous vous connaissez."
+   }
+  ],
+  "fakten_h": "L’essentiel",
+  "fakten": [
+   [
+    "Joueurs",
+    "2, ou jusqu’à 12 sur 6 appareils au maximum"
+   ],
+   [
+    "Durée",
+    "1 h 30 à 3 h par affaire, pause à tout moment"
+   ],
+   [
+    "Appareils",
+    "un téléphone, une tablette ou un ordinateur avec navigateur pour chacun"
+   ],
+   [
+    "Prix",
+    "acte I gratuit, puis un seul de vous paie pour deux : 2,99 € pour l’affaire 1, 4,99 € pour chaque autre affaire"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien et espagnol, au choix sur chaque appareil"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ]
+  ],
+  "faq_h": "Questions des couples à distance",
+  "faq": [
+   {
+    "q": "Faut-il payer tous les deux ?",
+    "a": "Non. L’acte I est gratuit pour vous deux. Ensuite, un seul déblocage suffit pour toute la table."
+   },
+   {
+    "q": "Peut-on jouer chacun dans sa langue ?",
+    "a": "Oui. Chacun choisit le français, l’allemand, l’anglais, l’italien ou l’espagnol sur son appareil. Les textes et les voix suivent, l’affaire reste la même."
+   },
+   {
+    "q": "Y a-t-il un appel vidéo intégré ?",
+    "a": "Non. Appelez-vous comme d’habitude. Au téléphone, cela marche aussi bien qu’avec l’image."
+   },
+   {
+    "q": "Et si nous ne finissons pas en une soirée ?",
+    "a": "Votre table reste ouverte sept jours après la dernière utilisation. Avec le même code, vous reprenez là où vous vous êtes arrêtés."
+   },
+   {
+    "q": "Est-ce possible avec un décalage horaire ?",
+    "a": "Oui, tant que vous trouvez une heure en commun. Jouez alors un acte par soir."
+   }
+  ],
+  "schluss_h": "Qui appelle l’autre ce soir ?"
+ },
+ "it": {
+  "slug": "gioco-online-per-due",
+  "fuss": "Per coppie a distanza",
+  "title": "Gioco online per due: un giallo da risolvere a distanza",
+  "description": "Gioco online per due, anche a distanza: ognuno ha le sue prove e il colpevole lo trovate al telefono. Enigma gratis in due metà, primo atto gratis.",
+  "h1": "Un gioco online per due, anche a distanza",
+  "lead": "Siete in due città diverse e stasera risolvete lo stesso omicidio. Ognuno ha prove che l’altro non ha mai visto. Per trovare il colpevole dovete parlarvi.",
+  "btn": "Provate l’enigma in due",
+  "btn2": "Subito un caso intero",
+  "r": {
+   "h": "Due città, un fascicolo",
+   "p": "Un enigma di tre minuti, tagliato a metà. Una metà la tieni tu, l’altra la mandi all’altro capo del filo. Poi vi chiamate e vi leggete quello che sapete.",
+   "gesch": "Febbraio 1908. Mila Orlan vive a Vienna, il suo fidanzato a Parigi. Il 14 febbraio si rivedranno, finalmente. Sul treno di notte sparisce il suo anello di fidanzamento. A colazione, molto dopo Salisburgo, lo portava ancora. Quattro persone possono averlo preso. A Vienna un agente ha annotato ciò che ha visto alla partenza, a Parigi un altro ciò che ha trovato all’arrivo.",
+   "w_ort": "Vienna",
+   "p_ort": "Parigi",
+   "w_h": "Vienna, partenza",
+   "w_d": "Westbahnhof, 13 febbraio 1908, sera",
+   "p_h": "Parigi, arrivo",
+   "p_d": "Gare de l’Est, 14 febbraio 1908, sera",
+   "w_btn": "Io prendo Vienna",
+   "p_btn": "Io prendo Parigi",
+   "leute": [
+    {
+     "n": "Viktor Selzer",
+     "b": "commerciante di vini",
+     "w": "Sale con il braccio sinistro al collo. Le sue due valigie le porta un facchino.",
+     "p": "Firma con la destra. Con la sinistra non riesce a tenere nulla: il medico delle ferrovie ha visto la frattura.",
+     "f": "Il braccio è rotto davvero. Vienna e Parigi dicono la stessa cosa."
+    },
+    {
+     "n": "Madame Fournel",
+     "b": "modista",
+     "w": "Porta con sé tre cappelliere. Quella rossa non la può toccare nessuno.",
+     "p": "Ha solo due cappelliere. In quella rossa c’era un cappello da sposa, consegnato sul binario a Salisburgo. La sposa lo conferma per telegramma.",
+     "f": "Una cappelliera manca, è vero. Ma è rimasta a Salisburgo, e dopo Mila portava ancora l’anello."
+    },
+    {
+     "n": "Josef Hruby",
+     "b": "conduttore del vagone letto",
+     "w": "In servizio solo fino a Salisburgo, secondo il foglio dei turni.",
+     "p": "Non è sul treno. Il collega che gli ha dato il cambio dice che è sceso a Salisburgo.",
+     "f": "È sceso a Salisburgo, come dice il foglio dei turni. A colazione, più tardi, Mila portava ancora l’anello."
+    },
+    {
+     "n": "Leon Brandt",
+     "b": "fotografo",
+     "w": "In stazione lascia in riparazione la sua unica macchina fotografica, ricevuta n. 112. Sale solo con la borsa vuota della macchina.",
+     "p": "Chiede di non aprire la borsa della macchina fotografica. Dentro, dice, c’è una foto scattata in viaggio, e la luce la rovinerebbe."
+    }
+   ],
+   "taeter": 3,
+   "frage": "Chi ha l’anello?",
+   "frage_p": "Toccate un nome solo quando siete d’accordo.",
+   "ja": "L’avete preso.",
+   "ja_vor": "Ecco la tua metà della risposta. Leggetevele, prima Vienna.",
+   "ja_w": "«L’unica macchina fotografica di Brandt è dal riparatore, a Vienna…»",
+   "ja_p": "«… quindi in viaggio non può aver fotografato nulla. Nella borsa non c’era una foto, c’era l’anello.»",
+   "loes_h": "Soluzione",
+   "loes": "L’anello ce l’ha Leon Brandt. La sua unica macchina fotografica è dal riparatore, a Vienna, quindi in viaggio non può aver fotografato nulla. Nella borsa non c’era una foto, c’era l’anello. La sera del 14 febbraio Mila Orlan lo portava di nuovo.",
+   "schick_h": "Ora manca l’altra metà",
+   "schick_p": "Mandala là dove tu non sei.",
+   "sprache": "Là si legge in",
+   "teil": "Manda l’altra metà",
+   "kopier": "Copia il link",
+   "kopiert": "Copiato. Ora incolla, manda, chiama.",
+   "brief_p": "Io ho gli appunti di Vienna, tu ricevi quelli di Parigi. Chiamami e scopriamo chi ha l’anello:",
+   "brief_w": "Io ho gli appunti di Parigi, tu ricevi quelli di Vienna. Chiamami e scopriamo chi ha l’anello:",
+   "da": "Questa è la tua metà. L’altra è all’altro capo del filo. Chiamatevi e leggetevi quello che avete.",
+   "allein": "Nessuno all’altro capo? Mostra entrambe le metà",
+   "danach": "Questa era una bugia in tre minuti. In un caso intero da 26 a 36 prove si dividono fra i vostri due dispositivi, e almeno dieci persone aspettano le vostre domande. L’atto I è gratis per tutti e due.",
+   "danach_btn": "Cominciate un caso in due"
+  },
+  "s_h": "Un caso, due lingue",
+  "s_p": "Tu leggi in italiano e all’altro capo del filo si legge in inglese? Ogni dispositivo ha la sua lingua, eppure indagate sullo stesso caso. Ecco la stessa testimone in cinque lingue.",
+  "play": "Ascolta",
+  "pause": "Pausa",
+  "a_h": "Come va la vostra serata",
+  "abend": [
+   {
+    "h": "Datevi appuntamento",
+    "p": "Una sera, due paia di cuffie, qualcosa da bere da entrambe le parti. Calcolate da 1,5 a 3 ore. Ogni caso ha tre atti, e fra uno e l’altro si fa pausa volentieri."
+   },
+   {
+    "h": "Aprite un tavolo",
+    "p": "Uno di voi apre il tavolo e manda il codice all’altro. Nessuno ha bisogno di un account, nessuno deve installare niente."
+   },
+   {
+    "h": "Chiamatevi",
+    "p": "Al telefono o in videochiamata, come fate sempre. Il gioco sta lì accanto, nel browser."
+   },
+   {
+    "h": "Indagate",
+    "p": "Le sei cartelle del caso si dividono fra voi due. Quello che trovi, l’altro lo sa solo se glielo racconti o se lo appunti alla bacheca comune."
+   },
+   {
+    "h": "Accusate",
+    "p": "Alla fine ognuno compila la propria accusa in segreto. Poi scoprite le carte insieme e vedete quanto vi conoscete."
+   }
+  ],
+  "fakten_h": "L’essenziale",
+  "fakten": [
+   [
+    "Persone",
+    "2, oppure fino a 12 su un massimo di 6 dispositivi"
+   ],
+   [
+    "Durata",
+    "da 1,5 a 3 ore per caso, pausa quando volete"
+   ],
+   [
+    "Dispositivi",
+    "un cellulare, un tablet o un computer con browser a testa"
+   ],
+   [
+    "Prezzo",
+    "atto I gratis, poi paga uno per tutti e due: 2,99 € per il caso 1, 4,99 € per ogni altro caso"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese e spagnolo, a scelta su ogni dispositivo"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ]
+  ],
+  "faq_h": "Domande delle coppie a distanza",
+  "faq": [
+   {
+    "q": "Dobbiamo pagare tutti e due?",
+    "a": "No. L’atto I è gratis per entrambi. Poi basta un solo sblocco per tutto il tavolo."
+   },
+   {
+    "q": "Possiamo giocare ognuno nella propria lingua?",
+    "a": "Sì. Ognuno sceglie sul suo dispositivo italiano, tedesco, inglese, francese o spagnolo. Testi e voci cambiano, il caso resta lo stesso."
+   },
+   {
+    "q": "C’è una videochiamata integrata?",
+    "a": "No. Chiamatevi come fate sempre. Al telefono funziona bene quanto in video."
+   },
+   {
+    "q": "E se non finiamo in una sera?",
+    "a": "Il vostro tavolo resta aperto per sette giorni dall’ultimo utilizzo. Con lo stesso codice riprendete da dove vi eravate fermati."
+   },
+   {
+    "q": "Funziona anche con fusi orari diversi?",
+    "a": "Sì, purché troviate un’ora in comune. In quel caso giocate un atto per sera."
+   }
+  ],
+  "schluss_h": "Chi chiama chi, stasera?"
+ },
+ "es": {
+  "slug": "juego-online-para-dos",
+  "fuss": "Para parejas a distancia",
+  "title": "Juego online para dos: un misterio en pareja y a distancia",
+  "description": "Juego online para dos, también a distancia: cada uno tiene pruebas distintas y al culpable se le atrapa por teléfono. Enigma gratis en dos mitades.",
+  "h1": "Un juego online para dos, también a distancia",
+  "lead": "Dos ciudades distintas y, esta noche, el mismo asesinato por resolver. Cada uno tiene pruebas que el otro nunca ha visto. Para dar con el culpable hay que hablar.",
+  "btn": "Probar el enigma en pareja",
+  "btn2": "Ir directo a un caso completo",
+  "r": {
+   "h": "Dos ciudades, un expediente",
+   "p": "Un enigma de tres minutos, cortado por la mitad. Te quedas con una parte y envías la otra al otro lado de la línea. Después, una llamada: cada uno lee en voz alta lo que sabe.",
+   "gesch": "Febrero de 1908. Mila Orlan vive en Viena; su prometido, en París. El 14 de febrero van a verse por fin. En el tren nocturno desaparece su anillo de compromiso. En el desayuno, mucho después de Salzburgo, todavía lo llevaba. Cuatro personas pudieron llevárselo. En Viena, un agente anotó lo que vio a la salida. En París, otro anotó lo que encontró a la llegada.",
+   "w_ort": "Viena",
+   "p_ort": "París",
+   "w_h": "Viena, salida",
+   "w_d": "Westbahnhof, 13 de febrero de 1908, noche",
+   "p_h": "París, llegada",
+   "p_d": "Gare de l’Est, 14 de febrero de 1908, noche",
+   "w_btn": "Me quedo con Viena",
+   "p_btn": "Me quedo con París",
+   "leute": [
+    {
+     "n": "Viktor Selzer",
+     "b": "comerciante de vinos",
+     "w": "Sube con el brazo izquierdo en cabestrillo. Un mozo le lleva las dos maletas.",
+     "p": "Firma con la derecha. Con la izquierda no puede sostener nada: el médico del ferrocarril ha visto la fractura.",
+     "f": "El brazo está roto de verdad. Viena y París dicen lo mismo."
+    },
+    {
+     "n": "Madame Fournel",
+     "b": "modista de sombreros",
+     "w": "Trae tres sombrereras. Nadie puede tocar la roja.",
+     "p": "Solo le quedan dos sombrereras. En la roja iba un sombrero de novia que entregó en el andén de Salzburgo. La novia lo confirma por telegrama.",
+     "f": "Falta una sombrerera, es cierto. Pero se quedó en Salzburgo, y después Mila todavía llevaba el anillo."
+    },
+    {
+     "n": "Josef Hruby",
+     "b": "encargado del coche cama",
+     "w": "De servicio solo hasta Salzburgo, según el cuadro de turnos.",
+     "p": "No está en el tren. El compañero que lo relevó dice que se bajó en Salzburgo.",
+     "f": "Se bajó en Salzburgo, tal como dice el cuadro de turnos. Más tarde, en el desayuno, Mila todavía llevaba el anillo."
+    },
+    {
+     "n": "Leon Brandt",
+     "b": "fotógrafo",
+     "w": "Deja a reparar en la estación su única cámara, resguardo n.º 112. Sube solo con la bolsa vacía de la cámara.",
+     "p": "Pide que no se abra la bolsa de su cámara. Dentro, dice, hay una foto tomada en el viaje, y la luz la echaría a perder."
+    }
+   ],
+   "taeter": 3,
+   "frage": "¿Quién tiene el anillo?",
+   "frage_p": "Toca un nombre solo cuando haya acuerdo.",
+   "ja": "Caso resuelto.",
+   "ja_vor": "Aquí está tu mitad de la respuesta. Hay que leerlas en voz alta, primero Viena.",
+   "ja_w": "«La única cámara de Brandt está en el taller, en Viena…»",
+   "ja_p": "«… así que no pudo fotografiar nada por el camino. En la bolsa no había una foto, estaba el anillo».",
+   "loes_h": "Solución",
+   "loes": "El anillo lo tiene Leon Brandt. Su única cámara está en el taller, en Viena, así que no pudo fotografiar nada por el camino. En la bolsa no había una foto, estaba el anillo. La noche del 14 de febrero, Mila Orlan volvía a llevarlo.",
+   "schick_h": "Ahora falta la otra mitad",
+   "schick_p": "Envíala adonde tú no estás.",
+   "sprache": "Allí se lee en",
+   "teil": "Enviar la otra mitad",
+   "kopier": "Copiar enlace",
+   "kopiert": "Copiado. Ahora toca pegar, enviar y llamar.",
+   "brief_p": "Yo tengo las notas de Viena y tú recibes las de París. Llámame y averiguamos quién tiene el anillo:",
+   "brief_w": "Yo tengo las notas de París y tú recibes las de Viena. Llámame y averiguamos quién tiene el anillo:",
+   "da": "Esta es tu mitad. La otra está al otro lado de la línea. Haz la llamada: cada uno lee lo que tiene.",
+   "allein": "¿No hay nadie al otro lado? Mostrar las dos mitades",
+   "danach": "Eso fue una mentira en tres minutos. En un caso completo, entre 26 y 36 pruebas se reparten entre los dos dispositivos, y al menos diez personas esperan preguntas. El acto I es gratis para los dos.",
+   "danach_btn": "Empezar un caso en pareja"
+  },
+  "s_h": "Un caso, dos idiomas",
+  "s_p": "¿Tú lees en español y al otro lado de la línea se lee en inglés? Cada dispositivo tiene su propio idioma y, aun así, el caso es el mismo. Esta es la misma testigo en cinco idiomas.",
+  "play": "Escuchar",
+  "pause": "Pausa",
+  "a_h": "Así es la velada",
+  "abend": [
+   {
+    "h": "Quedar",
+    "p": "Una noche, dos pares de auriculares y algo de beber a cada lado. Conviene reservar de 1,5 a 3 horas. Cada caso tiene tres actos, y entre uno y otro se puede hacer una pausa."
+   },
+   {
+    "h": "Abrir una mesa",
+    "p": "Uno de los dos abre la mesa y le envía el código al otro. No hace falta cuenta ni instalar nada."
+   },
+   {
+    "h": "Llamar",
+    "p": "Por teléfono o por videollamada, como siempre. El juego funciona al lado, en el navegador."
+   },
+   {
+    "h": "Investigar",
+    "p": "Las seis carpetas del caso se reparten entre los dos. Lo que encuentras solo lo sabe el otro si se lo cuentas o lo clavas en el tablero común."
+   },
+   {
+    "h": "Acusar",
+    "p": "Al final, cada uno rellena su acusación en secreto. Luego se descubren las dos a la vez, y se ve cuánto se conocen."
+   }
+  ],
+  "fakten_h": "Lo esencial",
+  "fakten": [
+   [
+    "Personas",
+    "2, o hasta 12 en un máximo de 6 dispositivos"
+   ],
+   [
+    "Duración",
+    "de 1,5 a 3 horas por caso, con pausas cuando se quiera"
+   ],
+   [
+    "Dispositivos",
+    "un teléfono, una tableta o un ordenador con navegador para cada uno"
+   ],
+   [
+    "Precio",
+    "acto I gratis; después paga uno por los dos: 2,99 € por el caso 1, 4,99 € por cada uno de los demás"
+   ],
+   [
+    "Idiomas",
+    "español, alemán, inglés, francés e italiano, a elegir en cada dispositivo"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ]
+  ],
+  "faq_h": "Preguntas de parejas a distancia",
+  "faq": [
+   {
+    "q": "¿Tenemos que pagar los dos?",
+    "a": "No. El acto I es gratis para los dos. Después basta con un solo desbloqueo para toda la mesa."
+   },
+   {
+    "q": "¿Podemos jugar cada uno en su idioma?",
+    "a": "Sí. Cada uno elige en su dispositivo español, alemán, inglés, francés o italiano. Cambian los textos y las voces, el caso sigue siendo el mismo."
+   },
+   {
+    "q": "¿Incluye videollamada?",
+    "a": "No. Se habla como siempre, con la aplicación de costumbre. Por teléfono funciona tan bien como con imagen."
+   },
+   {
+    "q": "¿Y si no terminamos en una noche?",
+    "a": "La mesa sigue abierta siete días después del último uso. Con el mismo código se continúa donde se dejó."
+   },
+   {
+    "q": "¿Funciona con distintos husos horarios?",
+    "a": "Sí, siempre que haya una hora en común. En ese caso, un acto por noche."
+   }
+  ],
+  "schluss_h": "¿Quién llama a quién esta noche?"
+ }
+}

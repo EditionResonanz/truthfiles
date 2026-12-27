@@ -2,7 +2,7 @@
 "id": "hoer", "bild": "fall2/img/varietee", "bild_x": "50%",
 "de": {
  "slug": "krimi-hoerspiel-zum-mitraten", "fuss": "Krimi-Hörspiel zum Mitraten",
- "title": "Krimi-Hörspiel zum Mitraten: Du stellst die Fragen | Truth Files",
+ "title": "Krimi-Hörspiel zum Mitraten: Du stellst die Fragen",
  "description": "Krimi zum Mitraten, bei dem du ermittelst: Zeugen befragen, Stimmen vergleichen, Lügen erkennen. Hörproben hier, der erste Akt ist gratis.",
  "h1": "Krimi-Hörspiel zum Mitraten",
  "lead": "Beim Hörspiel ahnst du, wer lügt, und kannst nichts tun. Hier drückst du auf den Knopf und fragst nach. Truth Files erzählt wahre Kriminalfälle mit Stimmen, Musik und Geräuschen, und du führst die Ermittlung.",
@@ -156,7 +156,7 @@
   ],
   [
    "Idiomas",
-   "Español, inglés, francés y alemán"
+   "Español, inglés, francés, italiano y alemán"
   ]
  ],
  "faq_h": "Preguntas sobre la ficción interactiva",

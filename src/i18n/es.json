@@ -165,7 +165,7 @@
   },
   {
    "q": "¿Es un juego de detectives gratis?",
-   "a": "El primer acto de cada caso es gratis, sin cuenta y sin publicidad. Para seguir investigando, desbloqueas el caso con un único pago: el resto del caso 1 por 2,99 €, cada uno de los demás por 4,99 €, o los casos 1 a 3 juntos por 9,99 €. No hay suscripción."
+   "a": "El primer acto de cada caso es gratis, sin cuenta y sin publicidad. Para seguir investigando, desbloqueas el caso con un único pago: el resto del caso 1 por 2,99 €, cada uno de los demás por 4,99 €, o los casos 1 a 3 juntos por 9,99 €. No hay suscripción. Fuera de la zona euro, por ejemplo en México, la página de pago muestra el importe en tu moneda."
   },
   {
    "q": "¿Puedo jugar un caso comprado en varios dispositivos?",
@@ -204,8 +204,8 @@
  "snd_tap": "Toca para activar el sonido",
  "play_free": "Probar gratis",
  "case_slug": "el-novio-de-silberberg",
- "case_title": "El novio de Silberberg – Juego de detectives, caso real | Truth Files",
- "case_description": "Sajonia, 1907: la mañana de su boda, el novio aparece muerto en su sillón. Juego de detectives basado en un caso real, para una persona o en grupo. Acto I gratis.",
+ "case_title": "El novio de Silberberg – Juego de detectives, caso real",
+ "case_description": "Sajonia, 1907: la mañana de su boda, el novio aparece muerto en su sillón. Juego de detectives basado en un caso real, a solas o en grupo. Acto I gratis.",
  "all_cases": "Todos los casos",
  "hero_kicker": "Juego de detectives · Casos reales",
  "hero_h": "Crímenes reales.<br><em>Investigas tú.</em>",

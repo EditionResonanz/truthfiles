@@ -142,3 +142,9 @@ if (bg && !bg.closest('.hsticky') && !matchMedia('(prefers-reduced-motion: reduc
 
 /* „Zum Fall“ öffnet die Akte gleich: Die Fallseite beginnt von selbst, ohne noch einmal „Akte öffnen“ zu fragen (lp/site.js) */
 document.querySelectorAll('.akten a[data-fall]').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('[data-kauf]')) return; try { sessionStorage.setItem('tf_auf', a.dataset.fall); } catch (x) {} }));
+
+/* Englisch gilt für zwei Länder: „From the USA“ oder „From Britain“ steht nur auf dem Fall aus dem Land des Geräts (lp/waehrung.js liest die Zeitzone) */
+(function () {
+  const land = {USD: 'us', GBP: 'gb'}[window.tfGeld && window.tfGeld.waehrung];
+  if (land) document.querySelectorAll('.heimp[data-land="' + land + '"]').forEach(s => { s.hidden = false; });
+})();

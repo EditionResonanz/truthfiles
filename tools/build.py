@@ -11,7 +11,8 @@ Fallseiten: Fall 1 steht in src/i18n/xx.json. Jeder weitere Fall hat eine Datei
 src/faelle/fallN.json (Bilder, Spuren, Texte je Sprache); sie überschreibt die
 Texte von Fall 1, die Vorlage src/case.html bleibt dieselbe.
 """
-import glob, html, json, os, re, sys, urllib.parse
+import glob, hashlib, html, json, os, re, sys, urllib.parse
+from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import themen
 
@@ -79,7 +80,7 @@ def more(l, R, cls='case2 rv'):
     t = T[l]; out = []
     for i, n in enumerate(sorted(MORE)):
         c, u = MORE[n]; m = t['more_cases'][i]
-        out.append(f'<a class="{cls}" href="{slug(l, n)}/" data-fall="fall{n}"><img src="{R}{PLAKAT.get(n, c)}.webp" alt="{e(m["h"])}" loading="lazy" width="1000" height="1333">'
+        out.append(f'<a class="{cls}" href="{slug(l, n)}/" data-fall="fall{n}">{band(l, n)}<img src="{R}{PLAKAT.get(n, c)}.webp" alt="{e(m["h"])}" loading="lazy" width="1000" height="1333">'
                    f'<div class="c2t"><span class="stamp" data-owned="{e(t["owned"])}">{e(t["buy_tag"])}</span>'
                    f'<p class="meta">{e(t["case_no"].replace("{n}", str(n)))} · {e(m["ort"])}</p><p class="meta eck">{e(txt(l, n)["case_meta"].split(" · ", 1)[1])}</p><h3>{e(m["h"])}</h3><p>{e(m["p"])}</p>'
                    f'<p class="c2l">{e(t["buy_line"])}</p><span class="btn">{e(t["open_case"])}</span><span class="kbtn" role="button" tabindex="0" data-kauf="fall{n}">{e(t["buy_btn"])}</span></div></a>')
@@ -87,6 +88,10 @@ def more(l, R, cls='case2 rv'):
 def heim(l, n):
     land = next(x[3] for x in SOON_ALL if x[1] == n)
     return HEIM_TXT.get(l, {}).get(land, '') if land in HEIMAT.get(l, []) else ''
+def band(l, n):
+    """Schild „Aus deinem Land“ auf der Fallkarte der Startseite. Eine Sprache, zwei Länder (Englisch): beide versteckt, lp/home.js zeigt das passende."""
+    land = 'de' if n == 1 else next(x[3] for x in SOON_ALL if x[1] == n); s = HEIM_TXT.get(l, {}).get(land, '')
+    return f'<span class="heimp"{f" data-land=\"{land}\" hidden" if len(HEIM_TXT[l]) > 1 else ""}>{e(s)}</span>' if s else ''
 home_url = lambda l: f'{BASE}/{l}/'
 case_url = lambda l, n=1: f'{BASE}/{l}/{slug(l, n)}/'
 plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
@@ -203,7 +208,7 @@ def home(l):
         'TRUST': ''.join(f'<li>{e(x)}</li>' for x in t['trust']),
         'STORY': ''.join(f'<p class="cap"><span>{e(x)}</span></p>' for x in t['story']),
         'HOW': '\n        '.join(f'<li><img src="{R}lp/{s["img"]}.webp" alt="" loading="lazy"><span class="no">{["I","II","III","IV"][i]}</span><h3>{e(s["h"])}</h3><p>{e(s["p"])}</p></li>' for i, s in enumerate(t['how2'])),
-        'CASE1_NO': e(t['case_no'].replace('{n}', '1')),
+        'CASE1_NO': e(t['case_no'].replace('{n}', '1')), 'BAND1': band(l, 1),
         'SOON': '\n        '.join(f'<figure class="soonc rv{" heim" if heim(l, n) else ""}">{f'<span class="heimp">{e(heim(l, n))}</span>' if heim(l, n) else ''}<img src="{R}{c}.webp" alt="" loading="lazy"><figcaption><b>{e(t["case_no"].replace("{n}", str(n)))}</b>{e(o or t["soon_p"])}</figcaption></figure>' for c, n, o in soon(l) if n not in MORE),
         'MORE': more(l, R),
         'GRP': '\n        '.join(f'<div class="grp" data-fuer="{i + 1}"><h3>{e(g["h"])} <span>{e(g["n"])}</span></h3><p>{e(g["p"])}</p></div>' for i, g in enumerate(t['grp'])),
@@ -214,7 +219,7 @@ def home(l):
         'STATS': ''.join(f'<li><b data-n="{x["n"]}">{x["n"]}</b><span>{e(x["t"])}</span></li>' for x in t['stats']),
         'PRINT_URL': GROUP_URL + '?lang=' + l,
         'ABEND_URL': THEMEN.weg('gruppe', l),
-        'GRP_THEMEN': THEMEN.links(l, '', nur=('zuzweit', 'gruppe', 'druck')),
+        'GRP_THEMEN': THEMEN.links(l, '', nur=('zuzweit', 'fern', 'gruppe', 'druck') + (('valentin',) if date.today() <= date(2027, 2, 14) else ())),   # Valentinstag nur bis zum Tag selbst
         'FEATS': '\n      '.join(f'<div class="feat rv"><h3>{e(f["h"])}</h3><p>{e(f["p"])}</p></div>' for f in t['feats']),
         'JSONLD': jsonld_home(l),
         'I18N': json.dumps({k: t[k] for k in ('fenster', 'auftritt')}, ensure_ascii=False).replace('</', '<\\/'),
@@ -404,14 +409,26 @@ nf = f'''<!DOCTYPE html>
 '''
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 
+# Stand je Seite (src/stand.json): Das Datum in Sitemap und Auszeichnung wechselt nur, wenn sich Text oder Bilder der Seite ändern.
+# Suchmaschinen richten sich nur nach Daten, die nachweislich stimmen. Fußzeile, Navigation, Skripte und Versionsnummern zählen nicht.
+STAND = json.load(open(src('stand.json'), encoding='utf-8')) if os.path.exists(src('stand.json')) else {}
+def stand(url):
+    weg = url[len(BASE) + 1:]; pfad = os.path.join(ROOT, weg, 'index.html'); h = open(pfad, encoding='utf-8').read()
+    kern = re.sub(r'\?v=\d+', '', re.sub(r'(?s)<(script|style|footer|nav)\b.*?</\1>', '', h)); k = hashlib.sha256(kern.encode()).hexdigest()[:12]
+    if STAND.get(weg, [''])[0] != k: STAND[weg] = [k, date.today().isoformat()]
+    neu = re.sub(r'("dateModified": ")[^"]*', r'\g<1>' + STAND[weg][1], h)
+    if neu != h: open(pfad, 'w', encoding='utf-8').write(neu)
+    return STAND[weg][1]
+
 # Sitemap: Startseiten und Fallseiten mit Sprachpaaren und Hauptbild. Die Spiele selbst (spiel.html, fall2/, fall3/) stehen auf noindex.
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for f, bilder in [(home_url, ['lp/og.jpg'])] + [((lambda l, n=n: case_url(l, n)), [OG[n]] + ([F[n]['bild'] + '.webp'] if n > 1 else [])) for n in FAELLE] + THEMEN.sitemap():
     for l in LANGS:
-        sm.append(f'<url><loc>{f(l)}</loc><lastmod>{site["lastmod"]}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS)
+        sm.append(f'<url><loc>{f(l)}</loc><lastmod>{stand(f(l))}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{f(x)}"/>' for x in LANGS)
                   + f'<xhtml:link rel="alternate" hreflang="x-default" href="{f(site["default"])}"/>' + ''.join(f'<image:image><image:loc>{BASE}/{i}</image:loc></image:image>' for i in bilder) + '</url>')
 sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
+open(src('stand.json'), 'w', encoding='utf-8').write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(STAND[k])}' for k in sorted(STAND)) + '\n}\n')
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(THEMEN.llms())
 import seiten; seiten.build(ROOT, LANGS)
 print('gebaut:', ', '.join(LANGS))
