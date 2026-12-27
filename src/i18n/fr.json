@@ -167,7 +167,7 @@
     },
     {
       "q": "Ce jeu de détective est-il gratuit ?",
-      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Il n’y a pas d’abonnement. Hors zone euro, par exemple en Suisse ou au Canada, la page de paiement affiche le montant dans ta monnaie."
+      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou trois affaires au choix pour 9,99 €, cinq pour 14,99 €, six pour 17,99 €. Il n’y a pas d’abonnement. Hors zone euro, par exemple en Suisse ou au Canada, la page de paiement affiche le montant dans ta monnaie."
     },
     {
       "q": "Puis-je jouer à une affaire achetée sur plusieurs appareils ?",
@@ -356,7 +356,7 @@
   "buy_tag": "Acte I gratuit",
   "buy_line": "Affaire complète à débloquer",
   "owned": "Débloquée",
-  "prices_note": "L’acte I de chaque affaire est gratuit. Tu débloques la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Un seul paiement, sans abonnement.",
+  "prices_note": "L’acte I de chaque affaire est gratuit. Tu débloques la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou trois affaires au choix pour 9,99 €, cinq pour 14,99 €, six pour 17,99 €. Un seul paiement, sans abonnement.",
   "more_kicker": "Autres dossiers",
   "f2_h": "La Chanteuse d’Islington",
   "f3_h": "La Rançon de Kenwood", "f4_h": "Les Disparues de Montmartre", "f5_h": "Le Silence de Bologne", "f6_h": "L’Édition spéciale de Manhattan",
@@ -371,7 +371,7 @@
   "gplay_btn": "Télécharger sur Google Play",
   "install_andere": "Autres appareils : iPhone, iPad, ordinateur",
   "facebook": "Truth Files sur Facebook",
-  "paket": "Lot de trois : affaires 1 à 3",
+  "paket": "Lot : {n} affaires au choix",
   "orte_kicker": "Les lieux",
   "auftritt": {
     "licht": "Allumer la lampe",
@@ -543,7 +543,7 @@
     },
     {
       "q": "Combien coûte « Le Fiancé de Silberberg » ?",
-      "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour les affaires 1 à 3. Ni abonnement ni publicité."
+      "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour trois affaires au choix (cinq pour 14,99 €, six pour 17,99 €). Ni abonnement ni publicité."
     }
   ],
   "abend_p": "Chacun prend son téléphone et le salon devient un commissariat. Rien à préparer : le jeu vous guide dans l’affaire et donne une voix à chaque personnage.",

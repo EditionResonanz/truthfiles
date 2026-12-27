@@ -165,7 +165,7 @@
     },
     {
       "q": "Ist das Detektivspiel kostenlos?",
-      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Es gibt kein Abo. Außerhalb des Euroraums, etwa in der Schweiz, zeigt dir die Kasse den Betrag in deiner Währung."
+      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, drei Fälle nach Wahl für 9,99 €, fünf für 14,99 €, sechs für 17,99 €. Es gibt kein Abo. Außerhalb des Euroraums, etwa in der Schweiz, zeigt dir die Kasse den Betrag in deiner Währung."
     },
     {
       "q": "Kann ich einen gekauften Fall auf mehreren Geräten spielen?",
@@ -354,7 +354,7 @@
   "buy_tag": "Akt I gratis",
   "buy_line": "Ganzer Fall zum Freischalten",
   "owned": "Freigeschaltet",
-  "prices_note": "Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Einmalig, kein Abo.",
+  "prices_note": "Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, drei Fälle nach Wahl für 9,99 €, fünf für 14,99 €, sechs für 17,99 €. Einmalig, kein Abo.",
   "more_kicker": "Weitere Akten",
   "f2_h": "Die Sängerin von Islington",
   "f3_h": "Das Lösegeld von Kenwood", "f4_h": "Die Vermissten von Montmartre", "f5_h": "Das Schweigen von Bologna", "f6_h": "Das Extrablatt von Manhattan",
@@ -369,7 +369,7 @@
   "gplay_btn": "Bei Google Play laden",
   "install_andere": "Andere Geräte: iPhone, iPad, Rechner",
   "facebook": "Truth Files auf Facebook",
-  "paket": "Dreierpaket: Fall 1 bis 3",
+  "paket": "Paket: {n} Fälle nach Wahl",
   "orte_kicker": "Schauplätze",
   "auftritt": {
     "licht": "Lampe anzünden",
@@ -541,7 +541,7 @@
     },
     {
       "q": "Was kostet „Der Bräutigam von Silberberg“?",
-      "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für Fall 1 bis 3. Es gibt kein Abo und keine Werbung."
+      "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für drei Fälle nach Wahl (fünf für 14,99 €, sechs für 17,99 €). Es gibt kein Abo und keine Werbung."
     }
   ],
   "abend_p": "Jeder nimmt sein Handy, und das Wohnzimmer wird zur Wachstube. Vorbereiten müsst ihr nichts, denn das Spiel führt euch durch den Fall und spricht alle Figuren.",

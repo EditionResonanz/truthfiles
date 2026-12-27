@@ -240,20 +240,22 @@ async function playPreise(){
 let playPr = null;   // zuletzt gelesene Preise aus Google Play (für die Knöpfe im Spiel und stimmePreis)
 const playSumme = (pr, a, b) => { const x = pr && pr['#'] && pr['#'][a], y = pr && pr['#'] && pr['#'][b]; if (!x || !y || x.c !== y.c || !isFinite(x.v + y.v)) return ''; return new Intl.NumberFormat(document.documentElement.lang || 'de', {style: 'currency', currency: x.c}).format(x.v + y.v); };
 let playNoch = false;
-async function playPruefen(sku, token){
-  const r = await mitFrist(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler()})}, 30000);
+async function playPruefen(sku, token, partner){
+  const r = await mitFrist(KASSE + '/play/pruefen', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sku, token, spieler: spieler(), ...(partner ? {partner} : {})})}, 30000);
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.ok){ const f = new Error(d.grund || 'play'); f.endgueltig = r.status === 402; throw f; }   // 404 (Produkt unbekannt) ist ein Einstellungsfehler, kein Entzug (M01)
   if (d.spaeter && !playNoch){ playNoch = true; setTimeout(() => { playWiederherstellen().catch(() => {}); }, 60000); }   // Prüfung 23.12. (H05): einmal je Seite, sonst beim nächsten Start
   merken(d.faelle || (PRODUKTE[sku] ? PRODUKTE[sku].faelle : []), null, 'play', d.stimme || []);
+  paketMerken(d.paket); await gutscheinSichern(d, token);
   return d;
 }
 async function playKaufen(sku){
+  const partner = partnerJetzt();
   const req = new PaymentRequest([{supportedMethods: PLAY, data: {sku}}], {total: {label: 'Total', amount: {currency: 'EUR', value: '0'}}});
   const res = await req.show();
   // M28: complete() genau einmal; ein Fehler beim Schließen des Dialogs zählt nicht als gescheiterter Kauf
   let fehler = null;
-  try { await playPruefen(sku, res.details.purchaseToken); } catch (e) { fehler = e; }
+  try { await playPruefen(sku, res.details.purchaseToken, partner); } catch (e) { fehler = e; }
   try { await res.complete(fehler ? 'fail' : 'success'); } catch (e) {}
   if (fehler) throw fehler;
 }
@@ -266,11 +268,12 @@ async function playWiederherstellen(){
   if (typeof d.listPurchases !== 'function') return 0;
   const liste = await d.listPurchases();
   if (!Array.isArray(liste)) throw new Error('liste');
-  let n = 0, sicher = true; const da = new Set(), daS = new Set();
+  let n = 0, sicher = true, pf = 0; const da = new Set(), daS = new Set();
   for (const p of liste){
-    try { const e = await playPruefen(p.itemId, p.purchaseToken); (e.faelle || []).forEach(f => da.add(f)); (e.stimme || []).forEach(f => daS.add(f)); n++; }
+    try { const e = await playPruefen(p.itemId, p.purchaseToken); (e.faelle || []).forEach(f => da.add(f)); (e.stimme || []).forEach(f => daS.add(f)); if (e.paket) pf += e.paket.frei; n++; }
     catch (e) { if (!e.endgueltig) sicher = false; }
   }
+  if (pf) paketMerken({frei: pf});
   if (sicher){
     const s = lesen(), weg = s.play.filter(f => !da.has(f)), wegS = s.sp.filter(f => !daS.has(f));
     if (weg.length || wegS.length){ s.play = s.play.filter(f => !weg.includes(f)); s.sp = s.sp.filter(f => !wegS.includes(f)); schreiben(vereint(s)); passWeg(); }
@@ -284,7 +287,7 @@ function playStill(){ const go = () => { playWiederherstellen().catch(() => {});
 // ---------- Stripe (Browser) ----------
 // Vor dem Weg zur Kasse merken, woher der Kauf kam und worum es geht (f = Fälle, s = Fälle mit Live-Stimme).
 function wegMerken(f, s){
-  try { localStorage.setItem('tf_kauf_ziel', location.pathname + location.search.replace(/([?&])kauf=[^&]*/, '$1') + location.hash); localStorage.setItem('tf_kauf_wahl', JSON.stringify({f, s, t: Date.now()})); } catch (e) {}
+  try { localStorage.setItem('tf_kauf_ziel', location.pathname + location.search.replace(/([?&])(?:kauf|partner)=[^&]*/g, '$1') + location.hash); localStorage.setItem('tf_kauf_wahl', JSON.stringify({f, s, t: Date.now()})); } catch (e) {}
 }
 function webKaufen(produkt, lang, mitStimme){
   const p = PRODUKTE[produkt];
@@ -292,7 +295,7 @@ function webKaufen(produkt, lang, mitStimme){
   const u = new URL(KASSE + '/kauf/' + (mitStimme ? MIT[produkt].web : p.web));
   u.searchParams.set('spieler', spieler()); u.searchParams.set('lang', lang);
   if (p.fall) u.searchParams.set('fall', p.fall);
-  location.href = u.toString();
+  location.href = mitPartner(u).toString();
 }
 // Nachkauf nur der Live-Stimme zu einem schon gekauften Fall (art 'fall') oder für alle drei (art 'alle').
 function stimmeKaufen(fall, art, lang){
@@ -300,7 +303,7 @@ function stimmeKaufen(fall, art, lang){
   const u = new URL(KASSE + '/kauf/' + (art === 'alle' ? 'stimme_paket' : 'stimme_fall'));
   u.searchParams.set('spieler', spieler()); u.searchParams.set('lang', lang);
   if (art !== 'alle') u.searchParams.set('fall', fall);
-  location.href = u.toString();
+  location.href = mitPartner(u).toString();
 }
 // Offene Zahlungen: Die Sitzungsnummer bleibt im Gerät (tf_kauf_offen), bis die Kasse sie bestätigt hat.
 // So geht eine bezahlte Bestellung auch bei Netzabbruch auf dem Rückweg nicht verloren.
@@ -336,7 +339,8 @@ async function sitzungPruefen(id){
   try { r = await mitFrist(KASSE + '/pruefen?sitzung=' + id, {}, 15000); d = await r.json(); } catch (e) { return 'netz'; }
   const eintrag = offene().find(x => x.id === id) || {id, t: Date.now()}, ohne = () => offene().filter(x => x.id !== id);
   const fa = (d && Array.isArray(d.faelle) && d.faelle) || [], st = (d && Array.isArray(d.stimme) && d.stimme) || [];
-  if (d && d.ok && (fa.length || st.length)){
+  if (d && d.ok && (fa.length || st.length || d.paket || d.geschenk)){
+    paketMerken(d.paket); if (d.geschenk){ bezahltG = d.geschenk; gutscheinMerken(d.geschenk); }
     bezahlt = [...new Set(bezahlt.concat(fa))]; bezahltS = [...new Set(bezahltS.concat(st))]; if (!belege.includes(id)) belege.push(id); belegFuer[id] = fa.concat(st);
     merken(fa, d.gutschriften, 'web', st);
     const k = klaerung();
@@ -432,22 +436,29 @@ function zumZiel(){
   let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); localStorage.removeItem('tf_kauf_wahl'); } catch (e) {}
   if (!istKaufseite()) return false;
   if (!/^\/[^/]/.test(ziel)) ziel = '';
+  // Gutschein gekauft: Code zeigen und zum Gestalten führen.
+  if (bezahltG && !bezahlt.length){
+    const main = document.querySelector('main'), sp = sprache(), P = TP[sp]; if (!main) return false;
+    main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(P.fertT)}</h1><p>${esc(fuell(P.fertX, {n: bezahltG.n}))}</p>${codeKasten(bezahltG.code)}<p><a class="kfb" href="${esc(gutUrl(bezahltG, sp))}">${esc(P.gest)}</a></p><p><button type="button" class="kfb zwei" data-ko>${esc(P.kop)}</button></p><p class="kfg">${esc(P.fertMail)}</p><p><a class="kfh" href="/${sp}/">${esc(B[sp].heim)}</a></p>`;
+    main.setAttribute('role', 'status'); ganz(main); kopierer(main.querySelector('[data-ko]'), bezahltG.code, P); return true;
+  }
+  const pf = paketStandMem || 0;   // frisch gekauftes Paket: noch frei
   // nurS: Es wurde nur die Live-Stimme gekauft (Nachkauf zu einem schon gekauften Fall).
   const nurS = !bezahlt.length && bezahltS.length > 0;
   const sp = sprache(), L = B[sp], fs = (nurS ? bezahltS : bezahlt.length ? bezahlt : alle()).slice().sort();
-  const main = document.querySelector('main'); if (!main || !fs.length) return false;
+  const main = document.querySelector('main'); if (!main || (!fs.length && !pf)) return false;
   // Kann das Gerät nicht speichern, lebt die Freischaltung nur in diesem Fenster. Dann sagt die Seite das offen
   // und gibt den Beleg im Link mit: Die nächste Seite lässt ihn von der Kasse bestätigen und öffnet den Fall.
   const zl = lesen(), fl = nurS ? fs.some(f => !zl.stimme.includes(f)) : (fs.some(f => !zl.faelle.includes(f)) || bezahltS.some(f => !zl.stimme.includes(f)));
   const mit = (u, f) => { if (!fl || !belege.length) return u; const bl = belege.filter(x => f && belegFuer[x].includes(f)).pop() || belege[belege.length - 1]; const h = u.indexOf('#'), kopf = h < 0 ? u : u.slice(0, h); return kopf + (kopf.indexOf('?') < 0 ? '?' : '&') + 'kauf=' + bl + (h < 0 ? '' : u.slice(h)); };
   // Kauf von der Startseite aus: zurück zur Startseite, dort wird „Freigeschaltet“ sichtbar auf die Fallkarte gestempelt (lp/frei.js).
-  if (!fl && !nurS && /^\/(de|en|fr|it|es)\/$/.test(ziel.split(/[?#]/)[0]) && !klaerung()){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', (bezahltS.length ? L.zDazu + ' ' : '') + L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
+  if (!fl && !nurS && !pf && /^\/(de|en|fr|it|es)\/$/.test(ziel.split(/[?#]/)[0]) && !klaerung()){ try { sessionStorage.setItem('tf_stempel', JSON.stringify(fs)); sessionStorage.setItem('tf_stempel_text', (bezahltS.length ? L.zDazu + ' ' : '') + L.mehrG); setTimeout(() => location.replace(ziel.split('#')[0]), 500); return true; } catch (e) {} }
   // Kauf aus einem Gruppenraum: zuerst zurück in genau diesen Raum (die Freischaltung gilt dort für den ganzen Tisch).
   const gruppe = /^\/g\//.test(ziel);
   const zf = fallVon(ziel), app = STORE && fl ? '&quelle=twa' : /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
   const adr = f => f === zf ? ziel : (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + app;
   const reihe = zf && fs.includes(zf) ? [zf].concat(fs.filter(f => f !== zf)) : fs;
-  const titel = nurS ? (fs.length === 1 ? L.zEins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 && ALLE.every(f => fs.includes(f)) ? L.zAlle : L.zMehr)
+  const titel = !fs.length ? T[sp].ok : nurS ? (fs.length === 1 ? L.zEins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 && ALLE.every(f => fs.includes(f)) ? L.zAlle : L.zMehr)
     : fs.length === 1 ? L.eins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 && ALLE.every(f => fs.includes(f)) ? L.alle : L.mehr;
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(fl ? L.dankFl : L.dank)}</p>`
     + (!nurS && bezahltS.length ? `<p>${esc(L.zDazu)}</p>` : '')
@@ -455,14 +466,17 @@ function zumZiel(){
     + (klaerung() && klaerung().id ? `<p class="kfw" role="alert">${esc(klaerText(klaerung()))}</p>` : '')
     + (gruppe ? `<p><a class="kfb" href="${esc(mit(ziel))}">${esc(T[sp].gruppe)}</a></p>` : '')
     + reihe.map((f, i) => `<p><a class="kfb${i || gruppe ? ' zwei' : ''}" href="${esc(mit(adr(f), f))}">${esc(reihe.length === 1 && !gruppe ? (nurS ? L.zLos : L.los) : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
+    + (pf ? `<p><button type="button" class="kfb zwei" data-mehr>${esc(fuell(TP[sp].mehr, {n: pf}))}</button></p>` : '')
     + (fl ? '' : `<p class="kfg">${esc(L.mehrG)}</p>`) + `<p><a class="kfh" href="${esc(zf || gruppe || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
   main.setAttribute('role', 'status'); ganz(main);
+  if (pf) main.querySelector('[data-mehr]').addEventListener('click', () => wahlBlatt({frei: pf, lang: sp, onFrei: neu => { bezahlt = [...new Set(bezahlt.concat(neu))]; try { localStorage.setItem('tf_kauf_ziel', ziel); } catch (e) {} zumZiel(); }}));
   return true;
 }
 // Auf der Rückkehrseite bleibt jeder Zustand ohne Erfolg dauerhaft stehen (kein Hinweis, der nach Sekunden verschwindet):
 // Klärfall mit Kaufnummer, oder „noch nicht bestätigt“ mit Knopf zum erneuten Prüfen.
 function standSeite(art, id){
   if (!istKaufseite()) return false;
+  if (art === 'leer'){ const g = gutscheine().pop(); if (g && Date.now() - g.t < 24 * 3600e3){ bezahltG = g; if (zumZiel()) return true; } }
   const main = document.querySelector('main'); if (!main) return false;
   const sp = sprache(), L = T[sp];
   const kopf = {klaerung: L.klaerT, wartet: L.wartT, netz: L.netzT, nein: L.neinT, leer: L.leerT}[art];
@@ -524,7 +538,7 @@ async function webWiederherstellen(email){
 async function webCode(email, code, frei){
   const r = await mitFrist(KASSE + '/wiederherstellen/code', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({email, code, spieler: spieler(), frei})}, 30000);
   const d = await r.json().catch(() => ({}));
-  if (d.ok){ try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {} passWeg(); merken(d.faelle || [], d.gutschriften, 'wieder', d.stimme || []); return {faelle: d.faelle || [], stimme: d.stimme || []}; }
+  if (d.ok){ try { localStorage.setItem('tf_geraet_t', String(Date.now())); } catch (e) {} passWeg(); merken(d.faelle || [], d.gutschriften, 'wieder', d.stimme || []); paketMerken(d.paket); (d.geschenke || []).forEach(gutscheinMerken); return {faelle: d.faelle || [], stimme: d.stimme || [], paket: d.paket, geschenke: d.geschenke || []}; }
   if (d.grund === 'geraete_voll') return {voll: d.geraete || []};
   throw new Error(d.grund || 'fehler');
 }
@@ -577,16 +591,17 @@ async function codeAusAdresse(){
 
 // ---------- Zusatz „Freies Verhör mit Live-Stimme“: Schalter der Kasse und Verhörpass ----------
 // Die Kasse meldet auf GET /, ob der Zusatz gerade verkauft wird. Gemerkt für zehn Minuten; ohne Antwort gilt „nein“.
-let zusatzStand = null, zusatzT = 0;
+let zusatzStand = null, zusatzT = 0, angebotStand = null;   // angebotStand: welche Pakete und Gutscheine die Kasse verkauft
+const angebotAus = d => { const z = (x, l) => (Array.isArray(x) ? l.filter(n => x.includes(n)) : []); return {wahl: z(d && d.wahl, [3, 5, 6]), geschenk: z(d && d.geschenk, [3, 5]), partner: !!(d && d.partner === true)}; };
 async function zusatzAn(){
   if (zusatzStand !== null && Date.now() - zusatzT < 10 * 60e3) return zusatzStand;   // N03: auch auf offener Seite nach zehn Minuten neu fragen
   zusatzStand = null;
-  try { const c = JSON.parse(sessionStorage.getItem('tf_zusatz') || 'null'); if (c && Date.now() - c.t < 10 * 60e3){ zusatzStand = !!c.an; zusatzT = c.t; return zusatzStand; } } catch (e) {}
+  try { const c = JSON.parse(sessionStorage.getItem('tf_zusatz') || 'null'); if (c && Date.now() - c.t < 10 * 60e3){ zusatzStand = !!c.an; angebotStand = angebotAus(c.p); partnerOffen = angebotStand.partner; zusatzT = c.t; return zusatzStand; } } catch (e) {}
   try {
     const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 2500);
     const d = await (await fetch(KASSE + '/', {signal: ab.signal})).json(); clearTimeout(uhr);
-    zusatzStand = !!(d && d.stimme === true); zusatzT = Date.now();
-    try { sessionStorage.setItem('tf_zusatz', JSON.stringify({an: zusatzStand, t: Date.now()})); } catch (e) {}
+    zusatzStand = !!(d && d.stimme === true); angebotStand = angebotAus(d); partnerOffen = angebotStand.partner; zusatzT = Date.now();
+    try { sessionStorage.setItem('tf_zusatz', JSON.stringify({an: zusatzStand, p: angebotStand, t: Date.now()})); } catch (e) {}
     return zusatzStand;
   } catch (e) { return false; }   // nicht gemerkt: der nächste Aufruf fragt erneut
 }
@@ -769,14 +784,19 @@ async function schranke(o){
   const mitPreis = p => !zs ? '' : imApp ? (pr[sSku(p)] ? playSumme(pr, p, sSku(p)) || preis(p) + ' + ' + pr[sSku(p)] : '') : en ? MIT[p].summeEn : MIT[p].summe;
   const hier = (ohne, mit) => { const a = imApp ? '' : ort(ohne, sp); return a ? `<em data-ohne="${esc(a)}" data-mit="${esc(ort(mit, sp))}">${esc(a)}</em>` : ''; };
   const kauf = (p, erst, text, klein) => `<button class="tfkk${erst ? '' : ' zwei'}" data-p="${p}"><span>${text}${klein}${mitPreis(p) ? `<small class="tfkzm">${esc(L.zMit.replace('{a}', fest(preis(p))).replace('{b}', fest(p === 'paket3' ? zB : zA)))}</small>` : ''}</span><i class="tfkpr"><b data-ohne="${esc(preis(p))}" data-mit="${esc(mitPreis(p))}">${esc(preis(p))}</b>${hier(preis(p), mitPreis(p))}</i></button>`;
-  const haken = zs ? `<label class="tfkz${will ? ' vor' : ''}"><input type="checkbox" class="zs"><span><b>${esc(L.zDazu)}</b>${esc(L.zX)}<small>${esc(paket && zB ? L.zPlus.replace('{a}', zA).replace('{b}', zB) : L.zPlus1.replace('{a}', zA))}</small></span></label>` : '';
   const genau = !imApp && ort('€1.00', sp) ? ' ' + esc(L.ortK) : '';
   let kopf = o.titel || L.titel, text = o.text || '', mitte = '', fuss = '';
+  // Freie Fälle im eigenen Paket gehen immer vor: Dann gibt es hier nichts zu kaufen. Sonst die wählbaren Pakete, das größte zuerst und nie mehr Fälle, als noch fehlen.
+  const P = TP[sp], ang = modus === 'fall' ? await paketAngebot() : {wahl: [], geschenk: [], preis: {}}, pfrei = modus === 'fall' ? await paketFrei() : 0;
+  const wahlN = klHier || offene().some(x => !x.ok) || ang.wahl.filter(n => n <= Object.keys(FUER).filter(f => !hat(f)).length).reverse();
+  const wahlK = (n, erst) => `<button class="tfkk${erst ? '' : ' zwei'}" data-w="${n}"><span>${esc(fuell(P.wahl, {n}))}${imApp ? '' : ` <i class="tfkr">−${wahlStatt(n, fall, en).spar}${en ? '' : ' '}%</i>`}<small>${esc(fuell(P.wahlKl, {m: n - 1}))}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', wahlStatt(n, fall, en).statt))}</small>${zs ? `<small class="tfkzm">${esc(P.ohneS)}</small>` : ''}</span><b>${esc(imApp ? ang.preis['wahl' + n] : wahlPreis(n, sp))}</b></button>`;
   const bedW = {fr: 'fr/conditions-de-vente', it: 'it/condizioni-di-vendita', es: 'es/condiciones-de-compra'}[sp];
   const bed = bedW && !imApp ? ` <a href="https://truthfiles.app/${bedW}/" target="_blank" rel="noopener" style="color:inherit">${esc(L.bed)}</a>` : '';   // Kaufbedingungen: nur Französisch, Italienisch und Spanisch
+  const haken = zs ? `<label class="tfkz${will ? ' vor' : ''}"><input type="checkbox" class="zs"><span><b>${esc(L.zDazu)}</b>${esc(L.zX)}<small>${esc(paket && zB && !ang.wahl.length ? L.zPlus.replace('{a}', zA).replace('{b}', zB) : L.zPlus1.replace('{a}', zA))}</small></span></label>` : '';
   if (modus === 'kennen'){ kopf = L.kennT; text = gruppe ? (STORE ? L.kennXGApp : L.kennXG) : STORE ? L.kennXApp : L.kennX; }
   else if (modus === 'stimme'){ kopf = L.zH; text = L.zX; }
   if (modus === 'kennen') mitte = '';
+  else if (pfrei){ text = P.mitX; mitte = `<button class="tfkk pk" type="button"><span>${esc(P.mit)}<small>${esc(fuell(P.mitKl, {n: pfrei}))}</small></span></button>`; }
   else if (playWeg || (ohnePreis && modus === 'fall')) mitte = `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`;
   else if (wartet) mitte = `<p class="tfkt">${esc(klHier ? klaerText(kl) : modus === 'stimme' ? L.zPruef : L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`;
   else if (modus === 'stimme'){
@@ -786,7 +806,7 @@ async function schranke(o){
       + (alleS ? `<button class="tfkk zwei" data-s="alle"><span>${esc(L.zAlle)}</span><i class="tfkpr"><b>${esc(zB)}</b>${hier(zB)}</i></button>` : '');
     fuss = `<p class="tfkf">${esc(L.zEinmal)} ${esc(imApp ? L.play : L.web)}.${genau} ${esc(L.zKlein)}${bed}</p>`;
   } else {
-    mitte = haken + (paket
+    mitte = haken + (wahlN.length ? wahlN.map((n, i) => wahlK(n, !i)).join('') + kauf(eigen, false, esc(fall === 'fall1' ? L.frei1 : L.nur), einf) : paket
       && (!imApp || pr.paket3) ? kauf('paket3', true, `${esc(L.alle)}${imApp ? '' : ` <i class="tfkr">${esc(L.spar.replace('{s}', einzel3()[2]))}</i>`}`, `<small>${esc(L.alleKl)}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', einzel3()[en ? 1 : 0]))}</small>`)
         + kauf(eigen, false, esc(fall === 'fall1' ? L.frei1 : L.nur), einf)
       : kauf(eigen, true, esc(fall === 'fall1' ? L.frei1 : L.frei), einf));
@@ -800,9 +820,10 @@ async function schranke(o){
   const w = document.createElement('div'); w.className = 'tfk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'tfkTitel');
   w.innerHTML = `<div class="tfkb" tabindex="-1"><h2 id="tfkTitel">${esc(kopf)}</h2>${text ? `<p class="tfkt">${esc(text)}</p>` : ''}
     ${mitte}
+    ${/data-[pws]=/.test(mitte) ? partnerPlatz() : ''}
     ${fuss}
     ${modus === 'kennen' ? feldH + zeile : zeile + feldH}</div>`;
-  document.body.appendChild(w); ganz(w);
+  document.body.appendChild(w); partnerFeld(w, sp); ganz(w);
   try { new MutationObserver(() => ganz(w.querySelector('.tfkm'))).observe(w.querySelector('.tfkm'), {childList: true}); } catch (e) {}
   zaehl(modus === 'stimme' ? 'Kaufblatt Live-Stimme' : modus === 'kennen' ? 'Kauf bestätigen gezeigt' : o.quelle === 'karte' ? 'Kaufblatt von der Fallkarte' : o.quelle === 'spiel' ? 'Kaufblatt im Spiel' : o.quelle === 'verhoer' ? 'Kaufblatt aus dem Verhör' : 'Schranke gezeigt', fall);
   const msg = w.querySelector('.tfkm'), zu = () => { document.removeEventListener('keydown', tasten, true); w.remove(); try { if (vorher && vorher.focus && document.contains(vorher)) vorher.focus(); } catch (e) {} };
@@ -855,6 +876,19 @@ async function schranke(o){
     if (mit && hat(fall)){ zu(); frei(); setTimeout(() => { schranke({fall, lang: o.lang, stimme: true, quelle: 'kauf2', meldung: L.zJetzt}).catch(() => {}); }, 400); return; }
     fertig();
   }));
+  const pk = w.querySelector('.pk'); if (pk) pk.addEventListener('click', async () => {
+    pk.disabled = true; msg.textContent = L.warte; let d = null; try { d = await faelleHolen([fall]); } catch (e) {}
+    if (await fertig()){ zaehl('Paketfall gewählt', fall); return; }
+    pk.disabled = false; if (d && d.grund === 'zu_viele') return neuAuf(P.vielG); msg.textContent = grundP(P, L, d);
+  });
+  w.querySelectorAll('.tfkk[data-w]').forEach(b => b.addEventListener('click', async () => {
+    const n = Number(b.dataset.w); msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · wahl' + n);
+    if (!imApp) return paketKaufen('wahl', n, sp, fall);
+    try { await playKaufen(ang.sku[n]); } catch (e) { msg.textContent = playFehler(e); return; }
+    // Der Fall, bei dem gekauft wurde, geht gleich auf. Klappt das gerade nicht, bietet das neu geöffnete Blatt „Mit deinem Paket freischalten“ an.
+    try { await faelleHolen([fall]); } catch (e) {}
+    if (!(await fertig())) neuAuf(L.fehler);
+  }));
   w.querySelectorAll('.tfkk[data-s]').forEach(b => b.addEventListener('click', async () => {
     const art = b.dataset.s === 'alle' ? 'alle' : 'fall';
     msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · Live-Stimme ' + (art === 'alle' ? 'für alle drei' : 'für diesen Fall'));
@@ -873,10 +907,10 @@ async function schranke(o){
   });
   w.querySelector('.sp').addEventListener('click', () => { zaehl('Später', fall + (modus === 'fall' ? '' : modus === 'stimme' ? ' · Live-Stimme' : ' · Kauf bestätigen')); zu(); if (o.onSpaeter) o.onSpaeter(); });
   // Wiederherstellen in zwei Schritten: E-Mail-Adresse → Code aus der Mail. Das Feld nimmt auch einen Freischaltcode (ohne @).
-  const feld = w.querySelector('.tfkw input'), fk = w.querySelector('.tfkw button'), box = w.querySelector('.tfkw'), gl = w.querySelector('.tfkg');
-  const frei2 = imApp || STORE;   // in der Store-App nimmt das Feld Adresse oder Freischaltcode
+  const box = w.querySelector('.tfkm').previousElementSibling, feld = box.querySelector('input'), fk = box.querySelector('button'), gl = w.querySelector('.tfkg');
+  const frei2 = imApp || STORE || ang.geschenk.length > 0;   // in der Store-App nimmt das Feld Adresse oder Freischaltcode
   let stufe = 'mail', adresse = '';
-  const stufeMail = () => { stufe = 'mail'; feld.maxLength = 254; feld.type = frei2 ? 'text' : 'email'; feld.value = ''; feld.removeAttribute('inputmode'); feld.autocomplete = frei2 ? 'off' : 'email'; feld.placeholder = frei2 ? L.mailApp : L.mail; feld.setAttribute('aria-label', feld.placeholder); fk.textContent = L.holen; gl.innerHTML = ''; };
+  const stufeMail = () => { stufe = 'mail'; feld.maxLength = 254; feld.type = frei2 ? 'text' : 'email'; feld.inputMode = frei2 ? 'email' : ''; feld.value = ''; feld.removeAttribute('inputmode'); feld.autocomplete = frei2 ? 'off' : 'email'; feld.placeholder = frei2 ? L.mailApp : L.mail; feld.setAttribute('aria-label', feld.placeholder); fk.textContent = L.holen; gl.innerHTML = ''; };
   const stufeCode = () => { stufe = 'code'; feld.type = 'text'; feld.value = ''; feld.setAttribute('inputmode', 'numeric'); feld.autocomplete = 'one-time-code'; feld.maxLength = 8; feld.placeholder = L.code6; feld.setAttribute('aria-label', L.code6); fk.textContent = L.code6K; feld.focus(); };
   const grund = e => { const g = e && e.message; return g === 'code_falsch' ? L.codeFalsch : g === 'code_abgelaufen' ? L.codeAlt : g === 'zu_oft' ? L.zuOft : g === 'freigaben_voll' ? L.gfreiVoll : g === 'versand' ? L.versand : g === 'spaeter' ? L.spaeterK : g === 'code_ungueltig' ? L.codeFalsch : L.fehler; };
   // Wiederhergestellt, aber das Gesuchte ist nicht dabei: Blatt neu aufbauen (der Besitz hat sich geändert) und sagen, was fehlt.
@@ -894,6 +928,8 @@ async function schranke(o){
       }
       gl.innerHTML = '';
       if (await fertig()) return;
+      if (e.paket && e.paket.frei && modus === 'fall') return neuAuf();
+      if (e.geschenke.length && !e.faelle.length){ zu(); return schenken({lang: sp}); }
       if (e.faelle.length) return dabeiNicht(e.faelle);
       msg.textContent = L.keine;
     } catch (e) { msg.textContent = grund(e); if (e && e.message === 'code_abgelaufen') stufeMail(); }
@@ -912,6 +948,7 @@ async function schranke(o){
     const m = feld.value.trim(); if (!m) return;
     if (stufe === 'code') return einloesen();
     msg.textContent = L.warte;
+    if (tfCode(m) || /^TF-/i.test(m)){ zu(); return gutscheinBlatt({code: m, lang: sp, vor: fall, onFrei: () => (hat(fall) ? frei() : schranke({...o, wieder: false})), onSpaeter: o.onSpaeter}); }
     if (m.indexOf('@') < 0){
       try { const da = await codeEinloesen(m); if (await fertig()) return; if (da.length) return modus === 'fall' ? neuAuf(L.wh.replace('{f}', liste(L, da.slice().sort()))) : dabeiNicht(da); msg.textContent = L.codeNein; } catch (e) { msg.textContent = L.fehler; }
       return;
@@ -930,6 +967,247 @@ async function schranke(o){
   else if (o.wieder && wd) wdAuf();
 }
 
+// ---------- Partnercode ----------
+// Wer über einen Partner kommt (Podcast, Blog), hat dessen Kürzel in der Adresse (?partner=…) oder tippt es im Kaufblatt ein.
+// Es bleibt im Arbeitsspeicher dieser Seite, nichts davon landet auf dem Gerät. Die Kasse speichert es erst mit dem Kauf.
+const partnerLesen = x => { const c = String(x || '').trim().toLowerCase(); return /^[a-z0-9]{3,20}$/.test(c) ? c : ''; };
+let partnerCode = partnerLesen((/[?&]partner=([^&#]*)/.exec(location.search) || [])[1]), partnerOffen = false;
+const OP = {
+  de: {frage: 'Partnercode eingeben', x: 'Der Partner, der dir Truth Files empfohlen hat, bekommt einen Anteil. Dein Preis bleibt gleich.', feld: 'Partnercode', ok: 'Übernehmen', an: 'Partnercode {c}', weg: 'entfernen', nein: 'Diesen Partnercode gibt es nicht.'},
+  en: {frage: 'Enter a partner code', x: 'The partner who recommended Truth Files to you gets a share. Your price stays the same.', feld: 'Partner code', ok: 'Apply', an: 'Partner code {c}', weg: 'remove', nein: 'This partner code does not exist.'},
+  fr: {frage: 'Saisir un code partenaire', x: 'Le partenaire qui t’a recommandé Truth Files reçoit une part. Ton prix reste le même.', feld: 'Code partenaire', ok: 'Valider', an: 'Code partenaire {c}', weg: 'retirer', nein: 'Ce code partenaire n’existe pas.'},
+  it: {frage: 'Inserisci un codice partner', x: 'Il partner che ti ha consigliato Truth Files riceve una quota. Il tuo prezzo resta lo stesso.', feld: 'Codice partner', ok: 'Applica', an: 'Codice partner {c}', weg: 'rimuovi', nein: 'Questo codice partner non esiste.'},
+  es: {frage: 'Introducir un código de socio', x: 'El socio que te recomendó Truth Files recibe una parte. Tu precio no cambia.', feld: 'Código de socio', ok: 'Aplicar', an: 'Código de socio {c}', weg: 'quitar', nein: 'Este código de socio no existe.'},
+};
+// Kürzel für den Kauf: das bestätigte, sonst was gerade im offenen Feld steht (die Kasse übergeht unbekannte Codes).
+const partnerJetzt = () => { if (!partnerOffen) return ''; const f = document.querySelector('.tfkpa input'); return partnerCode || partnerLesen(f && f.value); };
+function mitPartner(u){ const c = partnerJetzt(); if (c) u.searchParams.set('partner', c); return u; }
+async function partnerPruefen(c){ const r = await mitFrist(KASSE + '/partner?k=' + c, {}, 8000); if (!r.ok) throw new Error('kasse'); const d = await r.json(); return !!(d && d.ok); }
+const partnerPlatz = () => (partnerOffen ? '<div class="tfkpa" style="margin:0 0 12px"></div>' : '');
+function partnerFeld(w, sp){
+  const d = w.querySelector('.tfkpa'), P = OP[sp]; if (!d) return;
+  const link = 'background:none;border:0;padding:10px 0;margin:0;min-height:44px;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer';
+  const zeig = (offen, meldung, wert) => {
+    if (partnerCode){
+      d.innerHTML = `<p class="tfkf" style="margin:0">${esc(P.an).replace('{c}', '<b translate="no">' + esc(partnerCode.toUpperCase()) + '</b>')} · <button type="button" class="pw" style="${link}">${esc(P.weg)}</button></p><p class="tfkf" style="margin:0">${esc(P.x)}</p>`;
+      d.querySelector('.pw').addEventListener('click', () => { partnerCode = ''; zeig(false); d.querySelector('button').focus(); });
+    } else if (!offen){
+      d.innerHTML = `<p class="tfkf" style="margin:0"><button type="button" class="pa" style="${link}">${esc(P.frage)}</button></p>`;
+      d.querySelector('.pa').addEventListener('click', () => { zeig(true); d.querySelector('input').focus(); });
+    } else {
+      d.innerHTML = `<p class="tfkf" style="margin:0 0 8px">${esc(P.x)}</p><div class="tfkw on"><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="${esc(P.feld)}" aria-label="${esc(P.feld)}" value="${esc(wert || '')}"><button type="button">${esc(P.ok)}</button></div><p class="tfkf pm" role="status" style="margin:6px 0 0">${esc(meldung || '')}</p>`;
+      const f = d.querySelector('input'), k = d.querySelector('button'), pm = d.querySelector('.pm'), go = async () => {
+        const c = partnerLesen(f.value); if (!f.value.trim()) return; if (!c){ pm.textContent = P.nein; return; }
+        k.disabled = true; let ja = null; try { ja = await partnerPruefen(c); } catch (e) {}
+        k.disabled = false; if (ja === false){ pm.textContent = P.nein; return; }
+        if (ja === null){ pm.textContent = T[sp].fehler; return; }
+        partnerCode = c; zeig(); d.querySelector('button').focus();
+      };
+      k.addEventListener('click', go); f.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); go(); } });
+    }
+  };
+  zeig(false);
+  // Ein Kürzel aus der Adresse, das es nicht gibt, verschwindet still.
+  if (partnerCode){ const c = partnerCode; partnerPruefen(c).then(ja => { if (!ja && partnerCode === c){ partnerCode = ''; if (d.isConnected) zeig(false); } }).catch(() => {}); }
+}
+
+// ---------- Fallpakete nach Wahl und Gutscheine ----------
+// Ein Paket enthält 3, 5 oder 6 Fälle nach Wahl. Der Fall, bei dem gekauft wird, geht sofort auf; die übrigen wählt man dort, wo man sie braucht.
+// Gezählt wird nur in der Kasse. tf_paket merkt sich im Gerät bloß, dass es sich lohnt nachzufragen; tf_gutscheine sind die gekauften Codes.
+const WAHLP = {3: {preis: '9,99 €', preisEn: '€9.99', cent: 999}, 5: {preis: '14,99 €', preisEn: '€14.99', cent: 1499}, 6: {preis: '17,99 €', preisEn: '€17.99', cent: 1799}};
+// Was dieselben Fälle einzeln kosten. Fall 1 zählt mit seinem Einführungspreis, sobald er sicher dabei ist: bei ihm gekauft oder so groß wie alle Fälle zusammen.
+function wahlStatt(n, fall, en){ const c = 499 * n - (einfGilt() && (fall === 'fall1' || n >= Object.keys(FUER).length) ? 200 : 0), z = (c / 100).toFixed(2); return {statt: en ? '€' + z : z.replace('.', ',') + ' €', spar: Math.floor(100 - 100 * WAHLP[n].cent / c)}; }
+const PLAY_WAHL = {3: [1, 2, 3, 4, 5].map(i => 'wahl3_' + i), 5: [1, 2, 3, 4, 5].map(i => 'wahl5_' + i), 6: [1, 2, 3, 4, 5].map(i => 'wahl6_' + i)}, PLAY_GESCHENK = {3: 'geschenk3', 5: 'geschenk5'};
+const GENERATOR = 'https://truthfiles.app/geschenk/gutschein/';
+const TP = {
+  de: {wahl: '{n} Fälle deiner Wahl', wahlKl: 'Dieser Fall und {m} weitere, sofort oder später', ohneS: 'ohne Live-Stimme, sie gibt es danach je Fall dazu', mit: 'Mit deinem Paket freischalten', mitKl: 'Noch {n} frei in deinem Paket', mitX: 'Du hast noch Fälle in deinem Paket. Dieser hier kostet dich nichts mehr.',
+    waehl: 'Wähle deine Fälle', waehlX: 'Du kannst noch {n} auswählen. Was du heute nicht wählst, bleibt dir erhalten und läuft nicht ab.', waehl1: 'Du kannst noch einen Fall auswählen. Er läuft nicht ab.', los: 'Freischalten', schon: 'schon freigeschaltet', imGut: 'in diesem Gutschein', mehr: 'Weitere Fälle wählen (noch {n} frei)', ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!',
+    ein: 'Gutschein einlösen', einX: 'Gib den Code von deinem Gutschein ein. Du brauchst kein Konto und keine E-Mail-Adresse.', feld: 'Code, zum Beispiel TF-ABCD-EFGH-JKMN', weiter: 'Weiter', gutT: 'Dein Geschenk: {n} Kriminalfälle', gutAlle: 'Die Fälle dieses Gutscheins sind schon gewählt. Du kannst sie auch auf diesem Gerät freischalten.', hier: 'Auf diesem Gerät freischalten', dabei: 'Dieser Gutschein ist auf diesem Gerät schon vollständig eingelöst.',
+    falsch: 'Diesen Code gibt es nicht. Bitte prüf ihn noch einmal.', erst: 'Dieser Gutschein ist nicht mehr gültig, weil der Kauf erstattet wurde.', vielG: 'So viele Fälle sind nicht mehr frei. Bitte wähle neu.', da: 'Dieser Fall ist auf diesem Gerät schon freigeschaltet. Wähle einen anderen.', nix: 'Bitte wähle mindestens einen Fall.', gvoll: 'Dieser Gutschein ist schon auf 3 Geräten aktiv. Gib eines frei, dann geht es hier weiter. Das freigegebene Gerät verliert die Freischaltung.',
+    schR: 'Gilt nur für Truth Files, in der App und im Browser, auf bis zu 3 Geräten. Kein Geldwert, keine Auszahlung.', sch: 'Krimispiel verschenken', schX: 'Du kaufst einen Code. Die beschenkte Person sucht sich ihre Fälle selbst aus. Der Code läuft nicht ab, und du kannst ihn als schönen Gutschein ausdrucken.', schN: 'Gutschein für {n} Fälle', schKl: 'Nach Wahl, auch für Fälle, die noch kommen', schMein: 'Meine Gutscheine', schNix: 'Gutscheine gibt es gerade nicht zu kaufen. Bitte versuch es später noch einmal.',
+    fertT: 'Dein Gutschein ist da', fertX: 'Mit diesem Code sucht sich die beschenkte Person {n} Fälle aus. Gib ihn nur der Person, die du beschenken möchtest.', fertMail: 'Wir haben dir den Code auch per E-Mail geschickt.', fertApp: 'Bewahre den Code gut auf, am besten druckst du den Gutschein gleich aus oder schickst ihn ab.', gest: 'Gutschein gestalten und ausdrucken', kop: 'Code kopieren', kopOk: 'Kopiert', zu: 'Schließen'},
+  en: {wahl: '{n} cases of your choice', wahlKl: 'This case plus {m} more, now or later', ohneS: 'without Live Voice, which you can add per case afterwards', mit: 'Unlock with your bundle', mitKl: '{n} left in your bundle', mitX: 'You still have cases left in your bundle. This one costs you nothing more.',
+    waehl: 'Choose your cases', waehlX: 'You can choose {n} more. Anything you do not choose today stays yours and never expires.', waehl1: 'You can choose one more case. It never expires.', los: 'Unlock', schon: 'already unlocked', imGut: 'in this voucher', mehr: 'Choose more cases ({n} left)', ok: 'Unlocked. Good luck with the investigation!',
+    ein: 'Redeem a voucher', einX: 'Enter the code from your voucher. You need no account and no email address.', feld: 'Code, for example TF-ABCD-EFGH-JKMN', weiter: 'Continue', gutT: 'Your gift: {n} crime cases', gutAlle: 'The cases in this voucher have already been chosen. You can unlock them on this device too.', hier: 'Unlock on this device', dabei: 'This voucher has already been fully redeemed on this device.',
+    falsch: 'This code does not exist. Please check it again.', erst: 'This voucher is no longer valid because the purchase was refunded.', vielG: 'There are not that many cases left. Please choose again.', da: 'This case is already unlocked on this device. Please choose another one.', nix: 'Please choose at least one case.', gvoll: 'This voucher is already active on 3 devices. Release one to continue here. The released device loses its unlock.',
+    schR: 'Valid only for Truth Files, in the app and in the browser, on up to 3 devices. No cash value, cannot be exchanged for money.', sch: 'Give a crime game as a gift', schX: 'You buy a code. The person you give it to chooses the cases. The code never expires, and you can print it as a beautiful voucher.', schN: 'Voucher for {n} cases', schKl: 'Free choice, including cases still to come', schMein: 'My vouchers', schNix: 'Vouchers are not on sale right now. Please try again later.',
+    fertT: 'Your voucher is ready', fertX: 'With this code, the person you are giving it to can choose {n} cases. Share it only with that person.', fertMail: 'We have also sent you the code by email.', fertApp: 'Keep the code safe. It is best to print or send the voucher right away.', gest: 'Design and print the voucher', kop: 'Copy code', kopOk: 'Copied', zu: 'Close'},
+  fr: {wahl: '{n} affaires au choix', wahlKl: 'Cette affaire et {m} autres, maintenant ou plus tard', ohneS: 'sans voix en direct, à ajouter ensuite pour chaque affaire', mit: 'Débloquer avec ton lot', mitKl: 'Encore {n} dans ton lot', mitX: 'Il te reste des affaires dans ton lot. Celle-ci ne te coûte plus rien.',
+    waehl: 'Choisis tes affaires', waehlX: 'Tu peux encore en choisir {n}. Celles que tu ne choisis pas aujourd’hui restent à toi et n’expirent pas.', waehl1: 'Tu peux encore choisir une affaire. Elle n’expire pas.', los: 'Débloquer', schon: 'déjà débloquée', imGut: 'dans ce bon', mehr: 'Choisir d’autres affaires (encore {n})', ok: 'C’est débloqué. Bonne enquête !',
+    ein: 'Utiliser un bon cadeau', einX: 'Saisis le code de ton bon cadeau. Il ne te faut ni compte ni adresse e-mail.', feld: 'Code, par exemple TF-ABCD-EFGH-JKMN', weiter: 'Continuer', gutT: 'Ton cadeau : {n} affaires criminelles', gutAlle: 'Les affaires de ce bon sont déjà choisies. Tu peux aussi les débloquer sur cet appareil.', hier: 'Débloquer sur cet appareil', dabei: 'Ce bon a déjà été entièrement utilisé sur cet appareil.',
+    falsch: 'Ce code n’existe pas. Vérifie-le encore une fois.', erst: 'Ce bon n’est plus valable, car l’achat a été remboursé.', vielG: 'Il ne reste pas autant d’affaires. Choisis de nouveau.', da: 'Cette affaire est déjà débloquée sur cet appareil. Choisis-en une autre.', nix: 'Choisis au moins une affaire.', gvoll: 'Ce bon est déjà actif sur 3 appareils. Libères-en un pour continuer ici. L’appareil libéré perdra son accès.',
+    schR: 'Valable uniquement pour Truth Files, dans l’appli et dans le navigateur, sur 3 appareils au maximum. Sans valeur monétaire, non remboursable en espèces.', sch: 'Offrir un jeu d’enquête', schX: 'Tu achètes un code. La personne à qui tu l’offres choisit elle-même ses affaires. Le code n’expire pas, et tu peux l’imprimer sous forme de joli bon cadeau.', schN: 'Bon pour {n} affaires', schKl: 'Au choix, y compris les affaires à venir', schMein: 'Mes bons cadeaux', schNix: 'Les bons cadeaux ne sont pas en vente pour le moment. Réessaie plus tard.',
+    fertT: 'Ton bon cadeau est prêt', fertX: 'Avec ce code, la personne à qui tu l’offres choisit {n} affaires. Ne le donne qu’à elle.', fertMail: 'Nous t’avons aussi envoyé le code par e-mail.', fertApp: 'Conserve bien ce code. Le mieux est d’imprimer ou d’envoyer le bon tout de suite.', gest: 'Personnaliser et imprimer le bon', kop: 'Copier le code', kopOk: 'Copié', zu: 'Fermer'},
+  it: {wahl: '{n} casi a tua scelta', wahlKl: 'Questo caso e altri {m}, subito o più avanti', ohneS: 'senza voce dal vivo, che puoi aggiungere dopo per ogni caso', mit: 'Sblocca con il tuo pacchetto', mitKl: 'Ancora {n} nel tuo pacchetto', mitX: 'Hai ancora casi nel tuo pacchetto. Questo non ti costa più nulla.',
+    waehl: 'Scegli i tuoi casi', waehlX: 'Puoi sceglierne ancora {n}. Quelli che non scegli oggi restano tuoi e non scadono.', waehl1: 'Puoi scegliere ancora un caso. Non scade.', los: 'Sblocca', schon: 'già sbloccato', imGut: 'in questo buono', mehr: 'Scegli altri casi (ancora {n})', ok: 'Sbloccato. Buona indagine!',
+    ein: 'Riscatta un buono', einX: 'Inserisci il codice del tuo buono. Non ti servono né un account né un indirizzo e-mail.', feld: 'Codice, per esempio TF-ABCD-EFGH-JKMN', weiter: 'Continua', gutT: 'Il tuo regalo: {n} casi criminali', gutAlle: 'I casi di questo buono sono già stati scelti. Puoi sbloccarli anche su questo dispositivo.', hier: 'Sblocca su questo dispositivo', dabei: 'Questo buono è già stato riscattato del tutto su questo dispositivo.',
+    falsch: 'Questo codice non esiste. Controllalo di nuovo.', erst: 'Questo buono non è più valido perché l’acquisto è stato rimborsato.', vielG: 'Non restano così tanti casi. Scegli di nuovo.', da: 'Questo caso è già sbloccato su questo dispositivo. Scegline un altro.', nix: 'Scegli almeno un caso.', gvoll: 'Questo buono è già attivo su 3 dispositivi. Liberane uno per continuare qui. Il dispositivo liberato perde l’accesso.',
+    schR: 'Vale solo per Truth Files, nell’app e nel browser, su un massimo di 3 dispositivi. Non ha valore in denaro e non è convertibile in contanti.', sch: 'Regala un gioco investigativo', schX: 'Compri un codice. Chi lo riceve sceglie da sé i propri casi. Il codice non scade e puoi stamparlo come un bel buono regalo.', schN: 'Buono per {n} casi', schKl: 'A scelta, anche tra i casi che devono ancora uscire', schMein: 'I miei buoni', schNix: 'Al momento i buoni non sono in vendita. Riprova più tardi.',
+    fertT: 'Il tuo buono è pronto', fertX: 'Con questo codice, la persona a cui lo regali può scegliere {n} casi. Dallo solo a lei.', fertMail: 'Ti abbiamo mandato il codice anche per e-mail.', fertApp: 'Conserva bene il codice. Ti conviene stampare o inviare subito il buono.', gest: 'Personalizza e stampa il buono', kop: 'Copia il codice', kopOk: 'Copiato', zu: 'Chiudi'},
+  es: {wahl: '{n} casos a tu elección', wahlKl: 'Este caso y {m} más, ahora o más adelante', ohneS: 'sin voz en directo, que puedes añadir después en cada caso', mit: 'Desbloquear con tu paquete', mitKl: 'Aún quedan {n} en tu paquete', mitX: 'Todavía te quedan casos en tu paquete. Este ya no te cuesta nada.',
+    waehl: 'Elige tus casos', waehlX: 'Puedes elegir {n} más. Lo que no elijas hoy sigue siendo tuyo y no caduca.', waehl1: 'Puedes elegir un caso más. No caduca.', los: 'Desbloquear', schon: 'ya desbloqueado', imGut: 'en este vale', mehr: 'Elegir más casos (quedan {n})', ok: 'Desbloqueado. ¡Suerte con la investigación!',
+    ein: 'Canjear un vale', einX: 'Escribe el código de tu vale. No necesitas cuenta ni dirección de correo.', feld: 'Código, por ejemplo TF-ABCD-EFGH-JKMN', weiter: 'Continuar', gutT: 'Tu regalo: {n} casos criminales', gutAlle: 'Los casos de este vale ya están elegidos. También puedes desbloquearlos en este dispositivo.', hier: 'Desbloquear en este dispositivo', dabei: 'Este vale ya está canjeado por completo en este dispositivo.',
+    falsch: 'Este código no existe. Compruébalo de nuevo.', erst: 'Este vale ya no es válido porque se reembolsó la compra.', vielG: 'No quedan tantos casos. Elige de nuevo.', da: 'Este caso ya está desbloqueado en este dispositivo. Elige otro.', nix: 'Elige al menos un caso.', gvoll: 'Este vale ya está activo en 3 dispositivos. Libera uno para continuar aquí. El dispositivo liberado pierde el acceso.',
+    schR: 'Válido solo para Truth Files, en la app y en el navegador, en un máximo de 3 dispositivos. Sin valor monetario, no se canjea por dinero.', sch: 'Regalar un juego de detectives', schX: 'Compras un código. La persona que lo recibe elige sus propios casos. El código no caduca y puedes imprimirlo como un bonito vale regalo.', schN: 'Vale para {n} casos', schKl: 'A elegir, incluidos los casos que aún están por salir', schMein: 'Mis vales', schNix: 'Ahora mismo no hay vales a la venta. Inténtalo más tarde.',
+    fertT: 'Tu vale está listo', fertX: 'Con este código, la persona a quien se lo regales puede elegir {n} casos. Compártelo solo con ella.', fertMail: 'También te enviamos el código por correo.', fertApp: 'Guarda bien el código. Lo mejor es imprimir o enviar el vale ahora mismo.', gest: 'Diseñar e imprimir el vale', kop: 'Copiar código', kopOk: 'Copiado', zu: 'Cerrar'},
+};
+const fuell = (x, o) => String(x).replace(/\{([a-z])\}/g, (g, k) => (o[k] == null ? g : o[k]));
+const wahlPreis = (n, sp) => (sp === 'en' ? WAHLP[n].preisEn : WAHLP[n].preis);
+const nameVon = (f, sp) => (NAMEN[f] ? NAMEN[f][sp] || NAMEN[f].de : f);
+// Ein TF-Code? Alles andere (Google-Prüfer, Presse) geht weiter an /pruefer.
+function tfCode(x){ const c = String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TF(?=.{12}$)/, ''); return /^[A-HJKMNP-Z2-9]{12}$/.test(c) ? 'TF-' + c.match(/.{4}/g).join('-') : ''; }
+const ladeL = (k, sonst) => { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); return j == null ? sonst : j; } catch (e) { return sonst; } };
+const legL = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return localStorage.getItem(k) === JSON.stringify(v); } catch (e) { return false; } };
+let bezahltG = null, paketStandMem = null;   // eben gekaufter Gutschein {code, n, app} und Stand des Pakets, für die Danke-Seite und falls das Gerät nicht speichern kann
+function paketMerken(p){ if (!p) return; paketStandMem = p.frei || 0; if (p.frei > 0) legL('tf_paket', {frei: p.frei}); else { try { localStorage.removeItem('tf_paket'); } catch (e) {} } }
+const gutscheine = () => { const l = ladeL('tf_gutscheine', []); return Array.isArray(l) ? l.filter(x => x && tfCode(x.code)) : []; };
+function gutscheinMerken(g){ if (!g || !tfCode(g.code)) return false; const l = gutscheine(); if (l.some(x => x.code === g.code)) return true; return legL('tf_gutscheine', l.concat([{code: g.code, n: g.n, t: Date.now()}])); }
+async function kassePost(weg, daten){
+  const r = await mitFrist(KASSE + weg, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({...daten, spieler: spieler()})}, 20000), d = await r.json().catch(() => ({}));
+  return d && typeof d === 'object' ? d : {};
+}
+// Wie viele Fälle sind im Paket dieses Geräts noch frei? Gefragt wird nur, wenn es ein Paket gab. Ohne Antwort gilt der letzte Stand.
+async function paketFrei(){
+  const m = ladeL('tf_paket', null), alt = (m && m.frei) || paketStandMem || 0; if (!alt) return 0;
+  try { const r = await mitFrist(KASSE + '/pakete?spieler=' + spieler(), {}, 8000), d = await r.json(); if (r.ok && d && d.ok){ paketMerken({frei: d.frei}); return d.frei; } } catch (e) {}
+  return alt;
+}
+// Fälle aus Paket (ohne code) oder Gutschein einlösen und im Gerät merken.
+async function faelleHolen(faelle, code, frei){
+  const d = await kassePost('/paket/einloesen', {faelle, ...(code ? {code} : {}), ...(frei ? {frei} : {})});
+  const dabei = (d.web || []).concat(d.play || []);
+  if (dabei.length){ passWeg(); merken(d.web || [], 0, 'paket', []); if ((d.play || []).length) merken(d.play, 0, 'play', []); }
+  if (typeof d.frei === 'number') paketMerken({frei: code ? Math.max(d.frei, paketStandMem || 0) : d.frei});
+  return d;
+}
+// Was wird gerade verkauft? {wahl:[3,5,6], geschenk:[3,5]} aus der Kasse; in der Store-App nur, was auch Google Play liefert.
+let playPk = null;
+async function paketAngebot(){
+  await zusatzAn(); const a = angebotStand || {wahl: [], geschenk: []};
+  if (!STORE) return {...a, preis: {}};
+  const d = await play(); if (!d) return {wahl: [], geschenk: [], preis: {}};
+  if (!playPk){
+    const m = {};
+    for (const ids of [PLAY_WAHL[3], PLAY_WAHL[5], PLAY_WAHL[6], [PLAY_GESCHENK[3]], [PLAY_GESCHENK[5]]]){ try { (await d.getDetails(ids)).forEach(x => { m[x.itemId] = new Intl.NumberFormat(document.documentElement.lang || 'de', {style: 'currency', currency: x.price.currency}).format(Number(x.price.value)); }); } catch (e) {} }
+    if (Object.keys(m).length) playPk = m;
+  }
+  const m = playPk || {};
+  // Jedes Paketprodukt lässt sich je Google-Konto nur einmal kaufen: das nächste freie nehmen. Ohne verlässliche Kaufliste kein Angebot.
+  let hatte = null; try { const l = await d.listPurchases(); if (Array.isArray(l)) hatte = l.map(x => x.itemId); } catch (e) {}
+  const sku = {}, preis = {}; [3, 5, 6].forEach(n => { const k = hatte && PLAY_WAHL[n].find(x => m[x] && !hatte.includes(x)); if (k){ sku[n] = k; preis['wahl' + n] = m[k]; } if (PLAY_GESCHENK[n] && m[PLAY_GESCHENK[n]]) preis['geschenk' + n] = m[PLAY_GESCHENK[n]]; });
+  return {wahl: a.wahl.filter(n => sku[n]), geschenk: a.geschenk.filter(n => preis['geschenk' + n]), sku, preis};
+}
+function paketKaufen(art, n, lang, fall){
+  wegMerken(art === 'geschenk' ? ['geschenk'] : [fall], []);
+  const u = new URL(KASSE + '/kauf/' + art + n); u.searchParams.set('spieler', spieler()); u.searchParams.set('lang', lang); if (fall) u.searchParams.set('fall', fall);
+  location.href = mitPartner(u).toString();
+}
+// Google Play: Ein Gutschein wird erst verbraucht, wenn sein Code sicher im Gerät liegt. Bricht es vorher ab, bringt der nächste Start denselben Code.
+async function gutscheinSichern(d, token){
+  if (!d || !d.geschenk) return;
+  bezahltG = {...d.geschenk, app: 1};
+  if (!gutscheinMerken(d.geschenk)) return;
+  try { const s = await play(); if (s && typeof s.consume === 'function') await s.consume(token); } catch (e) {}
+}
+const gutUrl = (g, sp) => GENERATOR + '#code=' + g.code + '&n=' + g.n + '&l=' + sp;
+const codeKasten = c => `<p class="tfkc" translate="no" style="font:700 clamp(17px,5.6vw,23px)/1.2 Inter,system-ui,sans-serif;letter-spacing:.05em;white-space:nowrap;text-align:center;border:1px solid #c9a25c;border-radius:10px;padding:16px 6px;margin:0 0 14px;color:#efe6d4;background:#0b0908;user-select:all;-webkit-user-select:all">${esc(c)}</p>`;
+function kopierer(b, code, P){ b.addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { try { const k = b.closest('.tfkb,main').querySelector('.tfkc'), r = document.createRange(); r.selectNodeContents(k); const w = getSelection(); w.removeAllRanges(); w.addRange(r); ok = document.execCommand('copy'); } catch (x) {} } if (ok){ b.textContent = P.kopOk; setTimeout(() => { b.textContent = P.kop; }, 2500); } }); }
+// Schlichtes Blatt mit Tastaturbedienung wie die Schranke. → {w, zu, msg}
+function blattAuf(titel, innen, beimZu){
+  stil(); const vorher = document.activeElement, w = document.createElement('div'); w.className = 'tfk'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'tfkTitel2');
+  w.innerHTML = `<div class="tfkb" tabindex="-1"><h2 id="tfkTitel2">${esc(titel)}</h2>${innen}<p class="tfkm" aria-live="polite"></p><div class="tfkg"></div></div>`;
+  const weg = () => { document.removeEventListener('keydown', tasten, true); w.remove(); try { if (vorher && vorher.focus && document.contains(vorher)) vorher.focus(); } catch (e) {} }, zu = () => { weg(); if (beimZu) beimZu(); };
+  const tasten = ev => {
+    if (!document.contains(w)) return;
+    if (ev.key === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); zu(); return; }
+    if (ev.key !== 'Tab') return;
+    const f = [...w.querySelectorAll('button,input,a[href]')].filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return;
+    if (!w.contains(document.activeElement)){ ev.preventDefault(); f[0].focus(); } else if (ev.shiftKey && document.activeElement === f[0]){ ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && document.activeElement === f[f.length - 1]){ ev.preventDefault(); f[0].focus(); }
+  };
+  document.addEventListener('keydown', tasten, true); document.body.appendChild(w); ganz(w);
+  w.querySelectorAll('.zu').forEach(b => b.addEventListener('click', zu)); try { w.querySelector('.tfkb').focus({preventScroll: true}); } catch (e) {}
+  return {w, zu, weg, msg: w.querySelector('.tfkm'), geraete: w.querySelector('.tfkg')};
+}
+const grundP = (P, L, d) => ({code_unbekannt: P.falsch, erstattet: P.erst, zu_viele: P.vielG, schon_da: P.da, freigaben_voll: L.gfreiVoll, zu_oft: L.zuOft}[d && d.grund] || L.fehler);
+// Fälle auswählen: aus dem eigenen Paket oder, mit code und stand, aus einem Gutschein. onFrei(neueFälle) nach Erfolg.
+function wahlBlatt(o){
+  const sp = sprache(o.lang), P = TP[sp], L = T[sp], st = o.stand || {frei: o.frei, faelle: []}, code = o.code || '', max = st.frei, alt = st.faelle || [], hier = code && alt.length && !st.dabei;
+  const alleF = Object.keys(FUER), offen = alleF.filter(f => !hat(f) && !alt.includes(f));
+  const zeile = f => { const im = alt.includes(f), da = !im && hat(f); return `<label class="tfkz" style="text-align:left${im || da ? ';opacity:.6;cursor:default' : ''}"><input type="checkbox" value="${f}"${im || da ? ' checked disabled' : ''}><span><b>${esc(fallName(L, f))}: ${esc(nameVon(f, sp))}</b>${im || da ? `<small>${esc(im ? P.imGut : P.schon)}</small>` : ''}</span></label>`; };
+  const text = code && !max ? (st.dabei ? P.dabei : P.gutAlle) : max === 1 ? P.waehl1 : fuell(P.waehlX, {n: max});
+  const b = blattAuf(code ? fuell(P.gutT, {n: st.n}) : P.waehl, `<p class="tfkt">${esc(text)}</p>${alleF.filter(f => max || alt.includes(f)).map(zeile).join('')}${(max && offen.length) || hier ? `<button type="button" class="tfkk lo" style="justify-content:center"><span style="text-align:center">${esc(max && !hier ? P.los : max ? P.los : P.hier)}</span></button>` : ''}<div class="tfkl"><span></span><button type="button" class="sp zu">${esc((max && offen.length) || hier ? L.spaeter : P.zu)}</button></div>`, o.onSpaeter);
+  const an = () => [...b.w.querySelectorAll('.tfkz input:checked:not(:disabled)')].map(x => x.value), lo = b.w.querySelector('.lo');
+  b.w.querySelectorAll('.tfkz input:not(:disabled)').forEach(x => x.addEventListener('change', () => { b.msg.textContent = ''; const voll = an().length >= max; b.w.querySelectorAll('.tfkz input:not(:checked)').forEach(y => { y.disabled = voll; }); }));
+  if (o.vor){ const x = b.w.querySelector(`.tfkz input[value="${o.vor}"]:not(:disabled)`); if (x){ x.checked = true; x.dispatchEvent(new Event('change')); } }
+  const los = async kenn => {
+    const f = an(); if (!f.length && !hier){ b.msg.textContent = P.nix; return; }
+    b.msg.textContent = L.warte; lo.disabled = true; let d = null;
+    try { d = await faelleHolen(f, code, kenn); } catch (e) {}
+    lo.disabled = false; b.geraete.innerHTML = '';
+    if (d && d.ok){
+      b.msg.textContent = ungespeichert ? L.voll : P.ok; lo.disabled = true; zaehl(code ? 'Gutschein eingelöst' : 'Paketfall gewählt', f.join(' ') || 'Gerät');
+      setTimeout(() => { b.weg(); if (o.onFrei) o.onFrei(code ? (d.web || []) : f, d); }, ungespeichert ? 5000 : 900); return;
+    }
+    if (d && d.grund === 'geraete_voll'){
+      b.msg.textContent = P.gvoll;
+      b.geraete.innerHTML = (d.geraete || []).map(x => `<button type="button" data-nr="${Number(x.nr)}" data-kenn="${esc(x.kennung)}">${esc(L.gfrei.replace('{n}', x.nr).replace('{d}', new Date(x.seit * 1000).toLocaleDateString(sp === 'en' ? 'en-GB' : sp, {day: 'numeric', month: 'short'})))}</button>`).join('');
+      b.geraete.querySelectorAll('button').forEach(x => x.addEventListener('click', () => los(x.dataset.kenn))); return;
+    }
+    // Ein anderes Gerät war schneller: Es wurde nichts gebucht. Blatt mit dem neuen Stand zeigen, damit man richtig neu wählen kann.
+    if (d && d.grund === 'zu_viele'){
+      let st2 = null; try { st2 = code ? await kassePost('/paket', {code}) : {frei: d.frei, faelle: []}; } catch (e) {}
+      if (st2 && (!code || st2.ok)){ b.weg(); wahlBlatt({...o, stand: st2, frei: st2.frei, vor: null, meldung: P.vielG}); return; }
+    }
+    b.msg.textContent = grundP(P, L, d);
+  };
+  if (o.meldung) b.msg.textContent = o.meldung;
+  if (lo) lo.addEventListener('click', () => los());
+}
+// Gutschein einlösen: Code eingeben (oder gleich mitgegeben), dann Fälle wählen.
+async function gutscheinBlatt(o){
+  o = o || {}; const sp = sprache(o.lang), P = TP[sp], L = T[sp], weiter = async (code, msg) => {
+    if (!code){ if (msg) msg.textContent = P.falsch; return false; }
+    if (msg) msg.textContent = L.warte;
+    let d = null; try { d = await kassePost('/paket', {code}); } catch (e) {}
+    if (!d || !d.ok){ if (msg) msg.textContent = grundP(P, L, d); return grundP(P, L, d); }
+    wahlBlatt({...o, code, stand: d}); return true;
+  };
+  let meldung = '', vor = tfCode(o.code);
+  if (o.code){ const r = await weiter(vor); if (r === true) return; meldung = r || P.falsch; vor = vor || String(o.code).slice(0, 24); }
+  const b = blattAuf(P.ein, `<p class="tfkt">${esc(P.einX)}</p><div class="tfkw on"><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="${esc(P.feld)}" aria-label="${esc(P.feld)}" value="${esc(vor)}"><button type="button">${esc(P.weiter)}</button></div><div class="tfkl"><span></span><button type="button" class="sp zu">${esc(P.zu)}</button></div>`, o.onSpaeter);
+  b.msg.textContent = meldung;
+  const feld = b.w.querySelector('input'), k = b.w.querySelector('.tfkw button'), go = async () => {
+    const roh = feld.value.trim(); if (!roh) return; k.disabled = true;
+    // Ein anderer Freischaltcode (Google-Prüfer, Presse) landet nicht in der Sackgasse, sondern geht seinen eigenen Weg.
+    if (!tfCode(roh) && !/^TF/i.test(roh) && /^[A-Z0-9-]{8,40}$/i.test(roh)){ b.msg.textContent = L.warte; try { const da = await codeEinloesen(roh); if (da.length){ b.weg(); hinweis(L.ok, 5000); if (o.onFrei) o.onFrei(da); return; } b.msg.textContent = P.falsch; } catch (e) { b.msg.textContent = L.fehler; } k.disabled = false; return; }
+    if ((await weiter(tfCode(roh), b.msg)) === true) b.weg(); k.disabled = false;
+  };
+  k.addEventListener('click', go); feld.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); go(); } }); feld.focus();
+}
+function gutscheinFertig(g, sp){
+  const P = TP[sp], b = blattAuf(P.fertT, `<p class="tfkt">${esc(fuell(P.fertX, {n: g.n}))}</p>${codeKasten(g.code)}<p class="tfkf">${esc(g.app ? P.fertApp : P.fertMail)}</p><a class="tfkk" style="text-decoration:none" href="${esc(gutUrl(g, sp))}"><span>${esc(P.gest)}</span></a><button type="button" class="tfkk zwei ko"><span>${esc(P.kop)}</span></button><div class="tfkl"><span></span><button type="button" class="sp zu">${esc(P.zu)}</button></div>`);
+  kopierer(b.w.querySelector('.ko span'), g.code, P);
+}
+// Krimispiel verschenken: Gutschein kaufen, im Browser über Stripe, in der Store-App über Google Play.
+async function schenken(o){
+  o = o || {}; const sp = sprache(o.lang), P = TP[sp], L = T[sp], a = await paketAngebot(), meine = gutscheine();
+  const knopf = (n, i) => `<button type="button" class="tfkk${i ? ' zwei' : ''}" data-g="${n}"><span>${esc(fuell(P.schN, {n}))}<small>${esc(P.schKl)}</small></span><b>${esc(STORE ? a.preis['geschenk' + n] : wahlPreis(n, sp))}</b></button>`;
+  const b = blattAuf(P.sch, `<p class="tfkt">${esc(a.geschenk.length ? P.schX : P.schNix)}</p>${a.geschenk.map(knopf).join('')}${a.geschenk.length ? partnerPlatz() : ''}${a.geschenk.length ? `<p class="tfkf">${esc(P.schR)}</p><p class="tfkf">${esc(L.zEinmal)} ${esc(STORE ? L.play : L.web)}.</p>` : ''}${meine.length ? `<p class="tfkf" style="margin-bottom:6px">${esc(P.schMein)}</p><div class="tfkg" style="margin:0 0 12px">${meine.slice(-6).reverse().map(g => `<button type="button" data-c="${esc(g.code)}">${esc(g.code)}</button>`).join('')}</div>` : ''}<div class="tfkl"><button type="button" class="ei">${esc(P.ein)}</button><button type="button" class="sp zu">${esc(P.zu)}</button></div>`);
+  partnerFeld(b.w, sp);
+  zaehl('Verschenken geöffnet', STORE ? 'Play' : 'Web');
+  b.w.querySelectorAll('[data-c]').forEach(x => x.addEventListener('click', () => { const g = meine.find(y => y.code === x.dataset.c); b.weg(); gutscheinFertig({...g, app: 1}, sp); }));
+  b.w.querySelector('.ei').addEventListener('click', () => { b.weg(); gutscheinBlatt({lang: sp}); });
+  b.w.querySelectorAll('[data-g]').forEach(x => x.addEventListener('click', async () => {
+    const n = Number(x.dataset.g); b.msg.textContent = L.warte; zaehl('Kauf begonnen', 'Gutschein ' + n);
+    if (!STORE) return paketKaufen('geschenk', n, sp);
+    bezahltG = null;
+    try { await playKaufen(PLAY_GESCHENK[n]); } catch (e) { b.msg.textContent = e && e.name === 'AbortError' ? '' : e && e.message === 'ausstehend' ? L.offen : L.fehler; return; }
+    if (bezahltG){ const g = bezahltG; b.weg(); gutscheinFertig(g, sp); } else b.msg.textContent = L.fehler;
+  }));
+}
+// Knöpfe auf beliebigen Seiten: data-tf-schenken öffnet das Verschenken, data-tf-einloesen das Einlösen.
+document.addEventListener('click', ev => { const x = ev.target.closest && ev.target.closest('[data-tf-schenken],[data-tf-einloesen]'); if (!x) return; ev.preventDefault(); ev.stopPropagation(); if (x.hasAttribute('data-tf-schenken')) schenken({}); else gutscheinBlatt({}); }, true);
+
 // ---------- Kaufknopf im Spiel: auf dem Titelbild und im Archiv, von Anfang an sichtbar ----------
 // Die Schranke kommt erst am Ende von Akt I. Wer den Fall gleich ganz haben will, findet hier den Knopf dazu.
 const SEITE = (() => { const z = /^\/fall([23456])\//.exec(location.pathname); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; })();
@@ -940,8 +1218,25 @@ const DIREKT = {
   es: {"k": "Desbloquear el caso completo", "t": "Desbloquear el caso completo", "x": "El acto I es gratis. Al desbloquearlo, el caso es tuyo hasta la resolución, sin interrupciones.", "drei": "casos 1 a 3 en paquete {p} · −{s} %", "spar1": "Precio de lanzamiento hasta el 31 de marzo de 2027 · −40 %", "heim": "Inicio"},
   en: {k: 'Unlock the full case', t: 'Unlock the full case', x: 'Act I is free to play. Unlock the case and it is yours through to the solution, without interruption.', drei: 'Cases 1 to 3 as a bundle {p} · −{s}%', spar1: 'Introductory price until 31 March 2027 · −40%', heim: 'Home'},
 };
+function schenkKnoepfe(){
+  const sp = sprache(), P = TP[sp], g = ((angebotStand && angebotStand.geschenk) || []).filter(n => !STORE || (playPr && playPr[PLAY_GESCHENK[n]]));
+  if (!g.length){ document.querySelectorAll('[data-tfk-schenk],[data-tfk-schenkbox]').forEach(x => x.remove()); return; }
+  const lib = document.getElementById('tLib'), gb = document.querySelector('#home .gbox');
+  const setz = (wo, art, klasse, klein, stil) => {
+    let b = document.querySelector(`[data-tfk-schenk="${art}"]`);
+    if (!b){ b = document.createElement('button'); b.type = 'button'; b.className = klasse; b.setAttribute('data-tfk-schenk', art); b.setAttribute('data-tf-schenken', ''); if (stil) b.style.cssText = stil; wo(b); }
+    if (b.getAttribute('data-t') !== P.sch + klein){ b.setAttribute('data-t', P.sch + klein); b.textContent = P.sch; if (klein){ const k = document.createElement('small'); k.style.display = 'block'; k.textContent = klein; b.appendChild(k); } }
+  };
+  if (lib) setz(b => lib.insertAdjacentElement('afterend', b), 'titel', 'tlink', '');
+  if (!gb) return;
+  let box = document.querySelector('[data-tfk-schenkbox]');
+  if (!box){ box = document.createElement('div'); box.setAttribute('data-tfk-schenkbox', ''); box.style.cssText = 'display:grid;gap:4px;margin:14px 0 6px;max-width:420px'; box.innerHTML = '<button type="button" class="tlink" data-tf-einloesen></button>'; gb.insertAdjacentElement('beforebegin', box); }
+  const ei = box.querySelector('[data-tf-einloesen]'); if (ei.textContent !== P.ein) ei.textContent = P.ein;
+  setz(b => box.prepend(b), 'archiv', 'btn', g.map(n => fuell(P.schN, {n})).join(' · '), 'flex-direction:column;gap:2px;width:100%');
+}
 function knoepfe(){
   if (!SEITE || !document.body) return;
+  schenkKnoepfe();
   const sp = sprache(), D = DIREKT[sp];
   // Gut sichtbarer Weg zurück zur Startseite: oben links auf dem Titelbild und im Archiv.
   const hl = document.querySelector('a[data-legal="home"]'), heim = (hl && hl.getAttribute('href')) || '/' + sp + '/';
@@ -985,7 +1280,7 @@ function knoepfe(){
   const p = PRODUKTE[FUER[SEITE]], en = sp === 'en';
   const haupt = D.k + (STORE ? '' : ' · ' + (en ? p.preisEn : p.preis).replace(' ', '\u00a0'));
   const fest = t => t.replace(/ /g, '\u00a0');
-  const klein = STORE ? '' : [SEITE === 'fall1' && einfGilt() ? fest(D.spar1) : '', !ALLE.includes(SEITE) || ALLE.some(hat) ? '' : fest(D.drei.replace('{p}', en ? PRODUKTE.paket3.preisEn : PRODUKTE.paket3.preis).replace('{s}', einzel3()[2]))].filter(Boolean).join('\n');
+  const klein = STORE ? '' : [SEITE === 'fall1' && einfGilt() ? fest(D.spar1) : '', angebotStand && angebotStand.wahl.includes(3) ? (Object.keys(FUER).filter(f => !hat(f)).length < 3 ? '' : fest(fuell(TP[sp].wahl, {n: 3}) + ' · ' + wahlPreis(3, sp))) : !ALLE.includes(SEITE) || ALLE.some(hat) ? '' : fest(D.drei.replace('{p}', en ? PRODUKTE.paket3.preisEn : PRODUKTE.paket3.preis).replace('{s}', einzel3()[2]))].filter(Boolean).join('\n');
   const setzen = (nach, stil) => {
     if (!nach || !nach.parentNode) return;
     let b = nach.parentNode.querySelector('[data-tfk-direkt]');
@@ -1012,13 +1307,13 @@ if (SEITE){
   }, true);
   hoerer.push(knoepfe); hoererS.push(knoepfe);
   // Zusatz: Den Schalter der Kasse einmal je Seitenaufruf holen (für den Knopf und für tfKauf.stimmePreis), in der Store-App dazu die Preise von Google Play.
-  const warm = async () => { try { if (await zusatzAn()){ if (STORE) await playPreise(); knoepfe(); } } catch (e) {} };
+  const warm = async () => { try { const z = await zusatzAn(); if (STORE && (z || (angebotStand && angebotStand.geschenk.length))) await playPreise(); knoepfe(); } catch (e) {} };
   if (document.readyState === 'complete') setTimeout(warm, 800); else addEventListener('load', () => setTimeout(warm, 800));
 }
 
 // Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
 try { const z = /^\/fall([23456])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
-window.tfKauf = {hat, schranke, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler,
+window.tfKauf = {hat, schranke, schenken, gutschein: gutscheinBlatt, fallTitel: (f, l) => fallName(T[sprache(l)], f) + ': ' + nameVon(f, sprache(l)), angebot: paketAngebot, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler,
   stimme: hatStimme, stimmePreis, verhoerPass, verhoerPassInfo: neu => passHolen(!!neu), wennStimme: fn => hoererS.push(fn)};
 webRueckkehr();
 codeAusAdresse();

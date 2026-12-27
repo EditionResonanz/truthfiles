@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gutschein gestalten | Truth Files</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../lp/fonts.css">
+<link rel="stylesheet" href="../../lp/site.css?v=28">
+<link rel="stylesheet" href="../../lp/gutschein/seite.css?v=1">
+</head>
+<body>
+<header class="gtop"><a class="brand" id="heim" href="/"><span>Truth</span> <b>Files</b></a>
+  <label class="gsp"><span class="vh" data-t="sprache">Sprache</span><select id="l"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option></select></label></header>
+<main>
+  <noscript><p class="gkopf">Zum Gestalten braucht diese Seite JavaScript. / This page needs JavaScript.</p></noscript>
+  <form id="f" autocomplete="off">
+    <div class="gkopf"><h1 data-t="h1"></h1><p id="stand" role="status"></p></div>
+    <fieldset class="vor"><legend data-t="vorlage"></legend><div id="v" class="vliste"></div></fieldset>
+    <fieldset class="mot" id="motf"><legend data-t="motiv"></legend><div id="m" class="mliste"></div></fieldset>
+    <section class="schau" id="schau" aria-label=""><div class="blaetter"><figure><canvas id="c1" role="img"></canvas><figcaption id="u1"></figcaption></figure><figure id="fig2"><canvas id="c2" role="img"></canvas><figcaption id="u2"></figcaption></figure></div></section>
+    <div class="felder">
+      <label><span data-t="name"></span><input id="name" maxlength="60" autocapitalize="words" enterkeyhint="next"></label>
+      <label><span data-t="von"></span><input id="von" maxlength="60" autocapitalize="words" enterkeyhint="next"></label>
+      <label><span data-t="anlass"></span><select id="anlass"></select></label>
+      <label id="eigenf"><span data-t="eigen"></span><input id="anlasstext" maxlength="50"></label>
+      <label class="breit"><span data-t="text"></span><textarea id="text" rows="4" maxlength="420"></textarea></label>
+      <button type="button" class="leise" id="vorschlag" hidden data-t="zurueck"></button>
+      <label><span data-t="datum"></span><input id="datum" type="date"></label>
+      <label id="codef"><span data-t="code"></span><input id="code" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="TF-····-····-····" aria-describedby="codeh"><small id="codeh"></small></label>
+      <fieldset class="wahl breit"><legend data-t="format"></legend>
+        <label><input type="radio" name="format" value="blatt" checked><b data-t="blatt"></b><small data-t="blatt2"></small></label>
+        <label><input type="radio" name="format" value="karte"><b data-t="karte"></b><small data-t="karte2"></small></label></fieldset>
+      <ol class="falten breit" id="falten">
+        <li><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 6h36v48H12z"/><path class="k" d="M12 30h36"/><path class="p" d="M52 14c8 8 8 24 0 32m0 0l1-7m-1 7l7-1"/></svg><span data-t="f1"></span></li>
+        <li><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M9 18h42v28H9z"/><path class="k" d="M30 18v28"/><path class="p" d="M14 12c8-8 24-8 32 0M14 12l1-7m-1 7l7 0"/></svg><span data-t="f2"></span></li>
+        <li><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 14h24v34H22z"/><path d="M22 14L10 20v34l12-6"/></svg><span data-t="f3"></span></li></ol>
+      <label><span data-t="papier"></span><select id="papier"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+    </div>
+  </form>
+  <div class="tipps"><p data-t="tipp"></p><p class="dim" data-t="privat"></p></div>
+</main>
+<div class="gleiste"><button type="button" class="mini" id="mini"><canvas id="c3"></canvas></button><button type="button" class="btn big" id="drucken"></button><button type="button" class="btn ghost" id="pdf"></button><button type="button" class="btn ghost" id="bild"></button></div>
+<p class="meldung" id="meldung" role="alert" hidden></p>
+<footer><nav><a id="imp" data-t="imp"></a> · <a id="dat" data-t="dat"></a></nav></footer>
+<div id="bogen" aria-hidden="true"></div>
+<script src="../../lp/gutschein/texte.js?v=1"></script>
+<script src="../../lp/gutschein/qr.js?v=1"></script>
+<script src="../../lp/gutschein/gutschein.js?v=1"></script>
+<script src="../../lp/gutschein/seite.js?v=1"></script>
+<script src="../../lp/zaehl.js" defer></script>
+</body>
+</html>

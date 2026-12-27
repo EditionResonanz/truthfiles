@@ -165,7 +165,7 @@
     },
     {
       "q": "Is the detective game free?",
-      "a": "Act I of every case is free, with no account and no ads. To keep investigating you unlock the case once: the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. There is no subscription. Outside the euro area, checkout shows the amount in your own currency, for example in US dollars or pounds."
+      "a": "Act I of every case is free, with no account and no ads. To keep investigating you unlock the case once: the rest of case 1 for €2.99, any further case for €4.99, or any three cases for €9.99, five for €14.99 or six for €17.99. There is no subscription. Outside the euro area, checkout shows the amount in your own currency, for example in US dollars or pounds."
     },
     {
       "q": "Can I play a purchased case on several devices?",
@@ -354,7 +354,7 @@
   "buy_tag": "Act I free",
   "buy_line": "Full case available to unlock",
   "owned": "Unlocked",
-  "prices_note": "Act I of every case is free. Unlock the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. One-off, no subscription.",
+  "prices_note": "Act I of every case is free. Unlock the rest of case 1 for €2.99, any further case for €4.99, or any three cases for €9.99, five for €14.99 or six for €17.99. One-off, no subscription.",
   "more_kicker": "More files",
   "f2_h": "The Singer of Islington",
   "f3_h": "The Kenwood Ransom", "f4_h": "The Missing of Montmartre", "f5_h": "The Silence of Bologna", "f6_h": "The Manhattan Extra",
@@ -369,7 +369,7 @@
   "gplay_btn": "Get it on Google Play",
   "install_andere": "Other devices: iPhone, iPad, computer",
   "facebook": "Truth Files on Facebook",
-  "paket": "Three-case bundle: cases 1 to 3",
+  "paket": "Bundle: any {n} cases",
   "orte_kicker": "The places",
   "auftritt": {
     "licht": "Light the lamp",
@@ -537,7 +537,7 @@
     },
     {
       "q": "How much does “The Bridegroom of Silberberg” cost?",
-      "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for cases 1 to 3. No subscription, no ads."
+      "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for any three cases (five for €14.99, six for €17.99). No subscription, no ads."
     }
   ],
   "abend_p": "Everyone picks up a phone, and the living room becomes the police station. There is nothing to prepare, because the game leads you through the case and voices every character.",

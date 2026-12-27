@@ -91,9 +91,10 @@ DATENSCHUTZ = {
 }
 DATENSCHUTZ['fr'] = _fr(DATENSCHUTZ['fr'])
 
+PAKETE = {'de': ['Paket: Fälle deiner Wahl', 'Geschenkgutschein'], 'en': ['Bundle: cases of your choice', 'Gift voucher'], 'fr': ['Lot : affaires au choix', 'Bon cadeau'], 'it': ['Pacchetto: casi a scelta', 'Buono regalo'], 'es': ['Paquete: casos a tu elección', 'Vale regalo']}
 def body(l):
     w = W[l]; e = html.escape
-    opt = ''.join(f'<option value="{k}">{e(t)}</option>' for k, t in zip(('fall1', 'fall2', 'fall3', 'fall4', 'fall5', 'fall6', 'paket3', 'stimme', 'anderer'), w['opt']))
+    opt = ''.join(f'<option value="{k}">{e(t)}</option>' for k, t in zip(('fall1', 'fall2', 'fall3', 'fall4', 'fall5', 'fall6', 'paket3', 'wahl', 'geschenk', 'stimme', 'anderer'), w['opt'][:7] + PAKETE[l] + w['opt'][7:]))
     js = json.dumps({**w['js'], 'was': w['wasKurz'], 'angabe': w['angabe'], 'name': w['name'], 'email': w['email']}, ensure_ascii=False).replace('<', '\\u003c')
     return f'''{STIL}
 <p class="kicker">Truth Files</p>

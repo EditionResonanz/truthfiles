@@ -165,7 +165,7 @@
   },
   {
    "q": "¿Es un juego de detectives gratis?",
-   "a": "El primer acto de cada caso es gratis, sin cuenta y sin publicidad. Para seguir investigando, desbloqueas el caso con un único pago: el resto del caso 1 por 2,99 €, cada uno de los demás por 4,99 €, o los casos 1 a 3 juntos por 9,99 €. No hay suscripción. Fuera de la zona euro, por ejemplo en México, la página de pago muestra el importe en tu moneda."
+   "a": "El primer acto de cada caso es gratis, sin cuenta y sin publicidad. Para seguir investigando, desbloqueas el caso con un único pago: el resto del caso 1 por 2,99 €, cada uno de los demás por 4,99 €, o tres casos a elegir por 9,99 €, cinco por 14,99 € y seis por 17,99 €. No hay suscripción. Fuera de la zona euro, por ejemplo en México, la página de pago muestra el importe en tu moneda."
   },
   {
    "q": "¿Puedo jugar un caso comprado en varios dispositivos?",
@@ -354,7 +354,7 @@
  "buy_tag": "Acto I gratis",
  "buy_line": "Caso completo para desbloquear",
  "owned": "Desbloqueado",
- "prices_note": "El acto I de cada caso es gratis. El resto del caso 1 se desbloquea por 2,99 €, cada uno de los demás por 4,99 €, los casos 1 a 3 juntos por 9,99 €. Un único pago, sin suscripción.",
+ "prices_note": "El acto I de cada caso es gratis. El resto del caso 1 se desbloquea por 2,99 €, cada uno de los demás por 4,99 €, tres casos a elegir por 9,99 €, cinco por 14,99 € y seis por 17,99 €. Un único pago, sin suscripción.",
  "more_kicker": "Otros expedientes",
  "f2_h": "La cantante de Islington",
  "f3_h": "El rescate de Kenwood", "f4_h": "Las desaparecidas de Montmartre", "f5_h": "El silencio de Bolonia", "f6_h": "La edición extra de Manhattan",
@@ -369,7 +369,7 @@
  "gplay_btn": "Descargar en Google Play",
  "install_andere": "Otros dispositivos: iPhone, iPad, PC",
  "facebook": "Truth Files en Facebook",
- "paket": "Paquete de tres: casos 1 a 3",
+ "paket": "Paquete: {n} casos a elegir",
  "orte_kicker": "Los lugares",
  "auftritt": {
   "licht": "Encender la lámpara",
@@ -543,7 +543,7 @@
   },
   {
    "q": "¿Cuánto cuesta “El novio de Silberberg”?",
-   "a": "El acto I es gratis. Después decides si quieres seguir investigando: un único pago de 2,99 € por este caso o de 9,99 € por los casos 1 a 3. No hay suscripción ni publicidad."
+   "a": "El acto I es gratis. Después decides si quieres seguir investigando: un único pago de 2,99 € por este caso o de 9,99 € por tres casos a elegir (cinco por 14,99 €, seis por 17,99 €). No hay suscripción ni publicidad."
   }
  ],
  "abend_p": "Cada persona toma su teléfono y la sala se convierte en comisaría. No hay nada que preparar: el juego los guía por el caso y pone voz a todos los personajes.",

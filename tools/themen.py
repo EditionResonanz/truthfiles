@@ -50,6 +50,11 @@ def fr_zeichen(x):
     x = re.sub(r' ([;!?])', '\u202f\\1', x); x = re.sub(r' ([:»%€])', '\u00a0\\1', x)
     return x.replace('« ', '«\u00a0')
 
+# Geschenkseite: welche Gutscheine verkauft werden, 3 und 5 Fälle nach Wahl
+PAKETE = (3, 5)
+KASSE = 'https://truthfiles-kasse.truthfiles.workers.dev/kauf/geschenk{n}?lang={l}'
+GUTSCHEIN = {3: '9.99', 5: '14.99'}
+
 class Themen:
     def __init__(self, b):
         self.b = b; self.L = b['LANGS']; self.D = []
@@ -72,6 +77,7 @@ class Themen:
     def gruppe(self, l): return f'{self.b["GROUP_URL"]}?lang={l}'
     def knopf(self, d, l):
         t = d[l]
+        if d['id'] == 'geschenk': return f'<a class="btn big nurweb" href="#kaufen">{e(t["btn"])}</a> <a class="btn ghost" href="{R}geschenk/gutschein/#l={l}" data-gen>{e(t["btn2"])}</a>'
         if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost nurjs" href="#planen">{e(t["plan"]["knopf"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
         if d['id'] == 'fern': return f'<a class="btn big" href="#akte">{e(t["btn"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn2"])}</a>'
@@ -598,6 +604,47 @@ class Themen:
 <section class="band"><div class="inner"><h2 class="rv">{e(t["weiter_h"])}</h2><p class="lead rv">{e(t["weiter_p"])}</p><div class="vweiter">{w}</div></div></section>'''
 
     # ---------- Seite ----------
+    def geschenk(self, t, l):
+        b = self.b; gen = f'{R}geschenk/gutschein/#l={l}'
+        vor = ''.join(f'<li class="rv"><a href="{gen}&amp;v={v}" data-v="{v}"><span class="gbild"><img src="{R}lp/gutschein/{v}_{l}.webp" alt="" width="640" height="905" loading="lazy"></span><h3>{e(h)}</h3><p>{e(p)}</p><span class="gmehr">{e(t["vor_btn"])}</span></a></li>' for v, h, p in t['vor'])
+        schr = ''.join(f'<li class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['schritte'])
+        anl = ''.join(f'<li class="rv"><h3>{e(h)}</h3><p>{e(p)}</p><a href="{gen}&amp;a={a}" data-a="{a}" aria-label="{e(t["anl_btn"])}: {e(h)}">{e(t["anl_btn"])}</a></li>' for a, h, p in t['anl'])
+        wem = ''.join(f'<article class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for h, p in t['wem'])
+        kauf = ''.join(f'<li class="rv" data-paket="{n}"><b>{n}</b><div><h3>{e(t["kauf"][str(n)][0])}</h3><p>{e(t["kauf"][str(n)][2])}</p></div><p class="gpreis">{e(t["kauf"][str(n)][1])}</p><a class="btn big" href="{KASSE.format(n=n, l=l)}" rel="nofollow">{e(t["kauf_btn"])}</a></li>' for n in PAKETE)
+        fall = ''.join(f'<li class="rv"><a href="../{b["slug"](l, n)}/"><img src="{R}{b["COVER"][n]}.webp" alt="" width="800" height="450" loading="lazy"><h3>{e(b["txt"](l, n)["case_h"])}</h3><p>{e(b["txt"](l, n)["case_meta"].split(" · ")[0])}</p></a></li>' for n in LAND[l] if n in b['FAELLE'])
+        return f'''<section class="band gvor" id="vorlagen">
+  <div class="inner"><h2 class="rv">{e(t["vor_h"])}</h2><p class="lead rv">{e(t["vor_p"])}</p><ul class="gvorl">{vor}</ul></div>
+</section>
+<section class="band paper gkauf nurweb" id="kaufen">
+  <div class="inner"><h2 class="rv">{e(t["kauf_h"])}</h2><p class="lead rv">{e(t["kauf_p"])}</p><ul class="gpakete">{kauf}</ul><p class="gim rv">{e(t["kauf_im"])}</p></div>
+</section>
+<section class="band paper nurapp" hidden><div class="inner"><p class="lead">{e(t["app"])}</p></div></section>
+<section class="band schrband">
+  <div class="inner"><h2 class="rv">{e(t["schritte_h"])}</h2><ol class="blaetter">{schr}</ol></div>
+</section>
+<section class="band ganl">
+  <div class="inner"><h2 class="rv">{e(t["anl_h"])}</h2><ul>{anl}</ul></div>
+</section>
+<section class="band gwem">
+  <div class="inner"><h2 class="rv">{e(t["wem_h"])}</h2><div class="gleute">{wem}</div><p class="notiz rv">{e(t["nicht"])}</p></div>
+</section>
+<section class="band gfall">
+  <div class="inner"><h2 class="rv">{e(t["faelle_h"])}</h2><ul>{fall}</ul></div>
+</section>'''
+    def geschenkkopf(self, t, l):
+        return f'''<section class="tkopf gkopf">
+  <picture><source media="(max-width:820px)" srcset="{R}img/tisch_h.webp"><img src="{R}img/tisch_g.webp" alt="" width="1920" height="1080"></picture>
+  <div class="inner">
+    <div class="gwort">
+      <h1>{e(t["h1"])}</h1>
+      <p class="lead">{e(t["lead"])}</p>
+      <label class="gname nurjs"><span>{e(t["feld"])}</span><input id="gname" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="{e(t["platz"])}"></label>
+      <p class="tknopf"><a class="btn big nurweb" href="#kaufen">{e(t["btn"])}</a> <a class="btn ghost" href="{R}geschenk/gutschein/#l={l}" data-gen>{e(t["btn2"])}</a></p>
+    </div>
+    <div class="gstapel"><img class="hinten" src="{R}lp/gutschein/noir_{l}.webp" alt="" width="640" height="905"><span class="vorn" id="gvorn"><img src="{R}lp/gutschein/zeitung_{l}.webp" alt="{e(t["bildalt"])}" width="640" height="905" fetchpriority="high"></span></div>
+  </div>
+</section>'''
+
     def jsonld(self, d, l):
         b = self.b; t = d[l]; url = self.url(d, l)
         g = [b['org'](), b['website'](),
@@ -608,6 +655,9 @@ class Themen:
              {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}]
         if d['id'] == 'wahr':
             g.append({'@type': 'ItemList', '@id': url + '#faelle', 'name': t['akten_h'], 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': b['txt'](l, n)['case_h'], 'url': b['case_url'](l, n)} for i, n in enumerate(LAND[l])]})
+        if d['id'] == 'geschenk':
+            g.append({'@type': 'Product', '@id': url + '#gutschein', 'name': f'Truth Files: {t["fuss"]}', 'description': t['description'], 'image': [f'{b["BASE"]}/lp/gutschein/{v}_{l}.webp' for v in ('zeitung', 'noir', 'telegramm', 'urkunde')], 'brand': {'@type': 'Brand', 'name': 'Truth Files'},
+                      'offers': [{'@type': 'Offer', 'name': t['kauf'][str(n)][0], 'price': GUTSCHEIN[n], 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': url + '#kaufen'} for n in PAKETE]})
         if d['id'] == 'hoeren':
             h = self.hdaten(d['ton']); ton = d['ton']
             g.append({'@type': 'LearningResource', '@id': url + '#uebungen', 'name': t['h1'], 'description': t['description'], 'url': url, 'inLanguage': ton, 'educationalLevel': sorted({p['stufe'] for p in h['leute'].values()}), 'learningResourceType': ['Listening exercise', 'Worksheet'],
@@ -620,13 +670,19 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
                   'FAQ_H': e(t['faq_h']), 'TFAQ': '\n      '.join(f'<details{" open" if i == 0 else ""}><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for i, q in enumerate(t['faq'])),
                   'SCHLUSS_H': e(t['schluss_h']), 'PLAY_URL': b['PLAY_URL'], 'GPL_THEMA': b['play_knopf'](b['T'][l], 'themenseite', True), 'THEMEN_H': e(b['T'][l]['themen_h']), 'THEMEN': self.links(l, '../', d['id']), 'JSONLD': self.jsonld(d, l)})
-        out = b['fill'](self.tpl, l, c)
+        tpl = self.tpl
+        if d['id'] == 'geschenk':   # eigener Kopf mit Gutschein und Namensfeld, eigene Gestaltung und Bedienung
+            tpl = re.sub(r'<section class="tkopf">.*?</section>', lambda m: self.geschenkkopf(t, l), tpl, count=1, flags=re.S)
+            for x, y in (('<link rel="preload" href="{{R}}{{BILD}}.webp" as="image" fetchpriority="high">\n', ''), ('lp/thema.css?v=1">', 'lp/thema.css?v=1">\n<link rel="stylesheet" href="{{R}}lp/geschenk.css?v=1">'), ('<script src="{{R}}lp/zaehl.js"', '<script src="{{R}}lp/geschenk.js?v=1"></script>\n<script src="{{R}}lp/zaehl.js"')):
+                assert tpl.count(x) == 1, x
+                tpl = tpl.replace(x, y)
+        out = b['fill'](tpl, l, c)
         if d.get('og'): out = out.replace(f'<meta property="og:image" content="{c["OGIMG"]}">', f'<meta property="og:image" content="{c["OGIMG"]}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
         if d['id'] in WERKZEUG:   # eigenes Werkzeug: eigene Stile und Skripte, bei tafel und sofort beginnt die Seite damit
             i = d['id']; js = f'<script src="{R}lp/{i}.js?v=1"></script>'
@@ -660,7 +716,8 @@ class Themen:
             '## Facts', '',
             '- Players: solo, two people, or a group of 2 to 6 devices (up to 12 people); remote play works with a join code',
             '- Playing time: 1.5 to 3 hours per case',
-            f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, every other case EUR {b["PREIS"][2]}, cases 1 to 3 together EUR {b["PAKET"]}. One unlock covers a whole group. Outside the euro area, checkout shows and charges the local currency, for example US dollars, British pounds, Canadian or Australian dollars, Swiss francs or Mexican pesos.',
+            f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, every other case EUR {b["PREIS"][2]}, any three cases EUR 9.99, any five EUR 14.99, any six EUR 17.99. One unlock covers a whole group. Outside the euro area, checkout shows and charges the local currency, for example US dollars, British pounds, Canadian or Australian dollars, Swiss francs or Mexican pesos.',
+            f'- Gift vouchers to design and print: 3 cases of your choice EUR {GUTSCHEIN[3]}, 5 cases EUR {GUTSCHEIN[5]}, no expiry date, redeemable without an account',
             '- Languages: English, German, French, Italian, Spanish; all characters are voiced (AI voices) and every line can be read',
             '- Printable case files (PDF, standard and ink-saving) are included with an unlocked case',
             '- Names and some side settings are changed; the historical background is revealed after the player makes a charge',

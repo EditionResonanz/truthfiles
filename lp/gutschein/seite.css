@@ -1,0 +1,83 @@
+/* Gutschein gestalten (geschenk/gutschein/). Grundlage ist lp/site.css. */
+body{background:radial-gradient(ellipse 90% 60% at 70% 0,#2b1e15,var(--ink) 75%) no-repeat var(--ink);min-height:100vh}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1280px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.gtop .brand{font-size:22px;text-decoration:none}
+main{max-width:1280px;margin:0 auto;padding:26px 20px 130px}
+.gkopf h1{font:900 clamp(32px,4.6vw,56px)/1.05 var(--serif);text-wrap:balance}
+#stand{margin-top:12px;color:#dccfb9;max-width:38em}
+#stand b{font:400 1.08em var(--type);color:var(--brass);white-space:nowrap}
+#stand a{color:#fff}
+form{display:grid;gap:26px}
+fieldset{border:0;min-width:0}
+legend,.felder label>span{font:17px/1.3 var(--type);color:var(--brass);padding:0;display:block;margin-bottom:9px}
+.vliste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vliste label,.mliste label{position:relative;cursor:pointer;display:block;min-width:0}
+.vliste input,.mliste input,.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0;z-index:1}
+.vliste canvas,.mliste img{width:100%;height:auto;display:block;aspect-ratio:210/297;background:#1c1512;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:.72;transition:opacity .2s,transform .2s}
+.mliste img{aspect-ratio:3/2;object-fit:cover}
+.vliste span,.mliste span{display:block;margin-top:9px;font:600 13px/1.25 var(--sans);text-align:center;color:#cdbfa8}
+:checked+canvas,:checked+img{opacity:1;outline:3px solid var(--brass);outline-offset:3px}
+:checked~span{color:#fff!important}
+:focus-visible+canvas,:focus-visible+img{outline:3px solid #fff;outline-offset:3px}
+.mliste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.blaetter{display:grid;gap:18px;justify-items:center}
+.blaetter figure{width:100%;max-width:560px}
+.blaetter canvas{width:100%;height:auto;display:block;box-shadow:0 26px 60px rgba(0,0,0,.65);background:#1c1512;aspect-ratio:210/297}
+.blaetter figcaption{margin-top:10px;text-align:center;font-size:14px;color:var(--dim)}
+.karte #c2{aspect-ratio:420/297}
+.felder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;align-items:start}
+.felder label{display:block;min-width:0}
+.breit{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 var(--sans)}
+.felder input:not([type=radio]),.felder select,.felder textarea,.gsp select{width:100%;min-height:50px;padding:12px 14px;background:#f3e9d6;color:#1d1611;border:1px solid #6d5a41;border-radius:3px;color-scheme:light}
+.felder textarea{resize:vertical;display:block}
+.felder #code{font:18px/1.3 var(--type);letter-spacing:.02em}
+.felder small{display:block;margin-top:7px;font-size:14px;line-height:1.45;color:#c6b89f}
+.felder small.falsch{color:#ff9f8f}
+.gsp select{width:auto;min-height:42px;padding:8px 12px;background:#1a1310;color:var(--txt);border-color:rgba(201,162,92,.45);color-scheme:dark}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.leise{grid-column:1/-1;justify-self:start;margin-top:-10px;padding:8px 0;background:none;border:0;color:#e4d5b8;font:600 14px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wahl legend{grid-column:1/-1}
+.wahl label{position:relative;padding:16px;border:1px solid rgba(201,162,92,.4);border-radius:3px;background:#17110e}
+.wahl label:has(:checked){border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);background:#241a13}
+.wahl label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.wahl b{font:700 19px/1.2 var(--serif)}
+.falten{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:14.5px;line-height:1.45;color:#dccfb9}
+.falten svg{width:64px;height:64px;display:block;margin-bottom:8px;fill:#f3e9d6;stroke:#1d1611;stroke-width:1.6;stroke-linejoin:round}
+.falten .k{stroke:#8e1b1b;stroke-dasharray:4 3;fill:none}
+.falten .p{fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linecap:round}
+.tipps{margin-top:34px;max-width:44em;font-size:15.5px;color:#dccfb9}
+.tipps p+p{margin-top:10px}
+.gleiste{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:rgba(9,7,6,.96);border-top:1px solid rgba(201,162,92,.3)}
+.gleiste .btn{margin:0;cursor:pointer;min-height:50px;padding:10px 18px;text-align:center;line-height:1.2}
+.gleiste .btn:disabled{opacity:.55;cursor:wait}
+.mini{flex:none;width:38px;padding:0;border:0;background:none;cursor:pointer}
+.mini canvas{width:100%;height:auto;display:block}
+.meldung{position:fixed;z-index:21;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:min(92vw,34em);padding:12px 18px;background:#f3e9d6;color:#1d1611;border-radius:3px;font-size:15px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+footer{padding:26px 20px 120px;background:none}
+#bogen{display:none}
+@media (min-width:960px){
+  form{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:64px;grid-template-rows:auto auto auto 1fr}
+  .gkopf,.vor,.mot,.felder{grid-column:1}.schau{grid-column:2;grid-row:1/5}
+  .blaetter{position:sticky;top:24px}
+  .blaetter figure{max-width:min(560px,calc((100vh - 150px)*.707))}
+  .karte .blaetter figure:first-child{max-width:calc((100vh - 220px)*.5*.707)}.karte .blaetter #fig2{max-width:calc((100vh - 220px)*.5*1.414)}
+  .mini{display:none}
+}
+@media (max-width:520px){
+  .felder{grid-template-columns:minmax(0,1fr)}
+  .falten{grid-template-columns:minmax(0,1fr)}.falten li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.falten svg{margin:0}
+  .gleiste{gap:8px;padding-left:10px;padding-right:10px}.gleiste .btn{padding:8px 10px;font-size:15px;letter-spacing:0;flex:1 1 auto;min-width:0}
+}
+@media (max-width:400px){.wahl{grid-template-columns:minmax(0,1fr)}.vliste span,.mliste span{font-size:12px}}
+@media (max-width:345px){.vliste,.mliste{gap:8px}.vliste span,.mliste span{font-size:10.5px}.gleiste .btn{font-size:13.5px;padding:8px 7px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  body,html{background:#fff!important;margin:0;min-height:0;overflow:visible}
+  body>*:not(#bogen){display:none!important}
+  #bogen{display:block}
+  #bogen img{display:block;width:100vw;max-width:none;height:auto;max-height:99.8vh;object-fit:contain;break-inside:avoid}
+}

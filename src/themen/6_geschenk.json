@@ -1,0 +1,956 @@
+{
+ "id": "geschenk",
+ "bild": "img/tisch_g",
+ "bild_x": "50%",
+ "og": "lp/gutschein/og_{l}.webp",
+ "de": {
+  "slug": "krimi-geschenk",
+  "fuss": "Krimi-Geschenk mit Gutschein",
+  "title": "Krimi-Geschenk: Gutschein zum Ausdrucken | Truth Files",
+  "description": "Geschenk für Krimifans und True-Crime-Fans: Gutschein mit Namen und Anlass gestalten und sofort ausdrucken. Drin stecken wahre Kriminalfälle zum Lösen.",
+  "h1": "Verschenk einen wahren Kriminalfall",
+  "lead": "Ein Krimi-Geschenk für alle, die beim Sonntagskrimi immer schon nach zehn Minuten wissen, wer es war. Du suchst eine Vorlage aus, setzt einen Namen ein und druckst den Gutschein sofort aus.",
+  "feld": "Wer bekommt das Geschenk?",
+  "platz": "Name",
+  "beispiel": "Katharina",
+  "btn": "Gutschein aussuchen",
+  "btn2": "Vorlagen ausprobieren",
+  "bildalt": "Gutschein als Zeitungsseite mit der Schlagzeile: Katharina übernimmt den Fall",
+  "vor_h": "Vier schöne Gutscheine zum Ausdrucken",
+  "vor_p": "Jede Vorlage trägt den Namen, den Anlass, deinen Gruß und den Code. Als Blatt zum Aufrollen oder als Karte zum Aufklappen, auf ganz normalem Druckerpapier.",
+  "vor": [
+   [
+    "zeitung",
+    "Das Extrablatt",
+    "Der Name wird zur Schlagzeile."
+   ],
+   [
+    "noir",
+    "Das Gemälde",
+    "Vier Schauplätze stehen zur Wahl."
+   ],
+   [
+    "telegramm",
+    "Das Telegramm",
+    "Dein Gruß läuft als Papierstreifen ein. STOP."
+   ],
+   [
+    "urkunde",
+    "Die Ernennung",
+    "Mit Siegel, Unterschrift und Ehre."
+   ]
+  ],
+  "vor_btn": "Diese Vorlage gestalten",
+  "schritte_h": "In fünf Minuten fertig verpackt",
+  "schritte": [
+   [
+    "Gutschein kaufen",
+    "Du bezahlst einmalig. Der Code erscheint sofort und kommt zusätzlich per E-Mail."
+   ],
+   [
+    "Gestalten und drucken",
+    "Vorlage, Name, Anlass, Gruß. Drucken, als PDF sichern oder als Bild verschicken."
+   ],
+   [
+    "Überreichen",
+    "Wer den Gutschein bekommt, scannt den QR-Code oder tippt den Code ab und sucht sich die Fälle selbst aus."
+   ]
+  ],
+  "anl_h": "Ein Anlass findet sich immer",
+  "anl": [
+   [
+    "weihnachten",
+    "Weihnachten",
+    "Für die Tage zwischen den Jahren, wenn alle satt sind und keiner mehr Karten spielen will. Weil du selbst druckst, klappt es noch am Heiligabend."
+   ],
+   [
+    "geburtstag",
+    "Geburtstag",
+    "Ein Geschenk für Leute, die schon alles haben. Es steht nicht herum und verstaubt nicht."
+   ],
+   [
+    "valentin",
+    "Valentinstag",
+    "Ein Abend zu zweit, an dem ihr gemeinsam Alibis zerpflückt. Hält länger als Rosen."
+   ],
+   [
+    "jahrestag",
+    "Jahrestag",
+    "Ihr kennt euch gut genug, um euch über Verdächtige zu streiten."
+   ],
+   [
+    "danke",
+    "Dankeschön",
+    "Für die Nachbarn, das Team oder die Freundin, die beim Umzug geholfen hat."
+   ],
+   [
+    "eigen",
+    "Dein eigener Anlass",
+    "Prüfung, Ruhestand, Einzug, Vatertag, Muttertag: Schreib hinein, was du feierst."
+   ]
+  ],
+  "anl_btn": "Gutschein ansehen",
+  "wem_h": "Wem du damit eine Freude machst",
+  "wem": [
+   [
+    "True-Crime-Fans",
+    "Sie kennen jeden Podcast. Hier hören sie nicht mehr nur zu, sie verhören selbst. Alle Fälle beruhen auf wahren Verbrechen, und am Ende erfahren sie, was damals wirklich geschah."
+   ],
+   [
+    "Paaren",
+    "Ein Fall füllt einen Abend auf dem Sofa. Eine Freischaltung reicht für beide, auch an zwei Geräten und an zwei Orten."
+   ],
+   [
+    "Rätselfreunden",
+    "Widersprüche finden, Beweise verknüpfen, eine Anklage bauen. Wer festhängt, bekommt Hinweise in drei Stufen."
+   ],
+   [
+    "Freundesrunden",
+    "Bis zu sechs Geräte ermitteln in der Gruppe am selben Fall, und jeder hält andere Akten in der Hand."
+   ]
+  ],
+  "nicht": "Nicht das Richtige ist es für Kinder und Jugendliche unter 16 und für alle, die am liebsten eine Schachtel mit Spielfiguren auspacken. Gespielt wird am Bildschirm, die Akten lassen sich auf Wunsch ausdrucken.",
+  "kauf_h": "Such dir den Gutschein aus",
+  "kauf_p": "Die Fälle wählt, wer den Gutschein bekommt. Einmal bezahlt, kein Abo, kein Ablaufdatum.",
+  "kauf": {
+   "3": [
+    "3 Fälle nach Wahl",
+    "9,99 €",
+    "Genug für drei lange Abende."
+   ],
+   "5": [
+    "5 Fälle nach Wahl",
+    "14,99 €",
+    "Für alle, die nach einem Fall nicht aufhören können."
+   ]
+  },
+  "kauf_btn": "Kaufen und gestalten",
+  "kauf_im": "Drin sind je Fall alle drei Akte, sämtliche Stimmen, die Druckakten und die Gruppenermittlung.",
+  "faelle_h": "Diese Fälle warten schon",
+  "ansehen": "Ansehen",
+  "app": "Gutscheine zum Verschenken gibt es zurzeit nur im Browser.",
+  "fakten_h": "Das Wichtigste",
+  "fakten": [
+   [
+    "Preis",
+    "3 Fälle 9,99 €, 5 Fälle 14,99 €, einmalig"
+   ],
+   [
+    "Lieferung",
+    "sofort als Code, auch per E-Mail"
+   ],
+   [
+    "Gültig",
+    "ohne Ablaufdatum"
+   ],
+   [
+    "Spieldauer",
+    "1,5 bis 3 Stunden je Fall"
+   ],
+   [
+    "Spieler",
+    "allein, zu zweit oder als Gruppe"
+   ],
+   [
+    "Geräte",
+    "Handy, Tablet oder Laptop, ohne Konto"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch und Spanisch"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ]
+  ],
+  "faq_h": "Fragen zum Verschenken",
+  "faq": [
+   {
+    "q": "Wie schnell habe ich den Gutschein?",
+    "a": "Sofort nach dem Kauf. Du gestaltest ihn im Browser und druckst ihn aus. Damit ist er auch ein Last-Minute-Geschenk, das nicht danach aussieht."
+   },
+   {
+    "q": "Ich habe keinen Drucker. Was nun?",
+    "a": "Sichere den Gutschein als PDF und lass ihn im Copyshop oder Drogeriemarkt ausdrucken. Oder verschick ihn als Bild per Messenger."
+   },
+   {
+    "q": "Braucht man zum Einlösen ein Konto?",
+    "a": "Nein. QR-Code scannen oder den Code eintippen, Fälle aussuchen, losspielen."
+   },
+   {
+    "q": "Was ist, wenn die Person schon einen Fall gespielt hat?",
+    "a": "Das macht nichts. Sie sucht sich die Fälle selbst aus, und der Gutschein läuft nicht ab. Nicht gewählte Fälle bleiben für später offen, auch für neue."
+   },
+   {
+    "q": "Kann ich das Spiel vorher ausprobieren?",
+    "a": "Ja. Der erste Akt jedes Falls ist gratis und beginnt direkt im Browser."
+   },
+   {
+    "q": "Steht der Preis auf dem Gutschein?",
+    "a": "Nein. Darauf steht nur, wie viele Fälle er enthält."
+   }
+  ],
+  "schluss_h": "Jemand wartet auf diesen Fall."
+ },
+ "en": {
+  "slug": "gifts-for-true-crime-fans",
+  "fuss": "Gifts for true crime fans",
+  "title": "True Crime Gifts: A Printable Voucher for Fans | Truth Files",
+  "description": "A gift for true crime fans: a voucher with their name and occasion that you design and print right away. Inside are real criminal cases to solve.",
+  "h1": "Give someone a true crime case",
+  "lead": "A gift for true crime fans who always know who did it ten minutes into the episode. Pick a design, put a name on it and print the voucher right away.",
+  "feld": "Who is the gift for?",
+  "platz": "Name",
+  "beispiel": "Emily",
+  "btn": "Choose a voucher",
+  "btn2": "Try the designs",
+  "bildalt": "Voucher designed as a newspaper page with the headline: Emily Takes the Case",
+  "vor_h": "Four beautiful vouchers to print",
+  "vor_p": "Every design carries the name, the occasion, your message and the code. Print it as a sheet to roll up or as a folded card, on ordinary printer paper.",
+  "vor": [
+   [
+    "zeitung",
+    "The newspaper",
+    "Their name makes the headline."
+   ],
+   [
+    "noir",
+    "The painting",
+    "Four settings to choose from."
+   ],
+   [
+    "telegramm",
+    "The telegram",
+    "Your message arrives on paper strips. STOP."
+   ],
+   [
+    "urkunde",
+    "The appointment",
+    "With a seal, a signature and full honours."
+   ]
+  ],
+  "vor_btn": "Use this design",
+  "schritte_h": "Ready to give in five minutes",
+  "schritte": [
+   [
+    "Buy the voucher",
+    "You pay once. The code appears immediately and is also sent by email."
+   ],
+   [
+    "Design and print",
+    "Design, name, occasion, message. Print it, save it as a PDF or send it as an image."
+   ],
+   [
+    "Hand it over",
+    "Whoever gets the voucher scans the QR code or types in the code, then picks the cases."
+   ]
+  ],
+  "anl_h": "There is always an occasion",
+  "anl": [
+   [
+    "weihnachten",
+    "Christmas",
+    "For the days after the feast, when nobody wants another round of cards. You print it yourself, so it still works on Christmas Eve."
+   ],
+   [
+    "geburtstag",
+    "Birthday",
+    "A present for people who already have everything. It takes up no shelf space and gathers no dust."
+   ],
+   [
+    "valentin",
+    "Valentine’s Day",
+    "An evening for two spent picking alibis apart. Lasts longer than roses."
+   ],
+   [
+    "jahrestag",
+    "Anniversary",
+    "You know each other well enough to argue about suspects."
+   ],
+   [
+    "danke",
+    "Thank you",
+    "For the neighbours, the team, or the friend who helped you move."
+   ],
+   [
+    "eigen",
+    "Your own occasion",
+    "Graduation, retirement, a new home, Father’s Day, Mother’s Day: write in whatever you are celebrating."
+   ]
+  ],
+  "anl_btn": "See the voucher",
+  "wem_h": "Who will enjoy it",
+  "wem": [
+   [
+    "True crime fans",
+    "They know every podcast. Here they stop listening and start asking the questions. Every case is based on a real crime, and at the end they learn what truly happened."
+   ],
+   [
+    "Couples",
+    "One case fills an evening on the sofa. One unlock covers both of them, even on two devices in two places."
+   ],
+   [
+    "Puzzle lovers",
+    "Spot contradictions, connect evidence, build a charge. Anyone who gets stuck can ask for hints in three stages."
+   ],
+   [
+    "Groups of friends",
+    "Up to six devices work on the same case in group mode, and everyone holds different files."
+   ]
+  ],
+  "nicht": "It is not the right gift for anyone under 16, or for people who love unpacking a box full of playing pieces. The game is played on a screen, and the case files can be printed if you like.",
+  "kauf_h": "Choose your voucher",
+  "kauf_p": "Whoever receives the voucher picks the cases. One payment, no subscription, no expiry date.",
+  "kauf": {
+   "3": [
+    "3 cases of your choice",
+    "€9.99",
+    "Enough for three long evenings."
+   ],
+   "5": [
+    "5 cases of your choice",
+    "€14.99",
+    "For people who can never stop at one case."
+   ]
+  },
+  "kauf_btn": "Buy and design",
+  "kauf_im": "Each case comes with all three acts, every voice, the printable files and group mode.",
+  "faelle_h": "These cases are already waiting",
+  "ansehen": "View",
+  "app": "Gift vouchers are currently available in the browser only.",
+  "fakten_h": "The essentials",
+  "fakten": [
+   [
+    "Price",
+    "3 cases €9.99, 5 cases €14.99, one-off"
+   ],
+   [
+    "Delivery",
+    "instant code, also by email"
+   ],
+   [
+    "Valid",
+    "no expiry date"
+   ],
+   [
+    "Playing time",
+    "1.5 to 3 hours per case"
+   ],
+   [
+    "Players",
+    "solo, as a pair or as a group"
+   ],
+   [
+    "Devices",
+    "phone, tablet or laptop, no account"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian and Spanish"
+   ],
+   [
+    "Age",
+    "16+"
+   ]
+  ],
+  "faq_h": "Questions about gifting",
+  "faq": [
+   {
+    "q": "How quickly do I get the voucher?",
+    "a": "Right after you buy it. You design it in your browser and print it. That makes it a last-minute gift that doesn’t look like one."
+   },
+   {
+    "q": "I don’t have a printer. What now?",
+    "a": "Save the voucher as a PDF and have it printed at a copy shop, or send it as an image by messenger."
+   },
+   {
+    "q": "Does the recipient need an account?",
+    "a": "No. They scan the QR code or type in the code, pick their cases and start playing."
+   },
+   {
+    "q": "What if they have already played one of the cases?",
+    "a": "No problem. They choose the cases themselves, and the voucher never expires. Any cases they haven’t picked yet stay open for later, including new ones."
+   },
+   {
+    "q": "Can I try the game first?",
+    "a": "Yes. The first act of every case is free and starts straight in your browser."
+   },
+   {
+    "q": "Does the voucher show the price?",
+    "a": "No. It only says how many cases it contains."
+   }
+  ],
+  "schluss_h": "Someone is waiting for this case."
+ },
+ "fr": {
+  "slug": "bon-cadeau-enquete",
+  "fuss": "Cadeau pour fans d’enquêtes",
+  "title": "Bon cadeau à imprimer : une enquête à résoudre | Truth Files",
+  "description": "Un cadeau pour les fans d’enquêtes : un bon à personnaliser et à imprimer tout de suite. À l’intérieur, de vraies affaires criminelles à résoudre.",
+  "h1": "Offrez une véritable affaire criminelle",
+  "lead": "Le cadeau idéal pour les fans de polars qui trouvent toujours le coupable au bout de dix minutes. Choisissez un modèle, inscrivez un prénom et imprimez le bon cadeau aussitôt.",
+  "feld": "À qui est destiné ce cadeau ?",
+  "platz": "Prénom",
+  "beispiel": "Camille",
+  "btn": "Choisir un bon cadeau",
+  "btn2": "Essayer les modèles",
+  "bildalt": "Bon cadeau en forme de page de journal, avec le titre : Camille mène l’enquête",
+  "vor_h": "Quatre beaux bons cadeaux à imprimer",
+  "vor_p": "Chaque modèle porte le prénom, l’occasion, votre message et le code. En feuille à rouler ou en carte pliée, sur du papier d’imprimante ordinaire.",
+  "vor": [
+   [
+    "zeitung",
+    "Le journal",
+    "Le prénom fait la une."
+   ],
+   [
+    "noir",
+    "Le tableau",
+    "Quatre décors au choix."
+   ],
+   [
+    "telegramm",
+    "Le télégramme",
+    "Votre message arrive sur des bandes de papier. STOP."
+   ],
+   [
+    "urkunde",
+    "La nomination",
+    "Avec sceau, signature et tous les honneurs."
+   ]
+  ],
+  "vor_btn": "Utiliser ce modèle",
+  "schritte_h": "Prêt à offrir en cinq minutes",
+  "schritte": [
+   [
+    "Acheter le bon",
+    "Vous payez une seule fois. Le code s’affiche immédiatement et arrive aussi par e-mail."
+   ],
+   [
+    "Personnaliser et imprimer",
+    "Modèle, prénom, occasion, message. Imprimez, enregistrez en PDF ou envoyez l’image."
+   ],
+   [
+    "Offrir",
+    "La personne scanne le QR code ou saisit le code, puis choisit elle-même ses affaires."
+   ]
+  ],
+  "anl_h": "Il y a toujours une occasion",
+  "anl": [
+   [
+    "weihnachten",
+    "Noël",
+    "Pour les jours d’après fête, quand plus personne ne veut jouer aux cartes. Vous l’imprimez vous-même : cela marche encore le soir du réveillon."
+   ],
+   [
+    "geburtstag",
+    "Anniversaire",
+    "Un cadeau pour ceux qui ont déjà tout. Il n’encombre pas les étagères et ne prend pas la poussière."
+   ],
+   [
+    "valentin",
+    "Saint-Valentin",
+    "Une soirée à deux à démonter des alibis. Cela dure plus longtemps que des roses."
+   ],
+   [
+    "jahrestag",
+    "Anniversaire de couple",
+    "Vous vous connaissez assez bien pour vous disputer au sujet des suspects."
+   ],
+   [
+    "danke",
+    "Remerciement",
+    "Pour les voisins, l’équipe ou l’amie qui a aidé au déménagement."
+   ],
+   [
+    "eigen",
+    "Votre propre occasion",
+    "Diplôme, retraite, crémaillère, fête des pères, fête des mères : écrivez ce que vous fêtez."
+   ]
+  ],
+  "anl_btn": "Voir le bon cadeau",
+  "wem_h": "À qui cela fera plaisir",
+  "wem": [
+   [
+    "Aux fans de true crime",
+    "Ils connaissent tous les podcasts. Ici, ils n’écoutent plus, ils interrogent. Chaque affaire s’inspire d’un crime réel et, à la fin, ils apprennent ce qui s’est vraiment passé."
+   ],
+   [
+    "Aux couples",
+    "Un cadeau de couple original : une affaire occupe toute une soirée sur le canapé. Un seul déblocage suffit pour deux, même sur deux appareils et à deux endroits."
+   ],
+   [
+    "Aux amateurs d’énigmes",
+    "Repérer les contradictions, relier les preuves, bâtir une accusation. En cas de blocage, il y a des indices en trois étapes."
+   ],
+   [
+    "Aux bandes d’amis",
+    "Jusqu’à six appareils enquêtent en groupe sur la même affaire, et chacun détient d’autres dossiers."
+   ]
+  ],
+  "nicht": "Ce n’est pas le bon cadeau pour les moins de 16 ans, ni pour ceux qui aiment avant tout déballer une boîte pleine de pions. On joue sur écran, et les dossiers peuvent être imprimés si on le souhaite.",
+  "kauf_h": "Choisissez votre bon cadeau",
+  "kauf_p": "C’est la personne qui le reçoit qui choisit les affaires. Un seul paiement, sans abonnement ni date limite.",
+  "kauf": {
+   "3": [
+    "3 affaires au choix",
+    "9,99 €",
+    "De quoi occuper trois longues soirées."
+   ],
+   "5": [
+    "5 affaires au choix",
+    "14,99 €",
+    "Pour ceux qui ne savent pas s’arrêter à une seule affaire."
+   ]
+  },
+  "kauf_btn": "Acheter et personnaliser",
+  "kauf_im": "Chaque affaire comprend les trois actes, toutes les voix, les dossiers à imprimer et le mode groupe.",
+  "faelle_h": "Ces affaires n’attendent plus que vous",
+  "ansehen": "Voir",
+  "app": "Les bons cadeaux sont pour l’instant disponibles uniquement dans le navigateur.",
+  "fakten_h": "L’essentiel",
+  "fakten": [
+   [
+    "Prix",
+    "3 affaires 9,99 €, 5 affaires 14,99 €, une seule fois"
+   ],
+   [
+    "Livraison",
+    "code immédiat, aussi par e-mail"
+   ],
+   [
+    "Validité",
+    "sans date limite"
+   ],
+   [
+    "Durée",
+    "1 h 30 à 3 h par affaire"
+   ],
+   [
+    "Joueurs",
+    "seul, à deux ou en groupe"
+   ],
+   [
+    "Appareils",
+    "téléphone, tablette ou ordinateur, sans compte"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien et espagnol"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ]
+  ],
+  "faq_h": "Questions sur le cadeau",
+  "faq": [
+   {
+    "q": "Quand est-ce que je reçois le bon cadeau ?",
+    "a": "Juste après l’achat. Vous le personnalisez dans le navigateur et vous l’imprimez. C’est donc aussi un cadeau de dernière minute qui n’en a pas l’air."
+   },
+   {
+    "q": "Je n’ai pas d’imprimante. Que faire ?",
+    "a": "Enregistrez le bon en PDF et faites-le imprimer en boutique, ou envoyez-le en image par messagerie."
+   },
+   {
+    "q": "Faut-il un compte pour l’utiliser ?",
+    "a": "Non. On scanne le QR code ou on saisit le code, on choisit ses affaires et on joue."
+   },
+   {
+    "q": "Et si la personne a déjà joué une affaire ?",
+    "a": "Aucun souci. Elle choisit elle-même ses affaires et le bon n’expire pas. Les affaires non choisies restent disponibles pour plus tard, y compris pour les nouvelles."
+   },
+   {
+    "q": "Puis-je essayer le jeu avant ?",
+    "a": "Oui. Le premier acte de chaque affaire est gratuit et commence directement dans le navigateur."
+   },
+   {
+    "q": "Le prix figure-t-il sur le bon ?",
+    "a": "Non. Il indique seulement le nombre d’affaires."
+   }
+  ],
+  "schluss_h": "Quelqu’un attend cette affaire."
+ },
+ "it": {
+  "slug": "regalo-per-amanti-del-giallo",
+  "fuss": "Regalo per amanti del giallo",
+  "title": "Buono regalo da stampare per amanti del giallo | Truth Files",
+  "description": "Un regalo per chi ama il giallo e il true crime: personalizza il buono con nome e occasione e stampalo subito. Dentro ci sono veri casi criminali da risolvere.",
+  "h1": "Regala un vero caso criminale",
+  "lead": "Il regalo per chi, davanti a un giallo in TV, dopo dieci minuti sa già chi è stato. Scegli un modello, aggiungi un nome e stampa subito il buono regalo.",
+  "feld": "Per chi è il regalo?",
+  "platz": "Nome",
+  "beispiel": "Chiara",
+  "btn": "Scegli il buono",
+  "btn2": "Prova i modelli",
+  "bildalt": "Buono regalo in forma di pagina di giornale con il titolo: Chiara indaga sul caso",
+  "vor_h": "Quattro bei buoni regalo da stampare",
+  "vor_p": "Ogni modello riporta il nome, l’occasione, la tua dedica e il codice. Come foglio da arrotolare o come biglietto da aprire, su normale carta da stampante.",
+  "vor": [
+   [
+    "zeitung",
+    "Il giornale",
+    "Il nome finisce in prima pagina."
+   ],
+   [
+    "noir",
+    "Il dipinto",
+    "Puoi scegliere fra quattro luoghi."
+   ],
+   [
+    "telegramm",
+    "Il telegramma",
+    "La tua dedica arriva su strisce di carta. STOP."
+   ],
+   [
+    "urkunde",
+    "La nomina",
+    "Con sigillo, firma e tutti gli onori."
+   ]
+  ],
+  "vor_btn": "Usa questo modello",
+  "schritte_h": "Pronto da regalare in cinque minuti",
+  "schritte": [
+   [
+    "Acquista il buono",
+    "Paghi una volta sola. Il codice appare subito e arriva anche via e-mail."
+   ],
+   [
+    "Personalizza e stampa",
+    "Modello, nome, occasione, dedica. Stampalo, salvalo in PDF o invialo come immagine."
+   ],
+   [
+    "Consegnalo",
+    "Chi lo riceve scansiona il codice QR o digita il codice, poi sceglie da sé i casi."
+   ]
+  ],
+  "anl_h": "Un’occasione si trova sempre",
+  "anl": [
+   [
+    "weihnachten",
+    "Natale",
+    "Per i giorni di festa in cui sono tutti sazi e nessuno ha più voglia di giocare a carte. Lo stampi tu, quindi fai in tempo anche la sera della vigilia."
+   ],
+   [
+    "geburtstag",
+    "Compleanno",
+    "Un regalo per chi ha già tutto. Non occupa spazio e non prende polvere."
+   ],
+   [
+    "valentin",
+    "San Valentino",
+    "Una serata in due a smontare alibi. Dura più delle rose."
+   ],
+   [
+    "jahrestag",
+    "Anniversario",
+    "Vi conoscete abbastanza bene da litigare sui sospettati."
+   ],
+   [
+    "danke",
+    "Ringraziamento",
+    "Per i vicini, per i colleghi o per l’amica che ha dato una mano con il trasloco."
+   ],
+   [
+    "eigen",
+    "La tua occasione",
+    "Laurea, pensione, casa nuova, festa del papà, festa della mamma: scrivi che cosa festeggi."
+   ]
+  ],
+  "anl_btn": "Guarda il buono",
+  "wem_h": "A chi farà piacere",
+  "wem": [
+   [
+    "A chi ama il true crime",
+    "Conosce tutti i podcast. Qui non si limita più ad ascoltare: interroga. Tutti i casi si ispirano a crimini veri, e alla fine si scopre che cosa accadde davvero."
+   ],
+   [
+    "Alle coppie",
+    "Un caso riempie una serata sul divano. Basta sbloccarlo una volta per tutti e due, anche con due dispositivi e in due posti diversi."
+   ],
+   [
+    "A chi ama gli enigmi",
+    "Trovare le contraddizioni, collegare le prove, costruire un’accusa. Chi si arena riceve suggerimenti in tre livelli."
+   ],
+   [
+    "Ai gruppi di amici",
+    "Fino a sei dispositivi indagano insieme sullo stesso caso, e ognuno ha in mano documenti diversi."
+   ]
+  ],
+  "nicht": "Non è il regalo giusto per chi ha meno di 16 anni, né per chi preferisce aprire una scatola piena di pedine. Si gioca sullo schermo; chi vuole può stampare i documenti.",
+  "kauf_h": "Scegli il buono",
+  "kauf_p": "I casi li sceglie chi riceve il buono. Paghi una volta sola, senza abbonamento e senza scadenza.",
+  "kauf": {
+   "3": [
+    "3 casi a scelta",
+    "9,99 €",
+    "Quanto basta per tre lunghe serate."
+   ],
+   "5": [
+    "5 casi a scelta",
+    "14,99 €",
+    "Per chi dopo un caso non riesce a smettere."
+   ]
+  },
+  "kauf_btn": "Acquista e personalizza",
+  "kauf_im": "Ogni caso comprende tutti e tre gli atti, tutte le voci, i documenti da stampare e l’indagine di gruppo.",
+  "faelle_h": "Questi casi ti aspettano già",
+  "ansehen": "Guarda",
+  "app": "Per ora i buoni regalo sono disponibili solo nel browser.",
+  "fakten_h": "L’essenziale",
+  "fakten": [
+   [
+    "Prezzo",
+    "3 casi 9,99 €, 5 casi 14,99 €, un solo pagamento"
+   ],
+   [
+    "Consegna",
+    "codice immediato, anche via e-mail"
+   ],
+   [
+    "Validità",
+    "senza scadenza"
+   ],
+   [
+    "Durata",
+    "da 1,5 a 3 ore per caso"
+   ],
+   [
+    "Giocatori",
+    "una persona, due o un gruppo"
+   ],
+   [
+    "Dispositivi",
+    "cellulare, tablet o computer, senza account"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese e spagnolo"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ]
+  ],
+  "faq_h": "Domande sul regalo",
+  "faq": [
+   {
+    "q": "Quando ricevo il buono?",
+    "a": "Subito dopo l’acquisto. Lo personalizzi nel browser e lo stampi. È quindi anche un regalo dell’ultimo minuto che non lo sembra affatto."
+   },
+   {
+    "q": "Non ho una stampante. Come faccio?",
+    "a": "Salva il buono in PDF e fallo stampare in copisteria. Oppure invialo come immagine in chat."
+   },
+   {
+    "q": "Serve un account per usare il buono?",
+    "a": "No. Si scansiona il codice QR o si digita il codice, si scelgono i casi e si gioca."
+   },
+   {
+    "q": "E se la persona ha già giocato un caso?",
+    "a": "Nessun problema. Sceglie da sé i casi e il buono non scade. I casi non scelti restano disponibili per dopo, anche per quelli nuovi."
+   },
+   {
+    "q": "Posso provare il gioco prima?",
+    "a": "Sì. Il primo atto di ogni caso è gratis e comincia direttamente nel browser."
+   },
+   {
+    "q": "Sul buono c’è scritto il prezzo?",
+    "a": "No. C’è scritto solo quanti casi contiene."
+   }
+  ],
+  "schluss_h": "Qualcuno aspetta questo caso."
+ },
+ "es": {
+  "slug": "regalo-para-fans-del-misterio",
+  "fuss": "Regalo para fans del misterio",
+  "title": "Vale regalo para imprimir: un caso real | Truth Files",
+  "description": "Un regalo para fans del misterio y del true crime: personaliza el vale con nombre y ocasión e imprímelo al momento. Dentro hay casos criminales reales por resolver.",
+  "h1": "Regala un caso criminal real",
+  "lead": "El regalo para quien ve una serie policíaca y a los diez minutos ya sabe quién fue. Elige un diseño, añade un nombre e imprime el vale regalo al momento.",
+  "feld": "¿Para quién es el regalo?",
+  "platz": "Nombre",
+  "beispiel": "Lucía",
+  "btn": "Elegir el vale",
+  "btn2": "Probar los diseños",
+  "bildalt": "Vale regalo en forma de página de periódico con el titular: Lucía asume el caso",
+  "vor_h": "Cuatro bonitos vales regalo para imprimir",
+  "vor_p": "Cada diseño lleva el nombre, la ocasión, tu mensaje y el código. Como hoja para enrollar o como tarjeta plegada, en papel de impresora normal.",
+  "vor": [
+   [
+    "zeitung",
+    "El periódico",
+    "El nombre sale en primera plana."
+   ],
+   [
+    "noir",
+    "El cuadro",
+    "Hay cuatro escenarios para elegir."
+   ],
+   [
+    "telegramm",
+    "El telegrama",
+    "Tu mensaje llega en tiras de papel. STOP."
+   ],
+   [
+    "urkunde",
+    "El nombramiento",
+    "Con sello, firma y todos los honores."
+   ]
+  ],
+  "vor_btn": "Usar este diseño",
+  "schritte_h": "Listo para regalar en cinco minutos",
+  "schritte": [
+   [
+    "Comprar el vale",
+    "Pagas una sola vez. El código aparece al instante y también llega por correo electrónico."
+   ],
+   [
+    "Personalizar e imprimir",
+    "Diseño, nombre, ocasión, mensaje. Imprímelo, guárdalo en PDF o envíalo como imagen."
+   ],
+   [
+    "Entregarlo",
+    "Quien lo recibe escanea el código QR o escribe el código y elige los casos."
+   ]
+  ],
+  "anl_h": "Siempre hay una ocasión",
+  "anl": [
+   [
+    "weihnachten",
+    "Navidad",
+    "Para esos días de fiesta en los que nadie tiene ya hambre ni ganas de jugar a las cartas. Lo imprimes en casa, así que llegas a tiempo incluso en Nochebuena."
+   ],
+   [
+    "geburtstag",
+    "Cumpleaños",
+    "Un regalo para quien ya lo tiene todo. No ocupa sitio ni acumula polvo."
+   ],
+   [
+    "valentin",
+    "San Valentín",
+    "Una noche en pareja desmontando coartadas. Dura más que las rosas."
+   ],
+   [
+    "jahrestag",
+    "Aniversario",
+    "Ya hay confianza suficiente para discutir sobre los sospechosos."
+   ],
+   [
+    "danke",
+    "Agradecimiento",
+    "Para el vecindario, para el equipo o para esa amiga que ayudó con la mudanza."
+   ],
+   [
+    "eigen",
+    "Tu propia ocasión",
+    "Graduación, jubilación, casa nueva, Día del Padre, Día de la Madre: escribe lo que celebras."
+   ]
+  ],
+  "anl_btn": "Ver el vale",
+  "wem_h": "A quién le gustará",
+  "wem": [
+   [
+    "Fans del true crime",
+    "Conocen todos los pódcast. Aquí ya no solo escuchan: interrogan. Todos los casos se basan en crímenes reales, y al final se descubre qué ocurrió de verdad."
+   ],
+   [
+    "Parejas",
+    "Un caso llena una noche de sofá. Basta con desbloquearlo una vez para las dos personas, también con dos dispositivos y a distancia."
+   ],
+   [
+    "Amantes de los enigmas",
+    "Encontrar contradicciones, conectar pruebas, construir una acusación. Si no hay manera de avanzar, hay ayudas en tres niveles."
+   ],
+   [
+    "Grupos de amigos",
+    "Hasta seis dispositivos investigan juntos el mismo caso, y en cada uno hay expedientes distintos."
+   ]
+  ],
+  "nicht": "No es el regalo adecuado para menores de 16 años ni para quien prefiere abrir una caja llena de fichas. Se juega en la pantalla; los expedientes se pueden imprimir si se quiere.",
+  "kauf_h": "Elige el vale",
+  "kauf_p": "Los casos los elige quien recibe el vale. Un único pago, sin suscripción y sin fecha de caducidad.",
+  "kauf": {
+   "3": [
+    "3 casos a elegir",
+    "9,99 €",
+    "Suficiente para tres noches largas."
+   ],
+   "5": [
+    "5 casos a elegir",
+    "14,99 €",
+    "Para quien no sabe parar después de un solo caso."
+   ]
+  },
+  "kauf_btn": "Comprar y personalizar",
+  "kauf_im": "Cada caso incluye los tres actos, todas las voces, los expedientes para imprimir y la investigación en grupo.",
+  "faelle_h": "Estos casos ya están esperando",
+  "ansehen": "Ver",
+  "app": "Por ahora, los vales regalo solo están disponibles en el navegador.",
+  "fakten_h": "Lo más importante",
+  "fakten": [
+   [
+    "Precio",
+    "3 casos 9,99 €, 5 casos 14,99 €, un único pago"
+   ],
+   [
+    "Entrega",
+    "código inmediato, también por correo electrónico"
+   ],
+   [
+    "Validez",
+    "sin fecha de caducidad"
+   ],
+   [
+    "Duración",
+    "de 1,5 a 3 horas por caso"
+   ],
+   [
+    "Jugadores",
+    "una persona, en pareja o en grupo"
+   ],
+   [
+    "Dispositivos",
+    "teléfono, tableta o portátil, sin cuenta"
+   ],
+   [
+    "Idiomas",
+    "español, inglés, francés, alemán e italiano"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ]
+  ],
+  "faq_h": "Preguntas sobre el regalo",
+  "faq": [
+   {
+    "q": "¿Cuándo recibo el vale?",
+    "a": "Justo después de la compra. Lo personalizas en el navegador y lo imprimes. Por eso también sirve como regalo de última hora que no lo parece."
+   },
+   {
+    "q": "No tengo impresora. ¿Qué hago?",
+    "a": "Guarda el vale en PDF y llévalo a una copistería. O envíalo como imagen por mensaje."
+   },
+   {
+    "q": "¿Hace falta una cuenta para usar el vale?",
+    "a": "No. Se escanea el código QR o se escribe el código, se eligen los casos y a jugar."
+   },
+   {
+    "q": "¿Y si la persona ya ha jugado un caso?",
+    "a": "No pasa nada. Elige los casos por su cuenta y el vale no caduca. Lo que no se elija ahora queda disponible para más adelante, también para casos nuevos."
+   },
+   {
+    "q": "¿Puedo probar el juego antes?",
+    "a": "Sí. El primer acto de cada caso es gratis y empieza directamente en el navegador."
+   },
+   {
+    "q": "¿Aparece el precio en el vale?",
+    "a": "No. Solo indica cuántos casos contiene."
+   }
+  ],
+  "schluss_h": "Alguien espera este caso."
+ }
+}

@@ -99,7 +99,7 @@ case_url = lambda l, n=1: f'{BASE}/{l}/{slug(l, n)}/'
 plain = lambda s: re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ')
 
 PREIS = {1: '2.99', **{n: F[n]['preis'] for n in F}}
-PAKET = '9.99'
+PAKETE = ((3, '9.99'), (5, '14.99'), (6, '17.99'))   # wählbare Pakete, Preise wie in lp/kauf.js
 OG = {1: 'lp/og.jpg', **{n: F[n]['og'] for n in F}}
 def angebot(name, preis, url): return {'@type': 'Offer', 'name': name, 'price': preis, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': url}
 SPIELTYP = {'@type': ['VideoGame', 'WebApplication'], 'gamePlatform': ['Web browser', 'Android'], 'applicationCategory': 'GameApplication',
@@ -117,7 +117,7 @@ def game(l):
             'image': f'{BASE}/lp/og.jpg', 'genre': t['genre'], 'playMode': ['SinglePlayer', 'MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12},
             'publisher': {'@id': f'{BASE}/#org'},
             'hasPart': [{'@type': 'VideoGame', '@id': case_url(l, n) + '#case', 'name': txt(l, n)['case_h'], 'url': case_url(l, n)} for n in FAELLE],
-            'offers': [angebot(t['buy_tag'], '0', case_url(l))] + [angebot(txt(l, n)['case_h'], PREIS[n], case_url(l, n)) for n in FAELLE] + [angebot(t['paket'], PAKET, home_url(l) + '#faelle')]}
+            'offers': [angebot(t['buy_tag'], '0', case_url(l))] + [angebot(txt(l, n)['case_h'], PREIS[n], case_url(l, n)) for n in FAELLE] + [angebot(t['paket'].replace('{n}', str(n)), p, home_url(l) + '#faelle') for n, p in PAKETE]}
 
 def fallspiel(l, n):
     """Ein Fall als eigenes Spiel, für die Fallseite."""

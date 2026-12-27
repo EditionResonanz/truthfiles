@@ -5,6 +5,7 @@
    Zu jedem Weg steht, wie man dort bezahlt (Website und direkt installierte App: Stripe; Play-Store-App: Google Play). */
 (() => {
 'use strict';
+if (/[?&]partner=/.test(location.search)){ const s = document.createElement('script'); s.src = '/lp/partner.js'; document.head.appendChild(s); }
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 const btns = [...document.querySelectorAll('.inst')];
 const mm = q => { try { return matchMedia(q).matches; } catch (e) { return false; } };

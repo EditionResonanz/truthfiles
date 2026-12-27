@@ -165,7 +165,7 @@
     },
     {
       "q": "Il gioco è gratis?",
-      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Non c’è nessun abbonamento. Fuori dalla zona euro, per esempio in Svizzera, la pagina di pagamento mostra l’importo nella tua valuta."
+      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, tre casi a scelta per 9,99 €, cinque per 14,99 €, sei per 17,99 €. Non c’è nessun abbonamento. Fuori dalla zona euro, per esempio in Svizzera, la pagina di pagamento mostra l’importo nella tua valuta."
     },
     {
       "q": "Posso giocare un caso acquistato su più dispositivi?",
@@ -354,7 +354,7 @@
   "buy_tag": "Atto I gratis",
   "buy_line": "Caso completo da sbloccare",
   "owned": "Sbloccato",
-  "prices_note": "L’atto I di ogni caso è gratis. Il resto del caso 1 si sblocca per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Un unico pagamento, nessun abbonamento.",
+  "prices_note": "L’atto I di ogni caso è gratis. Il resto del caso 1 si sblocca per 2,99 €, ogni altro caso per 4,99 €, tre casi a scelta per 9,99 €, cinque per 14,99 €, sei per 17,99 €. Un unico pagamento, nessun abbonamento.",
   "more_kicker": "Altri fascicoli",
   "f2_h": "La cantante di Islington",
   "f3_h": "Il riscatto di Kenwood", "f4_h": "Le scomparse di Montmartre", "f5_h": "Il silenzio di Bologna", "f6_h": "L’edizione straordinaria di Manhattan",
@@ -369,7 +369,7 @@
   "gplay_btn": "Scarica da Google Play",
   "install_andere": "Altri dispositivi: iPhone, iPad, computer",
   "facebook": "Truth Files su Facebook",
-  "paket": "Pacchetto da tre: casi 1–3",
+  "paket": "Pacchetto: {n} casi a scelta",
   "orte_kicker": "Luoghi",
   "auftritt": {
     "licht": "Accendi la lampada",
@@ -543,7 +543,7 @@
     },
     {
       "q": "Quanto costa «Lo sposo di Silberberg»?",
-      "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per i casi da 1 a 3. Niente abbonamento e niente pubblicità."
+      "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per tre casi a scelta (cinque per 14,99 €, sei per 17,99 €). Niente abbonamento e niente pubblicità."
     }
   ],
   "abend_p": "Ognuno prende il suo cellulare e il salotto diventa un commissariato. Non c’è nulla da preparare: il gioco vi guida nel caso e dà voce a tutti i personaggi.",
