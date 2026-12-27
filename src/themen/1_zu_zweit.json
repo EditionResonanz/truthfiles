@@ -19,7 +19,7 @@
   {"h": "Streiten, wer lügt", "p": "In jedem Fall stecken mindestens 15 Lügen. Beweisstücke und Aussagen verknüpft ihr an der Pinnwand. Die Uhr des Falls läuft nur weiter, wenn ihr etwas tut, für Gespräche ist also immer Zeit."},
   {"h": "Anklage erheben", "p": "Am Ende legt ihr euch auf Täter, Motiv und Beweise fest. Danach erfahrt ihr, was damals wirklich geschah."}],
  "fakten_h": "Das Wichtigste für zwei",
- "fakten": [["Dauer", "1,5 bis 3 Stunden je Fall, Pause jederzeit"], ["Preis", "Akt I gratis, dann einmalig 2,99 € für Fall 1 oder 4,99 € für jeden weiteren, Fall 1 bis 3 zusammen 9,99 €"], ["Geräte", "Handy, Tablet oder Laptop, ein Kauf reicht für euch beide"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch"], ["Anmeldung", "keine, auch keine Werbung und kein Abo"]],
+ "fakten": [["Dauer", "1,5 bis 3 Stunden je Fall, Pause jederzeit"], ["Preis", "Akt I gratis, dann einmalig 2,99 € für Fall 1 oder 4,99 € für jeden weiteren, Fall 1 bis 3 zusammen 9,99 €"], ["Geräte", "Handy, Tablet oder Laptop, ein Kauf reicht für euch beide"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch, Französisch, Italienisch und Spanisch"], ["Anmeldung", "keine, auch keine Werbung und kein Abo"]],
  "faq_h": "Fragen zum Spielen zu zweit",
  "faq": [
   {"q": "Müssen wir beide etwas kaufen?", "a": "Nein. Akt I ist für alle gratis. Wollt ihr weiterspielen, genügt eine Freischaltung für den Fall, auch wenn ihr mit zwei Geräten im Gruppenmodus spielt."},
@@ -47,7 +47,7 @@
   {"h": "Argue about who is lying", "p": "Every case hides at least 15 lies. You connect evidence and statements on the pinboard. The clock in the case only moves when you act, so there is always time to talk."},
   {"h": "Make the charge", "p": "At the end you commit to a culprit, a motive and the evidence. Then you learn what really happened back then."}],
  "fakten_h": "The essentials for two",
- "fakten": [["Length", "1.5 to 3 hours per case, pause whenever you like"], ["Price", "Act I free, then a one-off €2.99 for case 1 or €4.99 for any other case, cases 1 to 3 together €9.99"], ["Devices", "phone, tablet or laptop, one purchase covers you both"], ["Age", "16+"], ["Languages", "English, German and French"], ["Sign-up", "none, and no ads or subscription either"]],
+ "fakten": [["Length", "1.5 to 3 hours per case, pause whenever you like"], ["Price", "Act I free, then a one-off €2.99 for case 1 or €4.99 for any other case, cases 1 to 3 together €9.99"], ["Devices", "phone, tablet or laptop, one purchase covers you both"], ["Age", "16+"], ["Languages", "English, German, French, Italian and Spanish"], ["Sign-up", "none, and no ads or subscription either"]],
  "faq_h": "Questions about playing as a pair",
  "faq": [
   {"q": "Do we both have to pay?", "a": "No. Act I is free for everyone. If you want to continue, one unlock per case is enough, even when you play on two devices in group mode."},
@@ -75,7 +75,7 @@
   {"h": "Débattre : qui ment ?", "p": "Chaque affaire cache au moins 15 mensonges. Vous reliez les pièces et les déclarations sur le tableau. L’horloge de l’affaire n’avance que lorsque vous agissez : vous avez toujours le temps de discuter."},
   {"h": "Porter l’accusation", "p": "À la fin, vous désignez un coupable, un mobile et des preuves. Vous apprenez ensuite ce qui s’est vraiment passé à l’époque."}],
  "fakten_h": "L’essentiel à deux",
- "fakten": [["Durée", "1 h 30 à 3 h par affaire, pause à tout moment"], ["Prix", "acte I gratuit, puis 2,99 € une seule fois pour l’affaire 1 ou 4,99 € pour chaque autre affaire, les affaires 1 à 3 pour 9,99 €"], ["Appareils", "téléphone, tablette ou ordinateur, un seul achat pour vous deux"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand et anglais"], ["Inscription", "aucune, sans publicité ni abonnement"]],
+ "fakten": [["Durée", "1 h 30 à 3 h par affaire, pause à tout moment"], ["Prix", "acte I gratuit, puis 2,99 € une seule fois pour l’affaire 1 ou 4,99 € pour chaque autre affaire, les affaires 1 à 3 pour 9,99 €"], ["Appareils", "téléphone, tablette ou ordinateur, un seul achat pour vous deux"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand, anglais, italien et espagnol"], ["Inscription", "aucune, sans publicité ni abonnement"]],
  "faq_h": "Vos questions sur le jeu à deux",
  "faq": [
   {"q": "Faut-il payer chacun de son côté ?", "a": "Non. L’acte I est gratuit pour tout le monde. Pour continuer, un seul déblocage par affaire suffit, même si vous jouez sur deux appareils en mode groupe."},

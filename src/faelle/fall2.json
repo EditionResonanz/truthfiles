@@ -66,7 +66,7 @@
       {"img": "ev_akte", "alt": "Ein verschnürtes Aktenbündel unter einer Schreibtischlampe", "no": "III", "h": "Anklage erheben", "p": "Du sagst, was geschah, wer es war und warum. Nach dem Urteil liest du, wie der echte Fall ausging."}
     ],
     "voice_h": "Mrs. Dobbs sagt nichts. Und dann doch.",
-    "voice_p": "Alle Figuren haben eigene Stimmen, auf Deutsch, Englisch und Französisch. Hier spricht die Zugehfrau über die Dame des Hauses.",
+    "voice_p": "Alle Figuren haben eigene Stimmen, auf Deutsch, Englisch, Französisch, Italienisch und Spanisch. Hier spricht die Zugehfrau über die Dame des Hauses.",
     "voice_tag": "Hörprobe aus Akt I",
     "audio": "lp/audio/f2_de_dobbs.mp3",
     "audio_len": "0:07",
@@ -75,7 +75,7 @@
     "case_p": "Eine Frau, die jeder kannte, verschwindet, und monatelang wundert sich niemand. Bis Sonntag früh kannst du das ändern.",
     "play_free": "Akt I gratis spielen",
     "case_fine": "Den Rest schaltest du einmalig für 4,99 € frei. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
-    "fakten": [["Ort und Zeit", "London, Juli 1910"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
+    "fakten": [["Ort und Zeit", "London, Juli 1910"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
     "fragen_h": "Fragen zu diesem Krimispiel.",
     "fragen": [
       {"q": "Ist „Die Sängerin von Islington“ wirklich passiert?", "a": "Der Kern ist ein gelöster Kriminalfall aus dem London des Jahres 1910. Namen, Straßen und einige Nebenfiguren sind verändert. Welcher Fall dahintersteckt, erfährst du erst nach deiner Anklage."},
@@ -139,7 +139,7 @@
       {"img": "ev_akte", "alt": "A bundle of files tied with ribbon under a desk lamp", "no": "III", "h": "Make your accusation", "p": "You say what happened, who did it and why. After the verdict you read how the real case ended."}
     ],
     "voice_h": "Mrs Dobbs says nothing. And then she does.",
-    "voice_p": "Every character has a voice of their own, in English, German and French. Here the charwoman talks about the lady of the house.",
+    "voice_p": "Every character has a voice of their own, in English, German, French, Italian and Spanish. Here the charwoman talks about the lady of the house.",
     "voice_tag": "Voice sample from Act I",
     "audio": "lp/audio/f2_en_dobbs.mp3",
     "audio_len": "0:07",
@@ -148,7 +148,7 @@
     "case_p": "A woman everybody knew disappears, and for months nobody wonders why. You have until Sunday morning to change that.",
     "play_free": "Play Act I free",
     "case_fine": "Unlock the rest once for €4.99. No account, no ads, no subscription. Best with sound on.",
-    "fakten": [["Place and time", "London, July 1910"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+    "fakten": [["Place and time", "London, July 1910"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German, French, Italian and Spanish, fully voiced"], ["Devices", "phone, tablet, laptop"]],
     "fragen_h": "Questions about this murder mystery.",
     "fragen": [
       {"q": "Is “The Singer of Islington” a true story?", "a": "At its core is a solved criminal case from London in 1910. Names, streets and some minor characters have been changed. Which case it is, you only learn after you have made your accusation."},
@@ -216,7 +216,7 @@
       {"img": "ev_akte", "alt": "Une liasse de dossiers ficelée sous une lampe de bureau", "no": "III", "h": "Désigner le coupable", "p": "Tu dis ce qui s’est passé, qui l’a fait et pourquoi. Après le verdict, tu lis comment la véritable affaire s’est terminée."}
     ],
     "voice_h": "Mrs Dobbs ne dit rien. Et puis si.",
-    "voice_p": "Chaque personnage a sa propre voix, en français, en allemand et en anglais. Ici, la femme de ménage parle de la maîtresse de maison.",
+    "voice_p": "Chaque personnage a sa propre voix, en français, allemand, anglais, italien et espagnol. Ici, la femme de ménage parle de la maîtresse de maison.",
     "voice_tag": "Extrait de l’acte I",
     "audio": "lp/audio/f2_fr_dobbs.mp3",
     "audio_len": "0:07",
@@ -230,7 +230,7 @@
       ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"],
       ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"],
       ["Âge", "dès 16 ans"],
-      ["Langues", "français, allemand et anglais, doublage intégral"],
+      ["Langues", "français, allemand, anglais, italien et espagnol, doublage intégral"],
       ["Appareils", "téléphone, tablette, ordinateur"]
     ],
     "fragen_h": "Questions sur ce jeu d’enquête.",

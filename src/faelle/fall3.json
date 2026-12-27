@@ -66,7 +66,7 @@
       {"img": "ev_zeitung", "alt": "Ein verschnürter Stapel Zeitungen", "no": "III", "h": "Anklage erheben", "p": "Am Samstag um acht braucht das Gericht einen Namen. Danach liest du, was 1924 wirklich geschah."}
     ],
     "voice_h": "Lieutenant Keough hat schon viel gesehen.",
-    "voice_p": "Der Fall ist komplett vertont, auf Deutsch, Englisch und Französisch. So klingt es, wenn du den Lieutenant fragst, was er in der Hand hat.",
+    "voice_p": "Der Fall ist komplett vertont, auf Deutsch, Englisch, Französisch, Italienisch und Spanisch. So klingt es, wenn du den Lieutenant fragst, was er in der Hand hat.",
     "voice_tag": "Hörprobe aus Akt I",
     "audio": "lp/audio/f3_de_keough.mp3",
     "audio_len": "0:11",
@@ -75,7 +75,7 @@
     "case_p": "Ein reiches Viertel, ein höflicher Erpresser und ein Verdächtiger, der schon in der Zelle sitzt. Du hast Zeit bis Samstag um acht.",
     "play_free": "Akt I gratis spielen",
     "case_fine": "Der Rest kostet einmalig 4,99 €. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
-    "fakten": [["Ort und Zeit", "Chicago, Mai 1924"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
+    "fakten": [["Ort und Zeit", "Chicago, Mai 1924"], ["Spieldauer", "1,5 bis 2,5 Stunden, jederzeit unterbrechen"], ["Personen", "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"], ["Geräte", "Handy, Tablet, Laptop"]],
     "fragen_h": "Fragen zu diesem True-Crime-Spiel.",
     "fragen": [
       {"q": "Beruht „Das Lösegeld von Kenwood“ auf einem wahren Fall?", "a": "Ja. Vorlage ist ein gelöster Kriminalfall aus Chicago im Jahr 1924. Namen und Nebenhandlungen sind verändert. Hast du Anklage erhoben, erfährst du, was damals wirklich geschah."},
@@ -139,7 +139,7 @@
       {"img": "ev_zeitung", "alt": "A bundle of newspapers tied with string", "no": "III", "h": "Make your accusation", "p": "At eight on Saturday the court needs a name. Then you read what really happened in 1924."}
     ],
     "voice_h": "Lieutenant Keough has seen a lot.",
-    "voice_p": "The whole case is voiced, in English, German and French. This is what it sounds like when you ask the lieutenant what he has got.",
+    "voice_p": "The whole case is voiced, in English, German, French, Italian and Spanish. This is what it sounds like when you ask the lieutenant what he has got.",
     "voice_tag": "Voice sample from Act I",
     "audio": "lp/audio/f3_en_keough.mp3",
     "audio_len": "0:10",
@@ -148,7 +148,7 @@
     "case_p": "A wealthy neighborhood, a polite extortionist and a suspect who is already in a cell. You have until eight on Saturday morning.",
     "play_free": "Play Act I free",
     "case_fine": "The rest is a one-off €4.99. No account, no ads, no subscription. Best with sound on.",
-    "fakten": [["Place and time", "Chicago, May 1924"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German and French, fully voiced"], ["Devices", "phone, tablet, laptop"]],
+    "fakten": [["Place and time", "Chicago, May 1924"], ["Playing time", "1.5 to 2.5 hours, pause whenever you like"], ["Players", "solo, for two or as a group with 2 to 6 devices"], ["Age", "16+"], ["Languages", "English, German, French, Italian and Spanish, fully voiced"], ["Devices", "phone, tablet, laptop"]],
     "fragen_h": "Questions about this true crime game.",
     "fragen": [
       {"q": "Is “The Kenwood Ransom” based on a real case?", "a": "Yes. It is modeled on a solved criminal case from Chicago in 1924. Names and side plots have been changed. Once you have made your accusation, you find out what really happened."},
@@ -216,7 +216,7 @@
       {"img": "ev_zeitung", "alt": "Une pile de journaux ficelée", "no": "III", "h": "Désigner le coupable", "p": "Samedi à huit heures, le tribunal veut un nom. Ensuite, tu lis ce qui s’est réellement passé en 1924."}
     ],
     "voice_h": "Le lieutenant Keough en a vu d’autres.",
-    "voice_p": "L’affaire est entièrement doublée, en français, en allemand et en anglais. Voici ce qu’il répond quand tu demandes au lieutenant ce qu’il a entre les mains.",
+    "voice_p": "L’affaire est entièrement doublée, en français, allemand, anglais, italien et espagnol. Voici ce qu’il répond quand tu demandes au lieutenant ce qu’il a entre les mains.",
     "voice_tag": "Extrait de l’acte I",
     "audio": "lp/audio/f3_fr_keough.mp3",
     "audio_len": "0:10",
@@ -230,7 +230,7 @@
       ["Durée", "1 h 30 à 2 h 30, pause possible à tout moment"],
       ["Joueurs", "en solo, à deux ou en groupe avec 2 à 6 appareils"],
       ["Âge", "dès 16 ans"],
-      ["Langues", "français, allemand et anglais, doublage intégral"],
+      ["Langues", "français, allemand, anglais, italien et espagnol, doublage intégral"],
       ["Appareils", "téléphone, tablette, ordinateur"]
     ],
     "fragen_h": "Questions sur ce jeu true crime.",
