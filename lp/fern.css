@@ -133,3 +133,8 @@
 @media (max-width:360px){.znamen button{font-size:17px;padding:12px 8px}.znamen button span{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.zh{transition:none}.zneu{animation:none}}
 .btn[hidden]{display:none}
+
+/* Der versiegelte Brief: Bild links, Text rechts */
+.fbrief .zwei{align-items:center}
+.fbrief img{display:block;width:100%;height:auto;box-shadow:0 26px 54px rgba(0,0,0,.6)}
+.fbrief .tknopf{margin-top:24px}

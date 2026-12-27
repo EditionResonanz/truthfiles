@@ -1,0 +1,867 @@
+{
+ "id": "siegel",
+ "bild": "lp/brief/{l}/siegel",
+ "og": "lp/brief/{l}/og_siegel.jpg",
+ "quellen": {
+  "falten": [
+   ["The Met", "https://www.metmuseum.org/perspectives/box-filled-with-love-historic-valentines"],
+   ["Louisa May Alcott’s Orchard House", "https://louisamayalcott.org/puzzle-purse"],
+   ["National Museum of American History", "https://n2t.net/ark:/65665/ng49ca746b3-c854-704b-e053-15f76fa0b4fa"]
+  ],
+  "siegel": [["King’s College London", "https://www.kcl.ac.uk/news/how-letters-were-kept-secure-for-centuries-before-the-invention-of-the-modern-envelope"]],
+  "marken": [
+   ["National Postal Museum", "https://www.postalmuseum.org/?p=7167"],
+   ["Mental Floss", "https://www.mentalfloss.com/article/551330/ways-flirt-victorian"]
+  ]
+ },
+ "de": {
+  "slug": "liebesbrief-schreiben",
+  "fuss": "Versiegelten Liebesbrief schreiben",
+  "auf_tag": "Einen Liebesbrief schreiben, der nur mit einem Rätsel aufgeht",
+  "title": "Liebesbrief schreiben: Er öffnet sich nur mit dem Rätsel",
+  "description": "Schreib einen Liebesbrief, wähl ein Rätsel und verschick den Link. Er öffnet sich nur mit der richtigen Antwort. Gratis, mit drei Beispielen.",
+  "h1": "Liebesbrief schreiben, den nur ein Rätsel öffnet",
+  "lead": "Schreib gleich hier, such ein Rätsel aus und falte den Brief zu. Wer den Link bekommt, braucht die Antwort, um ihn zu lesen.",
+  "og_titel": "Ein Liebesbrief, den nur ein Rätsel öffnet",
+  "og_text": "Wer die Antwort weiß, kann ihn lesen.",
+  "gleich": "Fehlt dir der Anfang? Drei Briefe als Beispiel",
+  "btn": "Zu zweit einen Fall lösen, Akt I gratis",
+  "ui": {
+   "an": "An",
+   "an_p": "Name",
+   "text": "Dein Brief",
+   "text_p": "Weißt du noch …",
+   "von": "Von, oder leer lassen",
+   "von_p": "Name",
+   "rest": "noch {n} Zeichen",
+   "hand": "Handschrift",
+   "haende": ["Schräg", "Flink", "Rund"],
+   "probe": "Dein",
+   "schloss": "Das Rätsel, das ihn öffnet",
+   "eigene": "Eine eigene Frage",
+   "frage": "Deine Frage",
+   "frage_p": "Wo waren wir, als es anfing zu regnen?",
+   "antwort": "Antworten, die gelten, mit Komma getrennt",
+   "antwort_p": "Lissabon, in Lissabon",
+   "tipp": "Ein Hinweis, wenn du magst",
+   "tipp_p": "Du hattest die falschen Schuhe an.",
+   "marke": "Was die Briefmarke sagt",
+   "falten": "Falten und versiegeln",
+   "fehlt_text": "Der Brief ist noch leer.",
+   "fehlt_frage": "Deine Frage fehlt noch.",
+   "fehlt_antwort": "Zu deiner Frage fehlt die Antwort.",
+   "geht_nicht": "Dieser Browser kann den Brief nicht versiegeln. Bitte nimm einen anderen.",
+   "fertig_h": "Dein Brief ist versiegelt",
+   "fertig_p": "Er steckt verschlüsselt in diesem Link. Wir speichern ihn nicht und können ihn nicht lesen. Schick den Link nur an einen Menschen.",
+   "teilen": "Verschicken",
+   "kopieren": "Link kopieren",
+   "kopiert": "Kopiert. Jetzt in eine Nachricht einfügen.",
+   "selbst": "Selbst öffnen",
+   "aendern": "Noch etwas ändern",
+   "drucken": "Zum Falten drucken",
+   "nachricht": "Hier ist ein Brief für dich. Er geht nur auf, wenn du das Rätsel löst.",
+   "fuer": "Ein Brief für {name}",
+   "fuer_dich": "Ein Brief für dich",
+   "intro": "Jemand hat dir geschrieben und den Brief mit einem Rätsel verschlossen.",
+   "oeffnen": "Umschlag öffnen",
+   "feld": "Deine Antwort",
+   "pruefen": "Brief öffnen",
+   "falsch": ["Das ist es nicht. Das Siegel hält.", "Noch nicht. Lies es noch einmal, ganz langsam.", "Immer noch zu. Hilft dir ein Hinweis?"],
+   "hilfe": "Hinweis",
+   "hilfe_kurz": "Es beginnt mit {a} und hat {n} Buchstaben.",
+   "zeig": "Antwort zeigen",
+   "zeig_t": "Die Antwort lautet: {a}.",
+   "keine_hilfe": "Zu dieser Frage gibt es keinen Hinweis. Frag nach, von wem der Link kommt.",
+   "druck": "In Druckschrift",
+   "schrift": "In Handschrift",
+   "zurueck": "Zurückschreiben",
+   "nochmal": "Wieder zufalten",
+   "hinweis": "Diesen Brief hat geschrieben, wer dir den Link geschickt hat. Truth Files speichert ihn nicht und weiß nicht, was darin steht.",
+   "kaputt": "Von diesem Link fehlt ein Stück. Lass ihn dir noch einmal schicken.",
+   "marke_t": "Die Briefmarke sagt: {t}",
+   "alt_paket": "Quadratischer Brief aus der Zeit um 1800, zugefaltet, mit einem Zickzackrand in brauner Tinte",
+   "alt_umschlag": "Cremefarbener Umschlag mit goldenem Spitzenmuster und einer Marke zu zwei Cent",
+   "schneid": "An der durchgezogenen Linie ausschneiden, die vier Ecken zur Mitte falten und mit einem Aufkleber schließen.",
+   "schneid2": "Das kommt außen drauf:"
+  },
+  "vers": ["Brich nicht das Siegel,", "eh du bedacht,", "was dieses Rätsel", "so schwierig macht."],
+  "marken": [
+   ["Gar nichts", ""],
+   ["Ich liebe dich", "aufrecht, links"],
+   ["Deine Liebe macht mich glücklich", "auf dem Kopf und schräg, links"],
+   ["Wann sehe ich dich?", "quer, in der Mitte"]
+  ],
+  "fuenf": {
+   "h": "Wie schreibt man einen Liebesbrief? Fünf Sätze genügen",
+   "p": "Ein Gedicht braucht es nicht. Jeder der fünf Sätze hat eine Aufgabe, und keiner muss lang sein.",
+   "s": [
+    ["Ein Augenblick", "Fang mit etwas an, das nur ihr zwei kennt: ein Ort, ein Abend, der falsche Zug."],
+    ["Eine Kleinigkeit", "Nenn etwas Kleines, das dir auffällt und deinem Gegenüber vermutlich nicht. Zum Beispiel das Summen beim Lesen."],
+    ["Was sich geändert hat", "Sag, was in deinem Leben seitdem anders ist. Eine Sache reicht."],
+    ["Ein Wunsch", "Schreib, worauf du dich freust: auf Sonntag, auf den Sommer, auf die nächsten vierzig Jahre."],
+    ["Ein offenes Ende", "Hör mit einer Frage auf oder mit einem Versprechen. Dann gibt es etwas zu antworten."]
+   ]
+  },
+  "saetze": {
+   "h": "Erste Sätze gegen das leere Blatt",
+   "p": "Tipp einen Satz an, dann steht er auf deinem Blatt. Danach mach ihn zu deinem.",
+   "nimm": "In den Brief",
+   "g": [
+    ["Zum ersten Mal", ["Du weißt es noch nicht, aber du bist das Beste an meinem Montag.", "Ich will dir seit Wochen etwas sagen und rede dann doch immer übers Wetter.", "Das ist mein vierter Versuch. Die anderen drei haben zu viel verraten."]],
+    ["Nach vielen Jahren", ["Ich weiß, wie du deinen Kaffee trinkst, und schaue trotzdem jedes Mal auf, wenn du reinkommst.", "Wir streiten seit neun Jahren über die Spülmaschine. Ich hätte gern noch neunzig.", "Wenn ich mir im Zug noch einmal einen Platz aussuchen dürfte, wäre es wieder der neben dir."]],
+    ["Aus der Ferne", ["Hier ist es zwanzig vor elf, und ich habe gerade wieder jemandem von dir erzählt.", "Die Hälfte von allem, was ich sehe, sehe ich eigentlich für dich.", "Ich habe heute für zwei gedeckt. Aus Versehen, habe ich gesagt."]],
+    ["Zum Versöhnen", ["Du hattest recht mit der Landkarte.", "Ich übe seit heute früh einen einzigen Satz: Es tut mir leid.", "Lieber verliere ich den Streit als den Abend mit dir."]],
+    ["Mit Augenzwinkern", ["Die Beweislage ist eindeutig: Du bist es.", "Ich lege ein Geständnis ab, und zwar ohne Anwalt.", "Gesucht: du. Sonntag, zum Frühstück."]]
+   ]
+  },
+  "briefe": {
+   "h": "Drei Liebesbriefe als Beispiel",
+   "p": "Nimm einen als Anfang und ändere alles, was bei euch anders ist.",
+   "nimm": "Damit anfangen",
+   "b": [
+    ["Nach vielen Jahren", ["Heute Morgen hast du mit der Tasse am Fenster gestanden und in den Regen geschaut und mich nicht bemerkt. Ich bin ein bisschen länger in der Tür stehen geblieben, als ich musste.", "Ich kenne deine Seite vom Schrank, deine schlechtesten Witze und das Geräusch, wenn dein Schlüssel ins Schloss geht. Dann ist der Tag wieder in Ordnung.", "Lass uns im Sommer noch mal an den See fahren. Du fährst, und ich sorge dafür, dass wir uns verirren."]],
+    ["Aus der Ferne", ["Hier ist es Abend. Der Stuhl mir gegenüber ist deiner, auch wenn keiner drauf sitzt.", "Heute habe ich einen Hund im Regenmantel gesehen und hatte das Telefon schon in der Hand, bevor mir einfiel, dass du schläfst. So ist das jetzt: Die Hälfte von allem, was ich sehe, sehe ich für dich.", "Noch neunzehn Tage. Das gute Brot habe ich schon gekauft. Lach nicht."]],
+    ["Heimlich verliebt", ["Du hältst die Tür auch für Leute auf, die noch zehn Schritte weg sind. Für mich hast du das schon zweimal gemacht.", "Ich erwarte nichts von diesem Brief. Ich finde nur, dass dir mal jemand sagen sollte, wie anders der Raum ist, wenn du reinkommst.", "Wenn du wissen willst, wer das schreibt: Am Freitag halte ich dir die Tür auf."]]
+   ]
+  },
+  "frueher": {
+   "h": "Wie Verliebte früher ihre Briefe verschlossen",
+   "s": [
+    ["Gefaltet wie ein Windrad", ["Um 1800 falteten Leute in Neuengland und Pennsylvania ihre Liebesbriefe zu einem quadratischen Päckchen, das man Klappe für Klappe öffnete. Jede Klappe trug eine Nummer und einen Vers, und den letzten fand nur, wer sich Zeit nahm. Heute heißen solche Briefe „puzzle purse“, Rätselbeutel.", "Der gefaltete Brief auf dieser Seite ist so einer. Er entstand zwischen 1800 und 1840, gehörte der Familie Copp in Stonington, Connecticut, und liegt heute im National Museum of American History. Wo früher die alten Verse standen, steht hier unser eigener Text."]],
+    ["Briefe ohne Umschlag", ["Bevor es Umschläge für alle gab, musste der Brief sein eigener Umschlag sein. Er wurde gefaltet, eingeschnitten, mit einem Papierstreifen vernäht und versiegelt. Wer ihn heimlich öffnen wollte, musste ihn zerreißen. In der Forschung heißt das „letterlocking“. Königin Elisabeth I. verschickte solche Briefe, der Dichter John Donne auch."]],
+    ["Die Briefmarkensprache", ["Als Ansichtskarten in Mode kamen, konnten alle mitlesen. Also ließen Verliebte die Briefmarke sprechen, und die Botschaft steckte im Winkel, in dem sie klebte. Es gab mehrere solcher Sprachen, und sie widersprachen einander. Man einigte sich besser vorher. Auf dieser Seite gilt die unten."]]
+   ],
+   "q": "Quellen",
+   "alt": "Gefalteter Liebesbrief mit einem Zickzackrand in brauner Tinte, entstanden in Neuengland zwischen 1800 und 1840"
+  },
+  "spiel": {
+   "h": "Dir hat auch jemand geschrieben",
+   "p": "In Worcester liegt im Februar 1927 eine Karte ohne Unterschrift in deinem Briefkasten. Fünf Nachbarn, fünf Zettel und viel Schnee. Wer war es?",
+   "btn": "Zum Rätsel um den Liebesbrief",
+   "alt": "Sechs Briefkästen aus Messing in einem Hausflur, der letzte offen, darin ein Umschlag mit Spitzenmuster"
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "gratis, ohne Anmeldung"],
+   ["Länge", "bis zu 700 Zeichen"],
+   ["Schloss", "zwölf Rätsel oder deine eigene Frage"],
+   ["Handschrift", "drei zur Auswahl"],
+   ["Speicherung", "keine, der Brief steckt im Link"],
+   ["Auf Papier", "drucken, ausschneiden, falten"]
+  ],
+  "faq_h": "Fragen zum versiegelten Brief",
+  "faq": [
+   {
+    "q": "Kann Truth Files meinen Brief lesen?",
+    "a": "Nein. Der Brief steckt verschlüsselt im Link, und zwar in dem Teil, den ein Browser nie an einen Server schickt. Wir speichern ihn nicht. Wer aber den Link hat und die Antwort kennt, kann ihn öffnen. Es ist ein Liebesbrief, kein Tresor."
+   },
+   {
+    "q": "Wie lange gilt der Link?",
+    "a": "Solange es diese Seite gibt. Der Brief läuft nicht ab. Geht der Link aber verloren, ist auch der Brief weg, denn eine Kopie gibt es nicht."
+   },
+   {
+    "q": "Und wenn die andere Person das Rätsel nicht löst?",
+    "a": "Dann gibt es einen Hinweis. Bei den zwölf Rätseln aus der Liste lässt sich auch die Antwort zeigen. Bei einer eigenen Frage bleibt der Brief zu, bis die richtige Antwort eingetippt ist. Lass darum am besten mehrere Schreibweisen gelten."
+   },
+   {
+    "q": "Kann ich anonym bleiben?",
+    "a": "Deinen Namen kannst du weglassen. Wer den Link bekommt, sieht aber, von wem die Nachricht kam. Schreib freundlich, und wenn keine Antwort kommt, dann lass es dabei."
+   },
+   {
+    "q": "Wie lang sollte ein Liebesbrief sein?",
+    "a": "Kürzer, als du denkst. Fünf gute Sätze sind besser als zwei Seiten. Auf dieses Blatt passen 700 Zeichen, von Hand geschrieben etwa eine halbe Seite."
+   },
+   {
+    "q": "Kann ich den Brief auch auf Papier verschenken?",
+    "a": "Ja, und das ist schön. Blatt drucken, Quadrat ausschneiden, die vier Ecken zur Mitte falten. Oder du schreibst ihn von Hand ab. Papier kann sechzig Jahre in einer Schublade liegen."
+   }
+  ],
+  "schluss_h": "Und nach dem Brief ein Abend zu zweit",
+  "gabe": {
+   "h": "Leg ein Geschenk dazu",
+   "p": "Drei Kriminalfälle für euch beide, als Gutschein für {preis}. Schreib den Code in deinen Brief. Wer ihn öffnet, tippt den Code an und sucht sich die Fälle aus.",
+   "btn": "Gutscheine ansehen",
+   "alt": "Gutschein im Stil eines Telegramms, davor ein versiegelter Liebesbrief"
+  }
+ },
+ "en": {
+  "slug": "write-a-love-letter",
+  "fuss": "Write a sealed love letter",
+  "auf_tag": "Write a love letter that only opens with a riddle",
+  "title": "Write a Love Letter Online That Opens with a Riddle",
+  "description": "Write a love letter, pick a riddle and send the link. It only opens with the right answer. Free, no sign-up, with first lines and three examples.",
+  "h1": "Write a Love Letter That Only Opens with a Riddle",
+  "lead": "Write it on this sheet, choose a riddle and fold the letter shut. Whoever gets the link needs the answer to read it.",
+  "og_titel": "A love letter that only opens with a riddle",
+  "og_text": "Whoever knows the answer can read it.",
+  "gleich": "Not sure how to start? See three examples",
+  "btn": "Solve a case for two, Act I is free",
+  "ui": {
+   "an": "To",
+   "an_p": "Name",
+   "text": "Your letter",
+   "text_p": "Do you remember…",
+   "von": "From, or leave it blank",
+   "von_p": "Name",
+   "rest": "{n} characters left",
+   "hand": "Handwriting",
+   "haende": ["Slanted", "Quick", "Round"],
+   "probe": "Yours",
+   "schloss": "The riddle that opens it",
+   "eigene": "A question of your own",
+   "frage": "Your question",
+   "frage_p": "Where were we when it started to rain?",
+   "antwort": "Answers that count, separated by commas",
+   "antwort_p": "Lisbon, in Lisbon",
+   "tipp": "A hint, if you like",
+   "tipp_p": "You were wearing the wrong shoes.",
+   "marke": "What the stamp says",
+   "falten": "Fold and seal",
+   "fehlt_text": "The letter is still blank.",
+   "fehlt_frage": "Your question is missing.",
+   "fehlt_antwort": "Your question needs an answer.",
+   "geht_nicht": "This browser can’t seal the letter. Please try another one.",
+   "fertig_h": "Your letter is sealed",
+   "fertig_p": "It’s inside this link, encrypted. We don’t store it and can’t read it. Send the link to one person.",
+   "teilen": "Send",
+   "kopieren": "Copy the link",
+   "kopiert": "Copied. Now paste it into a message.",
+   "selbst": "Open it yourself",
+   "aendern": "Change something",
+   "drucken": "Print it to fold",
+   "nachricht": "Here’s a letter for you. It only opens if you solve the riddle.",
+   "fuer": "A letter for {name}",
+   "fuer_dich": "A letter for you",
+   "intro": "Someone wrote to you and locked the letter with a riddle.",
+   "oeffnen": "Open the envelope",
+   "feld": "Your answer",
+   "pruefen": "Open the letter",
+   "falsch": ["That isn’t it. The seal is holding.", "Not yet. Read it once more, slowly.", "Still shut. Would a hint help?"],
+   "hilfe": "Hint",
+   "hilfe_kurz": "It starts with {a} and has {n} letters.",
+   "zeig": "Show me the answer",
+   "zeig_t": "The answer is: {a}.",
+   "keine_hilfe": "There’s no hint for this one. Ask the person who sent you the link.",
+   "druck": "In print",
+   "schrift": "In handwriting",
+   "zurueck": "Write back",
+   "nochmal": "Fold it shut again",
+   "hinweis": "This letter comes from the person who sent you the link. Truth Files doesn’t store it and doesn’t know what it says.",
+   "kaputt": "Part of this link is missing. Ask for it to be sent again.",
+   "marke_t": "The stamp says: {t}",
+   "alt_paket": "A square letter from around 1800, folded shut, with a zigzag border in brown ink",
+   "alt_umschlag": "Cream envelope with gold lace and a two-cent stamp",
+   "schneid": "Cut along the solid line, fold the four corners to the middle and seal them with a sticker.",
+   "schneid2": "Write this on the outside:"
+  },
+  "vers": ["Break not the seal", "until you’ve read", "the riddle here", "with heart and head."],
+  "marken": [
+   ["Nothing at all", ""],
+   ["I love you", "upright, on the left"],
+   ["Your love delights me", "upside down and tilted, on the left"],
+   ["When will I see you?", "on its side, in the middle"]
+  ],
+  "fuenf": {
+   "h": "How to write a love letter: five sentences are enough",
+   "p": "You don’t need a poem. Each of the five sentences has one job, and none of them has to be long.",
+   "s": [
+    ["A moment", "Start with something only the two of you know: a place, an evening, the wrong train."],
+    ["A detail", "Name one small thing you’ve noticed and the other person probably hasn’t: the way they hum while reading, for example."],
+    ["What has changed", "Say what’s different in your life because of them. One thing will do."],
+    ["A wish", "Tell them what you’re looking forward to: Sunday, the summer, the next forty years."],
+    ["An open end", "Close with a question or a promise. Then there’s something to answer."]
+   ]
+  },
+  "saetze": {
+   "h": "First lines for a blank page",
+   "p": "Tap a sentence, and it’s on your sheet. Then make it yours.",
+   "nimm": "Put it in the letter",
+   "g": [
+    ["For the first time", ["You don’t know it yet, but you’re the best part of my Monday.", "I’ve been wanting to tell you something for weeks, and I keep talking about the weather.", "This is my fourth attempt. The other three said too much."]],
+    ["After many years", ["I know how you take your coffee, and I still look up when you come in.", "We’ve been arguing about the dishwasher for nine years. I’d like ninety more.", "If I could pick my seat on that train a second time, I’d pick the one next to you."]],
+    ["From far away", ["It’s twenty to eleven here, and I’ve just told someone about you again.", "Half of everything I see, I’m really seeing for you.", "I set the table for two today. Force of habit, I said."]],
+    ["To make up", ["You were right about the map.", "I’ve been practicing one sentence all day: I’m sorry.", "I’d rather lose the argument than the evening with you."]],
+    ["With a wink", ["The evidence is clear: it’s you.", "I have a confession to make, and I’m making it without a lawyer.", "Wanted: you, for Sunday, for breakfast."]]
+   ]
+  },
+  "briefe": {
+   "h": "Three love letters as examples",
+   "p": "Take one to start with and change everything that isn’t true for you.",
+   "nimm": "Start with this one",
+   "b": [
+    ["After many years", ["This morning you were standing at the window with your cup, watching the rain, and you didn’t notice me. I stayed in the doorway a little longer than I had to.", "I know your side of the closet, your worst jokes and the sound of your key in the lock. When I hear it, the day is all right again.", "Let’s go back to the lake this summer. You drive, and I’ll get us lost."]],
+    ["From far away", ["It’s evening here. The chair across from me is yours, even when nobody is sitting in it.", "Today I saw a dog in a raincoat and had my phone in my hand before I remembered that you were asleep. That’s how it is: half of everything I see, I’m really seeing for you.", "Nineteen more days. I’ve already bought the good bread. Don’t laugh."]],
+    ["From a secret admirer", ["You hold the door open for people who are still ten steps away. You’ve done it for me twice.", "I don’t expect anything from this letter. I only think somebody should tell you what a difference it makes when you walk in.", "If you’d like to know who this is: on Friday, I’ll be the one holding the door for you."]]
+   ]
+  },
+  "frueher": {
+   "h": "How lovers used to lock their letters",
+   "s": [
+    ["Folded like a pinwheel", ["Around 1800, people in New England and Pennsylvania folded love letters into a square packet that could be opened flap by flap. Every flap had a number and a line of verse. The last one was only found by somebody who took their time. Today they’re called puzzle purses.", "The folded letter on this page is one of them. It was made between 1800 and 1840, belonged to the Copp family in Stonington, Connecticut, and is now in the National Museum of American History. Our own text is written where the old verse used to be."]],
+    ["Letters without an envelope", ["Before envelopes became common, a letter had to be its own envelope. It was folded, slit, threaded with a strip of paper and sealed, and anyone who opened it in secret had to tear it. Researchers call this letterlocking. Queen Elizabeth I sent letters like that, and so did the poet John Donne."]],
+    ["The language of stamps", ["When picture postcards came into fashion, everybody could read along. So lovers let the stamp do the talking, and the angle carried the message. There were several codes, and they contradicted each other. It was wise to agree on one first. This page uses the one below."]]
+   ],
+   "q": "Sources",
+   "alt": "Folded love letter with a zigzag border in brown ink, made in New England between 1800 and 1840"
+  },
+  "spiel": {
+   "h": "Somebody has written to you, too",
+   "p": "In Worcester, in February 1927, there’s an unsigned card in your mailbox. Five neighbors, five notes and a lot of snow. Who wrote it?",
+   "btn": "Solve the love letter mystery",
+   "alt": "Six brass mailboxes in a hallway, the last one open, with a lace-trimmed envelope inside"
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "free, no sign-up"],
+   ["Length", "up to 700 characters"],
+   ["Lock", "twelve riddles or your own question"],
+   ["Handwriting", "three to choose from"],
+   ["Storage", "none, the letter is in the link"],
+   ["On paper", "print it, cut it out, fold it"]
+  ],
+  "faq_h": "Questions about the sealed letter",
+  "faq": [
+   {
+    "q": "Can Truth Files read my letter?",
+    "a": "No. The letter is encrypted inside the link, in the part that a browser never sends to a server. We don’t store it. Anyone who has the link and knows the answer can open it, though. It’s a love letter, not a safe."
+   },
+   {
+    "q": "How long does the link work?",
+    "a": "As long as this page exists. The letter doesn’t expire. But if the link gets lost, the letter is gone too, because there’s no copy."
+   },
+   {
+    "q": "What if the other person can’t solve the riddle?",
+    "a": "There’s a hint. With the twelve riddles from the list, the answer can be shown as well. With a question of your own, the letter stays shut until the right answer is typed. So it’s best to allow several spellings."
+   },
+   {
+    "q": "Can I stay anonymous?",
+    "a": "You can leave out your name. But whoever gets the link can see who sent the message. Keep the letter kind, and if there’s no answer, leave it at that."
+   },
+   {
+    "q": "How long should a love letter be?",
+    "a": "Shorter than you think. Five good sentences beat two pages. Seven hundred characters fit on this sheet, which is about half a page by hand."
+   },
+   {
+    "q": "Can I put the letter on paper?",
+    "a": "Yes, and it’s a nice thing to do. Print the sheet, cut out the square and fold the four corners to the middle. Or copy it by hand. Paper can lie in a drawer for sixty years."
+   }
+  ],
+  "schluss_h": "And after the letter, an evening for two",
+  "gabe": {
+   "h": "Tuck in a gift",
+   "p": "Three crime cases for the two of you, as a voucher for {preis}. Write the code in your letter. Whoever opens it taps the code and picks the cases.",
+   "btn": "See the vouchers",
+   "alt": "A voucher that looks like a telegram, with a sealed love letter in front of it"
+  }
+ },
+ "fr": {
+  "slug": "ecrire-une-lettre-d-amour",
+  "fuss": "Écrire une lettre d’amour scellée",
+  "auf_tag": "Écrire une lettre d’amour qui ne s’ouvre qu’avec une énigme",
+  "title": "Écrire une lettre d’amour que seule une énigme peut ouvrir",
+  "description": "Écrivez une lettre d’amour, choisissez une énigme et envoyez le lien. Elle ne s’ouvre qu’avec la bonne réponse. Gratuit, avec trois exemples.",
+  "h1": "Écrire une lettre d’amour que seule une énigme peut ouvrir",
+  "lead": "Écrivez directement sur la feuille, choisissez une énigme et pliez la lettre. Pour la lire, il faudra trouver la réponse.",
+  "og_titel": "Une lettre d’amour que seule une énigme peut ouvrir",
+  "og_text": "Qui connaît la réponse peut la lire.",
+  "gleich": "Pas d’idée ? Voici trois exemples",
+  "btn": "Mener une enquête à deux, acte I gratuit",
+  "ui": {
+   "an": "Pour",
+   "an_p": "Prénom",
+   "text": "Votre lettre",
+   "text_p": "Tu te souviens…",
+   "von": "De, ou laissez vide",
+   "von_p": "Prénom",
+   "rest": "encore {n} caractères",
+   "hand": "Écriture",
+   "haende": ["Penchée", "Rapide", "Ronde"],
+   "probe": "À toi",
+   "schloss": "L’énigme qui l’ouvre",
+   "eigene": "Une question à vous",
+   "frage": "Votre question",
+   "frage_p": "Où étions-nous quand il a commencé à pleuvoir ?",
+   "antwort": "Réponses acceptées, séparées par des virgules",
+   "antwort_p": "Lisbonne, à Lisbonne",
+   "tipp": "Un indice, si vous voulez",
+   "tipp_p": "Tu n’avais pas les bonnes chaussures.",
+   "marke": "Ce que dit le timbre",
+   "falten": "Plier et sceller",
+   "fehlt_text": "La lettre est encore vide.",
+   "fehlt_frage": "Il manque votre question.",
+   "fehlt_antwort": "Il manque la réponse à votre question.",
+   "geht_nicht": "Ce navigateur ne peut pas sceller la lettre. Essayez avec un autre.",
+   "fertig_h": "Votre lettre est scellée",
+   "fertig_p": "Elle se trouve dans ce lien, chiffrée. Nous ne la conservons pas et ne pouvons pas la lire. N’envoyez le lien qu’à une seule personne.",
+   "teilen": "Envoyer",
+   "kopieren": "Copier le lien",
+   "kopiert": "Copié. Il ne reste qu’à le coller dans un message.",
+   "selbst": "L’ouvrir soi-même",
+   "aendern": "Modifier",
+   "drucken": "Imprimer pour plier",
+   "nachricht": "Voici une lettre pour toi. Elle ne s’ouvre que si tu trouves la réponse à l’énigme.",
+   "fuer": "Une lettre pour {name}",
+   "fuer_dich": "Une lettre pour vous",
+   "intro": "Quelqu’un vous a écrit et a fermé la lettre avec une énigme.",
+   "oeffnen": "Ouvrir l’enveloppe",
+   "feld": "Votre réponse",
+   "pruefen": "Ouvrir la lettre",
+   "falsch": ["Ce n’est pas cela. Le sceau tient bon.", "Pas encore. Relisez-la, lentement.", "Toujours fermée. Un indice vous aiderait ?"],
+   "hilfe": "Indice",
+   "hilfe_kurz": "Première lettre : {a}. Nombre de lettres : {n}.",
+   "zeig": "Voir la réponse",
+   "zeig_t": "La réponse est : {a}.",
+   "keine_hilfe": "Il n’y a pas d’indice pour cette question. Demandez à la personne qui vous a envoyé le lien.",
+   "druck": "En caractères d’imprimerie",
+   "schrift": "En écriture manuscrite",
+   "zurueck": "Répondre par une lettre",
+   "nochmal": "Replier la lettre",
+   "hinweis": "Cette lettre vient de la personne qui vous a envoyé le lien. Truth Files ne la conserve pas et ne sait pas ce qu’elle contient.",
+   "kaputt": "Il manque une partie de ce lien. Demandez qu’on vous le renvoie.",
+   "marke_t": "Le timbre dit : {t}",
+   "alt_paket": "Lettre carrée des environs de 1800, repliée sur elle-même, avec une bordure en zigzag à l’encre brune",
+   "alt_umschlag": "Enveloppe crème à motif de dentelle dorée, avec un timbre de deux cents",
+   "schneid": "Découpez le long du trait plein, pliez les quatre coins vers le milieu et fermez avec un autocollant.",
+   "schneid2": "À écrire à l’extérieur :"
+  },
+  "vers": ["Ne brisez pas", "ce cœur de cire", "avant d’avoir", "tout su me lire."],
+  "marken": [
+   ["Rien du tout", ""],
+   ["Je t’aime", "droit, à gauche"],
+   ["Ton amour me ravit", "à l’envers et penché, à gauche"],
+   ["Quand te verrai-je ?", "couché, au milieu"]
+  ],
+  "fuenf": {
+   "h": "Comment écrire une lettre d’amour ? Cinq phrases suffisent",
+   "p": "Pas besoin d’un poème. Chacune des cinq phrases a son rôle, et aucune n’a besoin d’être longue.",
+   "s": [
+    ["Un moment", "Commencez par quelque chose que vous êtes seuls à connaître tous les deux : un lieu, un soir, le mauvais train."],
+    ["Un détail", "Citez une petite chose que vous avez remarquée, et l’autre sans doute pas. Sa façon de fredonner en lisant, par exemple."],
+    ["Ce qui a changé", "Dites ce qui est différent dans votre vie depuis. Une seule chose suffit."],
+    ["Un souhait", "Écrivez ce que vous attendez avec impatience : dimanche, l’été, les quarante prochaines années."],
+    ["Une fin ouverte", "Terminez par une question ou une promesse. Il y aura alors quelque chose à répondre."]
+   ]
+  },
+  "saetze": {
+   "h": "Premières phrases contre la page blanche",
+   "p": "Touchez une phrase, et elle se pose sur votre feuille. Ensuite, faites-en la vôtre.",
+   "nimm": "Mettre dans la lettre",
+   "g": [
+    ["La première fois", ["Tu ne le sais pas encore, mais tu es ce qu’il y a de mieux dans mes lundis.", "Depuis des semaines, je veux te dire quelque chose, et je finis toujours par parler du temps qu’il fait.", "C’est mon quatrième essai. Les trois autres en disaient trop."]],
+    ["Après bien des années", ["Je sais comment tu prends ton café, et je lève quand même les yeux chaque fois que tu entres.", "Neuf ans que nous nous disputons à propos du lave-vaisselle. J’en voudrais bien encore quatre-vingt-dix.", "Si je pouvais choisir ma place dans le train une seconde fois, ce serait encore celle à côté de toi."]],
+    ["De loin", ["Ici, il est onze heures moins vingt, et je viens encore de parler de toi à quelqu’un.", "La moitié de ce que je vois, au fond, c’est pour toi que je le regarde.", "Aujourd’hui, j’ai mis la table pour deux. Par distraction, ai-je dit."]],
+    ["Pour se réconcilier", ["Tu avais raison pour la carte.", "Depuis ce matin, je répète une seule phrase : je te demande pardon.", "Je préfère perdre la dispute que la soirée avec toi."]],
+    ["Avec un clin d’œil", ["Les preuves sont formelles : c’est toi.", "Je passe aux aveux, et sans avocat.", "On recherche : toi. Dimanche, au petit-déjeuner."]]
+   ]
+  },
+  "briefe": {
+   "h": "Trois exemples de lettres d’amour",
+   "p": "Prenez-en une pour commencer et changez tout ce qui n’est pas vrai chez vous.",
+   "nimm": "Partir de celle-ci",
+   "b": [
+    ["Après bien des années", ["Ce matin, tu étais à la fenêtre avec ta tasse, tu regardais la pluie, sans remarquer que j’étais là. J’ai traîné sur le pas de la porte un peu plus longtemps qu’il ne fallait.", "Je connais ton côté de l’armoire, tes pires blagues et le bruit de ta clé dans la serrure. Quand je l’entends, la journée est de nouveau en ordre.", "Retournons au lac cet été. Tu conduis, et moi, je m’arrange pour nous perdre."]],
+    ["De loin", ["Ici, c’est le soir. La chaise en face de moi est la tienne, même quand personne n’y est assis.", "Aujourd’hui, j’ai vu un chien en imperméable, et j’avais déjà le téléphone à la main quand je me suis souvenu que tu dormais. C’est comme ça maintenant : la moitié de ce que je vois, c’est pour toi que je le regarde.", "Encore dix-neuf jours. J’ai déjà acheté le bon pain. Ne ris pas."]],
+    ["En secret", ["Tu tiens la porte même aux gens qui sont encore à dix pas. Pour moi, tu l’as déjà fait deux fois.", "Je n’attends rien de cette lettre. Je trouve seulement que quelqu’un devrait te dire à quel point la pièce change quand tu entres.", "Si tu veux savoir qui t’écrit : vendredi, c’est moi qui te tiendrai la porte."]]
+   ]
+  },
+  "frueher": {
+   "h": "Comment les amoureux fermaient autrefois leurs lettres",
+   "s": [
+    ["Pliées comme un moulin à vent", ["Vers 1800, en Nouvelle-Angleterre et en Pennsylvanie, on pliait les lettres d’amour en un petit paquet carré qui s’ouvrait rabat après rabat. Chaque rabat portait un numéro et un vers, et seul celui ou celle qui prenait son temps trouvait le dernier. On les appelle aujourd’hui « puzzle purses », des bourses à énigme.", "La lettre pliée de cette page en est une. Elle date d’entre 1800 et 1840, a appartenu à la famille Copp, de Stonington dans le Connecticut, et se trouve aujourd’hui au National Museum of American History. Là où étaient les anciens vers, nous avons mis notre propre texte."]],
+    ["Des lettres sans enveloppe", ["Avant que les enveloppes ne deviennent courantes, la lettre devait être sa propre enveloppe. On la pliait, on l’entaillait, on y passait une bande de papier et on la scellait. Pour l’ouvrir en cachette, il fallait la déchirer. Les chercheurs parlent de « letterlocking ». La reine Élisabeth Iʳᵉ envoyait de telles lettres, le poète John Donne aussi."]],
+    ["Le langage des timbres", ["Quand les cartes postales sont devenues à la mode, tout le monde pouvait les lire. Alors les amoureux ont fait parler le timbre, et le message tenait à la façon dont il était incliné. Il y avait plusieurs codes, et ils se contredisaient. Mieux valait se mettre d’accord avant. Sur cette page, c’est celui du bas qui compte."]]
+   ],
+   "q": "Sources",
+   "alt": "Lettre d’amour pliée, avec une bordure en zigzag à l’encre brune, faite en Nouvelle-Angleterre entre 1800 et 1840"
+  },
+  "spiel": {
+   "h": "À vous aussi, quelqu’un a écrit",
+   "p": "À Worcester, en février 1927, une carte sans signature vous attend dans votre boîte aux lettres. Cinq voisins, cinq mots et beaucoup de neige. Qui est-ce ?",
+   "btn": "Résoudre l’énigme de la lettre",
+   "alt": "Six boîtes aux lettres en laiton dans une entrée d’immeuble, la dernière ouverte, avec une enveloppe à motif de dentelle"
+  },
+  "fakten_h": "En bref",
+  "fakten": [
+   ["Prix", "gratuit, sans inscription"],
+   ["Longueur", "jusqu’à 700 caractères"],
+   ["Serrure", "douze énigmes ou votre propre question"],
+   ["Écriture", "trois au choix"],
+   ["Conservation", "aucune, la lettre est dans le lien"],
+   ["Sur papier", "imprimer, découper, plier"]
+  ],
+  "faq_h": "Questions sur la lettre scellée",
+  "faq": [
+   {
+    "q": "Truth Files peut-il lire ma lettre ?",
+    "a": "Non. La lettre est chiffrée dans le lien, dans la partie qu’un navigateur n’envoie jamais à un serveur. Nous ne la conservons pas. Mais toute personne qui a le lien et connaît la réponse peut l’ouvrir. C’est une lettre d’amour, pas un coffre-fort."
+   },
+   {
+    "q": "Combien de temps le lien fonctionne-t-il ?",
+    "a": "Aussi longtemps que cette page existe. La lettre n’a pas de date limite. Mais si le lien se perd, la lettre est perdue aussi, car il n’y a pas de copie."
+   },
+   {
+    "q": "Et si l’autre ne trouve pas la réponse ?",
+    "a": "Il y a un indice. Avec les douze énigmes de la liste, on peut aussi afficher la réponse. Avec votre propre question, la lettre reste fermée jusqu’à la bonne réponse. Prévoyez donc plusieurs façons de l’écrire."
+   },
+   {
+    "q": "Puis-je rester anonyme ?",
+    "a": "Vous pouvez laisser votre nom de côté. Mais la personne qui reçoit le lien voit de qui vient le message. Restez bienveillant, et s’il n’y a pas de réponse, n’insistez pas."
+   },
+   {
+    "q": "Quelle longueur pour une lettre d’amour ?",
+    "a": "Plus courte qu’on ne le pense. Cinq bonnes phrases valent mieux que deux pages. Cette feuille contient 700 caractères, soit environ une demi-page à la main."
+   },
+   {
+    "q": "Puis-je offrir la lettre sur papier ?",
+    "a": "Oui, et c’est une belle idée. Imprimez la feuille, découpez le carré et pliez les quatre coins vers le milieu. Ou recopiez-la à la main. Le papier peut rester soixante ans dans un tiroir."
+   }
+  ],
+  "schluss_h": "Et après la lettre, une soirée à deux",
+  "gabe": {
+   "h": "Glissez-y un cadeau",
+   "p": "Trois affaires criminelles à résoudre à deux, dans un bon cadeau à {preis}. Écrivez le code dans votre lettre. La personne qui l’ouvre touche le code et choisit ses affaires.",
+   "btn": "Voir les bons cadeaux",
+   "alt": "Un bon cadeau en forme de télégramme, devant lui une lettre d’amour scellée"
+  }
+ },
+ "it": {
+  "slug": "lettera-d-amore",
+  "fuss": "Scrivere una lettera d’amore sigillata",
+  "auf_tag": "Scrivi una lettera d’amore che si apre solo con un indovinello",
+  "title": "Lettera d’amore da scrivere: si apre solo con un indovinello",
+  "description": "Scrivi una lettera d’amore, scegli un indovinello e manda il link. Si apre solo con la risposta giusta. Gratis, con prime frasi e tre esempi.",
+  "h1": "Scrivi una lettera d’amore che si apre solo con un indovinello",
+  "lead": "Scrivi direttamente su questo foglio, scegli un indovinello e piega la lettera. Chi riceve il link ha bisogno della risposta per leggerla.",
+  "og_titel": "Una lettera d’amore che si apre solo con un indovinello",
+  "og_text": "Chi sa la risposta può leggerla.",
+  "gleich": "Non sai come iniziare? Ecco tre esempi",
+  "btn": "Risolvete un caso in due, atto I gratis",
+  "ui": {
+   "an": "Per",
+   "an_p": "Nome",
+   "text": "La tua lettera",
+   "text_p": "Ti ricordi…",
+   "von": "Da, o lascia vuoto",
+   "von_p": "Nome",
+   "rest": "ancora {n} caratteri",
+   "hand": "Calligrafia",
+   "haende": ["Inclinata", "Svelta", "Rotonda"],
+   "probe": "Per te",
+   "schloss": "L’indovinello che la apre",
+   "eigene": "Una domanda tua",
+   "frage": "La tua domanda",
+   "frage_p": "Dov’eravamo quando ha cominciato a piovere?",
+   "antwort": "Risposte valide, separate da virgole",
+   "antwort_p": "Lisbona, a Lisbona",
+   "tipp": "Un indizio, se vuoi",
+   "tipp_p": "Avevi le scarpe sbagliate.",
+   "marke": "Che cosa dice il francobollo",
+   "falten": "Piega e sigilla",
+   "fehlt_text": "La lettera è ancora vuota.",
+   "fehlt_frage": "Manca la tua domanda.",
+   "fehlt_antwort": "Alla tua domanda manca la risposta.",
+   "geht_nicht": "Questo browser non riesce a sigillare la lettera. Provane un altro.",
+   "fertig_h": "La tua lettera è sigillata",
+   "fertig_p": "È dentro questo link, cifrata. Noi non la conserviamo e non possiamo leggerla. Manda il link a una persona sola.",
+   "teilen": "Invia",
+   "kopieren": "Copia il link",
+   "kopiert": "Copiato. Ora incollalo in un messaggio.",
+   "selbst": "Aprila tu",
+   "aendern": "Cambia qualcosa",
+   "drucken": "Stampa da piegare",
+   "nachricht": "Ecco una lettera per te. Si apre solo se risolvi l’indovinello.",
+   "fuer": "Una lettera per {name}",
+   "fuer_dich": "Una lettera per te",
+   "intro": "Qualcuno ti ha scritto e ha chiuso la lettera con un indovinello.",
+   "oeffnen": "Apri la busta",
+   "feld": "La tua risposta",
+   "pruefen": "Apri la lettera",
+   "falsch": ["Non è questa. Il sigillo tiene.", "Non ancora. Rileggilo, con calma.", "Ancora chiusa. Ti serve un indizio?"],
+   "hilfe": "Indizio",
+   "hilfe_kurz": "Comincia con {a} e ha {n} lettere.",
+   "zeig": "Mostra la risposta",
+   "zeig_t": "La risposta è: {a}.",
+   "keine_hilfe": "Per questa domanda non c’è un indizio. Chiedi a chi ti ha mandato il link.",
+   "druck": "In stampatello",
+   "schrift": "In corsivo",
+   "zurueck": "Rispondi con una lettera",
+   "nochmal": "Ripiega la lettera",
+   "hinweis": "Questa lettera è di chi ti ha mandato il link. Truth Files non la conserva e non sa che cosa c’è scritto.",
+   "kaputt": "A questo link manca un pezzo. Fattelo mandare di nuovo.",
+   "marke_t": "Il francobollo dice: {t}",
+   "alt_paket": "Lettera quadrata del 1800 circa, ripiegata su sé stessa, con un bordo a zigzag in inchiostro bruno",
+   "alt_umschlag": "Busta color crema con motivo di pizzo dorato e un francobollo da due centesimi",
+   "schneid": "Ritaglia lungo la linea continua, piega i quattro angoli verso il centro e chiudi con un adesivo.",
+   "schneid2": "Da scrivere all’esterno:"
+  },
+  "vers": ["Prima l’enigma,", "poi il sigillo:", "aprimi piano,", "con cuor tranquillo."],
+  "marken": [
+   ["Niente di niente", ""],
+   ["Ti amo", "dritto, a sinistra"],
+   ["Il tuo amore mi rende felice", "capovolto e storto, a sinistra"],
+   ["Quando ti rivedo?", "di lato, al centro"]
+  ],
+  "fuenf": {
+   "h": "Come si scrive una lettera d’amore? Bastano cinque frasi",
+   "p": "Non serve una poesia. Ognuna delle cinque frasi ha un compito, e nessuna deve essere lunga.",
+   "s": [
+    ["Un momento", "Comincia con qualcosa che conoscete solo voi due: un posto, una sera, il treno sbagliato."],
+    ["Un dettaglio", "Nomina una piccola cosa che hai notato tu e l’altra persona probabilmente no. Per esempio come canticchia mentre legge."],
+    ["Che cosa è cambiato", "Di’ che cosa c’è di diverso nella tua vita da allora. Basta una cosa sola."],
+    ["Un desiderio", "Scrivi che cosa aspetti con gioia: la domenica, l’estate, i prossimi quarant’anni."],
+    ["Un finale aperto", "Chiudi con una domanda o una promessa. Così c’è qualcosa a cui rispondere."]
+   ]
+  },
+  "saetze": {
+   "h": "Prime frasi contro il foglio bianco",
+   "p": "Tocca una frase e finisce sul tuo foglio. Poi falla diventare tua.",
+   "nimm": "Metti nella lettera",
+   "g": [
+    ["La prima volta", ["Ancora non lo sai, ma sei la cosa più bella dei miei lunedì.", "Da settimane voglio dirti una cosa, e poi finisco sempre a parlare del tempo.", "Questo è il mio quarto tentativo. Gli altri tre dicevano troppo."]],
+    ["Dopo tanti anni", ["So come prendi il caffè, e alzo lo sguardo lo stesso ogni volta che entri.", "Litighiamo per la lavastoviglie da nove anni. Ne vorrei altri novanta.", "Se in treno potessi scegliere il posto un’altra volta, sceglierei di nuovo quello accanto a te."]],
+    ["Da lontano", ["Qui sono le undici meno venti, e ho appena parlato di te a qualcuno, un’altra volta.", "Metà di quello che vedo, in fondo, lo guardo per te.", "Oggi ho apparecchiato per due. Per distrazione, ho detto."]],
+    ["Per fare pace", ["Sulla cartina avevi ragione tu.", "Da stamattina provo una frase sola: scusami.", "Preferisco perdere la discussione che la serata con te."]],
+    ["Con un sorriso", ["Le prove parlano chiaro: sei tu.", "Faccio una confessione, e la faccio senza avvocato.", "Cercasi: te. Domenica, a colazione."]]
+   ]
+  },
+  "briefe": {
+   "h": "Tre lettere d’amore come esempio",
+   "p": "Prendine una per cominciare e cambia tutto quello che per voi non è vero.",
+   "nimm": "Comincia da questa",
+   "b": [
+    ["Dopo tanti anni", ["Stamattina eri alla finestra con la tua tazza, guardavi la pioggia e non hai fatto caso a me. Io ho indugiato sulla porta un po’ più del necessario.", "Conosco la tua metà dell’armadio, le tue battute peggiori e il rumore della tua chiave nella serratura. Quando lo sento, la giornata torna a posto.", "Quest’estate torniamo al lago. Tu guidi, e io faccio in modo che ci perdiamo."]],
+    ["Da lontano", ["Qui è sera. La sedia di fronte a me è la tua, anche quando non c’è seduto nessuno.", "Oggi ho visto un cane con l’impermeabile, e avevo già il telefono in mano quando mi è venuto in mente che dormivi. Adesso è così: metà di quello che vedo, lo guardo per te.", "Ancora diciannove giorni. Il pane buono l’ho già comprato. Non ridere."]],
+    ["In segreto", ["Tieni la porta aperta anche a chi è ancora a dieci passi. Per me l’hai già fatto due volte.", "Da questa lettera non mi aspetto niente. Penso solo che qualcuno dovrebbe dirti quanto cambia la stanza quando entri tu.", "Se vuoi sapere chi ti scrive: venerdì la porta la tengo aperta io, per te."]]
+   ]
+  },
+  "frueher": {
+   "h": "Come gli innamorati chiudevano le loro lettere",
+   "s": [
+    ["Piegate come una girandola", ["Intorno al 1800, nel New England e in Pennsylvania, le lettere d’amore si piegavano in un pacchetto quadrato che si apriva lembo dopo lembo. Ogni lembo portava un numero e un verso, e l’ultimo lo trovava solo chi si prendeva il tempo. Oggi queste lettere si chiamano «puzzle purse», borsellini enigma.", "La lettera piegata di questa pagina è una di quelle. Fu fatta tra il 1800 e il 1840, apparteneva alla famiglia Copp di Stonington, nel Connecticut, e oggi è al National Museum of American History. Dove c’erano i vecchi versi adesso c’è il nostro testo."]],
+    ["Lettere senza busta", ["Prima che le buste diventassero comuni, la lettera doveva fare da busta a sé stessa. Si piegava, si incideva, si cuciva con una striscia di carta e si sigillava. Chi voleva aprirla di nascosto doveva strapparla. Gli studiosi la chiamano «letterlocking». Lettere così le spediva la regina Elisabetta I, e anche il poeta John Donne."]],
+    ["Il linguaggio dei francobolli", ["Quando le cartoline illustrate diventarono di moda, chiunque poteva leggerle. Allora gli innamorati fecero parlare il francobollo, e il messaggio stava nel modo in cui era incollato. I codici erano diversi e si contraddicevano. Conveniva mettersi d’accordo prima. In questa pagina vale quello qui sotto."]]
+   ],
+   "q": "Fonti",
+   "alt": "Lettera d’amore ripiegata con un bordo a zigzag in inchiostro bruno, fatta nel New England tra il 1800 e il 1840"
+  },
+  "spiel": {
+   "h": "Qualcuno ha scritto anche a te",
+   "p": "A Worcester, nel febbraio del 1927, nella tua cassetta della posta c’è un biglietto senza firma. Cinque vicini, cinque foglietti e tanta neve. Chi è stato?",
+   "btn": "Vai all’enigma della lettera",
+   "alt": "Sei cassette della posta in ottone nell’ingresso di una casa, l’ultima aperta, con dentro una busta con motivo di pizzo"
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "gratis, senza registrazione"],
+   ["Lunghezza", "fino a 700 caratteri"],
+   ["Serratura", "dodici indovinelli o una domanda tua"],
+   ["Calligrafia", "tre a scelta"],
+   ["Conservazione", "nessuna, la lettera è nel link"],
+   ["Su carta", "stampa, ritaglia, piega"]
+  ],
+  "faq_h": "Domande sulla lettera sigillata",
+  "faq": [
+   {
+    "q": "Truth Files può leggere la mia lettera?",
+    "a": "No. La lettera è cifrata dentro il link, nella parte che un browser non invia mai a un server. Noi non la conserviamo. Però chi ha il link e conosce la risposta può aprirla. È una lettera d’amore, non una cassaforte."
+   },
+   {
+    "q": "Per quanto tempo funziona il link?",
+    "a": "Finché esiste questa pagina. La lettera non scade. Ma se il link va perso, è persa anche la lettera, perché non ne esiste una copia."
+   },
+   {
+    "q": "E se l’altra persona non risolve l’indovinello?",
+    "a": "C’è un indizio. Con i dodici indovinelli della lista si può anche mostrare la risposta. Con una domanda tua la lettera resta chiusa finché non arriva la risposta giusta. Conviene quindi accettare più modi di scriverla."
+   },
+   {
+    "q": "Posso restare nell’anonimato?",
+    "a": "Puoi lasciare via il nome. Ma chi riceve il link vede da chi arriva il messaggio. Scrivi con gentilezza, e se non arriva risposta, lascia perdere."
+   },
+   {
+    "q": "Quanto deve essere lunga una lettera d’amore?",
+    "a": "Più corta di quanto pensi. Cinque frasi buone valgono più di due pagine. Su questo foglio ci stanno 700 caratteri, circa mezza pagina scritta a mano."
+   },
+   {
+    "q": "Posso regalare la lettera su carta?",
+    "a": "Sì, ed è una bella idea. Stampa il foglio, ritaglia il quadrato e piega i quattro angoli verso il centro. Oppure copiala a mano. La carta può restare in un cassetto per sessant’anni."
+   }
+  ],
+  "schluss_h": "E dopo la lettera, una serata in due",
+  "gabe": {
+   "h": "Aggiungi un regalo",
+   "p": "Tre casi criminali per voi due, in un buono regalo da {preis}. Scrivi il codice nella lettera. Chi la apre tocca il codice e sceglie i casi.",
+   "btn": "Guarda i buoni regalo",
+   "alt": "Un buono regalo in forma di telegramma, davanti una lettera d’amore sigillata"
+  }
+ },
+ "es": {
+  "slug": "carta-de-amor",
+  "fuss": "Escribir una carta de amor sellada",
+  "auf_tag": "Escribe una carta de amor que solo se abre con una adivinanza",
+  "title": "Escribir una carta de amor que se abre con una adivinanza",
+  "description": "Escribe una carta de amor, elige una adivinanza y envía el enlace. Solo se abre con la respuesta correcta. Gratis, con primeras frases y tres ejemplos.",
+  "h1": "Escribe una carta de amor que solo se abre con una adivinanza",
+  "lead": "Escribe aquí mismo, en la hoja, elige una adivinanza y dobla la carta. Quien reciba el enlace necesita la respuesta para leerla.",
+  "og_titel": "Una carta de amor que solo se abre con una adivinanza",
+  "og_text": "Quien sepa la respuesta puede leerla.",
+  "gleich": "¿Sin ideas? Mira tres ejemplos",
+  "btn": "Resolver un caso en pareja, Acto I gratis",
+  "ui": {
+   "an": "Para",
+   "an_p": "Nombre",
+   "text": "Tu carta",
+   "text_p": "¿Te acuerdas…?",
+   "von": "De, o déjalo en blanco",
+   "von_p": "Nombre",
+   "rest": "quedan {n} caracteres",
+   "hand": "Letra",
+   "haende": ["Inclinada", "Ágil", "Redonda"],
+   "probe": "Para ti",
+   "schloss": "La adivinanza que la abre",
+   "eigene": "Una pregunta tuya",
+   "frage": "Tu pregunta",
+   "frage_p": "¿Dónde estábamos cuando empezó a llover?",
+   "antwort": "Respuestas válidas, separadas por comas",
+   "antwort_p": "Lisboa, en Lisboa",
+   "tipp": "Una pista, si quieres",
+   "tipp_p": "Llevabas los zapatos equivocados.",
+   "marke": "Lo que dice el sello",
+   "falten": "Doblar y sellar",
+   "fehlt_text": "La carta todavía está en blanco.",
+   "fehlt_frage": "Falta tu pregunta.",
+   "fehlt_antwort": "Falta la respuesta a tu pregunta.",
+   "geht_nicht": "Este navegador no puede sellar la carta. Prueba con otro.",
+   "fertig_h": "Tu carta está sellada",
+   "fertig_p": "Está dentro de este enlace, cifrada. No la guardamos y no podemos leerla. Envía el enlace a una sola persona.",
+   "teilen": "Enviar",
+   "kopieren": "Copiar el enlace",
+   "kopiert": "Copiado. Ahora pégalo en un mensaje.",
+   "selbst": "Abrirla yo",
+   "aendern": "Cambiar algo",
+   "drucken": "Imprimir para doblar",
+   "nachricht": "Aquí hay una carta para ti. Solo se abre si resuelves la adivinanza.",
+   "fuer": "Una carta para {name}",
+   "fuer_dich": "Una carta para ti",
+   "intro": "Alguien te ha escrito y ha cerrado la carta con una adivinanza.",
+   "oeffnen": "Abrir el sobre",
+   "feld": "Tu respuesta",
+   "pruefen": "Abrir la carta",
+   "falsch": ["No es eso. El lacre aguanta.", "Todavía no. Léela otra vez, despacio.", "Sigue cerrada. ¿Te ayuda una pista?"],
+   "hilfe": "Pista",
+   "hilfe_kurz": "Empieza por {a} y tiene {n} letras.",
+   "zeig": "Ver la respuesta",
+   "zeig_t": "La respuesta es: {a}.",
+   "keine_hilfe": "Esta pregunta no tiene pista. Pregúntale a quien te envió el enlace.",
+   "druck": "En letra de imprenta",
+   "schrift": "En letra manuscrita",
+   "zurueck": "Responder con otra carta",
+   "nochmal": "Volver a doblarla",
+   "hinweis": "Esta carta la escribió quien te envió el enlace. Truth Files no la guarda y no sabe lo que dice.",
+   "kaputt": "A este enlace le falta un trozo. Pide que te lo envíen de nuevo.",
+   "marke_t": "El sello dice: {t}",
+   "alt_paket": "Carta cuadrada de hacia 1800, doblada sobre sí misma, con un borde en zigzag en tinta marrón",
+   "alt_umschlag": "Sobre de color crema con dibujo de encaje dorado y un sello de dos centavos",
+   "schneid": "Recorta por la línea continua, dobla las cuatro esquinas hacia el centro y ciérrala con un adhesivo.",
+   "schneid2": "Para escribir por fuera:"
+  },
+  "vers": ["No rompas el sello", "sin antes pensar", "lo que esta adivinanza", "te quiere contar."],
+  "marken": [
+   ["Nada de nada", ""],
+   ["Te quiero", "derecho, a la izquierda"],
+   ["Tu amor me hace feliz", "al revés e inclinado, a la izquierda"],
+   ["¿Cuándo te veo?", "de lado, en el centro"]
+  ],
+  "fuenf": {
+   "h": "¿Cómo se escribe una carta de amor? Bastan cinco frases",
+   "p": "No hace falta un poema. Cada una de las cinco frases tiene su tarea, y ninguna tiene que ser larga.",
+   "s": [
+    ["Un momento", "Empieza con algo que solo conocen tú y la otra persona: un lugar, una noche, el tren equivocado."],
+    ["Un detalle", "Nombra algo pequeño que tú has notado y la otra persona seguramente no. Por ejemplo, cómo tararea mientras lee."],
+    ["Lo que ha cambiado", "Di qué es distinto en tu vida desde entonces. Con una sola cosa basta."],
+    ["Un deseo", "Escribe qué esperas con ilusión: el domingo, el verano, los próximos cuarenta años."],
+    ["Un final abierto", "Termina con una pregunta o una promesa. Así habrá algo que responder."]
+   ]
+  },
+  "saetze": {
+   "h": "Primeras frases contra la hoja en blanco",
+   "p": "Toca una frase y aparece en tu hoja. Después hazla tuya.",
+   "nimm": "Poner en la carta",
+   "g": [
+    ["Por primera vez", ["Todavía no lo sabes, pero eres lo mejor de mis lunes.", "Llevo semanas queriendo decirte algo, y siempre acabo hablando del tiempo.", "Este es mi cuarto intento. Los otros tres contaban demasiado."]],
+    ["Después de muchos años", ["Sé cómo tomas el café, y aun así levanto la vista cada vez que entras.", "Llevamos nueve años discutiendo por el lavavajillas. Quiero otros noventa.", "Si pudiera volver a elegir asiento en aquel tren, sería otra vez el de tu lado."]],
+    ["Desde lejos", ["Aquí son las once menos veinte, y acabo de hablarle de ti a alguien, otra vez.", "La mitad de lo que veo, en el fondo, lo miro para ti.", "Hoy puse la mesa para dos. Por despiste, dije."]],
+    ["Para hacer las paces", ["Tenías razón con lo del mapa.", "Llevo desde la mañana ensayando una sola frase: lo siento.", "Prefiero perder la discusión que la noche contigo."]],
+    ["Con un guiño", ["Las pruebas son claras: eres tú.", "Vengo a confesar, y vengo sin abogado.", "Se busca: tú. El domingo, para desayunar."]]
+   ]
+  },
+  "briefe": {
+   "h": "Tres ejemplos de cartas de amor",
+   "p": "Toma una para empezar y cambia todo lo que no sea verdad en tu caso.",
+   "nimm": "Empezar con esta",
+   "b": [
+    ["Después de muchos años", ["Esta mañana estabas en la ventana con tu taza, mirando la lluvia, y no te diste cuenta de que yo estaba ahí. Me quedé en la puerta un poco más de lo necesario.", "Conozco tu lado del armario, tus peores chistes y el ruido de tu llave en la cerradura. Cuando lo oigo, el día vuelve a estar en orden.", "Este verano volvamos al lago. Tú vas al volante, y yo me encargo de que nos perdamos."]],
+    ["Desde lejos", ["Aquí ya es de noche. La silla de enfrente es la tuya, aunque no haya nadie sentado.", "Hoy vi un perro con impermeable y ya tenía el teléfono en la mano cuando me acordé de que dormías. Así es ahora: la mitad de lo que veo, lo miro para ti.", "Faltan diecinueve días. El pan bueno ya lo compré. No te rías."]],
+    ["En secreto", ["Sujetas la puerta hasta a quien todavía está a diez pasos. Conmigo ya lo has hecho dos veces.", "No espero nada de esta carta. Solo creo que alguien debería decirte cuánto cambia la sala cuando entras.", "Si quieres saber quién te escribe: el viernes seré yo quien te sujete la puerta."]]
+   ]
+  },
+  "frueher": {
+   "h": "Cómo cerraban antes sus cartas los enamorados",
+   "s": [
+    ["Dobladas como un molinillo", ["Hacia 1800, en Nueva Inglaterra y Pensilvania, las cartas de amor se doblaban en un paquetito cuadrado que se abría solapa por solapa. Cada solapa llevaba un número y un verso, y el último solo lo encontraba quien se tomaba su tiempo. Hoy estas cartas se llaman «puzzle purse», bolsitas enigma.", "La carta doblada de esta página es una de ellas. Se hizo entre 1800 y 1840, perteneció a la familia Copp de Stonington, en Connecticut, y hoy está en el National Museum of American History. Donde estaban los versos antiguos hemos puesto nuestro propio texto."]],
+    ["Cartas sin sobre", ["Antes de que los sobres fueran corrientes, la carta tenía que ser su propio sobre. Se doblaba, se le hacía un corte, se pasaba por él una tira de papel y se sellaba. Quien quisiera abrirla a escondidas tenía que romperla. En la investigación se llama «letterlocking». La reina Isabel I de Inglaterra enviaba cartas así, y también el poeta John Donne."]],
+    ["El lenguaje de los sellos", ["Cuando se pusieron de moda las tarjetas postales, cualquiera podía leerlas. Entonces los enamorados hicieron hablar al sello, y el mensaje estaba en la forma de pegarlo. Había varios códigos, y se contradecían. Convenía ponerse de acuerdo antes. En esta página vale el de abajo."]]
+   ],
+   "q": "Fuentes",
+   "alt": "Carta de amor doblada con un borde en zigzag en tinta marrón, hecha en Nueva Inglaterra entre 1800 y 1840"
+  },
+  "spiel": {
+   "h": "A ti también te ha escrito alguien",
+   "p": "En Worcester, en febrero de 1927, hay una tarjeta sin firma en tu buzón. Cinco vecinos, cinco notas y mucha nieve. ¿Quién fue?",
+   "btn": "Ir al enigma de la carta",
+   "alt": "Seis buzones de latón en la entrada de una casa, el último abierto, con un sobre con dibujo de encaje dentro"
+  },
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   ["Precio", "gratis, sin registro"],
+   ["Longitud", "hasta 700 caracteres"],
+   ["Cerradura", "doce adivinanzas o tu propia pregunta"],
+   ["Letra", "tres para elegir"],
+   ["Almacenamiento", "ninguno, la carta va en el enlace"],
+   ["En papel", "imprimir, recortar, doblar"]
+  ],
+  "faq_h": "Preguntas sobre la carta sellada",
+  "faq": [
+   {
+    "q": "¿Puede Truth Files leer mi carta?",
+    "a": "No. La carta va cifrada dentro del enlace, en la parte que un navegador nunca envía a un servidor. No la guardamos. Pero quien tenga el enlace y sepa la respuesta puede abrirla. Es una carta de amor, no una caja fuerte."
+   },
+   {
+    "q": "¿Cuánto tiempo funciona el enlace?",
+    "a": "Mientras exista esta página. La carta no caduca. Pero si se pierde el enlace, se pierde también la carta, porque no hay copia."
+   },
+   {
+    "q": "¿Y si la otra persona no resuelve la adivinanza?",
+    "a": "Hay una pista. Con las doce adivinanzas de la lista también se puede ver la respuesta. Con una pregunta tuya, la carta sigue cerrada hasta que llegue la respuesta correcta. Por eso conviene aceptar varias formas de escribirla."
+   },
+   {
+    "q": "¿Puedo mantener el anonimato?",
+    "a": "Puedes dejar tu nombre en blanco. Pero quien recibe el enlace ve de quién viene el mensaje. Escribe con cariño, y si no hay respuesta, no insistas."
+   },
+   {
+    "q": "¿Qué largo debe tener una carta de amor?",
+    "a": "Menos de lo que crees. Cinco buenas frases valen más que dos páginas. En esta hoja caben 700 caracteres, más o menos media página a mano."
+   },
+   {
+    "q": "¿Puedo regalar la carta en papel?",
+    "a": "Sí, y es una idea preciosa. Imprime la hoja, recorta el cuadrado y dobla las cuatro esquinas hacia el centro. O cópiala a mano. El papel puede pasar sesenta años en un cajón."
+   }
+  ],
+  "schluss_h": "Y después de la carta, una noche para dos",
+  "gabe": {
+   "h": "Añade un regalo",
+   "p": "Tres casos criminales para resolver en pareja, en un vale regalo de {preis}. Escribe el código en tu carta. Quien la abra toca el código y elige los casos.",
+   "btn": "Ver los vales regalo",
+   "alt": "Un vale regalo en forma de telegrama y, delante, una carta de amor sellada"
+  }
+ }
+}

@@ -1,0 +1,1692 @@
+{
+ "id": "brief",
+ "bild": "lp/brief/titel",
+ "og": "lp/brief/{l}/og.jpg",
+ "wort": {
+  "alle": {
+   "ueberall": "\\b(mail ?(man|woman|carrier|person|lady|guy)|post ?(man|woman|person|lady|ie)|letter ?carrier)\\b|(^|\\D)22(\\D|$)",
+   "nachbar": "arne|lind ?q|delphin|gagnon|tade|wolski|harriet|sprague|dikran|boyaj"
+  },
+  "de": {
+   "richtig": "brief ?(tra?e?g|bot|zust|austr|mann|frau)|post ?(bot|tra?e?g|mann|frau|ler|zust|angest|beamt|mit|illion)|zustell|\\bpost$",
+   "nachbar": "nachbar|ba?e?cker|na?e?h|schneider|drahtz|rentner|telefon|teppich",
+   "milch": "milch",
+   "zeitung": "zeitung",
+   "haus": "haus|vermieter|portier|putz|concierge",
+   "ich": "^(ich|ich selb(st|er)|selbst|ich bin es|ich wars?|ich war es)$",
+   "verehrer": "verehr|liebhab|geliebt|schwarm|freund|partner|liebst",
+   "amor": "amor|cupid|eros|engel|valentin",
+   "eis": "\\beis",
+   "nahe": "bot[ei]|lieferan|paket|kurier|austra?e?g|telegr|laufbursch"
+  },
+  "en": {
+   "richtig": "mail|usps|\\bpost\\b|postal|post ?(off|master|mis|boy|girl)|letter ?(man|woman|person)|^(the |a )?carrier$",
+   "nachbar": "neighbou?r|baker|seamstress|corset|sewer|retired|wire|telephone|operator|rug|carpet",
+   "milch": "milk|dairy",
+   "zeitung": "paper|news",
+   "haus": "janitor|landl|super|porter|caretaker|maid|clean",
+   "ich": "^(me|myself|i|i did|it s me|it was me|you)$",
+   "verehrer": "admir|lover|secret|boyfriend|girlfriend|crush|sweetheart",
+   "amor": "cupid|\\bamor\\b|eros|angel|valentine",
+   "eis": "\\bice",
+   "nahe": "deliver|courier|messenger|telegra|package|parcel|errand|carrier"
+  },
+  "fr": {
+   "richtig": "facteu|factric|post(e|ier|iere)\\b|prepose",
+   "nachbar": "voisin|boulang|coutur|corset|retrait|telephon|tapis",
+   "milch": "lait|cremier",
+   "zeitung": "journ|presse",
+   "haus": "concierge|gardien|proprio|proprie|portier|menage",
+   "ich": "^(moi|moi meme|c est moi|c etait moi|vous)$",
+   "verehrer": "admirat|soupir|amant|amoureu|cheri|secret",
+   "amor": "cupid|\\bamou?r|eros|\\bange|valentin",
+   "eis": "glac",
+   "nahe": "livreu|coursi|messag|colis|telegr|porteu|commission"
+  },
+  "it": {
+   "richtig": "postin|porta ?letter|\\bpost[ae]\\b|postal",
+   "nachbar": "vicin|fornai|panett|sart|cucit|busti|pension|telefon|tappet",
+   "milch": "latt",
+   "zeitung": "giornal|edicol|strillon",
+   "haus": "custod|portinai|portier|padron|amministr|puliz|concierge",
+   "ich": "^(io|sono io|sono stat[oa] io|io stess[oa]|me stess[oa]|tu)$",
+   "verehrer": "ammirat|spasim|innamorat|corteggi|amante|fidanz|segret",
+   "amor": "cupid|\\bamore?\\b|eros|angel|valentin",
+   "eis": "ghiacc",
+   "nahe": "fattorin|corrier|messagger|pacc|telegr|consegn|garzon"
+  },
+  "es": {
+   "richtig": "carter[oa]\\b|corre(o|os)\\b|postal|cartera",
+   "nachbar": "vecin|panad|costur|cose|corse|jubil|telefon|alfombr",
+   "milch": "lech",
+   "zeitung": "periodi|diari|prensa",
+   "haus": "porter|conserj|caser|duen|limpi|propiet",
+   "ich": "^(yo|yo mism[oa]|soy yo|fui yo|tu)$",
+   "verehrer": "admirad|enamorad|pretend|amante|novi|secret",
+   "amor": "cupid|\\bamor\\b|eros|angel|valentin",
+   "eis": "hielo",
+   "nahe": "repartid|mensaj|paquet|telegr|recad|entreg|courier"
+  }
+ },
+ "quellen": {
+  "post": [
+   ["USPS, Domestic Letter Rates", "https://about.usps.com/who/profile/history/domestic-letter-rates-since-1863.htm"],
+   ["USPS, City Delivery", "https://about.usps.com/who/profile/history/pdf/city-delivery.pdf"],
+   ["USPS, Delivery Monday through Saturday", "https://about.usps.com/who/profile/history/pdf/delivery-monday-through-saturday.pdf"],
+   ["USPS, Mission and Motto", "https://about.usps.com/who/profile/history/pdf/mission-motto.pdf"]
+  ],
+  "stadt": [
+   ["Library of Congress", "https://blogs.loc.gov/inside_adams/2016/03/esther-howland-and-the-business-of-love/"],
+   ["New England Historical Society", "https://newenglandhistoricalsociety.com/esther-howland-worcester-valentine-queen/"],
+   ["The Met", "https://www.metmuseum.org/perspectives/box-filled-with-love-historic-valentines"],
+   ["Cooper Hewitt", "https://collection.cooperhewitt.org/view/objects/asitem/id/128808"]
+  ]
+ },
+ "de": {
+  "slug": "liebesraetsel-valentinstag",
+  "fuss": "Liebesrätsel zum Valentinstag",
+  "auf_tag": "Oder herausfinden, wer dir einen Liebesbrief schrieb:",
+  "title": "Liebesrätsel zum Valentinstag: Wer schrieb den Liebesbrief?",
+  "description": "Eine Karte ohne Unterschrift, fünf Nachbarn, eine heimliche Liebe. Dazu achtzehn Rätsel für Verliebte, mit Lösung, gratis und zum Ausdrucken.",
+  "h1": "Wer schrieb den Liebesbrief? Rätsel zum Valentinstag",
+  "lead": "In deinem Briefkasten liegt eine Karte mit Papierspitze, ohne Unterschrift. Außer dir wohnen fünf Leute im Haus. Finde heraus, wer heimlich in dich verliebt ist.",
+  "gleich": "Gleich zu den 18 Rätseln mit Lösung",
+  "btn": "Jetzt ein ganzer Fall, Akt I gratis",
+  "ui": {
+   "ort": "Worcester, Massachusetts. Montag, 14. Februar 1927.",
+   "p": [
+    "Seit gestern schneit es. Im Hausflur hängen sechs Briefkästen aus Messing, deiner ist die Nummer 6. Heute früh liegt ein Umschlag darin, obenauf auf einem Abholzettel für ein Paket.",
+    "Die Türchen schließen seit Jahren nicht mehr richtig, und alle im Haus legen sich gegenseitig Zettel hinein. Heute steckt in jedem Kasten einer."
+   ],
+   "start": "Umschlag herausnehmen",
+   "weiter": "Weiter, wo du warst",
+   "schlitz": "Fahr mit dem Brieföffner an der oberen Kante entlang.",
+   "schlitz_b": "Für mich öffnen",
+   "aufklappen": "Karte aufklappen",
+   "zuklappen": "Vorderseite ansehen",
+   "klappe": "Die Blumen sind festgeklebt. Der Leim hält noch.",
+   "karte": "Die Karte",
+   "kaesten": "Die Briefkästen",
+   "aufgabe": "Öffne einen Kasten und lies den Zettel. Jeder Zettel macht eine Zeile auf der Karte unmöglich, und damit scheidet aus, wer ihn geschrieben hat.",
+   "kasten": "Kasten {n}, {name}",
+   "deiner": "Du",
+   "auf": "Öffnen",
+   "erledigt": "ausgeschieden",
+   "druck": "In Druckschrift",
+   "frage": "Welche Zeile auf der Karte kann nicht von {name} stammen?",
+   "passt": "Die Zeile könnte von {name} sein.",
+   "richtig": "{name} war es nicht.",
+   "zeig": "Zeig mir die Zeile",
+   "zu": "Kasten schließen",
+   "schliessen": "Schließen",
+   "stand": "{n} von 5 ausgeschieden",
+   "alle": "Fünf Zettel, fünf Namen durchgestrichen. Aus diesem Haus hat niemand die Karte geschrieben.",
+   "leim": "Du hast sie so oft auf- und zugeklappt, dass der Leim nachgibt. Die Blumen heben sich, und darunter steht noch etwas.",
+   "heben": "Blumen anheben",
+   "wer": "Wer war es dann?",
+   "feld": "Name oder Beruf",
+   "pruefen": "Prüfen",
+   "weiss": "Ich weiß schon, wer es war",
+   "tipp": "Hinweis {n} von 3",
+   "aufloesen": "Lösung zeigen",
+   "neu": "Von vorn",
+   "spuren": "Auch noch im Flur",
+   "zettel": "Der Abholzettel",
+   "boden": "Der Boden an der Tür",
+   "umschlag": "Der Umschlag",
+   "alt_flur": "Hausflur von 1927 mit grün gestreifter Tapete: eine Haustür mit Schneelicht, sechs Briefkästen aus Messing und im offenen Kasten ein Umschlag mit Spitzenmuster",
+   "alt_umschlag": "Cremefarbener Umschlag mit goldenem Spitzenmuster, schief aufgeklebter Marke zu zwei Cent und der Aufschrift No. 6",
+   "alt_vorn": "Alte Valentinskarte mit Rand aus Papierspitze und einem Amor im Goldring",
+   "alt_boden": "Fliesenboden an der Haustür mit nassen Fußspuren",
+   "alt_kaesten": "Sechs Briefkästen aus Messing mit Namensschildern"
+  },
+  "z": [
+   "Der Morgen graut, ich steh an deiner Tür.",
+   "Ich sag dir „Guten Morgen“, mehr noch nicht.",
+   "Elf Jahre nun, und ich kann nichts dafür.",
+   "Pause ist sonntags, da ruft keine Pflicht.",
+   "Ob Sturm, ob Schnee, das fällt nicht ins Gewicht."
+  ],
+  "v": ["So viele Worte hab ich dir gebracht.", "Trau diesen hier: Die hab ich selbst erdacht."],
+  "ab": {
+   "kopf": "Postamt Worcester, Massachusetts",
+   "titel": "Abholzettel",
+   "z": [["Paket für", "No. 6"], ["Grund", "zu groß für den Kasten"], ["Abholen", "Hauptpost, bis 18 Uhr"], ["Zustellung", "22"]]
+  },
+  "leute": [
+   {
+    "n": "Arne Lindquist",
+    "k": "Lindquist",
+    "b": "backt nachts",
+    "an": "Liebe Post,",
+    "t": ["sechs Nächte die Woche stehe ich bis zum Mittag am Ofen. Dann wünsche ich allen auf der Treppe einen guten Morgen und falle ins Bett, und den siebten Tag verschlafe ich ganz. So treffen wir uns nie. Darum schriftlich: Elf Jahre, und nicht ein Brief meiner Mutter aus Gävle ist verloren gegangen. Auf der Bank liegt ein Roggenbrot. Das ist für Sie."],
+    "u": "A. Lindquist",
+    "x": 0,
+    "ja": "Morgens steht er am Ofen, sechs Tage die Woche, und am siebten schläft er. Um diese Zeit war er noch nie an deiner Tür.",
+    "nein": {"1": "Das sagt er mittags, wenn er heimkommt und schlafen geht. Mehr hast du von ihm noch nie gehört.", "2": "Seine Post kommt seit elf Jahren hierher.", "3": "Sonntags schläft er den ganzen Tag.", "4": "Er geht bei jedem Wetter zu Fuß von der Backstube nach Hause."}
+   },
+   {
+    "n": "Delphine Gagnon",
+    "k": "Gagnon",
+    "b": "näht in der Korsettfabrik",
+    "an": "Liebe Post,",
+    "t": ["Schnee bis zur Fensterbank, und Sie kommen trotzdem, wie immer. Darum habe ich Ihnen von gestern eine Brioche aufgehoben. Die anderen hingen an den Türklinken, wie jeden Sonntag. (Nummer 6 hat die mit den meisten Rosinen. Kein Wort darüber!)"],
+    "u": "D. Gagnon",
+    "x": 3,
+    "ja": "Sonntags Pause? Gerade dann hängt sie ihre Brioches an die Türklinken, auch an deine.",
+    "nein": {"0": "Sie kommt jeden Morgen auf dem Weg zur Fabrik an deiner Tür vorbei.", "1": "Außer „Guten Morgen“ hörst du nie etwas von ihr. Den Rest sagt sie mit Rosinen.", "2": "Sie hat schon hier gewohnt, als du eingezogen bist.", "4": "Sie ist in Québec aufgewachsen. Da braucht es mehr als das hier."}
+   },
+   {
+    "n": "Tadeusz Wolski",
+    "k": "Wolski",
+    "b": "war Drahtzieher, jetzt im Ruhestand",
+    "an": "An die Post.",
+    "t": ["Seit meinem Sturz auf dem Eis setze ich keinen Fuß vor die Tür, solange Schnee liegt. Nehmen Sie bitte den Brief an meine Schwester mit. Zwei Cent für die Marke liegen dabei. Sie müssen nicht klopfen. Sie sagen „Guten Morgen“, ich sage „Guten Morgen“, das reicht völlig."],
+    "u": "T. Wolski",
+    "x": 4,
+    "ja": "Solange Schnee liegt, geht er nicht vor die Tür. Für ihn fällt das sehr wohl ins Gewicht.",
+    "nein": {"0": "Er steht um fünf auf und fegt jeden Morgen den Treppenabsatz vor deiner Tür.", "1": "Das schreibt er selbst: „Guten Morgen“ reicht völlig.", "2": "Er wohnt hier, seit das Haus steht.", "3": "Sonntags macht er die Tür zu und will niemanden sehen."}
+   },
+   {
+    "n": "Harriet Sprague",
+    "k": "Sprague",
+    "b": "arbeitet im Telefonamt",
+    "an": "Liebe Post,",
+    "t": ["ich wohne erst seit Neujahr hier und kenne Ihren Schritt im Flur schon. Gestern habe ich den halben Vormittag darauf gehorcht, bis mir einfiel, dass Sonntag war. So weit ist es mit mir gekommen, und alles wegen eines Briefes aus Boston. Ist er heute dabei?"],
+    "u": "Harriet Sprague",
+    "x": 2,
+    "ja": "Elf Jahre? Sie ist an Neujahr eingezogen. Das sind sechs Wochen.",
+    "nein": {"0": "Ihre Tür liegt deiner gegenüber, und sie geht früh aus dem Haus.", "1": "Mehr als „Guten Morgen“ habt ihr zwei bisher nicht geredet.", "3": "Gestern saß sie in ihrem Zimmer und horchte. An deiner Tür war sie nicht.", "4": "Sie läuft sogar bei Schneesturm zu Fuß zum Telefonamt."}
+   },
+   {
+    "n": "Dikran Boyajian",
+    "k": "Boyajian",
+    "b": "handelt mit Teppichen",
+    "an": "Verehrte Post,",
+    "t": ["verzeihen Sie den Kaffeesatz auf der Treppe. Es ist wieder spät geworden: Nummer 6 und ich haben bis zwei Uhr früh die Welt gerettet. Und um sieben stehen Sie im Flur, jeden Morgen, und sehen aus wie frisch gebügelt. Wie machen Sie das? Meine Tür ist offen, der Kaffee ist heiß."],
+    "u": "Dikran Boyajian",
+    "x": 1,
+    "ja": "Mehr noch nicht? Heute Nacht habt ihr bis zwei Uhr geredet.",
+    "nein": {"0": "Er schreibt es selbst: Um sieben ist er schon auf den Beinen.", "2": "Er hat dir die Kisten die Treppe hochgetragen, als du eingezogen bist.", "3": "Sonntags ist er erst in der Kirche und dann bei seinem Bruder. Da siehst du ihn nie.", "4": "Er geht bei jedem Wetter raus, meistens ohne Hut."}
+   }
+  ],
+  "tipps": [
+   "Die Karte verrät viel: morgens an deiner Tür, bei jedem Wetter, aber nie am Sonntag. Muss so jemand überhaupt im Haus wohnen?",
+   "Sieh dir die fünf Zettel noch einmal an. Du hast sie gelesen, aber an dich sind sie nicht. An wen sind sie alle gerichtet?",
+   "Lies auf der Karte nur den ersten Buchstaben jeder Zeile, von oben nach unten. Und vergiss die zwei Zeilen unter den Blumen nicht."
+  ],
+  "falsch": {
+   "leer": "Schreib einen Namen oder einen Beruf hin.",
+   "sonst": "Nein. Lies die Karte noch einmal oder nimm einen Hinweis. Sie werden von Mal zu Mal deutlicher.",
+   "nachbar": "Schon ausgeschieden. Wer immer es war, im Haus wohnt so jemand nicht.",
+   "milch": "Gut gedacht. Aber Kühe haben sonntags nicht frei, die Milch kommt dann auch.",
+   "zeitung": "Nah dran! Aber die dickste Zeitung der Woche erscheint hier am Sonntag, und irgendwer muss sie austragen.",
+   "haus": "Wer im Haus arbeitet, klebt keine Marke auf den Umschlag.",
+   "ich": "Eine schöne Idee, und gut für dich. Aber deine Handschrift ist es nicht.",
+   "amor": "Warm. Sieh mal, was er vorn auf der Karte dabeihat.",
+   "verehrer": "Ganz richtig. Und wer ist das?",
+   "eis": "Bei dem Schnee? Eis hat hier seit November niemand mehr gekauft.",
+   "nahe": "Sehr warm. Wer bringt so etwas jeden Morgen bis an deine Tür?"
+  },
+  "loes": {
+   "h": "Es war die Post",
+   "p": "Nummer 22, um genau zu sein. Elf Jahre lang lag in deinem Kasten, was andere geschrieben hatten. Dieses eine Mal waren es eigene Worte.",
+   "h2": "Was Nummer 22 verraten hat",
+   "briefe_h": "Die fünf Zettel",
+   "briefe": "Du hast fremde Post gelesen: Alle fünf Zettel sind an die Post gerichtet. Jeder entlastet den Menschen, der ihn geschrieben hat, und jeder bestätigt eine andere Zeile auf der Karte.",
+   "paare": [
+    [0, 4, "Und um sieben stehen Sie im Flur, jeden Morgen"],
+    [1, 2, "Sie sagen „Guten Morgen“, ich sage „Guten Morgen“, das reicht völlig"],
+    [2, 0, "Elf Jahre, und nicht ein Brief meiner Mutter aus Gävle ist verloren gegangen"],
+    [3, 3, "bis mir einfiel, dass Sonntag war"],
+    [4, 1, "Schnee bis zur Fensterbank, und Sie kommen trotzdem"]
+   ],
+   "marke_h": "Die Marke",
+   "marke": "Sie ist nicht gestempelt. Der Umschlag war nie auf dem Postamt. Jemand hat ihn gleich in deinen Kasten gelegt und die zwei Cent trotzdem bezahlt.",
+   "hand_h": "Die Handschrift",
+   "hand": "Der Abholzettel lag von Anfang an unter dem Umschlag. Es ist dieselbe Schrift.",
+   "boden_h": "Der Boden",
+   "boden": "Die nassen Spuren führen von der Straße zu den Briefkästen und wieder hinaus. Keine geht die Treppe hinauf.",
+   "erste_h": "Die ersten Buchstaben",
+   "erste": "Sieben Zeilen, sieben Buchstaben, von oben nach unten gelesen.",
+   "vorn_h": "Die Vorderseite",
+   "vorn": "Amor trägt eine Posttasche über der Schulter und hält einen Brief hin. Die Antwort stand die ganze Zeit vorn drauf.",
+   "post_h": "Die Post im Jahr 1927",
+   "post": [
+    "Ein Brief kostete in den USA zwei Cent. Zugestellt wurde zweimal am Tag, mit bis zu 50 Pfund auf der Schulter und bis zu 35 Kilometern zu Fuß. Nur sonntags kam in aller Regel niemand. Seit 1923 musste jedes Haus einen Briefschlitz oder einen Kasten haben, damit niemand mehr vor verschlossener Tür wartete.",
+    "„Weder Schnee noch Regen noch Hitze noch die Dunkelheit der Nacht“ gilt vielen als Wahlspruch der amerikanischen Post. Offiziell war er das nie. Ein Architekt ließ den Satz, der auf Herodot zurückgeht, 1914 in das Postamt von New York meißeln."
+   ],
+   "q": "Quellen"
+  },
+  "ende": {
+   "h": "Morgen um sieben geht unten die Haustür. Was sagst du?",
+   "w": [
+    ["Guten Morgen.", ["„Guten Morgen“, sagst du. Nummer 22 nickt, geht zur Tür und dreht sich noch einmal um. „War das alles?“", "„Nein“, sagst du. „Aber nach elf Jahren wollte ich nichts überstürzen.“"]],
+    ["Kaffee?", ["Die Posttasche kommt auf die Bank, die Mütze daneben. Delphine Gagnon öffnet ihre Tür einen Spalt und macht sie ganz leise wieder zu.", "An diesem Dienstag bekam der Rest der Straße die Post zwanzig Minuten später. Beschwert hat sich niemand."]],
+    ["Komm am Sonntag.", ["„Sonntags komme ich nicht“, sagt Nummer 22.", "„Eben“, sagst du."]]
+   ],
+   "noch": "Etwas anderes sagen",
+   "teilen": "Rätsel weitergeben",
+   "text": "In meinem Briefkasten liegt eine Liebeskarte ohne Unterschrift, und von meinen fünf Nachbarn war es keiner. Weißt du, wer sie geschrieben hat?",
+   "kopiert": "Kopiert. Jetzt in eine Nachricht einfügen.",
+   "alt": "Bank im Hausflur mit Posttasche, Dienstmütze und zwei dampfenden Tassen Kaffee"
+  },
+  "kurz": {
+   "h": "Zwölf kurze Rätsel für Verliebte, mit Lösung",
+   "p": "Für den Frühstückstisch, die Brotdose oder die Rückseite einer Karte. Eins vorlesen, die andere Person raten lassen.",
+   "antwort": "Lösung",
+   "nimm": "Brief damit verschließen",
+   "r": [
+    ["brief", "Ich reise mit geschlossenem Mund. Erst wenn man mich aufmacht, sage ich, was sich jemand nicht zu sagen traute.", "Ein Liebesbrief", ["liebesbrief", "brief", "karte", "valentinskarte", "liebeskarte", "umschlag", "briefumschlag", "post"]],
+    ["kuss", "Man kann mich stehlen, aber nicht behalten. Man kann mich nur zurückgeben.", "Ein Kuss", ["kuss", "küsse", "küsschen", "bussi", "busserl", "schmatz"]],
+    ["herz", "Ich arbeite schon länger, als du auf der Welt bist, und hatte noch keinen Tag frei. Viele schwören, sie hätten mich verloren, dabei bin ich die ganze Zeit da.", "Das Herz", ["herz", "mein herz", "dein herz", "herzen"]],
+    ["amor", "Ich schieße auf Menschen. Wen ich treffe, der bedankt sich. Beschwerden kommen nur von denen, die ich verfehle.", "Amor", ["amor", "eros", "cupido", "cupid", "liebesgott"]],
+    ["rose", "Ich werde den ganzen Sommer rot, obwohl keiner etwas gesagt hat. Wer nach mir greift, ohne hinzusehen, blutet.", "Die Rose", ["rose", "rosen", "rote rose", "rosenstrauch"]],
+    ["ring", "Ich habe keinen Anfang, kein Ende und in der Mitte nichts. Trotzdem fallen Leute für mich auf die Knie.", "Der Ring", ["ring", "ringe", "ehering", "verlobungsring", "trauring"]],
+    ["rot", "Ich komme, sobald ein bestimmter Name fällt. Je mehr du mich verstecken willst, desto besser sieht man mich.", "Das Rotwerden", ["röte", "rotwerden", "rot werden", "erröten", "schamröte", "rote ohren", "rote wangen", "roter kopf", "rote backen", "rot"]],
+    ["kerze", "Ich stehe den ganzen Abend zwischen euch, und je später es wird, desto kürzer bin ich. Wer mich auspustet, will noch lange nicht nach Hause.", "Die Kerze", ["kerze", "kerzen", "kerzenlicht", "kerzenschein"]],
+    ["mond", "Ausgerechnet bei mir schwören Verliebte, dabei sehe ich jede Nacht anders aus.", "Der Mond", ["mond", "vollmond"]],
+    ["pralinen", "Ich komme in einer Schachtel mit Lageplan. Am Ende des Abends ist nur noch der Plan da.", "Pralinen", ["pralinen", "praline", "schokolade", "konfekt", "schachtel pralinen", "pralinenschachtel"]],
+    ["wort1", "Ich bin nicht ernst gemeint. Nimm mir die ersten zwei Buchstaben weg, und ich bin es sehr.", "Der Scherz: Ohne S und C bleibt das Herz", ["scherz", "scherz herz", "herz"]],
+    ["wort2", "Drei Buchstaben, vorwärts wie rückwärts gleich. Versprochen wird, dass ich ein Leben lang halte.", "Die Ehe", ["ehe"]]
+   ]
+  },
+  "denk": {
+   "h": "Sechs Liebesrätsel, die etwas länger dauern",
+   "p": "Raten muss man hier nicht. Ein klarer Kopf reicht, vielleicht noch ein Bleistift. Lies erst den Hinweis, bevor du die Lösung öffnest.",
+   "tipp": "Hinweis",
+   "loesung": "Lösung",
+   "marg": {
+    "h": "Er liebt mich, sie liebt mich nicht",
+    "t": "Eine Margerite mit dreizehn Blütenblättern, für zwei. Zieht abwechselnd ein Blatt oder zwei, die nebeneinander stehen. Wer das letzte Blatt zieht, bekommt den Kuss.",
+    "ich": "Ich fange an",
+    "du": "Fang du an",
+    "dran": "Du bist dran. Tipp ein Blatt an oder zwei nebeneinander.",
+    "eins": "Tipp noch das Blatt daneben an oder zieh nur dieses.",
+    "zieh": "Ziehen",
+    "nach": "Die beiden stehen nicht nebeneinander.",
+    "sieg": "Letztes Blatt. Der Kuss gehört dir.",
+    "pech": "Das letzte Blatt hat die Margerite. Diesmal kein Kuss.",
+    "nochmal": "Neue Margerite",
+    "tipp": "Wer vorausdenkt, gewinnt jedes Mal. Es kommt darauf an, wer anfängt.",
+    "a": "Lass die andere Person anfangen. Zieh nach dem ersten Zug genau gegenüber der Lücke, sodass zwei gleich lange Reihen übrig bleiben. Was dann in der einen Reihe passiert, machst du in der anderen nach. Das letzte Blatt gehört immer dir."
+   },
+   "r": [
+    ["meer", "Briefe auf See", ["Sie wohnt in New York, er in Le Havre. Jeden Mittag legt in New York ein Schiff mit einem Brief von ihr ab und im selben Augenblick in Le Havre eins mit einem Brief von ihm. Die Überfahrt dauert genau sieben Tage.", "Wie vielen seiner Schiffe begegnet eins von ihren? Zähl auch das mit, das gerade anlegt, wenn ihres ablegt, und das, das gerade ablegt, wenn ihres ankommt."], "Wenn ihr Schiff ablegt, sind seine Briefe aus der letzten Woche längst unterwegs.", ["Fünfzehn. Wenn ihr Schiff ablegt, legt eins von seinen gerade an, sechs sind auf See und das nächste läuft soeben aus. In ihren sieben Tagen folgen noch sieben: 1 + 6 + 1 + 7.", "Die meisten sagen sieben. Sie vergessen die Briefe, die schon vorher geschrieben wurden. Ausgedacht haben soll sich das Rätsel im 19. Jahrhundert der französische Mathematiker Édouard Lucas."]],
+    ["umschlaege", "Drei Umschläge", ["Auf dem Tisch liegen drei Umschläge, ein roter, ein weißer und ein blauer. In einem steckt der Liebesbrief. Auf jedem Umschlag stehen zwei Sätze, und auf jedem ist einer davon wahr und der andere falsch. Wo ist der Brief?"], "Angenommen, er steckt im blauen. Was heißt das dann für den roten Umschlag?", ["Im roten. Wäre er im blauen, dann wären auf dem roten Umschlag beide Sätze wahr. Wäre er im weißen, dann wären auf dem blauen beide falsch. Nur beim roten stimmt auf jedem Umschlag genau einer."]],
+    ["fuenf", "Fünf Briefe und kein einziges Paar", ["Am Valentinstag schreiben Ada, Bruno, Cleo, David und Elsa je einen Liebesbrief, und alle bekommen auch einen. Trotzdem haben keine zwei einander geschrieben.", "Ada schreibt nicht an Bruno. Wer Adas Brief bekommt, schreibt an David. Elsa schreibt weder an Ada noch an David. Wer hat an wen geschrieben?"], "Wenn keine zwei einander schreiben, bilden alle fünf Briefe einen großen Kreis. Fang bei Ada an.", ["Ada schreibt an Cleo, Cleo an David, David an Elsa, Elsa an Bruno und Bruno an Ada.", "An Bruno geht Adas Brief nicht. An David auch nicht, denn dann müsste er sich selbst schreiben, und an Elsa nicht, weil sie nicht an David schreibt. Bleibt Cleo. David kann danach nicht an Bruno schreiben, sonst müsste Elsa an Ada schreiben."]],
+    ["schloss", "Ein Ring mit der Post", ["Er will ihr einen Ring schicken. Aber was unverschlossen reist, wird gestohlen, und jeder Schlüssel auch. Er hat eine feste Kiste, an die mehr als ein Vorhängeschloss passt. Beide besitzen je ein Schloss und den einzigen Schlüssel dazu.", "Die Kiste darf hin und her reisen, so oft sie wollen. Wie kommt der Ring sicher an?"], "An der Kiste dürfen zwei Schlösser gleichzeitig hängen.", ["Er hängt sein Schloss an und schickt die Kiste los. Sie hängt ihres dazu und schickt sie zurück. Er nimmt seines ab und schickt sie noch einmal, und jetzt hängt nur noch ihres daran. Drei Reisen, und der Ring war nie ohne Schloss.", "Den Kniff kennt auch die Kryptografie: So tauschen zwei Menschen eine geheime Nachricht aus, ohne je einen Schlüssel zu teilen."]],
+    ["kuesse", "Sechs Paare auf dem Fest", ["Zu einem Valentinsfest kommen sechs Paare. Zur Begrüßung gibt es für alle ein Küsschen auf die Wange, nur nicht für den eigenen Schatz, denn mit dem ist man ja gekommen. Je zwei Leute teilen sich ein einziges Küsschen. Wie viele sind das insgesamt?"], "Wie viele Leute küsst jeder Gast?", ["Sechzig. Zwölf Gäste küssen je zehn andere, das macht 120. An jedem Kuss sind aber zwei beteiligt, also wurde jeder doppelt gezählt."]]
+   ],
+   "farben": [
+    ["Rot", ["Hier ist er nicht.", "Im weißen ist er nicht."]],
+    ["Weiß", ["Er ist im roten.", "Er ist hier."]],
+    ["Blau", ["Er ist im roten.", "Er ist hier."]]
+   ]
+  },
+  "stadt": {
+   "h": "Warum Worcester?",
+   "t": [
+    "Worcester (gesprochen „Wusster“) galt einmal als Hauptstadt der amerikanischen Valentinskarten. 1847 bekam Esther Howland, die Tochter eines Schreibwarenhändlers, eine englische Karte geschenkt und beschloss, dass sie das schöner kann. Ihr Bruder nahm ein Dutzend Muster mit auf Verkaufsreise. Sie hoffte auf Bestellungen für 200 Dollar, er kam mit 5.000 zurück. Also setzte sie ihre Freundinnen in den dritten Stock des Elternhauses an die Arbeit. Eine schnitt Bilder aus, eine klebte den Grund, eine setzte die Verzierungen auf.",
+    "Später soll das Geschäft 100.000 Dollar im Jahr eingebracht haben. Eins ihrer Markenzeichen war die kleine Klappe aus Papierspitze, die man anhebt. Bis 1942 wurden in Worcester Valentinskarten gemacht."
+   ],
+   "bild": "Die Karte in dieser Geschichte gibt es wirklich. Sie entstand um 1850 in den USA und gehört heute dem Cooper Hewitt Museum in New York. Das Gedicht und die Klappe sind von uns.",
+   "alt": "Die Valentinskarte mit Papierspitze von etwa 1850 neben ihrem Umschlag",
+   "q": "Quellen"
+  },
+  "selbst": {
+   "h": "Und jetzt schreib selbst einen",
+   "p": "Dein eigener Liebesbrief, gefaltet wie ein Rätselbrief um 1800. Er geht nur auf, wenn jemand dein Rätsel löst. Du suchst das Rätsel aus, die Handschrift und ob du unterschreibst.",
+   "btn": "Versiegelten Brief schreiben",
+   "alt": "Quadratischer Brief aus der Zeit um 1800, zugefaltet, mit einem Zickzackrand in brauner Tinte"
+  },
+  "druck": {
+   "h": "Für die Party oder die Schule",
+   "p": "Das ganze Rätsel als PDF: die Karte, die fünf Zettel zum Ausschneiden, alle achtzehn Rätsel und die Lösungen auf der letzten Seite. Auf einer Party bekommt jeder Gast einen Zettel. Zusammen findet ihr heraus, wer die Karte geschrieben hat.",
+   "btn": "PDF laden",
+   "gr": "{n} Seiten, {m} MB",
+   "alt": "Seite aus dem PDF mit den Zetteln der fünf Nachbarn zum Ausschneiden",
+   "datei": "liebesraetsel-mit-loesung.pdf"
+  },
+  "mehr": {
+   "h": "Mehr zum Kopfzerbrechen",
+   "l": [
+    ["einstein", "Einsteinrätsel", "Fünf Häuser, fünfzehn Hinweise und ein gestohlenes Gemälde"],
+    ["schwer", "Schwere Rätsel mit Lösung", "Zwölf harte Nüsse, jede mit drei Hinweisen"],
+    ["flucht", "Die Nachtglocke", "Ein Escape-Room in einer verschlossenen Apotheke"]
+   ]
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Der Fall", "eine Karte, fünf Nachbarn, etwa 15 Minuten"],
+   ["Rätsel", "zwölf kurze und sechs längere"],
+   ["Spieler", "allein, zu zweit oder als Runde"],
+   ["Lösungen", "unter jedem Rätsel, mit Hinweisen"],
+   ["Drucken", "als PDF"],
+   ["Preis", "gratis, ohne Anmeldung"]
+  ],
+  "faq_h": "Fragen zu den Liebesrätseln",
+  "faq": [
+   {
+    "q": "Was ist ein gutes Rätsel zum Valentinstag?",
+    "a": "Ein kurzes, das die andere Person in einer Minute knacken kann. Zum Beispiel: Man kann mich stehlen, aber nicht behalten. Man kann mich nur zurückgeben. Was bin ich? Ein Kuss."
+   },
+   {
+    "q": "Welche Rätsel eignen sich für Paare?",
+    "a": "Die zwölf kurzen auf dieser Seite passen gut zu einem Abendessen. Lest abwechselnd vor. Wer falsch rät, macht den Abwasch."
+   },
+   {
+    "q": "Wie spielt man den Fall auf einer Party?",
+    "a": "PDF ausdrucken und die fünf Zettel verteilen. Alle lesen nur den eigenen vor und sagen, welche Zeile auf der Karte nicht von dieser Person sein kann. Danach sucht ihr gemeinsam die Antwort. Das dauert etwa 20 Minuten."
+   },
+   {
+    "q": "Sind die Rätsel für Kinder geeignet?",
+    "a": "Diese Seite ja. Der Fall mit dem Liebesbrief und die meisten Rätsel gehen ab etwa zehn Jahren. Unsere Kriminalfälle sind ab 16."
+   },
+   {
+    "q": "Wie schreibe ich als heimlicher Verehrer oder heimliche Verehrerin?",
+    "a": "Mit dem versiegelten Brief: ein paar Zeilen schreiben, ein Rätsel aussuchen und den Namen weglassen. Die andere Person bekommt einen Link und öffnet den Brief mit der Antwort. Bleib freundlich, und warte mit der Unterschrift keine elf Jahre."
+   },
+   {
+    "q": "Ist die Geschichte wahr?",
+    "a": "Nein. Das Haus und die Leute darin sind erfunden. Karte, Umschlag und Marke sind echte Stücke aus den Sammlungen der Smithsonian Institution, und was hier über Worcester und die Post von 1927 steht, ist belegt."
+   }
+  ],
+  "schluss_h": "Nicht jeder Brief ohne Unterschrift ist so freundlich",
+  "verweis": {
+   "valentin": {
+    "h": "Zwei Briefe für den 14. Februar",
+    "l": [["brief", "Wer schrieb den Liebesbrief?", "Eine Karte ohne Unterschrift, fünf Nachbarn und viel Schnee. Dazu achtzehn Liebesrätsel mit Lösung, auch zum Ausdrucken."], ["siegel", "Dein Brief, dein Rätsel", "Du schreibst, faltest und versiegelst. Der Brief geht erst auf, wenn dein Rätsel gelöst ist."]]
+   },
+   "fern": {
+    "h": "Zwischen zwei Anrufen ein Brief",
+    "p": "Schreib ein paar Zeilen und versiegle sie mit einem Rätsel. Am anderen Ende geht der Brief erst mit der richtigen Antwort auf.",
+    "btn": "Brief schreiben"
+   }
+  }
+ },
+ "en": {
+  "slug": "valentines-day-riddles",
+  "fuss": "Valentine’s Day riddles",
+  "auf_tag": "Or find out who wrote you a love letter:",
+  "title": "Valentine’s Day Riddles with Answers: A Love Letter Mystery",
+  "description": "An unsigned valentine, five neighbors, one secret admirer. Solve the love letter mystery, then 18 riddles for couples and parties. Free, with answers.",
+  "h1": "Valentine’s Day Riddles: Who Wrote the Love Letter?",
+  "lead": "There’s a card in your mailbox, trimmed with paper lace and not signed. Five other people live in the house. Find your secret admirer.",
+  "gleich": "Skip to the 18 riddles with answers",
+  "btn": "Try a real case, Act I is free",
+  "ui": {
+   "ort": "Worcester, Massachusetts. Monday, February 14, 1927.",
+   "p": [
+    "It has been snowing since yesterday. Six brass mailboxes hang in the hall, and yours is number 6. This morning there’s an envelope in it, on top of a slip for a parcel.",
+    "The little doors haven’t locked in years, and everybody in the house leaves notes in them. Today there’s a note in every box."
+   ],
+   "start": "Take out the envelope",
+   "weiter": "Pick up where you left off",
+   "schlitz": "Run the letter opener along the top edge.",
+   "schlitz_b": "Open it for me",
+   "aufklappen": "Open the card",
+   "zuklappen": "Look at the front",
+   "klappe": "The flowers are glued down. The glue is holding.",
+   "karte": "The card",
+   "kaesten": "The mailboxes",
+   "aufgabe": "Open a box and read the note. Each note rules out one line on the card, and with it the person who wrote the note.",
+   "kasten": "Box {n}, {name}",
+   "deiner": "You",
+   "auf": "Open",
+   "erledigt": "crossed out",
+   "druck": "In print",
+   "frage": "Which line on the card can’t have come from {name}?",
+   "passt": "That line could be from {name}.",
+   "richtig": "It wasn’t {name}.",
+   "zeig": "Show me the line",
+   "zu": "Close the box",
+   "schliessen": "Close",
+   "stand": "{n} of 5 crossed out",
+   "alle": "Five notes, five names crossed out. Nobody in this house wrote the card.",
+   "leim": "You’ve opened and closed it so often that the glue is giving way. The flowers lift, and there’s something underneath.",
+   "heben": "Lift the flowers",
+   "wer": "So who wrote it?",
+   "feld": "A name or a job",
+   "pruefen": "Check",
+   "weiss": "I already know who it was",
+   "tipp": "Hint {n} of 3",
+   "aufloesen": "Show me the answer",
+   "neu": "Start over",
+   "spuren": "Also in the hall",
+   "zettel": "The slip for your parcel",
+   "boden": "The floor by the door",
+   "umschlag": "The envelope",
+   "alt_flur": "A hallway in 1927 with green striped wallpaper: a front door with snow light, six brass mailboxes and an envelope trimmed with lace in the open box",
+   "alt_umschlag": "Cream envelope with printed gold lace, a two-cent stamp set at an angle and the words No. 6",
+   "alt_vorn": "Old valentine with a border of paper lace and a cupid in a gold ring",
+   "alt_boden": "Checkered floor by the door with wet footprints",
+   "alt_kaesten": "Six brass mailboxes with name plates"
+  },
+  "z": [
+   "Come morning, I am always at your door.",
+   "All days but Sundays; then I stay away.",
+   "Rough weather? Snow? I’ve come through worse before.",
+   "Reckon it up: eleven years this May.",
+   "I’ve said “Good morning,” and not one word more."
+  ],
+  "v": ["Each word I ever brought you was on loan.", "Read these with care, for these ones are my own."],
+  "ab": {
+   "kopf": "U.S. Post Office, Worcester, Mass.",
+   "titel": "Notice of Arrival",
+   "z": [["Parcel for", "No. 6"], ["Reason", "too big for the box"], ["Pick up", "main office, until 6 p.m."], ["Carrier", "22"]]
+  },
+  "leute": [
+   {
+    "n": "Arne Lindquist",
+    "k": "Lindquist",
+    "b": "night baker",
+    "an": "Dear Carrier,",
+    "t": ["Six nights a week I stand at the ovens until noon. Then I wish everyone on the stairs a good morning and fall into bed, and the seventh day I sleep right through. So we never meet. That’s why I’m putting it in writing: going on eleven years, and not one of my mother’s letters from Gävle has gone astray. There’s a loaf of rye on the bench. It’s for you."],
+    "u": "A. Lindquist",
+    "x": 0,
+    "ja": "In the morning he’s at the ovens, six days a week, and on the seventh he sleeps. He has never been at your door at that hour.",
+    "nein": {"1": "Sundays he sleeps right through.", "2": "He walks home from the bakery in any weather.", "3": "He has been getting his mail here for almost eleven years.", "4": "He says it at noon, when he comes home and goes to bed. You’ve never heard more from him."}
+   },
+   {
+    "n": "Delphine Gagnon",
+    "k": "Gagnon",
+    "b": "seamstress at the corset factory",
+    "an": "Dear Carrier,",
+    "t": ["Snow up to the windowsills, and you’ll come all the same, you always do. So I’ve put aside a brioche for you from yesterday. The others were hanging on the doorknobs, like every Sunday. (Number 6 got the one with the most raisins. Not a word!)"],
+    "u": "D. Gagnon",
+    "x": 1,
+    "ja": "She stays away on Sundays? That’s the very day she hangs her brioches on the doorknobs, yours included.",
+    "nein": {"0": "She passes your door every morning on her way to the factory.", "2": "She grew up in Québec. It takes more than this to impress her.", "3": "She was already living here when you moved in.", "4": "“Good morning” is all you ever hear from her. The rest she says in raisins."}
+   },
+   {
+    "n": "Tadeusz Wolski",
+    "k": "Wolski",
+    "b": "retired wire drawer",
+    "an": "To the Carrier.",
+    "t": ["Since my fall on the ice I don’t set foot outside as long as there’s snow. Kindly take along the letter to my sister. Two cents for the stamp are with it. No need to knock. You say “Good morning,” I say “Good morning,” and that is plenty."],
+    "u": "T. Wolski",
+    "x": 2,
+    "ja": "As long as there’s snow on the ground, he doesn’t set foot outside. He hasn’t come through anything.",
+    "nein": {"0": "He gets up at five and sweeps the landing outside your door.", "1": "On Sundays he shuts his door and sees nobody.", "3": "He has lived here since the house was built.", "4": "He says so himself: “Good morning” is plenty."}
+   },
+   {
+    "n": "Harriet Sprague",
+    "k": "Sprague",
+    "b": "telephone operator",
+    "an": "Dear Carrier,",
+    "t": ["I’ve only lived here since New Year’s, and already I know your step in the hall. Yesterday I listened for it half the morning before it came to me that it was Sunday. That’s how far gone I am, and all over a letter from Boston. Is it there today?"],
+    "u": "Harriet Sprague",
+    "x": 3,
+    "ja": "Eleven years? She moved in at New Year’s. That makes six weeks.",
+    "nein": {"0": "Her door is across from yours, and she leaves early.", "1": "Yesterday she sat in her room and listened. She wasn’t at your door.", "2": "She walks to the telephone exchange even in a blizzard.", "4": "So far the two of you have wished each other a good morning and nothing more."}
+   },
+   {
+    "n": "Dikran Boyajian",
+    "k": "Boyajian",
+    "b": "rug dealer",
+    "an": "My friend,",
+    "t": ["forgive the coffee grounds on the stairs. It got late again: Number 6 and I were saving the world until two in the morning. And at seven you’re standing in the hall, every single morning, looking freshly ironed. How do you do it? My door is open and the coffee is hot."],
+    "u": "Dikran Boyajian",
+    "x": 4,
+    "ja": "Not one word more? Last night the two of you talked until two.",
+    "nein": {"0": "He wrote it himself: at seven he’s up and about.", "1": "On Sundays he goes to church and then to his brother’s. You never see him.", "2": "He goes out in any weather, usually without a hat.", "3": "He carried your boxes up the stairs when you moved in."}
+   }
+  ],
+  "tipps": [
+   "The card says a lot about its writer: at your door in the morning, in any weather, never on a Sunday. Does that have to be someone who lives in the house?",
+   "Look at the five notes again. You read them, but they weren’t written to you. Who are they all addressed to?",
+   "Read only the first letter of each line on the card, from top to bottom, and don’t forget the two lines under the flowers."
+  ],
+  "falsch": {
+   "leer": "Write down a name or a job.",
+   "sonst": "It wasn’t. Read the card once more, or take a hint. They get clearer one by one.",
+   "nachbar": "Already crossed out. Whoever it was, it’s nobody who lives in this house.",
+   "milch": "Good thinking. But cows don’t take Sundays off, so the milk comes then, too.",
+   "zeitung": "Close! But the thickest paper of the week comes on Sunday, and somebody has to carry it.",
+   "haus": "The janitor would hardly put a stamp on it.",
+   "ich": "A nice idea, and good for you. But it isn’t your handwriting.",
+   "amor": "Warm. Take a look at what he’s carrying on the front of the card.",
+   "verehrer": "Quite right. And who is that?",
+   "eis": "In this snow? Nobody has bought ice since Thanksgiving.",
+   "nahe": "Very warm. Who brings that to your door every morning?"
+  },
+  "loes": {
+   "h": "It was the mail carrier",
+   "p": "For almost eleven years, Number 22 has been bringing you what other people wrote. This one time, the words were the carrier’s own.",
+   "h2": "What gave Number 22 away",
+   "briefe_h": "The five notes",
+   "briefe": "You were reading someone else’s mail: all five notes are addressed to the carrier. Each one clears the person who wrote it, and each one confirms another line on the card.",
+   "paare": [
+    [0, 4, "And at seven you’re standing in the hall, every single morning"],
+    [1, 3, "before it came to me that it was Sunday"],
+    [2, 1, "Snow up to the windowsills, and you’ll come all the same"],
+    [3, 0, "going on eleven years, and not one of my mother’s letters from Gävle has gone astray"],
+    [4, 2, "You say “Good morning,” I say “Good morning,” and that is plenty"]
+   ],
+   "marke_h": "The stamp",
+   "marke": "It has no postmark. The envelope never went through the post office. Somebody put it straight into your box and paid the two cents anyway.",
+   "hand_h": "The handwriting",
+   "hand": "The slip for your parcel lay under the envelope from the start. It’s in the same hand.",
+   "boden_h": "The floor",
+   "boden": "The wet footprints lead from the street to the mailboxes and back out again. None of them goes up the stairs.",
+   "erste_h": "The first letters",
+   "erste": "Seven lines, seven letters, read from top to bottom.",
+   "vorn_h": "The front of the card",
+   "vorn": "Cupid has a mailbag over his shoulder and is holding out a letter. The answer was on the front the whole time.",
+   "post_h": "Mail carriers in 1927",
+   "post": [
+    "A letter cost two cents. Carriers came to people’s homes twice a day, with up to 50 pounds on their shoulders and as many as 22 miles on foot, and on Sundays as a rule they didn’t come at all. Since 1923, every house has needed a mail slot or a box, so nobody had to wait at the door anymore.",
+    "“Neither snow nor rain nor heat nor gloom of night” is what most people think of as the carriers’ motto. It has never been an official one. An architect had the line, taken from Herodotus, carved into the post office in New York in 1914."
+   ],
+   "q": "Sources"
+  },
+  "ende": {
+   "h": "Tomorrow at seven you’ll hear the front door. What do you say?",
+   "w": [
+    ["Good morning.", ["“Good morning,” you say. Number 22 nods, walks to the door and turns around again. “Was that all?”", "“No,” you say. “But after eleven years I didn’t want to rush things.”"]],
+    ["Coffee?", ["The mailbag goes on the bench, the cap on top. Mrs. Gagnon opens her door a crack and closes it again, very quietly.", "That Tuesday, the rest of the street got its mail twenty minutes late. Nobody complained."]],
+    ["Come on Sunday.", ["“I don’t come on Sundays,” says Number 22.", "“That’s why,” you say."]]
+   ],
+   "noch": "Say something else",
+   "teilen": "Give the riddle to someone",
+   "text": "There’s an unsigned valentine in my mailbox, and none of my five neighbors wrote it. Do you know who did?",
+   "kopiert": "Copied. Now paste it into a message.",
+   "alt": "Bench in the hall with a mailbag, a carrier’s cap and two steaming cups of coffee"
+  },
+  "kurz": {
+   "h": "Twelve short love riddles with answers",
+   "p": "For the breakfast table, a lunch box or the back of a card. Read one out loud and let the other person have a go.",
+   "antwort": "Answer",
+   "nimm": "Lock a letter with it",
+   "r": [
+    ["brief", "I travel with my mouth shut. Open me, and I say out loud what somebody didn’t dare to.", "A love letter", ["love letter", "letter", "valentine", "card", "valentines card", "note", "envelope"]],
+    ["kuss", "You can steal me, but you can’t keep me. You can only give me back.", "A kiss", ["kiss", "kisses", "smooch"]],
+    ["herz", "I’ve been working since before you were born, and I’ve never had a day off. Plenty of people swear they’ve lost me, and I’m there the whole time.", "The heart", ["heart", "my heart", "your heart", "hearts"]],
+    ["amor", "I shoot at people for a living. The ones I hit thank me. The only complaints come from the ones I miss.", "Cupid", ["cupid", "eros", "amor"]],
+    ["rose", "I blush all summer long, though nobody has said a thing. Grab me without looking, and I’ll draw blood.", "A rose", ["rose", "roses", "red rose", "rosebush"]],
+    ["ring", "I have no beginning, no end and nothing in the middle. And still, people get down on one knee for me.", "A ring", ["ring", "engagement ring", "wedding ring", "rings"]],
+    ["rot", "I show up as soon as a certain name is mentioned. The harder you try to hide me, the better everyone can see me.", "A blush", ["blush", "blushing", "red face", "red cheeks", "red ears", "redness"]],
+    ["kerze", "I stand between the two of you all evening, and the later it gets, the shorter I am. Blow me out, and the evening is far from over.", "A candle", ["candle", "candles", "candlelight"]],
+    ["mond", "Lovers swear by me, of all things, though I look different every night.", "The moon", ["moon", "full moon"]],
+    ["pralinen", "I come in a box with a map. By the end of the evening, only the map is left.", "Chocolates", ["chocolates", "chocolate", "box of chocolates", "candy", "pralines", "truffles"]],
+    ["wort1", "I keep one hand warm. Take away my first letter, and I’ll warm the rest of you.", "A glove: without the G, it’s love", ["glove", "gloves", "a glove love", "glove love", "love"]],
+    ["wort2", "I’m two letters long and all alone. Turn me upside down, and there are two of us.", "ME: upside down, it reads WE", ["me", "we", "me we", "me and we"]]
+   ]
+  },
+  "denk": {
+   "h": "Six love puzzles that take a little longer",
+   "p": "No guessing needed, only a clear head and maybe a pencil. Read the hint before you open the answer.",
+   "tipp": "Hint",
+   "loesung": "Answer",
+   "marg": {
+    "h": "Loves me, loves me not",
+    "t": "A daisy with thirteen petals, for two players. Take turns pulling one petal or two that are side by side. Whoever pulls the last petal gets the kiss.",
+    "ich": "I’ll start",
+    "du": "You start",
+    "dran": "Your turn. Tap one petal, or two side by side.",
+    "eins": "Tap the petal next to it, or pull just this one.",
+    "zieh": "Pull",
+    "nach": "Those two aren’t side by side.",
+    "sieg": "Last petal. The kiss is yours.",
+    "pech": "The daisy got the last petal. No kiss this time.",
+    "nochmal": "New daisy",
+    "tipp": "Someone who thinks ahead can win every time. The question is who should start.",
+    "a": "Let the other one start. After the first turn, pull petals exactly opposite the gap, so that two equal rows are left. From then on, whatever happens in one row, you repeat it in the other. The last petal is always yours."
+   },
+   "r": [
+    ["meer", "Letters at sea", ["She lives in New York, he lives in Le Havre. Every day at noon a ship leaves New York with a letter from her, and at the same moment a ship leaves Le Havre with a letter from him. The crossing takes exactly seven days.", "How many of his ships does one of hers meet? Count the one that docks just as hers leaves and the one that leaves just as hers docks."], "When her ship leaves, his letters of the past week are already on their way.", ["Fifteen. As her ship leaves, one of his is just docking, six more are at sea and the next is just setting out. During her seven days, seven more follow: 1 + 6 + 1 + 7.", "Most people say seven. They forget the letters that were written before. The French mathematician Édouard Lucas is said to have come up with this puzzle in the 19th century."]],
+    ["umschlaege", "Three envelopes", ["There are three envelopes on the table, one red, one white and one blue. The love letter is in one of them. Each envelope has two sentences on it, and on each envelope one is true and the other is false. Where is the letter?"], "Suppose it’s in the blue one. Then look at the red envelope.", ["In the red one. If it were in the blue one, both sentences on the red envelope would be true. If it were in the white one, both sentences on the blue envelope would be false. With red, exactly one is true on each."]],
+    ["fuenf", "Five letters and not one couple", ["On Valentine’s Day, Ada, Bruno, Cleo, David and Elsa each write one love letter, and each of them gets one. And still, no two of them wrote to each other.", "Ada doesn’t write to Bruno. Whoever gets Ada’s letter writes to David. Elsa writes neither to Ada nor to David. Who wrote to whom?"], "If no two wrote to each other, all five letters form one big circle. Start with Ada.", ["Ada writes to Cleo, Cleo to David, David to Elsa, Elsa to Bruno and Bruno to Ada.", "Ada’s letter can’t go to Bruno. It can’t go to David, because then he would be writing to himself, and not to Elsa, because she doesn’t write to David. That leaves Cleo. David can’t write to Bruno next, because then Elsa would have to write to Ada."]],
+    ["schloss", "A ring in the mail", ["He wants to send her a ring, but anything that travels unlocked gets stolen, and so does any key. He has a sturdy box that takes more than one padlock. Each of them owns a padlock and the only key to it.", "The box may go back and forth as often as they like. How does the ring arrive safely?"], "The box can carry two padlocks at once.", ["He puts on his padlock and sends the box. She adds hers and sends it back. He takes his off and sends the box again, and now only hers is on it. Three trips, and the ring was never without a lock.", "Cryptographers know the same trick. It lets two people exchange a secret message without ever sharing a key."]],
+    ["kuesse", "Six couples at the party", ["Six couples come to a Valentine’s party. To say hello, everyone gives everyone else a kiss on the cheek, except their own sweetheart, since they came together. Any two people share just one kiss. How many kisses is that?"], "How many people does each guest kiss?", ["Sixty. There are twelve guests, and each one kisses ten. That makes 120, but every kiss has two people in it and was counted twice."]]
+   ],
+   "farben": [
+    ["Red", ["It isn’t in this one.", "It isn’t in the white one."]],
+    ["White", ["It’s in the red one.", "It’s in this one."]],
+    ["Blue", ["It’s in the red one.", "It’s in this one."]]
+   ]
+  },
+  "stadt": {
+   "h": "Why Worcester?",
+   "t": [
+    "Worcester was once called the valentine capital of America. In 1847, Esther Howland, a stationer’s daughter, was given an English card and decided she could make a prettier one. Her brother took a dozen samples along on a sales trip. She was hoping for $200 in orders, and he came back with $5,000. So she set her friends to work on the third floor of the family home. One cut out pictures, one made backgrounds, one added the trimmings.",
+    "Later the business is said to have brought in $100,000 a year. One of her trademarks was the little flap of paper lace that you lift. Valentines were made in Worcester until 1942."
+   ],
+   "bild": "The card in this story is real. It was made in the United States around 1850 and is now at the Cooper Hewitt museum in New York. The verse and the flap at the bottom are ours.",
+   "alt": "The lace-trimmed valentine from around 1850 next to its envelope",
+   "q": "Sources"
+  },
+  "selbst": {
+   "h": "Now write one yourself",
+   "p": "Your own love letter, folded like a puzzle purse from 1800. It only opens for someone who can solve your riddle. You choose the riddle, the handwriting and whether you sign it.",
+   "btn": "Write a sealed letter",
+   "alt": "A square letter from around 1800, folded shut, with a zigzag border in brown ink"
+  },
+  "druck": {
+   "h": "For a party or the classroom",
+   "p": "The whole mystery as a PDF: the card, the five notes to cut out, all eighteen riddles and the answers on the last page. For a party, hand each guest one of the notes. Together they have to work out who wrote the card.",
+   "btn": "Download the PDF",
+   "gr": "{n} pages, {m} MB",
+   "alt": "Page from the PDF with the notes from the five neighbors to cut out",
+   "datei": "valentines-day-riddles-with-answers.pdf"
+  },
+  "mehr": {
+   "h": "More to puzzle over",
+   "l": [
+    ["einstein", "Einstein’s riddle", "Five houses, fifteen clues and a stolen painting"],
+    ["schwer", "Hard riddles with answers", "Twelve tough ones, each with three hints"],
+    ["flucht", "The Night Bell", "An escape room in a locked pharmacy"]
+   ]
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Mystery", "one card, five neighbors, about 15 minutes"],
+   ["Riddles", "twelve short ones and six that take longer"],
+   ["Players", "alone, as a couple or as a party"],
+   ["Answers", "below every riddle, with hints"],
+   ["Print", "PDF, Letter size"],
+   ["Price", "free, no sign-up"]
+  ],
+  "faq_h": "Questions about Valentine’s Day riddles",
+  "faq": [
+   {
+    "q": "What’s a good Valentine’s Day riddle?",
+    "a": "A short one that the other person can crack in a minute. For example: You can steal me, but you can’t keep me. You can only give me back. What am I? A kiss."
+   },
+   {
+    "q": "What are some easy love riddles for couples?",
+    "a": "The twelve short ones on this page work well over dinner. If you’d like to keep score, take turns reading. Whoever guesses wrong does the dishes."
+   },
+   {
+    "q": "How do I use the mystery at a party?",
+    "a": "Print the PDF and hand out the five notes. Everyone reads only their own note out loud and says which line on the card can’t be from that person. Then the group looks for the answer. It takes about 20 minutes."
+   },
+   {
+    "q": "Are the riddles suitable for kids?",
+    "a": "This page, yes. The love letter mystery and most of the riddles work from about age ten. Our crime cases are for ages 16 and up."
+   },
+   {
+    "q": "How can I write to someone as a secret admirer?",
+    "a": "With the sealed letter: write a few lines, pick a riddle and leave out your name. The other person gets a link and opens the letter with the answer. Keep it kind, and don’t wait eleven years to sign it."
+   },
+   {
+    "q": "Is the story true?",
+    "a": "No. The house and the people in it are made up. The card, the envelope and the stamp are real pieces from the collections of the Smithsonian, and what the page says about Worcester and the mail in 1927 is documented."
+   }
+  ],
+  "schluss_h": "Not every unsigned letter is this kind",
+  "verweis": {
+   "valentin": {
+    "h": "Two letters for February 14",
+    "l": [["brief", "Who wrote the love letter?", "A card with no signature, five neighbors and a lot of snow. Plus eighteen love riddles with answers, also as a PDF."], ["siegel", "Your letter, your riddle", "You write it, fold it and seal it. It won’t open until your riddle is solved."]]
+   },
+   "fern": {
+    "h": "A letter between two calls",
+    "p": "Write a few lines and seal them with a riddle. On the other end, the letter opens only with the right answer.",
+    "btn": "Write a letter"
+   }
+  }
+ },
+ "fr": {
+  "slug": "devinettes-saint-valentin",
+  "fuss": "Devinettes de Saint-Valentin",
+  "auf_tag": "Ou découvrez qui vous a écrit une lettre d’amour :",
+  "title": "Devinettes d’amour avec réponses : qui a écrit la lettre ?",
+  "description": "Une carte sans signature, cinq voisins, un admirateur secret. Une énigme de Saint-Valentin et dix-huit devinettes d’amour, gratuites, avec réponses.",
+  "h1": "Qui a écrit la lettre d’amour ? Énigmes de Saint-Valentin",
+  "lead": "Dans votre boîte aux lettres, une carte bordée de dentelle de papier, sans signature. Cinq autres personnes habitent l’immeuble. Trouvez qui vous aime en secret.",
+  "gleich": "Aller droit aux 18 devinettes avec réponses",
+  "btn": "Mener une vraie enquête, acte I gratuit",
+  "ui": {
+   "ort": "Worcester, Massachusetts. Lundi 14 février 1927.",
+   "p": [
+    "Il neige depuis hier. Dans l’entrée, il y a six boîtes aux lettres en laiton, et la vôtre porte le numéro 6. Ce matin, vous y trouvez une enveloppe, posée sur un avis de colis.",
+    "Les petites portes ne ferment plus depuis des années, et tout l’immeuble y glisse des mots. Aujourd’hui, il y en a un dans chaque boîte."
+   ],
+   "start": "Prendre l’enveloppe",
+   "weiter": "Reprendre où vous en étiez",
+   "schlitz": "Faites glisser le coupe-papier le long du bord supérieur.",
+   "schlitz_b": "Ouvrir pour moi",
+   "aufklappen": "Ouvrir la carte",
+   "zuklappen": "Voir le devant",
+   "klappe": "Les fleurs sont collées. La colle tient encore.",
+   "karte": "La carte",
+   "kaesten": "Les boîtes aux lettres",
+   "aufgabe": "Ouvrez une boîte et lisez le mot. Chaque mot rend impossible une ligne de la carte, et met donc hors de cause la personne qui l’a écrit.",
+   "kasten": "Boîte {n}, {name}",
+   "deiner": "Vous",
+   "auf": "Ouvrir",
+   "erledigt": "hors de cause",
+   "druck": "En caractères d’imprimerie",
+   "frage": "Quelle ligne de la carte ne peut pas être de {name} ?",
+   "passt": "Cette ligne pourrait être de {name}.",
+   "richtig": "Ce n’était pas {name}.",
+   "zeig": "Me montrer la ligne",
+   "zu": "Refermer la boîte",
+   "schliessen": "Fermer",
+   "stand": "{n} sur 5 hors de cause",
+   "alle": "Cinq mots, cinq noms barrés. Personne dans cet immeuble n’a écrit la carte.",
+   "leim": "Vous l’avez ouverte et refermée si souvent que la colle cède. Les fleurs se soulèvent, et il y a encore quelque chose d’écrit dessous.",
+   "heben": "Soulever les fleurs",
+   "wer": "Alors, qui était-ce ?",
+   "feld": "Nom ou métier",
+   "pruefen": "Vérifier",
+   "weiss": "Je sais déjà qui c’était",
+   "tipp": "Indice {n} sur 3",
+   "aufloesen": "Voir la réponse",
+   "neu": "Recommencer",
+   "spuren": "Aussi dans l’entrée",
+   "zettel": "L’avis de colis",
+   "boden": "Le sol près de la porte",
+   "umschlag": "L’enveloppe",
+   "alt_flur": "Une entrée d’immeuble en 1927, papier peint vert à rayures : la porte et la lumière de la neige, six boîtes aux lettres en laiton et une enveloppe à motif de dentelle dans la boîte ouverte",
+   "alt_umschlag": "Enveloppe crème à motif de dentelle dorée, timbre de 2 cents collé de travers et la mention No. 6",
+   "alt_vorn": "Ancienne carte de Saint-Valentin bordée de dentelle de papier, avec un Cupidon dans un anneau doré",
+   "alt_boden": "Sol en damier près de la porte, avec des traces de pas mouillées",
+   "alt_kaesten": "Six boîtes aux lettres en laiton avec des étiquettes"
+  },
+  "z": [
+   "Fidèle, au point du jour, je suis à votre porte.",
+   "Aucun dimanche, non : ce n’est jamais mon jour.",
+   "Ce qu’il tombe de neige ou de pluie, peu m’importe.",
+   "Tenez, voilà onze ans que je refais ce tour,",
+   "Et je n’ai jamais rien dit de plus que « Bonjour »."
+  ],
+  "v": ["Un autre écrit les mots que je vous donne à lire.", "Restent ceux-ci, de moi, qui n’ose vous le dire."],
+  "ab": {
+   "kopf": "Bureau de poste de Worcester, Mass.",
+   "titel": "Avis de colis",
+   "z": [["Colis pour", "No. 6"], ["Motif", "trop grand pour la boîte"], ["À retirer", "poste centrale, avant 18 h"], ["Tournée", "22"]]
+  },
+  "leute": [
+   {
+    "n": "Arne Lindquist",
+    "k": "Lindquist",
+    "b": "boulanger de nuit",
+    "an": "Cher facteur,",
+    "t": ["six nuits par semaine, je suis au fournil jusqu’à midi. Ensuite, je dis bonjour à tous ceux que je croise dans l’escalier et je m’écroule dans mon lit. Le septième jour, je dors du matin au soir. Nous ne nous voyons donc jamais. Alors je vous l’écris : onze ans, et pas une lettre de ma mère, de Gävle, ne s’est perdue. Il y a un pain de seigle sur le banc. C’est pour vous."],
+    "u": "A. Lindquist",
+    "x": 0,
+    "ja": "Le matin, il est au fournil, six jours sur sept, et le septième, il dort. À cette heure-là, il n’a jamais été à votre porte.",
+    "nein": {"1": "Le dimanche, il dort du matin au soir.", "2": "Il rentre du fournil à pied par tous les temps.", "3": "Son courrier arrive ici depuis onze ans.", "4": "C’est ce qu’il dit à midi, quand il rentre se coucher. Vous n’avez jamais rien entendu d’autre de sa part."}
+   },
+   {
+    "n": "Delphine Gagnon",
+    "k": "Gagnon",
+    "b": "couturière à la fabrique de corsets",
+    "an": "Cher facteur,",
+    "t": ["de la neige jusqu’aux fenêtres, et vous viendrez quand même, comme toujours. Je vous ai donc gardé une brioche d’hier. Les autres étaient accrochées aux poignées de porte, comme tous les dimanches. (Le numéro 6 a eu celle avec le plus de raisins. Pas un mot !)"],
+    "u": "D. Gagnon",
+    "x": 1,
+    "ja": "Jamais le dimanche ? C’est justement ce jour-là qu’elle accroche ses brioches aux poignées de porte, la vôtre comprise.",
+    "nein": {"0": "Elle passe devant votre porte tous les matins en allant à la fabrique.", "2": "Elle a grandi au Québec. Il en faut plus pour l’impressionner.", "3": "Elle habitait déjà ici quand vous avez emménagé.", "4": "« Bonjour », c’est tout ce que vous entendez d’elle. Le reste, elle le dit avec des raisins."}
+   },
+   {
+    "n": "Tadeusz Wolski",
+    "k": "Wolski",
+    "b": "tréfileur à la retraite",
+    "an": "Au facteur.",
+    "t": ["Depuis ma chute sur la glace, je ne mets plus un pied dehors tant qu’il y a de la neige. Veuillez emporter la lettre pour ma sœur. Les 2 cents du timbre sont avec. Inutile de frapper. Vous dites « bonjour », je dis « bonjour », et c’est bien suffisant."],
+    "u": "T. Wolski",
+    "x": 2,
+    "ja": "Tant qu’il y a de la neige, il ne met pas un pied dehors. Et à lui, elle importe beaucoup.",
+    "nein": {"0": "Il se lève à cinq heures et balaie chaque matin le palier devant votre porte.", "1": "Le dimanche, il ferme sa porte et ne veut voir personne.", "3": "Il habite ici depuis que l’immeuble existe.", "4": "Il l’écrit lui-même : « bonjour », c’est bien suffisant."}
+   },
+   {
+    "n": "Harriet Sprague",
+    "k": "Sprague",
+    "b": "téléphoniste",
+    "an": "Cher facteur,",
+    "t": ["je n’habite ici que depuis le jour de l’An, et je reconnais déjà votre pas dans l’entrée. Hier, je l’ai guetté la moitié de la matinée avant de me rappeler que c’était dimanche. Voilà où j’en suis, et tout cela pour une lettre de Boston. Est-elle là aujourd’hui ?"],
+    "u": "Harriet Sprague",
+    "x": 3,
+    "ja": "Onze ans ? Elle a emménagé au jour de l’An. Cela fait six semaines.",
+    "nein": {"0": "Sa porte est en face de la vôtre, et elle part tôt le matin.", "1": "Hier, elle est restée dans sa chambre à guetter. Elle n’était pas à votre porte.", "2": "Elle va au central téléphonique à pied, même en pleine tempête de neige.", "4": "Pour l’instant, vous vous êtes dit bonjour, et rien de plus."}
+   },
+   {
+    "n": "Dikran Boyajian",
+    "k": "Boyajian",
+    "b": "marchand de tapis",
+    "an": "Mon cher facteur,",
+    "t": ["pardonnez le marc de café dans l’escalier. La soirée s’est encore prolongée : le numéro 6 et moi avons refait le monde jusqu’à deux heures du matin. Et à sept heures, vous voilà dans l’entrée, tous les matins, frais comme un gardon. Comment faites-vous ? Ma porte est ouverte et le café est chaud."],
+    "u": "Dikran Boyajian",
+    "x": 4,
+    "ja": "Rien de plus que « bonjour » ? Cette nuit, vous avez parlé tous les deux jusqu’à deux heures.",
+    "nein": {"0": "Il l’écrit lui-même : à sept heures, il est déjà debout.", "1": "Le dimanche, il va à l’église, puis chez son frère. Vous ne le voyez jamais.", "2": "Il sort par tous les temps, le plus souvent sans chapeau.", "3": "C’est lui qui a monté vos cartons quand vous avez emménagé."}
+   }
+  ],
+  "tipps": [
+   "La carte en dit long : à votre porte le matin, par tous les temps, mais jamais le dimanche. Faut-il forcément habiter l’immeuble pour cela ?",
+   "Regardez encore les cinq mots. Vous les avez lus, mais ils ne sont pas pour vous. À qui sont-ils tous adressés ?",
+   "Sur la carte, ne lisez que la première lettre de chaque ligne, de haut en bas. Et n’oubliez pas les deux lignes sous les fleurs."
+  ],
+  "falsch": {
+   "leer": "Écrivez un nom ou un métier.",
+   "sonst": "Non. Relisez la carte, ou prenez un indice. Ils sont de plus en plus clairs.",
+   "nachbar": "Déjà hors de cause. Qui que ce soit, cette personne n’habite pas l’immeuble.",
+   "milch": "Bien vu. Mais les vaches ne chôment pas le dimanche, et le lait arrive ce jour-là aussi.",
+   "zeitung": "Presque ! Mais ici, le plus gros journal de la semaine paraît le dimanche, et il faut bien que quelqu’un le porte.",
+   "haus": "Une personne qui travaille dans l’immeuble ne mettrait pas de timbre.",
+   "ich": "Jolie idée, et tant mieux pour vous. Mais ce n’est pas votre écriture.",
+   "amor": "Vous chauffez. Regardez ce qu’il porte sur le devant de la carte.",
+   "verehrer": "Exact. Et qui est-ce ?",
+   "eis": "Avec cette neige ? Personne n’a acheté de glace ici depuis novembre.",
+   "nahe": "Vous brûlez. Qui apporte cela chaque matin jusqu’à votre porte ?"
+  },
+  "loes": {
+   "h": "C’était le facteur",
+   "p": "Le numéro 22, pour être précis. Pendant onze ans, il vous a apporté ce que d’autres avaient écrit. Cette fois, les mots étaient de lui.",
+   "h2": "Ce qui a trahi le numéro 22",
+   "briefe_h": "Les cinq mots",
+   "briefe": "Vous avez lu le courrier d’un autre : les cinq mots sont adressés au facteur. Chacun innocente la personne qui l’a écrit, et chacun confirme une autre ligne de la carte.",
+   "paare": [
+    [0, 4, "Et à sept heures, vous voilà dans l’entrée, tous les matins"],
+    [1, 3, "avant de me rappeler que c’était dimanche"],
+    [2, 1, "de la neige jusqu’aux fenêtres, et vous viendrez quand même"],
+    [3, 0, "onze ans, et pas une lettre de ma mère, de Gävle, ne s’est perdue"],
+    [4, 2, "Vous dites « bonjour », je dis « bonjour », et c’est bien suffisant"]
+   ],
+   "marke_h": "Le timbre",
+   "marke": "Il n’est pas oblitéré. L’enveloppe n’est jamais passée par le bureau de poste. Quelqu’un l’a glissée directement dans votre boîte et a payé les 2 cents quand même.",
+   "hand_h": "L’écriture",
+   "hand": "L’avis de colis était sous l’enveloppe depuis le début. C’est la même main.",
+   "boden_h": "Le sol",
+   "boden": "Les traces mouillées vont de la rue aux boîtes aux lettres, puis ressortent. Aucune ne monte l’escalier.",
+   "erste_h": "Les premières lettres",
+   "erste": "Sept lignes, sept lettres, à lire de haut en bas.",
+   "vorn_h": "Le devant de la carte",
+   "vorn": "Cupidon porte une sacoche de facteur à l’épaule et tend une lettre. La réponse était devant vous depuis le début.",
+   "post_h": "Les facteurs américains en 1927",
+   "post": [
+    "Une lettre coûtait 2 cents. Le facteur passait deux fois par jour chez les particuliers, avec jusqu’à 22 kilos sur l’épaule et jusqu’à 35 kilomètres à pied, et le dimanche, en règle générale, il ne passait pas. Depuis 1923, chaque maison devait avoir une fente ou une boîte aux lettres, pour que personne n’ait plus à attendre devant la porte.",
+    "« Ni la neige, ni la pluie, ni la chaleur, ni l’obscurité de la nuit » : beaucoup y voient la devise des facteurs américains. Elle n’a jamais été officielle. Un architecte a fait graver cette phrase, inspirée d’Hérodote, sur la poste de New York en 1914."
+   ],
+   "q": "Sources"
+  },
+  "ende": {
+   "h": "Demain matin à sept heures, vous entendrez la porte d’entrée. Que dites-vous ?",
+   "w": [
+    ["Bonjour.", ["« Bonjour », dites-vous. Le facteur hoche la tête, va vers la porte et se retourne encore une fois. « C’est tout ? »", "« Non, répondez-vous. Mais après onze ans, je ne voulais rien précipiter. »"]],
+    ["Un café ?", ["La sacoche se pose sur le banc, la casquette à côté. Delphine Gagnon entrouvre sa porte et la referme tout doucement.", "Ce mardi-là, le reste de la rue a eu son courrier avec vingt minutes de retard. Personne ne s’est plaint."]],
+    ["Venez dimanche.", ["« Je ne viens pas le dimanche », dit le facteur.", "« Justement », dites-vous."]]
+   ],
+   "noch": "Dire autre chose",
+   "teilen": "Faire passer l’énigme",
+   "text": "Il y a une carte d’amour sans signature dans ma boîte aux lettres, et aucun de mes cinq voisins ne l’a écrite. Vous savez qui c’est ?",
+   "kopiert": "Copié. Il ne reste qu’à le coller dans un message.",
+   "alt": "Banc dans l’entrée avec une sacoche de facteur, une casquette et deux tasses de café fumantes"
+  },
+  "kurz": {
+   "h": "Douze courtes devinettes d’amour avec réponses",
+   "p": "Pour le petit-déjeuner, un pique-nique ou le dos d’une carte. Lisez-en une à voix haute et laissez l’autre chercher.",
+   "antwort": "Réponse",
+   "nimm": "Fermer une lettre avec",
+   "r": [
+    ["brief", "Je voyage la bouche fermée. Il faut m’ouvrir pour que je dise tout haut ce que quelqu’un n’osait pas dire.", "Une lettre d’amour", ["lettre", "lettre d’amour", "billet doux", "carte", "enveloppe", "mot doux", "courrier", "mot d’amour"]],
+    ["kuss", "On peut me voler, mais pas me garder. On peut seulement me rendre.", "Un baiser", ["baiser", "bisou", "bise", "bisous", "baisers", "bécot"]],
+    ["herz", "Je travaille depuis avant votre naissance et je n’ai jamais pris un jour de congé. Beaucoup jurent m’avoir perdu, et pourtant je suis toujours là.", "Le cœur", ["cœur", "mon cœur", "votre cœur", "cœurs"]],
+    ["amor", "Je tire sur les gens. Ceux que je touche me remercient. Seuls se plaignent ceux que je rate.", "Cupidon", ["cupidon", "éros", "amour", "angelot"]],
+    ["rose", "Je rougis tout l’été, et pourtant personne n’a rien dit. Qui m’attrape sans regarder saigne.", "La rose", ["rose", "roses", "rose rouge", "rosier"]],
+    ["ring", "Je n’ai ni début ni fin, et rien au milieu. Et pourtant, on se met à genoux pour moi.", "La bague", ["bague", "anneau", "alliance", "bague de fiançailles"]],
+    ["rot", "J’arrive dès qu’un certain prénom est prononcé. Plus on veut me cacher, mieux on me voit.", "Le rouge aux joues", ["rougeur", "rouge aux joues", "rougir", "rouge", "joues rouges", "rougissement", "rougeurs"]],
+    ["kerze", "Je reste entre vous deux toute la soirée, et plus il est tard, plus je suis petite. Qui me souffle n’a pas encore envie de rentrer.", "La bougie", ["bougie", "chandelle", "bougies", "chandelles"]],
+    ["mond", "Les amoureux jurent par moi. Drôle d’idée : chaque nuit, je change de visage.", "La lune", ["lune", "pleine lune"]],
+    ["pralinen", "J’arrive dans une boîte avec un plan. À la fin de la soirée, il ne reste que le plan.", "Les chocolats", ["chocolats", "chocolat", "boîte de chocolats", "pralines", "ballotin"]],
+    ["wort1", "Je suis un verbe qui se conjugue à deux. Ôtez-moi les deux premières lettres, et vous avez les pieds dans l’eau.", "Aimer : sans « ai », il reste la mer", ["aimer", "mer", "aimer mer"]],
+    ["wort2", "Je suis un amoureux. Glissez un i dans mon nom, et j’attire le fer.", "Amant, qui devient aimant", ["amant", "aimant", "amant aimant"]]
+   ]
+  },
+  "denk": {
+   "h": "Six énigmes d’amour qui demandent un peu plus de temps",
+   "p": "Rien à deviner au hasard : il suffit d’avoir la tête claire, et peut-être un crayon. Lisez l’indice avant d’ouvrir la réponse.",
+   "tipp": "Indice",
+   "loesung": "Réponse",
+   "marg": {
+    "h": "Un peu, beaucoup, pas du tout",
+    "t": "Une marguerite à treize pétales, pour deux. Retirez tour à tour un pétale, ou deux qui se touchent. Qui retire le dernier pétale reçoit le baiser.",
+    "ich": "Je commence",
+    "du": "À vous de commencer",
+    "dran": "À vous. Touchez un pétale, ou deux côte à côte.",
+    "eins": "Touchez aussi le pétale voisin, ou retirez seulement celui-ci.",
+    "zieh": "Retirer",
+    "nach": "Ces deux pétales ne sont pas côte à côte.",
+    "sieg": "Dernier pétale. Le baiser est pour vous.",
+    "pech": "La marguerite a eu le dernier pétale. Pas de baiser cette fois.",
+    "nochmal": "Nouvelle marguerite",
+    "tipp": "Qui réfléchit à l’avance gagne à chaque fois. Tout dépend de qui commence.",
+    "a": "Laissez l’autre commencer. Après son premier coup, retirez juste en face du vide, pour qu’il reste deux rangées égales. Ensuite, tout ce qui se passe dans une rangée, refaites-le dans l’autre. Le dernier pétale est toujours pour vous."
+   },
+   "r": [
+    ["meer", "Des lettres en mer", ["Elle vit à New York, lui au Havre. Chaque jour à midi, un bateau quitte New York avec une lettre d’elle, et au même instant un bateau quitte Le Havre avec une lettre de lui. La traversée dure exactement sept jours.", "Combien de ses bateaux à lui un bateau à elle rencontre-t-il ? Comptez aussi celui qui arrive au moment du départ et celui qui part au moment de l’arrivée."], "Quand son bateau part, les lettres qu’il a écrites la semaine passée sont déjà en route.", ["Quinze. Quand le bateau d’elle part, un des siens arrive, six sont en mer et le suivant lève l’ancre. Pendant ses sept jours, il en part encore sept : 1 + 6 + 1 + 7.", "La plupart des gens répondent sept. Ils oublient les lettres écrites avant. L’énigme viendrait du mathématicien français Édouard Lucas, au XIXe siècle."]],
+    ["umschlaege", "Trois enveloppes", ["Sur la table, il y a trois enveloppes : une rouge, une blanche et une bleue. La lettre d’amour est dans l’une d’elles. Chaque enveloppe porte deux phrases, et sur chacune, l’une est vraie et l’autre fausse. Où est la lettre ?"], "Supposez qu’elle soit dans la bleue. Que devient alors l’enveloppe rouge ?", ["Dans la rouge. Si elle était dans la bleue, les deux phrases de la rouge seraient vraies. Si elle était dans la blanche, les deux phrases de la bleue seraient fausses. Avec la rouge, il y en a exactement une de vraie sur chaque enveloppe."]],
+    ["fuenf", "Cinq lettres et pas un seul couple", ["À la Saint-Valentin, Ada, Bruno, Cléo, David et Elsa écrivent chacun une lettre d’amour, et chacun en reçoit une. Pourtant, il n’y a pas deux personnes qui se soient écrit l’une à l’autre.", "Ada n’écrit pas à Bruno. Qui reçoit la lettre d’Ada écrit à David. Elsa n’écrit ni à Ada ni à David. Qui a écrit à qui ?"], "Si personne ne s’écrit l’un à l’autre, les cinq lettres forment un grand cercle. Commencez par Ada.", ["Ada écrit à Cléo, Cléo à David, David à Elsa, Elsa à Bruno et Bruno à Ada.", "La lettre d’Ada ne va pas à Bruno. Ni à David, car il devrait alors s’écrire à lui-même, ni à Elsa, puisqu’elle n’écrit pas à David. Reste Cléo. Ensuite, David ne peut pas écrire à Bruno, sinon Elsa devrait écrire à Ada."]],
+    ["schloss", "Une bague par la poste", ["Il veut lui envoyer une bague. Mais tout ce qui voyage sans cadenas est volé, et les clés aussi. Il a un coffret solide qui accepte plusieurs cadenas. Chacun des deux possède un cadenas et la seule clé qui l’ouvre.", "Le coffret peut faire autant d’allers-retours qu’ils le veulent. Comment la bague arrive-t-elle à bon port ?"], "Le coffret peut porter deux cadenas en même temps.", ["Il met son cadenas et envoie le coffret. Elle ajoute le sien et le renvoie. Il retire le sien et l’envoie de nouveau : il ne reste plus que son cadenas à elle. Trois voyages, et la bague n’a jamais été sans cadenas.", "La cryptographie connaît la même astuce : elle permet à deux personnes d’échanger un message secret sans jamais partager de clé."]],
+    ["kuesse", "Six couples à la fête", ["Six couples viennent à une fête de Saint-Valentin. Pour se saluer, chacun fait une bise à tous les autres, sauf à la personne avec qui il est venu. Entre deux personnes, il n’y a qu’une seule bise. Combien y en a-t-il en tout ?"], "À combien de personnes chaque invité fait-il la bise ?", ["Soixante. Douze invités font la bise à dix autres, ce qui donne 120. Mais il faut être deux pour une bise, et chacune a donc été comptée deux fois."]]
+   ],
+   "farben": [
+    ["Rouge", ["Elle n’est pas ici.", "Elle n’est pas dans la blanche."]],
+    ["Blanche", ["Elle est dans la rouge.", "Elle est ici."]],
+    ["Bleue", ["Elle est dans la rouge.", "Elle est ici."]]
+   ]
+  },
+  "stadt": {
+   "h": "Pourquoi Worcester ?",
+   "t": [
+    "On a surnommé Worcester (prononcez « Wousteur ») la capitale américaine des cartes de Saint-Valentin. En 1847, Esther Howland, fille d’un papetier, reçoit une carte anglaise et décide de faire mieux. Son frère emporte une douzaine de modèles en tournée. Elle espérait 200 dollars de commandes, il en rapporte 5 000. Alors elle met ses amies au travail au troisième étage de la maison familiale. L’une découpe les images, l’autre prépare les fonds, une troisième pose les ornements.",
+    "Plus tard, l’affaire aurait rapporté 100 000 dollars par an. L’une de ses spécialités était le petit rabat en dentelle de papier que l’on soulève. On a fabriqué des cartes de Saint-Valentin à Worcester jusqu’en 1942."
+   ],
+   "bild": "La carte de cette histoire existe vraiment. Elle a été faite aux États-Unis vers 1850 et se trouve aujourd’hui au musée Cooper Hewitt de New York. Le poème et le rabat du bas sont de nous.",
+   "alt": "La carte bordée de dentelle de papier, vers 1850, à côté de son enveloppe",
+   "q": "Sources"
+  },
+  "selbst": {
+   "h": "Et maintenant, écrivez la vôtre",
+   "p": "Votre propre lettre d’amour, pliée comme une lettre-énigme de 1800. Elle ne s’ouvre que si l’on résout votre énigme. Vous choisissez l’énigme, l’écriture, et si vous signez ou non.",
+   "btn": "Écrire une lettre scellée",
+   "alt": "Lettre carrée des environs de 1800, repliée sur elle-même, avec une bordure en zigzag à l’encre brune"
+  },
+  "druck": {
+   "h": "Pour une fête ou pour la classe",
+   "p": "Toute l’énigme en PDF : la carte, les cinq mots à découper, les dix-huit devinettes et les réponses sur la dernière page. Pour une fête, donnez un mot à chaque invité. Ensemble, trouvez qui a écrit la carte.",
+   "btn": "Télécharger le PDF",
+   "gr": "{n} pages, {m} Mo",
+   "alt": "Page du PDF avec les mots des cinq voisins à découper",
+   "datei": "devinettes-saint-valentin-avec-reponses.pdf"
+  },
+  "mehr": {
+   "h": "Encore des énigmes",
+   "l": [
+    ["einstein", "L’énigme d’Einstein", "Cinq maisons, quinze indices et un tableau volé"],
+    ["schwer", "Énigmes difficiles avec réponses", "Douze casse-tête, chacun avec trois indices"],
+    ["flucht", "La sonnette de nuit", "Un escape game dans une pharmacie fermée à clé"]
+   ]
+  },
+  "fakten_h": "En bref",
+  "fakten": [
+   ["L’enquête", "une carte, cinq voisins, environ 15 minutes"],
+   ["Devinettes", "douze courtes et six plus longues"],
+   ["Joueurs", "seul, à deux ou en groupe"],
+   ["Réponses", "sous chaque devinette, avec des indices"],
+   ["À imprimer", "en PDF"],
+   ["Prix", "gratuit, sans inscription"]
+  ],
+  "faq_h": "Questions sur les devinettes de Saint-Valentin",
+  "faq": [
+   {
+    "q": "Quelle est une bonne devinette pour la Saint-Valentin ?",
+    "a": "Une devinette courte, que l’autre peut trouver en une minute. Par exemple : on peut me voler, mais pas me garder. On peut seulement me rendre. Qui suis-je ? Un baiser."
+   },
+   {
+    "q": "Quelles devinettes choisir pour un couple ?",
+    "a": "Les douze courtes de cette page vont très bien avec un dîner. Lisez chacun à votre tour. Qui se trompe fait la vaisselle."
+   },
+   {
+    "q": "Comment jouer l’énigme à une fête ?",
+    "a": "Imprimez le PDF et distribuez les cinq mots. Chacun lit seulement le sien à voix haute et dit quelle ligne de la carte ne peut pas être de cette personne. Ensuite, le groupe cherche la réponse. Comptez environ 20 minutes."
+   },
+   {
+    "q": "Les devinettes conviennent-elles aux enfants ?",
+    "a": "Cette page, oui. L’énigme de la lettre et la plupart des devinettes conviennent à partir de dix ans environ. Nos enquêtes criminelles sont réservées aux plus de 16 ans."
+   },
+   {
+    "q": "Comment écrire en admirateur secret ou en admiratrice secrète ?",
+    "a": "Avec la lettre scellée : écrivez quelques lignes, choisissez une énigme et laissez votre nom de côté. L’autre reçoit un lien et ouvre la lettre avec la réponse. Restez bienveillant, et n’attendez pas onze ans pour signer."
+   },
+   {
+    "q": "L’histoire est-elle vraie ?",
+    "a": "Non. L’immeuble et ses habitants sont inventés. La carte, l’enveloppe et le timbre sont de vraies pièces des collections de la Smithsonian Institution, et ce que dit cette page sur Worcester et le courrier en 1927 est documenté."
+   }
+  ],
+  "schluss_h": "Toutes les lettres sans signature ne sont pas aussi gentilles",
+  "verweis": {
+   "valentin": {
+    "h": "Deux lettres pour le 14 février",
+    "l": [["brief", "Qui a écrit la lettre d’amour ?", "Une carte sans signature, cinq voisins et beaucoup de neige. Avec dix-huit devinettes d’amour et leurs réponses, à imprimer aussi."], ["siegel", "Votre lettre, votre énigme", "Vous l’écrivez, la pliez et la scellez. Elle ne s’ouvre qu’une fois l’énigme résolue."]]
+   },
+   "fern": {
+    "h": "Une lettre entre deux appels",
+    "p": "Écrivez quelques lignes et scellez-les avec une énigme. À l’autre bout, la lettre ne s’ouvre qu’avec la bonne réponse.",
+    "btn": "Écrire une lettre"
+   }
+  }
+ },
+ "it": {
+  "slug": "indovinelli-d-amore",
+  "fuss": "Indovinelli d’amore",
+  "auf_tag": "O scopri chi ti ha scritto una lettera d’amore:",
+  "title": "Indovinelli d’amore con soluzione: chi ha scritto la lettera?",
+  "description": "Un biglietto senza firma, cinque vicini, un ammiratore segreto. Un enigma di San Valentino e diciotto indovinelli d’amore, gratis e con soluzione.",
+  "h1": "Chi ha scritto la lettera d’amore? Indovinelli per San Valentino",
+  "lead": "Nella tua cassetta della posta c’è un biglietto bordato di pizzo di carta, senza firma. Nella casa abitano altre cinque persone. Scopri chi ti ama in segreto.",
+  "gleich": "Vai subito ai 18 indovinelli con soluzione",
+  "btn": "Prova un caso intero, atto I gratis",
+  "ui": {
+   "ort": "Worcester, Massachusetts. Lunedì 14 febbraio 1927.",
+   "p": [
+    "Nevica da ieri. Nell’ingresso ci sono sei cassette della posta in ottone, e la tua è la numero 6. Stamattina dentro c’è una busta, appoggiata su un avviso di giacenza per un pacco.",
+    "Gli sportellini non si chiudono bene da anni, e tutti nella casa ci infilano foglietti. Oggi ce n’è uno in ogni cassetta."
+   ],
+   "start": "Prendi la busta",
+   "weiter": "Riprendi da dove eri",
+   "schlitz": "Fai scorrere il tagliacarte lungo il bordo superiore.",
+   "schlitz_b": "Apri tu per me",
+   "aufklappen": "Apri il biglietto",
+   "zuklappen": "Guarda il davanti",
+   "klappe": "I fiori sono incollati. La colla tiene ancora.",
+   "karte": "Il biglietto",
+   "kaesten": "Le cassette della posta",
+   "aufgabe": "Apri una cassetta e leggi il foglietto. Ogni foglietto rende impossibile un verso del biglietto, e così esclude la persona che l’ha scritto.",
+   "kasten": "Cassetta {n}, {name}",
+   "deiner": "Tu",
+   "auf": "Apri",
+   "erledigt": "innocente",
+   "druck": "In stampatello",
+   "frage": "Quale verso del biglietto non può essere di {name}?",
+   "passt": "Questo verso potrebbe essere di {name}.",
+   "richtig": "Non è stata la mano di {name}.",
+   "zeig": "Mostrami il verso",
+   "zu": "Chiudi la cassetta",
+   "schliessen": "Chiudi",
+   "stand": "{n} innocenti su 5",
+   "alle": "Cinque foglietti, cinque nomi cancellati. In questa casa nessuno ha scritto il biglietto.",
+   "leim": "L’hai aperto e chiuso così tante volte che la colla cede. I fiori si sollevano, e sotto c’è scritto ancora qualcosa.",
+   "heben": "Solleva i fiori",
+   "wer": "E allora chi è stato?",
+   "feld": "Nome o mestiere",
+   "pruefen": "Controlla",
+   "weiss": "So già chi è stato",
+   "tipp": "Indizio {n} di 3",
+   "aufloesen": "Mostra la soluzione",
+   "neu": "Ricomincia",
+   "spuren": "C’è altro nell’ingresso",
+   "zettel": "L’avviso per il pacco",
+   "boden": "Il pavimento vicino alla porta",
+   "umschlag": "La busta",
+   "alt_flur": "Ingresso di una casa nel 1927 con carta da parati verde a righe: il portone con la luce della neve, sei cassette della posta in ottone e una busta con motivo di pizzo in quella aperta",
+   "alt_umschlag": "Busta color crema con motivo di pizzo dorato, francobollo da 2 centesimi incollato storto e la scritta No. 6",
+   "alt_vorn": "Vecchio biglietto di San Valentino con bordo di pizzo di carta e un Cupido in un anello dorato",
+   "alt_boden": "Pavimento a scacchi vicino al portone con impronte bagnate",
+   "alt_kaesten": "Sei cassette della posta in ottone con le targhette dei nomi"
+  },
+  "z": [
+   "Passo alla porta tua sul far del giorno.",
+   "O neve o gelo, io sono sulla via.",
+   "Soltanto la domenica non torno.",
+   "Tanto dura: undici anni, vita mia.",
+   "Io ti dico «Buongiorno» e vado via."
+  ],
+  "v": ["Non ti ho portato mai parole mie.", "Ora sì: queste, e non sono bugie."],
+  "ab": {
+   "kopf": "Ufficio postale di Worcester, Mass.",
+   "titel": "Avviso di giacenza",
+   "z": [["Pacco per", "No. 6"], ["Motivo", "non entra nella cassetta"], ["Ritiro", "posta centrale, fino alle 18"], ["Recapito", "22"]]
+  },
+  "leute": [
+   {
+    "n": "Arne Lindquist",
+    "k": "Lindquist",
+    "b": "fornaio di notte",
+    "an": "Caro postino,",
+    "t": ["sei notti a settimana sto al forno fino a mezzogiorno. Poi dico buongiorno a tutti quelli che incontro per le scale e crollo a letto, e il settimo giorno lo dormo tutto. Così non ci vediamo mai. Perciò lo metto per iscritto: undici anni, e non una sola lettera di mia madre, da Gävle, è andata persa. Sulla panca c’è un pane di segale. È per te."],
+    "u": "A. Lindquist",
+    "x": 0,
+    "ja": "Di mattina sta al forno, sei giorni su sette, e il settimo dorme. A quell’ora non è mai passato alla tua porta.",
+    "nein": {"1": "Torna a casa a piedi dal forno con qualsiasi tempo.", "2": "La domenica dorme tutto il giorno.", "3": "La sua posta arriva qui da undici anni.", "4": "Lo dice a mezzogiorno, quando rientra e va a dormire. Da lui non hai mai sentito altro."}
+   },
+   {
+    "n": "Delphine Gagnon",
+    "k": "Gagnon",
+    "b": "cucitrice in una fabbrica di busti",
+    "an": "Caro postino,",
+    "t": ["neve fino ai davanzali, e tu arriverai lo stesso, come sempre. Perciò ti ho messo da parte una brioche di ieri. Le altre erano appese alle maniglie delle porte, come ogni domenica. (Al numero 6 è toccata quella con più uvetta. Acqua in bocca!)"],
+    "u": "D. Gagnon",
+    "x": 2,
+    "ja": "La domenica non torna? È proprio il giorno in cui appende le sue brioche alle maniglie, anche alla tua.",
+    "nein": {"0": "Passa davanti alla tua porta ogni mattina, quando va in fabbrica.", "1": "È cresciuta in Québec. Ci vuole ben altro per impressionarla.", "3": "Quando hai preso casa qui, lei c’era già.", "4": "Da lei senti solo «Buongiorno». Il resto lo dice con l’uvetta."}
+   },
+   {
+    "n": "Tadeusz Wolski",
+    "k": "Wolski",
+    "b": "trafilatore in pensione",
+    "an": "Al postino.",
+    "t": ["Dopo la caduta sul ghiaccio non metto più piede fuori finché c’è neve. Prenda per favore la lettera per mia sorella. I 2 centesimi per il francobollo sono lì accanto. Non serve bussare. Lei dice «buongiorno», io dico «buongiorno», e basta e avanza."],
+    "u": "T. Wolski",
+    "x": 1,
+    "ja": "Finché c’è neve non mette piede fuori. Lui sulla via non c’è proprio.",
+    "nein": {"0": "Si alza alle cinque e ogni mattina spazza il pianerottolo davanti alla tua porta.", "2": "La domenica chiude la porta e non vuole vedere nessuno.", "3": "Abita qui da quando esiste la casa.", "4": "Lo scrive lui stesso: «buongiorno» basta e avanza."}
+   },
+   {
+    "n": "Harriet Sprague",
+    "k": "Sprague",
+    "b": "centralinista",
+    "an": "Caro postino,",
+    "t": ["abito qui solo da Capodanno e riconosco già il Suo passo nell’ingresso. Ieri l’ho aspettato per mezza mattina, finché non mi è venuto in mente che era domenica. Ecco come sono ridotta, e tutto per una lettera da Boston. Oggi c’è?"],
+    "u": "Harriet Sprague",
+    "x": 3,
+    "ja": "Undici anni? È arrivata a Capodanno. Fanno sei settimane.",
+    "nein": {"0": "La sua porta è di fronte alla tua, e lei esce presto.", "1": "Va a piedi al centralino perfino con la bufera.", "2": "Ieri è rimasta in camera ad ascoltare. Alla tua porta non c’era.", "4": "Finora vi siete detti buongiorno e nient’altro."}
+   },
+   {
+    "n": "Dikran Boyajian",
+    "k": "Boyajian",
+    "b": "commerciante di tappeti",
+    "an": "Mio caro postino,",
+    "t": ["perdona i fondi di caffè sulle scale. Si è fatto tardi un’altra volta: il numero 6 e io abbiamo salvato il mondo fino alle due di notte. E alle sette eccoti nell’ingresso, ogni mattina, fresco come una rosa. Ma come fai? La mia porta è aperta e il caffè è caldo."],
+    "u": "Dikran Boyajian",
+    "x": 4,
+    "ja": "Dice «Buongiorno» e va via? Stanotte avete parlato fino alle due.",
+    "nein": {"0": "Lo scrive lui stesso: alle sette è già in piedi.", "1": "Esce con qualsiasi tempo, quasi sempre senza cappello.", "2": "La domenica va in chiesa e poi da suo fratello. Non lo vedi mai.", "3": "È stato lui a portarti su le casse il giorno del trasloco."}
+   }
+  ],
+  "tipps": [
+   "Il biglietto racconta parecchio: alla tua porta di mattina, con qualsiasi tempo, ma mai di domenica. Chi fa così deve per forza abitare nella casa?",
+   "Riguarda i cinque foglietti. Li hai letti, ma non erano per te. A chi sono indirizzati tutti quanti?",
+   "Sul biglietto leggi solo la prima lettera di ogni verso, dall’alto in basso. E non dimenticare i due versi sotto i fiori."
+  ],
+  "falsch": {
+   "leer": "Scrivi un nome o un mestiere.",
+   "sonst": "No. Rileggi il biglietto o prendi un indizio. Sono sempre più chiari.",
+   "nachbar": "Già fuori dal gioco. Chiunque sia stato, in questa casa non abita.",
+   "milch": "Buona idea. Ma le mucche non riposano la domenica, e il latte arriva anche quel giorno.",
+   "zeitung": "Quasi! Ma qui il giornale più grosso della settimana esce la domenica, e qualcuno deve pur portarlo.",
+   "haus": "Chi lavora nella casa non metterebbe un francobollo.",
+   "ich": "Bella idea, e buon per te. Ma la calligrafia non è la tua.",
+   "amor": "Fuochino. Guarda che cosa porta con sé sul davanti del biglietto.",
+   "verehrer": "Giustissimo. E chi sarebbe?",
+   "eis": "Con questa neve? Qui nessuno compra ghiaccio da novembre.",
+   "nahe": "Fuoco! Chi porta queste cose ogni mattina fino alla tua porta?"
+  },
+  "loes": {
+   "h": "È stato il postino",
+   "p": "Il numero 22, per la precisione. Per undici anni ti ha portato quello che avevano scritto gli altri. Questa volta le parole erano sue.",
+   "h2": "Che cosa ha tradito il numero 22",
+   "briefe_h": "I cinque foglietti",
+   "briefe": "Hai letto posta non tua: tutti e cinque i foglietti sono indirizzati al postino. Ognuno scagiona chi l’ha scritto, e ognuno conferma un altro verso del biglietto.",
+   "paare": [
+    [0, 4, "E alle sette eccoti nell’ingresso, ogni mattina"],
+    [1, 1, "neve fino ai davanzali, e tu arriverai lo stesso"],
+    [2, 3, "finché non mi è venuto in mente che era domenica"],
+    [3, 0, "undici anni, e non una sola lettera di mia madre, da Gävle, è andata persa"],
+    [4, 2, "Lei dice «buongiorno», io dico «buongiorno», e basta e avanza"]
+   ],
+   "marke_h": "Il francobollo",
+   "marke": "Non è timbrato. La busta non è mai passata dall’ufficio postale. Qualcuno l’ha messa direttamente nella tua cassetta e i 2 centesimi li ha pagati lo stesso.",
+   "hand_h": "La calligrafia",
+   "hand": "L’avviso per il pacco era sotto la busta fin dall’inizio. È la stessa mano.",
+   "boden_h": "Il pavimento",
+   "boden": "Le impronte bagnate vanno dalla strada alle cassette e poi di nuovo fuori. Nessuna sale le scale.",
+   "erste_h": "Le prime lettere",
+   "erste": "Sette versi, sette lettere, da leggere dall’alto in basso.",
+   "vorn_h": "Il davanti del biglietto",
+   "vorn": "Cupido ha una borsa da postino a tracolla e porge una lettera. La risposta era lì davanti fin dall’inizio.",
+   "post_h": "I postini americani nel 1927",
+   "post": [
+    "Una lettera costava 2 centesimi. Il postino passava nelle case due volte al giorno, con fino a 22 chili in spalla e fino a 35 chilometri a piedi, e la domenica di regola non passava. Dal 1923 ogni casa doveva avere una fessura o una cassetta per la posta, così nessuno doveva più aspettare davanti alla porta.",
+    "«Né neve, né pioggia, né calura, né buio della notte»: per molti è il motto dei postini americani. Ufficiale non lo è mai stato. Un architetto fece incidere la frase, presa da Erodoto, sul palazzo delle poste di New York nel 1914."
+   ],
+   "q": "Fonti"
+  },
+  "ende": {
+   "h": "Domani alle sette sentirai il portone. Che cosa dici?",
+   "w": [
+    ["Buongiorno.", ["«Buongiorno», dici. Il postino fa un cenno, va verso la porta e si volta ancora una volta. «Tutto qui?»", "«No», rispondi. «Ma dopo undici anni non volevo precipitare le cose.»"]],
+    ["Un caffè?", ["La borsa finisce sulla panca, il berretto accanto. Delphine Gagnon apre appena la porta e la richiude pianissimo.", "Quel martedì il resto della strada ebbe la posta con venti minuti di ritardo. Non si lamentò nessuno."]],
+    ["Vieni domenica.", ["«La domenica non vengo», dice il postino.", "«Appunto», dici tu."]]
+   ],
+   "noch": "Dì qualcos’altro",
+   "teilen": "Passa l’enigma a qualcuno",
+   "text": "Nella mia cassetta c’è un biglietto d’amore senza firma, e nessuno dei miei cinque vicini l’ha scritto. Tu sai chi è stato?",
+   "kopiert": "Copiato. Ora incollalo in un messaggio.",
+   "alt": "Panca nell’ingresso con una borsa da postino, un berretto e due tazze di caffè fumanti"
+  },
+  "kurz": {
+   "h": "Dodici brevi indovinelli d’amore con soluzione",
+   "p": "Per la colazione, un pranzo al sacco o il retro di un biglietto. Leggine uno ad alta voce e lascia indovinare chi hai accanto.",
+   "antwort": "Soluzione",
+   "nimm": "Chiudici una lettera",
+   "r": [
+    ["brief", "Viaggio a bocca chiusa. Solo se mi apri dico ad alta voce quello che qualcuno non osava dire.", "Una lettera d’amore", ["lettera", "lettera d’amore", "letterina", "biglietto", "busta", "cartolina", "posta"]],
+    ["kuss", "Mi si può rubare, ma non tenere. Mi si può solo restituire.", "Un bacio", ["bacio", "baci", "bacetto", "bacino"]],
+    ["herz", "Lavoro da prima che tu nascessi e non ho mai avuto un giorno di ferie. Molti giurano di avermi perso, eppure sono sempre qui.", "Il cuore", ["cuore", "cuori", "cuoricino", "il mio cuore", "il tuo cuore"]],
+    ["amor", "Tiro alla gente. Chi colpisco mi ringrazia. Si lamenta solo chi ho mancato.", "Cupido", ["cupido", "eros", "amore", "amorino"]],
+    ["rose", "Arrossisco per tutta l’estate, anche se nessuno ha detto niente. Chi mi afferra senza guardare sanguina.", "La rosa", ["rosa", "rose", "rosa rossa", "rose rosse", "roseto"]],
+    ["ring", "Non ho né inizio né fine, e in mezzo non ho niente. Eppure per me la gente si mette in ginocchio.", "L’anello", ["anello", "anelli", "fede", "fedina", "anello di fidanzamento"]],
+    ["rot", "Arrivo appena si fa un certo nome. Più cerchi di nascondermi, meglio mi si vede.", "Il rossore", ["rossore", "arrossire", "rosso", "guance rosse", "faccia rossa", "viso rosso"]],
+    ["kerze", "Sto in mezzo a voi due tutta la sera, e più si fa tardi, più divento corta. Chi mi spegne con un soffio non ha ancora voglia di andare a casa.", "La candela", ["candela", "candele", "lume di candela"]],
+    ["mond", "Gli innamorati giurano proprio su di me, eppure ogni notte ho una faccia diversa.", "La luna", ["luna", "luna piena"]],
+    ["pralinen", "Arrivo in una scatola con la mappa. A fine serata resta solo la mappa.", "I cioccolatini", ["cioccolatini", "cioccolatino", "cioccolato", "cioccolata", "praline", "scatola di cioccolatini"]],
+    ["wort1", "Sono un verbo che si coniuga in due. Toglimi la prima lettera e ti ritrovi in spiaggia.", "Amare: senza la prima A resta il mare", ["amare", "mare", "amare mare"]],
+    ["wort2", "Sono una città che chiamano eterna. Leggimi al contrario e trovi chi vorrebbe esserlo.", "Roma, che al contrario è amor", ["roma", "amor", "roma amor"]]
+   ]
+  },
+  "denk": {
+   "h": "Sei enigmi d’amore un po’ più lunghi",
+   "p": "Non serve tirare a indovinare: basta la testa lucida, e magari una matita. Leggi l’indizio prima di aprire la soluzione.",
+   "tipp": "Indizio",
+   "loesung": "Soluzione",
+   "marg": {
+    "h": "M’ama, non m’ama",
+    "t": "Una margherita con tredici petali, per due. A turno si stacca un petalo, oppure due vicini. Chi stacca l’ultimo riceve il bacio.",
+    "ich": "Comincio io",
+    "du": "Comincia tu",
+    "dran": "Tocca a te. Scegli un petalo, o due vicini.",
+    "eins": "Tocca anche il petalo accanto, o stacca solo questo.",
+    "zieh": "Stacca",
+    "nach": "Questi due non sono vicini.",
+    "sieg": "Ultimo petalo. Il bacio è tuo.",
+    "pech": "L’ultimo petalo è della margherita. Stavolta niente bacio.",
+    "nochmal": "Nuova margherita",
+    "tipp": "Chi pensa in anticipo vince ogni volta. Dipende da chi comincia.",
+    "a": "Lascia cominciare l’altra persona. Dopo la sua prima mossa stacca proprio di fronte al vuoto, in modo che restino due file uguali. Da lì in poi, quello che succede in una fila lo ripeti nell’altra. L’ultimo petalo è sempre tuo."
+   },
+   "r": [
+    ["meer", "Lettere in mare", ["Lei vive a New York, lui a Le Havre. Ogni giorno a mezzogiorno parte da New York una nave con una lettera di lei, e nello stesso istante parte da Le Havre una nave con una lettera di lui. La traversata dura esattamente sette giorni.", "Quante navi di lui incontra una nave di lei? Conta anche quella che arriva proprio alla partenza e quella che parte proprio all’arrivo."], "Quando la nave di lei parte, le lettere che lui ha scritto l’ultima settimana sono già in viaggio.", ["Quindici. Quando la nave di lei parte, una di lui sta attraccando, sei sono in mare e la prossima sta salpando. Nei suoi sette giorni ne partono altre sette: 1 + 6 + 1 + 7.", "Quasi tutti rispondono sette. Dimenticano le lettere scritte prima. L’enigma sarebbe del matematico francese Édouard Lucas, nell’Ottocento."]],
+    ["umschlaege", "Tre buste", ["Sul tavolo ci sono tre buste, una rossa, una bianca e una blu. In una c’è la lettera d’amore. Su ogni busta ci sono due frasi, e su ciascuna una è vera e l’altra è falsa. Dov’è la lettera?"], "Supponi che sia in quella blu. Che cosa succede allora alla busta rossa?", ["In quella rossa. Se fosse in quella blu, sulla busta rossa sarebbero vere tutte e due le frasi. Se fosse in quella bianca, sulla blu sarebbero tutte e due false. Con la rossa, su ogni busta ce n’è esattamente una vera."]],
+    ["fuenf", "Cinque lettere e nemmeno una coppia", ["A San Valentino Ada, Bruno, Cleo, David ed Elsa scrivono una lettera d’amore ciascuno, e ognuno ne riceve una. Eppure non ci sono due persone che si siano scritte a vicenda.", "Ada non scrive a Bruno. Chi riceve la lettera di Ada scrive a David. Elsa non scrive né ad Ada né a David. Chi ha scritto a chi?"], "Se nessuno si scrive a vicenda, le cinque lettere formano un unico grande cerchio. Parti da Ada.", ["Ada scrive a Cleo, Cleo a David, David a Elsa, Elsa a Bruno e Bruno ad Ada.", "La lettera di Ada non va a Bruno. Nemmeno a David, che altrimenti dovrebbe scrivere a sé stesso, e nemmeno a Elsa, che non scrive a David. Resta Cleo. Poi David non può scrivere a Bruno, altrimenti Elsa dovrebbe scrivere ad Ada."]],
+    ["schloss", "Un anello per posta", ["Lui vuole mandarle un anello. Ma tutto quello che viaggia senza lucchetto viene rubato, e le chiavi pure. Ha una cassetta robusta che accetta più di un lucchetto. Ognuno dei due ha un lucchetto e l’unica chiave che lo apre.", "La cassetta può andare avanti e indietro quante volte vogliono. Come arriva sano e salvo l’anello?"], "Alla cassetta si possono appendere due lucchetti insieme.", ["Lui mette il suo lucchetto e spedisce la cassetta. Lei aggiunge il proprio e la rimanda. Lui toglie il suo e la spedisce di nuovo, e adesso c’è solo quello di lei. Tre viaggi, e l’anello non è mai rimasto senza lucchetto.", "Anche la crittografia conosce questo trucco: permette a due persone di scambiarsi un messaggio segreto senza mai condividere una chiave."]],
+    ["kuesse", "Sei coppie alla festa", ["A una festa di San Valentino arrivano sei coppie. Per salutarsi, ognuno dà un bacio sulla guancia a tutti gli altri, tranne alla persona con cui è venuto. Tra due persone c’è un solo bacio. Quanti sono in tutto?"], "Quante persone bacia ogni invitato?", ["Sessanta. Dodici invitati ne baciano dieci ciascuno, e fa 120. Ma per ogni bacio ci vogliono due persone, quindi ciascuno è stato contato due volte."]]
+   ],
+   "farben": [["Rossa", ["Qui non c’è.", "In quella bianca non c’è."]], ["Bianca", ["È in quella rossa.", "È qui."]], ["Blu", ["È in quella rossa.", "È qui."]]]
+  },
+  "stadt": {
+   "h": "Perché proprio Worcester?",
+   "t": [
+    "Worcester (si pronuncia «Uùster») era chiamata la capitale americana dei biglietti di San Valentino. Nel 1847 Esther Howland, figlia di un cartolaio, ricevette un biglietto inglese e decise di farne di più belli. Suo fratello portò una dozzina di campioni in un viaggio di vendita. Lei sperava in ordini per 200 dollari, lui tornò con 5.000. Allora mise al lavoro le amiche al terzo piano della casa di famiglia. Una ritagliava le figure, una preparava gli sfondi, una applicava le decorazioni.",
+    "Più tardi l’attività avrebbe fruttato 100.000 dollari l’anno. Una delle sue specialità era la piccola linguetta di pizzo di carta da sollevare. A Worcester si fecero biglietti di San Valentino fino al 1942."
+   ],
+   "bild": "Il biglietto di questa storia esiste davvero. Fu fatto negli Stati Uniti intorno al 1850 e oggi è al museo Cooper Hewitt di New York. I versi e la linguetta in basso sono nostri.",
+   "alt": "Il biglietto bordato di pizzo di carta, del 1850 circa, accanto alla sua busta",
+   "q": "Fonti"
+  },
+  "selbst": {
+   "h": "E adesso scrivine una tu",
+   "p": "La tua lettera d’amore, piegata come le lettere-enigma del 1800. Si apre solo se qualcuno risolve il tuo indovinello. Scegli tu l’indovinello, la calligrafia e se firmarla.",
+   "btn": "Scrivi una lettera sigillata",
+   "alt": "Lettera quadrata del 1800 circa, ripiegata su sé stessa, con un bordo a zigzag in inchiostro bruno"
+  },
+  "druck": {
+   "h": "Per una festa o per la classe",
+   "p": "Tutto l’enigma in PDF: il biglietto, i cinque foglietti da ritagliare, i diciotto indovinelli e le soluzioni nell’ultima pagina. A una festa dai un foglietto a ogni ospite. Insieme scoprite chi ha scritto il biglietto.",
+   "btn": "Scarica il PDF",
+   "gr": "{n} pagine, {m} MB",
+   "alt": "Pagina del PDF con i foglietti dei cinque vicini da ritagliare",
+   "datei": "indovinelli-d-amore-con-soluzione.pdf"
+  },
+  "mehr": {
+   "h": "Altro da risolvere",
+   "l": [
+    ["einstein", "L’indovinello di Einstein", "Cinque case, quindici indizi e un quadro rubato"],
+    ["schwer", "Indovinelli difficili con soluzione", "Dodici ossi duri, ognuno con tre indizi"],
+    ["flucht", "Il campanello di notte", "Una escape room in una farmacia chiusa a chiave"]
+   ]
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Il caso", "un biglietto, cinque vicini, circa 15 minuti"],
+   ["Indovinelli", "dodici brevi e sei più lunghi"],
+   ["Giocatori", "da soli, in coppia o in gruppo"],
+   ["Soluzioni", "sotto ogni indovinello, con indizi"],
+   ["Da stampare", "in PDF"],
+   ["Prezzo", "gratis, senza registrazione"]
+  ],
+  "faq_h": "Domande sugli indovinelli d’amore",
+  "faq": [
+   {
+    "q": "Qual è un buon indovinello per San Valentino?",
+    "a": "Uno breve, che l’altra persona possa risolvere in un minuto. Per esempio: mi si può rubare, ma non tenere. Mi si può solo restituire. Che cosa sono? Un bacio."
+   },
+   {
+    "q": "Quali indovinelli vanno bene per una coppia?",
+    "a": "I dodici brevi di questa pagina stanno benissimo a cena. Leggete a turno. Chi sbaglia lava i piatti."
+   },
+   {
+    "q": "Come si gioca l’enigma a una festa?",
+    "a": "Stampa il PDF e distribuisci i cinque foglietti. Ognuno legge ad alta voce solo il proprio e dice quale verso del biglietto non può essere di quella persona. Poi si cerca insieme la risposta. Ci vogliono circa 20 minuti."
+   },
+   {
+    "q": "Gli indovinelli sono adatti ai bambini?",
+    "a": "Questa pagina sì. L’enigma della lettera e quasi tutti gli indovinelli vanno bene da dieci anni circa. I nostri casi criminali sono dai 16 anni in su."
+   },
+   {
+    "q": "Come scrivo da ammiratore segreto o ammiratrice segreta?",
+    "a": "Con la lettera sigillata: scrivi qualche riga, scegli un indovinello e lascia via il nome. L’altra persona riceve un link e apre la lettera con la risposta. Resta gentile, e per firmare non aspettare undici anni."
+   },
+   {
+    "q": "La storia è vera?",
+    "a": "No. La casa e i suoi abitanti sono inventati. Il biglietto, la busta e il francobollo sono pezzi veri delle collezioni della Smithsonian Institution, e quello che la pagina racconta di Worcester e della posta nel 1927 è documentato."
+   }
+  ],
+  "schluss_h": "Non tutte le lettere senza firma sono così gentili",
+  "verweis": {
+   "valentin": {
+    "h": "Due lettere per il 14 febbraio",
+    "l": [["brief", "Chi ha scritto la lettera d’amore?", "Un biglietto senza firma, cinque vicini e tanta neve. Con diciotto indovinelli d’amore e le soluzioni, anche da stampare."], ["siegel", "La tua lettera, il tuo indovinello", "La scrivi, la pieghi e la sigilli. Si apre solo quando l’indovinello è risolto."]]
+   },
+   "fern": {
+    "h": "Una lettera tra due telefonate",
+    "p": "Scrivi due righe e sigillale con un indovinello. Dall’altra parte la lettera si apre solo con la risposta giusta.",
+    "btn": "Scrivi una lettera"
+   }
+  }
+ },
+ "es": {
+  "slug": "adivinanzas-de-amor",
+  "fuss": "Adivinanzas de amor",
+  "auf_tag": "O averigua quién te escribió una carta de amor:",
+  "title": "Adivinanzas de amor con respuesta: ¿quién escribió la carta?",
+  "description": "Una tarjeta sin firma, cinco vecinos y alguien que te quiere en secreto. Un enigma y dieciocho adivinanzas para San Valentín, gratis y con respuesta.",
+  "h1": "¿Quién escribió la carta de amor? Adivinanzas para San Valentín",
+  "lead": "En tu buzón hay una tarjeta con borde de encaje de papel, sin firma. En la casa viven otras cinco personas. Averigua quién te quiere en secreto.",
+  "gleich": "Ir a las 18 adivinanzas con respuesta",
+  "btn": "Ahora un caso completo, Acto I gratis",
+  "ui": {
+   "ort": "Worcester, Massachusetts. Lunes, 14 de febrero de 1927.",
+   "p": [
+    "Nieva desde ayer. En la entrada hay seis buzones de latón, y el tuyo es el número 6. Esta mañana hay un sobre dentro, encima de un aviso para recoger un paquete.",
+    "Las puertecitas no cierran bien desde hace años, y todos en la casa meten notas en ellas. Hoy hay una en cada buzón."
+   ],
+   "start": "Sacar el sobre",
+   "weiter": "Seguir donde lo dejaste",
+   "schlitz": "Pasa el abrecartas por el borde de arriba.",
+   "schlitz_b": "Ábrelo por mí",
+   "aufklappen": "Abrir la tarjeta",
+   "zuklappen": "Ver la portada",
+   "klappe": "Las flores están pegadas. La cola todavía aguanta.",
+   "karte": "La tarjeta",
+   "kaesten": "Los buzones",
+   "aufgabe": "Abre un buzón y lee la nota. Cada nota hace imposible un verso de la tarjeta, y así descarta a la persona que la escribió.",
+   "kasten": "Buzón {n}, {name}",
+   "deiner": "Tú",
+   "auf": "Abrir",
+   "erledigt": "inocente",
+   "druck": "En letra de imprenta",
+   "frage": "¿Qué verso de la tarjeta no puede ser de {name}?",
+   "passt": "Ese verso podría ser de {name}.",
+   "richtig": "La tarjeta no es de {name}.",
+   "zeig": "Enséñame el verso",
+   "zu": "Cerrar el buzón",
+   "schliessen": "Cerrar",
+   "stand": "{n} inocentes de 5",
+   "alle": "Cinco notas, cinco nombres tachados. Nadie de esta casa escribió la tarjeta.",
+   "leim": "La has abierto y cerrado tantas veces que la cola cede. Las flores se levantan, y debajo hay algo más escrito.",
+   "heben": "Levantar las flores",
+   "wer": "Entonces, ¿quién fue?",
+   "feld": "Nombre u oficio",
+   "pruefen": "Comprobar",
+   "weiss": "Ya sé quién fue",
+   "tipp": "Pista {n} de 3",
+   "aufloesen": "Ver la respuesta",
+   "neu": "Empezar de nuevo",
+   "spuren": "También en la entrada",
+   "zettel": "El aviso del paquete",
+   "boden": "El suelo junto a la puerta",
+   "umschlag": "El sobre",
+   "alt_flur": "Entrada de una casa en 1927 con papel pintado verde a rayas: la puerta de la calle con la luz de la nieve, seis buzones de latón y un sobre con dibujo de encaje en el que está abierto",
+   "alt_umschlag": "Sobre de color crema con dibujo de encaje dorado, un sello de 2 centavos pegado de lado y la inscripción No. 6",
+   "alt_vorn": "Antigua tarjeta de San Valentín con borde de encaje de papel y un Cupido en un anillo dorado",
+   "alt_boden": "Suelo ajedrezado junto a la puerta con huellas mojadas",
+   "alt_kaesten": "Seis buzones de latón con los nombres en placas"
+  },
+  "z": [
+   "Cada mañana llego hasta tu puerta.",
+   "Aunque nieve, me basta con mi abrigo.",
+   "Reposo los domingos, cosa cierta.",
+   "Tantos inviernos, once, y siempre sigo.",
+   "Es «Buenos días» lo único que digo."
+  ],
+  "v": ["Recibes por mi mano voz ajena.", "Oye hoy la mía, que de amor va llena."],
+  "ab": {
+   "kopf": "Oficina de correos de Worcester, Mass.",
+   "titel": "Aviso de recogida",
+   "z": [["Para", "No. 6"], ["Motivo", "no cabe en el buzón"], ["Recoger en", "correo central, hasta las 18 h"], ["Reparto", "22"]]
+  },
+  "leute": [
+   {
+    "n": "Arne Lindquist",
+    "k": "Lindquist",
+    "b": "panadero de noche",
+    "an": "Querido cartero:",
+    "t": ["Seis noches por semana estoy en el horno hasta el mediodía. Luego doy los buenos días a todo el que encuentro en la escalera y caigo en la cama, y el séptimo día lo duermo entero. Por eso no nos vemos nunca. Así que te lo pongo por escrito: once años, y no se ha perdido ni una sola carta de mi madre, desde Gävle. En el banco hay un pan de centeno. Es para ti."],
+    "u": "A. Lindquist",
+    "x": 0,
+    "ja": "Por la mañana está en el horno, seis días de siete, y el séptimo duerme. A esa hora nunca ha llegado hasta tu puerta.",
+    "nein": {"1": "Vuelve a pie del horno haga el tiempo que haga.", "2": "Los domingos duerme todo el día.", "3": "Su correo llega aquí desde hace once años.", "4": "Lo dice a mediodía, cuando vuelve y se va a dormir. Nunca le has oído otra cosa."}
+   },
+   {
+    "n": "Delphine Gagnon",
+    "k": "Gagnon",
+    "b": "costurera en la fábrica de corsés",
+    "an": "Querido cartero:",
+    "t": ["Hay nieve hasta la ventana, y tú vendrás igual, como siempre. Por eso te he guardado un brioche de ayer. Los demás los colgué en las puertas, como todos los domingos. (El que más pasas tenía fue para el número 6. ¡Ni una palabra!)"],
+    "u": "D. Gagnon",
+    "x": 2,
+    "ja": "¿Reposo los domingos? Justo ese día cuelga sus brioches en las puertas, también en la tuya.",
+    "nein": {"0": "Pasa por delante de tu puerta cada mañana, de camino a la fábrica.", "1": "Se crio en Quebec. Hace falta mucho más para impresionarla.", "3": "Ya vivía aquí cuando te mudaste.", "4": "De ella solo oyes «buenos días». Lo demás lo dice con pasas."}
+   },
+   {
+    "n": "Tadeusz Wolski",
+    "k": "Wolski",
+    "b": "trefilador jubilado",
+    "an": "Al cartero.",
+    "t": ["Desde que me caí en el hielo no pongo un pie en la calle mientras haya nieve. Llévese, por favor, la carta para mi hermana. Al lado están los 2 centavos del sello. No hace falta que llame a la puerta. Usted dice «buenos días», yo digo «buenos días», y con eso basta y sobra."],
+    "u": "T. Wolski",
+    "x": 1,
+    "ja": "Mientras haya nieve no pone un pie en la calle. A él no le basta con un abrigo.",
+    "nein": {"0": "Se levanta a las cinco y cada mañana barre el rellano delante de tu puerta.", "2": "Los domingos cierra la puerta y no quiere ver a nadie.", "3": "Vive aquí desde que existe la casa.", "4": "Lo escribe él mismo: con «buenos días» basta y sobra."}
+   },
+   {
+    "n": "Harriet Sprague",
+    "k": "Sprague",
+    "b": "telefonista",
+    "an": "Querido cartero:",
+    "t": ["Vivo aquí solo desde Año Nuevo y ya reconozco sus pasos en la entrada. Ayer los esperé media mañana, hasta que caí en la cuenta de que era domingo. Así estoy, y todo por una carta de Boston. ¿La trae hoy?"],
+    "u": "Harriet Sprague",
+    "x": 3,
+    "ja": "¿Once inviernos? Se mudó en Año Nuevo. De eso hace seis semanas.",
+    "nein": {"0": "Su puerta está enfrente de la tuya, y sale temprano.", "1": "Va a pie a la central telefónica hasta en plena nevada.", "2": "Ayer se quedó en su cuarto, escuchando. A tu puerta no llegó.", "4": "Entre ella y tú no ha habido más que un «buenos días»."}
+   },
+   {
+    "n": "Dikran Boyajian",
+    "k": "Boyajian",
+    "b": "vendedor de alfombras",
+    "an": "Mi querido cartero:",
+    "t": ["Perdona los posos de café en la escalera. Otra vez se hizo tarde: el número 6 y yo arreglamos el mundo hasta las dos de la madrugada. Y a las siete ahí estás tú, en la entrada, cada mañana, fresco como una lechuga. ¿Cómo lo haces? Mi puerta está abierta y el café está caliente."],
+    "u": "Dikran Boyajian",
+    "x": 4,
+    "ja": "¿Lo único? Anoche la charla con él duró hasta las dos.",
+    "nein": {"0": "Lo escribe él mismo: a las siete ya está en pie.", "1": "Sale con cualquier tiempo, casi siempre sin sombrero.", "2": "Los domingos va a la iglesia y luego a casa de su hermano. No lo ves nunca.", "3": "Fue él quien te subió las cajas cuando te mudaste."}
+   }
+  ],
+  "tipps": [
+   "La tarjeta cuenta bastante: a tu puerta por la mañana, con cualquier tiempo, pero nunca en domingo. ¿Hace falta vivir en la casa para eso?",
+   "Vuelve a mirar las cinco notas. Las has leído, pero no eran para ti. ¿A quién van dirigidas todas?",
+   "En la tarjeta, lee solo la primera letra de cada verso, de arriba abajo. Y no olvides los dos versos que hay bajo las flores."
+  ],
+  "falsch": {
+   "leer": "Escribe un nombre o un oficio.",
+   "sonst": "No. Vuelve a leer la tarjeta o pide una pista. Cada una es más clara que la anterior.",
+   "nachbar": "Ya está fuera de sospecha. Quien la escribió no vive en esta casa.",
+   "milch": "Bien pensado. Pero las vacas no descansan los domingos, y la leche llega ese día también.",
+   "zeitung": "¡Casi! Pero aquí el periódico más gordo de la semana sale el domingo, y alguien tiene que repartirlo.",
+   "haus": "Quien trabaja en la casa no pegaría un sello.",
+   "ich": "Bonita idea, y bien por ti. Pero la letra no es la tuya.",
+   "amor": "Te acercas. Mira lo que lleva en la portada de la tarjeta.",
+   "verehrer": "Exacto. ¿Y quién es?",
+   "eis": "¿Con esta nieve? Aquí nadie compra hielo desde noviembre.",
+   "nahe": "Muy caliente. ¿Quién trae esas cosas cada mañana hasta tu puerta?"
+  },
+  "loes": {
+   "h": "Fue el cartero",
+   "p": "El número 22, para ser exactos. Durante once años te trajo lo que habían escrito otros. Esta vez las palabras eran suyas.",
+   "h2": "Lo que delató al número 22",
+   "briefe_h": "Las cinco notas",
+   "briefe": "Has leído correo ajeno: las cinco notas van dirigidas al cartero. Cada una libra de sospecha a quien la escribió, y cada una confirma otro verso de la tarjeta.",
+   "paare": [
+    [0, 4, "Y a las siete ahí estás tú, en la entrada, cada mañana"],
+    [1, 1, "Hay nieve hasta la ventana, y tú vendrás igual"],
+    [2, 3, "hasta que caí en la cuenta de que era domingo"],
+    [3, 0, "once años, y no se ha perdido ni una sola carta de mi madre, desde Gävle"],
+    [4, 2, "Usted dice «buenos días», yo digo «buenos días», y con eso basta y sobra"]
+   ],
+   "marke_h": "El sello",
+   "marke": "No está matasellado. El sobre nunca pasó por la oficina de correos. Alguien lo metió directamente en tu buzón y pagó los 2 centavos de todos modos.",
+   "hand_h": "La letra",
+   "hand": "El aviso del paquete estaba debajo del sobre desde el principio. Es la misma letra.",
+   "boden_h": "El suelo",
+   "boden": "Las huellas mojadas van de la calle a los buzones y vuelven a salir. Ninguna sube la escalera.",
+   "erste_h": "Las primeras letras",
+   "erste": "Siete versos, siete letras, leídas de arriba abajo.",
+   "vorn_h": "La portada",
+   "vorn": "Cupido lleva una bolsa de cartero al hombro y ofrece una carta. La respuesta estuvo delante desde el principio.",
+   "post_h": "Los carteros de Estados Unidos en 1927",
+   "post": [
+    "Una carta costaba 2 centavos. El cartero pasaba por las casas dos veces al día, con hasta 22 kilos al hombro y hasta 35 kilómetros a pie, y los domingos, por regla general, no pasaba. Desde 1923, cada casa debía tener una ranura o un buzón, para que nadie tuviera que esperar ante la puerta.",
+    "«Ni la nieve, ni la lluvia, ni el calor, ni la oscuridad de la noche»: muchos lo toman por el lema de los carteros de Estados Unidos. Nunca fue oficial. Un arquitecto mandó grabar la frase, tomada de Heródoto, en la oficina de correos de Nueva York en 1914."
+   ],
+   "q": "Fuentes"
+  },
+  "ende": {
+   "h": "Mañana a las siete oirás la puerta de la calle. ¿Qué dices?",
+   "w": [
+    ["Buenos días.", ["«Buenos días», dices. El cartero asiente, va hacia la puerta y se vuelve una vez más. «¿Eso es todo?»", "«No», respondes. «Pero después de once años no quería precipitarme.»"]],
+    ["¿Un café?", ["La bolsa acaba en el banco, y la gorra al lado. Delphine Gagnon entreabre su puerta y la vuelve a cerrar muy despacio.", "Aquel martes, el resto de la calle recibió el correo con veinte minutos de retraso. No se quejó nadie."]],
+    ["Ven el domingo.", ["«Los domingos no vengo», dice el cartero.", "«Por eso mismo», dices."]]
+   ],
+   "noch": "Decir otra cosa",
+   "teilen": "Pasar el enigma",
+   "text": "En mi buzón hay una tarjeta de amor sin firma, y no la escribió ninguno de mis cinco vecinos. ¿Sabes quién fue?",
+   "kopiert": "Copiado. Ahora pégalo en un mensaje.",
+   "alt": "Banco en la entrada con una bolsa de cartero, una gorra y dos tazas de café humeantes"
+  },
+  "kurz": {
+   "h": "Doce adivinanzas cortas de amor con respuesta",
+   "p": "Para el desayuno, un pícnic o el reverso de una tarjeta. Lee una en voz alta y deja que la otra persona adivine.",
+   "antwort": "Respuesta",
+   "nimm": "Cerrar una carta con esta",
+   "r": [
+    ["brief", "Viajo con la boca cerrada. Solo si me abres digo en voz alta lo que alguien no se atrevía a decir.", "Una carta de amor", ["carta", "carta de amor", "tarjeta", "sobre", "cartita", "nota", "correo"]],
+    ["kuss", "Me pueden robar, pero no guardar. Solo me pueden devolver.", "Un beso", ["beso", "besos", "besito", "besitos", "pico"]],
+    ["herz", "Trabajo desde antes de que nacieras y nunca he tenido un día libre. Muchos juran que me han perdido, y yo sigo en mi sitio.", "El corazón", ["corazón", "corazones", "corazoncito", "mi corazón", "tu corazón"]],
+    ["amor", "Disparo a la gente. Quien recibe mi flecha me da las gracias. Solo se quejan aquellos con los que fallo.", "Cupido", ["cupido", "eros", "amor", "angelito"]],
+    ["rose", "Me pongo roja todo el verano, aunque nadie haya dicho nada. Quien me agarra sin mirar, sangra.", "La rosa", ["rosa", "rosas", "rosa roja", "rosas rojas", "rosal"]],
+    ["ring", "No tengo principio ni fin, y en medio no tengo nada. Aun así, hay quien se arrodilla por mí.", "El anillo", ["anillo", "anillos", "alianza", "sortija", "argolla", "anillo de compromiso", "anillo de boda"]],
+    ["rot", "Llego en cuanto alguien dice cierto nombre. Cuanto más me quieres esconder, mejor se me ve.", "El rubor", ["rubor", "sonrojo", "sonrojarse", "ruborizarse", "ponerse rojo", "ponerse roja", "ponerse colorado", "ponerse colorada", "mejillas rojas", "cara roja", "rojo", "colores"]],
+    ["kerze", "Paso toda la noche entre dos personas, y cuanto más tarde se hace, más pequeña soy. Quien me sopla todavía no quiere irse a casa.", "La vela", ["vela", "velas", "candela", "velita", "luz de vela"]],
+    ["mond", "Los enamorados juran por mí, y eso que cada noche tengo otra cara.", "La luna", ["luna", "luna llena"]],
+    ["pralinen", "Llego en una caja con mapa. Al final de la noche solo queda el mapa.", "Los bombones", ["bombones", "bombón", "chocolates", "chocolate", "caja de bombones", "caja de chocolates", "trufas"]],
+    ["wort1", "Nos unió una boda. Métenos una ene, y lo que necesitamos es dormir.", "Casados, que con una ene son cansados", ["casados", "cansados", "casados cansados", "casado", "casada", "cansado"]],
+    ["wort2", "Soy una ciudad que llaman eterna. Léeme al revés y encuentras algo que también quisiera serlo.", "Roma, que al revés es amor", ["roma", "amor", "roma amor"]]
+   ]
+  },
+  "denk": {
+   "h": "Seis enigmas de amor que piden un poco más de tiempo",
+   "p": "No hace falta probar suerte: basta con la cabeza despejada, y quizá un lápiz. Lee la pista antes de abrir la respuesta.",
+   "tipp": "Pista",
+   "loesung": "Respuesta",
+   "marg": {
+    "h": "Me quiere, no me quiere",
+    "t": "Una margarita de trece pétalos, para dos. Por turnos se arranca un pétalo, o dos que estén juntos. Quien arranca el último se lleva el beso.",
+    "ich": "Empiezo yo",
+    "du": "Empieza tú",
+    "dran": "Te toca. Elige un pétalo, o dos que estén juntos.",
+    "eins": "Toca también el pétalo de al lado o arranca solo este.",
+    "zieh": "Arrancar",
+    "nach": "Esos dos no están juntos.",
+    "sieg": "Último pétalo. El beso es tuyo.",
+    "pech": "El último pétalo se lo llevó la margarita. Esta vez no hay beso.",
+    "nochmal": "Otra margarita",
+    "tipp": "Quien piensa por adelantado gana siempre. Todo depende de quién empieza.",
+    "a": "Deja que empiece la otra persona. Después de su primera jugada, arranca justo enfrente del hueco, de modo que queden dos filas iguales. A partir de ahí, lo que pase en una fila lo repites en la otra. El último pétalo siempre es tuyo."
+   },
+   "r": [
+    ["meer", "Cartas en el mar", ["Ella vive en Nueva York y él en El Havre. Cada día a mediodía sale de Nueva York un barco con una carta de ella, y en el mismo instante sale de El Havre un barco con una carta de él. La travesía dura exactamente siete días.", "¿Con cuántos barcos de él se cruza un barco de ella? Cuenta también el que llega justo cuando el suyo sale y el que sale justo cuando el suyo llega."], "Cuando sale el barco de ella, las cartas que él escribió la última semana ya van de camino.", ["Quince. Cuando sale el barco de ella, uno de los de él está llegando, seis van por el mar y el siguiente zarpa en ese momento. En sus siete días salen otros siete: 1 + 6 + 1 + 7.", "Casi todo el mundo dice siete. Olvidan las cartas que se escribieron antes. Se cree que el enigma es del matemático francés Édouard Lucas, del siglo XIX."]],
+    ["umschlaege", "Tres sobres", ["En la mesa hay tres sobres: uno rojo, uno blanco y uno azul. En uno de ellos está la carta de amor. Cada sobre lleva dos frases, y en cada uno una es verdadera y la otra es falsa. ¿Dónde está la carta?"], "Supón que está en el azul. ¿Qué pasa entonces con el sobre rojo?", ["En el rojo. Si estuviera en el azul, las dos frases del sobre rojo serían verdaderas. Si estuviera en el blanco, las dos del azul serían falsas. Con el rojo hay exactamente una verdadera en cada sobre."]],
+    ["fuenf", "Cinco cartas y ni una sola pareja", ["En San Valentín, Ada, Bruno, Cleo, David y Elsa escriben una carta de amor cada uno, y cada uno recibe una. Aun así, no hay dos personas que se hayan escrito la una a la otra.", "Ada no escribe a Bruno. Quien recibe la carta de Ada escribe a David. Elsa no escribe ni a Ada ni a David. ¿Quién escribió a quién?"], "Si nadie se escribe mutuamente, las cinco cartas forman un solo círculo grande. Empieza por Ada.", ["Ada escribe a Cleo, Cleo a David, David a Elsa, Elsa a Bruno y Bruno a Ada.", "La carta de Ada no va a Bruno. Tampoco a David, porque tendría que escribirse a sí mismo, ni a Elsa, porque ella no escribe a David. Queda Cleo. Después, David no puede escribir a Bruno, porque entonces Elsa tendría que escribir a Ada."]],
+    ["schloss", "Un anillo por correo", ["Él quiere enviarle un anillo. Pero todo lo que viaja sin candado lo roban, y las llaves también. Tiene un cofre resistente en el que cabe más de un candado. Cada uno tiene un candado y la única llave que lo abre.", "El cofre puede ir y venir tantas veces como quieran. ¿Cómo llega el anillo sano y salvo?"], "En el cofre pueden colgar dos candados a la vez.", ["Él pone su candado y envía el cofre. Ella añade el suyo y lo devuelve. Él quita el suyo y lo envía otra vez, y ahora solo queda el de ella. Tres viajes, y el anillo nunca estuvo sin candado.", "La criptografía conoce el mismo truco: permite que dos personas intercambien un mensaje secreto sin compartir nunca una llave."]],
+    ["kuesse", "Seis parejas en la fiesta", ["A una fiesta de San Valentín llegan seis parejas. Al saludarse, cada uno da un beso en la mejilla a todos los demás, menos a la persona con la que ha venido. Entre dos personas hay un solo beso. ¿Cuántos son en total?"], "¿A cuántas personas besa cada invitado?", ["Sesenta. Doce invitados besan a diez cada uno, y eso da 120. Pero en cada beso participan dos personas, así que cada uno se ha contado dos veces."]]
+   ],
+   "farben": [["Rojo", ["Aquí no está.", "En el blanco no está."]], ["Blanco", ["Está en el rojo.", "Está aquí."]], ["Azul", ["Está en el rojo.", "Está aquí."]]]
+  },
+  "stadt": {
+   "h": "¿Por qué Worcester?",
+   "t": [
+    "A Worcester (se pronuncia «Wúster») la llamaron la capital de las tarjetas de San Valentín de Estados Unidos. En 1847, Esther Howland, hija de un papelero, recibió una tarjeta inglesa y decidió hacerlas más bonitas. Su hermano se llevó una docena de muestras en un viaje de ventas. Ella esperaba pedidos por 200 dólares, y él volvió con 5.000. Así que puso a trabajar a sus amigas en el tercer piso de la casa familiar. Una recortaba las figuras, otra preparaba los fondos y otra colocaba los adornos.",
+    "Se dice que más tarde el negocio llegó a dar 100.000 dólares al año. Una de sus especialidades era la solapita de encaje de papel que se levanta. En Worcester se hicieron tarjetas de San Valentín hasta 1942."
+   ],
+   "bild": "La tarjeta de esta historia existe de verdad. Se hizo en Estados Unidos hacia 1850 y hoy está en el museo Cooper Hewitt de Nueva York. Los versos y la solapa de abajo son nuestros.",
+   "alt": "La tarjeta con borde de encaje de papel, de hacia 1850, junto a su sobre",
+   "q": "Fuentes"
+  },
+  "selbst": {
+   "h": "Y ahora escribe la tuya",
+   "p": "Tu propia carta de amor, doblada como las cartas enigma de 1800. Solo se abre si alguien resuelve tu adivinanza. Tú eliges la adivinanza, la letra y si la firmas.",
+   "btn": "Escribir una carta sellada",
+   "alt": "Carta cuadrada de hacia 1800, doblada sobre sí misma, con un borde en zigzag en tinta marrón"
+  },
+  "druck": {
+   "h": "Para una fiesta o para clase",
+   "p": "Todo el enigma en PDF: la tarjeta, las cinco notas para recortar, las dieciocho adivinanzas y las respuestas en la última página. En una fiesta, dale una nota a cada invitado. Entre todos se descubre quién escribió la tarjeta.",
+   "btn": "Descargar el PDF",
+   "gr": "{n} páginas, {m} MB",
+   "alt": "Página del PDF con las notas de los cinco vecinos para recortar",
+   "datei": "adivinanzas-de-amor-con-respuesta.pdf"
+  },
+  "mehr": {
+   "h": "Más para pensar",
+   "l": [
+    ["einstein", "Acertijo de Einstein", "Cinco casas, quince pistas y un cuadro robado"],
+    ["schwer", "Acertijos difíciles con respuesta", "Doce huesos duros de roer, cada uno con tres pistas"],
+    ["flucht", "El timbre de noche", "Una escape room en una farmacia cerrada con llave"]
+   ]
+  },
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   ["El caso", "una tarjeta, cinco vecinos, unos 15 minutos"],
+   ["Adivinanzas", "doce cortas y seis más largas"],
+   ["Jugadores", "a solas, en pareja o en grupo"],
+   ["Respuestas", "debajo de cada adivinanza, con pistas"],
+   ["Para imprimir", "en PDF"],
+   ["Precio", "gratis, sin registro"]
+  ],
+  "faq_h": "Preguntas sobre las adivinanzas de amor",
+  "faq": [
+   {
+    "q": "¿Cuál es una buena adivinanza para San Valentín?",
+    "a": "Una corta, que la otra persona pueda resolver en un minuto. Por ejemplo: me pueden robar, pero no guardar. Solo me pueden devolver. ¿Qué soy? Un beso."
+   },
+   {
+    "q": "¿Qué adivinanzas van bien para mi novio o mi novia?",
+    "a": "Las doce cortas de esta página quedan muy bien en una cena del 14 de febrero. Se leen por turnos. Quien falla friega los platos."
+   },
+   {
+    "q": "¿Cómo se juega el enigma en una fiesta?",
+    "a": "Imprime el PDF y reparte las cinco notas. Cada persona lee en voz alta solo la suya y dice qué verso de la tarjeta no puede ser de quien la escribió. Después se busca la respuesta entre todos. Son unos 20 minutos."
+   },
+   {
+    "q": "¿Sirven las adivinanzas para niños?",
+    "a": "Esta página sí. El enigma de la carta y casi todas las adivinanzas van bien a partir de unos diez años. Nuestros casos criminales son para mayores de 16."
+   },
+   {
+    "q": "¿Cómo escribo como admirador secreto o admiradora secreta?",
+    "a": "Con la carta sellada: escribe unas líneas, elige una adivinanza y deja el nombre en blanco. La otra persona recibe un enlace y abre la carta con la respuesta. Escribe con cariño, y no tardes once años en firmar."
+   },
+   {
+    "q": "¿La historia es real?",
+    "a": "No. La casa y sus vecinos son inventados. La tarjeta, el sobre y el sello son piezas auténticas de las colecciones de la Smithsonian Institution, y lo que la página cuenta de Worcester y del correo en 1927 está documentado."
+   }
+  ],
+  "schluss_h": "No todas las cartas sin firma son tan amables",
+  "verweis": {
+   "valentin": {
+    "h": "Dos cartas para el 14 de febrero",
+    "l": [["brief", "¿Quién escribió la carta de amor?", "Una tarjeta sin firma, cinco vecinos y mucha nieve. Con dieciocho adivinanzas de amor y sus respuestas, también para imprimir."], ["siegel", "Tu carta, tu adivinanza", "La escribes, la doblas y la sellas. Solo se abre cuando alguien resuelve tu adivinanza."]]
+   },
+   "fern": {
+    "h": "Una carta entre dos llamadas",
+    "p": "Escribe unas líneas y séllalas con una adivinanza. Al otro lado, la carta solo se abre con la respuesta correcta.",
+    "btn": "Escribir una carta"
+   }
+  }
+ }
+}
