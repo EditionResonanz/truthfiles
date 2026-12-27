@@ -49,6 +49,10 @@ body.t-hoeren h1,body.t-hoeren h2,body.t-hoeren h3,body.t-hoeren summary{font-va
 .hreiter button:hover{background:linear-gradient(180deg,#dcbf8a,#b9945a)}
 .hreiter button[aria-selected=true]{background:#f1e7d2;box-shadow:none;color:#8e1b1b}
 .hreiter .haken{display:inline-block;width:8px;height:14px;margin-left:9px;border:solid #2f6b2c;border-width:0 3px 3px 0;transform:rotate(40deg) translate(-2px,-2px)}
+/* Schmale Handys: drei Reiter in eine Zeile, der Haken sitzt im Rand und bricht nicht um */
+@media (max-width:430px){.hreiter button{position:relative;white-space:nowrap}.hreiter .haken{position:absolute;right:4px;top:5px;width:5px;height:10px;margin:0;border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}}
+@media (max-width:389px){.hreiter{left:4px;right:4px;gap:3px}.hreiter button{padding-inline:9px;font-size:16.5px}}
+@media (max-width:349px){.hreiter button{padding-inline:7px;font-size:16px}}
 .zeuge{padding:clamp(16px,1.6vw,24px) clamp(16px,2vw,30px) clamp(20px,2.2vw,32px)}
 .zeuge>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
 .zeuge h2{font:900 clamp(24px,2vw,31px)/1.15 var(--serif)}

@@ -24,7 +24,7 @@ STIMMEN = [
 
 # Seiten mit eigenem Werkzeug
 EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
-STAND = {'raetsel': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
+STAND = {'raetsel': 2, 'hoeren': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
