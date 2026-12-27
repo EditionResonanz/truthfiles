@@ -171,6 +171,7 @@ details.frueher{margin:10px 0}details.frueher summary{cursor:pointer;color:var(-
 .dwzu{margin-top:12px}
 @media(min-width:620px){.dwr{grid-template-columns:repeat(2,minmax(0,1fr))}.dwk{flex-direction:column;align-items:stretch}.dwk img{width:150px;margin:4px auto}}
 </style>
+<script src="/lp/archiv/archiv.js?v=1" defer></script>
 </head>
 <body>
 <div id="netz" class="netz hidden"></div>
@@ -1417,6 +1418,7 @@ function endeSeite2(i) {
   h += `<p class="mut" style="text-align:center;margin:6px 0 14px">${t.stat(e.stat)}</p>`;
   if (sieg && F.EPILOG) h += `${F.EPILOG.img ? `<img class="aktbild" src="${bild(F.EPILOG.img)}" alt="" loading="lazy">` : ''}<div class="evtext">${esc(F.EPILOG.x)}${hoer('epilog')}</div>${F.EPILOG.dazu ? `<div class="sprech sie">${esc(F.EPILOG.dazu)}${hoer('epilog.dazu')}</div>` : ''}${(e.epi || []).map(k => (F.EPILOGZ || [])[k] ? `<div class="evtext">${esc(F.EPILOGZ[k])}${hoer('epilogz.' + k)}</div>` : '').join('')}`;
   if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${F.GAPS.map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortF(k, e.gruppe[k]))}${sieg ? (e.richtig[k] ? ' ✓' : ' ✗') : ''}</td></tr>`).join('')}</table></div>`;
+  if (e.out === 'confess' && window.tfArchiv) h += tfArchiv.gruppe(aktFall());
   h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
   return h;
 }
@@ -1441,6 +1443,7 @@ function endeSeite(i) {
   const ok = k => e.out === 'confess' ? (e.richtig[k] ? ' ✓' : ' ✗') : '';
   if (e.gruppe.who !== 'none') h += `<div class="card"><div class="tw">${t.eureAnkl}</div><table class="zt">${['who','how','why','help'].map(k => `<tr><td class="mut">${esc(F.GAPQ[k])}</td><td>${esc(wortL(k, e.gruppe[k]))}${ok(k)}</td></tr>`).join('')}</table></div>`;
   if (e.out === 'confess' && F.FIN.nachA) h += `<div class="card"><div class="tw">${esc(F.FIN.nachT)}</div>${e.asche >= 0 ? `<div class="evtext">${esc(F.FIN['nach' + e.asche])}${hoer('fin.nach' + e.asche)}</div>` : ''}<div class="evtext">${esc(F.FIN.nachA)}${hoer('fin.nachA')}</div></div>`;
+  if (e.out === 'confess' && window.tfArchiv) h += tfArchiv.gruppe(aktFall());
   h += `<button class="pri" data-a="neugruppe">${t.neuGruppe}</button>`;
   return h;
 }

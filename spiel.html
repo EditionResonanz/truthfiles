@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/lp/zurueck/zurueck.js?v=1" defer></script><script src="/lp/pwa.js" defer></script>
+<script src="/lp/archiv/archiv.js?v=1" defer></script>
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
 <script src="/lp/buch/buch.js?v=2" defer></script>
 <script src="/lp/post.js" defer></script>
@@ -2382,7 +2383,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.85';
+const TFVER='8.86';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -3294,9 +3295,9 @@ $('#locked').addEventListener('click',e=>{if(e.target.closest('[data-c1]'))retur
 function paywall(c){
   openSheet(Lh`${c?`<img class="shimg" style="aspect-ratio:16/9" src="${IMG(c.i)}" alt="">`:''}<div class="shx"><h2 style="font-size:26px">${c?esc(c.t)+' · '+esc(c.m):Lt('Die nächsten Fälle')}</h2>${X}</div>
   <p style="color:var(--mute);margin:0 0 12px">${c?Lt('Nach einem wahren Fall. Diese Akte erscheint bald.'):Lt('Jeder Fall nach einem wahren Verbrechen. Akt I spielst du gratis.')}</p>
-  ${c?'':LOCKED.filter(x=>x.f).map(x=>`<button class="nxc" data-open="${x.f}"><img src="${IMG(x.i)}" alt="" loading="lazy"><span><b>${esc(x.t)} · ${esc(x.m)}</b><i>${esc(x.n)}</i><small>${kaufHat(x.f)?Lt('Freigeschaltet'):Lt('Akt I gratis')}</small></span></button>`).join('')+`<p style="color:var(--mute);margin:14px 0 6px">${Lt('Danach erscheinen:')}</p><ul class="soon">${LOCKED.filter(x=>!x.f).map(x=>`<li><b>${esc(x.t)}</b> · ${esc(x.m)}</li>`).join('')}</ul>`}
+  ${c?'':LOCKED.filter(x=>x.f).map(x=>`<button class="nxc" data-open="${x.f}"><img src="${IMG(x.i)}" alt="" loading="lazy"><span><b>${esc(x.t)} · ${esc(x.m)}</b><i>${esc(x.n)}</i><small>${window.tfArchiv&&tfArchiv.hatFall(x.f)?tfArchiv.t('gel'):kaufHat(x.f)?Lt('Freigeschaltet'):Lt('Akt I gratis')}</small></span></button>`).join('')+`<p style="color:var(--mute);margin:14px 0 6px">${Lt('Danach erscheinen:')}</p><ul class="soon">${LOCKED.filter(x=>!x.f).map(x=>`<li><b>${esc(x.t)}</b> · ${esc(x.m)}</li>`).join('')}</ul>`}
   <div id="postL"></div>
-  <p class="note">Wer Fall 1 löst, bekommt eine Sonderakte als Belohnung.</p>`);
+  ${window.tfArchiv&&tfArchiv.hatFall(1)?'':Lt('<p class="note">Wer Fall 1 löst, bekommt eine Sonderakte als Belohnung.</p>')}`);
   tfz('Kommender Fall angesehen',c?c.t:'alle');
   const ph=$('#postL'),el=postBox('bald');if(ph){if(el)ph.appendChild(el);else ph.innerHTML=Lt('<p class="note" style="margin:0 0 8px">Neue Fälle kündigen wir auf truthfiles.app an.</p>')}
 }
@@ -4715,7 +4716,7 @@ $('#p-sol').addEventListener('click',e=>{
   if(e.target.id==='replay')film(()=>{});
   if(e.target.id==='reset')return restartAsk();
   if(e.target.id==='retry'&&S.solved&&S.solved.out!=='confess'){S.solved=null;S.tries=(S.tries||0)+1;ans={};S.ans=ans;S.chkR=null;spend(120);tab('akte');toast(Lt('Dr. Reuter gibt Ihnen eine letzte Frist. Zwei Stunden sind vergangen.'),1)}
-  if(e.target.id==='more')paywall(null);
+  if(e.target.id==='more'){if(!(window.tfArchiv&&S.solved&&S.solved.out==='confess'&&(tfArchiv.wartet()||tfArchiv.naechste())&&tfArchiv.szene()))paywall(null)}
   if(e.target.id==='toArch')return show('home');
   if(e.target.id==='toWk'){show('home');audioOn();wkOpen(0);return}
   if(e.target.id==='giftR')return giftSheet(0);
@@ -4793,7 +4794,7 @@ Die Briefe des „Enrico Valetti“ hatte Hartig auf Kontorpapier geschrieben. U
   ${win?`<img src="${IMG('lotte_gebrochen')}" alt="Lotte Krämer" style="width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:cover;max-height:440px;margin-bottom:14px">${sol}`
    :`<div class="task" style="margin:0"><h3>${out==='suicide'?Lt('War es das wirklich?'):Lt('Die Wahrheit bleibt im Dunkeln')}</h3><p>${out==='free'?Lt('Sie hatten die Richtige, aber nicht genug in der Hand. Sammeln Sie mehr Beweise und verknüpfen Sie Ihre Indizien.'):out==='gehilfe'?Lt('Sie waren nah dran. Aber wer war an dem Abend wirklich bei Carl?'):Lt('Carls Mutter sieht Sie lange an und geht wortlos. Wollen Sie es noch einmal versuchen?')}</p></div>
    ${S.act<2&&!frei1()?Lh`<button class="btn ghost" data-gate="sol" style="margin-top:12px;width:100%">Auflösung ansehen</button>`:Lh`<details class="old"><summary>Auflösung ansehen (verrät die Lösung)</summary>${sol}</details>`}`}
-  ${window.tfBuch?tfBuch.res():''}${win?fundRes()+wkRes()+'<div id="postE"></div>':''}<div style="display:grid;gap:10px;margin-top:18px">${win?Lt('<button class="btn gold" id="more">Die nächsten Fälle</button><button class="btn ghost" id="replay">Rückblende noch einmal ansehen</button>'):Lt('<button class="btn" id="retry">Weiter ermitteln (2 Std., max. 3 Sterne)</button>')}<button class="btn ghost" id="reset">Fall von vorn spielen</button><button class="btn ghost" id="share">Ergebniskarte teilen</button><button class="btn ghost" id="giftR">Diesen Fall verschenken</button><button class="btn ghost" id="tbtn">Testbericht kopieren</button>${win?'':Lt('<button class="btn ghost" id="more">Weitere Fälle ansehen</button>')}</div></div>`;
+  ${window.tfBuch?tfBuch.res():''}${win?fundRes()+wkRes()+'<div id="postE"></div>':''}<div style="display:grid;gap:10px;margin-top:18px">${win?(h=>window.tfArchiv?tfArchiv.knopf(h):h)(Lt('<button class="btn gold" id="more">Die nächsten Fälle</button><button class="btn ghost" id="replay">Rückblende noch einmal ansehen</button>')):Lt('<button class="btn" id="retry">Weiter ermitteln (2 Std., max. 3 Sterne)</button>')}<button class="btn ghost" id="reset">Fall von vorn spielen</button><button class="btn ghost" id="share">Ergebniskarte teilen</button><button class="btn ghost" id="giftR">Diesen Fall verschenken</button><button class="btn ghost" id="tbtn">Testbericht kopieren</button>${win?'':Lt('<button class="btn ghost" id="more">Weitere Fälle ansehen</button>')}</div></div>`;
   postFill();lbSend();
   if(fr){voSay('news.'+nk,{ctx:'res',q:true});if(!win)voSay('res.'+(out==='free'?'free':out==='gehilfe'?'gehilfe':'other'),{ctx:'res',q:true});else{voSay('clara.res',{ctx:'res',q:true});voSay('clara.s1',{ctx:'res',q:true})}}
 }
@@ -4819,26 +4820,28 @@ const FIG={m:'C',l:Lt('Clara, Archivarin'),img:'clara_kopf',big:'clara',n:'Clara
 const FUND=[{id:'schluessel',n:Lt('Ein Messingschlüssel'),d:Lt('Klein und schwer, an einem roten Faden. Auf dem Anhänger aus Pappe steht nur eine Null. Er lag zwischen den letzten Seiten der Akte Wendler.')}],FUNDN=6;
 const KEYSVG='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="19" cy="21" r="11" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="19" cy="21" r="3.5" fill="currentColor"/><path d="M27 29 53 55M45 47l-6 6M50 52l-5 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M12 30c-3 9 1 18 9 23" fill="none" stroke="#e3392f" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const FIMG={schluessel:['fund_schluessel','fund_schluessel_k']};
-const fImg=(x,k)=>FIMG[x.id]?`<img src="${IMG(FIMG[x.id][k?1:0])}" alt="">`:KEYSVG;
+const tfa=(k,...a)=>window.tfArchiv?tfArchiv[k](...a):'';
+const fundAll=()=>window.tfArchiv?tfArchiv.ids():S.fund||[];
+const fImg=(x,k)=>FIMG[x.id]?`<img src="${tfa('pfad',FIMG[x.id][k?1:0])||IMG(FIMG[x.id][k?1:0])}" alt="">`:KEYSVG;
 function voOnce(k,o){S.cv=S.cv&&typeof S.cv==='object'?S.cv:{};if(S.cv[k]||!VK[k]||!voOn())return false;const r=voSay(k,o);if(r){S.cv[k]=1;save()}return r}
 function claraHi(){const f=S.fund||[],k=!S.started&&!S.solved?'a':f.includes('schluessel')?'d':S.solved?'c':'b';if(!(voA&&voA._p)||voC||(k==='a'&&S.cv&&S.cv['clara.w']))return;
   setTimeout(()=>{if(voC||!$('#home').classList.contains('on')||$('#sheet').classList.contains('on')||$('#wk').classList.contains('on'))return;voOnce('clara.'+k,{ctx:'arch'})},700)}
 function fundAdd(id){if(!Array.isArray(S.fund))S.fund=[];if(S.fund.includes(id))return false;S.fund.push(id);return true}
 function figAv(b){return FIG.img?(b?`<button class="fk" data-fig aria-label="${FIG.l}"><img src="${IMG(FIG.img)}" alt=""></button>`:`<div class="fk" aria-hidden="true"><img src="${IMG(FIG.img)}" alt=""></div>`):`<div class="fk" aria-hidden="true">${FIG.m}</div>`}
 function figSheet(){openSheet(`<img class="shimg" style="aspect-ratio:4/5;max-height:380px;object-position:50% 18%" src="${IMG(FIG.big)}" alt=""><div class="shx"><h2 style="font-size:24px">${FIG.l}</h2>${X}</div><p class="figbio">${FIG.bio}</p>`)}
-function archHtml(){const f=S.fund||[],k=!S.started&&!S.solved?'a':f.includes('schluessel')?'d':S.solved?'c':'b';
+function archHtml(){const f=fundAll(),k=!S.started&&!S.solved?'a':(S.fund||[]).includes('schluessel')?'d':S.solved?'c':'b';
   return Lh`<div class="arch">${figAv(1)}<div><q>${FIG[k]}</q><small>${FIG.l}</small>${VK['clara.'+k]?Lh`<button class="tg vob" data-vo="clara.${k}" data-vc="arch">Anhören</button>`:''}</div></div>
-  <div class="fundh"><b>Fundstücke</b><span>${f.length} von ${FUNDN}</span></div>
+  ${tfa('warteK')}<div class="fundh"><b>Fundstücke</b><span>${f.length} von ${FUNDN}</span></div>
   <div class="funds">${Array.from({length:FUNDN},(_,i)=>{const x=FUND[i],on=!!x&&f.includes(x.id);return on?`<button class="on" data-fund="${i}" aria-label="${esc(x.n)}">${fImg(x,1)}</button>`:Lh`<button data-fund="${i}" aria-label="Noch verborgen">?</button>`}).join('')}</div>
-  <button class="f0card" data-f0><span class="f0img"><img src="${IMG('fach_null_b')}" alt="" loading="lazy"><span class="f0lbl">0</span></span><span class="f0body"><small>Das Geheimnis des Archivs</small><b>Fach null</b><em>„${FIG.f0tag}“</em><span class="f0qs">${FIG.f0q.map(q=>`<span>${esc(q)}</span>`).join('')}</span><span class="f0ft"><span class="f0keys" aria-hidden="true">${Array.from({length:FUNDN},(_,i)=>`<i class="${i<f.length?'on':''}"></i>`).join('')}</span><span>${f.length} von ${FUNDN} Fundstücken</span><span class="f0c" aria-hidden="true">›</span></span></span></button>`}
-$('#arch').addEventListener('click',e=>{if(e.target.closest('[data-f0]'))return fachNull();if(e.target.closest('[data-fig]'))return figSheet();const b=e.target.closest('[data-fund]');if(!b)return;const x=FUND[+b.dataset.fund],on=!!x&&(S.fund||[]).includes(x.id);
+  ${tfa('liegt')}<button class="f0card" data-f0><span class="f0img"><img src="${IMG('fach_null_b')}" alt="" loading="lazy"><span class="f0lbl">0</span></span><span class="f0body"><small>Das Geheimnis des Archivs</small><b>Fach null</b><em>„${FIG.f0tag}“</em><span class="f0qs">${FIG.f0q.map(q=>`<span>${esc(q)}</span>`).join('')}</span>${tfa('kartenfuss')}<span class="f0ft"><span class="f0keys" aria-hidden="true">${Array.from({length:FUNDN},(_,i)=>`<i class="${i<f.length?'on':''}"></i>`).join('')}</span><span>${f.length} von ${FUNDN} Fundstücken</span><span class="f0c" aria-hidden="true">›</span></span></span></button>`}
+$('#arch').addEventListener('click',e=>{if(e.target.closest('[data-f0]'))return fachNull();if(e.target.closest('[data-fig]'))return figSheet();const b=e.target.closest('[data-fund]');if(!b)return;const x=FUND[+b.dataset.fund],on=!!x&&fundAll().includes(x.id);
   openSheet(on?Lh`<div class="shx"><h2 style="font-size:24px">${esc(x.n)}</h2>${X}</div><div class="fsh">${fImg(x)}<p style="margin:0">${esc(x.d)}</p></div>${x.id==='schluessel'&&VK['clara.fund']?Lh`<div class="vow fvo"><button class="tg vob" data-vo="clara.fund" data-vc="sheet">Anhören</button></div>`:''}<p class="note" style="text-align:left">Jede gelöste Akte bringt ein Fundstück, das nicht zu ihr gehört. Zusammen führen sie zu Fach null.</p>`
    :Lh`<div class="shx"><h2 style="font-size:24px">Noch verborgen</h2>${X}</div><p style="margin-top:0">In jeder gelösten Akte liegt etwas, das nicht zu ihr gehört. Zusammen führen die Fundstücke zu Fach null, dem einzigen leeren Fach im Archiv.</p>`);if(on&&x.id==='schluessel')voOnce('clara.fund',{ctx:'sheet'})});
-function fachNull(){const n=(S.fund||[]).length,more=FUNDN-1-FIG.f0s.length;openSheet(Lh`<img class="shimg" style="aspect-ratio:16/9" src="${IMG('fach_null_b')}" alt=""><div class="shx"><h2 style="font-size:24px">Fach null</h2>${X}</div>
-  <div class="f0etk"><small>Etikett am Fach</small><span>Erst wenn alle anderen gelöst sind.</span></div><div class="arch">${figAv(0)}<div><q>${FIG.f0}</q><small>${FIG.l}</small>${VK['clara.f0']?Lh`<button class="tg vob" data-vo="clara.f0" data-vc="sheet">Anhören</button>`:''}</div></div><h3 class="f0h">Was man über Fach null weiß</h3>${VK['clara.f0w']?Lh`<div class="vow f0vo"><button class="tg vob" data-vo="clara.f0w" data-vc="sheet">Clara liest vor</button></div>`:''}<ol class="f0sp">${FIG.f0s.map(x=>`<li>${esc(x)}</li>`).join('')}<li class="aunt"><q>${esc(FIG.f0aunt)}</q><small>${FIG.l}</small></li>${Array.from({length:Math.max(0,more)},()=>Lh`<li class="zu">Noch verborgen · kommt mit einem der nächsten Fundstücke</li>`).join('')}</ol>
+function fachNull(){const n=fundAll().length,more=FUNDN-1-FIG.f0s.length;openSheet(Lh`<img class="shimg" style="aspect-ratio:16/9" src="${IMG('fach_null_b')}" alt=""><div class="shx"><h2 style="font-size:24px">Fach null</h2>${X}</div>
+  <div class="f0etk"><small>Etikett am Fach</small><span>Erst wenn alle anderen gelöst sind.</span></div>${tfa('ankuend')}<div class="arch">${figAv(0)}<div><q>${FIG.f0}</q><small>${FIG.l}</small>${VK['clara.f0']?Lh`<button class="tg vob" data-vo="clara.f0" data-vc="sheet">Anhören</button>`:''}</div></div><h3 class="f0h">Was man über Fach null weiß</h3>${VK['clara.f0w']?Lh`<div class="vow f0vo"><button class="tg vob" data-vo="clara.f0w" data-vc="sheet">Clara liest vor</button></div>`:''}<ol class="f0sp">${FIG.f0s.map(x=>`<li>${esc(x)}</li>`).join('')}<li class="aunt"><q>${esc(FIG.f0aunt)}</q><small>${FIG.l}</small></li>${window.tfArchiv?tfArchiv.wissen():Array.from({length:Math.max(0,more)},()=>Lh`<li class="zu">Noch verborgen · kommt mit einem der nächsten Fundstücke</li>`).join('')}</ol>
   <h3 class="f0h">Offene Fragen</h3><ul class="f0ql">${FIG.f0q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
-  <p class="note" style="text-align:left">${n?Lt('Du hast schon einen Schlüssel. Wohin er gehört, verraten die nächsten Akten.'):Lt('Löse Akten, um herauszufinden, was in Fach null gehört.')}</p>`);const a=voOnce('clara.f0',{ctx:'sheet'});voOnce('clara.f0w',{ctx:'sheet',q:a})}
-function fundRes(){return Lh`<div class="fund1"><img src="${IMG('fund_schluessel')}" alt=""><h3>Zwischen den letzten Seiten</h3><p>Als du die Akte schließt, fällt etwas heraus: ein kleiner Messingschlüssel an einem roten Faden. Auf dem Anhänger steht nur eine Null.</p><q>${FIG.res}</q><small>${FIG.l}</small>${VK['clara.res']?Lh`<button class="tg vob" data-vo="clara.res" data-vc="res">Anhören</button>`:''}<button class="btn ghost" id="toArch">Zum Archiv</button></div>`}
+  <p class="note" style="text-align:left">${n>1?'':n?Lt('Du hast schon einen Schlüssel. Wohin er gehört, verraten die nächsten Akten.'):Lt('Löse Akten, um herauszufinden, was in Fach null gehört.')}</p>`);const a=voOnce('clara.f0',{ctx:'sheet'});voOnce('clara.f0w',{ctx:'sheet',q:a})}
+function fundRes(){return Lh`<div class="fund1"><img src="${IMG('fund_schluessel')}" alt=""><h3>Zwischen den letzten Seiten</h3><p>Als du die Akte schließt, fällt etwas heraus: ein kleiner Messingschlüssel an einem roten Faden. Auf dem Anhänger steht nur eine Null.</p><q>${FIG.res}</q><small>${FIG.l}</small>${VK['clara.res']?Lh`<button class="tg vob" data-vo="clara.res" data-vc="res">Anhören</button>`:''}${tfa('resK')}<button class="btn ghost" id="toArch">Zum Archiv</button></div>`}
 
 /* =========== Fassung 8: Vergleich mit der echten Ermittlung ===========
    Nur nach gelöstem Fall. Belege: Friedländer, Interessante Kriminal-Prozesse Bd. 6 (1912), S. 286–287 und 308 (Selbstmord angenommen,
@@ -5048,6 +5051,11 @@ function tfStock(sek){
   const h=$('#hintTop');h.classList.add('ruf');setTimeout(()=>h.classList.remove('ruf'),15000)}
 setInterval(()=>{tfWeg();tfStock(5)},5000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)return;tfWeg();if(S.solved)return;const w=(S.started?tfWo():'Vor dem Fall')+' · '+tfBild()+' · '+LANG;if(w===tfPl)return;tfPl=w;tfz(TFF+' Pause',w,tfMin())});
+/* =========== Der Weg zu Fach null (/lp/archiv/archiv.js) =========== */
+window.tfArchivCtx=()=>({fall:1,lang:LANG,S,name:S.pn||'',ton:()=>!!S.snd&&tonOn('f')&&TON.f>0,stimme:()=>!!S.snd&&tonOn('v')&&TON.v>0,laut:()=>Math.max(0,Math.min(1,TON.v/100)),
+  still:()=>{voStop();if(vxCur)voxStop()},start:()=>{tfArchiv.ergaenze(FUND,FIMG);renderHome();if(S.solved&&$('#p-sol').classList.contains('on'))tab('sol')},
+  neu:()=>{if($('#home').classList.contains('on'))renderHome();document.querySelectorAll('#p-sol [data-tfa="szene"]').forEach(b=>{if(!tfArchiv.wartet())b.remove()});if($('#sheet').classList.contains('on')&&$('#shBody .f0sp'))fachNull()},
+  blattZu:()=>{if($('#sheet').classList.contains('on'))closeSheet()},archiv:()=>show('home'),alle:()=>{show('home');setTimeout(()=>{const l=$('#locked');l&&l.scrollIntoView({block:'center'})},80)},mail:()=>paywall(null),zumFall:()=>{show('home');$('#case1').click()}});
 renderHome();
 }
 </script>
