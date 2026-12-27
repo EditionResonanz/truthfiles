@@ -23,7 +23,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -77,6 +77,7 @@ class Themen:
         if d['id'] == 'valentin': return f'<a class="btn big" href="#vorladung">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l, LAND[l][0])}">{e(t["btn2"])}</a>'
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
+        if d['id'] == 'hoeren': return f'<a class="btn big" href="{self.los(d["ton"], 2)}">{e(t["btn"])}</a>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
     # ---------- der eigene Teil je Thema ----------
@@ -203,7 +204,7 @@ class Themen:
 </section>'''
 
     def hoer(self, t, l):
-        b = self.b; st = ''
+        b = self.b; st = ''; h = next(x for x in self.D if x['id'] == 'hoeren'); v = h[l]['auf_hoer']
         rolle = {}
         for n in (2, 3):
             for p in b['F'][n][l]['people']: rolle[p['id']] = p['r']
@@ -218,7 +219,8 @@ class Themen:
   <div class="inner"><h2 class="rv">{e(t["stimmen_h"])}</h2><p class="lead rv">{e(t["stimmen_p"])}</p><ul class="stimmen">{st}</ul></div>
 </section>
 <section class="band paper unterband"><div class="inner"><h2 class="rv">{e(t["unter_h"])}</h2><div class="unter">{unter}</div></div></section>
-<section class="band kiband"><div class="inner rv"><h2>{e(t["ki_h"])}</h2><p class="lead">{e(t["ki_p"])}</p></div></section>'''
+<section class="band kiband"><div class="inner rv"><h2>{e(t["ki_h"])}</h2><p class="lead">{e(t["ki_p"])}</p></div></section>
+<section class="band"><div class="inner zwei" style="align-items:center"><div class="rv"><h2>{e(v[0])}</h2><p class="lead">{e(v[1])}</p><p class="tknopf"><a class="btn ghost" href="../{h[l]["slug"]}/">{e(v[2])}</a></p></div><img class="rv" src="{R}lp/hoeren/titel.webp" alt="" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)"></div></section>'''
 
     def fern(self, t, l):
         """Paare auf Entfernung: ein Rätsel in zwei Hälften (lp/fern.js). Ohne Skript stehen beide Hälften und die Auflösung lesbar da."""
@@ -413,6 +415,79 @@ class Themen:
   <div class="rv"><h2>{e(t["fall_h"])}</h2><p class="lead">{e(t["fall_p"].format(fall=b["txt"](l, n0)["case_h"], p=p, i=i, lu=lu))}</p><p class="tknopf"><a class="btn" href="{self.los(l, n0)}">{e(t["fall_btn"])}</a> <a class="btn ghost" href="../{self.weg("raetsel", l)}">{e(t["fall_btn2"])}</a></p></div>
 </div></section>'''
 
+    # ---------- Hörübungen: sechs Aussagen aus Akt I mit Fragen, fehlerhaftem Protokoll und Arbeitsblatt ----------
+    # Aufnahmen, Zeiten und Aufgaben je Tonsprache in src/hoeren/<ton>.json und lp/hoeren/<ton>/, Bedienung in lp/hoeren.js, Gestaltung in lp/hoeren.css.
+    # Die Texte der Aufnahmen stehen vollständig in der Seite, die falschen Protokolle baut erst das Skript.
+    def hdaten(self, ton):
+        if not hasattr(self, '_h'): self._h = {}
+        if ton not in self._h: self._h[ton] = json.load(open(os.path.join(self.b['ROOT'], 'src', 'hoeren', ton + '.json'), encoding='utf-8'))
+        return self._h[ton]
+    def hname(self, t, h, i): return t['namen'].get(i, h['leute'][i]['name'])
+    def hoeren(self, t, l):
+        b = self.b; d = next(x for x in self.D if x['id'] == 'hoeren'); ton = d['ton']; h = self.hdaten(ton); u = t['ui']; fremd = l != ton
+        name = lambda i: self.hname(t, h, i); mp3 = lambda i: f'{R}lp/hoeren/{ton}/{i}.mp3'; zeit = lambda s: f'{int(s + .5) // 60}:{int(s + .5) % 60:02d}'
+        saetze = lambda x: [' '.join(x['w'][a:z]) for a, z in zip(x['s'], x['s'][1:] + [len(x['w'])])]
+        def kopf(i, erst):
+            p = h['leute'][i]
+            return (f'<a href="#{i}" data-z="{i}"{" aria-current=" + chr(34) + "true" + chr(34) if erst else ""}><img src="{R}lp/hoeren/{i}_k.webp" alt="" width="176" height="176"><b>{e(p["name"].split()[-1])}</b></a>')
+        stufen = sorted({p['stufe'] for p in h['leute'].values()})
+        leiste = ''.join(f'<div><p>{e(u["stufe"].format(s=s))}</p>{"".join(kopf(i, i == h["reihe"][0]) for i in h["reihe"] if h["leute"][i]["stufe"] == s)}</div>' for s in stufen)
+        def karte(i, erst):
+            p = h['leute'][i]; rolle = t['leute'][i][0]
+            return f'<figure class="hkarte" data-z="{i}"><div><img src="{R}lp/lebend/fall{p["fall"]}/{i}.webp" alt="{e(name(i))}, {e(rolle)}" width="900" height="1200"{" fetchpriority=" + chr(34) + "high" + chr(34) if erst else " loading=" + chr(34) + "lazy" + chr(34)}></div><figcaption>{e(name(i))}</figcaption></figure>'
+        def zeuge(i, erst):
+            p = h['leute'][i]; rolle, lage, _ = t['leute'][i]
+            frage = lambda f: f'<li><p>{e(f["q"])}</p><ul>{"".join(f"<li>{e(a)}</li>" for a in f["a"])}</ul></li>'
+            loesung = ' '.join(f'{n + 1}. {f["a"][f["r"]]}' for n, f in enumerate(p['fragen']))
+            text = ''.join(f'<div class="hstueck" data-t="{n}"><p class="hq" lang="{ton}">{e(x["q"])}</p><p class="ha" lang="{ton}">{" ".join(f"<span>{e(z)}</span>" for z in saetze(x))}</p>' + (f'<p class="hue">{e(x["ue"][l][1])}</p>' if fremd else '') + '</div>' for n, x in enumerate(p['teile']))
+            vok = ''.join(f'<div><dt lang="{ton}">{e(v["w"])}</dt><dd>{e(v[l])}</dd></div>' for v in p['vok'])
+            return f'''<article class="zeuge" id="{i}">
+      {"" if erst else karte(i, False)}
+      <header><h2>{e(name(i))}</h2><p class="hrolle">{e(rolle)}</p><p class="hlage">{e(lage)}</p></header>
+      <audio class="ohnejs" controls preload="none" src="{mp3(i)}"></audio>
+      <section class="hteil"><h3>{e(u["tabs"][0])}</h3><p class="hwas">{e(u["fragen_p"])}</p><ol class="hfragen" lang="{ton}">{"".join(map(frage, p["fragen"]))}</ol><details class="ohnejs"><summary>{e(u["loes"])}</summary><p lang="{ton}">{e(loesung)}</p></details></section>
+      <section class="hteil"><h3>{e(u["text"])}</h3><p class="hwas nurjs">{e(u["lesen_p"])}</p><div class="htext">{text}</div><h3>{e(u["vok"])}</h3><dl class="hvok">{vok}</dl></section>
+    </article>'''
+        js = {'r': R, 'ton': ton, 'ui': {k: v for k, v in u.items() if k not in ('ohne', 'zeugen', 'stufe', 'text', 'vok', 'lesen_p', 'fragen_p')}, 'reihe': h['reihe'],
+              'leute': {i: {'name': name(i), 'orig': p['name'], 'ort': p['ort'], 'dauer': p['dauer'], 'wort': p['wort'], 'sinn': p['sinn'][l], 'teile': [{k: x[k] for k in ('k', 't', 'd', 'q', 'w', 'z', 's', 'sz')} for x in p['teile']], 'fragen': [{k: f[k] for k in ('r', 't', 's')} for f in p['fragen']], 'fehler': p['fehler']} for i, p in h['leute'].items()}}
+        daten = json.dumps(js, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+        zeilen = ''.join(f'<tr><th scope="row"><a href="#{i}" data-z="{i}">{e(t["leute"][i][2])}</a><span>{e(name(i))}, {e(h["leute"][i]["ort"].split(",")[0] if l == ton else t["leute"][i][1].split(".")[0].split(",")[0])}</span></th><td>{h["leute"][i]["stufe"]}</td><td>{zeit(h["leute"][i]["dauer"])}</td><td>{h["leute"][i]["wpm"]}</td><td>{e(t["akz"][h["leute"][i]["akzent"]])}</td></tr>' for i in h['reihe'])
+        spalten = ''.join(f'<th scope="col">{e(x)}</th>' for x in t['tab_kopf'])
+        quellen = ', '.join(f'<a href="{e(a)}" rel="noopener">{e(x)}</a>' for x, a in t['quellen'])
+        pdf = f'lp/hoeren/{l}/{t["pdf"]["datei"]}'; pfad = os.path.join(b['ROOT'], pdf); seiten, mb = 0, 0
+        if os.path.exists(pfad):
+            roh = open(pfad, 'rb').read(); seiten = len(re.findall(rb'/Type\s*/Page[^s]', roh)); mb = len(roh) / 1e6
+        groesse = t['blatt_gr'].format(n=seiten, m=f'{mb:.1f}'.replace('.', '.' if l == 'en' else ','))
+        return f'''<section class="hoerraum" id="aufnahmen">
+  <div class="hbuehne"><div class="htisch"><picture><source media="(max-width:639px),(max-width:879px) and (min-height:481px)" srcset="{R}lp/hoeren/tisch_h.webp"><img src="{R}lp/hoeren/tisch_g.webp" alt="" width="1800" height="1325" fetchpriority="high"></picture><i class="hspule"></i><i class="hspule"></i>{karte(h["reihe"][0], True)}</div></div>
+  <div class="hkopf"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p><noscript><p class="hohne">{e(u["ohne"])}</p></noscript></div>
+  <nav class="hleute nurjs" aria-label="{e(u["zeugen"])}">{leiste}</nav>
+  <div class="hakte">
+    {"".join(zeuge(i, i == h["reihe"][0]) for i in h["reihe"])}
+  </div>
+  <div class="hspieler nurjs"></div>
+  <script type="application/json" id="hoeren-daten">{daten}</script>
+</section>
+<section class="band hende nurjs" id="schlussraetsel">
+  <div class="inner"><h2>{e(t["ende_h"])}</h2><p class="lead">{e(t["ende_p"])}</p><div class="hendspiel"></div><p class="tknopf" hidden><a class="btn big" href="{self.los(ton, 2)}">{e(t["btn"])}</a></p></div>
+</section>
+<section class="band paper huebersicht">
+  <div class="inner"><h2 class="rv">{e(t["tab_h"])}</h2><p class="lead rv">{e(t["tab_p"])}</p>
+    <table class="rv"><thead><tr>{spalten}</tr></thead><tbody>{zeilen}</tbody></table></div>
+</section>
+<section class="band hweg">
+  <div class="inner zwei"><div><h2 class="rv">{e(t["weg_h"])}</h2><ol class="hschritte rv">{"".join(f"<li><h3>{e(x)}</h3><p>{e(y)}</p></li>" for x, y in t["weg"])}</ol></div>
+  <div class="hpruef rv"><h2>{e(t["pruef_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["pruef"])}<p class="hquelle">{e(t["quelle"])}{chr(160) if l == "fr" else ""}: {quellen}</p></div></div>
+</section>
+<section class="band paper hblatt">
+  <div class="inner zwei"><a class="hblattbild rv" href="{R}{pdf}" tabindex="-1" aria-hidden="true"><img src="{R}lp/hoeren/{l}/blatt.webp" alt="{e(t["blatt_alt"])}" width="900" height="1196" loading="lazy"></a>
+  <div class="rv"><h2>{e(t["blatt_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["blatt"])}<p class="tknopf"><a class="btn" href="{R}{pdf}" download data-blatt>{e(t["blatt_btn"])}</a> <span>{e(groesse)}</span></p></div></div>
+</section>
+<section class="band hspiel">
+  <div class="inner zwei"><div class="rv"><h2>{e(t["spiel_h"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["spiel"])}<p class="tknopf"><a class="btn" href="{self.los(ton, 2)}">{e(t["btn"])}</a> <a class="btn ghost" href="../#board">{e(t["spiel_btn2"])}</a></p></div>
+  <a class="rv" href="../{b["slug"](l, 2)}/" tabindex="-1" aria-hidden="true"><img src="{R}{b["COVER"][2]}.webp" alt="" width="800" height="450" loading="lazy"></a></div>
+</section>'''
+
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -482,10 +557,15 @@ class Themen:
              {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': l, 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in t['faq']]}]
         if d['id'] == 'wahr':
             g.append({'@type': 'ItemList', '@id': url + '#faelle', 'name': t['akten_h'], 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': b['txt'](l, n)['case_h'], 'url': b['case_url'](l, n)} for i, n in enumerate(LAND[l])]})
+        if d['id'] == 'hoeren':
+            h = self.hdaten(d['ton']); ton = d['ton']
+            g.append({'@type': 'LearningResource', '@id': url + '#uebungen', 'name': t['h1'], 'description': t['description'], 'url': url, 'inLanguage': ton, 'educationalLevel': sorted({p['stufe'] for p in h['leute'].values()}), 'learningResourceType': ['Listening exercise', 'Worksheet'],
+                      'teaches': 'English listening comprehension', 'isAccessibleForFree': True, 'typicalAgeRange': '16-', 'publisher': {'@id': f'{b["BASE"]}/#org'},
+                      'hasPart': [{'@type': 'AudioObject', 'name': t['leute'][i][2], 'contentUrl': f'{b["BASE"]}/lp/hoeren/{ton}/{i}.mp3', 'encodingFormat': 'audio/mpeg', 'duration': f'PT{round(p["dauer"])}S', 'inLanguage': ton, 'transcript': ' '.join(' '.join(x['w']) for x in p['teile'])} for i, p in ((i, h['leute'][i]) for i in h['reihe'])]})
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -501,6 +581,7 @@ class Themen:
             if i != 'raetsel': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>\n', '', out, count=1)
             out = out.replace('<script src="../../lp/zaehl.js"', js + '\n<script src="../../lp/zaehl.js"')
         if d['id'] == 'tag': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}img/tisch_h.webp" as="image" media="(max-width:700px)">\n<link rel="preload" href="{R}img/tisch_g.webp" as="image" media="(min-width:701px)">', out, count=1)   # die Seite beginnt mit dem Rätsel
+        if d['id'] == 'hoeren': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}lp/hoeren/tisch_h.webp" as="image" media="(max-width:639px),(max-width:879px) and (min-height:481px)">\n<link rel="preload" href="{R}lp/hoeren/tisch_g.webp" as="image" media="(min-width:880px),(min-width:640px) and (max-height:480px)">', out, count=1)   # die Seite beginnt mit dem Tonbandgerät
         if d['id'] in EIGENE:
             i = EIGENE[d['id']]
             for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v=1"></script>')):

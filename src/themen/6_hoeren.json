@@ -1,0 +1,1234 @@
+{
+ "id": "hoeren",
+ "ton": "en",
+ "bild": "lp/hoeren/titel",
+ "og": "lp/hoeren/og_{l}.jpg",
+ "de": {
+  "namen": {
+   "krause": "Wachtmeister Krause"
+  },
+  "slug": "englisch-hoerverstehen-ueben",
+  "fuss": "Englisch Hörverstehen üben",
+  "title": "Englisch Hörverstehen üben: 6 Krimi-Audios, B1 bis B2",
+  "description": "Sechs Zeugen sagen auf Englisch aus: zuhören, Fragen beantworten, Protokoll berichtigen. Hörübungen B1 und B2 mit Lösungen und Arbeitsblättern, gratis.",
+  "h1": "Englisch Hörverstehen üben mit sechs Krimizeugen",
+  "lead": "Hör dir sechs Aussagen auf Englisch an, beantworte die Fragen und berichtige das Protokoll, in dem sich die Nachtschicht vertippt hat. Kostenlos, ohne Anmeldung, Niveau B1 bis B2.",
+  "btn": "London 1910 auf Englisch spielen",
+  "leute": {
+   "ames": [
+    "Lateinlehrer, 35",
+    "Chicago, 1924. Der vierzehnjährige Tommy ist nach der Schule nicht nach Hause gekommen. Kurz vorher hatte ihn sein Lehrer nachsitzen lassen.",
+    "Ein Lateinlehrer über seinen frechsten Schüler"
+   ],
+   "mathilde": [
+    "Köchin, 39",
+    "Paris, 1919. Ihre Schwester Hortense ist 1917 mit einem Verlobten aufs Land gefahren und nie zurückgekommen.",
+    "Eine Köchin über den Verlobten ihrer Schwester"
+   ],
+   "julius": [
+    "Fabrikant, 50",
+    "Chicago, 1924. Tommys Vater am Morgen danach: Sein Sohn ist verschwunden, und ein Fremder hat angerufen.",
+    "Ein Vater über den Abend, an dem sein Sohn verschwand"
+   ],
+   "krause": [
+    "Wachtmeister, 45",
+    "Silberberg in Sachsen, 1907. Am Hochzeitsmorgen sitzt der Bräutigam tot im Sessel. Für den Wachtmeister ist der Fall schon erledigt.",
+    "Ein Wachtmeister, der ungern Fragen stellt"
+   ],
+   "lucien": [
+    "Klavierstimmer, 24",
+    "Paris, 1919. Hortenses Sohn ist seit dem Krieg blind. Den Verlobten hat er nie gesehen, aber oft gehört.",
+    "Ein blinder Klavierstimmer, der Lügner am Atem erkennt"
+   ],
+   "dobbs": [
+    "Zugehfrau, 58",
+    "London, 1910. Die Sängerin Stella Prewitt ist seit fünf Monaten verschwunden. Agnes Dobbs hat bei ihr gekocht und geputzt.",
+    "Eine Londoner Zugehfrau über ihre laute Arbeitgeberin"
+   ]
+  },
+  "ui": {
+   "zeugen": "Zeuginnen und Zeugen",
+   "stufe": "Stufe {s}",
+   "play": "Abspielen",
+   "pause": "Anhalten",
+   "rueck": "5 Sekunden zurück",
+   "langsam": "Langsamer",
+   "normal": "Normales Tempo",
+   "pos": "Stelle in der Aufnahme",
+   "tabs": [
+    "Hören",
+    "Berichtigen",
+    "Nachlesen"
+   ],
+   "zahl": {
+    "4": "vier",
+    "5": "fünf",
+    "6": "sechs"
+   },
+   "fragen_p": "Hör dir die Aussage an und wähle zu jeder Frage die richtige Antwort.",
+   "falsch": "Das stimmt nicht. Hör dir die Stelle noch einmal an.",
+   "richtig": "Richtig:",
+   "alle": "Alle drei richtig. Jetzt das Protokoll: Die Nachtschicht hat sich vertippt.",
+   "zum": "Protokoll berichtigen",
+   "prot_p": "In diesem Protokoll stecken {n} falsche Wörter. Hör zu, lies mit und tippe jedes Wort an, das nicht stimmt.",
+   "passt": "„{w}“ stimmt.",
+   "was": "Was hast du gehört?",
+   "stelle": "Stelle anhören",
+   "daneben": "Das war es nicht. Hör noch einmal hin.",
+   "zu": "Schließen",
+   "hilfe": "Fehler zeigen",
+   "rest": "Noch {n} Fehler",
+   "rest1": "Noch ein Fehler",
+   "wort_p": "Die Anfangsbuchstaben der richtigen Wörter ergeben ein Lösungswort.",
+   "wort": "Lösungswort: {w}",
+   "sinn": "{w} heißt „{s}“.",
+   "weiter": "Weiter mit {n}",
+   "schluss": "Zum Schlussrätsel",
+   "lesen_p": "Das wurde wirklich gesagt. Tippe einen Satz an, um ihn zu hören.",
+   "ue_an": "Übersetzung zeigen",
+   "ue_aus": "Übersetzung ausblenden",
+   "vok": "Wörter aus dieser Aufnahme",
+   "neu": "Noch einmal von vorn",
+   "loes": "Lösung",
+   "text": "Text der Aufnahme",
+   "ende_zu": "Noch {n} Lösungswörter, dann kannst du die Tasten ordnen.",
+   "ende_zu1": "Noch ein Lösungswort, dann kannst du die Tasten ordnen.",
+   "ende_1": "Welches englische Wort beschreibt einen Zeugen, der nichts sagt? Drück die Tasten in der richtigen Reihenfolge.",
+   "ende_1ja": "SILENT, stumm. Und jetzt mit denselben sechs Tasten: Was musstest du die ganze Zeit tun?",
+   "ende_2ja": "LISTEN, zuhören. Gute Arbeit. Die nächsten Zeugen befragst du selbst.",
+   "ende_tipp": "Nächsten Buchstaben zeigen",
+   "ende_auch": "{w} gibt es im Englischen wirklich. Gesucht ist ein anderes Wort.",
+   "ende_nein": "{w} ist kein englisches Wort. Versuch es noch einmal.",
+   "fehler": "Die Aufnahme lädt gerade nicht. Prüf deine Verbindung und versuch es noch einmal.",
+   "ohne": "Ohne JavaScript kannst du alle Aufnahmen hören und die Texte lesen. Zum Berichtigen der Protokolle nimm das Arbeitsblatt."
+  },
+  "ende_h": "Das Schlussrätsel",
+  "ende_p": "Sechs Zeugen, sechs Lösungswörter. Ihre Anfangsbuchstaben ergeben zwei englische Wörter, die gut zu dieser Akte passen.",
+  "tab_h": "Die sechs Aufnahmen im Überblick",
+  "tab_p": "Alle Aussagen stammen aus dem ersten Akt unserer Krimifälle. Die Stufe haben wir selbst nach Wortschatz, Satzbau und Tempo eingeschätzt.",
+  "tab_kopf": [
+   "Aufnahme",
+   "Stufe",
+   "Länge",
+   "Wörter je Minute",
+   "Aussprache"
+  ],
+  "akz": {
+   "us": "USA",
+   "gb": "England",
+   "ldn": "London"
+  },
+  "weg_h": "So übst du mit einer Aufnahme",
+  "weg": [
+   [
+    "Erst nur hören",
+    "Spiel die ganze Aussage einmal ab, ohne mitzulesen. Wer spricht, worum geht es, wie ist die Stimmung?"
+   ],
+   [
+    "Dann die drei Fragen",
+    "Lies sie, bevor du zum zweiten Mal hörst. So weißt du, worauf du achten musst."
+   ],
+   [
+    "Jetzt jedes Wort",
+    "Im Protokoll klingt manches falsche Wort fast wie das richtige. An solchen Stellen lernt das Ohr am meisten."
+   ],
+   [
+    "Zuletzt nachsprechen",
+    "Lies den richtigen Text mit und sprich Satz für Satz nach. Ist dir jemand zu schnell, stell das Tempo langsamer."
+   ]
+  ],
+  "pruef_h": "Hörverstehen im Abitur",
+  "pruef": [
+   "Wie so eine Prüfung aussieht, zeigen die gemeinsamen Abituraufgaben der Länder. 2025 bestand das Hörverstehen Englisch auf grundlegendem Niveau aus drei Teilen. Jede Aufnahme lief zweimal, vorgesehen waren etwa 30 Minuten. Verlangt wurden Zuordnen, Ankreuzen und das Ergänzen einer Tabelle.",
+   "Die drei Fragen zu jedem Zeugen sind zum Ankreuzen. Mit dem Protokoll übst du das genaue Hinhören, das du beim Ergänzen brauchst. Ob Hörverstehen in deinem Abitur vorkommt, legt dein Bundesland fest."
+  ],
+  "quelle": "Quelle",
+  "blatt_h": "Arbeitsblätter für Unterricht und Nachhilfe",
+  "blatt": [
+   "Zu jeder Aufnahme gibt es ein Blatt mit den drei Fragen, dem fehlerhaften Protokoll und den Kästchen für das Lösungswort. Dahinter stehen die Lösungen mit vollständigem Text und Wortliste. Über den Code auf dem Blatt hört jeder die Aufnahme am eigenen Handy.",
+   "Du darfst die Blätter für deine Klasse ausdrucken und kopieren und die Aufnahmen im Unterricht abspielen. Geeignet ab etwa 16 Jahren: Es geht um vermisste Menschen und um einen Todesfall, den die Polizei für einen Suizid hält."
+  ],
+  "blatt_btn": "Arbeitsblätter als PDF laden",
+  "blatt_gr": "{n} Seiten, {m} MB",
+  "blatt_alt": "Arbeitsblatt zur Aussage von Vernon Ames mit drei Fragen und dem fehlerhaften Protokoll",
+  "spiel_h": "Und jetzt ein ganzer Fall auf Englisch",
+  "spiel": [
+   "Diese sechs Stimmen gehören zu Truth Files, einem Krimispiel nach wahren Fällen. Du befragst die Zeugen selbst, legst ihnen Indizien vor und klagst am Ende jemanden an. Auf Englisch steckt in jedem Fall rund eine Stunde gesprochene Sprache oder mehr, jede Zeile auch zum Mitlesen. Entgeht dir etwas, stellst du mitten im Fall auf Deutsch um und wieder zurück.",
+   "Der erste Akt jedes Falls ist kostenlos, ohne Anmeldung."
+  ],
+  "spiel_btn2": "Alle Fälle ansehen",
+  "fakten_h": "Das Wichtigste auf einen Blick",
+  "fakten": [
+   [
+    "Stufe",
+    "B1 bis B2, eigene Einschätzung"
+   ],
+   [
+    "Umfang",
+    "6 Aufnahmen von 29 bis 53 Sekunden, 18 Fragen, 29 Tippfehler in den Protokollen"
+   ],
+   [
+    "Preis",
+    "kostenlos, ohne Anmeldung und ohne Werbung"
+   ],
+   [
+    "Aussprache",
+    "amerikanisch, britisch, London"
+   ],
+   [
+    "Stimmen und Bilder",
+    "mit Hilfe künstlicher Intelligenz erstellt"
+   ],
+   [
+    "Läuft auf",
+    "Handy, Tablet und Rechner, direkt im Browser"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ]
+  ],
+  "faq_h": "Fragen zu den Hörübungen",
+  "faq": [
+   {
+    "q": "Welche Stufe haben die Hörübungen?",
+    "a": "Drei Aufnahmen entsprechen nach unserer Einschätzung B1, drei B2. Bei B1 sind die Sätze klar und die Stimmen ruhig, bei B2 kommen knappe Antworten, Redewendungen und ein Londoner Tonfall dazu. Wenn du unsicher bist, fang mit Vernon Ames an."
+   },
+   {
+    "q": "Kosten die Übungen etwas?",
+    "a": "Nein. Aufnahmen, Fragen, Lösungen und Arbeitsblätter sind kostenlos, ohne Konto und ohne Werbung. Welche Lösungswörter du schon hast, merkt sich nur dein eigener Browser."
+   },
+   {
+    "q": "Darf ich das Material im Unterricht verwenden?",
+    "a": "Ja, in Schulen, Sprachschulen, Volkshochschulen und in der Nachhilfe. Du darfst die Blätter ausdrucken und kopieren und die Aufnahmen vorspielen. Bitte lade die Dateien nicht woanders hoch, ein Link auf diese Seite reicht."
+   },
+   {
+    "q": "Ist das britisches oder amerikanisches Englisch?",
+    "a": "Beides. Vernon Ames, Julius Kessler, Mathilde Roussel und Lucien Carrel klingen amerikanisch, Wachtmeister Krause britisch und Agnes Dobbs nach London."
+   },
+   {
+    "q": "Sprechen hier echte Menschen?",
+    "a": "Nein. Die Stimmen sind mit künstlicher Intelligenz erzeugt, und auch die gemalten Bilder sind mit Hilfe einer KI entstanden. Jede Aufnahme haben wir mit ihrem Text verglichen, damit beides übereinstimmt."
+   },
+   {
+    "q": "Wie gehen die Fälle aus?",
+    "a": "Das bleibt hier offen. In Truth Files findest du es selbst heraus: Du befragst dieselben Zeugen, prüfst ihre Aussagen an den Indizien und erhebst Anklage. Akt I ist in jedem Fall kostenlos."
+   }
+  ],
+  "schluss_h": "Die nächsten Zeugen befragst du selbst.",
+  "pdf": {
+   "titel": "Aussage {n}",
+   "datei": "Truth-Files-Hoerverstehen-Englisch-B1-B2.pdf",
+   "name": "Name",
+   "datum": "Datum",
+   "hoer": "Aufnahme hören",
+   "a": "Hören und ankreuzen",
+   "b": "Protokoll berichtigen",
+   "b_p": "Die Nachtschicht hat sich {n}-mal vertippt. Streich jedes falsche Wort durch und schreib das richtige darüber.",
+   "c": "Lösungswort",
+   "c_p": "Anfangsbuchstaben der richtigen Wörter, von oben nach unten",
+   "loes": "Lösungen",
+   "vok": "Wortliste",
+   "fuss": "Kostenlos für den Unterricht: drucken, kopieren und vorspielen erlaubt. Stimmen und Bilder mit Hilfe künstlicher Intelligenz erstellt.",
+   "ende": "Schlussrätsel: Die sechs Anfangsbuchstaben L, N, T, I, E, S ergeben SILENT und LISTEN.",
+   "antw": "Fragen",
+   "wort": "Lösungswort",
+   "text": "Text mit den richtigen Wörtern"
+  },
+  "quellen": [
+   [
+    "IQB: Aufgabe Hörverstehen Englisch 2025 (PDF)",
+    "https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_Englisch/2025EHoerverstehengrundlegend1_Aufgabe.pdf"
+   ]
+  ],
+  "auf_hoer": [
+   "Dieselben Stimmen, auf Englisch",
+   "Sechs Zeugen sagen auf Englisch aus. Du beantwortest Fragen und berichtigst das Protokoll der Nachtschicht: Hörübungen für B1 und B2, mit Arbeitsblättern zum Ausdrucken.",
+   "Zu den Hörübungen"
+  ]
+ },
+ "en": {
+  "namen": {
+   "krause": "Sergeant Krause"
+  },
+  "slug": "english-listening-practice-b1-b2",
+  "fuss": "English listening practice",
+  "title": "English Listening Practice B1–B2: 6 Crime Recordings",
+  "description": "Listen to six crime witnesses, answer the questions and correct the faulty reports. Free B1 and B2 listening exercises with answers, transcripts and worksheets.",
+  "h1": "English listening practice with six crime witnesses",
+  "lead": "Listen to six statements, answer the questions, then correct the report that a tired night shift typed with mistakes. Free, no sign-up, levels B1 to B2.",
+  "btn": "Play London 1910 in English",
+  "leute": {
+   "ames": [
+    "Latin teacher, 35",
+    "Chicago, 1924. Fourteen-year-old Tommy did not come home from school. Not long before, his teacher had kept him in after class.",
+    "A Latin teacher talks about his cheekiest pupil"
+   ],
+   "mathilde": [
+    "Cook, 39",
+    "Paris, 1919. In 1917 her sister Hortense went to the country with a fiancé and never came back.",
+    "A cook talks about her sister’s fiancé"
+   ],
+   "julius": [
+    "Manufacturer, 50",
+    "Chicago, 1924. Tommy’s father on the morning after: his son is missing, and a stranger has telephoned.",
+    "A father describes the evening his son disappeared"
+   ],
+   "krause": [
+    "Police sergeant, 45",
+    "Silberberg in Saxony, 1907. On the wedding morning, the bridegroom is found dead in his armchair. For the sergeant, the case is already closed.",
+    "A policeman who does not like asking questions"
+   ],
+   "lucien": [
+    "Piano tuner, 24",
+    "Paris, 1919. Hortense’s son has been blind since the war. He never saw the fiancé, but he often heard him.",
+    "A blind piano tuner knows liars by their breath"
+   ],
+   "dobbs": [
+    "Charwoman, 58",
+    "London, 1910. The singer Stella Prewitt has been missing for five months. Agnes Dobbs cooked and cleaned for her.",
+    "A Londoner talks about the loud woman she worked for"
+   ]
+  },
+  "ui": {
+   "zeugen": "Witnesses",
+   "stufe": "Level {s}",
+   "play": "Play",
+   "pause": "Pause",
+   "rueck": "Back 5 seconds",
+   "langsam": "Slower",
+   "normal": "Normal speed",
+   "pos": "Position in the recording",
+   "tabs": [
+    "Listen",
+    "Correct",
+    "Read"
+   ],
+   "zahl": {
+    "4": "four",
+    "5": "five",
+    "6": "six"
+   },
+   "fragen_p": "Listen to the statement and choose the right answer to each question.",
+   "falsch": "That is not right. Listen to this part again.",
+   "richtig": "Right:",
+   "alle": "All three are right. Now for the report: the night shift made typing mistakes.",
+   "zum": "Correct the report",
+   "prot_p": "There are {n} wrong words in this report. Listen, read along and tap every word that does not match.",
+   "passt": "“{w}” is correct.",
+   "was": "What did you hear?",
+   "stelle": "Listen to this part",
+   "daneben": "Not that one. Listen again.",
+   "zu": "Close",
+   "hilfe": "Show me a mistake",
+   "rest": "{n} mistakes left",
+   "rest1": "One mistake left",
+   "wort_p": "The first letters of the right words make a solution word.",
+   "wort": "Solution word: {w}",
+   "sinn": "{w}: {s}.",
+   "weiter": "Next: {n}",
+   "schluss": "Go to the final puzzle",
+   "lesen_p": "This is what was really said. Tap a sentence to hear it.",
+   "ue_an": "",
+   "ue_aus": "",
+   "vok": "Words from this recording",
+   "neu": "Start again",
+   "loes": "Answer",
+   "text": "Transcript",
+   "ende_zu": "Find {n} more solution words, then you can put the keys in order.",
+   "ende_zu1": "Find one more solution word, then you can put the keys in order.",
+   "ende_1": "Which word describes a witness who says nothing? Press the keys in the right order.",
+   "ende_1ja": "SILENT. Now use the same six keys again: what did you have to do all this time?",
+   "ende_2ja": "LISTEN. Good work. The next witnesses are yours to question.",
+   "ende_tipp": "Show the next letter",
+   "ende_auch": "{w} is a real English word, but we are looking for another one.",
+   "ende_nein": "{w} is not an English word. Try again.",
+   "fehler": "The recording will not load right now. Check your connection and try again.",
+   "ohne": "Without JavaScript you can play all recordings and read the transcripts. To correct the reports, use the worksheet."
+  },
+  "ende_h": "The final puzzle",
+  "ende_p": "Six witnesses, six solution words. Their first letters make two English words that fit this file rather well.",
+  "tab_h": "The six recordings at a glance",
+  "tab_p": "All statements come from the first act of our mystery cases. We set the level ourselves, by vocabulary, grammar and speed.",
+  "tab_kopf": [
+   "Recording",
+   "Level",
+   "Length",
+   "Words per minute",
+   "Accent"
+  ],
+  "akz": {
+   "us": "American",
+   "gb": "British",
+   "ldn": "London"
+  },
+  "weg_h": "How to work with a recording",
+  "weg": [
+   [
+    "Just listen first",
+    "Play the whole statement once without reading. Who is speaking, what is it about, how do they feel?"
+   ],
+   [
+    "Then the three questions",
+    "Read them before you listen for the second time. Now you know what to listen for."
+   ],
+   [
+    "Now every word",
+    "In the report, some wrong words sound almost like the right ones. These are the places where your ear learns most."
+   ],
+   [
+    "Say it yourself",
+    "Read the correct text while you listen and repeat it sentence by sentence. If someone is too fast, slow the recording down."
+   ]
+  ],
+  "pruef_h": "What B1 and B2 mean for listening",
+  "pruef": [
+   "The levels come from the Council of Europe. At B1 you can follow the main points of clear, standard speech about familiar things. At B2 you can follow normal speech, live or recorded, about topics you know and topics that are new to you.",
+   "Ames, Roussel and Kessler speak in clear sentences about everyday things, so we put them at B1. Krause, Carrel and Dobbs are B2: short answers, idioms and a London accent."
+  ],
+  "quelle": "Source",
+  "blatt_h": "Worksheets for teachers and tutors",
+  "blatt": [
+   "There is one sheet for each recording, with the three questions, the faulty report and boxes for the solution word. The answer pages follow, with the full transcript and a word list. A code on the sheet lets everyone play the recording on their own phone.",
+   "You may print and copy the sheets for your class and play the recordings in lessons. Suitable from about 16: the statements are about missing people and a death that the police treat as suicide."
+  ],
+  "blatt_btn": "Download the worksheets (PDF)",
+  "blatt_gr": "{n} pages, {m} MB",
+  "blatt_alt": "Worksheet for the statement of Vernon Ames with three questions and the faulty report",
+  "spiel_h": "Ready for a whole case in English?",
+  "spiel": [
+   "These six voices belong to Truth Files, a mystery game based on true cases. You question the witnesses yourself, show them the evidence and accuse someone in the end. Each case has about an hour of spoken English or more, and you can read every line. If a sentence is too hard, switch to German, French, Italian or Spanish in the middle of the case and back again.",
+   "The first act of every case is free, no sign-up needed."
+  ],
+  "spiel_btn2": "See all cases",
+  "fakten_h": "The essentials at a glance",
+  "fakten": [
+   [
+    "Level",
+    "B1 to B2, our own estimate"
+   ],
+   [
+    "Contents",
+    "6 recordings of 29 to 53 seconds, 18 questions, 29 typing mistakes in the reports"
+   ],
+   [
+    "Price",
+    "free, no sign-up, no ads"
+   ],
+   [
+    "Accents",
+    "American, British, London"
+   ],
+   [
+    "Voices and pictures",
+    "made with the help of artificial intelligence"
+   ],
+   [
+    "Works on",
+    "phone, tablet and computer, right in the browser"
+   ],
+   [
+    "Age",
+    "16+"
+   ]
+  ],
+  "faq_h": "Questions about the listening exercises",
+  "faq": [
+   {
+    "q": "What level are the listening exercises?",
+    "a": "We put three recordings at B1 and three at B2. At B1 the sentences are clear and the voices are calm. At B2 you get short answers, idioms and a London accent. If you are not sure, start with Vernon Ames."
+   },
+   {
+    "q": "Are the exercises free?",
+    "a": "Yes. The recordings, questions, answers and worksheets are free, with no account and no ads. Only your own browser remembers which solution words you have found."
+   },
+   {
+    "q": "Can I use the material in class?",
+    "a": "Yes, in schools, language schools, evening classes and private lessons. You may print and copy the sheets and play the recordings. Please do not upload the files anywhere else; a link to this page is enough."
+   },
+   {
+    "q": "Is this British or American English?",
+    "a": "Both. Vernon Ames, Julius Kessler, Mathilde Roussel and Lucien Carrel sound American, Sergeant Krause sounds British and Agnes Dobbs is a Londoner."
+   },
+   {
+    "q": "Are these real people speaking?",
+    "a": "No. The voices are generated with artificial intelligence, and the painted portraits were made with the help of AI too. We compared every recording with its transcript to make sure they match."
+   },
+   {
+    "q": "How do the cases end?",
+    "a": "This page does not tell you. In Truth Files you find out for yourself: you question the same witnesses, check their words against the evidence and make a charge. Act I of every case is free."
+   }
+  ],
+  "schluss_h": "The next witnesses are yours to question.",
+  "pdf": {
+   "titel": "Statement {n}",
+   "datei": "Truth-Files-English-Listening-B1-B2.pdf",
+   "name": "Name",
+   "datum": "Date",
+   "hoer": "Play the recording",
+   "a": "Listen and choose",
+   "b": "Correct the report",
+   "b_p": "The night shift made {n} typing mistakes. Cross out every wrong word and write the right one above it.",
+   "c": "Solution word",
+   "c_p": "first letters of the right words, from top to bottom",
+   "loes": "Answers",
+   "vok": "Word list",
+   "fuss": "Free for teaching: you may print, copy and play it in class. Voices and pictures made with the help of artificial intelligence.",
+   "ende": "Final puzzle: the six first letters L, N, T, I, E, S make SILENT and LISTEN.",
+   "antw": "Questions",
+   "wort": "Solution word",
+   "text": "Transcript with the right words"
+  },
+  "quellen": [
+   [
+    "Council of Europe: CEFR descriptors (PDF)",
+    "https://rm.coe.int/1680a084b4"
+   ]
+  ],
+  "auf_hoer": [
+   "Learning English? Start with the witnesses",
+   "Six short statements at B1 and B2 level. Answer the questions and correct the report that the night shift typed with mistakes. Worksheets included.",
+   "Go to the listening practice"
+  ]
+ },
+ "fr": {
+  "namen": {
+   "krause": "Brigadier Krause"
+  },
+  "slug": "comprehension-orale-anglais-b1-b2",
+  "fuss": "Compréhension orale en anglais",
+  "title": "Compréhension orale anglais B1-B2 : 6 audios corrigés",
+  "description": "Six témoins déposent en anglais : écoutez, répondez, corrigez le procès-verbal. Exercices de compréhension orale B1 et B2 avec corrigés et fiches PDF, gratuits.",
+  "h1": "Compréhension orale en anglais avec six témoins",
+  "lead": "Écoutez six dépositions en anglais, répondez aux questions, puis corrigez le procès-verbal que l’équipe de nuit a tapé avec des fautes. Gratuit, sans inscription, niveaux B1 à B2.",
+  "btn": "Londres 1910 : jouer en anglais",
+  "leute": {
+   "ames": [
+    "Professeur de latin, 35 ans",
+    "Chicago, 1924. Tommy, quatorze ans, n’est pas rentré de l’école. Peu avant, son professeur l’avait mis en retenue.",
+    "Un professeur de latin parle de son élève le plus insolent"
+   ],
+   "mathilde": [
+    "Cuisinière, 39 ans",
+    "Paris, 1919. En 1917, sa sœur Hortense est partie à la campagne avec un fiancé et n’est jamais revenue.",
+    "Une cuisinière parle du fiancé de sa sœur"
+   ],
+   "julius": [
+    "Industriel, 50 ans",
+    "Chicago, 1924. Le père de Tommy, le lendemain matin : son fils a disparu et un inconnu a téléphoné.",
+    "Un père raconte le soir où son fils a disparu"
+   ],
+   "krause": [
+    "Brigadier de gendarmerie, 45 ans",
+    "Silberberg, en Saxe, 1907. Le matin des noces, le marié est retrouvé mort dans son fauteuil. Pour le brigadier, l’affaire est déjà classée.",
+    "Un brigadier qui n’aime pas poser de questions"
+   ],
+   "lucien": [
+    "Accordeur de pianos, 24 ans",
+    "Paris, 1919. Le fils d’Hortense est aveugle depuis la guerre. Il n’a jamais vu le fiancé, mais il l’a souvent entendu.",
+    "Un accordeur aveugle reconnaît les menteurs à leur souffle"
+   ],
+   "dobbs": [
+    "Femme de ménage, 58 ans",
+    "Londres, 1910. La chanteuse Stella Prewitt a disparu depuis cinq mois. Agnes Dobbs faisait la cuisine et le ménage chez elle.",
+    "Une Londonienne parle de sa bruyante patronne"
+   ]
+  },
+  "ui": {
+   "zeugen": "Témoins",
+   "stufe": "Niveau {s}",
+   "play": "Écouter",
+   "pause": "Pause",
+   "rueck": "Reculer de 5 secondes",
+   "langsam": "Plus lent",
+   "normal": "Vitesse normale",
+   "pos": "Position dans l’enregistrement",
+   "tabs": [
+    "Écouter",
+    "Corriger",
+    "Relire"
+   ],
+   "zahl": {
+    "4": "quatre",
+    "5": "cinq",
+    "6": "six"
+   },
+   "fragen_p": "Écoutez la déposition et choisissez la bonne réponse à chaque question.",
+   "falsch": "Ce n’est pas ça. Réécoutez ce passage.",
+   "richtig": "Exact :",
+   "alle": "Trois bonnes réponses. Place au procès-verbal : l’équipe de nuit a fait des fautes de frappe.",
+   "zum": "Corriger le procès-verbal",
+   "prot_p": "Ce procès-verbal contient {n} mots faux. Écoutez, suivez le texte et touchez chaque mot qui ne correspond pas.",
+   "passt": "« {w} » est juste.",
+   "was": "Qu’avez-vous entendu ?",
+   "stelle": "Écouter ce passage",
+   "daneben": "Ce n’est pas ce mot. Écoutez encore.",
+   "zu": "Fermer",
+   "hilfe": "Montrer une erreur",
+   "rest": "Encore {n} erreurs",
+   "rest1": "Encore une erreur",
+   "wort_p": "Les initiales des mots justes forment un mot mystère.",
+   "wort": "Mot mystère : {w}",
+   "sinn": "{w} signifie « {s} ».",
+   "weiter": "Continuer avec {n}",
+   "schluss": "Aller à la dernière énigme",
+   "lesen_p": "Voici ce qui a vraiment été dit. Touchez une phrase pour l’écouter.",
+   "ue_an": "Afficher la traduction",
+   "ue_aus": "Masquer la traduction",
+   "vok": "Vocabulaire de l’enregistrement",
+   "neu": "Recommencer",
+   "loes": "Réponse",
+   "text": "Texte de l’enregistrement",
+   "ende_zu": "Encore {n} mots mystères, et vous pourrez mettre les touches en ordre.",
+   "ende_zu1": "Encore un mot mystère, et vous pourrez mettre les touches en ordre.",
+   "ende_1": "Quel mot anglais décrit un témoin qui ne dit rien ? Appuyez sur les touches dans le bon ordre.",
+   "ende_1ja": "SILENT, silencieux. Et maintenant, avec les six mêmes touches : que fallait-il faire depuis le début ?",
+   "ende_2ja": "LISTEN, écouter. Beau travail. Les prochains témoins, c’est vous qui les interrogez.",
+   "ende_tipp": "Montrer la lettre suivante",
+   "ende_auch": "{w} existe bien en anglais, mais on cherche un autre mot.",
+   "ende_nein": "{w} n’est pas un mot anglais. Essayez encore.",
+   "fehler": "L’enregistrement ne se charge pas pour le moment. Vérifiez votre connexion et réessayez.",
+   "ohne": "Sans JavaScript, vous pouvez écouter tous les enregistrements et lire les textes. Pour corriger les procès-verbaux, utilisez la fiche à imprimer."
+  },
+  "ende_h": "La dernière énigme",
+  "ende_p": "Six témoins, six mots mystères. Leurs initiales forment deux mots anglais qui vont très bien à ce dossier.",
+  "tab_h": "Les six enregistrements en un coup d’œil",
+  "tab_p": "Toutes ces dépositions viennent du premier acte de nos affaires. Nous avons estimé le niveau nous-mêmes, d’après le vocabulaire, la grammaire et le débit.",
+  "tab_kopf": [
+   "Enregistrement",
+   "Niveau",
+   "Durée",
+   "Mots par minute",
+   "Accent"
+  ],
+  "akz": {
+   "us": "américain",
+   "gb": "britannique",
+   "ldn": "londonien"
+  },
+  "weg_h": "Comment travailler un enregistrement",
+  "weg": [
+   [
+    "D’abord, écouter",
+    "Passez la déposition entière une fois, sans lire. Qui parle, de quoi, dans quel état d’esprit ?"
+   ],
+   [
+    "Puis les trois questions",
+    "Lisez-les avant la deuxième écoute. Vous saurez ainsi à quoi faire attention."
+   ],
+   [
+    "Ensuite, chaque mot",
+    "Dans le procès-verbal, certains mots faux ressemblent beaucoup aux mots justes. C’est là que l’oreille apprend le plus."
+   ],
+   [
+    "Enfin, répéter",
+    "Suivez le texte corrigé et répétez phrase après phrase. Si la voix va trop vite, ralentissez l’enregistrement."
+   ]
+  ],
+  "pruef_h": "La compréhension de l’oral au bac",
+  "pruef": [
+   "Au lycée, les langues vivantes sont évaluées en contrôle continu, compréhension de l’oral comprise. Pour les candidats individuels, une note de service du 3 juillet 2026 fixe le cadre à partir de la session 2027 : un document audio ou vidéo de 1 min 30 au maximum, écouté trois fois à une minute d’intervalle, avec le droit de prendre des notes.",
+   "Le niveau visé est B2 pour la langue A et B1 pour la langue B. Les six enregistrements de cette page couvrent justement ces deux niveaux."
+  ],
+  "quelle": "Source",
+  "blatt_h": "Fiches à imprimer pour la classe",
+  "blatt": [
+   "Pour chaque enregistrement, une fiche réunit les trois questions, le procès-verbal fautif et les cases du mot mystère. Les corrigés suivent, avec le texte complet et le vocabulaire. Le code imprimé sur la fiche permet à chacun d’écouter l’enregistrement sur son téléphone.",
+   "Vous pouvez imprimer et photocopier les fiches pour votre classe et diffuser les enregistrements en cours. À partir de 16 ans environ : il est question de personnes disparues et d’une mort que la police prend pour un suicide."
+  ],
+  "blatt_btn": "Télécharger les fiches (PDF)",
+  "blatt_gr": "{n} pages, {m} Mo",
+  "blatt_alt": "Fiche sur la déposition de Vernon Ames, avec trois questions et le procès-verbal fautif",
+  "spiel_h": "Et maintenant, une affaire entière en anglais",
+  "spiel": [
+   "Ces six voix viennent de Truth Files, un jeu d’enquête inspiré d’affaires réelles. Vous interrogez vous-même les témoins, vous leur présentez des indices et vous finissez par accuser quelqu’un. En anglais, chaque affaire contient environ une heure de dialogues parlés, ou plus, et chaque réplique peut se lire. Une phrase vous échappe ? Passez au français en pleine enquête, puis revenez à l’anglais.",
+   "Le premier acte de chaque affaire est gratuit, sans inscription."
+  ],
+  "spiel_btn2": "Voir toutes les affaires",
+  "fakten_h": "L’essentiel en un coup d’œil",
+  "fakten": [
+   [
+    "Niveau",
+    "B1 à B2, selon notre estimation"
+   ],
+   [
+    "Contenu",
+    "6 enregistrements de 29 à 53 secondes, 18 questions, 29 fautes de frappe dans les procès-verbaux"
+   ],
+   [
+    "Prix",
+    "gratuit, sans inscription et sans publicité"
+   ],
+   [
+    "Accents",
+    "américain, britannique, londonien"
+   ],
+   [
+    "Voix et images",
+    "créées à l’aide de l’intelligence artificielle"
+   ],
+   [
+    "Fonctionne sur",
+    "téléphone, tablette et ordinateur, dans le navigateur"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ]
+  ],
+  "faq_h": "Vos questions sur ces exercices",
+  "faq": [
+   {
+    "q": "Quel est le niveau de ces exercices ?",
+    "a": "Selon notre estimation, trois enregistrements sont de niveau B1 et trois de niveau B2. En B1, les phrases sont claires et les voix posées ; en B2 s’ajoutent des réponses brèves, des expressions et un accent londonien. En cas de doute, commencez par Vernon Ames."
+   },
+   {
+    "q": "Ces exercices sont-ils payants ?",
+    "a": "Non. Les enregistrements, les questions, les corrigés et les fiches sont gratuits, sans compte et sans publicité. Seul votre navigateur garde en mémoire les mots mystères que vous avez trouvés."
+   },
+   {
+    "q": "Puis-je les utiliser en cours ?",
+    "a": "Oui, au lycée, en école de langues, en formation pour adultes ou en cours particuliers. Vous pouvez imprimer et photocopier les fiches et diffuser les enregistrements. Merci de ne pas mettre les fichiers en ligne ailleurs : un lien vers cette page suffit."
+   },
+   {
+    "q": "Est-ce de l’anglais britannique ou américain ?",
+    "a": "Les deux. Vernon Ames, Julius Kessler, Mathilde Roussel et Lucien Carrel ont un accent américain, le brigadier Krause un accent britannique et Agnes Dobbs un accent londonien."
+   },
+   {
+    "q": "Est-ce que ce sont de vraies personnes qui parlent ?",
+    "a": "Non. Les voix sont générées par intelligence artificielle, et les portraits peints ont eux aussi été créés à l’aide d’une IA. Nous avons comparé chaque enregistrement avec son texte pour nous assurer que les deux concordent."
+   },
+   {
+    "q": "Comment finissent ces affaires ?",
+    "a": "Cette page ne le dit pas. Dans Truth Files, vous le découvrez vous-même : vous interrogez les mêmes témoins, vous comparez leurs paroles aux indices et vous portez une accusation. L’acte I de chaque affaire est gratuit."
+   }
+  ],
+  "schluss_h": "Les prochains témoins, c’est vous qui les interrogez.",
+  "pdf": {
+   "titel": "Déposition {n}",
+   "datei": "Truth-Files-Comprehension-orale-anglais-B1-B2.pdf",
+   "name": "Nom",
+   "datum": "Date",
+   "hoer": "Écouter l’enregistrement",
+   "a": "Écouter et cocher",
+   "b": "Corriger le procès-verbal",
+   "b_p": "L’équipe de nuit a fait {n} fautes de frappe. Barrez chaque mot faux et écrivez le mot juste au-dessus.",
+   "c": "Mot mystère",
+   "c_p": "initiales des mots justes, de haut en bas",
+   "loes": "Corrigés",
+   "vok": "Vocabulaire",
+   "fuss": "Gratuit pour l’enseignement : impression, photocopie et diffusion en classe autorisées. Voix et images créées à l’aide de l’intelligence artificielle.",
+   "ende": "Dernière énigme : les six initiales L, N, T, I, E, S forment SILENT et LISTEN.",
+   "antw": "Questions",
+   "wort": "Mot mystère",
+   "text": "Texte avec les mots justes"
+  },
+  "quellen": [
+   [
+    "Bulletin officiel n° 30 du 23 juillet 2026",
+    "https://www.education.gouv.fr/bo/2026/Hebdo30/MENE2618195N"
+   ]
+  ],
+  "auf_hoer": [
+   "Les mêmes voix, en anglais",
+   "Six témoins déposent en anglais. Vous répondez aux questions et corrigez le procès-verbal de l’équipe de nuit : des exercices d’écoute B1 et B2, avec des fiches à imprimer.",
+   "Voir les exercices d’écoute"
+  ]
+ },
+ "it": {
+  "namen": {
+   "krause": "Brigadiere Krause"
+  },
+  "slug": "ascolto-inglese-listening-b1-b2",
+  "fuss": "Listening in inglese B1 e B2",
+  "title": "Listening inglese B1 e B2: 6 ascolti gialli con soluzioni",
+  "description": "Sei testimoni depongono in inglese: ascolta, rispondi e correggi il verbale. Esercizi di listening B1 e B2 con soluzioni, testi e schede PDF, gratis.",
+  "h1": "Listening in inglese B1 e B2 con sei testimoni",
+  "lead": "Ascolta sei deposizioni in inglese, rispondi alle domande e correggi il verbale, pieno di errori di battitura del turno di notte. Gratis, senza registrazione, livelli da B1 a B2.",
+  "btn": "Londra 1910: gioca in inglese",
+  "leute": {
+   "ames": [
+    "Insegnante di latino, 35 anni",
+    "Chicago, 1924. Tommy, quattordici anni, non è tornato a casa da scuola. Poco prima il suo insegnante lo aveva messo in punizione.",
+    "Un insegnante di latino parla del suo allievo più sfacciato"
+   ],
+   "mathilde": [
+    "Cuoca, 39 anni",
+    "Parigi, 1919. Nel 1917 sua sorella Hortense è partita per la campagna con un fidanzato e non è più tornata.",
+    "Una cuoca parla del fidanzato di sua sorella"
+   ],
+   "julius": [
+    "Industriale, 50 anni",
+    "Chicago, 1924. Il padre di Tommy, la mattina dopo: suo figlio è scomparso e uno sconosciuto ha telefonato.",
+    "Un padre racconta la sera in cui è scomparso suo figlio"
+   ],
+   "krause": [
+    "Brigadiere, 45 anni",
+    "Silberberg, in Sassonia, 1907. La mattina delle nozze lo sposo viene trovato morto in poltrona. Per il brigadiere il caso è già chiuso.",
+    "Un brigadiere che non ama fare domande"
+   ],
+   "lucien": [
+    "Accordatore di pianoforti, 24 anni",
+    "Parigi, 1919. Il figlio di Hortense è cieco dalla guerra. Il fidanzato non l’ha mai visto, ma l’ha sentito spesso.",
+    "Un accordatore cieco riconosce i bugiardi dal respiro"
+   ],
+   "dobbs": [
+    "Domestica a ore, 58 anni",
+    "Londra, 1910. La cantante Stella Prewitt è scomparsa da cinque mesi. Agnes Dobbs cucinava e faceva le pulizie in casa sua.",
+    "Una londinese parla della sua rumorosa padrona"
+   ]
+  },
+  "ui": {
+   "zeugen": "Testimoni",
+   "stufe": "Livello {s}",
+   "play": "Ascolta",
+   "pause": "Pausa",
+   "rueck": "Indietro di 5 secondi",
+   "langsam": "Più lento",
+   "normal": "Velocità normale",
+   "pos": "Punto della registrazione",
+   "tabs": [
+    "Ascolta",
+    "Correggi",
+    "Rileggi"
+   ],
+   "zahl": {
+    "4": "quattro",
+    "5": "cinque",
+    "6": "sei"
+   },
+   "fragen_p": "Ascolta la deposizione e scegli la risposta giusta per ogni domanda.",
+   "falsch": "Non è così. Riascolta questo punto.",
+   "richtig": "Giusto:",
+   "alle": "Tre risposte giuste. Ora il verbale: il turno di notte ha fatto errori di battitura.",
+   "zum": "Correggi il verbale",
+   "prot_p": "In questo verbale ci sono {n} parole sbagliate. Ascolta, segui il testo e tocca ogni parola che non corrisponde.",
+   "passt": "«{w}» è giusto.",
+   "was": "Che cosa hai sentito?",
+   "stelle": "Ascolta questo punto",
+   "daneben": "Non è questa. Ascolta ancora.",
+   "zu": "Chiudi",
+   "hilfe": "Mostra un errore",
+   "rest": "Ancora {n} errori",
+   "rest1": "Ancora un errore",
+   "wort_p": "Le iniziali delle parole giuste formano una parola chiave.",
+   "wort": "Parola chiave: {w}",
+   "sinn": "{w} significa «{s}».",
+   "weiter": "Continua con {n}",
+   "schluss": "Vai all’ultimo enigma",
+   "lesen_p": "Ecco che cosa è stato detto davvero. Tocca una frase per ascoltarla.",
+   "ue_an": "Mostra la traduzione",
+   "ue_aus": "Nascondi la traduzione",
+   "vok": "Parole di questa registrazione",
+   "neu": "Ricomincia",
+   "loes": "Soluzione",
+   "text": "Testo della registrazione",
+   "ende_zu": "Ancora {n} parole chiave, poi potrai mettere in ordine i tasti.",
+   "ende_zu1": "Ancora una parola chiave, poi potrai mettere in ordine i tasti.",
+   "ende_1": "Quale parola inglese descrive un testimone che non dice nulla? Premi i tasti nell’ordine giusto.",
+   "ende_1ja": "SILENT, silenzioso. E ora, con gli stessi sei tasti: che cosa dovevi fare per tutto il tempo?",
+   "ende_2ja": "LISTEN, ascoltare. Ottimo lavoro. I prossimi testimoni li interroghi tu.",
+   "ende_tipp": "Mostra la prossima lettera",
+   "ende_auch": "{w} in inglese esiste davvero, ma la parola cercata è un’altra.",
+   "ende_nein": "{w} non è una parola inglese. Riprova.",
+   "fehler": "La registrazione al momento non si carica. Controlla la connessione e riprova.",
+   "ohne": "Senza JavaScript puoi ascoltare tutte le registrazioni e leggere i testi. Per correggere i verbali usa la scheda da stampare."
+  },
+  "ende_h": "L’ultimo enigma",
+  "ende_p": "Sei testimoni, sei parole chiave. Le loro iniziali formano due parole inglesi che si adattano bene a questo fascicolo.",
+  "tab_h": "Le sei registrazioni in sintesi",
+  "tab_p": "Tutte le deposizioni vengono dal primo atto dei nostri casi. Il livello l’abbiamo stimato noi, in base a vocabolario, grammatica e velocità.",
+  "tab_kopf": [
+   "Registrazione",
+   "Livello",
+   "Durata",
+   "Parole al minuto",
+   "Accento"
+  ],
+  "akz": {
+   "us": "americano",
+   "gb": "britannico",
+   "ldn": "londinese"
+  },
+  "weg_h": "Come lavorare con una registrazione",
+  "weg": [
+   [
+    "Prima ascolta e basta",
+    "Fai partire tutta la deposizione una volta, senza leggere. Chi parla, di che cosa, con quale stato d’animo?"
+   ],
+   [
+    "Poi le tre domande",
+    "Leggile prima del secondo ascolto: così sai a che cosa fare attenzione."
+   ],
+   [
+    "Adesso ogni parola",
+    "Nel verbale certe parole sbagliate suonano quasi come quelle giuste. È lì che l’orecchio impara di più."
+   ],
+   [
+    "Infine ripeti",
+    "Segui il testo corretto e ripeti frase per frase. Se qualcuno parla troppo in fretta, rallenta la registrazione."
+   ]
+  ],
+  "pruef_h": "Il listening nelle prove INVALSI",
+  "pruef": [
+   "Nella prova INVALSI di inglese dell’ultimo anno delle superiori il listening comprende due prove di livello B1 e tre di livello B2. Ogni audio dura al massimo quattro minuti e si ascolta due volte. Si svolge in primavera, di solito a marzo: partecipare è un requisito per l’esame di Stato, ma il risultato non incide sul voto.",
+   "Con le tre domande di ogni testimone ti alleni sulle risposte a scelta multipla, con il verbale sui dettagli. Gli audio di questa pagina sono più brevi: ascoltane due o tre di seguito per abituarti ai tempi della prova."
+  ],
+  "quelle": "Fonte",
+  "blatt_h": "Schede da stampare per la classe",
+  "blatt": [
+   "Per ogni registrazione c’è una scheda con le tre domande, il verbale pieno di errori e le caselle della parola chiave. Seguono le soluzioni, con il testo completo e l’elenco delle parole. Con il codice stampato sulla scheda ognuno ascolta la registrazione sul proprio telefono.",
+   "Puoi stampare e fotocopiare le schede per la tua classe e far ascoltare le registrazioni a lezione. Adatte dai 16 anni circa: si parla di persone scomparse e di una morte che la polizia considera un suicidio."
+  ],
+  "blatt_btn": "Scarica le schede (PDF)",
+  "blatt_gr": "{n} pagine, {m} MB",
+  "blatt_alt": "Scheda sulla deposizione di Vernon Ames, con tre domande e il verbale pieno di errori",
+  "spiel_h": "E adesso un caso intero in inglese",
+  "spiel": [
+   "Queste sei voci vengono da Truth Files, un gioco investigativo ispirato a casi veri. Interroghi tu i testimoni, mostri loro gli indizi e alla fine accusi qualcuno. In inglese ogni caso offre circa un’ora di dialoghi parlati, o anche di più, e ogni battuta si può leggere. Ti sfugge qualcosa? Nel mezzo del caso passi all’italiano e poi torni all’inglese.",
+   "Il primo atto di ogni caso è gratis, senza registrazione."
+  ],
+  "spiel_btn2": "Vedi tutti i casi",
+  "fakten_h": "L’essenziale in breve",
+  "fakten": [
+   [
+    "Livello",
+    "da B1 a B2, secondo la nostra stima"
+   ],
+   [
+    "Contenuto",
+    "6 registrazioni da 29 a 53 secondi, 18 domande, 29 errori di battitura nei verbali"
+   ],
+   [
+    "Prezzo",
+    "gratis, senza registrazione e senza pubblicità"
+   ],
+   [
+    "Accenti",
+    "americano, britannico, londinese"
+   ],
+   [
+    "Voci e immagini",
+    "create con l’aiuto dell’intelligenza artificiale"
+   ],
+   [
+    "Funziona su",
+    "cellulare, tablet e computer, direttamente nel browser"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ]
+  ],
+  "faq_h": "Domande sugli esercizi di listening",
+  "faq": [
+   {
+    "q": "Che livello hanno questi esercizi di listening?",
+    "a": "Secondo la nostra stima tre registrazioni sono di livello B1 e tre di livello B2. Nel B1 le frasi sono chiare e le voci tranquille; nel B2 si aggiungono risposte brevi, modi di dire e un accento londinese. Se hai dubbi, comincia da Vernon Ames."
+   },
+   {
+    "q": "Gli esercizi sono a pagamento?",
+    "a": "No. Registrazioni, domande, soluzioni e schede sono gratis, senza account e senza pubblicità. Solo il tuo browser ricorda quali parole chiave hai già trovato."
+   },
+   {
+    "q": "Posso usarli a lezione?",
+    "a": "Sì, a scuola, nelle scuole di lingue, nei corsi per adulti e nelle ripetizioni. Puoi stampare e fotocopiare le schede e far ascoltare le registrazioni. Ti chiediamo solo di non caricare i file altrove: basta un link a questa pagina."
+   },
+   {
+    "q": "È inglese britannico o americano?",
+    "a": "Tutti e due. Vernon Ames, Julius Kessler, Mathilde Roussel e Lucien Carrel hanno un accento americano, il brigadiere Krause un accento britannico e Agnes Dobbs un accento londinese."
+   },
+   {
+    "q": "Parlano persone vere?",
+    "a": "No. Le voci sono generate con l’intelligenza artificiale e anche i ritratti dipinti sono stati creati con l’aiuto di un’IA. Abbiamo confrontato ogni registrazione con il suo testo, per essere sicuri che coincidano."
+   },
+   {
+    "q": "Come finiscono i casi?",
+    "a": "Questa pagina non lo dice. In Truth Files lo scopri tu: interroghi gli stessi testimoni, confronti le loro parole con gli indizi e formuli l’accusa. L’atto I di ogni caso è gratis."
+   }
+  ],
+  "schluss_h": "I prossimi testimoni li interroghi tu.",
+  "pdf": {
+   "titel": "Deposizione {n}",
+   "datei": "Truth-Files-Listening-inglese-B1-B2.pdf",
+   "name": "Nome",
+   "datum": "Data",
+   "hoer": "Ascolta la registrazione",
+   "a": "Ascolta e scegli",
+   "b": "Correggi il verbale",
+   "b_p": "Il turno di notte ha fatto {n} errori di battitura. Cancella ogni parola sbagliata con una riga e scrivi sopra quella giusta.",
+   "c": "Parola chiave",
+   "c_p": "iniziali delle parole giuste, dall’alto in basso",
+   "loes": "Soluzioni",
+   "vok": "Elenco delle parole",
+   "fuss": "Gratis per l’insegnamento: puoi stampare, fotocopiare e far ascoltare in classe. Voci e immagini create con l’aiuto dell’intelligenza artificiale.",
+   "ende": "Ultimo enigma: le sei iniziali L, N, T, I, E, S formano SILENT e LISTEN.",
+   "antw": "Domande",
+   "wort": "Parola chiave",
+   "text": "Testo con le parole giuste"
+  },
+  "quellen": [
+   [
+    "INVALSI: documento informativo sulla prova di inglese (PDF)",
+    "https://www.invalsiopen.it/prove_statiche/G13/ELI/2018/documento_informativo_ELI-ERE_13.pdf"
+   ],
+   [
+    "Studenti.it: guida alla prova di inglese 2026",
+    "https://www.studenti.it/test-invalsi-inglese-maturita.html"
+   ]
+  ],
+  "auf_hoer": [
+   "Le stesse voci, in inglese",
+   "Sei testimoni depongono in inglese. Rispondi alle domande e correggi il verbale del turno di notte: esercizi di listening B1 e B2, con schede da stampare.",
+   "Vai agli esercizi di listening"
+  ]
+ },
+ "es": {
+  "namen": {
+   "krause": "Sargento Krause"
+  },
+  "slug": "listening-ingles-b1-b2",
+  "fuss": "Listening en inglés B1 y B2",
+  "title": "Listening inglés B1 y B2: 6 audios con soluciones",
+  "description": "Seis testigos declaran en inglés: escucha, responde y corrige el acta. Ejercicios de listening B1 y B2 con soluciones, transcripción y fichas PDF, gratis.",
+  "h1": "Listening en inglés B1 y B2 con seis testigos",
+  "lead": "Escucha seis declaraciones en inglés, responde a las preguntas y corrige el acta, en la que el turno de noche se equivocó al teclear. Gratis, sin registro, niveles B1 a B2.",
+  "btn": "Londres 1910: jugar en inglés",
+  "leute": {
+   "ames": [
+    "Profesor de latín, 35 años",
+    "Chicago, 1924. Tommy, de catorce años, no volvió a casa después de clase. Poco antes, su profesor lo había castigado.",
+    "Un profesor de latín habla de su alumno más descarado"
+   ],
+   "mathilde": [
+    "Cocinera, 39 años",
+    "París, 1919. En 1917, su hermana Hortense se fue al campo con un prometido y no volvió nunca.",
+    "Una cocinera habla del prometido de su hermana"
+   ],
+   "julius": [
+    "Fabricante, 50 años",
+    "Chicago, 1924. El padre de Tommy, a la mañana siguiente: su hijo ha desaparecido y ha llamado un desconocido.",
+    "Un padre cuenta la noche en que desapareció su hijo"
+   ],
+   "krause": [
+    "Sargento, 45 años",
+    "Silberberg, en Sajonia, 1907. La mañana de la boda, el novio aparece muerto en su sillón. Para el sargento, el caso ya está cerrado.",
+    "Un sargento al que no le gusta hacer preguntas"
+   ],
+   "lucien": [
+    "Afinador de pianos, 24 años",
+    "París, 1919. El hijo de Hortense está ciego desde la guerra. Nunca vio al prometido, pero lo oyó muchas veces.",
+    "Un afinador ciego reconoce a los mentirosos por la respiración"
+   ],
+   "dobbs": [
+    "Mujer de la limpieza, 58 años",
+    "Londres, 1910. La cantante Stella Prewitt lleva cinco meses desaparecida. Agnes Dobbs cocinaba y limpiaba en su casa.",
+    "Una londinense habla de su ruidosa patrona"
+   ]
+  },
+  "ui": {
+   "zeugen": "Testigos",
+   "stufe": "Nivel {s}",
+   "play": "Escuchar",
+   "pause": "Pausa",
+   "rueck": "Retroceder 5 segundos",
+   "langsam": "Más lento",
+   "normal": "Velocidad normal",
+   "pos": "Punto de la grabación",
+   "tabs": [
+    "Escuchar",
+    "Corregir",
+    "Releer"
+   ],
+   "zahl": {
+    "4": "cuatro",
+    "5": "cinco",
+    "6": "seis"
+   },
+   "fragen_p": "Escucha la declaración y elige la respuesta correcta a cada pregunta.",
+   "falsch": "No es eso. Vuelve a escuchar esta parte.",
+   "richtig": "Correcto:",
+   "alle": "Tres respuestas correctas. Ahora, el acta: el turno de noche se equivocó al teclear.",
+   "zum": "Corregir el acta",
+   "prot_p": "En esta acta hay {n} palabras equivocadas. Escucha, sigue el texto y toca cada palabra que no coincida.",
+   "passt": "«{w}» está bien.",
+   "was": "¿Qué has oído?",
+   "stelle": "Escuchar esta parte",
+   "daneben": "No es esa. Escucha otra vez.",
+   "zu": "Cerrar",
+   "hilfe": "Mostrar un error",
+   "rest": "Quedan {n} errores",
+   "rest1": "Queda un error",
+   "wort_p": "Las iniciales de las palabras correctas forman una palabra clave.",
+   "wort": "Palabra clave: {w}",
+   "sinn": "{w} significa «{s}».",
+   "weiter": "Seguir con {n}",
+   "schluss": "Ir al último enigma",
+   "lesen_p": "Esto es lo que se dijo de verdad. Toca una frase para oírla.",
+   "ue_an": "Mostrar la traducción",
+   "ue_aus": "Ocultar la traducción",
+   "vok": "Palabras de esta grabación",
+   "neu": "Empezar de nuevo",
+   "loes": "Solución",
+   "text": "Texto de la grabación",
+   "ende_zu": "Faltan {n} palabras clave para poder ordenar las teclas.",
+   "ende_zu1": "Falta una palabra clave para poder ordenar las teclas.",
+   "ende_1": "¿Qué palabra inglesa describe a un testigo que no dice nada? Pulsa las teclas en el orden correcto.",
+   "ende_1ja": "SILENT, callado. Y ahora, con las mismas seis teclas: ¿qué tenías que hacer todo el tiempo?",
+   "ende_2ja": "LISTEN, escuchar. Buen trabajo. A los próximos testigos los interrogas tú.",
+   "ende_tipp": "Mostrar la letra siguiente",
+   "ende_auch": "{w} existe de verdad en inglés, pero buscamos otra palabra.",
+   "ende_nein": "{w} no es una palabra inglesa. Inténtalo otra vez.",
+   "fehler": "La grabación no se carga en este momento. Comprueba la conexión e inténtalo de nuevo.",
+   "ohne": "Sin JavaScript puedes escuchar todas las grabaciones y leer los textos. Para corregir las actas, usa la ficha para imprimir."
+  },
+  "ende_h": "El último enigma",
+  "ende_p": "Seis testigos, seis palabras clave. Sus iniciales forman dos palabras inglesas que le van muy bien a este expediente.",
+  "tab_h": "Las seis grabaciones de un vistazo",
+  "tab_p": "Todas las declaraciones son del primer acto de nuestros casos. El nivel lo hemos estimado nosotros, según el vocabulario, la gramática y la velocidad.",
+  "tab_kopf": [
+   "Grabación",
+   "Nivel",
+   "Duración",
+   "Palabras por minuto",
+   "Acento"
+  ],
+  "akz": {
+   "us": "estadounidense",
+   "gb": "británico",
+   "ldn": "londinense"
+  },
+  "weg_h": "Cómo trabajar con una grabación",
+  "weg": [
+   [
+    "Primero, solo escuchar",
+    "Pon la declaración entera una vez, sin leer. ¿Quién habla, de qué, en qué estado de ánimo?"
+   ],
+   [
+    "Después, las tres preguntas",
+    "Léelas antes de escuchar por segunda vez. Así sabes en qué fijarte."
+   ],
+   [
+    "Ahora, cada palabra",
+    "En el acta, algunas palabras equivocadas suenan casi como las correctas. Ahí es donde más aprende el oído."
+   ],
+   [
+    "Por último, repetir",
+    "Sigue el texto correcto y repite frase por frase. Si alguien habla demasiado rápido, baja la velocidad."
+   ]
+  ],
+  "pruef_h": "El listening en las escuelas oficiales de idiomas",
+  "pruef": [
+   "En las pruebas de certificación de las EOI, la comprensión de textos orales del nivel B1 dura unos 40 minutos en Castilla y León y en Castilla-La Mancha. Hay al menos tres tareas con unas 25 preguntas, y cada audio se escucha dos veces.",
+   "Las tres preguntas de cada testigo son de opción múltiple, uno de los formatos habituales. Con el acta entrenas los detalles. El formato exacto lo fija cada comunidad autónoma, así que consulta también la guía de la tuya."
+  ],
+  "quelle": "Fuente",
+  "blatt_h": "Fichas para imprimir y llevar a clase",
+  "blatt": [
+   "Para cada grabación hay una ficha con las tres preguntas, el acta con errores y las casillas de la palabra clave. Después vienen las soluciones, con el texto completo y la lista de palabras. Con el código impreso en la ficha, cada persona escucha la grabación en su propio móvil.",
+   "Puedes imprimir y fotocopiar las fichas para tu clase y poner las grabaciones en el aula. Recomendadas a partir de unos 16 años: se habla de personas desaparecidas y de una muerte que la policía da por suicidio."
+  ],
+  "blatt_btn": "Descargar las fichas (PDF)",
+  "blatt_gr": "{n} páginas, {m} MB",
+  "blatt_alt": "Ficha de la declaración de Vernon Ames, con tres preguntas y el acta con errores",
+  "spiel_h": "Y ahora, un caso entero en inglés",
+  "spiel": [
+   "Estas seis voces son de Truth Files, un juego de investigación basado en casos reales. Interrogas tú a los testigos, les enseñas las pruebas y al final acusas a alguien. En inglés, cada caso tiene alrededor de una hora de diálogos hablados, o más, y todas las frases se pueden leer. ¿Se te escapa algo? En pleno caso cambias al español y luego vuelves al inglés.",
+   "El primer acto de cada caso es gratis, sin registro."
+  ],
+  "spiel_btn2": "Ver todos los casos",
+  "fakten_h": "Lo esencial de un vistazo",
+  "fakten": [
+   [
+    "Nivel",
+    "de B1 a B2, según nuestra estimación"
+   ],
+   [
+    "Contenido",
+    "6 grabaciones de 29 a 53 segundos, 18 preguntas, 29 errores de tecleo en las actas"
+   ],
+   [
+    "Precio",
+    "gratis, sin registro y sin publicidad"
+   ],
+   [
+    "Acentos",
+    "estadounidense, británico, londinense"
+   ],
+   [
+    "Voces e imágenes",
+    "creadas con ayuda de la inteligencia artificial"
+   ],
+   [
+    "Funciona en",
+    "móvil, tableta y ordenador, directamente en el navegador"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ]
+  ],
+  "faq_h": "Preguntas sobre los ejercicios de listening",
+  "faq": [
+   {
+    "q": "¿Qué nivel tienen estos ejercicios de listening?",
+    "a": "Según nuestra estimación, tres grabaciones son de nivel B1 y tres de nivel B2. En el B1 las frases son claras y las voces tranquilas; en el B2 se añaden respuestas breves, expresiones hechas y un acento londinense. Si dudas, empieza por Vernon Ames."
+   },
+   {
+    "q": "¿Los ejercicios cuestan algo?",
+    "a": "No. Las grabaciones, las preguntas, las soluciones y las fichas son gratis, sin cuenta y sin publicidad. Solo tu navegador recuerda qué palabras clave has encontrado ya."
+   },
+   {
+    "q": "¿Puedo usarlos en clase?",
+    "a": "Sí, en institutos, escuelas de idiomas, educación de adultos y clases particulares. Puedes imprimir y fotocopiar las fichas y poner las grabaciones. Solo te pedimos que no subas los archivos a otro sitio: basta con un enlace a esta página."
+   },
+   {
+    "q": "¿Es inglés británico o estadounidense?",
+    "a": "Los dos. Vernon Ames, Julius Kessler, Mathilde Roussel y Lucien Carrel tienen acento estadounidense, el sargento Krause acento británico y Agnes Dobbs acento londinense."
+   },
+   {
+    "q": "¿Hablan personas reales?",
+    "a": "No. Las voces están generadas con inteligencia artificial y los retratos pintados también se hicieron con ayuda de una IA. Hemos comparado cada grabación con su texto para asegurarnos de que coinciden."
+   },
+   {
+    "q": "¿Cómo terminan los casos?",
+    "a": "Esta página no lo cuenta. En Truth Files lo descubres tú: interrogas a los mismos testigos, comparas sus palabras con las pruebas y presentas la acusación. El acto I de cada caso es gratis."
+   }
+  ],
+  "schluss_h": "A los próximos testigos los interrogas tú.",
+  "pdf": {
+   "titel": "Declaración {n}",
+   "datei": "Truth-Files-Listening-ingles-B1-B2.pdf",
+   "name": "Nombre",
+   "datum": "Fecha",
+   "hoer": "Escuchar la grabación",
+   "a": "Escucha y elige",
+   "b": "Corrige el acta",
+   "b_p": "El turno de noche se equivocó {n} veces al teclear. Tacha cada palabra equivocada y escribe encima la correcta.",
+   "c": "Palabra clave",
+   "c_p": "iniciales de las palabras correctas, de arriba abajo",
+   "loes": "Soluciones",
+   "vok": "Lista de palabras",
+   "fuss": "Gratis para la enseñanza: puedes imprimir, fotocopiar y poner las grabaciones en clase. Voces e imágenes creadas con ayuda de la inteligencia artificial.",
+   "ende": "Último enigma: las seis iniciales L, N, T, I, E, S forman SILENT y LISTEN.",
+   "antw": "Preguntas",
+   "wort": "Palabra clave",
+   "text": "Texto con las palabras correctas"
+  },
+  "quellen": [
+   [
+    "Castilla y León: especificaciones B1 (PDF)",
+    "https://www.educa.jcyl.es/otrasensenanzas/en/ensenanzas-idiomas/pruebas-certificacion.files/1759578-Especificaciones_B1_24-25.pdf"
+   ],
+   [
+    "Castilla-La Mancha: guía de la EOI de Talavera (PDF)",
+    "https://eoi-talavera.centros.castillalamancha.es/sites/eoi-talavera.centros.castillalamancha.es/files/descargas/guia_candidato_pb1_25_26.pdf"
+   ]
+  ],
+  "auf_hoer": [
+   "Las mismas voces, en inglés",
+   "Seis testigos declaran en inglés. Respondes a las preguntas y corriges el acta del turno de noche: ejercicios de listening B1 y B2, con fichas para imprimir.",
+   "Ir a los ejercicios de listening"
+  ]
+ }
+}
