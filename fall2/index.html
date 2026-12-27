@@ -19,7 +19,7 @@
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/lp/zurueck/zurueck.js?v=1" defer></script><script src="/lp/pwa.js" defer></script>
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
-<script src="/lp/buch/buch.js?v=1" defer></script>
+<script src="/lp/buch/buch.js?v=2" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zettel/zettel.js?v=1" defer></script>
 <script src="/lp/zaehl.js" defer></script>
@@ -2194,7 +2194,7 @@ const RKP=[0,120,320,560];
 const rankIdx=()=>RKP.filter(p=>S.pts>=p).length-1;
 /* Laufbahn: bestes Ansehen und höchster Rang bleiben, auch wenn der Fall neu begonnen wird */
 const carPts=()=>Math.max(S.pts||0,S.best||0),carIdx=()=>Math.max(RKP.filter(p=>carPts()>=p).length-1,S.rk||0);
-function ptsUi(){const k=$('#actK');if(k)k.textContent=ACTS[S.act].k+' · '+S.pts+(LANG==='it'?(S.pts===1?'\u00a0punto':'\u00a0punti'):LANG==='es'?'\u00a0pts.':LANG==='fr'?'\u00a0pts':Lt(' Ansehen'))}
+function ptsUi(){const k=$('#actK');if(k&&window.tfBuch&&tfBuch.kopf){k.innerHTML=tfBuch.kopf(ACTS[S.act].k,S.pts);return}if(k)k.textContent=ACTS[S.act].k+' · '+S.pts+(LANG==='it'?(S.pts===1?'\u00a0punto':'\u00a0punti'):LANG==='es'?'\u00a0pts.':LANG==='fr'?'\u00a0pts':Lt(' Ansehen'))}
 function gain(n){if(n){S.pts+=n;if(S.pts>(S.best||0))S.best=S.pts;save();fxPkt(n);
    const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}
   medals()}
@@ -3976,7 +3976,7 @@ function finish(out,won){const quiz=['how','why','help'].filter(okA).length,fg=S
   const weak=out==='confess'&&chWeak();if(weak)stars=Math.min(stars,3);
   tfz('Fall beendet',LANG+' · '+out+' · '+stars,Math.round((S.rt||0)/60));
   S.solved={out,nk:SH&&SH.nk,nh:noraHelp(),acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,gw:!!(SH&&SH.gw),vz,quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss+(SH&&SH.gw?1:0),SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():null};setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);{const bn=out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0;S.solved.bonus=bn;S.pts=(S.pts||0)+bn;if(S.pts>(S.best||0))S.best=S.pts}if(out==='confess')fundAdd('anhaenger');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
-  setTimeout(()=>{if(!S.solved)return;ptsUi();{const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
+  setTimeout(()=>{if(!S.solved)return;ptsUi();{const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=window.tfBuch&&tfBuch.zeile?tfBuch.zeile(S.pts):rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
 /* =========== Fassung 8.25: Bestenliste (Bernds Karte 17.12.2026, „Etappe 1 und 2 vor dem Store-Start“) ===========
    Das Spiel schickt nach dem Ende die Spielschritte an den Gruppen-Server (/liste/fall2), der Sterne und Schlussbericht selbst nachrechnet.
    Je Gerät (tf_id) zählt nur der erste Durchlauf (S.run). Gründer-Nummer sofort, Prozent ab 50, Namensliste ab 100 gelösten Akten.
@@ -4147,7 +4147,7 @@ Nora Hale wusste nichts. Sie war Ende Januar in Brighton und glaubte bis zuletzt
   setTimeout(rvWatch,0);
   const fr=freshRes;freshRes=false;if(fr)for(let i=0;i<r.stars;i++)setTimeout(()=>snd('star',i),400+i*300);
   $('#p-sol').innerHTML=Lh`<div class="res"><div class="stars ${fr?'pop':''}">${[0,1,2,3,4].map(i=>`<span style="--i:${i}">${i<r.stars?'★':'☆'}</span>`).join('')}</div><h2>${title}</h2>
-  <p class="rp">${rank()} · ${S.pts} Ansehen</p>
+  <p class="rp">${window.tfBuch&&tfBuch.zeile?esc(tfBuch.zeile(S.pts)):Lh`${rank()} · ${S.pts} Ansehen`}</p>
   <div class="news ${fr?'spin':''}"><div class="mast">The Evening Chronicle</div><div class="date">${out==='suicide'?Lt('London, Dienstag, 12. Juli 1910 · Ein Penny'):Lt('London, Mittwoch, 19. Oktober 1910 · Ein Penny')}</div><h2>${hl}</h2><p>${sub}</p></div>${VK['news.'+nk]?Lh`<div class="vow"><button class="tg vob" data-vo="news.${nk}" data-vc="res">Schlagzeile anhören</button></div>`:''}
   <div class="stats"><div><b>${r.found}/${total}</b>Indizien</div><div><b>${r.ded}/${DED.length}</b>Erkenntnisse</div><div><b>${r.lies}/${totalLies}</b>Lügen entlarvt</div></div>
   <p style="text-align:center;color:var(--mute);margin:0 0 16px">${r.won!=null&&(win||out==='free')?Lh`${r.won} von ${r.tot||5} Ausreden widerlegt${r.miss?`, ${r.miss} ${Lpl(r.miss,'Fehlgriff','Fehlgriffe')}`:''} · `:''}Anklage am ${fmt(r.min)} Uhr${r.tries?Lt(' · 2. Anlauf'):''}${r.rt?Lh` · Spielzeit ${Math.max(1,Math.round(r.rt/60))} Min.`:''}</p>

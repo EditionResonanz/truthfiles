@@ -143,3 +143,62 @@ html.bu-zu{overflow:hidden}
  .bu-s:nth-child(even){background:linear-gradient(90deg,rgba(60,30,12,.42),rgba(70,38,16,.08) 26px,transparent 60px,transparent calc(100% - 26px),rgba(70,38,16,.16))}
  .bu-s:nth-child(odd){background:linear-gradient(270deg,rgba(60,30,12,.36),rgba(70,38,16,.08) 26px,transparent 60px,transparent calc(100% - 26px),rgba(70,38,16,.16));scroll-snap-align:start}.bu-s:nth-child(even){scroll-snap-align:none}.bu-in{padding:34px 40px 40px}}
 @media(prefers-reduced-motion:reduce){#tfbu.bu-on,.bu-bf,.bu-w.bu-fall img{animation:none}}
+
+/* Dienstgrad mit Sternen */
+.bu-gst{display:inline-flex;gap:4px;margin:7px 0 5px;font-size:23px;line-height:1}
+.bu-gst i{font-style:normal;color:transparent;-webkit-text-stroke:1px currentColor;-webkit-text-stroke-color:#b79a62}
+.bu-gst .bu-an1{color:#f0c65a;-webkit-text-stroke-color:#f0c65a}
+.bu-rg .bu-gst .bu-an1,.bu-auf .bu-gst .bu-an1{color:#a8741a;-webkit-text-stroke-color:#a8741a}
+.bu-rg .bu-gst i,.bu-auf .bu-gst i{-webkit-text-stroke-color:#8b7350}
+.bu-leg{display:flex;align-items:center;gap:8px;margin:12px 0 0}.bu-leg img{width:44px;height:44px}
+.bu-leg b{font:italic 700 19px/1.2 "Playfair Display",Georgia,serif;color:#f6d98a}
+.bu-legg{justify-content:center}.bu-legg b{color:#7d4f0c}
+.bu-auf{text-align:center;padding:2px 0 16px;margin-bottom:14px;border-bottom:1px solid rgba(70,45,25,.3)}
+.bu-auf strong{display:block;font:700 27px/1.15 "Playfair Display",Georgia,serif;color:#2a1a12}
+.bu-auf p{margin:2px 0 0;font-size:15px;color:#4a372a}
+.bu-fe{margin:12px 0 0;text-align:left}.bu-fe b{font-size:15px;color:#2a1a12}.bu-fe p{margin:4px 0 0;font-size:15px;color:#4a372a}
+.bu-lgr{margin-top:16px}.bu-lgr img{display:block;width:132px;height:132px;margin:0 auto 6px}
+.bu-lgr b{display:block;font:italic 700 27px/1.2 "Playfair Display",Georgia,serif;color:#7d4f0c}
+.bu-auf:last-child{border-bottom:0;margin-bottom:0}
+.bu-plus{color:#f3cf6b;font-weight:700;white-space:nowrap}
+
+/* Orden */
+.bu-or{display:inline-block;flex:none;width:64px;line-height:0}
+.bu-or svg{display:block;width:100%;height:auto;filter:grayscale(1) sepia(.35) contrast(.55) brightness(1.250);opacity:.42}
+.bu-or.bu-oan svg{filter:drop-shadow(0 2px 3px rgba(40,20,8,.55));opacity:1}
+.bu-or .z{fill:none;stroke:#f6dd9a;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.bu-or .z .f{fill:#f6dd9a;stroke:none}
+.bu-ol{list-style:none;margin:10px 0 0;padding:0}
+.bu-ol li{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid rgba(74,46,26,.3)}
+.bu-ol li>div{min-width:0}.bu-ol b,.bu-of b{display:block;font:700 18px/1.25 "Playfair Display",Georgia,serif;color:#2a1a12}
+.bu-ol p{margin:2px 0 0;font-size:15px;line-height:1.4;color:#4a372a}.bu-ol small{display:block;margin-top:4px;color:#7a1518}
+.bu-ofl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.bu-ofl li{display:block;text-align:center;border:0;padding:0}.bu-ofl .bu-or{width:84px;margin-bottom:6px}.bu-ofl p{font-size:14px}
+#tfbu .bu-of,.bu-of{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 0;padding:8px 0;border:0;background:none;text-align:left;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a372a;cursor:pointer}
+.bu-of .bu-or{width:46px}
+.bu-ok{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.bu-om{display:flex;gap:4px}.bu-om .bu-or{width:28px}
+.bu-on1 b{display:block;margin-top:6px;font:700 23px/1.2 "Playfair Display",Georgia,serif;color:#7d4f0c}
+.bu-on1{margin:20px 0 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 12px}.bu-on1>div{margin:0;flex:0 1 134px}.bu-on1>small,.bu-on1>div:nth-child(2){flex:1 0 100%}
+.bu-on1 .bu-ogr{width:128px;animation:buOr .7s cubic-bezier(.2,.8,.3,1) both}
+
+.bu-on1>div:nth-child(n+3) .bu-ogr{width:70px}.bu-on1>div:nth-child(n+3) b{font-size:15.500px;color:#2a1a12}.bu-on1>div:nth-child(n+3) p{font-size:13px;line-height:1.35}
+.bu-res .bu-sg li b{font-size:13.500px}
+@keyframes buOr{from{transform:translateY(-26px) rotate(-7deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bu-on1 .bu-ogr{animation:none}}
+
+/* Zeitung */
+.bu-zg{position:relative;margin:4px 0 0;padding:14px 16px 16px;text-align:center;color:#1d1a17;background:linear-gradient(100deg,rgba(120,90,50,.16),transparent 22%,transparent 80%,rgba(120,90,50,.14)),#ebe3d0;box-shadow:0 3px 12px rgba(50,28,12,.45);transform:rotate(-.5deg)}
+.bu-zg header{padding-bottom:7px;border-bottom:3px double #1d1a17}
+.bu-zg header b{display:block;font:900 25px/1.1 "Playfair Display",Georgia,serif;letter-spacing:.01em}
+.bu-res .bu-zg small,#tfbu .bu-zg small{display:block;margin-top:4px;font:400 12px/1.3 "Special Elite",monospace;color:#3d352c}
+#tfbu .bu-zg h4,.bu-zg h4{margin:12px 0 6px;font:700 21px/1.15 "Playfair Display",Georgia,serif;color:#1d1a17;text-wrap:balance;overflow-wrap:break-word}
+.bu-zg p{margin:0;font:400 15px/1.45 Georgia,"Times New Roman",serif;color:#2a2520;text-align:left}
+#tfbu .bu-z1 h4,.bu-z1 h4{margin:0 0 3px;font-size:16px}
+.bu-zs{display:grid;grid-template-columns:1fr minmax(170px,2.4fr) 1fr;gap:12px;margin-top:12px;text-align:left}
+.bu-za{display:grid;grid-template-columns:2.4fr 1fr;gap:12px}
+/* Nachbarspalten: graue Zeilen, die nur Zeitung andeuten */
+.bu-zg i{display:block;min-height:70px;background:repeating-linear-gradient(#4a4238 0 1.500px,transparent 1.500px 7px);opacity:.3}
+#tfbu .bu-z3 h4,.bu-z3 h4{margin:14px 0 10px;font-weight:900;font-size:clamp(27px,8vw,36px);line-height:1.05}
+.bu-z3 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 10px;filter:grayscale(1) contrast(1.250) brightness(1.250) sepia(.18)}
+.bu-zg .bu-zw{margin-top:9px;padding-top:8px;border-top:1px solid #1d1a17;font-style:italic;font-size:14px}
+.bu-zn{margin:12px 0 0;font:italic 400 15.500px/1.45 "Playfair Display",Georgia,serif;color:#5b4735}
+.bu-res .bu-sg li b{font-size:clamp(11px,3.500vw,13.500px)}.bu-res .bu-zg{margin-bottom:12px}.bu-res .bu-zn{margin-bottom:18px}

@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/lp/zurueck/zurueck.js?v=1" defer></script><script src="/lp/pwa.js" defer></script>
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
-<script src="/lp/buch/buch.js?v=1" defer></script>
+<script src="/lp/buch/buch.js?v=2" defer></script>
 <script src="/lp/post.js" defer></script>
 <script src="/lp/zettel/zettel.js?v=1" defer></script>
 <script src="/lp/zaehl.js" defer></script>
@@ -2352,7 +2352,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.83';
+const TFVER='8.84';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -2575,7 +2575,7 @@ const RKP=[0,120,320,560];
 const rankIdx=()=>RKP.filter(p=>S.pts>=p).length-1;
 /* Laufbahn: bestes Ansehen und höchster Rang bleiben, auch wenn der Fall neu begonnen wird */
 const carPts=()=>Math.max(S.pts||0,S.best||0),carIdx=()=>Math.max(RKP.filter(p=>carPts()>=p).length-1,S.rk||0);
-function ptsUi(){const k=$('#actK');if(k)k.textContent=ACTS[S.act].k+' · '+S.pts+(LANG==='it'?(S.pts===1?'\u00a0punto':'\u00a0punti'):LANG==='es'?'\u00a0pts.':LANG==='fr'?'\u00a0pts':Lt(' Ansehen'))}
+function ptsUi(){const k=$('#actK');if(k&&window.tfBuch&&tfBuch.kopf){k.innerHTML=tfBuch.kopf(ACTS[S.act].k,S.pts);return}if(k)k.textContent=ACTS[S.act].k+' · '+S.pts+(LANG==='it'?(S.pts===1?'\u00a0punto':'\u00a0punti'):LANG==='es'?'\u00a0pts.':LANG==='fr'?'\u00a0pts':Lt(' Ansehen'))}
 function gain(n){if(n){S.pts+=n;if(S.pts>(S.best||0))S.best=S.pts;save();fxPkt(n);
    const r=rankIdx(),bu=window.tfBuch;if(r>(S.rk||0)){S.rk=r;save();if(!bu)fx('rank',gN(RANKS[r]))}if(bu){const b=bu.befoerdert();if(b)fx('rank',b)}}
   medals()}
@@ -4556,7 +4556,7 @@ function finish(out,won){const quiz=['how','why','help'].filter(okA).length,vz=S
   const weak=out==='confess'&&chWeak();if(weak)stars=Math.min(stars,3);
   tfz('Fall beendet',LANG+' · '+out+' · '+stars,Math.round((S.rt||0)/60));
   S.solved={out,acc:ans.who,stars:Math.min(5,stars),won,tot:SH&&SH.ord?SH.ord.length:5,miss,vz,quiz,weak,rerr:SH&&SH.rec?SH.rerr:null,tries:S.tries||0,found:S.found.length,ded:S.ded.length,lies:S.lies.length,min:S.min,rep:report(out,won,miss,SH&&SH.rec?SH.rerr:0),rt:S.rt||0,ot:S.min>=LIM()?S.min-LIM():S.otx?0:null};S.gpend=out==='confess'?100+S.solved.stars*20:out==='free'||out==='gehilfe'?20:0;setTimeout(clock,0);S.bs=Math.max(S.bs||0,S.solved.stars);if(out==='confess')fundAdd('schluessel');save();freshRes=true;tab('sol');window.scrollTo(0,0);snd(out==='confess'?'win':'lose');
-  setTimeout(()=>{{const g=S.gpend||0;S.gpend=0;if(g)gain(g);else save()}if(!S.solved)return;medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
+  setTimeout(()=>{{const g=S.gpend||0;S.gpend=0;if(g)gain(g);else save()}if(!S.solved)return;medals();const rp=$('#p-sol .rp'),mr=$('#p-sol .medrow');if(rp)rp.textContent=window.tfBuch&&tfBuch.zeile?tfBuch.zeile(S.pts):rank()+' · '+S.pts+Lt(' Ansehen');if(mr)mr.innerHTML=MED.filter(m=>S.med.includes(m.id)).map(m=>mdIcon(m,1)).join('')},out==='confess'?2600:800)}
 
 /* =========== Fassung 8.25: Bestenliste (Bernds Karte 17.12.2026, „Etappe 1 und 2 vor dem Store-Start“) ===========
    Das Spiel schickt nach dem Ende die Spielschritte an den Gruppen-Server (/liste/fall1), der Sterne und Schlussbericht selbst nachrechnet.
@@ -4745,7 +4745,7 @@ Die Briefe des „Enrico Valetti“ hatte Hartig auf Kontorpapier geschrieben. U
   setTimeout(rvWatch,0);
   const fr=freshRes;freshRes=false;if(fr)for(let i=0;i<r.stars;i++)setTimeout(()=>snd('star',i),400+i*300);
   $('#p-sol').innerHTML=Lh`<div class="res"><div class="stars ${fr?'pop':''}">${[0,1,2,3,4].map(i=>`<span style="--i:${i}">${i<r.stars?'★':'☆'}</span>`).join('')}</div><h2>${title}</h2>
-  <p class="rp">${rank()} · ${S.pts} Ansehen</p>
+  <p class="rp">${window.tfBuch&&tfBuch.zeile?esc(tfBuch.zeile(S.pts)):Lh`${rank()} · ${S.pts} Ansehen`}</p>
   <div class="news ${fr?'spin':''}"><div class="mast">Silberberger Anzeiger</div><div class="date">Donnerstag, den 16. Mai 1907 · Preis 5 Pfennig</div><h2>${hl}</h2><p>${sub}</p></div>${VK['news.'+nk]?Lh`<div class="vow"><button class="tg vob" data-vo="news.${nk}" data-vc="res">Schlagzeile anhören</button></div>`:''}
   <div class="stats"><div><b>${r.found}/${total}</b>Indizien</div><div><b>${r.ded}/${DED.length}</b>Erkenntnisse</div><div><b>${r.lies}/${totalLies}</b>Lügen entlarvt</div></div>
   <p style="text-align:center;color:var(--mute);margin:0 0 16px">${r.won!=null&&(win||out==='free')?Lh`${r.won} von ${r.tot||5} Ausreden widerlegt${r.miss?`, ${r.miss} ${Lpl(r.miss,'Fehlgriff','Fehlgriffe')}`:''} · `:''}Anklage am ${fmt(r.min)} Uhr${r.tries?Lh` · ${r.tries+1}. Anlauf`:''}${r.rt?Lh` · Spielzeit ${Math.max(1,Math.round(r.rt/60))} Min.`:''}</p>
