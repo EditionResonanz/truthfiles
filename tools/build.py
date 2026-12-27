@@ -69,7 +69,7 @@ def soon(l):
     # Immer aufsteigend 2, 3, 4, 5; Fälle aus dem eigenen Land nur hervorheben (Bernd, 16.12., 23:01)
     return [(c, n, ORT.get(l, {}).get(o, o)) for c, n, o, land in sorted(SOON_ALL, key=lambda x: x[1])]
 # Spielbare weitere Fälle (Akt I gratis, Rest zum Freischalten): Nummer → Bild, Adresse der Spielseite
-PLAKAT = {2: 'lp/f2/garderobe-london-1910-hoch', 3: 'lp/f3/telefon-chicago-1924-hoch', 4: 'lp/f4/bahnsteig-paris-1919-hoch'}   # Hochformat für die Fallkarten der Startseite
+PLAKAT = {2: 'lp/f2/stella-london-1910-hoch', 3: 'lp/f3/flora-chicago-1924-hoch', 4: 'lp/f4/mathilde-paris-1919-hoch'}   # Hochformat für die Fallkarten der Startseite
 MORE = {2: ('lp/covers/cover_london', 'fall2/'), 3: ('lp/covers/cover_chicago', 'fall3/'), 4: ('lp/covers/cover_zug', 'fall4/')}
 FAELLE = [1] + sorted(F)
 def txt(l, n=1):
