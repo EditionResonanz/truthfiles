@@ -1,0 +1,49 @@
+/* Testermittler: Bewerbung und Fragebogen (tools/tester_seiten.py) */
+.te .tkopf .lead{max-width:36em}
+.te ol.ablauf{list-style:none;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;counter-reset:n}
+.te .ablauf li{counter-increment:n;border-top:2px solid var(--brass);padding-top:18px}
+.te .ablauf h3{font:700 25px/1.2 var(--serif)}
+.te .ablauf h3::before{content:counter(n) ". ";color:var(--brass)}
+.te .ablauf p{margin-top:10px;color:#d8ccb7}
+.te .bogenband{background:radial-gradient(ellipse 80% 60% at 50% 20%,#3a2516,#120d0a 75%)}
+.te .bogenband .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:64px;align-items:start}
+.te .bogenband.einzeln .inner{grid-template-columns:minmax(0,720px);justify-content:center}
+.te .fair h2{font-size:clamp(27px,3vw,42px)!important}
+.te .fair ul{list-style:none;margin-top:26px}
+.te .fair li{padding:14px 0;border-top:1px solid rgba(201,162,92,.35);color:#e3d8c4}
+.te .blatt{position:relative;background:#e9dfcc;color:#241a12;padding:44px clamp(20px,5vw,52px) 48px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 2px 0 #cdbd9f;transform:rotate(-.5deg)}
+.te .blatt h2{font:400 clamp(27px,4vw,38px)/1.15 var(--type)!important;letter-spacing:0;color:#241a12;padding-bottom:18px;border-bottom:3px double #7a6248;overflow-wrap:break-word}
+.te .feld{border:0;margin:26px 0 0;padding:0;min-width:0}
+.te .feld>legend,.te .feld>label{font:600 16px/1.45 var(--sans);color:#241a12;padding:0;display:block}
+.te small{font:400 14px/1.45 var(--sans);color:#5a4735}
+.te .feld small{display:block;margin-top:6px}.te .feld label small{display:inline}
+.te input[type=text],.te input[type=email],.te select,.te textarea{display:block;width:100%;margin-top:8px;padding:12px;font:400 17px/1.45 var(--type);color:#1d140d;background:#f6efe0;border:1px solid #8a7358;border-radius:0}
+.te textarea{min-height:88px;resize:vertical}
+.te .wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.te .wahl label{position:relative;cursor:pointer}
+.te .wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.te .wahl span{display:block;padding:10px 15px;min-height:44px;font:400 16px/1.45 var(--sans);border:1px solid #8a7358;background:#f6efe0}
+.te .wahl input:checked+span{background:#241a12;border-color:#241a12;color:#f3ead8}
+.te .wahl input:focus-visible+span,.te .blatt :is(input,select,textarea,button):focus-visible{outline:3px solid #8e1b1b;outline-offset:2px}
+.te .haken{display:flex;gap:12px;margin-top:20px;font:400 16px/1.5 var(--sans);cursor:pointer}
+.te .haken input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#8e1b1b}
+.te .blatt .btn{margin-top:28px;cursor:pointer;font-size:17px;padding:15px 28px}
+.te .meldung{min-height:1.6em;margin-top:14px;color:#8e1b1b;font-weight:600}
+.te .ds{margin-top:4px}.te .ds a{color:#241a12}
+.te [aria-invalid=true]{border-color:#8e1b1b!important;box-shadow:0 0 0 2px #8e1b1b}
+.te .fertig{padding:30px 0 6px;min-height:270px}
+.te .fertig h3{font:700 27px/1.25 var(--serif);outline:0}.te .fertig p{margin-top:12px}
+.te .stempel{display:inline-block;margin:0 0 34px;padding:10px 20px;border:4px double #8e1b1b;color:#8e1b1b;font:400 30px/1.2 var(--type);transform:rotate(-7deg);animation:tstempel .35s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes tstempel{from{transform:rotate(-2deg) scale(2.1);opacity:0}}
+.te [hidden]{display:none!important}
+.te .qkopf{padding:clamp(120px,15vw,170px) 22px 0;background:#3a2516;background:linear-gradient(#0b0908,#2a1b11)}
+.te .qkopf h1{font:900 clamp(36px,5.6vw,68px)/1.05 var(--serif);text-wrap:balance}
+.te .qkopf .inner{max-width:720px}
+.te .qkopf+.bogenband{background:linear-gradient(#2a1b11,#120d0a)}
+@media (max-width:900px){.te .bogenband .inner{grid-template-columns:minmax(0,1fr);gap:44px}.te ol.ablauf{grid-template-columns:1fr;gap:30px}}
+@media (prefers-reduced-motion:reduce){.te .stempel{animation:none}}
+
+@media (min-width:901px){.te .fair{position:sticky;top:110px}}
+
+/* Falle für Roboter, unsichtbar */
+.te .honig{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

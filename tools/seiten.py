@@ -174,6 +174,7 @@ for alt, neu in ((POST, seiten_it.POST), (PRIV, seiten_it.PRIV), (IMP, seiten_it
 for q in (seiten_fr, seiten_es):
     for alt, neu in ((POST, q.POST), (PRIV, q.PRIV), (IMP, q.IMP), (VENTE, q.VENTE)): alt.update(neu)
 import kontakt_seiten; kontakt_seiten.einbauen(IMP, PRIV)   # Kontaktformular: Zeile im Impressum, Abschnitt im Datenschutz
+import tester_seiten; tester_seiten.einbauen(PRIV)   # Testspieler: Abschnitt im Datenschutz
 
 def build(root, langs):
     from widerruf_seiten import WIDERRUF

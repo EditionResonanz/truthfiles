@@ -433,4 +433,5 @@ open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(s
 open(src('stand.json'), 'w', encoding='utf-8').write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(STAND[k])}' for k in sorted(STAND)) + '\n}\n')
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(THEMEN.llms())
 import seiten; seiten.build(ROOT, LANGS)
+seiten.tester_seiten.build(globals(), seiten.PRIV)   # Bewerbung und Fragebogen für Testspieler
 print('gebaut:', ', '.join(LANGS))
