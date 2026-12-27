@@ -1,0 +1,312 @@
+/* Einsteinrätsel (tools/themen.py einstein(), einstein.js). Fünf Häuser in einer Gasse bei Nacht: Was man herausfindet, macht Licht.
+   Alle Lagen stehen in Prozent des Bildes (1600 x 1579), deshalb passt jedes Fenster bei jeder Breite. */
+.t-einstein{--nacht:#0c121e;overflow-anchor:none}
+.t-einstein .langbar{position:absolute}
+.t-einstein [hidden]{display:none!important}
+.nurhoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t-einstein :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.eblock :focus-visible,.etafel :focus-visible,.efach :focus-visible,.eauf :focus-visible{outline-color:#8e1b1b}
+.estart button,.efach button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* ---------- Kopf, Gasse und Notizbuch: am Handy untereinander, die Gasse bleibt oben stehen ---------- */
+.estart{position:relative;padding:84px 0 clamp(70px,8vw,130px);background:linear-gradient(180deg,var(--nacht) 0,var(--nacht) 940px,var(--ink) 1800px)}
+body:has(.langbar) .estart{padding-top:calc(84px + var(--sprachschild,62px))}
+.ekopf{padding:0 20px 14px}
+.ekopf h1{font:900 clamp(35px,10vw,54px)/1.02 var(--serif);letter-spacing:-.014em;text-wrap:balance;hyphens:manual}
+.ekopf .lead{margin-top:14px;max-width:33em;font-size:18px;line-height:1.52;color:#d7dce6}
+.elinks{position:sticky;top:0;z-index:6}
+.fertig .elinks,.alstab .elinks{position:relative}
+.ehof{position:relative;width:min(100%,calc(56vh*1.0133));width:min(100%,calc(56svh*1.0133));margin:0 auto}
+.ebuehne{position:relative;aspect-ratio:1600/1579;overflow:hidden;overflow:clip;background:var(--nacht);user-select:none;-webkit-user-select:none}
+.fertig .ehof{width:min(100%,calc(82vh*1.0133));width:min(100%,calc(82svh*1.0133))}
+.egasse{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+.egasse>img,.evoll{position:absolute;inset:0;width:100%;height:100%}
+.nah .egasse{width:162.6%;height:162.6%;top:-48.8%}
+.evoll{background:var(--licht) 0 0/100% 100%;opacity:0;transition:opacity 1.8s .3s}
+.fertig .evoll{opacity:1}
+
+/* Ein Fenster oder eine Tür: der Schein ist ein Ausschnitt der erleuchteten Gasse, davor die gemalte Scheibe oder das Türblatt */
+.ez{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%);padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.ez::before{content:"";position:absolute;inset:-14% -25% -44%}
+.ez.tuer::before{inset:-12% -80% -52%}
+.ez:focus-visible{outline-offset:1px;z-index:3}
+.eschein{position:absolute;left:calc(var(--sx)*1%);top:calc(var(--sy)*1%);width:calc(var(--sw)*1%);height:calc(var(--sh)*1%);background-image:var(--licht);background-size:calc(10000%/var(--sw)) calc(10000%/var(--sh));background-position:calc(100%*var(--sx)/(100 - var(--sw))) calc(100%*var(--sy)/(100 - var(--sh)));-webkit-mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent) intersect,linear-gradient(transparent,#000 13%,#000 87%,transparent);opacity:0;transition:opacity .25s;pointer-events:none}
+.eschein.an{opacity:1}
+.eschein.springt{animation:springt .62s linear}
+@keyframes springt{0%{opacity:0}9%{opacity:.75}17%{opacity:.12}34%{opacity:.2}42%{opacity:1}52%{opacity:.55}62%,100%{opacity:1}}
+.eglas{position:absolute;inset:0;display:block;opacity:0;transition:opacity .2s;background-repeat:no-repeat}
+.ez.an .eglas{opacity:1}
+.ez.springt .eglas{animation:springt .62s linear}
+.eglas.b1{background-image:url(glas1.webp);background-size:500% 400%;background-position:calc(var(--c)*25%) calc(var(--z)*33.3333%)}
+.eglas.b2{background-image:url(glas2.webp);background-size:500% 500%;background-position:calc(var(--c)*25%) calc(var(--z)*25%)}
+.eglas.t{background-image:url(tueren.webp);background-size:500% 500%;background-position:calc(var(--c)*25%) calc(var(--z)*25%)}
+.egeist{position:absolute;left:50%;top:50%;width:46%;height:52%;transform:translate(-50%,-50%);fill:none;stroke:#9fb2d6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.42;transition:opacity .2s,stroke .2s}
+.ez.tuer .egeist{width:64%;height:44%}
+.ez.an .egeist{opacity:0}
+.ez.wahl .egeist{opacity:1;stroke:#ffdf9c}
+.ez.wahl::after{content:"";position:absolute;inset:-3px;border:2px solid #ffd98a;box-shadow:0 0 16px rgba(255,200,110,.75);pointer-events:none}
+.winkt .egeist{animation:winkt 1.5s calc(var(--n)*70ms) both}
+@keyframes winkt{0%{opacity:0}45%{opacity:1;stroke:#ffdf9c}100%{opacity:.42}}
+.epunkte{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;gap:3px}
+.epunkte i{width:4px;height:4px;border-radius:50%;background:#ffdf9c}
+.epunkte i.raus{background:none;box-shadow:inset 0 0 0 1px rgba(159,178,214,.6)}
+.ez.an .epunkte{display:none}
+.ename{position:absolute;left:50%;top:calc(100% + 1px);padding:1px 6px 2px;border-radius:2px;background:rgba(10,9,10,.9);color:#ffe7bd;font:600 12px/1.25 var(--sans);white-space:nowrap;transform:translateX(-50%) scaleX(var(--s,1));opacity:0;pointer-events:none}
+.ez.tuer .ename{top:calc(100% + 1px)}
+.ez.an .ename{opacity:1;transition:opacity .2s .3s}
+.ez.heb .ename{background:#ffd98a;color:#1d1206}
+.ez.heb::after{content:"";position:absolute;inset:-2px;border:2px solid #ffd98a;pointer-events:none}
+.enr{position:absolute;left:calc(var(--x)*1%);top:79.6%;width:18px;margin-left:-9px;padding:2px 0 3px;border:1px solid rgba(235,240,250,.75);border-radius:2px;background:#1b3566;color:#fff;font:700 13px/1 var(--sans);text-align:center;pointer-events:none}
+
+/* Leiste unter der Gasse, darunter der Hinweis auf einem Zettel */
+.eleiste{display:flex;justify-content:center;gap:8px;padding:9px 10px;background:#0f1522}
+.eleiste button{min-width:46px;min-height:44px;padding:0 13px;border:1px solid rgba(201,162,92,.55);border-radius:3px;background:#1a2232;color:#f4e6c9;font:600 15px/1.15 var(--sans);cursor:pointer}
+@media (hover:hover){.eleiste button:hover{background:#26314a}}
+.eleiste button[disabled]{opacity:.4;cursor:default}
+.eleiste .ehin{flex:0 1 auto;background:var(--brass);border-color:var(--brass);color:#1d1206}
+@media (hover:hover){.eleiste .ehin:hover{background:#dab56f}}
+.eleiste svg{display:block;width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eleiste .ebild{padding:0 10px}
+.ezettel{position:relative;margin:0 auto;max-width:640px;padding:13px 52px 14px 18px;background:#f4e8cf url(../../img/papier.webp) 50% 60%/cover;color:#2b1d12;font:17px/1.42 var(--type);box-shadow:0 14px 26px rgba(0,0,0,.6)}
+.ezettel button{position:absolute;right:2px;top:2px;width:46px;height:46px;border:0;background:none;color:#5b3a20;cursor:pointer}
+.ezettel svg{display:block;width:18px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+/* ---------- Auswahl: am Handy ein Fach von unten, sonst neben dem Fenster ---------- */
+.efach{position:fixed;z-index:70;left:0;right:0;bottom:0;padding:14px 12px calc(12px + env(safe-area-inset-bottom));background:#efe3cc url(../../img/papier.webp) 50% 40%/cover;color:#241a12;box-shadow:0 -18px 40px rgba(0,0,0,.65);animation:hoch .22s ease-out}
+@keyframes hoch{from{transform:translateY(40%);opacity:0}}
+.efach h3{padding-right:44px;font:700 19px/1.25 var(--serif)}
+.efach h3 small{display:block;margin-bottom:1px;font:16px/1.3 var(--type);color:#7a1717}
+.efach ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:11px}
+.efach .drei{grid-template-columns:repeat(3,minmax(0,96px));gap:10px}
+.efach li button{position:relative;display:block;width:100%;padding:0 0 5px;border:2px solid transparent;border-radius:3px;background:#1b140f;color:#ffe9c4;cursor:pointer;overflow:hidden}
+@media (hover:hover){.efach li button:hover{border-color:#8e1b1b}}
+.efach li i{display:block;width:100%;aspect-ratio:240/196}
+.efach li .t{aspect-ratio:116/130;background-size:500% 761%;background-position:calc(var(--c)*25%) calc(var(--z)*22.69% + .6%)}
+.efach li b{display:flex;justify-content:center;margin-top:4px;font:600 13px/1.25 var(--sans);white-space:nowrap}
+.efach li b span{flex:none;transform:scaleX(var(--s,1))}
+.efach li small{position:absolute;left:0;right:0;bottom:27px;padding:2px 0;background:rgba(10,9,10,.72);font:600 12px/1.25 var(--sans);color:#ffe9c4}
+.efach li small:empty{display:none}
+.efach [aria-pressed=true]{border-color:#c0392b;background:#5b1414}
+.efach .woanders i{filter:saturate(.35) brightness(.55)}
+.efach .raus i{filter:grayscale(.8) brightness(.45)}
+.efach .raus::after,.ek.raus::after{content:"";position:absolute;inset:8% 14% 34%;background:linear-gradient(to top right,transparent calc(50% - 2px),#f3ead6 calc(50% - 1.5px),#f3ead6 calc(50% + 1.5px),transparent calc(50% + 2px)),linear-gradient(to bottom right,transparent calc(50% - 2px),#f3ead6 calc(50% - 1.5px),#f3ead6 calc(50% + 1.5px),transparent calc(50% + 2px))}
+.efuss{display:flex;gap:8px;margin-top:10px}
+.efuss button{min-height:44px;padding:0 14px;border:1.5px solid #5b3a20;border-radius:3px;background:none;color:#3a2413;font:600 15px/1.2 var(--sans);cursor:pointer}
+.efuss [aria-pressed=true]{background:#5b3a20;color:#fff3dc}
+.ezu{position:absolute;right:4px;top:6px;width:46px;height:46px;border:0;background:none;color:#3a2413;cursor:pointer}
+.ezu svg{display:block;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.efach .efalsch{margin-top:10px;font:600 16px/1.4 var(--sans);color:#8a1717}
+
+/* ---------- Notizbuch des Nachtwächters ---------- */
+.eheft{position:relative;margin:22px 10px 0}
+.ereiter{display:flex;align-items:flex-end;gap:3px;padding:0 8px}
+.ereiter button{flex:1 1 auto;min-width:min-content;min-height:44px;padding:8px 3px 6px;border:0;border-radius:7px 7px 0 0;background:#a98f66;color:#24170b;font:clamp(13px,3.9vw,16px)/1.12 var(--type);cursor:pointer;box-shadow:inset 0 -9px 9px -8px rgba(50,28,8,.6)}
+.ereiter button::before{content:"";display:block;width:40px}   /* auch „Pez“ bekommt eine Tippfläche von 44 Pixeln Breite */
+@media (hover:hover){.ereiter button:hover{background:#c0a679}}
+.ereiter [aria-selected=true],.ereiter [aria-selected=true]:hover{min-height:50px;background:#efe3cc;box-shadow:none}
+@media (max-width:374px){.ereiter{padding:0 2px;gap:2px}.ereiter button{padding:8px 2px 6px}}
+.ereiter .fertig::after{content:"";display:inline-block;width:12px;height:7px;margin:0 0 3px 6px;border:solid #1f5a2c;border-width:0 0 2.5px 2.5px;transform:rotate(-48deg)}
+.eblock{position:relative;padding:22px 18px 26px;background:#efe3cc url(../../img/papier.webp) 50% 12%/cover;color:#241a12;box-shadow:0 26px 54px rgba(0,0,0,.6)}
+.estufe+.estufe{margin-top:46px}
+@media (scripting:enabled){.estufe:not(.an){display:none}.estufe+.estufe{margin-top:0}}
+.estufe h2{font:900 clamp(25px,6.6vw,34px)/1.12 var(--serif);text-wrap:balance}
+.estufe[data-s=fuenf] h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.estufe p{margin-top:12px;font-size:17px;line-height:1.55;color:#3d2d1f}
+.eblock .etu{margin-bottom:16px;font:600 17px/1.5 var(--sans);color:#241a12}
+.estufe[data-s=fuenf] .eregel{margin-top:0}
+.enotizen{list-style:none;counter-reset:n;margin-top:18px;border-bottom:1px solid rgba(90,60,30,.25)}
+.enotizen li{counter-increment:n;position:relative;padding:0 0 0 40px;border-top:1px solid rgba(90,60,30,.25);font:17.5px/1.42 var(--type);scroll-margin:120px}
+.enotizen li::before{content:counter(n);position:absolute;left:0;top:12px;width:27px;text-align:right;font-size:17px;line-height:1.42;color:#8e1b1b}
+.enotizen li:not(:has(button)){padding:12px 0 12px 40px}
+.enotizen .en{display:block;width:100%;padding:12px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+@media (hover:hover){.enotizen .en:hover{color:#6d1414}}
+.enotizen svg{position:absolute;left:4px;top:7px;width:30px;height:30px;fill:none;stroke:#1f5a2c;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;pointer-events:none}
+.enotizen .gut svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s .25s}
+.enotizen .gut::before{opacity:.28}
+.enotizen .gut .en{color:#77634b}
+.enotizen .bruch::before{color:#fff;background:#b3261e;border-radius:3px}
+.enotizen .bruch .en{color:#9a1c16}
+.enotizen .merk .en{background:linear-gradient(90deg,rgba(255,205,90,.62),rgba(255,205,90,.42));box-shadow:-6px 0 0 rgba(255,205,90,.62),6px 0 0 rgba(255,205,90,.42)}
+.mitluege li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px}
+.estempel{min-height:44px;padding:0 6px;border:0;background:none;color:#8b7455;font:15px/1.1 var(--type);cursor:pointer}
+.estempel span{display:inline-block;padding:5px 7px 3px;border:1.5px dashed currentColor;border-radius:3px}
+@media (hover:hover){.estempel:hover{color:#8e1b1b}}
+.estempel[aria-pressed=true]{color:#b3261e}
+.estempel[aria-pressed=true] span{border:2.5px solid;font-size:17px;transform:rotate(-8deg);animation:stempel .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stempel{from{transform:rotate(-8deg) scale(1.9);opacity:0}}
+.enotizen .luege .en{text-decoration:line-through;text-decoration-color:#b3261e;color:#8b7455}
+.estand{margin-top:16px;font:17px/1.4 var(--type);color:#5b3a20}
+.eneu{min-height:46px;padding:0;border:0;background:none;color:#7a1717;font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+
+/* ---------- Dieselben Kreuze und Lichter als Tabelle ---------- */
+.etafel{padding:14px 10px 12px;background:#f4ead5 url(../../img/papier.webp) 50% 40%/cover;color:#241a12}
+.etafel>p{padding:0 4px 8px;font-size:16px;line-height:1.4;color:#3d2d1f}
+.etafel table,.etafel thead,.etafel tbody{display:block}
+.etafel tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.etafel tbody tr{padding:7px 0;border-top:2px solid #5b3a20}
+.etafel th{font:16px/1.2 var(--type);color:#7a1717;text-align:center}
+.etafel thead th{padding:4px 0 6px}
+.etafel thead td{display:none}
+.etafel tbody th{grid-column:1/-1;padding:0 4px 4px;text-align:left}
+.etafel tbody td+td{border-left:1px solid rgba(90,60,30,.3)}
+.etafel td button{display:flex;justify-content:center;align-items:center;width:100%;min-height:var(--zeile,28px);padding:0;border:0;border-radius:2px;background:none;color:#241a12;font:600 13px/1.2 var(--sans);text-align:center;white-space:nowrap;cursor:pointer}
+@media (hover:hover){.etafel td button:hover{background:rgba(142,27,27,.12)}}
+.etafel td span{flex:none;transform:scaleX(var(--s,1))}
+.etafel .raus{color:#8d795c;font-weight:400}
+.etafel .raus span{text-decoration:line-through}
+.etafel .fremd{color:#a3906f;font-weight:400}
+.etafel .sitzt,.etafel .sitzt:hover{background:#1b140f;color:#ffe0a3}
+
+/* ---------- Gelöst ---------- */
+.eende{margin:20px 10px 0;padding:24px 20px 22px;background:#efe3cc url(../../img/papier.webp) 50% 70%/cover;color:#241a12;box-shadow:0 26px 54px rgba(0,0,0,.6);outline:0;scroll-margin:14px}
+.eende h2{font:900 clamp(27px,7vw,38px)/1.08 var(--serif);text-wrap:balance}
+.eende p{margin-top:12px;max-width:36em;font-size:18px;line-height:1.55}
+.eende .ezeit{font:18px/1.45 var(--type);color:#5b3a20}
+.eende .ghost{border:1.5px solid #5b3a20;color:#3a2413;background:none}
+.eende .ghost:hover{background:#5b3a20;color:#fff3dc}
+.fertig .etu{display:none}
+.eknoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.eende .eknoepfe a:not(.btn),.eknoepfe .eneu{display:inline-flex;align-items:center;min-height:46px;color:#7a1717;font:600 16px/1.3 var(--sans);text-underline-offset:5px}
+.ewand{position:absolute;inset:0;transform-origin:0 0;background:url(wand.webp) 0 0/100% 100%;visibility:hidden;transform:translate(-23.225%,-16.481%) scale(1.4645);-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.gemalt .ewand{visibility:visible;transform:none;transition:transform 4.6s cubic-bezier(.45,.05,.2,1)}
+.gemalt .egasse{transform:translate(15.859%,11.254%) scale(.68282);transition:transform 4.6s cubic-bezier(.45,.05,.2,1)}
+.egasse::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,240,210,.13) 44%,transparent 56%);box-shadow:inset 0 10px 26px rgba(0,0,0,.75),inset 0 0 8px rgba(0,0,0,.7)}
+.gemalt .egasse::after{opacity:1;transition:opacity 2.5s 1.5s}
+.gemalt .ename,.gemalt .enr{opacity:0!important;transition:opacity 1s .4s}
+.gemalt .ez{pointer-events:none}
+.eschild{position:absolute;left:0;right:0;bottom:1.6%;text-align:center;color:#f3e3c2;font:600 12px/1.2 var(--sans);opacity:0;pointer-events:none;text-shadow:0 1px 4px #000}
+.eschild b{display:block;font:italic 400 15px/1.1 var(--serif)}
+.gemalt .eschild{opacity:1;transition:opacity 1.2s 3.8s}
+@media (min-width:640px){.eschild{bottom:3.2%;font-size:14px;line-height:1.35}.eschild b{font-size:19px;line-height:1.2}}
+.gleich,.gleich *{transition:none!important;animation:none!important}
+
+/* ---------- Zwei Spalten: links die Gasse, rechts Überschrift und Notizen ---------- */
+@media (min-width:900px),(min-width:640px) and (max-height:500px){
+  .egrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(20px,3.4vw,56px);max-width:1360px;margin:0 auto;padding:0 clamp(14px,2.2vw,30px)}
+  .ekopf,.eende,.eheft{grid-column:2;margin-left:0;margin-right:0;position:relative;z-index:7}
+  .ekopf{padding:clamp(4px,2vw,30px) 0 4px}
+  .ekopf h1{font-size:clamp(30px,4.3vw,62px);line-height:1}
+  .ekopf .lead{font-size:clamp(17px,1.4vw,19.5px)}
+  .elinks,.fertig .elinks,.alstab .elinks{grid-column:1;grid-row:1/span 4;align-self:start;position:sticky;top:0;padding-top:8px}
+  .ehof,.fertig .ehof{width:min(100%,calc((100vh - 166px)*1.0133));width:min(100%,calc((100svh - 166px)*1.0133))}
+  .ebuehne{-webkit-mask:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+  .nah .ebuehne{-webkit-mask:linear-gradient(90deg,transparent,#000 3.4%,#000 96.6%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 3.4%,#000 96.6%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+  /* Links und rechts geht die Gasse gespiegelt im Dunkeln weiter, deshalb hat das Bild keine Kante */
+  .ehof::before,.ehof::after{content:"";position:absolute;top:0;width:100%;height:100%;transform:scaleX(-1);-webkit-mask:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask:linear-gradient(transparent,#000 5%,#000 94%,transparent);pointer-events:none}
+  .ehof::before{right:calc(100% - 1px);background:linear-gradient(90deg,rgba(12,18,30,0),rgba(12,18,30,.5) 6%,rgba(12,18,30,.72) 26%,var(--nacht) 58%),url(nacht_800.webp) 0 0/100% 100%}
+  .ehof::after{left:calc(100% - 1px);width:9%;background:linear-gradient(270deg,rgba(12,18,30,0),rgba(12,18,30,.6) 34%,var(--nacht) 94%),url(nacht_800.webp) 100% 0/1111.11% 100%}
+  .nah .ehof::before,.nah .ehof::after{display:none}
+  .gemalt .ehof::before,.gemalt .ehof::after{opacity:0;transition:opacity 1.6s}
+  .gemalt .ebuehne{-webkit-mask:none;mask:none}
+  .ewand{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent) intersect,linear-gradient(transparent,#000 4%,#000 88%,transparent)}
+  .eleiste{justify-content:center;background:none;padding:10px 0 12px}
+  .ezettel{margin-top:0}
+  .efach{position:absolute;right:auto;bottom:auto;width:min(520px,100%);padding:14px 16px 14px;animation:auf .16s ease-out;box-shadow:0 20px 50px rgba(0,0,0,.8)}
+  .efach::before{content:"";position:absolute;left:calc(var(--pfeil)*1px - 9px);width:18px;height:18px;background:#e9dbbf;transform:rotate(45deg)}
+  .efach.unten::before{top:-8px}.efach.oben::before{bottom:-8px}
+  @keyframes auf{from{transform:scale(.96);opacity:0}}
+  .eheft{margin-top:24px}
+  .eblock{padding:26px 28px 30px}
+  .ename{font-size:clamp(12px,1.12vw,14.5px)}
+  .enr{top:78.8%;width:1.75em;margin-left:-.88em;font-size:clamp(12px,1.25vw,17px)}
+  .epunkte i{width:6px;height:6px}
+  .etafel{padding:14px 14px 10px;--zeile:clamp(24px,(100vh - 190px)/26,30px)}
+  .etafel tr{grid-template-columns:6.2em repeat(var(--n),minmax(0,1fr))}
+  .etafel tbody tr{padding:4px 0}
+  .etafel thead td{display:block}
+  .etafel tbody th{grid-column:auto;padding:3px 4px 0 2px;overflow-wrap:anywhere}
+  .etafel td{border-left:1px solid rgba(90,60,30,.3)}
+  .etafel td button{font-size:14px}
+}
+@media (min-width:640px) and (max-height:500px){
+  .elinks,.fertig .elinks,.alstab .elinks{padding-top:0}
+  .ehof,.fertig .ehof{width:min(100%,calc((100vh - 58px)*1.0133));width:min(100%,calc((100svh - 58px)*1.0133))}
+  .eleiste{padding:7px 0}
+  .ekopf h1{font-size:30px}.eblock{padding:18px 16px 22px}
+  .eschild{bottom:1.4%;font-size:12px;line-height:1.2}.eschild b{font-size:14px;line-height:1.1}
+  .ereiter{padding:0 2px;gap:2px}.ereiter button{padding:8px 2px 6px;font-size:clamp(12.5px,1.9vw,14.5px)}
+  .efach{padding:10px 12px;width:min(400px,100%)}.efach h3{font-size:17px}.efach h3 small{display:inline;margin-right:8px}.efach ul{margin-top:7px}.efuss{margin-top:6px}
+  .etafel{padding:10px 8px;--zeile:27px}
+  .etafel tr{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.etafel thead td{display:none}.etafel tbody th{grid-column:1/-1}.etafel tbody td:nth-child(2){border-left:0}
+  .etafel td button{font-size:13px}
+  .efach li i{aspect-ratio:240/150;background-position-y:calc(var(--z)*33.3333%)}
+}
+
+/* ---------- So löst man es: vier Schritte mit denselben Fenstern ---------- */
+.ek{--k:min(58px,(100vw - 76px)/5);position:relative;display:block;width:var(--k);aspect-ratio:240/196;flex:none;background-color:#0d1422;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px #1b140f,0 3px 7px rgba(60,35,10,.45)}
+.ek.b1{background-image:url(glas1.webp);background-size:500% 408%;background-position:calc(var(--c)*25%) calc(var(--z)*33.1%)}
+.ek.b2{background-image:url(glas2.webp);background-size:500% 510%;background-position:calc(var(--c)*25%) calc(var(--z)*24.9%)}
+.ek.aus{background-image:url(fenster.webp);background-size:cover}
+.ek.tuer{width:calc(var(--k)*.62);aspect-ratio:116/198;background-image:url(tuer.webp);background-size:cover}
+.ek.raus::after{inset:12% 16%}
+.ek.offen{box-shadow:inset 0 0 0 2px #c9a25c,0 0 16px rgba(201,162,92,.9)}
+.ezeile{display:flex;align-items:center;gap:7px}
+.ezeile b{width:16px;height:3px;background:#8e1b1b;flex:none}
+.ezeile b.leer{visibility:hidden}
+.eweg ol{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(34px,4vw,56px) clamp(30px,6vw,90px);margin-top:clamp(30px,4vw,56px)}
+.eweg h3{margin-top:18px;font:900 clamp(22px,2vw,28px)/1.15 var(--serif);color:#1a120c}
+.eweg li p{margin-top:8px;max-width:32em;color:#4a3b2c}
+@media (min-width:760px){.eweg ol{grid-template-columns:repeat(2,minmax(0,1fr))}.ek{--k:clamp(64px,6.4vw,84px)}.ezeile{gap:10px;min-height:112px}}
+
+/* ---------- Lösungen ---------- */
+.eloes{background:#14100d}
+.eauf{margin-top:clamp(24px,3vw,40px);max-width:860px}
+.eauf details{border-top:1px solid rgba(201,162,92,.35)}
+.eauf details:last-child{border-bottom:1px solid rgba(201,162,92,.35)}
+.eauf summary,.edieb summary{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 0;cursor:pointer;list-style:none;font:700 clamp(19px,1.8vw,24px)/1.3 var(--serif)}
+.eauf summary::-webkit-details-marker,.edieb summary::-webkit-details-marker{display:none}
+.eauf summary::before,.edieb summary::before{content:"";width:10px;height:10px;margin:0 3px;border:solid var(--brass);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .2s;flex:none}
+.eauf [open]>summary::before,.edieb [open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.eauf summary:hover,.edieb summary:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.eauf details>div{margin:4px 0 30px;padding:22px 16px 26px;background:#efe3cc url(../../img/papier.webp) 50% 30%/cover;color:#241a12}
+.ewer{font:900 clamp(22px,2.4vw,30px)/1.15 var(--serif)}
+.eauf table{width:100%;margin-top:16px;border-collapse:collapse;font:600 14px/1.3 var(--sans)}
+.eauf th,.eauf td{padding:9px 4px;text-align:left;vertical-align:top;border-top:1px solid rgba(90,60,30,.3);overflow-wrap:anywhere;hyphens:auto}
+.eauf thead th,.eauf thead td{border-top:0;font:15px/1.2 var(--type);color:#7a1717}
+.eauf tbody th{color:#7a1717;font:16px/1.15 var(--type);white-space:nowrap}
+.eauf tbody th span{display:none}
+.eauf .ziel td,.eauf .ziel th{background:rgba(201,140,30,.3)}
+.eauf h3{margin-top:26px;font:900 21px/1.2 var(--serif)}
+.eluege p{margin-top:10px;font-size:17px}
+.eschritte{margin-top:24px;padding-left:34px;font-size:17px;line-height:1.45}
+.eschritte li{padding:5px 0 5px 4px}
+.eschritte li::marker{font:16px var(--type);color:#8e1b1b}
+.eschritte span{color:#6b5540}
+.eschritte b+span{margin-left:6px}
+.eschritte p{margin:3px 0 6px;max-width:42em;color:#4a3b2c}
+@media (min-width:640px){.eauf details>div{padding:30px 34px 34px}.eauf table{font-size:16px}.eauf th,.eauf td{padding:10px 8px}.eauf tbody th span{display:inline}}
+
+/* ---------- Drucken, Einstein, der Dieb, mehr ---------- */
+.edruck .inner{align-items:center}
+.edruck .tknopf{gap:10px 20px}
+.edruck .tknopf span{font:17px/1.4 var(--type);color:#4a3b2c}
+.eseite{justify-self:center;display:block;width:min(100%,400px);transform:rotate(1.6deg);box-shadow:0 26px 60px rgba(60,35,10,.5),0 2px 6px rgba(60,35,10,.4);background:#fff}
+.eseite img{width:100%;height:auto}
+.eecht .inner{display:grid;gap:clamp(28px,5vw,80px)}
+.ezebra img{display:block;width:100%;height:auto}
+.etext h2+p{margin-top:22px}
+.etext p+p{margin-top:16px}
+.etext p{max-width:36em}
+.eecht h3{margin-top:34px;font:900 clamp(23px,2.2vw,31px)/1.15 var(--serif)}
+.eecht h3+p{margin-top:12px}
+.equelle{font-size:16px;color:#c9b996}
+.equelle a{display:inline-block;padding:4px 0;color:#f0dcae;text-underline-offset:4px}
+@media (min-width:900px){.eecht .inner{grid-template-columns:minmax(0,.86fr) minmax(0,1fr);align-items:center}}
+.edieb{position:relative;overflow:hidden;background:#080a10}
+.edieb picture img{display:block;width:100%;height:62vw;max-height:440px;object-fit:cover;-webkit-mask:linear-gradient(#000 42%,transparent 98%);mask:linear-gradient(#000 42%,transparent 98%)}
+.edieb .inner{padding:0 22px clamp(60px,8vw,110px)}
+.edieb .etext{position:relative;margin-top:-60px}
+.edieb h2{font:900 clamp(30px,4vw,54px)/1.05 var(--serif);text-wrap:balance;text-shadow:0 2px 20px #000}
+.edieb details{margin-top:18px;border-top:1px solid rgba(201,162,92,.4)}
+.edieb details p{padding:0 0 12px 30px;font:italic 400 21px/1.45 var(--serif)}
+@media (min-width:900px){.edieb{min-height:760px;display:flex;align-items:center}.edieb picture img{position:absolute;inset:0;height:100%;max-height:none;-webkit-mask:none;mask:none}.edieb::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 22%,rgba(8,10,16,.72) 46%,rgba(8,10,16,.93) 62%)}.edieb .inner{z-index:2;width:100%;padding:90px 22px}.edieb .etext{margin:0 0 0 auto;width:min(100%,580px)}}
+.emehr{list-style:none;display:grid;gap:30px;margin-top:clamp(26px,3vw,44px)}
+.emehr a{display:block;color:inherit;text-decoration:none}
+.emehr img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.emehr h3{margin-top:14px;font:900 clamp(22px,2.2vw,30px)/1.15 var(--serif)}
+.emehr p{margin-top:5px;color:#d9ccb5}
+.emehr a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media (min-width:760px){.emehr{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:34px clamp(26px,3.4vw,52px)}.emehr li:first-child{grid-row:span 2}.emehr li:first-child img{aspect-ratio:auto;height:clamp(330px,41vw,540px)}}
+
+@media (prefers-reduced-motion:reduce){.t-einstein *,.t-einstein *::before,.t-einstein *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+@media print{.estart{background:none}.eleiste,.ereiter,.elinks{display:none}.estufe:not(.an){display:block}}
