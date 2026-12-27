@@ -971,7 +971,7 @@ async function schranke(o){
     const m = feld.value.trim(); if (!m) return;
     if (stufe === 'code') return einloesen();
     msg.textContent = L.warte;
-    if (tfCode(m) || /^TF-/i.test(m)){ zu(); return gutscheinBlatt({code: m, lang: sp, vor: fall, onFrei: () => (hat(fall) ? frei() : schranke({...o, wieder: false})), onSpaeter: o.onSpaeter}); }
+    if (!kurzCode(m) && (tfCode(m) || /^TF-/i.test(m))){ zu(); return gutscheinBlatt({code: m, lang: sp, vor: fall, onFrei: () => (hat(fall) ? frei() : schranke({...o, wieder: false})), onSpaeter: o.onSpaeter}); }
     if (m.indexOf('@') < 0){
       try { const da = await codeEinloesen(m); if (await fertig()) return; if (da.length) return modus === 'fall' ? neuAuf(L.wh.replace('{f}', liste(L, da.slice().sort()))) : dabeiNicht(da); msg.textContent = L.codeNein; } catch (e) { msg.textContent = L.fehler; }
       return;
@@ -1083,7 +1083,9 @@ const fuell = (x, o) => String(x).replace(/\{([a-z])\}/g, (g, k) => (o[k] == nul
 const wahlPreis = (n, sp) => (sp === 'en' ? WAHLP[n].preisEn : WAHLP[n].preis);
 const nameVon = (f, sp) => (NAMEN[f] ? NAMEN[f][sp] || NAMEN[f].de : f);
 // Ein TF-Code? Alles andere (Google-Prüfer, Presse) geht weiter an /pruefer.
-function tfCode(x){ const c = String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TF(?=.{12}$)/, ''); return /^[A-HJKMNP-Z2-9]{12}$/.test(c) ? 'TF-' + c.match(/.{4}/g).join('-') : ''; }
+// Kurze Freischaltcodes (TF-, vier, sechs Zeichen) sind genauso lang wie ein Gutscheincode ohne „TF-“ und dürfen nicht dafür gehalten werden.
+function kurzCode(x){ return /^\s*TF-?[A-Z0-9]{4}-?[A-Z0-9]{6}\s*$/i.test(String(x || '')); }
+function tfCode(x){ if (kurzCode(x)) return ''; const c = String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TF(?=.{12}$)/, ''); return /^[A-HJKMNP-Z2-9]{12}$/.test(c) ? 'TF-' + c.match(/.{4}/g).join('-') : ''; }
 const ladeL = (k, sonst) => { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); return j == null ? sonst : j; } catch (e) { return sonst; } };
 const legL = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return localStorage.getItem(k) === JSON.stringify(v); } catch (e) { return false; } };
 let bezahltG = null, paketStandMem = null;   // eben gekaufter Gutschein {code, n, app} und Stand des Pakets, für die Danke-Seite und falls das Gerät nicht speichern kann
@@ -1210,7 +1212,7 @@ async function gutscheinBlatt(o){
   const feld = b.w.querySelector('input'), k = b.w.querySelector('.tfkw button'), go = async () => {
     const roh = feld.value.trim(); if (!roh) return; k.disabled = true;
     // Ein anderer Freischaltcode (Google-Prüfer, Presse) landet nicht in der Sackgasse, sondern geht seinen eigenen Weg.
-    if (!tfCode(roh) && !/^TF/i.test(roh) && /^[A-Z0-9-]{8,40}$/i.test(roh)){ b.msg.textContent = L.warte; try { const da = await codeEinloesen(roh); if (da.length){ b.weg(); hinweis(L.ok, 5000); if (o.onFrei) o.onFrei(da); return; } b.msg.textContent = P.falsch; } catch (e) { b.msg.textContent = L.fehler; } k.disabled = false; return; }
+    if (!tfCode(roh) && (kurzCode(roh) || !/^TF/i.test(roh)) && /^[A-Z0-9-]{8,40}$/i.test(roh)){ b.msg.textContent = L.warte; try { const da = await codeEinloesen(roh); if (da.length){ b.weg(); hinweis(L.ok, 5000); if (o.onFrei) o.onFrei(da); return; } b.msg.textContent = P.falsch; } catch (e) { b.msg.textContent = L.fehler; } k.disabled = false; return; }
     if ((await weiter(tfCode(roh), b.msg)) === true) b.weg(); k.disabled = false;
   };
   k.addEventListener('click', go); feld.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); go(); } }); feld.focus();
