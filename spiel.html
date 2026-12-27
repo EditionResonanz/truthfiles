@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/lp/zurueck/zurueck.js?v=1" defer></script><script src="/lp/pwa.js" defer></script>
+<script src="/lp/voraus/voraus.js?v=1" defer></script>
 <script src="/lp/archiv/archiv.js?v=1" defer></script>
 <script src="/lp/leicht/leicht.js?v=1" defer></script>
 <script src="/lp/buch/buch.js?v=2" defer></script>
@@ -2384,7 +2385,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.87';
+const TFVER='8.88';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -2884,6 +2885,20 @@ function voPrime(){const a=voEl();if(!a||a._p||voC||!voOn())return;a._p=1;
   try{a.muted=true;const v=voSrc('desk.none',0);a.src=v.src;a._s=v.src;const p=a.play();
     if(p&&p.then)p.then(()=>{if(!voC){try{a.pause()}catch(e){}}a.muted=false},()=>{if(!voC)a.muted=false;a._p=0})}catch(e){a._p=0}}
 document.addEventListener('click',voPrime,true);
+/* =========== Stimmen voraus (/lp/voraus/voraus.js) ===========
+   Was kann als Nächstes gesprochen werden? Das Wichtigste zuerst; geladen wird nur, was noch keiner gehört hat, und nie viel auf Vorrat. */
+const voTeile=k=>k.flatMap(k=>(VP&&VP.k[k]||[]).map((t,i)=>[k,i,voSrc(k,i),t[2]]));
+/* Die Antwort steht schon fest, die Denkpause läuft: gleich holen */
+function voHol(k){if(k&&voOn()&&window.tfVoraus)tfVoraus.gleich(voTeile([k]))}
+window.tfVorausCtx=()=>{if(!VP||!voOn()||!S.started||S.solved)return [];const L=[],an=q=>{const e=$(q);return !!e&&e.classList.contains('on')},
+  p=(...k)=>L.push(...voTeile(k)),neu=()=>{const k=S.found.filter(k=>!S.seen.includes(k)).pop();if(k)p('ev.'+k)};
+  if(an('#film')){p('film.'+(fI+1),'film.'+(fI+2));return L}
+  if(an('#show')){if(!SH||SH.done)return L;const i=SH.ord[SH.round],j=SH.ord[SH.round+1];p('show.'+i+'.s','show.'+i+'.r','show.'+i+'.wr','fin.hit.'+(SH.won+1),'fin.miss.'+(SH.strikes+1));if(j!=null)p('show.'+j+'.s');return L}
+  if(an('#chat')&&curP){const w=S.asked[curP]||[];if(S.mode!=='p')P[curP].qs.forEach((x,i)=>{if(qOk(x)&&!w.includes(i)&&L.length<5)p('p.'+curP+'.q.'+i)});neu();return L}
+  if(voC&&voC.key.startsWith('spot.')){const s=SPOTS.find(s=>'spot.'+s.id===voC.key);if(s&&s.u)s.u.forEach(u=>{if(!S.seen.includes(u))p('ev.'+u)})}
+  neu();if(curTab==='per')Object.keys(P).filter(k=>P[k].act<=S.act&&(!P[k].cnd||P[k].cnd())&&!(S.log[k]||[]).length).slice(0,6).forEach(k=>p('p.'+k+'.open'));
+  if(curTab==='ort')SPOTS.filter(s=>!S.spots.includes(s.id)).slice(0,8).forEach(s=>p('spot.'+s.id));
+  return L};
 function voMark(){
   document.querySelectorAll('[data-vo]').forEach(b=>b.classList.toggle('on',!!voC&&voC.key===b.dataset.vo));
   document.querySelectorAll('.m.spk').forEach(m=>{if(!voC||voC.el!==m)m.classList.remove('spk')});
@@ -2892,8 +2907,8 @@ function voMark(){
   if(MG&&AC){try{MG.gain.setTargetAtTime(S.snd?(voC?.4:1):0,AC.currentTime,.2)}catch(e){}}}
 function voPart(){clearTimeout(voT);const c=voC,a=voEl();if(!c||!a)return;
   if(c.i>=c.d.length)return voDone();
-  const my=++voTok,dur=c.d[c.i],v=voSrc(c.key,c.i);c.i++;
-  const nx=ok=>{if(my!==voTok)return;if(ok===false)voBad++;voPart()};
+  const my=++voTok,dur=c.d[c.i],vr=window.tfVoraus,ki=c.i;let v=c.v=voSrc(c.key,ki);c.i++;
+  const nx=ok=>{if(my!==voTok)return;if(ok===false){if(v.vor){vr.aus(v,!!a.error);/* noch nichts gehört: derselbe Satz auf dem alten Weg, sonst weiter wie bisher */if(a._s===v.src&&a.currentTime>v.off+.4)voBad++;else c.i--}else voBad++}voPart()};
   a.onended=()=>nx(true);a.onerror=()=>nx(false);a.ontimeupdate=a.onplaying=null;voLog.push(c.key+'-'+(c.i-1));if(voLog.length>80)voLog.shift();
   if(v.end){/* Sammeldatei: am Zeilenende anhalten (Uhr ab dem Start, dazu die Abspielzeit als Sicherung) */
     const stop=()=>{if(my!==voTok)return;try{a.pause()}catch(e){}nx(true)},
@@ -2901,8 +2916,10 @@ function voPart(){clearTimeout(voT);const c=voC,a=voEl();if(!c||!a)return;
     a.ontimeupdate=()=>{if(my===voTok&&a.currentTime>=v.end)stop()};
     a.onplaying=()=>{if(my!==voTok)return;clearTimeout(c.st);c.st=setTimeout(chk,Math.max(0,(v.end-a.currentTime)*1000/voR()+60))}}
   const go=()=>{if(my!==voTok)return;try{if(v.end)a.currentTime=Math.max(0,v.off-.05);tonRate(a);a.muted=false;const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;nx(false)})}catch(e){nx(false)}};
-  try{if(a._s!==v.src||!v.end){a._s=v.src;a.src=v.src}if(v.end&&a.readyState<1)a.addEventListener('loadedmetadata',go,{once:true});else go()}catch(e){return nx(false)}
-  c.wd=(dur/voR()+8)*1000;voT=setTimeout(()=>nx(false),c.wd)}
+  /* Mit /lp/voraus/ kommt nur der Satz selbst (Zeiten dann im Stück, c.v), sonst die Stelle in der Sammeldatei */
+  const los=x=>{if(my!==voTok)return;if(x)v=c.v=x;try{if(a._s!==v.src||!v.end){a._s=v.src;a.src=v.src}if(v.end&&a.readyState<1)a.addEventListener('loadedmetadata',go,{once:true});else go()}catch(e){nx(false)}};
+  const st=vr?vr.hol(c.key,ki,v,dur):null;if(st&&st.then){a.onerror=null;try{a.pause()}catch(e){}st.then(x=>{if(my!==voTok)return;a.onerror=()=>nx(false);los(x)})}else los(st);
+  c.wd=(dur/voR()+(st&&st.then?15:8))*1000;voT=setTimeout(()=>nx(false),c.wd)}
 function voFlush(){const w=voW;voW=[];w.forEach(f=>{try{f()}catch(e){}})}
 function voDone(){const c=voC;voC=null;clearTimeout(voT);voTok++;if(c&&c.o.end){try{c.o.end()}catch(e){}}
   if(voQ.length){const n=voQ.shift();return voStart(n[0],n[1])}
@@ -2922,7 +2939,7 @@ function voEnd(ctx){if(ctx==='chat')try{window.tfVerhoer&&tfVerhoer.stopp&&tfVer
 /* Führt fn frühestens nach ms aus und erst, wenn keine Stimme mehr spricht. */
 function voThen(fn,ms,gap){const t0=Date.now();if(!voC)return void setTimeout(fn,ms);
   voW.push(()=>setTimeout(fn,Math.max(gap==null?350:gap,ms-(Date.now()-t0))))}
-function voState(){return {key:voC?voC.key:null,part:voC?voC.i:0,ctx:voC?voC.ctx:null,q:voQ.map(x=>x[0]),wait:voW.length,bad:voBad,log:voLog.slice(),paused:voA?voA.paused:null,t:voA?Math.round(voA.currentTime*10)/10:null,src:voA?String(voA.src).split('/').pop():null}}
+function voState(){return {key:voC?voC.key:null,part:voC?voC.i:0,ctx:voC?voC.ctx:null,q:voQ.map(x=>x[0]),wait:voW.length,bad:voBad,log:voLog.slice(),paused:voA?voA.paused:null,t:voA?Math.round((voA.currentTime+(voC&&voC.v&&voC.v.d||0))*10)/10:null,src:voA?(voC&&voC.v&&voC.v.pack||String(voA.src).split('/').pop()):null,vor:!!(voC&&voC.v&&voC.v.vor)}}
 document.addEventListener('visibilitychange',()=>{if(!voC||!voA)return;try{if(document.hidden){clearTimeout(voT);voA.pause()}
   else{const my=voTok;const p=voA.play();if(p&&p.catch)p.catch(()=>{});voT=setTimeout(()=>{if(my===voTok&&voC){voBad++;voPart()}},voC.wd||20000)}}catch(e){}});
 /* Knöpfe „Vorlesen“ und Sprechblasen zum Antippen. */
@@ -2955,7 +2972,7 @@ function guideVo(n){clearTimeout(gvT);if(ttAuf()||!S.guide||!voOn()||S.solved||!
 let voP=null;
 /* =========== Lebende Porträts (/lp/lebend/) ===========
    Das Porträt spricht zu den vorhandenen Aufnahmen. Fehlt das Modul oder kann das Gerät es nicht, bleibt das Gemälde stehen. */
-const lebJetzt=()=>{if(!voC||!voA||!voC.i)return null;const i=voC.i-1,v=voSrc(voC.key,i),t=voA.currentTime-v.off;return t<-1?null:{k:voC.key+'-'+i,t,l:!voA.paused&&voA.readyState>2,r:voR()}};
+const lebJetzt=()=>{if(!voC||!voA||!voC.i)return null;const i=voC.i-1,v=voC.v||voSrc(voC.key,i),t=voA.currentTime-v.off;return t<-1?null:{k:voC.key+'-'+i,t,l:!voA.paused&&voA.readyState>2,r:voR()}};
 function lebAn(ort,bild){const f=()=>{try{window.tfLebend.an({ort,img:$(ort==='show'?'#shImg':'#chImg'),bild,lang:LANG,jetzt:lebJetzt})}catch(e){}};
   if(window.tfLebend)f();else addEventListener('tflebend',()=>{if($(ort==='show'?'#show':'#chat').classList.contains('on'))f()},{once:true})}
 function lebAus(ort){try{window.tfLebend&&tfLebend.aus(ort)}catch(e){}}
@@ -4142,7 +4159,7 @@ $('#chips').addEventListener('click',e=>{if(chatPend)return;
   if(e.target.closest('[data-conf]'))return confront();
   const b=e.target.closest('[data-q]');if(!b)return;if(outOfTime())return toast(Lt('Keine Zeit mehr.'),1);
   const k=curP,p=P[k],i=+b.dataset.q,x=p.qs[i],again=(S.asked[k]||[]).includes(i);
-  voEnd('chat');addMsg('me',x.q);const ty=typing(p);chatPend=true;$('#chips').classList.add('wait');
+  voEnd('chat');addMsg('me',x.q);voHol('p.'+k+'.q.'+i);const ty=typing(p);chatPend=true;$('#chips').classList.add('wait');
   setTimeout(()=>{chatPend=false;$('#chips').classList.remove('wait');ty.remove();voBub(say(k,'them',qAns(k,i)));
    if(!again){S.asked[k]=[...(S.asked[k]||[]),i];spend(COST.q)}save();unlock(x.uw&&!x.uw.every(j=>(S.asked[k]||[]).includes(j))?[]:x.u,curP===k);if(curP===k)renderChips()},fxZ(650))});
 /* =========== Fassung 6.3: Vorhalt ===========
@@ -4208,7 +4225,9 @@ $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');
   voEnd('chat');addMsg('me',Lt('Erklären Sie mir das: ')+name);spend(li<0?COST.miss:COST.conf);const ty=typing(p);
   if(li<0){const a=vorhalt(k,id),vhx=lie0(k)&&!!(p.rx&&p.rx[id]);if(a){S.vh=S.vh||[];if(!S.vh.includes(k+':'+id))S.vh.push(k+':'+id)}
    if(!a&&ai)return void aiVorhalt(k,id,name).then(t=>{ty.remove();if(t)say(k,'them',t);else voBub(say(k,'them',vorhaltDfl(k)));pnote()});
+   if(a)voHol(voKeyOf(k,a));
    return void setTimeout(()=>{ty.remove();voBub(say(k,'them',a||vorhaltDfl(k)));pnote();if(a)verbMerk(k+':'+id+(vhx?'*':''))},fxZ(900))}
+  {const l=p.lies[li],al=(l.alt||[]).find(x=>x.ev.includes(id));voHol(voKeyOf(k,al?al.a:l.ax&&lie0(k)?l.ax:l.a))}
   setTimeout(()=>{ty.remove();
    const key=k+':'+li,l=p.lies[li],al=(l.alt||[]).find(x=>x.ev.includes(id));voBub(say(k,'them',al?al.a:l.ax&&lie0(k)?l.ax:l.a));
    if(!S.lies.includes(key)){S.lies.push(key);szLz=Date.now();save();say(k,'lie',Lt('Lüge entlarvt!'));snd('lie');if(curP===k){hit($('#chat .chh'));lstamp($('#chat .chh'))}gain(30);try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}}
