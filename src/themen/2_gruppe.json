@@ -44,7 +44,7 @@
 ],
 [
 "Dauer",
-"rund 1,5 bis 2,5 Stunden je Fall"
+"rund 1,5 bis 3 Stunden je Fall"
 ],
 [
 "Preis",
@@ -79,7 +79,7 @@
 },
 {
 "q": "Welcher Fall eignet sich zum Einstieg?",
-"a": "Fall 1, „Der Bräutigam von Silberberg“. Er ist mit 2,99 € auch der günstigste. Alle drei Fälle lassen sich in beliebiger Reihenfolge spielen."
+"a": "Fall 1, „Der Bräutigam von Silberberg“. Er ist mit 2,99 € auch der günstigste. Alle Fälle lassen sich in beliebiger Reihenfolge spielen."
 }
 ],
 "schluss_h": "Wer am Tisch bringt den Code mit?",
@@ -153,7 +153,7 @@
 ],
 [
 "Length",
-"around 1.5 to 2.5 hours per case"
+"around 1.5 to 3 hours per case"
 ],
 [
 "Price",
@@ -188,7 +188,7 @@
 },
 {
 "q": "Which case should we start with?",
-"a": "Case 1, “The Bridegroom of Silberberg”. At €2.99 it is also the least expensive. You can play the three cases in any order."
+"a": "Case 1, “The Bridegroom of Silberberg”. At €2.99 it is also the least expensive. You can play the cases in any order."
 }
 ],
 "schluss_h": "Who is bringing the code?",
@@ -262,11 +262,11 @@
 ],
 [
 "Durée",
-"environ 1 h 30 à 2 h 30 par affaire"
+"environ 1 h 30 à 3 h par affaire"
 ],
 [
 "Prix",
-"acte I gratuit, puis une seule personne paie pour toute la table : 2,99 € pour l’affaire 1, 4,99 € pour la 2 ou la 3"
+"acte I gratuit, puis une seule personne paie pour toute la table : 2,99 € pour l’affaire 1, 4,99 € pour chaque autre affaire"
 ],
 [
 "Préparation",
@@ -297,7 +297,7 @@
 },
 {
 "q": "Par quelle affaire commencer ?",
-"a": "Par l’affaire 1, « Le Fiancé de Silberberg ». À 2,99 €, c’est aussi la moins chère. Les trois affaires se jouent dans n’importe quel ordre."
+"a": "Par l’affaire 1, « Le Fiancé de Silberberg ». À 2,99 €, c’est aussi la moins chère. Les affaires se jouent dans n’importe quel ordre."
 }
 ],
 "schluss_h": "Qui apporte le code ?",
@@ -371,11 +371,11 @@
 ],
 [
 "Durata",
-"da 1,5 a 2,5 ore circa per caso"
+"da 1,5 a 3 ore circa per caso"
 ],
 [
 "Prezzo",
-"atto I gratis, poi paga una sola persona per tutto il tavolo: 2,99 € per il caso 1, 4,99 € per il caso 2 o 3"
+"atto I gratis, poi paga una sola persona per tutto il tavolo: 2,99 € per il caso 1, 4,99 € per ogni altro caso"
 ],
 [
 "Preparazione",
@@ -406,7 +406,7 @@
 },
 {
 "q": "Con quale caso conviene cominciare?",
-"a": "Con il caso 1, «Lo sposo di Silberberg». A 2,99 € è anche il più economico. I tre casi si possono giocare in qualsiasi ordine."
+"a": "Con il caso 1, «Lo sposo di Silberberg». A 2,99 € è anche il più economico. I casi si possono giocare in qualsiasi ordine."
 }
 ],
 "schluss_h": "Chi porta il codice al tavolo?",
@@ -480,11 +480,11 @@
 ],
 [
 "Duración",
-"unas 1,5 a 2,5 horas por caso"
+"unas 1,5 a 3 horas por caso"
 ],
 [
 "Precio",
-"Acto I gratis; después paga una sola persona por toda la mesa: 2,99 € por el caso 1, 4,99 € por el caso 2 o el 3"
+"Acto I gratis; después paga una sola persona por toda la mesa: 2,99 € por el caso 1, 4,99 € por cada uno de los demás"
 ],
 [
 "Preparación",
@@ -515,7 +515,7 @@
 },
 {
 "q": "¿Qué caso es mejor para empezar?",
-"a": "El caso 1, “El novio de Silberberg”. Con 2,99 € es también el más barato. Los tres casos se pueden jugar en cualquier orden."
+"a": "El caso 1, “El novio de Silberberg”. Con 2,99 € es también el más barato. Los casos se pueden jugar en cualquier orden."
 }
 ],
 "schluss_h": "¿Quién lleva el código a la mesa?",

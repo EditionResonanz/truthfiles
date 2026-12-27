@@ -3,6 +3,7 @@
    Fall 1: Drei Verdächtige stehen als Schatten im Dunkeln. Nennt die Stimme sie, fällt kurz Licht auf sie.
    Fall 2: Die Praxis ist leer. Hinter dem Kaufblatt verschwinden zwei Schatten im Dunkeln.
    Fall 3: Ein Lichtkegel findet die Brille ohne Besitzer und bleibt an ihrem Scharnier hängen.
+   Fall 4: Zwei Fahrkarten auf dem Schaltertisch. Das Licht bleibt auf der kürzeren, dann fällt der Schatten eines Mannes darüber.
    Ist der Fall frei, geht das Licht an. Nur Bühne: kein Falltext, keine Regel, keine Uhr, kein Preis. Fehlt das Modul oder ein Bild, läuft alles wie bisher.
    tfWende.an({fall,ort,lang,art,zeit,stimme,klang})   Bühne ins Kapitelblatt; art 'vor' (mit Ansage) | 'still' (ohne Text, gleich kommt das Kaufblatt) | 'kauf'; zeit() = Sekunden in der Ansage oder null, stimme() = kommt noch eine?
    tfWende.warte(fn)     ruft fn, sobald das Kaufblatt da ist      tfWende.kauf()   das Kaufblatt liegt davor
@@ -12,11 +13,14 @@
 const HIER=(document.currentScript&&document.currentScript.src||'/lp/wende/wende.js').replace(/[^/]*$/,'');
 /* f: Figuren von hinten nach vorn: Name, Platz (-1 links, 0 Mitte, 1 rechts), Größe, Sekunde in der Ansage je Sprache; aus: „jeder lügt“, das Licht flackert und stirbt.
    s: ein Gegenstand: Bild, Mitte und Größe im Bild, Takte in der Ansage (gefunden, Einzelheit, Licht aus), Ziele des Lichtkegels, Glanzpunkte [x, y, Größe, Neigung].
+   schatten: Statt „Licht aus“ fällt erst dieses Bild als Schatten über den Gegenstand, das Licht stirbt so viele Millisekunden später.
+   tief: Der Gegenstand liegt weit unten im Bild; das Bild rückt so weit herunter, dass es die Bühne unten füllt.
    ohne: dieselben Takte ohne Stimme, in Sekunden nach dem Öffnen */
 const PLAN={
   fall1:{f:[['kraemer',0,.95,{de:7.3,en:8,fr:8.7,it:8.9,es:8.9}],['lotte',-1,1,{de:6.35,en:7.1,fr:7.6,it:7.6,es:7.95}],['emil',1,1,{de:9.2,en:9.4,fr:10.5,it:10.9,es:10.5}]],aus:{de:12.5,en:12.55,fr:14.7,it:14.2,es:14.9},ohne:[3.6,2.4,4.8,6.8]},
   fall2:{f:[['nora',.62,.95],['prewitt',-.62,1]],fort:1},
-  fall3:{s:{b:'brille',m:[.455,.592],g:[.65,.355],z:{de:[5.5,10.1,14.2],en:[5.7,11.8,14.5],fr:[5.3,11,14.3],it:[6.6, 11.8, 14.2],es:[6.9,10.8,14.3]},ohne:[2.8,5.6,8.4],ziel:[[.46,.57],[.69,.455]],glanz:[[.372,.512,.11,-24],[.652,.452,.1,-24],[.711,.441,.045,0]]}}
+  fall3:{s:{b:'brille',m:[.455,.592],g:[.65,.355],z:{de:[5.5,10.1,14.2],en:[5.7,11.8,14.5],fr:[5.3,11,14.3],it:[6.6, 11.8, 14.2],es:[6.9,10.8,14.3]},ohne:[2.8,5.6,8.4],ziel:[[.46,.57],[.69,.455]],glanz:[[.372,.512,.11,-24],[.652,.452,.1,-24],[.711,.441,.045,0]]}},
+  fall4:{s:{b:'karten',m:[.583,.685],g:[.62,.35],tief:1,schatten:['schatten',2350],z:{de:[5.5,12.2,14.3],en:[4.7,10.9,12.6],fr:[4.75,11.3,13.15],it:[4.8,11.95,13.45],es:[5.2,12.9,14.6]},ohne:[2.8,6.4,8.6],ziel:[[.56,.66],[.69,.735]],glanz:[[.226,.634,.06,0],[.346,.572,.06,0],[.5,.52,.05,0]]}}
 };
 const CSS=`.wdb{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 .wdb.an{opacity:1}
@@ -50,7 +54,9 @@ const CSS=`.wdb{position:absolute;inset:0;overflow:hidden;pointer-events:none;op
 .wdg.k{border-radius:50%;background:radial-gradient(closest-side,#fff 0,#fff6dccc 18%,#ffe3a64d 42%,#0000 74%)}
 .wdg.an{animation:wdGl 1.5s ease both}
 @keyframes wdGl{0%{opacity:0}35%{opacity:.95}100%{opacity:0}}
-.wdb.licht .wdo,.wdb.licht .wdz{opacity:0}
+.wdu{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transform:translate(-13%,36%) scale(1.1);transition:transform .9s ease-in,opacity .8s ease;will-change:transform,opacity}
+.wds.sch .wdu{opacity:1;transform:none;transition:transform 2.5s cubic-bezier(.25,.1,.3,1),opacity 1.2s ease}
+.wdb.licht .wdo,.wdb.licht .wdz,.wdb.licht .wdu{opacity:0}
 .chap.wdk .in,.chap.wdh .in{visibility:hidden;opacity:0}
 .chap.wda .bgi{transition:opacity 1.2s ease}
 .chap.wdk .bgi{opacity:.4}
@@ -108,7 +114,7 @@ function lage(){if(!B||!o)return;const r=o.ort.getBoundingClientRect(),W=r.width
     if(f.n){f.n.style.left=(mx+f.p*(weit?dx*1.08:Math.min(Wz/3,170))).toFixed(1)+'px';f.n.style.width=(weit?dx*1.02:Math.min(Wz/3-8,166)).toFixed(0)+'px'}});
   /* Namen auf Brusthöhe, nie über dem Kinn und nie über dem Text darunter */
   const nh=Math.max(0,...F.map(f=>f.n?f.n.offsetHeight:0)),ny=Math.min(oben+fh*(weit?.7:.69),(weit?H-30:Z-4)-nh);F.forEach(f=>{if(f.n){f.n.style.top=ny.toFixed(1)+'px';f.n.style.visibility=ny<oben+fh*.55?'hidden':''}})}
-function lageG(x0,Wz,Z,weit){const p=P().s,S=weit?Math.max(Wz*1.1,Z*1.26):Math.min(Math.max(Wz*1.42,Z*1.2),Z*.84/p.g[1]),s=S/1000,e=G.e,x=x0+Wz/2-p.m[0]*S,y=Z*(weit?.5:.51)-p.m[1]*S;
+function lageG(x0,Wz,Z,weit){const p=P().s,S=weit?Math.max(Wz*1.1,Z*1.26):Math.min(Math.max(Wz*1.42,Z*1.2),Z*.84/p.g[1]),s=S/1000,e=G.e,x=x0+Wz/2-p.m[0]*S,y0=Z*(weit?.5:.51)-p.m[1]*S,y=p.tief?Math.max(y0,Z+12-S):y0;
   e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;e.classList.toggle('eng',!weit&&(x>2||x+S<Wz-2));e.style.setProperty('--zk',((Z+26-y)/s).toFixed(0)+'px');e.style.setProperty('--zw',(Math.min(110,Z*.3)/s).toFixed(0)+'px');e.style.setProperty('--xk',Math.max(0,(x0-30-x)/s).toFixed(0)+'px')}
 
 /* Lichtkegel: ein dunkler Schleier mit einem Loch, bewegt wird nur der Schleier */
@@ -123,20 +129,22 @@ function takte(Zs,Zo,tu){let t=0,da=false,n=0,Z=Zs,s1=0;const s0=Date.now();clea
     while(n<Z.length&&t>=Z[n][0]){const q=Z[n++];tu(q[1],t-q[0]>3)}
     if(n>=Z.length)clearInterval(uhr)},70)}
 function takt(){const p=P(),l=p.s?p.s.z[o.lang]?o.lang:'en':p.aus&&p.aus[o.lang]?o.lang:'en',ord=a=>a.sort((x,y)=>x[0]-y[0]);
-  if(G)return takte(p.s.z[l].map((z,i)=>[z,i]),p.s.ohne.map((z,i)=>[z,i]),i=>{if(i===0)finde();else if(!G.e.classList.contains('da')){if(i===2){finde();erlischt()}}else if(i===1){kegel(...p.s.ziel[1]);const L=lauf;setTimeout(()=>{if(L===lauf)glanz(2)},900)}else erlischt()});
+  if(G)return takte(p.s.z[l].map((z,i)=>[z,i]),p.s.ohne.map((z,i)=>[z,i]),i=>{if(i===0)finde();else if(!G.e.classList.contains('da')){if(i===2){finde();erlischt()}}else if(i===1){kegel(...p.s.ziel[1]);const L=lauf;setTimeout(()=>{if(L===lauf)glanz(2)},900)}else schatten()});
   if(!p.aus)return;
   takte(ord([...p.f.map((f,i)=>[f[3][l],i]),[p.aus[l],-1]]),ord([...p.f.map((f,i)=>[p.ohne[i],i]),[p.ohne[p.f.length],-1]]),(i,alt)=>{if(i<0)return flacker();if(alt)return;
     F.forEach((f,j)=>{f.e.classList.toggle('hell',j===i);f.e.classList.toggle('halb',j!==i&&!!f.w);if(j===i)f.w=1})})}
 /* „Und jeder von ihnen lügt.“ Alle stehen einen Augenblick im Licht, dann stirbt die Flamme. */
 function flacker(){const a=k=>F.forEach(f=>{f.e.classList.remove('hell','halb');if(k)f.e.classList.add(k)}),L=++lauf,A=art;if(ruhig())return a('');
   if(o.klang)o.klang('flack');[[0,'hell'],[430,'halb'],[560,'hell'],[980,'']].forEach(([ms,k])=>setTimeout(()=>{if(L===lauf&&art===A)a(k)},ms))}
+/* „… bevor er merkt, wer Sie sind.“ Jemand tritt hinter dich vor die Lampe, dann stirbt das Licht. */
+function schatten(){const s=P().s.schatten;if(!s||!G||!G.u||ruhig())return erlischt();G.e.classList.add('sch');const L=lauf;setTimeout(()=>{if(L===lauf)erlischt()},s[1])}
 function erlischt(){const L=++lauf,a=k=>G&&G.e.classList.toggle('aus',k);if(ruhig())return;if(o.klang)o.klang('flack');[[0,true],[150,false],[420,true]].forEach(([ms,k])=>setTimeout(()=>{if(L===lauf)a(k)},ms))}
 
 /* Vor dem Kaufblatt streift das Licht ab und zu ein Gesicht oder die Brille, so schwach, dass man es nur ahnt. */
 function ahnen(){const L=++lauf,p=P(),gilt=()=>L===lauf&&art==='kauf'&&!!B;
   if(G){G.e.classList.add('da','aus');o.ort.classList.add('wdt');if(ruhig()){G.e.classList.remove('aus');return kegel(...p.s.ziel[0],true)}let i=0;
     const g=()=>{if(!gilt())return;const li=i++%2===0;kegel(li?-.12:1.08,li?.2:.86,true);G.e.classList.remove('aus');requestAnimationFrame(()=>kegel(...p.s.ziel[0]));setTimeout(()=>{if(gilt())glanz(0,1)},1000);
-      setTimeout(()=>{if(gilt())kegel(...p.s.ziel[1])},2300);setTimeout(()=>{if(gilt())glanz(2)},3300);setTimeout(()=>{if(gilt())G.e.classList.add('aus')},4300);setTimeout(g,7600)};return void setTimeout(g,700)}
+      setTimeout(()=>{if(gilt())kegel(...p.s.ziel[1])},2300);setTimeout(()=>{if(gilt())glanz(2)},3300);const u=G.u?1500:0;if(u)setTimeout(()=>{if(gilt())G.e.classList.add('sch')},3400);setTimeout(()=>{if(gilt())G.e.classList.add('aus')},4300+u);if(u)setTimeout(()=>{if(gilt())G.e.classList.remove('sch')},5400+u);setTimeout(g,7600+u)};return void setTimeout(()=>{if(gilt())G.e.classList.remove('sch');g()},700)}
   if(ruhig())return;
   let i=1;const g=()=>{if(!gilt())return;F.forEach((f,j)=>f.e.classList.toggle('halb',j===i%F.length));i++;setTimeout(()=>{if(gilt())F.forEach(f=>f.e.classList.remove('halb'))},1900);setTimeout(g,4600)};setTimeout(g,1500)}
 
@@ -150,7 +158,7 @@ function an(x){zu();if(!PLAN[x.fall]||!x.ort)return false;o=x;art=x.art||'vor';c
       try{ro=new ResizeObserver(lage);ro.observe(o.ort);ro.observe(o.ort.querySelector('.in'));F.forEach(f=>f.n&&ro.observe(f.n))}catch(e){}
       addEventListener('resize',lage);if(art==='vor')takt();if(P().fort)gehen();if(art==='kauf'||art==='still')kaufB()},
     weg=()=>{if(o===M){B=null;F=[];G=null;o.ort.classList.remove('wdt','wdr','wdd');klassen()}};   // ohne Bild bleibt das Kapitelblatt, wie es war
-  if(p.s)bild(p.s.b).then(i=>{if(o!==M)return;const e=el('wds'),q=el('wdo'),z=el('wdz');e.append(i,q,z);const gl=p.s.glanz.map(([x,y,s,w])=>{const g=el('wdg'+(w?'':' k'));g.style.cssText=`left:${(x-s/2)*100}%;top:${(y-(w?s*.22:s/2))*100}%;width:${s*100}%;height:${(w?s*.44:s)*100}%;transform:rotate(${w}deg)`;e.appendChild(g);return g});b.appendChild(e);G={e,o:q,g:gl};kegel(...p.s.ziel[0],true);los()}).catch(weg);
+  if(p.s)bild(p.s.b).then(i=>{if(o!==M)return;const e=el('wds'),q=el('wdo'),z=el('wdz');e.append(i,q,z);const gl=p.s.glanz.map(([x,y,s,w])=>{const g=el('wdg'+(w?'':' k'));g.style.cssText=`left:${(x-s/2)*100}%;top:${(y-(w?s*.22:s/2))*100}%;width:${s*100}%;height:${(w?s*.44:s)*100}%;transform:rotate(${w}deg)`;e.appendChild(g);return g});b.appendChild(e);G={e,o:q,g:gl};if(p.s.schatten)bild(p.s.schatten[0],'wdu').then(u=>{if(o===M&&G&&G.e===e){e.insertBefore(u,q);G.u=u}}).catch(()=>{});kegel(...p.s.ziel[0],true);los()}).catch(weg);
   else Promise.all(p.f.map(f=>bild(f[0]+'_d','d'))).then(im=>{if(o!==M)return;F=p.f.map((f,i)=>{const e=el('wdf'),k=el('','i');k.appendChild(im[i]);e.appendChild(k);e.style.setProperty('--v',(f[1]+1)*.42+'s');b.appendChild(e);return{id:f[0],p:f[1],k:f[2],e,i:k,w:0}});los();
       F.forEach(f=>bild(f.id+'_l','l').then(i=>{if(o===M)f.i.appendChild(i)}).catch(()=>{}))}).catch(weg);
   return true}
@@ -163,6 +171,6 @@ function namen(n){if(!B)return;F.forEach(f=>{const q=n&&n[f.id];if(!q||f.n)retur
 function licht(x){if(!o)return;art='licht';lauf++;clearInterval(uhr);F.forEach(f=>f.e.classList.remove('hell','halb'));if(B)B.classList.remove('fort');if(G)G.e.classList.add('da');if(x&&x.namen){o.namen=x.namen;namen(x.namen)}klassen();if(o.klang)o.klang('zuend');requestAnimationFrame(lage)}
 function zu(){lauf++;clearInterval(uhr);if(ro){ro.disconnect();ro=null}if(mo){mo.disconnect();mo=null}removeEventListener('resize',lage);if(B)B.remove();if(o)o.ort.classList.remove('wda','wdk','wdh','wdl','wdt','wdr','wdd','wdx');document.documentElement.classList.remove('wdk');o=B=G=null;F=[];art=''}
 stil();
-window.tfWende={an,kauf,licht,zu,warte,lage,hat:f=>!!PLAN[f],stand:()=>art,laden:f=>{const p=PLAN[f];if(p)(p.s?[p.s.b]:p.f.flatMap(q=>[q[0]+'_d',q[0]+'_l'])).forEach(n=>{new Image().src=`${HIER}${f}/${n}.webp`})}};
+window.tfWende={an,kauf,licht,zu,warte,lage,hat:f=>!!PLAN[f],stand:()=>art,laden:f=>{const p=PLAN[f];if(p)(p.s?[p.s.b,...(p.s.schatten?[p.s.schatten[0]]:[])]:p.f.flatMap(q=>[q[0]+'_d',q[0]+'_l'])).forEach(n=>{new Image().src=`${HIER}${f}/${n}.webp`})}};
 try{dispatchEvent(new Event('tfwende'))}catch(e){}
 })();

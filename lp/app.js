@@ -13,6 +13,7 @@ const F = [
   {f: 'fall1', k: 'kaltakte_fall1_v2', t: d.case, u: d.play},
   {f: 'fall2', k: 'truthfiles_fall2_v1', t: d.f2, u: '/fall2/?lang=' + lang},
   {f: 'fall3', k: 'truthfiles_fall3_v1', t: d.f3, u: '/fall3/?lang=' + lang},
+  {f: 'fall4', k: 'truthfiles_fall4_v1', t: d.f4, u: '/fall4/?lang=' + lang},
 ];
 // Zuletzt geöffnete Akte zuerst, sonst die erste noch offene.
 let da = [], zuletzt = '', weg = {};
@@ -41,16 +42,17 @@ document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = d.play + '&l
 // ---------- Welche Akte? Der Fall aus dem eigenen Land steht groß oben ----------
 // Erkennung ohne Standortabfrage: Zeitzone des Geräts, dann Region der Sprache, sonst die Sprache.
 // USA und Kanada → Chicago (Fall 3); Großbritannien, Irland, Australien, Neuseeland → London (Fall 2);
-// Deutschland, Österreich, Schweiz → Fall 1. Es bleibt eine Auswahl, weil die Erkennung danebenliegen kann.
+// Frankreich, Belgien, Luxemburg, Monaco → Paris (Fall 4); Deutschland, Österreich, Schweiz → Fall 1. Es bleibt eine Auswahl, weil die Erkennung danebenliegen kann.
 function heimat(){
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   if (/^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/.test(tz)) return ['fall1', 'DACH'];
   if (/^Europe\/(London|Dublin|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz) || /^(Australia\/|Pacific\/Auckland)/.test(tz)) return ['fall2', 'GB'];
   if (/^(America\/|US\/|Canada\/|Pacific\/Honolulu)/.test(tz)) return ['fall3', 'US'];
+  if (/^Europe\/(Paris|Brussels|Luxembourg|Monaco)$/.test(tz)) return ['fall4', 'FR'];
   const ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
   for (const x of ls){ const r = (String(x).split('-')[1] || '').toUpperCase();
-    if (/^(DE|AT|CH|LI)$/.test(r)) return ['fall1', 'DACH']; if (/^(GB|IE|AU|NZ)$/.test(r)) return ['fall2', 'GB']; if (/^(US|CA)$/.test(r)) return ['fall3', 'US']; }
-  return [lang === 'en' ? 'fall2' : 'fall1', 'Sprache ' + lang];
+    if (/^(DE|AT|CH|LI)$/.test(r)) return ['fall1', 'DACH']; if (/^(GB|IE|AU|NZ)$/.test(r)) return ['fall2', 'GB']; if (/^(US|CA)$/.test(r)) return ['fall3', 'US']; if (/^(FR|BE|LU|MC)$/.test(r)) return ['fall4', 'FR']; }
+  return [lang === 'en' ? 'fall2' : lang === 'fr' ? 'fall4' : 'fall1', 'Sprache ' + lang];
 }
 const zaehl = (a, n) => { try { if (window._paq) window._paq.push(['trackEvent', 'App-Eingang', a, n]); } catch (e) {} };
 const liste = document.getElementById('akliste'), wahl = document.getElementById('akten');

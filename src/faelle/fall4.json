@@ -1,0 +1,1040 @@
+{
+ "nr": 4,
+ "spiel": "fall4/",
+ "bild": "lp/f4/bahnsteig-paris-1919",
+ "og": "lp/f4/og.jpg",
+ "bg_wahr": "fall4/img/stadt.webp",
+ "bg_akte": "fall4/img/titel.webp",
+ "stimme_bild": "fall4/img/p_mathilde.webp",
+ "preis": "4.99",
+ "zeit": "1919-04",
+ "pos": [
+  [
+   0.375,
+   0.24,
+   -3
+  ],
+  [
+   0.377,
+   0.8,
+   2
+  ],
+  [
+   0.573,
+   0.53,
+   -2
+  ],
+  [
+   0.71,
+   0.7,
+   3
+  ]
+ ],
+ "pos_hoch": [
+  [
+   0.35,
+   0.24,
+   -3
+  ],
+  [
+   0.35,
+   0.8,
+   2
+  ],
+  [
+   0.815,
+   0.53,
+   -2
+  ],
+  [
+   0.76,
+   0.71,
+   3
+  ]
+ ],
+ "bild_x": "44%",
+ "start": [
+  0.2,
+  0.55
+ ],
+ "de": {
+  "case_slug": "die-vermissten-von-montmartre",
+  "case_h": "Die Vermissten von Montmartre",
+  "h1": "Die Vermissten von Montmartre: True-Crime-Spiel nach einem wahren Fall, Paris 1919",
+  "case_title": "Die Vermissten von Montmartre – True-Crime-Spiel, Paris 1919 | Truth Files",
+  "case_description": "Paris 1919: Eine Frau fuhr mit ihrem Verlobten aufs Land und kam nie zurück. True-Crime-Spiel nach wahrem Fall, voll vertont. Akt I gratis im Browser.",
+  "og_title": "Truth Files – Die Vermissten von Montmartre",
+  "og_description": "Sie fuhr mit ihrem Verlobten aufs Land. Seitdem gibt es eine Postkarte und sonst nichts. Ein wahrer Fall, Paris 1919. Diesmal kommst du vielleicht noch rechtzeitig.",
+  "search": "Vorstellungsseite des vierten Falls von Truth Files, einem Krimispiel nach wahren historischen Fällen. Paris 1919: Eine Frau ist seit neunzehn Monaten fort, nur eine Postkarte kam an. Mit einer Lampe sucht man einen leeren Bahnsteig ab, danach folgen Personen, Schauplätze, Spielablauf, Hörprobe und Fragen zum Fall.",
+  "ort": "Paris",
+  "scene_label": "Auf dem Bahnsteig in Paris",
+  "hero_alt": "Ein leerer Bahnsteig in Paris 1919 unter einem Dach aus Eisen und Glas. Neben dem Gleis steht ein kleiner alter Koffer, darüber hängt eine Uhr, Dampf zieht über die Schienen.",
+  "based": "Nach einem wahren Fall · Paris 1919",
+  "lines": [
+   "Paris, im April 1919.",
+   "Der Krieg ist aus, die Bahnhöfe sind wieder voll.",
+   "Nicht jeder, der wegfährt, kommt an."
+  ],
+  "big": "Eine ist seit neunzehn Monaten fort.",
+  "task": "Leuchte über den Bahnsteig.",
+  "task_touch": "Fahr mit dem Finger über das Bild. Sieh dir den Bahnsteig an.",
+  "task2": "Weiter. Hier ist noch etwas.",
+  "clues": [
+   {
+    "t": "Die Uhr",
+    "s": "An einem Sonntag im September ging hier ein Zug. Hortense saß darin."
+   },
+   {
+    "t": "Der Koffer",
+    "s": "Klein, wie für ein paar Tage gepackt. Geworden sind es neunzehn Monate."
+   },
+   {
+    "t": "Das Signal",
+    "s": "Rot. Auch in der Akte ging es hier nicht mehr weiter."
+   },
+   {
+    "t": "Das Gleis",
+    "s": "Es führt hinaus aufs Land. Zurück kam nur Post."
+   }
+  ],
+  "verdict_h": "Sie lässt sich nicht mehr abwimmeln.",
+  "verdict_q": "Ich koche für fremde Leute. Ich rieche, wenn etwas nicht stimmt, lange bevor es jemand schmeckt. Und an dieser Karte aus Nizza stimmt nichts. Nehmen Sie den Fall. Heute noch.",
+  "verdict_who": "Mathilde Roussel, Schwester der Vermissten",
+  "mother_audio": "lp/audio/f4_de_mathilde.mp3",
+  "accept": "Ermittlung starten",
+  "true_kicker": "Wahrer Kriminalfall · Paris 1919",
+  "true_h": "Eine Postkarte.<br>Und kein Wort danach.",
+  "true_p": "Hortense Carrel, 47, näht in einem Zimmer in Montmartre. Sie lernt einen Mann kennen, verlobt sich und fährt mit ihm aufs Land. Das war im September 1917. Die Polizei hat die Akte längst geschlossen, denn eine Frau, die sich verliebt, darf ja gehen. Ihre Schwester glaubt das nicht. Du hast ein Wochenende, um herauszufinden, wer recht hat. Hinter diesem Fall steht ein Verbrechen, über das ganz Frankreich sprach. Namen sind verändert, der Kern ist echt.",
+  "board_h": "Jeder kannte ihren Verlobten.<br><em>Keiner beschreibt denselben Mann.</em>",
+  "people": [
+   {
+    "id": "p_mathilde",
+    "n": "Mathilde Roussel",
+    "r": "Köchin und Schwester, 39",
+    "b": "Hat zwei Stunden Ausgang und neunzehn Monate Geduld hinter sich."
+   },
+   {
+    "id": "p_lucien",
+    "n": "Lucien Carrel",
+    "r": "Sohn und Klavierstimmer, 24",
+    "b": "Im Krieg erblindet. Er erkennt Menschen, bevor sie etwas sagen."
+   },
+   {
+    "id": "p_castel",
+    "n": "Rémy Castel",
+    "r": "Inspektor, 35",
+    "b": "Hat die Akte geschlossen. Es lässt ihm keine Ruhe."
+   },
+   {
+    "id": "p_eugenie",
+    "n": "Eugénie Vasseur",
+    "r": "Garderobiere der Oper a. D., 67",
+    "b": "Hält das Leben für eine Vorstellung und erkennt schlechte Schauspieler."
+   },
+   {
+    "id": "p_fournier",
+    "n": "Basile Fournier",
+    "r": "Möbelhändler, 48",
+    "b": "Holt ab, was andere stehen lassen. Vergisst kein Möbelstück."
+   },
+   {
+    "id": "p_bastide",
+    "n": "Théophile Bastide",
+    "r": "Schuster auf dem Land, 72",
+    "b": "Sieht jedem zuerst auf die Schuhe. Gesichter merkt er sich nicht."
+   }
+  ],
+  "orte_h": "Von der Dachkammer bis zum Gleis.",
+  "orte": [
+   {
+    "img": "zimmer_lepic",
+    "t": "Das Zimmer in Montmartre",
+    "p": "Rue Lepic, ganz oben. Der Nähtisch steht noch am Fenster. Was sonst fehlt, sieht man an der Tapete.",
+    "alt": "Ein leeres Zimmer mit verblichener Tapete, ein Nähtisch am Fenster über den Dächern von Paris"
+   },
+   {
+    "img": "bahnhof",
+    "t": "Der Bahnhof Montparnasse",
+    "p": "Hier beginnen die Sonntagsausflüge. Hinter dem Gitter sitzt jemand, der sich an mehr erinnert, als auf den Fahrkarten steht.",
+    "alt": "Die Halle des Bahnhofs Montparnasse am Abend, ein beleuchteter Fahrkartenschalter und Reisende im Dampf"
+   },
+   {
+    "img": "trait_union",
+    "t": "Das Heiratsbüro",
+    "p": "Lauter glückliche Paare an der Wand. Wer hier eine Karteikarte hat, sucht jemanden. Oder wird gesucht.",
+    "alt": "Ein Pariser Büro um 1919 mit Schreibtisch, grüner Lampe und vielen Hochzeitsbildern an der Wand"
+   }
+  ],
+  "how_h": "Von Freitag bis Palmsonntag früh.",
+  "steps": [
+   {
+    "img": "ev_postkarte",
+    "alt": "Eine bunte Postkarte vom Meer lehnt an einer Kaffeetasse",
+    "no": "I",
+    "h": "Spuren sichern",
+    "p": "36 Indizien: Briefe, Fahrkarten, ein Paar Stiefel. Manche muss man gegen das Licht halten."
+   },
+   {
+    "img": "ev_kartei",
+    "alt": "Ein offenes Kästchen mit Karteikarten auf einem Holztisch",
+    "no": "II",
+    "h": "Verdächtige befragen",
+    "p": "Zehn Menschen, 15 Lügen. Manche lügen aus Scham, manche aus Angst."
+   },
+   {
+    "img": "ev_zeitung",
+    "alt": "Eine gefaltete Zeitung mit eingekreister Anzeige",
+    "no": "III",
+    "h": "Anklage erheben",
+    "p": "Am Sonntag um 8:05 Uhr fährt ein Zug. Bis dahin musst du wissen, wer lügt. Danach liest du, was damals wirklich geschah."
+   }
+  ],
+  "voice_h": "Eugénie Vasseur kennt jedes Kostüm.",
+  "voice_p": "Der Fall ist komplett vertont, in fünf Sprachen. So klingt es, wenn du der alten Garderobiere der Oper die Postkarte zeigst.",
+  "voice_tag": "Hörprobe aus Akt I",
+  "audio": "lp/audio/f4_de_eugenie.mp3",
+  "audio_len": "0:04",
+  "file_tab": "Akte 4",
+  "case_meta": "Paris 1919 · 2 bis 3 Stunden · 1 bis 12 Personen · ab 16",
+  "case_p": "Eine vermisste Schwester, ein Verlobter ohne Gesicht und eine Fahrkarte, die nicht zu den anderen passt. Du hast Zeit bis Sonntag früh um acht.",
+  "play_free": "Akt I gratis spielen",
+  "case_fine": "Der Rest kostet einmalig 4,99 €. Kein Konto, keine Werbung, kein Abo. Mit Ton am schönsten.",
+  "fakten": [
+   [
+    "Ort und Zeit",
+    "Paris, April 1919"
+   ],
+   [
+    "Spieldauer",
+    "2 bis 3 Stunden, jederzeit unterbrechen"
+   ],
+   [
+    "Personen",
+    "allein, zu zweit oder als Gruppe mit 2 bis 6 Geräten"
+   ],
+   [
+    "Alter",
+    "ab 16"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch und Spanisch, voll vertont"
+   ],
+   [
+    "Geräte",
+    "Handy, Tablet, Laptop"
+   ]
+  ],
+  "fragen_h": "Fragen zu diesem True-Crime-Spiel.",
+  "fragen": [
+   {
+    "q": "Beruht „Die Vermissten von Montmartre“ auf einem wahren Fall?",
+    "a": "Ja. Vorlage ist ein gelöster Kriminalfall aus Frankreich um 1919. Namen, Orte und Nebenhandlungen sind verändert. Hast du Anklage erhoben, erfährst du, was damals wirklich geschah."
+   },
+   {
+    "q": "Ab welchem Alter ist der Fall geeignet?",
+    "a": "Ab 16 Jahren. Es geht um Frauen, die verschwinden. Gewalt wird nicht gezeigt."
+   },
+   {
+    "q": "Kann ich mit diesem Fall anfangen?",
+    "a": "Ja. Die Fälle hängen nicht voneinander ab, du kannst mit jedem beginnen. Wer mehrere löst, entdeckt im Archiv zusätzlich eine Geschichte, die sie verbindet."
+   },
+   {
+    "q": "Wie viele können mitspielen?",
+    "a": "Eine Person bis zwölf. Allein führst du die Ermittlung selbst, zu zweit reicht ein Bildschirm, an dem ihr beratet, wer lügt. Als Gruppe verteilt ihr die Akte auf 2 bis 6 Geräte, am selben Tisch oder alle von zu Hause aus per Videoanruf. Akt I kostet auch in der Gruppe nichts, ab Akt II braucht eine Person den freigeschalteten Fall.",
+    "link": [
+     "/g/?f=fall4&lang=de",
+     "Gruppe für Fall 4 eröffnen"
+    ]
+   },
+   {
+    "q": "Was kostet das Spiel?",
+    "a": "Akt I ist gratis. Der Rest des Falls kostet einmalig 4,99 €. Es gibt kein Abo und keine Werbung."
+   }
+  ]
+ },
+ "en": {
+  "case_slug": "the-missing-of-montmartre",
+  "case_h": "The Missing of Montmartre",
+  "h1": "The Missing of Montmartre: a true crime game based on a real case, Paris 1919",
+  "case_title": "The Missing of Montmartre – True Crime Game, Paris 1919 | Truth Files",
+  "case_description": "Paris, 1919: a woman went to the country with her fiancé and never came back. A true crime game based on a real case, fully voiced. Play Act I free online.",
+  "og_title": "Truth Files – The Missing of Montmartre",
+  "og_description": "She went to the country with her fiancé. Since then there has been a postcard and nothing else. A true case, Paris 1919. This time you may not be too late.",
+  "search": "Page introducing the fourth case of Truth Files, a murder mystery game based on true historical cases. Paris, 1919: a woman has been gone for nineteen months and only a postcard ever arrived. Visitors search an empty platform with a lamp, then meet the people, the places, how the game works, a voice sample and questions about the case.",
+  "ort": "Paris",
+  "scene_label": "On the platform in Paris",
+  "hero_alt": "An empty platform in Paris in 1919 under a roof of iron and glass. A small old suitcase stands beside the track, a clock hangs above it, steam drifts across the rails.",
+  "based": "Based on a true case · Paris 1919",
+  "lines": [
+   "Paris, April 1919.",
+   "The war is over, the stations are full again.",
+   "Not everyone who leaves arrives."
+  ],
+  "big": "One woman has been gone for nineteen months.",
+  "task": "Shine the lamp across the platform.",
+  "task_touch": "Move your finger across the picture. Look at the platform.",
+  "task2": "Keep going. There is something else here.",
+  "clues": [
+   {
+    "t": "The clock",
+    "s": "On a Sunday in September a train left from here. Hortense was on it."
+   },
+   {
+    "t": "The suitcase",
+    "s": "Small, as if packed for a few days. It has been nineteen months."
+   },
+   {
+    "t": "The signal",
+    "s": "Red. In the file, too, this is where everything stopped."
+   },
+   {
+    "t": "The track",
+    "s": "It leads out to the country. All that came back was mail."
+   }
+  ],
+  "verdict_h": "She will not be sent away again.",
+  "verdict_q": "I cook for other people. I can smell when something is wrong long before anyone tastes it. And nothing about this card from Nice is right. Take the case. Today.",
+  "verdict_who": "Mathilde Roussel, sister of the missing woman",
+  "mother_audio": "lp/audio/f4_en_mathilde.mp3",
+  "accept": "Start investigating",
+  "true_kicker": "A true case · Paris 1919",
+  "true_h": "One postcard.<br>And not a word after.",
+  "true_p": "Hortense Carrel, 47, sews in a rented room in Montmartre. She meets a man, gets engaged and goes to the country with him. That was in September 1917. The police closed the file long ago, because a woman in love is free to go. Her sister does not believe it. You have one weekend to find out who is right. Behind this case lies a crime that all of France talked about. Names have been changed, the core is real.",
+  "board_h": "Everyone knew her fiancé.<br><em>No two describe the same man.</em>",
+  "people": [
+   {
+    "id": "p_mathilde",
+    "n": "Mathilde Roussel",
+    "r": "cook and sister, 39",
+    "b": "Has two hours off and nineteen months of patience behind her."
+   },
+   {
+    "id": "p_lucien",
+    "n": "Lucien Carrel",
+    "r": "son and piano tuner, 24",
+    "b": "Blinded in the war. He recognizes people before they speak."
+   },
+   {
+    "id": "p_castel",
+    "n": "Rémy Castel",
+    "r": "inspector, 35",
+    "b": "Closed the file. It gives him no peace."
+   },
+   {
+    "id": "p_eugenie",
+    "n": "Eugénie Vasseur",
+    "r": "retired opera dresser, 67",
+    "b": "Takes life for a performance and knows a bad actor when she sees one."
+   },
+   {
+    "id": "p_fournier",
+    "n": "Basile Fournier",
+    "r": "furniture dealer, 48",
+    "b": "Collects what others leave behind. Never forgets a piece of furniture."
+   },
+   {
+    "id": "p_bastide",
+    "n": "Théophile Bastide",
+    "r": "country shoemaker, 72",
+    "b": "Looks at everyone’s shoes first. Faces he forgets."
+   }
+  ],
+  "orte_h": "From the attic room to the tracks.",
+  "orte": [
+   {
+    "img": "zimmer_lepic",
+    "t": "The room in Montmartre",
+    "p": "Rue Lepic, top floor. The sewing table still stands at the window. What else is missing you can tell from the wallpaper.",
+    "alt": "An empty room with faded wallpaper, a sewing table at the window above the roofs of Paris"
+   },
+   {
+    "img": "bahnhof",
+    "t": "Montparnasse station",
+    "p": "This is where Sunday outings begin. Behind the grille sits someone who remembers more than the tickets say.",
+    "alt": "The concourse of Montparnasse station in the evening, a lit ticket window and travelers in the steam"
+   },
+   {
+    "img": "trait_union",
+    "t": "The matrimonial bureau",
+    "p": "Nothing but happy couples on the wall. Anyone with a card in this index is looking for someone. Or being looked for.",
+    "alt": "A Paris office around 1919 with a desk, a green lamp and many wedding pictures on the wall"
+   }
+  ],
+  "how_h": "From Friday to the morning of Palm Sunday.",
+  "steps": [
+   {
+    "img": "ev_postkarte",
+    "alt": "A colorful seaside postcard leaning against a coffee cup",
+    "no": "I",
+    "h": "Secure the evidence",
+    "p": "36 clues: letters, train tickets, a pair of boots. Some have to be held up to the light."
+   },
+   {
+    "img": "ev_kartei",
+    "alt": "An open box of index cards on a wooden table",
+    "no": "II",
+    "h": "Question the suspects",
+    "p": "Ten people, 15 lies. Some lie out of shame, some out of fear."
+   },
+   {
+    "img": "ev_zeitung",
+    "alt": "A folded newspaper with an advertisement circled",
+    "no": "III",
+    "h": "Make your accusation",
+    "p": "On Sunday at 8:05 a train leaves. By then you must know who is lying. Then you read what really happened."
+   }
+  ],
+  "voice_h": "Eugénie Vasseur knows every costume.",
+  "voice_p": "The whole case is voiced, in five languages. This is what it sounds like when you show the postcard to the opera’s old wardrobe mistress.",
+  "voice_tag": "Voice sample from Act I",
+  "audio": "lp/audio/f4_en_eugenie.mp3",
+  "audio_len": "0:05",
+  "file_tab": "File 4",
+  "case_meta": "Paris 1919 · 2 to 3 hours · 1 to 12 people · 16+",
+  "case_p": "A missing sister, a fiancé without a face and a ticket that does not match the others. You have until eight on Sunday morning.",
+  "play_free": "Play Act I free",
+  "case_fine": "The rest is a one-off €4.99. No account, no ads, no subscription. Best with sound on.",
+  "fakten": [
+   [
+    "Place and time",
+    "Paris, April 1919"
+   ],
+   [
+    "Playing time",
+    "2 to 3 hours, pause whenever you like"
+   ],
+   [
+    "Players",
+    "solo, for two or as a group with 2 to 6 devices"
+   ],
+   [
+    "Age",
+    "16+"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian and Spanish, fully voiced"
+   ],
+   [
+    "Devices",
+    "phone, tablet, laptop"
+   ]
+  ],
+  "fragen_h": "Questions about this true crime game.",
+  "fragen": [
+   {
+    "q": "Is “The Missing of Montmartre” based on a real case?",
+    "a": "Yes. It is modeled on a solved criminal case from France around 1919. Names, places and side plots have been changed. Once you have made your accusation, you find out what really happened."
+   },
+   {
+    "q": "What age is this case suitable for?",
+    "a": "Ages 16 and up. It is about women who disappear. No violence is shown."
+   },
+   {
+    "q": "Can I start with this case?",
+    "a": "Yes. The cases do not depend on each other, so you can begin with any of them. If you solve more than one, you also discover a story in the archive that connects them."
+   },
+   {
+    "q": "How many people can play?",
+    "a": "One to twelve. On your own you run the whole investigation, and for two, one screen is enough to argue about who is lying. As a group you split the case file across 2 to 6 devices, at one table or from home on a video call. Act I costs a group nothing either; from Act II on, one person needs to have unlocked the case.",
+    "link": [
+     "/g/?f=fall4&lang=en",
+     "Start a group for Case 4"
+    ]
+   },
+   {
+    "q": "How much does the game cost?",
+    "a": "Act I is free. The rest of the case is a one-off €4.99. There is no subscription and there are no ads."
+   }
+  ]
+ },
+ "fr": {
+  "case_slug": "les-disparues-de-montmartre",
+  "case_h": "Les Disparues de Montmartre",
+  "h1": "Les Disparues de Montmartre : un jeu d’enquête tiré d’une histoire vraie, Paris 1919",
+  "case_title": "Les Disparues de Montmartre – jeu d’enquête, Paris 1919 | Truth Files",
+  "case_description": "Paris, 1919 : une femme part à la campagne avec son fiancé et ne revient pas. Jeu d’enquête tiré d’une histoire vraie, avec voix. Acte I gratuit en ligne.",
+  "og_title": "Truth Files – Les Disparues de Montmartre",
+  "og_description": "Elle est partie à la campagne avec son fiancé. Depuis, une carte postale, et rien d’autre. Une histoire vraie, Paris 1919. Cette fois, il n’est peut-être pas trop tard.",
+  "search": "Page de présentation de la quatrième affaire de Truth Files, un jeu d’enquête tiré de vraies affaires historiques. Paris, 1919 : une femme a disparu depuis dix-neuf mois, seule une carte postale est arrivée. On explore un quai désert à la lampe, puis viennent les personnages, les lieux, le déroulement, un extrait sonore et les questions.",
+  "ort": "Paris",
+  "scene_label": "Sur le quai, à Paris",
+  "hero_alt": "Un quai désert à Paris en 1919, sous une verrière de fer. Une petite valise usée est posée près de la voie, une horloge pend au-dessus, la vapeur flotte sur les rails.",
+  "based": "D’après une histoire vraie · Paris 1919",
+  "lines": [
+   "Paris, avril 1919.",
+   "La guerre est finie, les gares sont de nouveau pleines.",
+   "Tous ceux qui partent n’arrivent pas."
+  ],
+  "big": "Une femme a disparu depuis dix-neuf mois.",
+  "task": "Éclaire le quai.",
+  "task_touch": "Passe le doigt sur l’image. Examine le quai.",
+  "task2": "Continue. Il y a encore quelque chose.",
+  "clues": [
+   {
+    "t": "L’horloge",
+    "s": "Un dimanche de septembre, un train est parti d’ici. Hortense était dedans."
+   },
+   {
+    "t": "La valise",
+    "s": "Petite, comme pour quelques jours. Cela fait dix-neuf mois."
+   },
+   {
+    "t": "Le signal",
+    "s": "Rouge. Dans le dossier aussi, tout s’est arrêté là."
+   },
+   {
+    "t": "La voie",
+    "s": "Elle mène à la campagne. Il n’en est revenu que du courrier."
+   }
+  ],
+  "verdict_h": "On ne la renverra pas une fois de plus.",
+  "verdict_q": "Je fais la cuisine chez les autres. Quand quelque chose ne va pas, je le sens bien avant qu’on y goûte. Et dans cette carte de Nice, rien ne va. Prenez l’affaire. Aujourd’hui même.",
+  "verdict_who": "Mathilde Roussel, sœur de la disparue",
+  "mother_audio": "lp/audio/f4_fr_mathilde.mp3",
+  "accept": "Commencer l’enquête",
+  "true_kicker": "Affaire criminelle authentique · Paris 1919",
+  "true_h": "Une carte postale.<br>Et plus un mot.",
+  "true_p": "Hortense Carrel, 47 ans, coud dans une chambre de Montmartre. Elle rencontre un homme, se fiance et part avec lui à la campagne. C’était en septembre 1917. La police a refermé le dossier depuis longtemps : une femme amoureuse a bien le droit de partir. Sa sœur n’y croit pas. Tu as un week-end pour découvrir qui a raison. Derrière cette affaire se cache un crime dont toute la France a parlé. Les noms ont changé, le fond est vrai.",
+  "board_h": "Tout le monde connaissait son fiancé.<br><em>Personne ne décrit le même homme.</em>",
+  "people": [
+   {
+    "id": "p_mathilde",
+    "n": "Mathilde Roussel",
+    "r": "cuisinière et sœur, 39 ans",
+    "b": "A deux heures de sortie, et dix-neuf mois de patience derrière elle."
+   },
+   {
+    "id": "p_lucien",
+    "n": "Lucien Carrel",
+    "r": "fils et accordeur de pianos, 24 ans",
+    "b": "Aveugle depuis la guerre. Il reconnaît les gens avant qu’ils parlent."
+   },
+   {
+    "id": "p_castel",
+    "n": "Rémy Castel",
+    "r": "inspecteur, 35 ans",
+    "b": "Il a refermé le dossier. Depuis, il dort mal."
+   },
+   {
+    "id": "p_eugenie",
+    "n": "Eugénie Vasseur",
+    "r": "ancienne habilleuse à l’Opéra, 67 ans",
+    "b": "Prend la vie pour un spectacle et repère les mauvais acteurs."
+   },
+   {
+    "id": "p_fournier",
+    "n": "Basile Fournier",
+    "r": "marchand de meubles, 48 ans",
+    "b": "Emporte ce que les autres laissent. N’oublie jamais un meuble."
+   },
+   {
+    "id": "p_bastide",
+    "n": "Théophile Bastide",
+    "r": "cordonnier de campagne, 72 ans",
+    "b": "Regarde d’abord les chaussures. Les visages, il les oublie."
+   }
+  ],
+  "orte_h": "De la mansarde jusqu’au quai.",
+  "orte": [
+   {
+    "img": "zimmer_lepic",
+    "t": "La chambre de Montmartre",
+    "p": "Rue Lepic, tout en haut. La table de couture est toujours devant la fenêtre. Ce qui manque, on le voit au papier peint.",
+    "alt": "Une chambre vide au papier peint fané, une table de couture devant la fenêtre, au-dessus des toits de Paris"
+   },
+   {
+    "img": "bahnhof",
+    "t": "La gare Montparnasse",
+    "p": "C’est d’ici que partent les escapades du dimanche. Derrière la grille, quelqu’un se souvient de plus de choses qu’il n’y en a d’écrites sur les billets.",
+    "alt": "Le hall de la gare Montparnasse le soir, un guichet éclairé et des voyageurs dans la vapeur"
+   },
+   {
+    "img": "trait_union",
+    "t": "L’agence matrimoniale",
+    "p": "Rien que des couples heureux au mur. Celui qui a sa fiche ici cherche quelqu’un. Ou bien on le cherche.",
+    "alt": "Un bureau parisien vers 1919 : une table, une lampe verte et des photos de mariage plein le mur"
+   }
+  ],
+  "how_h": "Du vendredi au matin des Rameaux.",
+  "steps": [
+   {
+    "img": "ev_postkarte",
+    "alt": "Une carte postale colorée du bord de mer appuyée contre une tasse à café",
+    "no": "I",
+    "h": "Relever les indices",
+    "p": "36 indices : des lettres, des billets de train, une paire de bottines. Certains se lisent à contre-jour."
+   },
+   {
+    "img": "ev_kartei",
+    "alt": "Une boîte de fiches ouverte sur une table en bois",
+    "no": "II",
+    "h": "Interroger les suspects",
+    "p": "Dix personnes, 15 mensonges. Certains mentent par honte, d’autres par peur."
+   },
+   {
+    "img": "ev_zeitung",
+    "alt": "Un journal plié avec une annonce entourée",
+    "no": "III",
+    "h": "Désigner le coupable",
+    "p": "Dimanche, à 8 h 05, un train part. D’ici là, tu dois savoir qui ment. Ensuite, tu liras ce qui s’est vraiment passé."
+   }
+  ],
+  "voice_h": "Eugénie Vasseur connaît tous les costumes.",
+  "voice_p": "L’affaire est entièrement jouée par des voix, en cinq langues. Voilà ce qu’on entend quand on montre la carte postale à l’ancienne habilleuse de l’Opéra.",
+  "voice_tag": "Extrait de l’acte I",
+  "audio": "lp/audio/f4_fr_eugenie.mp3",
+  "audio_len": "0:04",
+  "file_tab": "Dossier 4",
+  "case_meta": "Paris 1919 · 2 à 3 heures · 1 à 12 personnes · dès 16 ans",
+  "case_p": "Une sœur disparue, un fiancé sans visage et un billet qui ne ressemble pas aux autres. Tu as jusqu’à dimanche matin, huit heures.",
+  "play_free": "Jouer l’acte I gratuitement",
+  "case_fine": "Le reste coûte 4,99 €, une seule fois. Sans compte, sans publicité, sans abonnement. Encore mieux avec le son.",
+  "fakten": [
+   [
+    "Lieu et date",
+    "Paris, avril 1919"
+   ],
+   [
+    "Durée",
+    "2 à 3 heures, pause quand tu veux"
+   ],
+   [
+    "Joueurs",
+    "en solo, à deux ou en groupe avec 2 à 6 appareils"
+   ],
+   [
+    "Âge",
+    "dès 16 ans"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien et espagnol, avec toutes les voix"
+   ],
+   [
+    "Appareils",
+    "téléphone, tablette, ordinateur"
+   ]
+  ],
+  "fragen_h": "Questions sur ce jeu true crime.",
+  "fragen": [
+   {
+    "q": "« Les Disparues de Montmartre », est-ce une histoire vraie ?",
+    "a": "Oui. Le jeu s’inspire d’une affaire criminelle élucidée, en France, vers 1919. Les noms, les lieux et les intrigues secondaires ont été modifiés. Une fois ton accusation portée, tu découvres ce qui s’est vraiment passé."
+   },
+   {
+    "q": "À partir de quel âge peut-on jouer ?",
+    "a": "À partir de 16 ans. Il est question de femmes qui disparaissent. Aucune violence n’est montrée."
+   },
+   {
+    "q": "Puis-je commencer par cette affaire ?",
+    "a": "Oui. Les affaires ne dépendent pas les unes des autres, tu peux commencer par celle que tu veux. En en résolvant plusieurs, on découvre aux archives une histoire qui les relie."
+   },
+   {
+    "q": "Combien de personnes peuvent jouer ?",
+    "a": "D’une à douze. En solo, tu mènes toi-même l’enquête ; à deux, un seul écran suffit pour décider ensemble qui ment. En groupe, vous répartissez le dossier sur 2 à 6 appareils, autour d’une même table ou chacun chez soi en visio. L’acte I est gratuit en groupe aussi ; à partir de l’acte II, il faut qu’une personne ait débloqué l’affaire.",
+    "link": [
+     "/g/?f=fall4&lang=fr",
+     "Créer un groupe pour l’affaire 4"
+    ]
+   },
+   {
+    "q": "Combien coûte le jeu ?",
+    "a": "L’acte I est gratuit. Le reste de l’affaire coûte 4,99 €, une seule fois. Pas d’abonnement, pas de publicité."
+   }
+  ]
+ },
+ "it": {
+  "case_slug": "le-scomparse-di-montmartre",
+  "case_h": "Le scomparse di Montmartre",
+  "h1": "Le scomparse di Montmartre: un gioco investigativo tratto da una storia vera, Parigi 1919",
+  "case_title": "Le scomparse di Montmartre – gioco investigativo, Parigi 1919 | Truth Files",
+  "case_description": "Parigi 1919: una donna parte per la campagna con il fidanzato e non torna più. Gioco investigativo da una storia vera, con voci. Atto I gratis online.",
+  "og_title": "Truth Files – Le scomparse di Montmartre",
+  "og_description": "È partita per la campagna con il fidanzato. Da allora una cartolina, e nient’altro. Una storia vera, Parigi 1919. Stavolta forse sei ancora in tempo.",
+  "search": "Pagina di presentazione del quarto caso di Truth Files, un gioco investigativo tratto da veri casi storici. Parigi 1919: una donna manca da diciannove mesi, è arrivata soltanto una cartolina. Con una lampada si esplora una banchina deserta, poi vengono i personaggi, i luoghi, lo svolgimento, un estratto audio e le domande sul caso.",
+  "ort": "Parigi",
+  "scene_label": "Sulla banchina, a Parigi",
+  "hero_alt": "Una banchina deserta a Parigi, nel 1919, sotto una tettoia di ferro e vetro. Accanto al binario c’è una valigetta consumata, in alto pende un orologio, il vapore passa sulle rotaie.",
+  "based": "Tratto da una storia vera · Parigi 1919",
+  "lines": [
+   "Parigi, aprile 1919.",
+   "La guerra è finita, le stazioni sono di nuovo piene.",
+   "Non tutti quelli che partono arrivano."
+  ],
+  "big": "Una donna manca da diciannove mesi.",
+  "task": "Illumina la banchina.",
+  "task_touch": "Passa il dito sull’immagine. Guarda bene la banchina.",
+  "task2": "Continua. Qui c’è ancora qualcosa.",
+  "clues": [
+   {
+    "t": "L’orologio",
+    "s": "Una domenica di settembre da qui partì un treno. Hortense era a bordo."
+   },
+   {
+    "t": "La valigia",
+    "s": "Piccola, come per pochi giorni. Sono diventati diciannove mesi."
+   },
+   {
+    "t": "Il segnale",
+    "s": "Rosso. Anche nel fascicolo, qui si è fermato tutto."
+   },
+   {
+    "t": "Il binario",
+    "s": "Porta verso la campagna. Indietro è tornata soltanto della posta."
+   }
+  ],
+  "verdict_h": "Non si lascerà mandare via un’altra volta.",
+  "verdict_q": "Io cucino in casa d’altri. Quando qualcosa non va, lo sento dall’odore, molto prima che qualcuno assaggi. E in questa cartolina da Nizza non c’è niente che vada. Prenda il caso. Oggi stesso.",
+  "verdict_who": "Mathilde Roussel, sorella della scomparsa",
+  "mother_audio": "lp/audio/f4_it_mathilde.mp3",
+  "accept": "Inizia l’indagine",
+  "true_kicker": "Un vero caso criminale · Parigi 1919",
+  "true_h": "Una cartolina.<br>E poi più una parola.",
+  "true_p": "Hortense Carrel, 47 anni, cuce in una stanza di Montmartre. Conosce un uomo, si fidanza e parte con lui per la campagna. Era il settembre del 1917. La polizia ha chiuso il fascicolo da un pezzo, perché una donna innamorata è libera di andarsene. Sua sorella non ci crede. Hai un fine settimana per scoprire chi ha ragione. Dietro questo caso c’è un delitto di cui parlò tutta la Francia. I nomi sono cambiati, il nocciolo è vero.",
+  "board_h": "Tutti conoscevano il suo fidanzato.<br><em>Nessuno descrive lo stesso uomo.</em>",
+  "people": [
+   {
+    "id": "p_mathilde",
+    "n": "Mathilde Roussel",
+    "r": "cuoca e sorella, 39 anni",
+    "b": "Ha due ore di libertà, e diciannove mesi di pazienza alle spalle."
+   },
+   {
+    "id": "p_lucien",
+    "n": "Lucien Carrel",
+    "r": "figlio e accordatore di pianoforti, 24 anni",
+    "b": "Ha perso la vista in guerra. Riconosce le persone prima che parlino."
+   },
+   {
+    "id": "p_castel",
+    "n": "Rémy Castel",
+    "r": "ispettore, 35 anni",
+    "b": "Ha chiuso il fascicolo. Da allora non trova pace."
+   },
+   {
+    "id": "p_eugenie",
+    "n": "Eugénie Vasseur",
+    "r": "ex guardarobiera dell’Opéra, 67 anni",
+    "b": "Considera la vita uno spettacolo e riconosce i cattivi attori."
+   },
+   {
+    "id": "p_fournier",
+    "n": "Basile Fournier",
+    "r": "commerciante di mobili, 48 anni",
+    "b": "Porta via quello che gli altri lasciano. Non dimentica mai un mobile."
+   },
+   {
+    "id": "p_bastide",
+    "n": "Théophile Bastide",
+    "r": "calzolaio di campagna, 72 anni",
+    "b": "Guarda prima le scarpe di tutti. Le facce le dimentica."
+   }
+  ],
+  "orte_h": "Dalla mansarda ai binari.",
+  "orte": [
+   {
+    "img": "zimmer_lepic",
+    "t": "La stanza di Montmartre",
+    "p": "Rue Lepic, ultimo piano. Il tavolo da cucito è ancora alla finestra. Che cos’altro manca, lo dice la tappezzeria.",
+    "alt": "Una stanza vuota con la tappezzeria sbiadita, un tavolo da cucito alla finestra sopra i tetti di Parigi"
+   },
+   {
+    "img": "bahnhof",
+    "t": "La stazione di Montparnasse",
+    "p": "Da qui partono le gite della domenica. Dietro la grata c’è qualcuno che ricorda più di quanto sia scritto sui biglietti.",
+    "alt": "L’atrio della stazione di Montparnasse di sera, uno sportello illuminato e viaggiatori nel vapore"
+   },
+   {
+    "img": "trait_union",
+    "t": "L’agenzia matrimoniale",
+    "p": "Alle pareti soltanto coppie felici. Chi ha una scheda qui cerca qualcuno. Oppure qualcuno cerca lui.",
+    "alt": "Un ufficio parigino intorno al 1919, con una scrivania, una lampada verde e molte foto di nozze alla parete"
+   }
+  ],
+  "how_h": "Da venerdì alla mattina della Domenica delle Palme.",
+  "steps": [
+   {
+    "img": "ev_postkarte",
+    "alt": "Una cartolina colorata del mare appoggiata a una tazza di caffè",
+    "no": "I",
+    "h": "Raccogli le tracce",
+    "p": "36 indizi: lettere, biglietti del treno, un paio di stivaletti. Alcuni vanno guardati controluce."
+   },
+   {
+    "img": "ev_kartei",
+    "alt": "Una cassetta aperta piena di schede su un tavolo di legno",
+    "no": "II",
+    "h": "Interroga i sospettati",
+    "p": "Dieci persone, 15 bugie. C’è chi mente per vergogna e chi per paura."
+   },
+   {
+    "img": "ev_zeitung",
+    "alt": "Un giornale piegato con un annuncio cerchiato",
+    "no": "III",
+    "h": "Formula l’accusa",
+    "p": "Domenica, alle 8:05, parte un treno. Per quell’ora devi sapere chi mente. Dopo leggi che cosa accadde davvero."
+   }
+  ],
+  "voice_h": "Eugénie Vasseur conosce tutti i costumi.",
+  "voice_p": "Il caso è interamente recitato, anche in italiano. Ecco come suona quando mostri la cartolina alla vecchia guardarobiera dell’Opéra.",
+  "voice_tag": "Estratto dall’Atto I",
+  "audio": "lp/audio/f4_it_eugenie.mp3",
+  "audio_len": "0:05",
+  "file_tab": "Fascicolo 4",
+  "case_meta": "Parigi 1919 · da 2 a 3 ore · da 1 a 12 persone · dai 16 anni",
+  "case_p": "Una sorella scomparsa, un fidanzato senza volto e un biglietto diverso dagli altri. Hai tempo fino alle otto di domenica mattina.",
+  "play_free": "Gioca gratis l’atto I",
+  "case_fine": "Il resto costa 4,99 €, una volta sola. Senza account, senza pubblicità, senza abbonamento. Con l’audio è ancora più bello.",
+  "fakten": [
+   [
+    "Luogo ed epoca",
+    "Parigi, aprile 1919"
+   ],
+   [
+    "Durata",
+    "da 2 a 3 ore, con pause quando vuoi"
+   ],
+   [
+    "Persone",
+    "in solitaria, in due o in gruppo con 2–6 dispositivi"
+   ],
+   [
+    "Età",
+    "dai 16 anni"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"
+   ],
+   [
+    "Dispositivi",
+    "cellulare, tablet, computer"
+   ]
+  ],
+  "fragen_h": "Domande su questo gioco true crime.",
+  "fragen": [
+   {
+    "q": "«Le scomparse di Montmartre» è tratto da una storia vera?",
+    "a": "Sì. Il modello è un caso criminale risolto, avvenuto in Francia intorno al 1919. Nomi, luoghi e vicende secondarie sono stati cambiati. Dopo aver formulato l’accusa, scopri che cosa accadde davvero."
+   },
+   {
+    "q": "Da quale età è adatto il caso?",
+    "a": "Dai 16 anni in su. Si parla di donne che scompaiono. La violenza non viene mostrata."
+   },
+   {
+    "q": "Posso cominciare da questo caso?",
+    "a": "Sì. I casi non dipendono l’uno dall’altro, puoi cominciare da quello che vuoi. Chi ne risolve più di uno scopre in archivio anche una storia che li unisce."
+   },
+   {
+    "q": "In quanti si può giocare?",
+    "a": "Da una persona a dodici. In solitaria conduci tu l’indagine, in due basta uno schermo davanti al quale discutere su chi mente. In gruppo dividete il fascicolo su 2–6 dispositivi, allo stesso tavolo o ciascuno da casa propria in videochiamata. L’atto I è gratis anche in gruppo, dall’atto II basta che una persona abbia sbloccato il caso.",
+    "link": [
+     "/g/?f=fall4&lang=it",
+     "Crea un gruppo per il caso 4"
+    ]
+   },
+   {
+    "q": "Quanto costa il gioco?",
+    "a": "L’Atto I è gratis. Il resto del caso costa 4,99 €, una volta sola. Niente abbonamento e niente pubblicità."
+   }
+  ]
+ },
+ "es": {
+  "case_slug": "las-desaparecidas-de-montmartre",
+  "case_h": "Las desaparecidas de Montmartre",
+  "h1": "Las desaparecidas de Montmartre: un juego de investigación basado en un caso real, París 1919",
+  "case_title": "Las desaparecidas de Montmartre – juego de investigación, París 1919 | Truth Files",
+  "case_description": "París, 1919: una mujer se va al campo con su prometido y no vuelve. Juego de investigación basado en un caso real, con voces. Acto I gratis en línea.",
+  "og_title": "Truth Files – Las desaparecidas de Montmartre",
+  "og_description": "Se fue al campo con su prometido. Desde entonces hay una postal y nada más. Un caso real, París 1919. Esta vez quizá llegues a tiempo.",
+  "search": "Página de presentación del cuarto caso de Truth Files, un juego de investigación basado en casos históricos reales. París, 1919: una mujer falta desde hace diecinueve meses y solo ha llegado una postal. Con una lámpara se explora un andén vacío; después vienen los personajes, los lugares, cómo se juega, una muestra de voz y las preguntas sobre el caso.",
+  "ort": "París",
+  "scene_label": "En el andén, en París",
+  "hero_alt": "Un andén vacío en París, en 1919, bajo un techo de hierro y vidrio. Junto a la vía hay una maleta pequeña y gastada, arriba cuelga un reloj y el vapor flota sobre los rieles.",
+  "based": "Basado en un caso real · París 1919",
+  "lines": [
+   "París, abril de 1919.",
+   "La guerra ha terminado, las estaciones vuelven a estar llenas.",
+   "No todos los que se van llegan."
+  ],
+  "big": "Una mujer falta desde hace diecinueve meses.",
+  "task": "Ilumina el andén.",
+  "task_touch": "Pasa el dedo por la imagen. Examina el andén.",
+  "task2": "Sigue. Aquí hay algo más.",
+  "clues": [
+   {
+    "t": "El reloj",
+    "s": "Un domingo de septiembre salió de aquí un tren. En él iba Hortense."
+   },
+   {
+    "t": "La maleta",
+    "s": "Pequeña, como para unos días. Han sido diecinueve meses."
+   },
+   {
+    "t": "La señal",
+    "s": "Roja. También en el expediente se detuvo todo aquí."
+   },
+   {
+    "t": "La vía",
+    "s": "Lleva al campo. De vuelta solo llegó correo."
+   }
+  ],
+  "verdict_h": "No dejará que se la quiten de encima otra vez.",
+  "verdict_q": "Yo cocino en casas ajenas. Cuando algo va mal, lo huelo mucho antes de que nadie lo pruebe. Y en esta postal de Niza todo va mal. Acepte el caso. Hoy mismo.",
+  "verdict_who": "Mathilde Roussel, hermana de la desaparecida",
+  "mother_audio": "lp/audio/f4_es_mathilde.mp3",
+  "accept": "Empezar la investigación",
+  "true_kicker": "Un caso criminal real · París 1919",
+  "true_h": "Una postal.<br>Y después, ni una palabra.",
+  "true_p": "Hortense Carrel, de 47 años, cose en una habitación de Montmartre. Conoce a un hombre, se promete y se va con él al campo. Fue en septiembre de 1917. La policía cerró el expediente hace tiempo, porque una mujer enamorada es libre de irse. Su hermana no lo cree. Tienes un fin de semana para averiguar quién tiene razón. Detrás de este caso hay un crimen del que habló toda Francia. Los nombres han cambiado, el fondo es real.",
+  "board_h": "Todo el mundo conocía a su prometido.<br><em>Nadie describe al mismo hombre.</em>",
+  "people": [
+   {
+    "id": "p_mathilde",
+    "n": "Mathilde Roussel",
+    "r": "cocinera y hermana, 39 años",
+    "b": "Tiene dos horas libres, y diecinueve meses de paciencia a sus espaldas."
+   },
+   {
+    "id": "p_lucien",
+    "n": "Lucien Carrel",
+    "r": "hijo y afinador de pianos, 24 años",
+    "b": "Perdió la vista en la guerra. Reconoce a la gente antes de que hable."
+   },
+   {
+    "id": "p_castel",
+    "n": "Rémy Castel",
+    "r": "inspector, 35 años",
+    "b": "Cerró el expediente. Desde entonces no tiene paz."
+   },
+   {
+    "id": "p_eugenie",
+    "n": "Eugénie Vasseur",
+    "r": "antigua encargada del vestuario de la Ópera, 67 años",
+    "b": "Toma la vida por una función y reconoce a los malos actores."
+   },
+   {
+    "id": "p_fournier",
+    "n": "Basile Fournier",
+    "r": "comerciante de muebles, 48 años",
+    "b": "Se lleva lo que otros dejan. No olvida ni un mueble."
+   },
+   {
+    "id": "p_bastide",
+    "n": "Théophile Bastide",
+    "r": "zapatero de pueblo, 72 años",
+    "b": "Primero mira los zapatos. Las caras las olvida."
+   }
+  ],
+  "orte_h": "De la buhardilla a las vías.",
+  "orte": [
+   {
+    "img": "zimmer_lepic",
+    "t": "La habitación de Montmartre",
+    "p": "Rue Lepic, último piso. La mesa de costura sigue junto a la ventana. Lo que falta se nota en el papel de la pared.",
+    "alt": "Una habitación vacía con el papel pintado descolorido y una mesa de costura junto a la ventana, sobre los tejados de París"
+   },
+   {
+    "img": "bahnhof",
+    "t": "La estación de Montparnasse",
+    "p": "De aquí salen las excursiones del domingo. Detrás de la reja hay alguien que recuerda más de lo que dicen los billetes.",
+    "alt": "El vestíbulo de la estación de Montparnasse por la noche, una ventanilla iluminada y viajeros entre el vapor"
+   },
+   {
+    "img": "trait_union",
+    "t": "La agencia matrimonial",
+    "p": "En la pared, solo parejas felices. Quien tiene aquí una ficha busca a alguien. O alguien le busca.",
+    "alt": "Una oficina de París hacia 1919, con un escritorio, una lámpara verde y muchas fotos de boda en la pared"
+   }
+  ],
+  "how_h": "Del viernes a la mañana del Domingo de Ramos.",
+  "steps": [
+   {
+    "img": "ev_postkarte",
+    "alt": "Una postal de colores con vista al mar, apoyada en una taza de café",
+    "no": "I",
+    "h": "Reunir indicios",
+    "p": "36 indicios: cartas, billetes de tren, un par de botines. Algunos hay que mirarlos a contraluz."
+   },
+   {
+    "img": "ev_kartei",
+    "alt": "Un fichero abierto sobre una mesa de madera",
+    "no": "II",
+    "h": "Interrogar a los sospechosos",
+    "p": "Diez personas, 15 mentiras. Hay quien miente por vergüenza y quien miente por miedo."
+   },
+   {
+    "img": "ev_zeitung",
+    "alt": "Un periódico doblado con un anuncio rodeado con un círculo",
+    "no": "III",
+    "h": "Presentar la acusación",
+    "p": "El domingo a las 8:05 sale un tren. Para entonces tienes que saber quién miente. Después lees lo que ocurrió de verdad."
+   }
+  ],
+  "voice_h": "Eugénie Vasseur conoce todos los trajes.",
+  "voice_p": "El caso está interpretado con voces de principio a fin, también en español. Así suena cuando le enseñas la postal a la antigua encargada del vestuario de la Ópera.",
+  "voice_tag": "Muestra del acto I",
+  "audio": "lp/audio/f4_es_eugenie.mp3",
+  "audio_len": "0:05",
+  "file_tab": "Expediente 4",
+  "case_meta": "París 1919 · de 2 a 3 horas · de 1 a 12 personas · a partir de 16 años",
+  "case_p": "Una hermana desaparecida, un prometido sin rostro y un billete que no es como los demás. Tienes hasta el domingo a las ocho de la mañana.",
+  "play_free": "Jugar gratis el acto I",
+  "case_fine": "El resto cuesta 4,99 €, en un único pago. Sin cuenta, sin publicidad, sin suscripción. Con sonido se disfruta más.",
+  "fakten": [
+   [
+    "Lugar y época",
+    "París, abril de 1919"
+   ],
+   [
+    "Duración",
+    "de 2 a 3 horas, con pausas cuando quieras"
+   ],
+   [
+    "Personas",
+    "en solitario, en pareja o en grupo con 2 a 6 dispositivos"
+   ],
+   [
+    "Edad",
+    "a partir de 16 años"
+   ],
+   [
+    "Idiomas",
+    "español, inglés, francés, alemán e italiano, con todas las voces"
+   ],
+   [
+    "Dispositivos",
+    "teléfono, tableta, portátil"
+   ]
+  ],
+  "fragen_h": "Preguntas sobre este juego de true crime.",
+  "fragen": [
+   {
+    "q": "¿“Las desaparecidas de Montmartre” se basa en un caso real?",
+    "a": "Sí. Se inspira en un caso criminal resuelto, ocurrido en Francia hacia 1919. Los nombres, los lugares y las tramas secundarias se han cambiado. Cuando presentas la acusación, descubres lo que ocurrió de verdad."
+   },
+   {
+    "q": "¿A partir de qué edad es adecuado?",
+    "a": "A partir de 16 años. Trata de mujeres que desaparecen. No se muestra violencia."
+   },
+   {
+    "q": "¿Puedo empezar por este caso?",
+    "a": "Sí. Los casos no dependen unos de otros, puedes empezar por el que quieras. Quien resuelve varios descubre además en el archivo una historia que los une."
+   },
+   {
+    "q": "¿Cuántas personas pueden jugar?",
+    "a": "De una a doce. En solitario diriges tú la investigación; en pareja basta una pantalla para debatir quién miente. En grupo, el expediente se reparte entre 2 y 6 dispositivos, en la misma mesa o cada cual desde su casa por videollamada. El acto I tampoco cuesta nada en grupo; a partir del acto II, una persona tiene que haber desbloqueado el caso.",
+    "link": [
+     "/g/?f=fall4&lang=es",
+     "Crear un grupo para el caso 4"
+    ]
+   },
+   {
+    "q": "¿Cuánto cuesta el juego?",
+    "a": "El acto I es gratis. El resto del caso cuesta 4,99 €, en un único pago. Sin suscripción y sin publicidad."
+   }
+  ]
+ }
+}

@@ -9,9 +9,9 @@ import glob, html, json, os, re, sys
 
 e = lambda s: html.escape(s, quote=True)
 R = '../../'
-ZAHLEN = {1: (29, 11, 15), 2: (35, 10, 15), 3: (26, 10, 17)}   # Indizien, Personen, Lügen, wie auf den Fallseiten und im Spiel gezählt
-SEITEN = {1: 39, 2: 45, 3: 36}                                   # Seiten der Druck-PDFs, in allen Sprachen gleich
-LAND = {'de': (1, 2, 3), 'en': (2, 3, 1), 'fr': (2, 1, 3), 'it': (1, 2, 3), 'es': (1, 2, 3)}       # Reihenfolge der Fälle: der aus dem eigenen Land zuerst
+ZAHLEN = {1: (29, 11, 15), 2: (35, 10, 15), 3: (26, 10, 17), 4: (36, 10, 15)}   # Indizien, Personen, Lügen, wie auf den Fallseiten und im Spiel gezählt
+SEITEN = {1: 39, 2: 45, 3: 36, 4: 46}                                   # Seiten der Druck-PDFs, in allen Sprachen gleich
+LAND = {'de': (1, 2, 3, 4), 'en': (2, 3, 1, 4), 'fr': (4, 2, 1, 3), 'it': (1, 2, 3, 4), 'es': (1, 2, 3, 4)}       # Reihenfolge der Fälle: der aus dem eigenen Land zuerst
 ABEND = ['fall2/img/titel', 'lp/zeugen2', 'lp/ev_briefe', 'img/amtszimmer']
 # Hörproben aus Akt I, dieselben Sätze wie im Spiel
 STIMMEN = [
@@ -318,8 +318,8 @@ class Themen:
             'Truth Files is an online murder mystery and detective game for adults (16+), based on solved historical crimes. It runs in the browser on phone, tablet and computer and as an Android app. No account, no ads, no subscription.', '',
             '## Facts', '',
             '- Players: solo, two people, or a group of 2 to 6 devices (up to 12 people); remote play works with a join code',
-            '- Playing time: 1.5 to 2.5 hours per case',
-            f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, cases 2 and 3 EUR {b["PREIS"][2]} each, all three EUR {b["PAKET"]}. One unlock covers a whole group.',
+            '- Playing time: 1.5 to 3 hours per case',
+            f'- Price: Act I of every case is free. One-off unlock: case 1 EUR {b["PREIS"][1]}, every other case EUR {b["PREIS"][2]}, cases 1 to 3 together EUR {b["PAKET"]}. One unlock covers a whole group.',
             '- Languages: English, German, French, Italian, Spanish; all characters are voiced (AI voices) and every line can be read',
             '- Printable case files (PDF, standard and ink-saving) are included with an unlocked case',
             '- Names and some side settings are changed; the historical background is revealed after the player makes a charge',

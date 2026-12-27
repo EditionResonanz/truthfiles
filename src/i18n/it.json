@@ -165,7 +165,7 @@
     },
     {
       "q": "Il gioco è gratis?",
-      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, tutti e tre i casi insieme per 9,99 €. Non c’è nessun abbonamento."
+      "a": "Il primo atto di ogni caso è gratis, senza account e senza pubblicità. Se vuoi continuare l’indagine, sblocchi il caso con un unico pagamento: il resto del caso 1 per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Non c’è nessun abbonamento."
     },
     {
       "q": "Posso giocare un caso acquistato su più dispositivi?",
@@ -177,15 +177,15 @@
     },
     {
       "q": "Quanto dura un caso?",
-      "a": "Da 1,5 a 2,5 ore, a seconda di quanto a fondo indaghi. Puoi interrompere in qualsiasi momento: i tuoi progressi restano salvati nel browser."
+      "a": "Da 1,5 a 3 ore, a seconda del caso e di quanto a fondo indaghi. Puoi interrompere in qualsiasi momento: i tuoi progressi restano salvati nel browser."
     },
     {
       "q": "Si può giocare in due o con gli amici?",
-      "a": "Sì. In due potete indagare su ogni caso davanti a un solo schermo. La modalità di gruppo con ruoli propri è disponibile per tutti e tre i casi. Lì giocate con 2–6 dispositivi, che siano cellulari, tablet o computer: ogni dispositivo riceve un proprio ruolo con i propri documenti, vi unite con un codice e mettete insieme quello che sapete nelle riunioni. Da sette persone in su si condivide un dispositivo in due, così si può giocare fino in dodici. Ogni dispositivo può avere la sua lingua. Non serve essere nella stessa stanza: ognuno gioca sul proprio dispositivo e vi parlate per telefono o in videochiamata."
+      "a": "Sì. In due potete indagare su ogni caso davanti a un solo schermo. La modalità di gruppo con ruoli propri è disponibile per ogni caso. Lì giocate con 2–6 dispositivi, che siano cellulari, tablet o computer: ogni dispositivo riceve un proprio ruolo con i propri documenti, vi unite con un codice e mettete insieme quello che sapete nelle riunioni. Da sette persone in su si condivide un dispositivo in due, così si può giocare fino in dodici. Ogni dispositivo può avere la sua lingua. Non serve essere nella stessa stanza: ognuno gioca sul proprio dispositivo e vi parlate per telefono o in videochiamata."
     },
     {
       "q": "Si può organizzare una serata investigativa a casa?",
-      "a": "Sì, tutti e tre i casi sono adatti. Bastano cellulari, tablet o computer con internet. Un caso dura da 1,5 a 2,5 ore, quindi sta bene in una serata. Nessuno deve conoscere la soluzione o condurre il gioco: indaga anche chi invita. L’atto I è gratis per tutti, poi basta un solo sblocco per tutto il gruppo."
+      "a": "Sì, tutti i nostri casi sono adatti. Bastano cellulari, tablet o computer con internet. Un caso dura da 1,5 a 3 ore, quindi sta bene in una serata. Nessuno deve conoscere la soluzione o condurre il gioco: indaga anche chi invita. L’atto I è gratis per tutti, poi basta un solo sblocco per tutto il gruppo."
     },
     {
       "q": "A chi è adatto il gioco?",
@@ -286,7 +286,7 @@
   "cta_group": "Gioca in gruppo",
   "grp_kicker": "In solitaria o insieme",
   "grp_h": "La tua serata investigativa a casa: in solitaria, in due o con gli amici.",
-  "grp_p": "Ogni caso si può risolvere in solitaria o insieme, davanti a un solo schermo. La modalità di gruppo con ruoli propri su più dispositivi è disponibile per tutti e tre i casi. Ogni dispositivo, che sia un cellulare, un tablet o un computer, riceve un proprio ruolo con la propria cartella. Solo quando mettete insieme quello che sapete, il quadro si completa.",
+  "grp_p": "Ogni caso si può risolvere in solitaria o insieme, davanti a un solo schermo. La modalità di gruppo con ruoli propri su più dispositivi è disponibile per ogni caso. Ogni dispositivo, che sia un cellulare, un tablet o un computer, riceve un proprio ruolo con la propria cartella. Solo quando mettete insieme quello che sapete, il quadro si completa.",
   "grp": [
     {
       "h": "In solitaria",
@@ -300,7 +300,7 @@
     },
     {
       "h": "In gruppo",
-      "n": "2–6 dispositivi · casi 1–3",
+      "n": "2–6 dispositivi · ogni caso",
       "p": "Su ogni dispositivo c’è una parte diversa del fascicolo, il resto lo scoprite solo parlandovi. Ci si unisce con un codice, senza account. Da sette persone in su si condivide un dispositivo in due, così si gioca fino in dodici."
     }
   ],
@@ -349,15 +349,15 @@
       "h": "Il riscatto di Kenwood",
       "ort": "Chicago · 1924",
       "p": "Un quattordicenne scompare sulla via di casa. Poi arriva una richiesta di riscatto, e ogni ora conta."
-    }
+    }, {"h": "Le scomparse di Montmartre", "ort": "Parigi · 1919", "p": "Una donna parte per la campagna con il fidanzato. Diciannove mesi dopo, di lei resta solo una cartolina. Sua sorella non ne crede una parola."}
   ],
   "buy_tag": "Atto I gratis",
   "buy_line": "Caso completo da sbloccare",
   "owned": "Sbloccato",
-  "prices_note": "L’atto I di ogni caso è gratis. Il resto del caso 1 si sblocca per 2,99 €, ogni altro caso per 4,99 €, tutti e tre insieme per 9,99 €. Un unico pagamento, nessun abbonamento.",
+  "prices_note": "L’atto I di ogni caso è gratis. Il resto del caso 1 si sblocca per 2,99 €, ogni altro caso per 4,99 €, i casi da 1 a 3 insieme per 9,99 €. Un unico pagamento, nessun abbonamento.",
   "more_kicker": "Altri fascicoli",
   "f2_h": "La cantante di Islington",
-  "f3_h": "Il riscatto di Kenwood",
+  "f3_h": "Il riscatto di Kenwood", "f4_h": "Le scomparse di Montmartre",
   "buy_btn": "Sblocca il caso completo",
   "akten_h": "Un altro fascicolo",
   "akten_p": "Anche qui il primo atto è gratis. Lo sposo di Silberberg lo ritrovi più tardi in archivio.",
@@ -369,7 +369,7 @@
   "gplay_btn": "Scarica da Google Play",
   "install_andere": "Altri dispositivi: iPhone, iPad, computer",
   "facebook": "Truth Files su Facebook",
-  "paket": "Tutti e tre i casi",
+  "paket": "Pacchetto da tre: casi 1–3",
   "orte_kicker": "Luoghi",
   "auftritt": {
     "licht": "Accendi la lampada",
@@ -543,7 +543,7 @@
     },
     {
       "q": "Quanto costa «Lo sposo di Silberberg»?",
-      "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per tutti e tre. Niente abbonamento e niente pubblicità."
+      "a": "L’Atto I è gratis. Poi decidi se continuare a indagare: 2,99 € una volta sola per questo caso, oppure 9,99 € per i casi da 1 a 3. Niente abbonamento e niente pubblicità."
     }
   ],
   "abend_p": "Ognuno prende il suo cellulare e il salotto diventa un commissariato. Non c’è nulla da preparare: il gioco vi guida nel caso e dà voce a tutti i personaggi.",

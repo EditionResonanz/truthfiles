@@ -82,7 +82,7 @@
       {"q": "Ab welchem Alter ist der Fall geeignet?", "a": "Ab 16 Jahren. Es geht um einen entführten Jungen, das ist nichts für Kinder. Gewalt wird nicht gezeigt."},
       {"q": "Kann ich mit diesem Fall anfangen?", "a": "Ja. Die Fälle hängen nicht voneinander ab, du kannst mit jedem beginnen. Wer mehrere löst, entdeckt im Archiv zusätzlich eine Geschichte, die sie verbindet."},
       {"q": "Wie viele können mitspielen?", "a": "Eine Person bis zwölf. Allein führst du die Ermittlung selbst, zu zweit reicht ein Bildschirm, an dem ihr beratet, wer lügt. Als Gruppe verteilt ihr die Akte auf 2 bis 6 Geräte, am selben Tisch oder alle von zu Hause aus per Videoanruf. Akt I kostet auch in der Gruppe nichts, ab Akt II braucht eine Person den freigeschalteten Fall.", "link": ["/g/?f=fall3&lang=de", "Gruppe für Fall 3 eröffnen"]},
-      {"q": "Was kostet das Spiel?", "a": "Akt I ist gratis. Der Rest des Falls kostet einmalig 4,99 €, alle drei Fälle zusammen 9,99 €. Es gibt kein Abo und keine Werbung."}
+      {"q": "Was kostet das Spiel?", "a": "Akt I ist gratis. Der Rest des Falls kostet einmalig 4,99 €, Fall 1 bis 3 zusammen 9,99 €. Es gibt kein Abo und keine Werbung."}
     ]
   },
   "en": {
@@ -155,7 +155,7 @@
       {"q": "What age is this case suitable for?", "a": "Ages 16 and up. It is about a kidnapped boy, so it is not for children. No violence is shown."},
       {"q": "Can I start with this case?", "a": "Yes. The cases do not depend on each other, so you can begin with any of them. If you solve more than one, you also discover a story in the archive that connects them."},
       {"q": "How many people can play?", "a": "One to twelve. On your own you run the whole investigation, and for two, one screen is enough to argue about who is lying. As a group you split the case file across 2 to 6 devices, at one table or from home on a video call. Act I costs a group nothing either; from Act II on, one person needs to have unlocked the case.", "link": ["/g/?f=fall3&lang=en", "Start a group for Case 3"]},
-      {"q": "How much does the game cost?", "a": "Act I is free. The rest of the case is a one-off €4.99, or €9.99 for all three cases together. There is no subscription and there are no ads."}
+      {"q": "How much does the game cost?", "a": "Act I is free. The rest of the case is a one-off €4.99, or €9.99 for cases 1 to 3 together. There is no subscription and there are no ads."}
     ]
   },
   "fr": {
@@ -239,7 +239,7 @@
       {"q": "À partir de quel âge peut-on jouer ?", "a": "Dès 16 ans. Il est question d’un garçon enlevé, ce n’est pas une histoire pour les enfants. Aucune violence n’est montrée."},
       {"q": "Puis-je commencer par cette affaire ?", "a": "Oui. Les affaires ne dépendent pas les unes des autres, tu peux commencer par celle que tu veux. En en résolvant plusieurs, on découvre aux archives une histoire qui les relie."},
       {"q": "Combien de personnes peuvent jouer ?", "a": "D’une à douze. En solo, tu mènes toi-même l’enquête ; à deux, un seul écran suffit pour décider ensemble qui ment. En groupe, vous répartissez le dossier sur 2 à 6 appareils, autour d’une même table ou chacun chez soi en visio. L’acte I est gratuit en groupe aussi ; à partir de l’acte II, il faut qu’une personne ait débloqué l’affaire.", "link": ["/g/?f=fall3&lang=fr", "Créer un groupe pour l’affaire 3"]},
-      {"q": "Combien coûte le jeu ?", "a": "L’acte I est gratuit. La suite de l’affaire coûte 4,99 € en un seul paiement, les trois affaires ensemble 9,99 €. Il n’y a ni abonnement ni publicité."}
+      {"q": "Combien coûte le jeu ?", "a": "L’acte I est gratuit. La suite de l’affaire coûte 4,99 € en un seul paiement, les affaires 1 à 3 ensemble 9,99 €. Il n’y a ni abonnement ni publicité."}
     ]
   },
  "it": {
@@ -287,7 +287,7 @@
   "case_fine": "Il resto costa 4,99 €, un unico pagamento. Nessun account, nessuna pubblicità, nessun abbonamento. Con l’audio è ancora più bello.",
   "fakten": [["Luogo ed epoca", "Chicago, maggio 1924"], ["Durata", "da 1,5 a 2,5 ore, si può interrompere quando si vuole"], ["Persone", "in solitaria, in due o in gruppo con 2–6 dispositivi"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"], ["Dispositivi", "cellulare, tablet, computer"]],
   "fragen_h": "Domande su questo gioco true crime.",
-  "fragen": [{"q": "«Il riscatto di Kenwood» si basa su una storia vera?", "a": "Sì. Alla base c’è un vero caso criminale di Chicago del 1924, poi risolto. I nomi e le vicende secondarie sono cambiati. Dopo aver formulato l’accusa, scopri che cosa accadde davvero."}, {"q": "Da quale età è adatto il caso?", "a": "Dai 16 anni. Si parla del rapimento di un ragazzo, non è una storia per bambini. La violenza non viene mostrata."}, {"q": "Posso cominciare da questo caso?", "a": "Sì. I casi non dipendono l’uno dall’altro, puoi cominciare da quello che vuoi. Chi ne risolve più di uno scopre in archivio anche una storia che li unisce."}, {"q": "In quanti si può giocare?", "a": "Da una persona a dodici. In solitaria conduci tu l’indagine, in due basta uno schermo davanti al quale discutere su chi mente. In gruppo dividete il fascicolo su 2–6 dispositivi, allo stesso tavolo o ciascuno da casa propria in videochiamata. L’atto I è gratis anche in gruppo, dall’atto II basta che una persona abbia sbloccato il caso.", "link": ["/g/?f=fall3&lang=it", "Crea un gruppo per il caso 3"]}, {"q": "Quanto costa il gioco?", "a": "L’atto I è gratis. Il resto del caso costa 4,99 €, un unico pagamento; tutti e tre i casi insieme 9,99 €. Non ci sono abbonamenti né pubblicità."}]
+  "fragen": [{"q": "«Il riscatto di Kenwood» si basa su una storia vera?", "a": "Sì. Alla base c’è un vero caso criminale di Chicago del 1924, poi risolto. I nomi e le vicende secondarie sono cambiati. Dopo aver formulato l’accusa, scopri che cosa accadde davvero."}, {"q": "Da quale età è adatto il caso?", "a": "Dai 16 anni. Si parla del rapimento di un ragazzo, non è una storia per bambini. La violenza non viene mostrata."}, {"q": "Posso cominciare da questo caso?", "a": "Sì. I casi non dipendono l’uno dall’altro, puoi cominciare da quello che vuoi. Chi ne risolve più di uno scopre in archivio anche una storia che li unisce."}, {"q": "In quanti si può giocare?", "a": "Da una persona a dodici. In solitaria conduci tu l’indagine, in due basta uno schermo davanti al quale discutere su chi mente. In gruppo dividete il fascicolo su 2–6 dispositivi, allo stesso tavolo o ciascuno da casa propria in videochiamata. L’atto I è gratis anche in gruppo, dall’atto II basta che una persona abbia sbloccato il caso.", "link": ["/g/?f=fall3&lang=it", "Crea un gruppo per il caso 3"]}, {"q": "Quanto costa il gioco?", "a": "L’atto I è gratis. Il resto del caso costa 4,99 €, un unico pagamento; i casi da 1 a 3 insieme 9,99 €. Non ci sono abbonamenti né pubblicità."}]
  },
  "es": {
  "case_slug": "el-rescate-de-kenwood",
@@ -481,7 +481,7 @@
   },
   {
    "q": "¿Cuánto cuesta el juego?",
-   "a": "El acto I es gratis. El resto del caso cuesta 4,99 €, en un único pago; los tres casos juntos, 9,99 €. No hay suscripción ni publicidad."
+   "a": "El acto I es gratis. El resto del caso cuesta 4,99 €, en un único pago; los casos 1 a 3 juntos, 9,99 €. No hay suscripción ni publicidad."
   }
  ]
 }

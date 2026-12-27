@@ -165,7 +165,7 @@
     },
     {
       "q": "Ist das Detektivspiel kostenlos?",
-      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, alle drei Fälle zusammen für 9,99 €. Es gibt kein Abo."
+      "a": "Den ersten Akt jedes Falls spielst du kostenlos, ohne Konto und ohne Werbung. Willst du weiter ermitteln, schaltest du den Fall einmalig frei: den Rest von Fall 1 für 2,99 €, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Es gibt kein Abo."
     },
     {
       "q": "Kann ich einen gekauften Fall auf mehreren Geräten spielen?",
@@ -177,15 +177,15 @@
     },
     {
       "q": "Wie lange dauert ein Fall?",
-      "a": "1,5 bis 2,5 Stunden, je nachdem, wie gründlich du ermittelst. Du kannst jederzeit unterbrechen, dein Spielstand bleibt in deinem Browser gespeichert."
+      "a": "1,5 bis 3 Stunden, je nach Fall und danach, wie gründlich du ermittelst. Du kannst jederzeit unterbrechen, dein Spielstand bleibt in deinem Browser gespeichert."
     },
     {
       "q": "Kann ich zu zweit oder mit Freunden spielen?",
-      "a": "Ja. Zu zweit könnt ihr jeden Fall an einem Bildschirm ermitteln. Den Gruppenmodus mit eigenen Rollen gibt es für alle drei Fälle. Dort spielt ihr mit 2 bis 6 Geräten, egal ob Handy, Tablet oder Laptop: Jedes Gerät bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Gerät, so können bis zu zwölf mitspielen. Jedes Gerät kann seine eigene Sprache haben. Ihr müsst nicht im selben Raum sein: Jeder spielt am eigenen Gerät, und ihr sprecht per Telefon oder Videocall miteinander."
+      "a": "Ja. Zu zweit könnt ihr jeden Fall an einem Bildschirm ermitteln. Den Gruppenmodus mit eigenen Rollen gibt es für jeden Fall. Dort spielt ihr mit 2 bis 6 Geräten, egal ob Handy, Tablet oder Laptop: Jedes Gerät bekommt eine eigene Rolle mit eigenen Akten, ihr tretet mit einem Code bei und legt euer Wissen in Lagebesprechungen zusammen. Ab sieben Personen teilt man sich zu zweit ein Gerät, so können bis zu zwölf mitspielen. Jedes Gerät kann seine eigene Sprache haben. Ihr müsst nicht im selben Raum sein: Jeder spielt am eigenen Gerät, und ihr sprecht per Telefon oder Videocall miteinander."
     },
     {
       "q": "Kann ich damit einen Krimiabend zu Hause machen?",
-      "a": "Ja, dafür eignet sich jeder der drei Fälle. Ihr braucht nur Handys, Tablets oder Laptops mit Internet. Ein Fall dauert 1,5 bis 2,5 Stunden, passt also gut in einen Abend. Niemand muss die Lösung kennen oder den Abend leiten, auch wer einlädt, ermittelt mit. Akt I ist für alle gratis, danach reicht eine Freischaltung für die ganze Runde."
+      "a": "Ja, dafür eignet sich jeder unserer Fälle. Ihr braucht nur Handys, Tablets oder Laptops mit Internet. Ein Fall dauert 1,5 bis 3 Stunden, passt also gut in einen Abend. Niemand muss die Lösung kennen oder den Abend leiten, auch wer einlädt, ermittelt mit. Akt I ist für alle gratis, danach reicht eine Freischaltung für die ganze Runde."
     },
     {
       "q": "Für wen ist das Krimispiel geeignet?",
@@ -286,7 +286,7 @@
   "cta_group": "Als Gruppe spielen",
   "grp_kicker": "Allein oder gemeinsam",
   "grp_h": "Dein Krimiabend zu Hause: allein, zu zweit oder mit Freunden.",
-  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Bildschirm. Den Gruppenmodus mit eigenen Rollen auf mehreren Geräten gibt es für alle drei Fälle. Jedes Gerät, ob Handy, Tablet oder Laptop, bekommt eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
+  "grp_p": "Jeder Fall lässt sich allein lösen oder gemeinsam an einem Bildschirm. Den Gruppenmodus mit eigenen Rollen auf mehreren Geräten gibt es für jeden Fall. Jedes Gerät, ob Handy, Tablet oder Laptop, bekommt eine eigene Rolle mit eigener Aktenmappe. Erst wenn ihr euer Wissen zusammenlegt, ergibt sich das ganze Bild.",
   "grp": [
     {
       "h": "Allein",
@@ -300,7 +300,7 @@
     },
     {
       "h": "Als Gruppe",
-      "n": "2 bis 6 Geräte · Fall 1 bis 3",
+      "n": "2 bis 6 Geräte · jeder Fall",
       "p": "Auf jedem Gerät liegt ein anderer Teil der Akte, den Rest erfahrt ihr nur voneinander. Mit einem Code tritt man bei, ohne Konto. Ab sieben Leuten teilt man sich zu zweit ein Gerät, so spielen bis zu zwölf mit."
     }
   ],
@@ -349,15 +349,15 @@
       "h": "Das Lösegeld von Kenwood",
       "ort": "Chicago · 1924",
       "p": "Ein Vierzehnjähriger verschwindet auf dem Heimweg. Dann kommt eine Lösegeldforderung, und jede Stunde zählt."
-    }
+    }, {"h": "Die Vermissten von Montmartre", "ort": "Paris · 1919", "p": "Eine Frau fährt mit ihrem Verlobten aufs Land. Neunzehn Monate später gibt es von ihr nur eine Postkarte. Ihre Schwester glaubt davon kein Wort."}
   ],
   "buy_tag": "Akt I gratis",
   "buy_line": "Ganzer Fall zum Freischalten",
   "owned": "Freigeschaltet",
-  "prices_note": "Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, alle drei zusammen für 9,99 €. Einmalig, kein Abo.",
+  "prices_note": "Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, Fall 1 bis 3 zusammen für 9,99 €. Einmalig, kein Abo.",
   "more_kicker": "Weitere Akten",
   "f2_h": "Die Sängerin von Islington",
-  "f3_h": "Das Lösegeld von Kenwood",
+  "f3_h": "Das Lösegeld von Kenwood", "f4_h": "Die Vermissten von Montmartre",
   "buy_btn": "Ganzen Fall freischalten",
   "akten_h": "Eine andere Akte",
   "akten_p": "Auch hier ist der erste Akt gratis. Den Bräutigam von Silberberg findest du später im Archiv.",
@@ -369,7 +369,7 @@
   "gplay_btn": "Bei Google Play laden",
   "install_andere": "Andere Geräte: iPhone, iPad, Rechner",
   "facebook": "Truth Files auf Facebook",
-  "paket": "Alle drei Fälle",
+  "paket": "Dreierpaket: Fall 1 bis 3",
   "orte_kicker": "Schauplätze",
   "auftritt": {
     "licht": "Lampe anzünden",
@@ -541,7 +541,7 @@
     },
     {
       "q": "Was kostet „Der Bräutigam von Silberberg“?",
-      "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für alle drei. Es gibt kein Abo und keine Werbung."
+      "a": "Akt I spielst du gratis. Danach entscheidest du, ob du weiterermitteln willst: einmalig 2,99 € für diesen Fall oder 9,99 € für Fall 1 bis 3. Es gibt kein Abo und keine Werbung."
     }
   ],
   "abend_p": "Jeder nimmt sein Handy, und das Wohnzimmer wird zur Wachstube. Vorbereiten müsst ihr nichts, denn das Spiel führt euch durch den Fall und spricht alle Figuren.",

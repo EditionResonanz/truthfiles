@@ -1,7 +1,7 @@
 /* Truth Files · Lebende Porträts im Verhör und in der Gegenüberstellung
    Hängt sich an das Porträtbild (img bleibt als Grundlage und Rückfall stehen) und lässt die Figur zu den vorhandenen
    Aufnahmen sprechen. Ändert nichts am Spielstand. Fehlt etwas (kein WebGL, Datei nicht da, altes Gerät), bleibt das Gemälde.
-   Die Daten liegen je Fall in fall1/, fall2/, fall3/ (Bilder, Teile, Lautspuren DE und EN).
+   Die Daten liegen je Fall in fall1/ bis fall4/ (Bilder, Teile, Lautspuren je Sprache).
    Aufruf durch das Spiel:
      tfLebend.an({ort:'chat', img, bild:'lotte', lang:'de', jetzt:()=>({k:'p.lotte.q.1-0', t:1.23, l:true}) | null})
      tfLebend.aus('chat')
@@ -12,7 +12,8 @@ import{Figur,hoerer,VERZUG}from'./figur.js';
 const B=new URL('./',import.meta.url).href,FALL=new Map();
 ['auguste wenzel hofmann krause lotte emil kraemer seidel minna paul rosa lotte_nervoes lotte_gebrochen',
  'callahan callahan_hand dobbs nora reiss briggs maud prewitt ashby ferris pym prewitt_nervoes prewitt_gebrochen',
- 'ames julius kitty olaf keough hollis elliot rex flora whitcomb elliot_nervoes elliot_gebrochen rex_nervoes rex_gebrochen'].forEach((x,i)=>x.split(' ').forEach(n=>FALL.set(n,'fall'+(i+1)+'/')));
+ 'ames julius kitty olaf keough hollis elliot rex flora whitcomb elliot_nervoes elliot_gebrochen rex_nervoes rex_gebrochen',
+ 'mathilde lucien castel eugenie bastide fournier lasalle irene odile odile_ohne rosalie fournier_nervoes fournier_gebrochen'].forEach((x,i)=>x.split(' ').forEach(n=>FALL.set(n,'fall'+(i+1)+'/')));
 /* Wer im Gemälde etwas im Mund hat, nimmt es heraus, bevor er antwortet: erst der Film …_geste.mp4, dann spricht das zweite Bild (…_hand).
    Bis zur ersten Frage und in allen Listen bleibt das Gemälde. */
 const GESTE={callahan:'callahan_hand'};

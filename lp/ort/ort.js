@@ -6,7 +6,7 @@
 (()=>{'use strict';
 if(window.tfOrt)return;
 /* Von diesen Gemälden gibt es eine größere Fassung (img/<name>_g.webp) */
-const GROSS=['salon','praxis','tatort','tatort_vor','cover','schule_tor','optiker','hotel','villa','garage','lagune','zigarrenladen'];
+const GROSS=['salon','praxis','tatort','tatort_vor','cover','schule_tor','optiker','hotel','villa','garage','lagune','zigarrenladen','zimmer_lepic','valcreuse','bahnhof','laden_clichy','trait_union','cafe','schule','hof_clichy','bank','wohnung_fournier','garderobe','halle7','kueche_villiers'];
 const T={
  de:{wei:'Weiter suchen',wisch:'Wisch zur Seite und sieh dich um.',zieh:'Zieh das Bild zur Seite und sieh dich um.',links:n=>n?`Nach links, dort ${n===1?'ist eine Stelle':'sind '+n+' Stellen'} offen`:'Nach links',rechts:n=>n?`Nach rechts, dort ${n===1?'ist eine Stelle':'sind '+n+' Stellen'} offen`:'Nach rechts',
   offen:n=>n===1?'eine Stelle offen':n+' Stellen offen',fertig:'Hier hast du alles gesehen.',alles:'Alles untersucht. Jetzt müssen die Leute reden.',pers:'Zu den Personen',weiter:o=>`Weiter: ${o}`,ein:'Einstecken',lies:'Genauer ansehen'},

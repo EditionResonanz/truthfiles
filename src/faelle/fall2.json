@@ -82,7 +82,7 @@
       {"q": "Muss ich vorher Fall 1 gespielt haben?", "a": "Nein, jeder Fall steht für sich. Nur im Archiv zwischen den Akten gibt es eine kleine Geschichte, die mit jedem gelösten Fall weitergeht."},
       {"q": "Können wir den Fall zu zweit oder als Gruppe spielen?", "a": "Ja, beides. Zu zweit genügt ein Bildschirm: Eine Person liest vor, die andere achtet auf Widersprüche. Als Gruppe ermittelt ihr mit 2 bis 6 Geräten, am Küchentisch oder per Videoanruf, und jedes hält andere Mappen der Akte. Bis zu zwölf Personen können mitspielen. Auch in der Gruppe ist Akt I gratis. Danach reicht es, wenn eine Person den Fall freigeschaltet hat.", "link": ["/g/?f=fall2&lang=de", "Gruppe für Fall 2 eröffnen"]},
       {"q": "Was, wenn ich nicht weiterkomme?", "a": "In jedem Akt sagt dir eine Leitfrage, worum es gerade geht. Steckst du fest, gibt es Hilfe in drei Stufen, vom kleinen Schubs bis zur klaren Ansage. Die Uhr läuft nur, wenn du etwas tust. Überlegen kannst du, solange du willst."},
-      {"q": "Was kostet der Fall?", "a": "Der erste Akt ist gratis. Den Rest schaltest du einmalig für 4,99 € frei, alle drei Fälle zusammen kosten 9,99 €. Es gibt kein Abo und keine Werbung."}
+      {"q": "Was kostet der Fall?", "a": "Der erste Akt ist gratis. Den Rest schaltest du einmalig für 4,99 € frei, Fall 1 bis 3 zusammen kosten 9,99 €. Es gibt kein Abo und keine Werbung."}
     ]
   },
   "en": {
@@ -155,7 +155,7 @@
       {"q": "Do I have to play Case 1 first?", "a": "No, every case stands on its own. Only in the archive between the files is there a small story that moves on with every case you solve."},
       {"q": "Can we play this murder mystery as a couple or a group?", "a": "Yes, both. For two, one screen is enough: one of you reads aloud, the other listens for contradictions. As a group you investigate with 2 to 6 devices, around the kitchen table or on a video call, and each one holds different folders of the case file. Up to twelve people can play. Act I is free for groups too. After that, it is enough if one person has unlocked the case.", "link": ["/g/?f=fall2&lang=en", "Start a group for Case 2"]},
       {"q": "What if I get stuck?", "a": "In every act a guiding question tells you what matters right now. If you get stuck, there is help in three steps, from a gentle nudge to a clear answer. The clock only runs when you do something. Think for as long as you like."},
-      {"q": "How much does the case cost?", "a": "The first act is free. You unlock the rest once for €4.99, or all three cases together for €9.99. There is no subscription and there are no ads."}
+      {"q": "How much does the case cost?", "a": "The first act is free. You unlock the rest once for €4.99, or cases 1 to 3 together for €9.99. There is no subscription and there are no ads."}
     ]
   },
   "fr": {
@@ -239,7 +239,7 @@
       {"q": "Faut-il avoir joué à l’affaire 1 avant ?", "a": "Non, chaque affaire est indépendante. Seules les archives, entre deux dossiers, racontent une petite histoire qui avance à chaque affaire résolue."},
       {"q": "Peut-on jouer à cette affaire à deux ou en groupe ?", "a": "Oui, les deux. À deux, un seul écran suffit : l’un lit à voix haute, l’autre guette les contradictions. En groupe, vous enquêtez avec 2 à 6 appareils, autour d’une table ou en visio, et chacun détient d’autres pièces du dossier. Jusqu’à douze personnes peuvent participer. En groupe aussi, l’acte I est gratuit. Ensuite, il suffit qu’une seule personne ait débloqué l’affaire.", "link": ["/g/?f=fall2&lang=fr", "Créer un groupe pour l’affaire 2"]},
       {"q": "Et si je suis dans une impasse ?", "a": "À chaque acte, une question directrice te rappelle ce que tu cherches. Si tu bloques, une aide en trois niveaux va du petit coup de pouce à la réponse claire. L’horloge n’avance que lorsque tu agis. Tu peux réfléchir aussi longtemps que tu veux."},
-      {"q": "Combien coûte cette affaire ?", "a": "Le premier acte est gratuit. Tu débloques la suite pour 4,99 € en un seul paiement ; les trois affaires ensemble coûtent 9,99 €. Il n’y a ni abonnement ni publicité."}
+      {"q": "Combien coûte cette affaire ?", "a": "Le premier acte est gratuit. Tu débloques la suite pour 4,99 € en un seul paiement ; les affaires 1 à 3 ensemble coûtent 9,99 €. Il n’y a ni abonnement ni publicité."}
     ]
   },
  "it": {
@@ -287,7 +287,7 @@
   "case_fine": "Il resto si sblocca con un unico pagamento di 4,99 €. Nessun account, nessuna pubblicità, nessun abbonamento. Con l’audio è ancora più bello.",
   "fakten": [["Luogo ed epoca", "Londra, luglio 1910"], ["Durata", "da 1,5 a 2,5 ore, si può interrompere quando si vuole"], ["Persone", "in solitaria, in due o in gruppo con 2–6 dispositivi"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo, tutto recitato"], ["Dispositivi", "cellulare, tablet, computer"]],
   "fragen_h": "Domande su questo gioco investigativo.",
-  "fragen": [{"q": "«La cantante di Islington» è accaduto davvero?", "a": "Il nucleo è un vero caso criminale della Londra del 1910, poi risolto. Nomi, strade e alcuni personaggi secondari sono cambiati. Quale caso ci sia dietro lo scopri solo dopo la tua accusa."}, {"q": "Devo aver giocato prima il caso 1?", "a": "No, ogni caso è a sé. Solo in archivio, tra un fascicolo e l’altro, c’è una piccola storia che prosegue a ogni caso risolto."}, {"q": "Possiamo giocare il caso in due o in gruppo?", "a": "Sì, in entrambi i modi. In due basta uno schermo: una persona legge ad alta voce, l’altra fa attenzione alle contraddizioni. In gruppo indagate con 2–6 dispositivi, al tavolo della cucina o in videochiamata, e ognuno ha cartelle diverse del fascicolo. Si può giocare fino in dodici. Anche in gruppo l’atto I è gratis. Dopo basta che una persona abbia sbloccato il caso.", "link": ["/g/?f=fall2&lang=it", "Crea un gruppo per il caso 2"]}, {"q": "E se mi blocco?", "a": "In ogni atto una domanda guida ti dice a che punto sei. Se ti areni, c’è un aiuto in tre livelli, dalla piccola spinta all’indicazione chiara. L’orologio va avanti solo quando fai qualcosa. Per riflettere hai tutto il tempo che vuoi."}, {"q": "Quanto costa il caso?", "a": "Il primo atto è gratis. Il resto si sblocca con un unico pagamento di 4,99 €, tutti e tre i casi insieme costano 9,99 €. Non ci sono abbonamenti né pubblicità."}]
+  "fragen": [{"q": "«La cantante di Islington» è accaduto davvero?", "a": "Il nucleo è un vero caso criminale della Londra del 1910, poi risolto. Nomi, strade e alcuni personaggi secondari sono cambiati. Quale caso ci sia dietro lo scopri solo dopo la tua accusa."}, {"q": "Devo aver giocato prima il caso 1?", "a": "No, ogni caso è a sé. Solo in archivio, tra un fascicolo e l’altro, c’è una piccola storia che prosegue a ogni caso risolto."}, {"q": "Possiamo giocare il caso in due o in gruppo?", "a": "Sì, in entrambi i modi. In due basta uno schermo: una persona legge ad alta voce, l’altra fa attenzione alle contraddizioni. In gruppo indagate con 2–6 dispositivi, al tavolo della cucina o in videochiamata, e ognuno ha cartelle diverse del fascicolo. Si può giocare fino in dodici. Anche in gruppo l’atto I è gratis. Dopo basta che una persona abbia sbloccato il caso.", "link": ["/g/?f=fall2&lang=it", "Crea un gruppo per il caso 2"]}, {"q": "E se mi blocco?", "a": "In ogni atto una domanda guida ti dice a che punto sei. Se ti areni, c’è un aiuto in tre livelli, dalla piccola spinta all’indicazione chiara. L’orologio va avanti solo quando fai qualcosa. Per riflettere hai tutto il tempo che vuoi."}, {"q": "Quanto costa il caso?", "a": "Il primo atto è gratis. Il resto si sblocca con un unico pagamento di 4,99 €, i casi da 1 a 3 insieme costano 9,99 €. Non ci sono abbonamenti né pubblicità."}]
  },
  "es": {
  "case_slug": "la-cantante-de-islington",
@@ -481,7 +481,7 @@
   },
   {
    "q": "¿Cuánto cuesta el caso?",
-   "a": "El primer acto es gratis. El resto se desbloquea con un único pago de 4,99 €; los tres casos juntos cuestan 9,99 €. No hay suscripción ni publicidad."
+   "a": "El primer acto es gratis. El resto se desbloquea con un único pago de 4,99 €; los casos 1 a 3 juntos cuestan 9,99 €. No hay suscripción ni publicidad."
   }
  ]
 }

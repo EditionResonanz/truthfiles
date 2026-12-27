@@ -167,7 +167,7 @@
     },
     {
       "q": "Ce jeu de détective est-il gratuit ?",
-      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les trois affaires ensemble pour 9,99 €. Il n’y a pas d’abonnement."
+      "a": "Le premier acte de chaque affaire est gratuit, sans compte et sans publicité. Pour poursuivre l’enquête, tu débloques l’affaire une fois pour toutes : la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Il n’y a pas d’abonnement."
     },
     {
       "q": "Puis-je jouer à une affaire achetée sur plusieurs appareils ?",
@@ -179,15 +179,15 @@
     },
     {
       "q": "Combien de temps dure une affaire ?",
-      "a": "De 1 h 30 à 2 h 30, selon la minutie de ton enquête. Tu peux t’arrêter à tout moment, ta progression reste enregistrée dans ton navigateur."
+      "a": "De 1 h 30 à 3 h, selon la minutie de ton enquête. Tu peux t’arrêter à tout moment, ta progression reste enregistrée dans ton navigateur."
     },
     {
       "q": "Peut-on jouer à deux ou entre amis ?",
-      "a": "Oui. À deux, vous pouvez mener chaque enquête sur un seul écran. Le mode groupe, avec des rôles distincts, existe pour les trois affaires. Vous y jouez avec 2 à 6 appareils, que ce soit un téléphone, une tablette ou un ordinateur : chaque appareil reçoit son propre rôle et ses propres pièces, vous rejoignez la partie avec un code et vous mettez vos découvertes en commun lors de points d’enquête. À partir de sept personnes, on partage un appareil à deux, si bien que douze personnes peuvent jouer. Chaque appareil peut avoir sa propre langue. Pas besoin d’être dans la même pièce : chacun joue sur son appareil et vous vous parlez par téléphone ou en visio."
+      "a": "Oui. À deux, vous pouvez mener chaque enquête sur un seul écran. Le mode groupe, avec des rôles distincts, existe pour toutes les affaires. Vous y jouez avec 2 à 6 appareils, que ce soit un téléphone, une tablette ou un ordinateur : chaque appareil reçoit son propre rôle et ses propres pièces, vous rejoignez la partie avec un code et vous mettez vos découvertes en commun lors de points d’enquête. À partir de sept personnes, on partage un appareil à deux, si bien que douze personnes peuvent jouer. Chaque appareil peut avoir sa propre langue. Pas besoin d’être dans la même pièce : chacun joue sur son appareil et vous vous parlez par téléphone ou en visio."
     },
     {
       "q": "Peut-on organiser une soirée enquête à la maison ?",
-      "a": "Oui, les trois affaires s’y prêtent. Il suffit de téléphones, de tablettes ou d’ordinateurs connectés à Internet. Une affaire dure de 1 h 30 à 2 h 30 et tient donc dans une soirée. Personne n’a besoin de connaître la solution ni d’animer : la personne qui invite enquête aussi. L’acte I est gratuit pour tout le monde, ensuite un seul déblocage suffit pour tout le groupe."
+      "a": "Oui, toutes nos affaires s’y prêtent. Il suffit de téléphones, de tablettes ou d’ordinateurs connectés à Internet. Une affaire dure de 1 h 30 à 3 h et tient donc dans une soirée. Personne n’a besoin de connaître la solution ni d’animer : la personne qui invite enquête aussi. L’acte I est gratuit pour tout le monde, ensuite un seul déblocage suffit pour tout le groupe."
     },
     {
       "q": "À qui s’adresse ce jeu d’enquête ?",
@@ -288,7 +288,7 @@
   "cta_group": "Jouer en groupe",
   "grp_kicker": "En solo ou ensemble",
   "grp_h": "Ta soirée enquête à la maison : en solo, à deux ou entre amis.",
-  "grp_p": "Chaque affaire peut se résoudre en solo ou ensemble sur un même écran. Le mode groupe, avec des rôles distincts sur plusieurs appareils, existe pour les trois affaires. Chaque appareil, que ce soit un téléphone, une tablette ou un ordinateur, reçoit son propre rôle et son propre dossier. C’est seulement en réunissant ce que vous savez que tout s’éclaire.",
+  "grp_p": "Chaque affaire peut se résoudre en solo ou ensemble sur un même écran. Le mode groupe, avec des rôles distincts sur plusieurs appareils, existe pour toutes les affaires. Chaque appareil, que ce soit un téléphone, une tablette ou un ordinateur, reçoit son propre rôle et son propre dossier. C’est seulement en réunissant ce que vous savez que tout s’éclaire.",
   "grp": [
     {
       "h": "En solo",
@@ -302,7 +302,7 @@
     },
     {
       "h": "En groupe",
-      "n": "2 à 6 appareils · affaires 1 à 3",
+      "n": "2 à 6 appareils · toutes les affaires",
       "p": "Chaque appareil détient une partie différente du dossier ; le reste, seuls les autres peuvent vous l’apprendre. On rejoint la partie avec un code, sans compte. À partir de sept, on partage un appareil à deux, et on peut ainsi jouer jusqu’à douze."
     }
   ],
@@ -351,15 +351,15 @@
       "h": "La Rançon de Kenwood",
       "ort": "Chicago · 1924",
       "p": "Un garçon de quatorze ans disparaît sur le chemin du retour. Puis arrive une demande de rançon, et chaque heure compte."
-    }
+    }, {"h": "Les Disparues de Montmartre", "ort": "Paris · 1919", "p": "Une femme part à la campagne avec son fiancé. Dix-neuf mois plus tard, il ne reste d’elle qu’une carte postale. Sa sœur n’en croit pas un mot."}
   ],
   "buy_tag": "Acte I gratuit",
   "buy_line": "Affaire complète à débloquer",
   "owned": "Débloquée",
-  "prices_note": "L’acte I de chaque affaire est gratuit. Tu débloques la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les trois ensemble pour 9,99 €. Un seul paiement, sans abonnement.",
+  "prices_note": "L’acte I de chaque affaire est gratuit. Tu débloques la suite de l’affaire 1 pour 2,99 €, chaque autre affaire pour 4,99 €, ou les affaires 1 à 3 ensemble pour 9,99 €. Un seul paiement, sans abonnement.",
   "more_kicker": "Autres dossiers",
   "f2_h": "La Chanteuse d’Islington",
-  "f3_h": "La Rançon de Kenwood",
+  "f3_h": "La Rançon de Kenwood", "f4_h": "Les Disparues de Montmartre",
   "buy_btn": "Débloquer l’affaire complète",
   "akten_h": "Un autre dossier",
   "akten_p": "Là aussi, le premier acte est gratuit. Tu retrouveras le Fiancé de Silberberg plus tard, aux archives.",
@@ -371,7 +371,7 @@
   "gplay_btn": "Télécharger sur Google Play",
   "install_andere": "Autres appareils : iPhone, iPad, ordinateur",
   "facebook": "Truth Files sur Facebook",
-  "paket": "Les trois affaires",
+  "paket": "Lot de trois : affaires 1 à 3",
   "orte_kicker": "Les lieux",
   "auftritt": {
     "licht": "Allumer la lampe",
@@ -543,7 +543,7 @@
     },
     {
       "q": "Combien coûte « Le Fiancé de Silberberg » ?",
-      "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour les trois. Ni abonnement ni publicité."
+      "a": "L’acte I est gratuit. Ensuite, c’est toi qui décides de poursuivre l’enquête : 2,99 € en une seule fois pour cette affaire, ou 9,99 € pour les affaires 1 à 3. Ni abonnement ni publicité."
     }
   ],
   "abend_p": "Chacun prend son téléphone et le salon devient un commissariat. Rien à préparer : le jeu vous guide dans l’affaire et donne une voix à chaque personnage.",

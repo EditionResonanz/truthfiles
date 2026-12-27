@@ -15,7 +15,7 @@ class Stopp extends Error{}
 
 /* ---------- Klang ----------
    Schleifen (Orte, Musik), Einzelklaenge, Stimmen. Eine Stimme drueckt Umgebung und Musik leiser. */
-const LEN={a_stadt:36,a_varietee:36.456,a_funkraum:32,a_presse:30,a_lagune:38,a_verhoer:30,a_nacht:34,a_haus:32,a_kamin:36,a_buero:35,a_salon:32,a_see:34,a_stube:32,a_vernehmung:30,a_standuhr:32,a_glut:36,m_f1:51.4285714,m_f2:48,m_f3:45,m_sp:24,x_asche:7.773696};
+const LEN={a_stadt:36,a_varietee:36.456,a_funkraum:32,a_presse:30,a_lagune:38,a_verhoer:30,a_nacht:34,a_haus:32,a_kamin:36,a_buero:35,a_salon:32,a_see:34,a_p_titel:36,a_p_zimmer:34,a_p_cafe:36,a_p_bahnhof:38,a_p_dorf:36,a_p_hof:36,a_p_amt:35,a_p_kueche:36,a_p_halle:40,a_p_cabaret:36.455986,m_f4:51.4285714,a_stube:32,a_vernehmung:30,a_standuhr:32,a_glut:36,m_f1:51.4285714,m_f2:48,m_f3:45,m_sp:24,x_asche:7.773696};
 const Ton={ac:null,buf:{},sch:{},st:null,pegel:{v:1,a:1,f:1},stumm:false,
 an(){if(this.stumm)return this.ac;if(!this.ac){const A=this.ac=new(window.AudioContext||window.webkitAudioContext)();
   this.m=A.createGain();const k=A.createDynamicsCompressor(),z=A.createDynamicsCompressor(),v=A.createGain();

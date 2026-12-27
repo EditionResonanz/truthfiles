@@ -165,7 +165,7 @@
     },
     {
       "q": "Is the detective game free?",
-      "a": "Act I of every case is free, with no account and no ads. To keep investigating you unlock the case once: the rest of case 1 for €2.99, any further case for €4.99, or all three cases for €9.99. There is no subscription."
+      "a": "Act I of every case is free, with no account and no ads. To keep investigating you unlock the case once: the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. There is no subscription."
     },
     {
       "q": "Can I play a purchased case on several devices?",
@@ -177,15 +177,15 @@
     },
     {
       "q": "How long does a case take?",
-      "a": "1.5 to 2.5 hours, depending on how thoroughly you investigate. You can stop at any time; your progress is saved in your browser."
+      "a": "1.5 to 3 hours, depending on the case and on how thoroughly you investigate. You can stop at any time; your progress is saved in your browser."
     },
     {
       "q": "Can I play with a partner or friends?",
-      "a": "Yes. As a pair you can investigate every case at one screen. Group mode with separate roles is available for all three cases. There you play with 2 to 6 devices, whether phone, tablet or laptop: each device gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a device, so up to twelve can play. Every device can use its own language. You don't need to be in the same room: everyone plays on their own device and you talk by phone or video call."
+      "a": "Yes. As a pair you can investigate every case at one screen. Group mode with separate roles is available for every case. There you play with 2 to 6 devices, whether phone, tablet or laptop: each device gets its own role with its own files, you join with a code and pool your findings in briefings. From seven people, two share a device, so up to twelve can play. Every device can use its own language. You don't need to be in the same room: everyone plays on their own device and you talk by phone or video call."
     },
     {
       "q": "Can I host a murder mystery night at home with it?",
-      "a": "Yes, any of the three cases will do. All you need is phones, tablets or laptops with internet. A case takes 1.5 to 2.5 hours, so it fits into one evening. Nobody has to know the solution or run the night, and whoever sends the invitations investigates too. Act I is free for everyone, and after that one unlock covers the whole group."
+      "a": "Yes, any of our cases will do. All you need is phones, tablets or laptops with internet. A case takes 1.5 to 3 hours, so it fits into one evening. Nobody has to know the solution or run the night, and whoever sends the invitations investigates too. Act I is free for everyone, and after that one unlock covers the whole group."
     },
     {
       "q": "Who is the game for?",
@@ -286,7 +286,7 @@
   "cta_group": "Play as a group",
   "grp_kicker": "Solo or together",
   "grp_h": "Your murder mystery night at home: solo, as a pair or with friends.",
-  "grp_p": "Every case can be solved alone or together at one screen. Group mode with separate roles on several devices is available for all three cases. Each device, whether phone, tablet or laptop, gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
+  "grp_p": "Every case can be solved alone or together at one screen. Group mode with separate roles on several devices is available for every case. Each device, whether phone, tablet or laptop, gets its own role with its own case folder. Only when you pool what you know does the full picture emerge.",
   "grp": [
     {
       "h": "Solo",
@@ -300,7 +300,7 @@
     },
     {
       "h": "As a group",
-      "n": "2 to 6 devices · Cases 1 to 3",
+      "n": "2 to 6 devices · every case",
       "p": "Each device holds a different part of the case file, and you learn the rest only from each other. Join with a code, no account needed. From seven people, two share a device, so up to twelve can play."
     }
   ],
@@ -349,15 +349,15 @@
       "h": "The Kenwood Ransom",
       "ort": "Chicago · 1924",
       "p": "A fourteen-year-old vanishes on his way home. Then a ransom demand arrives, and every hour counts."
-    }
+    }, {"h": "The Missing of Montmartre", "ort": "Paris · 1919", "p": "A woman goes to the country with her fiancé. Nineteen months later there is nothing of her but a postcard. Her sister doesn’t believe a word of it."}
   ],
   "buy_tag": "Act I free",
   "buy_line": "Full case available to unlock",
   "owned": "Unlocked",
-  "prices_note": "Act I of every case is free. Unlock the rest of case 1 for €2.99, any further case for €4.99, or all three for €9.99. One-off, no subscription.",
+  "prices_note": "Act I of every case is free. Unlock the rest of case 1 for €2.99, any further case for €4.99, or cases 1 to 3 together for €9.99. One-off, no subscription.",
   "more_kicker": "More files",
   "f2_h": "The Singer of Islington",
-  "f3_h": "The Kenwood Ransom",
+  "f3_h": "The Kenwood Ransom", "f4_h": "The Missing of Montmartre",
   "buy_btn": "Unlock the full case",
   "akten_h": "Another file",
   "akten_p": "The first act is free here too. You will find The Bridegroom of Silberberg in the archive later.",
@@ -369,7 +369,7 @@
   "gplay_btn": "Get it on Google Play",
   "install_andere": "Other devices: iPhone, iPad, computer",
   "facebook": "Truth Files on Facebook",
-  "paket": "All three cases",
+  "paket": "Three-case bundle: cases 1 to 3",
   "orte_kicker": "The places",
   "auftritt": {
     "licht": "Light the lamp",
@@ -537,7 +537,7 @@
     },
     {
       "q": "How much does “The Bridegroom of Silberberg” cost?",
-      "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for all three. No subscription, no ads."
+      "a": "Act I is free to play. After that, you decide whether to keep investigating: a one-off €2.99 for this case, or €9.99 for cases 1 to 3. No subscription, no ads."
     }
   ],
   "abend_p": "Everyone picks up a phone, and the living room becomes the police station. There is nothing to prepare, because the game leads you through the case and voices every character.",

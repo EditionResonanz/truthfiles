@@ -165,7 +165,7 @@
   },
   {
    "q": "¿Es un juego de detectives gratis?",
-   "a": "El primer acto de cada caso es gratis, sin cuenta y sin publicidad. Para seguir investigando, desbloqueas el caso con un único pago: el resto del caso 1 por 2,99 €, cada uno de los demás por 4,99 €, o los tres juntos por 9,99 €. No hay suscripción."
+   "a": "El primer acto de cada caso es gratis, sin cuenta y sin publicidad. Para seguir investigando, desbloqueas el caso con un único pago: el resto del caso 1 por 2,99 €, cada uno de los demás por 4,99 €, o los casos 1 a 3 juntos por 9,99 €. No hay suscripción."
   },
   {
    "q": "¿Puedo jugar un caso comprado en varios dispositivos?",
@@ -177,15 +177,15 @@
   },
   {
    "q": "¿Cuánto dura un caso?",
-   "a": "De 1,5 a 2,5 horas, según lo a fondo que investigues. Puedes parar cuando quieras; tu progreso se guarda en el navegador."
+   "a": "De 1,5 a 3 horas, según el caso y lo a fondo que investigues. Puedes parar cuando quieras; tu progreso se guarda en el navegador."
   },
   {
    "q": "¿Se puede jugar en pareja o con amigos?",
-   "a": "Sí. En pareja, cualquier caso se puede investigar en una sola pantalla. Además, los tres casos tienen un modo de grupo con papeles propios, para jugar con 2 a 6 dispositivos, ya sean teléfonos, tabletas o portátiles: cada dispositivo recibe un papel y sus propios expedientes, se entra con un código y en las reuniones se junta lo que sabe cada cual. A partir de siete personas se comparte dispositivo de dos en dos, así que pueden participar hasta doce. Cada dispositivo puede tener su propio idioma. Y no hace falta estar en la misma habitación: basta con una llamada o una videollamada."
+   "a": "Sí. En pareja, cualquier caso se puede investigar en una sola pantalla. Además, todos los casos tienen un modo de grupo con papeles propios, para jugar con 2 a 6 dispositivos, ya sean teléfonos, tabletas o portátiles: cada dispositivo recibe un papel y sus propios expedientes, se entra con un código y en las reuniones se junta lo que sabe cada cual. A partir de siete personas se comparte dispositivo de dos en dos, así que pueden participar hasta doce. Cada dispositivo puede tener su propio idioma. Y no hace falta estar en la misma habitación: basta con una llamada o una videollamada."
   },
   {
    "q": "¿Se puede organizar una noche de misterio en casa?",
-   "a": "Sí, cualquiera de los tres casos sirve. Solo hacen falta teléfonos, tabletas o portátiles con internet. Un caso dura entre 1,5 y 2,5 horas, así que cabe en una noche. Nadie tiene que conocer la solución ni dirigir la partida: quien invita también investiga. El acto I es gratis para todo el grupo y después basta con desbloquear el caso una sola vez."
+   "a": "Sí, cualquiera de nuestros casos sirve. Solo hacen falta teléfonos, tabletas o portátiles con internet. Un caso dura entre 1,5 y 3 horas, así que cabe en una noche. Nadie tiene que conocer la solución ni dirigir la partida: quien invita también investiga. El acto I es gratis para todo el grupo y después basta con desbloquear el caso una sola vez."
   },
   {
    "q": "¿Para quién es este juego?",
@@ -286,7 +286,7 @@
  "cta_group": "Jugar en grupo",
  "grp_kicker": "En solitario o en compañía",
  "grp_h": "Tu noche de misterio en casa: en solitario, en pareja o con amigos.",
- "grp_p": "Cada caso se puede resolver en solitario o entre varias personas en una sola pantalla. Los tres casos tienen además un modo de grupo con papeles propios en varios dispositivos. Cada uno, ya sea teléfono, tableta o portátil, recibe su papel y su carpeta. Solo al juntar lo que sabe cada cual aparece la imagen completa.",
+ "grp_p": "Cada caso se puede resolver en solitario o entre varias personas en una sola pantalla. Todos los casos tienen además un modo de grupo con papeles propios en varios dispositivos. Cada uno, ya sea teléfono, tableta o portátil, recibe su papel y su carpeta. Solo al juntar lo que sabe cada cual aparece la imagen completa.",
  "grp": [
   {
    "h": "En solitario",
@@ -300,7 +300,7 @@
   },
   {
    "h": "En grupo",
-   "n": "De 2 a 6 dispositivos · casos 1 a 3",
+   "n": "De 2 a 6 dispositivos · todos los casos",
    "p": "Cada dispositivo guarda una parte distinta del expediente; el resto solo se averigua hablando. Se entra con un código, sin cuenta. A partir de siete personas se comparte dispositivo de dos en dos, y así pueden jugar hasta doce."
   }
  ],
@@ -349,15 +349,15 @@
    "h": "El rescate de Kenwood",
    "ort": "Chicago, 1924",
    "p": "Un muchacho de catorce años desaparece camino de casa. Después llega una carta que pide un rescate, y cada hora cuenta."
-  }
+  }, {"h": "Las desaparecidas de Montmartre", "ort": "París, 1919", "p": "Una mujer se va al campo con su prometido. Diecinueve meses después, de ella solo queda una postal. Su hermana no se cree ni una palabra."}
  ],
  "buy_tag": "Acto I gratis",
  "buy_line": "Caso completo para desbloquear",
  "owned": "Desbloqueado",
- "prices_note": "El acto I de cada caso es gratis. El resto del caso 1 se desbloquea por 2,99 €, cada uno de los demás por 4,99 €, los tres juntos por 9,99 €. Un único pago, sin suscripción.",
+ "prices_note": "El acto I de cada caso es gratis. El resto del caso 1 se desbloquea por 2,99 €, cada uno de los demás por 4,99 €, los casos 1 a 3 juntos por 9,99 €. Un único pago, sin suscripción.",
  "more_kicker": "Otros expedientes",
  "f2_h": "La cantante de Islington",
- "f3_h": "El rescate de Kenwood",
+ "f3_h": "El rescate de Kenwood", "f4_h": "Las desaparecidas de Montmartre",
  "buy_btn": "Desbloquear el caso completo",
  "akten_h": "Otro expediente",
  "akten_p": "También aquí el primer acto es gratis. El novio de Silberberg te espera después en el archivo.",
@@ -369,7 +369,7 @@
  "gplay_btn": "Descargar en Google Play",
  "install_andere": "Otros dispositivos: iPhone, iPad, PC",
  "facebook": "Truth Files en Facebook",
- "paket": "Los tres casos",
+ "paket": "Paquete de tres: casos 1 a 3",
  "orte_kicker": "Los lugares",
  "auftritt": {
   "licht": "Encender la lámpara",
@@ -543,7 +543,7 @@
   },
   {
    "q": "¿Cuánto cuesta “El novio de Silberberg”?",
-   "a": "El acto I es gratis. Después decides si quieres seguir investigando: un único pago de 2,99 € por este caso o de 9,99 € por los tres. No hay suscripción ni publicidad."
+   "a": "El acto I es gratis. Después decides si quieres seguir investigando: un único pago de 2,99 € por este caso o de 9,99 € por los casos 1 a 3. No hay suscripción ni publicidad."
   }
  ],
  "abend_p": "Cada persona toma su teléfono y la sala se convierte en comisaría. No hay nada que preparar: el juego los guía por el caso y pone voz a todos los personajes.",

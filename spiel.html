@@ -2282,7 +2282,7 @@ function kaufGate(art,weiter){if(frei1()){if(weiter)weiter();return}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gate]');if(g){const a=g.dataset.gate||'a2';if(a==='a2'&&S.act===1&&!frei1()&&wdDa())return wdVor();return kaufGate(a,a==='sol'?()=>{closeSheet();tab('sol')}:()=>checkAct(true))}
   if(e.target.closest('[data-kaufre]'))location.reload()});
 document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfKauf&&window.tfKauf.wennFrei)window.tfKauf.wennFrei(()=>{if($('#home').classList.contains('on'))renderHome();if($('#case').classList.contains('on'))checkAct(true)})}catch(e){}});
-const LOCKED=[{t:Lt('Fall 2'),m:LANG==='it'?'Londra · 1910':LANG==='es'?'Londres · 1910':LANG==='fr'?'Londres · 1910':'London · 1910',g:Lt('In Vorbereitung'),i:'cover_london',c:'gb',f:'fall2',n:Lt('Die Sängerin von Islington')},{t:Lt('Fall 3'),m:'Chicago · 1924',g:Lt('In Vorbereitung'),i:'cover_chicago',c:'us',f:'fall3',n:Lt('Das Lösegeld von Kenwood')},{t:Lt('Fall 4'),m:'Paris · 1919',g:Lt('In Vorbereitung'),i:'cover_zug',c:'fr'},{t:Lt('Fall 5'),m:LANG==='es'?'Bolonia · 1902':LANG==='fr'?'Bologne · 1902':'Bologna · 1902',g:Lt('In Vorbereitung'),i:'cover_bologna',c:'it'}];
+const LOCKED=[{t:Lt('Fall 2'),m:LANG==='it'?'Londra · 1910':LANG==='es'?'Londres · 1910':LANG==='fr'?'Londres · 1910':'London · 1910',g:Lt('In Vorbereitung'),i:'cover_london',c:'gb',f:'fall2',n:Lt('Die Sängerin von Islington')},{t:Lt('Fall 3'),m:'Chicago · 1924',g:Lt('In Vorbereitung'),i:'cover_chicago',c:'us',f:'fall3',n:Lt('Das Lösegeld von Kenwood')},{t:Lt('Fall 4'),m:({it:'Parigi',es:'París'}[LANG]||'Paris')+' · 1919',g:Lt('In Vorbereitung'),i:'cover_zug',c:'fr',f:'fall4',n:{en:'The Missing of Montmartre',fr:'Les Disparues de Montmartre',it:'Le scomparse di Montmartre',es:'Las desaparecidas de Montmartre'}[LANG]||'Die Vermissten von Montmartre'},{t:Lt('Fall 5'),m:LANG==='es'?'Bolonia · 1902':LANG==='fr'?'Bologne · 1902':'Bologna · 1902',g:Lt('In Vorbereitung'),i:'cover_bologna',c:'it'}];
 /* Fassung 8.11: Fälle aufsteigend; der Fall aus dem eigenen Land der Sprache wird hervorgehoben (Bernd, 16.12.) */
 const LANDN={de:Lt('Aus Deutschland'),gb:Lt('Aus Großbritannien'),us:Lt('Aus den USA'),fr:Lt('Aus Frankreich')};
 function lockHome(c){return (LANG==='de'?['de']:LANG==='it'?[]:LANG==='fr'?['fr']:['gb','us']).includes(c.c)}
@@ -2352,7 +2352,7 @@ for(const k in EV) if(EV[k].start&&!S.found.includes(k)) S.found.push(k);
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.81';
+const TFVER='8.82';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -4556,7 +4556,7 @@ function lbRun(){if(!/^[a-z0-9]{6,20}$/.test(S.run||'')){const z='abcdefghijkmnp
 const lbGone=()=>{try{return !!localStorage.getItem('tf_lbdel')}catch(e){return false}};
 /* M11: Abmelden gilt für das ganze Gerät, also wird der Eintrag in allen drei Listen gelöscht (je Fall bestätigt: tf_lbdel:FALL).
    Hat eine ältere Fassung nur in einem Fall gelöscht, räumt der erste Besuch hier den Rest still ab, ohne etwas neu einzutragen. */
-const LB_ALLE=['fall1','fall2','fall3'];
+const LB_ALLE=['fall1','fall2','fall3','fall4'];
 function lbWegHier(f){try{return !!localStorage.getItem('tf_lbdel:'+f)}catch(e){return false}}
 function lbWegAlle(){return Promise.all(LB_ALLE.map(f=>lbWegHier(f)?Promise.resolve(true):fetch(LB_URL+f+'/loeschen',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:lbId()})})
   .then(r=>{if(r.status===200){try{localStorage.setItem('tf_lbdel:'+f,'1')}catch(e){}return true}return false}).catch(()=>false)))}
@@ -4801,7 +4801,7 @@ function realCmp(r){const h=Math.max(1,Math.round(r.min/60)),g=S.ded.includes('d
 /* =========== Fassung 8: Akte verschenken ===========
    Karte als Bild zum Teilen oder Ausdrucken. Fall 1 ist gratis und führt zu truthfiles.app. Für die übrigen Akten zeigt die Karte einen Mustercode:
    Echte Codes entstehen erst mit der Bezahltechnik (Server). Einlösen prüft deshalb nur die Form. */
-const GIFTC=()=>[{t:Lt('Der Bräutigam von Silberberg'),m:Lt('Sachsen 1907'),i:'titel_paar_a',free:1},{t:Lt('Die Sängerin von Islington'),m:'London 1910',i:'cover_london',free:1},{t:Lt('Das Lösegeld von Kenwood'),m:'Chicago 1924',i:'cover_chicago',free:1}];
+const GIFTC=()=>[{t:Lt('Der Bräutigam von Silberberg'),m:Lt('Sachsen 1907'),i:'titel_paar_a',free:1},{t:Lt('Die Sängerin von Islington'),m:'London 1910',i:'cover_london',free:1},{t:Lt('Das Lösegeld von Kenwood'),m:'Chicago 1924',i:'cover_chicago',free:1},{t:{en:'The Missing of Montmartre',fr:'Les Disparues de Montmartre',it:'Le scomparse di Montmartre',es:'Las desaparecidas de Montmartre'}[LANG]||'Die Vermissten von Montmartre',m:({it:'Parigi',es:'París'}[LANG]||'Paris')+' 1919',i:'cover_zug',free:1}];
 let giftSel=0;
 const QQ=t=>LANG==='it'?'«'+t+'»':LANG==='es'?'“'+t+'”':LANG==='fr'?'«\u00a0'+t+'\u00a0»':LANG==='en'?'“'+t+'”':'„'+t+'“';
 function giftCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';const r=new Uint8Array(8);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<8;i++)r[i]=Math.random()*256|0}for(let i=0;i<8;i++)o+=A[r[i]%A.length];return 'TF-'+o.slice(0,4)+'-'+o.slice(4)}

@@ -18,7 +18,7 @@
  "ki_h": "Woher die Stimmen kommen",
  "ki_p": "Alle Stimmen sind mit künstlicher Intelligenz erzeugt, auf Deutsch, Englisch und Französisch. Jede Figur hat eine eigene, die sie durch den ganzen Fall behält. Texte und Fälle beruhen auf der Kriminalgeschichte.",
  "fakten_h": "Das Wichtigste zum Zuhören",
- "fakten": [["Dauer", "1,5 bis 2,5 Stunden je Fall, Pause jederzeit"], ["Preis", "Akt I gratis, dann einmalig ab 2,99 € je Fall, kein Abo"], ["Hören auf", "Handy, Tablet oder Laptop, direkt im Browser"], ["Allein oder zusammen", "auch zu zweit oder in der Gruppe"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch"]],
+ "fakten": [["Dauer", "1,5 bis 3 Stunden je Fall, Pause jederzeit"], ["Preis", "Akt I gratis, dann einmalig ab 2,99 € je Fall, kein Abo"], ["Hören auf", "Handy, Tablet oder Laptop, direkt im Browser"], ["Allein oder zusammen", "auch zu zweit oder in der Gruppe"], ["Alter", "ab 16"], ["Sprachen", "Deutsch, Englisch und Französisch"]],
  "faq_h": "Fragen zum Mitraten",
  "faq": [
   {"q": "Ist das ein Hörspiel oder ein Spiel?", "a": "Ein Spiel, das man wie ein Hörspiel erlebt. Die Figuren sprechen, Musik und Geräusche sind dabei, aber die Handlung geht erst weiter, wenn du etwas tust."},
@@ -45,7 +45,7 @@
  "ki_h": "Where the voices come from",
  "ki_p": "All voices are generated with artificial intelligence, in English, German and French. Every character has a voice of their own and keeps it through the whole case. The stories and texts are based on criminal history.",
  "fakten_h": "The essentials for listeners",
- "fakten": [["Length", "1.5 to 2.5 hours per case, pause whenever you like"], ["Price", "Act I free, then a one-off payment from €2.99 per case, no subscription"], ["Listen on", "phone, tablet or laptop, right in the browser"], ["Alone or together", "also for two or as a group"], ["Age", "16+"], ["Languages", "English, German and French"]],
+ "fakten": [["Length", "1.5 to 3 hours per case, pause whenever you like"], ["Price", "Act I free, then a one-off payment from €2.99 per case, no subscription"], ["Listen on", "phone, tablet or laptop, right in the browser"], ["Alone or together", "also for two or as a group"], ["Age", "16+"], ["Languages", "English, German and French"]],
  "faq_h": "Questions from listeners",
  "faq": [
   {"q": "Is it an audio drama or a game?", "a": "It is a game that feels like an audio drama. The characters speak and there is music and sound, but the story only moves on when you do something."},
@@ -72,7 +72,7 @@
  "ki_h": "D’où viennent les voix",
  "ki_p": "Toutes les voix sont générées par intelligence artificielle, en français, en allemand et en anglais. Chaque personnage a la sienne et la garde pendant toute l’affaire. Les textes et les affaires s’appuient sur l’histoire criminelle.",
  "fakten_h": "L’essentiel pour l’écoute",
- "fakten": [["Durée", "1 h 30 à 2 h 30 par affaire, pause à tout moment"], ["Prix", "acte I gratuit, puis un paiement unique à partir de 2,99 € par affaire, sans abonnement"], ["Écouter sur", "téléphone, tablette ou ordinateur, dans le navigateur"], ["Seul ou ensemble", "aussi à deux ou en groupe"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand et anglais"]],
+ "fakten": [["Durée", "1 h 30 à 3 h par affaire, pause à tout moment"], ["Prix", "acte I gratuit, puis un paiement unique à partir de 2,99 € par affaire, sans abonnement"], ["Écouter sur", "téléphone, tablette ou ordinateur, dans le navigateur"], ["Seul ou ensemble", "aussi à deux ou en groupe"], ["Âge", "dès 16 ans"], ["Langues", "français, allemand et anglais"]],
  "faq_h": "Vos questions sur l’écoute",
  "faq": [
   {"q": "Est-ce une fiction audio ou un jeu ?", "a": "Un jeu qui se vit comme une fiction audio. Les personnages parlent, il y a de la musique et des bruitages, mais l’histoire n’avance que lorsque tu agis."},
@@ -98,7 +98,7 @@
   "ki_h": "Da dove vengono le voci",
   "ki_p": "Tutte le voci sono generate con l’intelligenza artificiale, in italiano, tedesco, inglese, francese e spagnolo. Ogni personaggio ne ha una sua, che conserva per tutto il caso. I testi e i casi si basano sulla storia criminale.",
   "fakten_h": "L’essenziale per chi ascolta",
-  "fakten": [["Durata", "da 1,5 a 2,5 ore per caso, pausa quando vuoi"], ["Prezzo", "atto I gratis, poi un unico pagamento a partire da 2,99 € per caso, nessun abbonamento"], ["Si ascolta su", "cellulare, tablet o computer, direttamente nel browser"], ["In solitaria o insieme", "anche in due o in gruppo"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo"]],
+  "fakten": [["Durata", "da 1,5 a 3 ore per caso, pausa quando vuoi"], ["Prezzo", "atto I gratis, poi un unico pagamento a partire da 2,99 € per caso, nessun abbonamento"], ["Si ascolta su", "cellulare, tablet o computer, direttamente nel browser"], ["In solitaria o insieme", "anche in due o in gruppo"], ["Età", "dai 16 anni"], ["Lingue", "italiano, tedesco, inglese, francese e spagnolo"]],
   "faq_h": "Domande sul giallo interattivo",
   "faq": [{"q": "È un audiodramma o un gioco?", "a": "Un gioco che si vive come un audiodramma. I personaggi parlano, ci sono musica e rumori, ma la storia va avanti solo quando fai qualcosa."}, {"q": "Posso ascoltarlo facendo altro, per esempio guidando?", "a": "No, devi scegliere e toccare lo schermo. Per ascoltare facendo altro è più adatto un audiodramma classico."}, {"q": "Posso fare domande mie?", "a": "Sì. Oltre alle domande proposte, con risposta registrata, puoi scriverne di tue: due per persona sono gratis, nel caso completo quasi senza limiti. Le risposte arrivano come testo. Con il supplemento «Voce dal vivo» i personaggi pronunciano anche quelle."}, {"q": "Ascoltare costa qualcosa?", "a": "Il primo atto di ogni caso è gratis, con tutte le voci e senza registrazione. Il resto di un caso si sblocca con un unico pagamento."}],
   "schluss_h": "Il prossimo testimone aspetta."
@@ -136,7 +136,7 @@
  "fakten": [
   [
    "Duración",
-   "De 1,5 a 2,5 horas por caso, con pausas cuando quieras"
+   "De 1,5 a 3 horas por caso, con pausas cuando quieras"
   ],
   [
    "Precio",
