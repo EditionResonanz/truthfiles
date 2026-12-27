@@ -1303,7 +1303,10 @@ function ladenKnopf(nach, stil){
   if (b.textContent !== t) b.textContent = t;
   b.title = frei ? P.waehl : P.laden; b.setAttribute('aria-label', b.title + (frei ? ': ' + t : ''));
   b.style.cssText = stil + 'cursor:pointer;' + (frei ? 'background:#c9a25c;color:#1a120b;border-color:#c9a25c;' : 'border-color:rgba(201,162,92,.7);');
-  if (/absolute/.test(stil)){ b.style.top = nach.style.top; b.style.left = 14 + (nach.offsetWidth || 104) + 8 + 'px'; }
+  if (/absolute/.test(stil)){
+    // Quer am Handy ist über dem Schriftzug wenig Platz: beide Knöpfe flacher und höher.
+    const quer = innerHeight < 430; nach.style.padding = b.style.padding = quer ? '5px 12px' : '8px 14px'; nach.style.top = quer ? 'calc(5px + env(safe-area-inset-top))' : 'calc(10px + env(safe-area-inset-top))';
+    b.style.top = nach.style.top; b.style.left = 14 + (nach.offsetWidth || 104) + 8 + 'px'; }
 }
 function knoepfe(){
   if (!SEITE || !document.body) return;
@@ -1379,7 +1382,7 @@ if (SEITE){
     if (z){ ev.preventDefault(); ev.stopPropagation(); schranke({fall: SEITE, lang: sprache(), stimme: true, quelle: 'spiel', onFrei: knoepfe}); return; }
     setTimeout(knoepfe, 0);
   }, true);
-  hoerer.push(knoepfe); hoererS.push(knoepfe); addEventListener('tf-paket', () => setTimeout(knoepfe, 0));
+  hoerer.push(knoepfe); hoererS.push(knoepfe); addEventListener('tf-paket', () => setTimeout(knoepfe, 0)); addEventListener('resize', () => setTimeout(knoepfe, 150));
   // Zusatz: Den Schalter der Kasse einmal je Seitenaufruf holen (für den Knopf und für tfKauf.stimmePreis), in der Store-App dazu die Preise von Google Play.
   const warm = async () => { try { const z = await zusatzAn(); if (STORE && (z || (angebotStand && angebotStand.geschenk.length))) await playPreise(); knoepfe(); } catch (e) {} };
   if (document.readyState === 'complete') setTimeout(warm, 800); else addEventListener('load', () => setTimeout(warm, 800));
