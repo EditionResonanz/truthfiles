@@ -2416,10 +2416,18 @@ const szRedet=()=>!!(voC||vxCur||szLive&&!szLive.paused&&!szLive.ended);
 /* Fällt eine Lüge, setzt im Verhör für anderthalb Minuten leise die Spannungsmusik ein. Beim vorletzten Fehlgriff der Gegenüberstellung schlägt das Herz. */
 let szLz=-1e9;const szVerh=z=>Date.now()-szLz<9e4?{...z,m:'m_sp',mv:.2,mk:1}:z,szPuls=()=>SH&&SH.strikes===2&&!SH.done?66:0;
 /* Fall 2: eine alte Wanduhr, ab und zu knackt die Glut, draußen Droschken und das Nebelhorn der Themse. Kein Regen und kein Rauschen in den Menüs (Bernd, 22.12.2026). Im Verhör schweigt die Musik, im Keller fast alles. Bei der Gegenüberstellung und in den letzten sechs Stunden zieht sie an. */
+/* Eigene leise Geraeusche je Ort (27.12.2026): [Klangbett, Lautstaerke, einzelne Geraeusche]. Schleifen sind nur Uhren oder fast Stille, nie Regen, Wind oder Feuer.
+   Alle Personen an einem Ort klingen gleich, damit nichts verraten wird. Was nur am Tag passt, bleibt nachts weg. Kennt szenen.js die Orte noch nicht, klingt alles wie vorher. */
+const szStd=()=>(START+S.min)%1440/60,szTags={x_o_kinder:[8,20],x_o_ladenglocke:[8,19],x_o_kraehe:[6,20],x_o_karren:[6,22],x_o_feile:[7,19],x_o_applaus:[14,24]},
+ szZeit=l=>l.filter(n=>{const z=szTags[n],h=szStd();return!z||h>=z[0]&&h<z[1]}),szOrtK=(id,z,fern)=>{const o=window.tfSzene&&tfSzene.orte&&SZO[id];return o?{...z,a:o[0],av:z.av*o[1],o:id,f:[...szZeit(o[2]),...fern||[]]}:z};
+const SZO={haus:['a_glut',1,['x_o_teller','x_o_ofen','x_schritte_innen','x_o_tuer']],keller:['a_glut',.45,['x_o_tropfen','x_schritte_innen','x_o_tuer']],praxis:['a_uhr_klein',1,['x_o_glas','x_o_lade','x_droschke']],
+ yard:['a_uhr_amt',1,['x_masch','x_o_gang','x_o_tuer','x_droschke']],labor:['a_uhr_amt',1,['x_o_tropfen','x_o_besteck','x_o_gang']],apotheke:['a_uhr_klein',1,['x_o_ladenglocke','x_o_glas','x_droschke']],
+ buehne:['a_still',1,['x_o_applaus','x_o_gang','x_o_tuer']],zimmer:['a_glut',1,['x_droschke','x_o_treppe','x_nebelhorn']],funk:['a_still',1,['x_o_funk','x_nebelhorn']]},
+ SZP={maud:'zimmer',reiss:'zimmer',briggs:'yard',dobbs:'haus',prewitt:'haus',nora:'haus',callahan:'buehne',pym:'apotheke',ashby:'labor',ferris:'funk'},szHier=()=>curTab==='ort'?ortL==='salon'?'haus':ortL:'';
 const szFern=['x_nebelhorn','x_droschke','x_kirche'],szOrt=()=>{const m=ambMode,a='a_glut';if(m==='szene'||MIC.st!=='idle')return null;
  if(m==='show')return{a,av:.85,m:'m_sp',mv:.26,mk:1,h:szPuls()};if(m!=='case')return{a,av:1,m:'m_f2',mv:.27,mp:25,f:szFern};
- if($('#chat').classList.contains('on'))return szVerh({a,av:1.1});if(curTab==='ort'&&ortL==='keller')return{a,av:.45};if(!S.solved&&LIM()-S.min<=360)return{a,av:1,m:'m_sp',mv:.2,mp:35,f:szFern};
- return{a,av:1,m:'m_f2',mv:.22,mp:[60,60,50,40][S.act]||60,f:szFern}};
+ if($('#chat').classList.contains('on'))return szVerh(szOrtK(SZP[voP],{a,av:1.1}));const hier=szHier(),da=z=>hier?szOrtK(hier,z,['x_nebelhorn']):z;if(hier==='keller')return window.tfSzene&&tfSzene.orte?szOrtK(hier,{a,av:1}):{a,av:.45};if(!S.solved&&LIM()-S.min<=360)return da({a,av:1,m:'m_sp',mv:.2,mp:35,f:szFern});
+ return da({a,av:1,m:'m_f2',mv:.22,mp:[60,60,50,40][S.act]||60,f:szFern})};
 document.addEventListener('DOMContentLoaded',()=>{try{if(window.tfSzene&&tfSzene.grund)tfSzene.grund({ort:()=>{const z=szOrt();return z&&boteAn?{...z,m:'',f:null}:z},redet:szRedet,ton:szTon,neu:()=>ambSet(ambMode)})}catch(e){}});
 /* Akt III: Vor dem Funkspruch sitzt der Spieler am Empfänger. Bilder und Klänge kommen, während die Uhr läuft; im Verhör wartet die Szene, bis es beendet ist. */
 const szFunk=()=>!S.solved&&S.act===3&&!S.sz.funkraum&&!has('funk')&&szDa('funkraum');

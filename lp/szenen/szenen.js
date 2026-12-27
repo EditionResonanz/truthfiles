@@ -15,7 +15,7 @@ class Stopp extends Error{}
 
 /* ---------- Klang ----------
    Schleifen (Orte, Musik), Einzelklaenge, Stimmen. Eine Stimme drueckt Umgebung und Musik leiser. */
-const LEN={a_stadt:36,a_varietee:36.456,a_funkraum:32,a_presse:30,a_lagune:38,a_verhoer:30,a_nacht:34,a_haus:32,a_kamin:36,a_buero:35,a_salon:32,a_see:34,a_p_titel:36,a_p_zimmer:34,a_p_cafe:36,a_p_bahnhof:38,a_p_dorf:36,a_p_hof:36,a_p_amt:35,a_p_kueche:36,a_p_halle:40,a_p_cabaret:36.455986,a_p_hafen:34,m_f4:51.4285714,a_stube:32,a_vernehmung:30,a_standuhr:32,a_glut:36,m_f1:51.4285714,m_f2:48,m_f3:45,m_sp:24,x_asche:7.773696};
+const LEN={a_stadt:36,a_varietee:36.456,a_funkraum:32,a_presse:30,a_lagune:38,a_verhoer:30,a_nacht:34,a_haus:32,a_kamin:36,a_buero:35,a_salon:32,a_see:34,a_p_titel:36,a_p_zimmer:34,a_p_cafe:36,a_p_bahnhof:38,a_p_dorf:36,a_p_hof:36,a_p_amt:35,a_p_kueche:36,a_p_halle:40,a_p_cabaret:36.455986,a_p_hafen:34,m_f4:51.4285714,a_stube:32,a_vernehmung:30,a_standuhr:32,a_glut:36,a_uhr_amt:16,a_uhr_klein:16,a_uhr_halle:18,a_still:12,m_f1:51.4285714,m_f2:48,m_f3:45,m_sp:24,x_asche:7.773696};
 const Ton={ac:null,buf:{},sch:{},st:null,pegel:{v:1,a:1,f:1},stumm:false,
 an(){if(this.stumm)return this.ac;if(!this.ac){const A=this.ac=new(window.AudioContext||window.webkitAudioContext)();
   this.m=A.createGain();const k=A.createDynamicsCompressor(),z=A.createDynamicsCompressor(),v=A.createGain();
@@ -494,14 +494,14 @@ function wach(){if(Ton.ac&&Ton.ac.state==='running'||jetzt)return;Ton.stumm=fals
    Ein leises Klangbett unter dem ganzen Fall, auch ausserhalb der Szenen: ein Ort als Schleife, Musik mit langen Pausen,
    ab und zu ein fernes Geraeusch. Die Seite meldet mit tfSzene.grund(o), was gerade passt:
      o.ort()    {a,av, m,mv,mk,mp, f, h} oder null (Stille): a = Ort, m = Musik (mk = ohne Pausen, mp = kuerzeste Pause in Sekunden),
-                f = ferne Geraeusche, av und mv = Lautstaerken, h = Herzschlag in Schlaegen je Minute
+                f = ferne Geraeusche, o = Name des Ortes (nach einem Wechsel kommt das erste Geraeusch frueher), av und mv = Lautstaerken, h = Herzschlag in Schlaegen je Minute
      o.redet()  ob gerade jemand spricht. Dann geht alles auf ein gutes Drittel zurueck, ferne Geraeusche warten.
      o.ton()    die Regler des Spiels {v,a,f}. Geregelt wird der Grundton ueber "Atmosphaere".
      o.neu()    wird gerufen, wenn der Grundton anfaengt oder aufhoert
    Vor dem ersten Tippen (Regel der Browser), im Hintergrund, waehrend einer Szene und mit Datensparen bleibt er still.
    tfSzene.still(true) haelt ihn an, solange eine andere Seite des Spiels eigene Klaenge hat. */
 const FERN={x_donner:.65,x_hund:.6}; // von Haus aus lautere Aufnahmen
-const Grund={o:null,laut:false,s:false,a:'',av:0,m:'',mv:0,mz:0,mg:0,fz:0,fl:'',fk:null,rz:-1e9,leise:false,h:{},eigen:new Set(),erst:true,lief:false,hz:0,hn:0,
+const Grund={o:null,laut:false,s:false,a:'',av:0,m:'',mv:0,mz:0,mg:0,fz:0,fl:'',fo:'',fk:null,rz:-1e9,leise:false,h:{},eigen:new Set(),erst:true,lief:false,hz:0,hn:0,
 start(o){if(!o||!o.ort||navigator.connection&&navigator.connection.saveData)return;const neu=!this.o;this.o=o;if(!neu)return;
   const w=()=>{if(jetzt||document.hidden||Ton.ac&&Ton.ac.state==='running'||!this.will())return;Ton.stumm=false;try{Ton.an()}catch(e){}};
   for(const n of['click','touchend','keydown'])for(const c of[true,false])addEventListener(n,w,{capture:c,passive:true});setInterval(()=>{try{this.takt()}catch(e){}},300)},
@@ -520,8 +520,8 @@ takt(){const o=this.o;if(jetzt||document.hidden||!Ton.ac)return;if(!this.will())
   if((z.m||'')!==this.m){const war=this.m;if(war)Ton.schleife(war,0,3);this.m=z.m||'';this.mg=0;this.mz=t+(z.mk?400:war||!this.erst?rnd(14,34)*1000:4000)}
   if(this.m){if(!this.mg){if(t>=this.mz&&this.hole(this.m)){const halb=!this.erst&&!z.mk&&Math.random()<.5?LEN[this.m]/2:0;Ton.schleife(this.m,z.mv,z.mk?2.5:5,halb);this.mv=z.mv;this.mg=z.mk?Infinity:t+LEN[this.m]*1000;this.erst=false}}
    else{if(this.mv!==z.mv){Ton.schleife(this.m,z.mv,3);this.mv=z.mv}if(z.mk)this.mg=Infinity;else if(this.mg===Infinity)this.mg=t+LEN[this.m]*500;if(t>=this.mg){const k=z.mp||60;Ton.schleife(this.m,0,6);this.mg=0;this.mz=t+rnd(k,k*2)*1000}}}
-  if(!z.f||!z.f.length)this.fz=0;else if(!this.fz)this.fz=t+rnd(14,30)*1000;else if(t>=this.fz&&t-this.rz>2500){const w=z.f.filter(n=>n!==this.fl||z.f.length<2),n=w[Math.floor(Math.random()*w.length)];
+  if((z.o||'')!==this.fo){this.fo=z.o||'';if(this.fo)this.fz=t+rnd(6,14)*1000}if(!z.f||!z.f.length)this.fz=0;else if(!this.fz)this.fz=t+rnd(14,30)*1000;else if(t>=this.fz&&t-this.rz>2500){const w=z.f.filter(n=>n!==this.fl||z.f.length<2),n=w[Math.floor(Math.random()*w.length)];
    if(this.hole(n)){this.fk=Ton.klang(n,rnd(.28,.42)*(FERN[n]||1),rnd(-.7,.7),rnd(.94,1.03),'amb');this.fl=n;this.fz=t+rnd(38,105)*1000}}}};
 document.addEventListener('visibilitychange',()=>{if(!Ton.ac)return;if(document.hidden)Ton.ac.suspend().catch(()=>{});else if(jetzt||Grund.laut)Ton.ac.resume().catch(()=>{})});
-window.tfSzene={spiele,vor,wach,grund:o=>Grund.start(o),grundAn:()=>Grund.laut,still:v=>{Grund.s=!!v},laeuft:()=>!!jetzt,stopp:()=>ende('weg'),gibt:id=>!!ORTE[id],__:{E,Ton,ORTE,o:()=>O,d:()=>D,schirm:(x,y)=>schirm(x,y),welt,zk,STA,RUF,Grund}};
+window.tfSzene={spiele,vor,wach,orte:1,grund:o=>Grund.start(o),grundAn:()=>Grund.laut,still:v=>{Grund.s=!!v},laeuft:()=>!!jetzt,stopp:()=>ende('weg'),gibt:id=>!!ORTE[id],__:{E,Ton,ORTE,o:()=>O,d:()=>D,schirm:(x,y)=>schirm(x,y),welt,zk,STA,RUF,Grund}};
 })();
