@@ -33,11 +33,13 @@
 <link rel="stylesheet" href="{{R}}lp/site.css?v=28">
 <link rel="stylesheet" href="{{R}}lp/home.css?v=27">
 <link rel="stylesheet" href="{{R}}lp/auftritt.css?v=3">
+<link rel="stylesheet" href="{{R}}lp/kaufknopf.css?v=1">
 </head>
 <body class="home">
 
 <header class="top">
   <a class="brand" href="./"><span>Truth</span> <b>Files</b></a>
+  <button class="tkauf" type="button" data-tf-kaufen data-n="{{kauf_n}}" title="{{kauf_h}}" aria-label="{{kauf_h}}">{{kauf_k}}</button>
   <a class="hpost" href="#neu" title="{{post_nav}}"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 1h22v16H1z M1 1l11 9 11-9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>{{post_nav}}</span></a>
   {{LANGS}}
 </header>
@@ -94,6 +96,7 @@
         {{MORE}}
       </div>
       <p class="pricesnote rv">{{prices_note}}</p>
+      <p class="tkaufp rv"><button class="tkaufb" type="button" data-tf-kaufen>{{kauf_h}}</button></p>
     </div>
     <div class="bald">
       <div>
@@ -205,6 +208,6 @@
 <script src="{{R}}lp/katze.js?v=10" defer></script>
 <script src="{{R}}lp/home.js?v=6"></script>
 <script src="/lp/kauf.js?v=8" defer></script>
-<script src="{{R}}lp/frei.js?v=6" defer></script>
+<script src="{{R}}lp/frei.js?v=7" defer></script>
 </body>
 </html>

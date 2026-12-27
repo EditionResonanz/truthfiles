@@ -41,11 +41,13 @@
 <link rel="stylesheet" href="../lp/site.css?v=28">
 <link rel="stylesheet" href="../lp/home.css?v=27">
 <link rel="stylesheet" href="../lp/auftritt.css?v=3">
+<link rel="stylesheet" href="../lp/kaufknopf.css?v=1">
 </head>
 <body class="home">
 
 <header class="top">
   <a class="brand" href="./"><span>Truth</span> <b>Files</b></a>
+  <button class="tkauf" type="button" data-tf-kaufen data-n="Noch # frei" title="Fälle kaufen" aria-label="Fälle kaufen">Kaufen</button>
   <a class="hpost" href="#neu" title="Neue Fälle per Mail"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 1h22v16H1z M1 1l11 9 11-9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Neue Fälle per Mail</span></a>
   <nav class="langs" aria-label="Sprache"><button type="button" class="lwahl" aria-expanded="false" aria-label="Sprache: Deutsch" onclick="var n=this.parentNode;function k(e){if(e.type==='keydown'?e.key==='Escape':!n.contains(e.target))s(false)}function s(a){n.classList.toggle('auf',a);document.documentElement.classList.toggle('spr-auf',a);b.setAttribute('aria-expanded',a);document[a?'addEventListener':'removeEventListener']('click',k);document[a?'addEventListener':'removeEventListener']('keydown',k)}var b=this;if(this.tfs)this.tfs(!n.classList.contains('auf'));else{this.tfs=s;s(true)}">DE</button><span class="ll"><a href="../de/" hreflang="de" lang="de" data-lang="de" aria-current="true" title="Deutsch">DE</a><a href="../en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><a href="../it/" hreflang="it" lang="it" data-lang="it" title="Italiano">IT</a><a href="../es/" hreflang="es" lang="es" data-lang="es" title="Español">ES</a></span></nav>
 </header>
@@ -106,6 +108,7 @@
         <a class="case2 rv" href="das-extrablatt-von-manhattan/" data-fall="fall6"><img src="../lp/f6/johanna-new-york-1897-hoch.webp" alt="Das Extrablatt von Manhattan" loading="lazy" width="1000" height="1333"><div class="c2t"><span class="stamp" data-owned="Freigeschaltet">Akt I gratis</span><p class="meta">Fall 6 · New York · 1897</p><p class="meta eck">2 bis 3 Stunden · 1 bis 12 Personen · ab 16</p><h3>Das Extrablatt von Manhattan</h3><p>Im East River findet man einen Toten, und die Zeitung kennt schon am selben Abend seinen Namen. Damit ist der Fall erledigt. Nur eine Frau am Pier wartet noch immer.</p><p class="c2l">Ganzer Fall zum Freischalten</p><span class="btn">Zum Fall</span><span class="kbtn" role="button" tabindex="0" data-kauf="fall6">Ganzen Fall freischalten</span></div></a>
       </div>
       <p class="pricesnote rv">Akt I jedes Falls spielst du gratis. Den Rest von Fall 1 schaltest du für 2,99 € frei, jeden weiteren Fall für 4,99 €, drei Fälle nach Wahl für 9,99 €, fünf für 14,99 €, sechs für 17,99 €. Einmalig, kein Abo.</p>
+      <p class="tkaufp rv"><button class="tkaufb" type="button" data-tf-kaufen>Fälle kaufen</button></p>
     </div>
     <div class="bald">
       <div>
@@ -236,6 +239,6 @@
 <script src="../lp/katze.js?v=10" defer></script>
 <script src="../lp/home.js?v=6"></script>
 <script src="/lp/kauf.js?v=8" defer></script>
-<script src="../lp/frei.js?v=6" defer></script>
+<script src="../lp/frei.js?v=7" defer></script>
 </body>
 </html>

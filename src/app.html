@@ -21,11 +21,13 @@
 <link rel="stylesheet" href="{{R}}lp/auftritt.css?v=3">
 
 <link rel="stylesheet" href="{{R}}lp/app.css?v=5">
+<link rel="stylesheet" href="{{R}}lp/kaufknopf.css?v=1">
 </head>
 <body class="home app" data-autoton>
 
 <header class="top">
   <span class="brand"><span>Truth</span> <b>Files</b></span>
+  <button class="tkauf" type="button" data-tf-kaufen data-n="{{kauf_n}}" title="{{kauf_h}}" aria-label="{{kauf_h}}">{{kauf_k}}</button>
   {{LANGS}}
 </header>
 
@@ -92,6 +94,7 @@
   <div class="akliste" id="akliste">
     {{AKTEN}}
   </div>
+  <p class="tkaufp"><button class="tkaufb" type="button" data-tf-kaufen>{{kauf_h}}</button></p>
 </section>
 
 <nav class="applinks appfoot"><a href="{{R}}{{lang}}/">{{app_site}}</a> · <a href="{{imprint_url}}">{{imprint}}</a> · <a href="{{privacy_url}}">{{privacy}}</a>{{VERKAUF}} · <a href="{{withdraw_url}}">{{withdraw}}</a></nav>
@@ -105,7 +108,7 @@
 <script src="{{R}}lp/katze.js?v=10" defer></script>
 <script src="{{R}}lp/auftritt.js?v=7" defer></script>
 <script src="{{R}}lp/site.js?v=8" defer></script>
-<script src="{{R}}lp/frei.js?v=6" defer></script>
+<script src="{{R}}lp/frei.js?v=7" defer></script>
 <script src="{{R}}lp/app.js?v=9" defer data-f2="{{f2_h}}" data-f3="{{f3_h}}" data-f4="{{f4_h}}" data-f5="{{f5_h}}" data-f6="{{f6_h}}" data-play="{{R}}{{app_play}}" data-cont="{{cont_b}}" data-case="{{case_h}}" data-akt="{{cont_akt}}" data-arch="{{cont_arch}}" data-btn="{{cont_btn}}"></script>
 </body>
 </html>

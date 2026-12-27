@@ -432,6 +432,7 @@ const B = {
 };
 const fallVon = pfad => { const z = /^\/fall([23456])\//.exec(pfad); return z ? 'fall' + z[1] : /^\/spiel\.html/.test(pfad) ? 'fall1' : ''; };
 const istKaufseite = () => /^\/kauf\/?$/.test(location.pathname);
+let wahlGezeigt = false;   // die Auswahl nach einem Paketkauf öffnet sich einmal von selbst
 function zumZiel(){
   let ziel = ''; try { ziel = localStorage.getItem('tf_kauf_ziel') || ''; localStorage.removeItem('tf_kauf_ziel'); localStorage.removeItem('tf_kauf_wahl'); } catch (e) {}
   if (!istKaufseite()) return false;
@@ -445,7 +446,7 @@ function zumZiel(){
   const pf = paketStandMem || 0;   // frisch gekauftes Paket: noch frei
   // nurS: Es wurde nur die Live-Stimme gekauft (Nachkauf zu einem schon gekauften Fall).
   const nurS = !bezahlt.length && bezahltS.length > 0;
-  const sp = sprache(), L = B[sp], fs = (nurS ? bezahltS : bezahlt.length ? bezahlt : alle()).slice().sort();
+  const sp = sprache(), L = B[sp], fs = (nurS ? bezahltS : bezahlt.length ? bezahlt : pf ? [] : alle()).slice().sort();
   const main = document.querySelector('main'); if (!main || (!fs.length && !pf)) return false;
   // Kann das Gerät nicht speichern, lebt die Freischaltung nur in diesem Fenster. Dann sagt die Seite das offen
   // und gibt den Beleg im Link mit: Die nächste Seite lässt ihn von der Kasse bestätigen und öffnet den Fall.
@@ -458,18 +459,22 @@ function zumZiel(){
   const zf = fallVon(ziel), app = STORE && fl ? '&quelle=twa' : /[?&]quelle=(app|twa)\b/.test(ziel) ? '&quelle=app' : '';
   const adr = f => f === zf ? ziel : (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + app;
   const reihe = zf && fs.includes(zf) ? [zf].concat(fs.filter(f => f !== zf)) : fs;
-  const titel = !fs.length ? T[sp].ok : nurS ? (fs.length === 1 ? L.zEins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 && ALLE.every(f => fs.includes(f)) ? L.zAlle : L.zMehr)
+  const titel = !fs.length ? TP[sp].paketDa : nurS ? (fs.length === 1 ? L.zEins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 && ALLE.every(f => fs.includes(f)) ? L.zAlle : L.zMehr)
     : fs.length === 1 ? L.eins.replace('{n}', NAMEN[fs[0]][sp]) : fs.length === 3 && ALLE.every(f => fs.includes(f)) ? L.alle : L.mehr;
   main.innerHTML = `<p class="brand"><span>Truth</span> <b>Files</b></p><p class="kfok" aria-hidden="true">✓</p><h1>${esc(titel)}</h1><p>${esc(fl ? L.dankFl : L.dank)}</p>`
     + (!nurS && bezahltS.length ? `<p>${esc(L.zDazu)}</p>` : '')
     + (fl ? `<p class="kfw" role="alert">${esc(T[sp].vollS)}</p>` : '')
     + (klaerung() && klaerung().id ? `<p class="kfw" role="alert">${esc(klaerText(klaerung()))}</p>` : '')
     + (gruppe ? `<p><a class="kfb" href="${esc(mit(ziel))}">${esc(T[sp].gruppe)}</a></p>` : '')
-    + reihe.map((f, i) => `<p><a class="kfb${i || gruppe ? ' zwei' : ''}" href="${esc(mit(adr(f), f))}">${esc(reihe.length === 1 && !gruppe ? (nurS ? L.zLos : L.los) : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
-    + (pf ? `<p><button type="button" class="kfb zwei" data-mehr>${esc(fuell(TP[sp].mehr, {n: pf}))}</button></p>` : '')
+    + (pf ? `<p><button type="button" class="kfb" data-mehr>${esc(fuell(TP[sp].mehr, {n: pf}))}</button></p>` : '')
+    + reihe.map((f, i) => `<p><a class="kfb${i || gruppe || pf ? ' zwei' : ''}" href="${esc(mit(adr(f), f))}">${esc(reihe.length === 1 && !gruppe ? (nurS ? L.zLos : L.los) : L.losN.replace('{z}', f.replace('fall', '')).replace('{n}', NAMEN[f][sp]))}</a></p>`).join('')
     + (fl ? '' : `<p class="kfg">${esc(L.mehrG)}</p>`) + `<p><a class="kfh" href="${esc(zf || gruppe || !ziel ? '/' + sp + '/' : ziel)}">${esc(L.heim)}</a></p>`;
   main.setAttribute('role', 'status'); ganz(main);
-  if (pf) main.querySelector('[data-mehr]').addEventListener('click', () => wahlBlatt({frei: pf, lang: sp, onFrei: neu => { bezahlt = [...new Set(bezahlt.concat(neu))]; try { localStorage.setItem('tf_kauf_ziel', ziel); } catch (e) {} zumZiel(); }}));
+  const mehr = dank => wahlBlatt({frei: pf, lang: sp, dank, onFrei: neu => { bezahlt = [...new Set(bezahlt.concat(neu))]; try { localStorage.setItem('tf_kauf_ziel', ziel); } catch (e) {} zumZiel(); }});
+  if (pf){
+    main.querySelector('[data-mehr]').addEventListener('click', () => mehr());
+    if (!wahlGezeigt && Object.keys(FUER).some(f => !hat(f))){ wahlGezeigt = true; mehr(TP[sp].gekauft); }
+  }
   return true;
 }
 // Auf der Rückkehrseite bleibt jeder Zustand ohne Erfolg dauerhaft stehen (kein Hinweis, der nach Sekunden verschwindet):
@@ -775,7 +780,7 @@ async function schranke(o){
   const preis = k => pr[k] || (imApp ? '' : en ? PRODUKTE[k].preisEn : PRODUKTE[k].preis);   // in der App nur der Preis aus Google Play (M02)
   const ohnePreis = imApp && !pr[eigen];
   // Das Dreierpaket lohnt sich nur, solange noch kein Fall gekauft ist (danach sind die Einzelkäufe günstiger).
-  const paket = ALLE.includes(fall) && besitz === 0 && !offene().some(x => !x.ok) && !(kl && kl.id && !kl.teil);   // ein offener Einzelkauf steckt sonst im Paket (H09)
+  const paket = !o.nur && ALLE.includes(fall) && besitz === 0 && !offene().some(x => !x.ok) && !(kl && kl.id && !kl.teil);   // ein offener Einzelkauf steckt sonst im Paket (H09)
   const einf = fall === 'fall1' && !imApp && einfGilt() ? `<small><i class="tfkr">${esc(L.spar1)}</i> ${esc(L.einf)}</small>` : '';
   const wartet = modus !== 'kennen' && !imApp && !playWeg && (klHier || offene().some(x => !x.ok && betrifft(x)));
   // Preise des Zusatzes: im Browser fest, in der Store-App aus Google Play (Summe der beiden Produkte).
@@ -788,7 +793,7 @@ async function schranke(o){
   let kopf = o.titel || L.titel, text = o.text || '', mitte = '', fuss = '';
   // Freie Fälle im eigenen Paket gehen immer vor: Dann gibt es hier nichts zu kaufen. Sonst die wählbaren Pakete, das größte zuerst und nie mehr Fälle, als noch fehlen.
   const P = TP[sp], ang = modus === 'fall' ? await paketAngebot() : {wahl: [], geschenk: [], preis: {}}, pfrei = modus === 'fall' ? await paketFrei() : 0;
-  const wahlN = klHier || offene().some(x => !x.ok) || ang.wahl.filter(n => n <= Object.keys(FUER).filter(f => !hat(f)).length).reverse();
+  const wahlN = klHier || o.nur || offene().some(x => !x.ok) || ang.wahl.filter(n => n <= Object.keys(FUER).filter(f => !hat(f)).length).reverse();
   const wahlK = (n, erst) => `<button class="tfkk${erst ? '' : ' zwei'}" data-w="${n}"><span>${esc(fuell(P.wahl, {n}))}${imApp ? '' : ` <i class="tfkr">−${wahlStatt(n, fall, en).spar}${en ? '' : ' '}%</i>`}<small>${esc(fuell(P.wahlKl, {m: n - 1}))}${imApp ? '' : ' · ' + esc(L.statt.replace('{p}', wahlStatt(n, fall, en).statt))}</small>${zs ? `<small class="tfkzm">${esc(P.ohneS)}</small>` : ''}</span><b>${esc(imApp ? ang.preis['wahl' + n] : wahlPreis(n, sp))}</b></button>`;
   const bedW = {fr: 'fr/conditions-de-vente', it: 'it/condizioni-di-vendita', es: 'es/condiciones-de-compra'}[sp];
   const bed = bedW && !imApp ? ` <a href="https://truthfiles.app/${bedW}/" target="_blank" rel="noopener" style="color:inherit">${esc(L.bed)}</a>` : '';   // Kaufbedingungen: nur Französisch, Italienisch und Spanisch
@@ -796,7 +801,7 @@ async function schranke(o){
   if (modus === 'kennen'){ kopf = L.kennT; text = gruppe ? (STORE ? L.kennXGApp : L.kennXG) : STORE ? L.kennXApp : L.kennX; }
   else if (modus === 'stimme'){ kopf = L.zH; text = L.zX; }
   if (modus === 'kennen') mitte = '';
-  else if (pfrei){ text = P.mitX; mitte = `<button class="tfkk pk" type="button"><span>${esc(P.mit)}<small>${esc(fuell(P.mitKl, {n: pfrei}))}</small></span></button>`; }
+  else if (pfrei){ text = P.mitX; mitte = `<button class="tfkk pk" type="button"><span>${esc(P.mit)}<small>${esc(fuell(P.mitKl, {n: pfrei}))}</small></span></button>`; if (pfrei > 1) mitte += `<button class="tfkk zwei pm2" type="button"><span>${esc(P.waehl)}</span></button>`; }
   else if (playWeg || (ohnePreis && modus === 'fall')) mitte = `<p class="tfkt">${esc(L.playWeg)}</p><button class="tfkk nm" type="button"><span>${esc(L.nochmal)}</span></button>`;
   else if (wartet) mitte = `<p class="tfkt">${esc(klHier ? klaerText(kl) : modus === 'stimme' ? L.zPruef : L.pruef)}</p><button class="tfkk zp" type="button"><span>${esc(L.pruefK)}</span></button>`;
   else if (modus === 'stimme'){
@@ -881,12 +886,15 @@ async function schranke(o){
     if (await fertig()){ zaehl('Paketfall gewählt', fall); return; }
     pk.disabled = false; if (d && d.grund === 'zu_viele') return neuAuf(P.vielG); msg.textContent = grundP(P, L, d);
   });
+  const pm2 = w.querySelector('.pm2'); if (pm2) pm2.addEventListener('click', () => { zu(); wahlBlatt({frei: pfrei, lang: sp, vor: fall, onFrei: neu => { if (hat(fall)) offenBlatt(neu, sp, frei); else offenBlatt(neu, sp); }, onSpaeter: () => { if (o.onSpaeter) o.onSpaeter(); }}); });
   w.querySelectorAll('.tfkk[data-w]').forEach(b => b.addEventListener('click', async () => {
     const n = Number(b.dataset.w); msg.textContent = L.warte; zaehl('Kauf begonnen', fall + ' · wahl' + n);
     if (!imApp) return paketKaufen('wahl', n, sp, fall);
     try { await playKaufen(ang.sku[n]); } catch (e) { msg.textContent = playFehler(e); return; }
     // Der Fall, bei dem gekauft wurde, geht gleich auf. Klappt das gerade nicht, bietet das neu geöffnete Blatt „Mit deinem Paket freischalten“ an.
-    try { await faelleHolen([fall]); } catch (e) {}
+    let d = null; try { d = await faelleHolen([fall]); } catch (e) {}
+    // Direkt nach dem Kauf die übrigen Fälle wählen; „Später“ führt ohne Verlust weiter ins Spiel.
+    if (hat(fall) && d && d.frei > 0 && Object.keys(FUER).some(f => !hat(f))){ zu(); wahlBlatt({frei: d.frei, lang: sp, dank: P.gekauft + ' ' + P.dabei1, onFrei: neu => offenBlatt([fall].concat(neu), sp, frei), onSpaeter: frei}); return; }
     if (!(await fertig())) neuAuf(L.fehler);
   }));
   w.querySelectorAll('.tfkk[data-s]').forEach(b => b.addEventListener('click', async () => {
@@ -1020,32 +1028,37 @@ function wahlStatt(n, fall, en){ const c = 499 * n - (einfGilt() && (fall === 'f
 const PLAY_WAHL = {3: [1, 2, 3, 4, 5].map(i => 'wahl3_' + i), 5: [1, 2, 3, 4, 5].map(i => 'wahl5_' + i), 6: [1, 2, 3, 4, 5].map(i => 'wahl6_' + i)}, PLAY_GESCHENK = {3: 'geschenk3', 5: 'geschenk5'};
 const GENERATOR = 'https://truthfiles.app/geschenk/gutschein/';
 const TP = {
-  de: {wahl: '{n} Fälle deiner Wahl', wahlKl: 'Dieser Fall und {m} weitere, sofort oder später', ohneS: 'ohne Live-Stimme, sie gibt es danach je Fall dazu', mit: 'Mit deinem Paket freischalten', mitKl: 'Noch {n} frei in deinem Paket', mitX: 'Du hast noch Fälle in deinem Paket. Dieser hier kostet dich nichts mehr.',
-    waehl: 'Wähle deine Fälle', waehlX: 'Du kannst noch {n} auswählen. Was du heute nicht wählst, bleibt dir erhalten und läuft nicht ab.', waehl1: 'Du kannst noch einen Fall auswählen. Er läuft nicht ab.', los: 'Freischalten', schon: 'schon freigeschaltet', imGut: 'in diesem Gutschein', mehr: 'Weitere Fälle wählen (noch {n} frei)', ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!',
+  de: {laden: 'Fälle kaufen', ladenK: 'Kaufen', ladenN: 'Noch {n} frei', ladX: 'Akt I ist in jedem Fall gratis. Hier schaltest du ganze Fälle frei.', wahlKl2: 'Bei einem Paket wählst du die Fälle nach dem Kauf aus, sofort oder später.', einz: 'Einen einzelnen Fall', ladAlle: 'Du hast schon alle Fälle. Sobald ein neuer erscheint, findest du ihn hier.', gekauft: 'Danke für deinen Kauf.', dabei1: 'Dieser Fall ist schon freigeschaltet.', paketDa: 'Dein Paket ist da', auf: 'Jetzt spielen',
+    wahl: '{n} Fälle deiner Wahl', wahlKl: 'Dieser Fall und {m} weitere, die suchst du dir nach dem Kauf aus', ohneS: 'ohne Live-Stimme, sie gibt es danach je Fall dazu', mit: 'Mit deinem Paket freischalten', mitKl: 'Noch {n} frei in deinem Paket', mitX: 'Du hast noch Fälle in deinem Paket. Dieser hier kostet dich nichts mehr.',
+    waehl: 'Wähle deine Fälle', waehlX: 'Du kannst noch {n} auswählen, jetzt oder auch später. Was du heute nicht wählst, bleibt dir erhalten und läuft nicht ab.', waehl1: 'Du kannst noch einen Fall auswählen, jetzt oder auch später. Er läuft nicht ab.', los: 'Freischalten', schon: 'schon freigeschaltet', imGut: 'in diesem Gutschein', mehr: 'Weitere Fälle wählen (noch {n} frei)', ok: 'Freigeschaltet. Viel Erfolg bei der Ermittlung!',
     ein: 'Gutschein einlösen', einX: 'Gib den Code von deinem Gutschein ein. Du brauchst kein Konto und keine E-Mail-Adresse.', feld: 'Code, zum Beispiel TF-ABCD-EFGH-JKMN', weiter: 'Weiter', gutT: 'Dein Geschenk: {n} Kriminalfälle', gutAlle: 'Die Fälle dieses Gutscheins sind schon gewählt. Du kannst sie auch auf diesem Gerät freischalten.', hier: 'Auf diesem Gerät freischalten', dabei: 'Dieser Gutschein ist auf diesem Gerät schon vollständig eingelöst.',
     falsch: 'Diesen Code gibt es nicht. Bitte prüf ihn noch einmal.', erst: 'Dieser Gutschein ist nicht mehr gültig, weil der Kauf erstattet wurde.', vielG: 'So viele Fälle sind nicht mehr frei. Bitte wähle neu.', da: 'Dieser Fall ist auf diesem Gerät schon freigeschaltet. Wähle einen anderen.', nix: 'Bitte wähle mindestens einen Fall.', gvoll: 'Dieser Gutschein ist schon auf 3 Geräten aktiv. Gib eines frei, dann geht es hier weiter. Das freigegebene Gerät verliert die Freischaltung.',
     schR: 'Gilt nur für Truth Files, in der App und im Browser, auf bis zu 3 Geräten. Kein Geldwert, keine Auszahlung.', sch: 'Krimispiel verschenken', schX: 'Du kaufst einen Code. Die beschenkte Person sucht sich ihre Fälle selbst aus. Der Code läuft nicht ab, und du kannst ihn als schönen Gutschein ausdrucken.', schN: 'Gutschein für {n} Fälle', schKl: 'Nach Wahl, auch für Fälle, die noch kommen', schMein: 'Meine Gutscheine', schNix: 'Gutscheine gibt es gerade nicht zu kaufen. Bitte versuch es später noch einmal.',
     fertT: 'Dein Gutschein ist da', fertX: 'Mit diesem Code sucht sich die beschenkte Person {n} Fälle aus. Gib ihn nur der Person, die du beschenken möchtest.', fertMail: 'Wir haben dir den Code auch per E-Mail geschickt.', fertApp: 'Bewahre den Code gut auf, am besten druckst du den Gutschein gleich aus oder schickst ihn ab.', gest: 'Gutschein gestalten und ausdrucken', kop: 'Code kopieren', kopOk: 'Kopiert', zu: 'Schließen'},
-  en: {wahl: '{n} cases of your choice', wahlKl: 'This case plus {m} more, now or later', ohneS: 'without Live Voice, which you can add per case afterwards', mit: 'Unlock with your bundle', mitKl: '{n} left in your bundle', mitX: 'You still have cases left in your bundle. This one costs you nothing more.',
-    waehl: 'Choose your cases', waehlX: 'You can choose {n} more. Anything you do not choose today stays yours and never expires.', waehl1: 'You can choose one more case. It never expires.', los: 'Unlock', schon: 'already unlocked', imGut: 'in this voucher', mehr: 'Choose more cases ({n} left)', ok: 'Unlocked. Good luck with the investigation!',
+  en: {laden: 'Buy cases', ladenK: 'Buy', ladenN: '{n} left', ladX: 'Act I is free in every case. Here you unlock full cases.', wahlKl2: 'With a bundle, you choose the cases after buying, right away or later.', einz: 'A single case', ladAlle: 'You already have every case. New ones will appear here.', gekauft: 'Thank you for your purchase.', dabei1: 'This case is already unlocked.', paketDa: 'Your bundle is ready', auf: 'Ready to play',
+    wahl: '{n} cases of your choice', wahlKl: 'This case plus {m} more, which you choose after buying', ohneS: 'without Live Voice, which you can add per case afterwards', mit: 'Unlock with your bundle', mitKl: '{n} left in your bundle', mitX: 'You still have cases left in your bundle. This one costs you nothing more.',
+    waehl: 'Choose your cases', waehlX: 'You can choose {n} more, now or later. Anything you do not choose today stays yours and never expires.', waehl1: 'You can choose one more case, now or later. It never expires.', los: 'Unlock', schon: 'already unlocked', imGut: 'in this voucher', mehr: 'Choose more cases ({n} left)', ok: 'Unlocked. Good luck with the investigation!',
     ein: 'Redeem a voucher', einX: 'Enter the code from your voucher. You need no account and no email address.', feld: 'Code, for example TF-ABCD-EFGH-JKMN', weiter: 'Continue', gutT: 'Your gift: {n} crime cases', gutAlle: 'The cases in this voucher have already been chosen. You can unlock them on this device too.', hier: 'Unlock on this device', dabei: 'This voucher has already been fully redeemed on this device.',
     falsch: 'This code does not exist. Please check it again.', erst: 'This voucher is no longer valid because the purchase was refunded.', vielG: 'There are not that many cases left. Please choose again.', da: 'This case is already unlocked on this device. Please choose another one.', nix: 'Please choose at least one case.', gvoll: 'This voucher is already active on 3 devices. Release one to continue here. The released device loses its unlock.',
     schR: 'Valid only for Truth Files, in the app and in the browser, on up to 3 devices. No cash value, cannot be exchanged for money.', sch: 'Give a crime game as a gift', schX: 'You buy a code. The person you give it to chooses the cases. The code never expires, and you can print it as a beautiful voucher.', schN: 'Voucher for {n} cases', schKl: 'Free choice, including cases still to come', schMein: 'My vouchers', schNix: 'Vouchers are not on sale right now. Please try again later.',
     fertT: 'Your voucher is ready', fertX: 'With this code, the person you are giving it to can choose {n} cases. Share it only with that person.', fertMail: 'We have also sent you the code by email.', fertApp: 'Keep the code safe. It is best to print or send the voucher right away.', gest: 'Design and print the voucher', kop: 'Copy code', kopOk: 'Copied', zu: 'Close'},
-  fr: {wahl: '{n} affaires au choix', wahlKl: 'Cette affaire et {m} autres, maintenant ou plus tard', ohneS: 'sans voix en direct, à ajouter ensuite pour chaque affaire', mit: 'Débloquer avec ton lot', mitKl: 'Encore {n} dans ton lot', mitX: 'Il te reste des affaires dans ton lot. Celle-ci ne te coûte plus rien.',
-    waehl: 'Choisis tes affaires', waehlX: 'Tu peux encore en choisir {n}. Celles que tu ne choisis pas aujourd’hui restent à toi et n’expirent pas.', waehl1: 'Tu peux encore choisir une affaire. Elle n’expire pas.', los: 'Débloquer', schon: 'déjà débloquée', imGut: 'dans ce bon', mehr: 'Choisir d’autres affaires (encore {n})', ok: 'C’est débloqué. Bonne enquête !',
+  fr: {laden: 'Acheter des affaires', ladenK: 'Acheter', ladenN: 'Encore {n}', ladX: 'L’acte I est gratuit dans chaque affaire. Ici, tu débloques des affaires entières.', wahlKl2: 'Avec un lot, tu choisis les affaires après l’achat, tout de suite ou plus tard.', einz: 'Une seule affaire', ladAlle: 'Tu as déjà toutes les affaires. Les nouvelles apparaîtront ici.', gekauft: 'Merci pour ton achat.', dabei1: 'Cette affaire est déjà débloquée.', paketDa: 'Ton lot est prêt', auf: 'À toi de jouer',
+    wahl: '{n} affaires au choix', wahlKl: 'Cette affaire et {m} autres, à choisir après l’achat', ohneS: 'sans voix en direct, à ajouter ensuite pour chaque affaire', mit: 'Débloquer avec ton lot', mitKl: 'Encore {n} dans ton lot', mitX: 'Il te reste des affaires dans ton lot. Celle-ci ne te coûte plus rien.',
+    waehl: 'Choisis tes affaires', waehlX: 'Tu peux encore en choisir {n}, maintenant ou plus tard. Celles que tu ne choisis pas aujourd’hui restent à toi et n’expirent pas.', waehl1: 'Tu peux encore choisir une affaire, maintenant ou plus tard. Elle n’expire pas.', los: 'Débloquer', schon: 'déjà débloquée', imGut: 'dans ce bon', mehr: 'Choisir d’autres affaires (encore {n})', ok: 'C’est débloqué. Bonne enquête !',
     ein: 'Utiliser un bon cadeau', einX: 'Saisis le code de ton bon cadeau. Il ne te faut ni compte ni adresse e-mail.', feld: 'Code, par exemple TF-ABCD-EFGH-JKMN', weiter: 'Continuer', gutT: 'Ton cadeau : {n} affaires criminelles', gutAlle: 'Les affaires de ce bon sont déjà choisies. Tu peux aussi les débloquer sur cet appareil.', hier: 'Débloquer sur cet appareil', dabei: 'Ce bon a déjà été entièrement utilisé sur cet appareil.',
     falsch: 'Ce code n’existe pas. Vérifie-le encore une fois.', erst: 'Ce bon n’est plus valable, car l’achat a été remboursé.', vielG: 'Il ne reste pas autant d’affaires. Choisis de nouveau.', da: 'Cette affaire est déjà débloquée sur cet appareil. Choisis-en une autre.', nix: 'Choisis au moins une affaire.', gvoll: 'Ce bon est déjà actif sur 3 appareils. Libères-en un pour continuer ici. L’appareil libéré perdra son accès.',
     schR: 'Valable uniquement pour Truth Files, dans l’appli et dans le navigateur, sur 3 appareils au maximum. Sans valeur monétaire, non remboursable en espèces.', sch: 'Offrir un jeu d’enquête', schX: 'Tu achètes un code. La personne à qui tu l’offres choisit elle-même ses affaires. Le code n’expire pas, et tu peux l’imprimer sous forme de joli bon cadeau.', schN: 'Bon pour {n} affaires', schKl: 'Au choix, y compris les affaires à venir', schMein: 'Mes bons cadeaux', schNix: 'Les bons cadeaux ne sont pas en vente pour le moment. Réessaie plus tard.',
     fertT: 'Ton bon cadeau est prêt', fertX: 'Avec ce code, la personne à qui tu l’offres choisit {n} affaires. Ne le donne qu’à elle.', fertMail: 'Nous t’avons aussi envoyé le code par e-mail.', fertApp: 'Conserve bien ce code. Le mieux est d’imprimer ou d’envoyer le bon tout de suite.', gest: 'Personnaliser et imprimer le bon', kop: 'Copier le code', kopOk: 'Copié', zu: 'Fermer'},
-  it: {wahl: '{n} casi a tua scelta', wahlKl: 'Questo caso e altri {m}, subito o più avanti', ohneS: 'senza voce dal vivo, che puoi aggiungere dopo per ogni caso', mit: 'Sblocca con il tuo pacchetto', mitKl: 'Ancora {n} nel tuo pacchetto', mitX: 'Hai ancora casi nel tuo pacchetto. Questo non ti costa più nulla.',
-    waehl: 'Scegli i tuoi casi', waehlX: 'Puoi sceglierne ancora {n}. Quelli che non scegli oggi restano tuoi e non scadono.', waehl1: 'Puoi scegliere ancora un caso. Non scade.', los: 'Sblocca', schon: 'già sbloccato', imGut: 'in questo buono', mehr: 'Scegli altri casi (ancora {n})', ok: 'Sbloccato. Buona indagine!',
+  it: {laden: 'Acquista casi', ladenK: 'Acquista', ladenN: 'Ancora {n}', ladX: 'L’Atto I è gratis in ogni caso. Qui sblocchi i casi completi.', wahlKl2: 'Con un pacchetto scegli i casi dopo l’acquisto, subito o più avanti.', einz: 'Un solo caso', ladAlle: 'Hai già tutti i casi. Quelli nuovi appariranno qui.', gekauft: 'Grazie per il tuo acquisto.', dabei1: 'Questo caso è già sbloccato.', paketDa: 'Il tuo pacchetto è pronto', auf: 'Pronti a giocare',
+    wahl: '{n} casi a tua scelta', wahlKl: 'Questo caso e altri {m}, che scegli dopo l’acquisto', ohneS: 'senza voce dal vivo, che puoi aggiungere dopo per ogni caso', mit: 'Sblocca con il tuo pacchetto', mitKl: 'Ancora {n} nel tuo pacchetto', mitX: 'Hai ancora casi nel tuo pacchetto. Questo non ti costa più nulla.',
+    waehl: 'Scegli i tuoi casi', waehlX: 'Puoi sceglierne ancora {n}, adesso o più avanti. Quelli che non scegli oggi restano tuoi e non scadono.', waehl1: 'Puoi scegliere ancora un caso, adesso o più avanti. Non scade.', los: 'Sblocca', schon: 'già sbloccato', imGut: 'in questo buono', mehr: 'Scegli altri casi (ancora {n})', ok: 'Sbloccato. Buona indagine!',
     ein: 'Riscatta un buono', einX: 'Inserisci il codice del tuo buono. Non ti servono né un account né un indirizzo e-mail.', feld: 'Codice, per esempio TF-ABCD-EFGH-JKMN', weiter: 'Continua', gutT: 'Il tuo regalo: {n} casi criminali', gutAlle: 'I casi di questo buono sono già stati scelti. Puoi sbloccarli anche su questo dispositivo.', hier: 'Sblocca su questo dispositivo', dabei: 'Questo buono è già stato riscattato del tutto su questo dispositivo.',
     falsch: 'Questo codice non esiste. Controllalo di nuovo.', erst: 'Questo buono non è più valido perché l’acquisto è stato rimborsato.', vielG: 'Non restano così tanti casi. Scegli di nuovo.', da: 'Questo caso è già sbloccato su questo dispositivo. Scegline un altro.', nix: 'Scegli almeno un caso.', gvoll: 'Questo buono è già attivo su 3 dispositivi. Liberane uno per continuare qui. Il dispositivo liberato perde l’accesso.',
     schR: 'Vale solo per Truth Files, nell’app e nel browser, su un massimo di 3 dispositivi. Non ha valore in denaro e non è convertibile in contanti.', sch: 'Regala un gioco investigativo', schX: 'Compri un codice. Chi lo riceve sceglie da sé i propri casi. Il codice non scade e puoi stamparlo come un bel buono regalo.', schN: 'Buono per {n} casi', schKl: 'A scelta, anche tra i casi che devono ancora uscire', schMein: 'I miei buoni', schNix: 'Al momento i buoni non sono in vendita. Riprova più tardi.',
     fertT: 'Il tuo buono è pronto', fertX: 'Con questo codice, la persona a cui lo regali può scegliere {n} casi. Dallo solo a lei.', fertMail: 'Ti abbiamo mandato il codice anche per e-mail.', fertApp: 'Conserva bene il codice. Ti conviene stampare o inviare subito il buono.', gest: 'Personalizza e stampa il buono', kop: 'Copia il codice', kopOk: 'Copiato', zu: 'Chiudi'},
-  es: {wahl: '{n} casos a tu elección', wahlKl: 'Este caso y {m} más, ahora o más adelante', ohneS: 'sin voz en directo, que puedes añadir después en cada caso', mit: 'Desbloquear con tu paquete', mitKl: 'Aún quedan {n} en tu paquete', mitX: 'Todavía te quedan casos en tu paquete. Este ya no te cuesta nada.',
-    waehl: 'Elige tus casos', waehlX: 'Puedes elegir {n} más. Lo que no elijas hoy sigue siendo tuyo y no caduca.', waehl1: 'Puedes elegir un caso más. No caduca.', los: 'Desbloquear', schon: 'ya desbloqueado', imGut: 'en este vale', mehr: 'Elegir más casos (quedan {n})', ok: 'Desbloqueado. ¡Suerte con la investigación!',
+  es: {laden: 'Comprar casos', ladenK: 'Comprar', ladenN: 'Quedan {n}', ladX: 'El acto I es gratis en todos los casos. Aquí desbloqueas casos completos.', wahlKl2: 'Con un paquete, eliges los casos después de la compra, enseguida o más adelante.', einz: 'Un solo caso', ladAlle: 'Ya tienes todos los casos. Los nuevos aparecerán aquí.', gekauft: 'Gracias por tu compra.', dabei1: 'Este caso ya está desbloqueado.', paketDa: 'Tu paquete está listo', auf: 'A jugar',
+    wahl: '{n} casos a tu elección', wahlKl: 'Este caso y {m} más, que eliges después de la compra', ohneS: 'sin voz en directo, que puedes añadir después en cada caso', mit: 'Desbloquear con tu paquete', mitKl: 'Aún quedan {n} en tu paquete', mitX: 'Todavía te quedan casos en tu paquete. Este ya no te cuesta nada.',
+    waehl: 'Elige tus casos', waehlX: 'Puedes elegir {n} más, ahora o más adelante. Lo que no elijas hoy sigue siendo tuyo y no caduca.', waehl1: 'Puedes elegir un caso más, ahora o más adelante. No caduca.', los: 'Desbloquear', schon: 'ya desbloqueado', imGut: 'en este vale', mehr: 'Elegir más casos (quedan {n})', ok: 'Desbloqueado. ¡Suerte con la investigación!',
     ein: 'Canjear un vale', einX: 'Escribe el código de tu vale. No necesitas cuenta ni dirección de correo.', feld: 'Código, por ejemplo TF-ABCD-EFGH-JKMN', weiter: 'Continuar', gutT: 'Tu regalo: {n} casos criminales', gutAlle: 'Los casos de este vale ya están elegidos. También puedes desbloquearlos en este dispositivo.', hier: 'Desbloquear en este dispositivo', dabei: 'Este vale ya está canjeado por completo en este dispositivo.',
     falsch: 'Este código no existe. Compruébalo de nuevo.', erst: 'Este vale ya no es válido porque se reembolsó la compra.', vielG: 'No quedan tantos casos. Elige de nuevo.', da: 'Este caso ya está desbloqueado en este dispositivo. Elige otro.', nix: 'Elige al menos un caso.', gvoll: 'Este vale ya está activo en 3 dispositivos. Libera uno para continuar aquí. El dispositivo liberado pierde el acceso.',
     schR: 'Válido solo para Truth Files, en la app y en el navegador, en un máximo de 3 dispositivos. Sin valor monetario, no se canjea por dinero.', sch: 'Regalar un juego de detectives', schX: 'Compras un código. La persona que lo recibe elige sus propios casos. El código no caduca y puedes imprimirlo como un bonito vale regalo.', schN: 'Vale para {n} casos', schKl: 'A elegir, incluidos los casos que aún están por salir', schMein: 'Mis vales', schNix: 'Ahora mismo no hay vales a la venta. Inténtalo más tarde.',
@@ -1059,7 +1072,7 @@ function tfCode(x){ const c = String(x || '').toUpperCase().replace(/[^A-Z0-9]/g
 const ladeL = (k, sonst) => { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); return j == null ? sonst : j; } catch (e) { return sonst; } };
 const legL = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return localStorage.getItem(k) === JSON.stringify(v); } catch (e) { return false; } };
 let bezahltG = null, paketStandMem = null;   // eben gekaufter Gutschein {code, n, app} und Stand des Pakets, für die Danke-Seite und falls das Gerät nicht speichern kann
-function paketMerken(p){ if (!p) return; paketStandMem = p.frei || 0; if (p.frei > 0) legL('tf_paket', {frei: p.frei}); else { try { localStorage.removeItem('tf_paket'); } catch (e) {} } }
+function paketMerken(p){ if (!p) return; paketStandMem = p.frei || 0; if (p.frei > 0) legL('tf_paket', {frei: p.frei}); else { try { localStorage.removeItem('tf_paket'); } catch (e) {} } try { window.dispatchEvent(new Event('tf-paket')); } catch (e) {} }
 const gutscheine = () => { const l = ladeL('tf_gutscheine', []); return Array.isArray(l) ? l.filter(x => x && tfCode(x.code)) : []; };
 function gutscheinMerken(g){ if (!g || !tfCode(g.code)) return false; const l = gutscheine(); if (l.some(x => x.code === g.code)) return true; return legL('tf_gutscheine', l.concat([{code: g.code, n: g.n, t: Date.now()}])); }
 async function kassePost(weg, daten){
@@ -1135,9 +1148,10 @@ function wahlBlatt(o){
   const alleF = Object.keys(FUER), offen = alleF.filter(f => !hat(f) && !alt.includes(f));
   const zeile = f => { const im = alt.includes(f), da = !im && hat(f); return `<label class="tfkz" style="text-align:left${im || da ? ';opacity:.6;cursor:default' : ''}"><input type="checkbox" value="${f}"${im || da ? ' checked disabled' : ''}><span><b>${esc(fallName(L, f))}: ${esc(nameVon(f, sp))}</b>${im || da ? `<small>${esc(im ? P.imGut : P.schon)}</small>` : ''}</span></label>`; };
   const text = code && !max ? (st.dabei ? P.dabei : P.gutAlle) : max === 1 ? P.waehl1 : fuell(P.waehlX, {n: max});
-  const b = blattAuf(code ? fuell(P.gutT, {n: st.n}) : P.waehl, `<p class="tfkt">${esc(text)}</p>${alleF.filter(f => max || alt.includes(f)).map(zeile).join('')}${(max && offen.length) || hier ? `<button type="button" class="tfkk lo" style="justify-content:center"><span style="text-align:center">${esc(max && !hier ? P.los : max ? P.los : P.hier)}</span></button>` : ''}<div class="tfkl"><span></span><button type="button" class="sp zu">${esc((max && offen.length) || hier ? L.spaeter : P.zu)}</button></div>`, o.onSpaeter);
+  const b = blattAuf(code ? fuell(P.gutT, {n: st.n}) : P.waehl, `${o.dank ? `<p class="tfkt" style="color:#e8c27a;margin-bottom:8px">${esc(o.dank)}</p>` : ''}<p class="tfkt">${esc(text)}</p>${alleF.filter(f => max || alt.includes(f)).map(zeile).join('')}${(max && offen.length) || hier ? `<button type="button" class="tfkk lo" style="justify-content:center"><span style="text-align:center">${esc(max && !hier ? P.los : max ? P.los : P.hier)}</span></button>` : ''}<div class="tfkl"><span></span><button type="button" class="sp zu">${esc((max && offen.length) || hier ? L.spaeter : P.zu)}</button></div>`, o.onSpaeter);
   const an = () => [...b.w.querySelectorAll('.tfkz input:checked:not(:disabled)')].map(x => x.value), lo = b.w.querySelector('.lo');
   b.w.querySelectorAll('.tfkz input:not(:disabled)').forEach(x => x.addEventListener('change', () => { b.msg.textContent = ''; const voll = an().length >= max; b.w.querySelectorAll('.tfkz input:not(:checked)').forEach(y => { y.disabled = voll; }); }));
+  if (!code && offen.length <= max) b.w.querySelectorAll('.tfkz input:not(:disabled)').forEach(x => { x.checked = true; });
   if (o.vor){ const x = b.w.querySelector(`.tfkz input[value="${o.vor}"]:not(:disabled)`); if (x){ x.checked = true; x.dispatchEvent(new Event('change')); } }
   const los = async kenn => {
     const f = an(); if (!f.length && !hier){ b.msg.textContent = P.nix; return; }
@@ -1205,8 +1219,55 @@ async function schenken(o){
     if (bezahltG){ const g = bezahltG; b.weg(); gutscheinFertig(g, sp); } else b.msg.textContent = L.fehler;
   }));
 }
-// Knöpfe auf beliebigen Seiten: data-tf-schenken öffnet das Verschenken, data-tf-einloesen das Einlösen.
-document.addEventListener('click', ev => { const x = ev.target.closest && ev.target.closest('[data-tf-schenken],[data-tf-einloesen]'); if (!x) return; ev.preventDefault(); ev.stopPropagation(); if (x.hasAttribute('data-tf-schenken')) schenken({}); else gutscheinBlatt({}); }, true);
+// Nach der Auswahl in App und Laden: Was ist jetzt offen, und wie kommt man hin? weiter = zurück ins laufende Spiel.
+function offenBlatt(faelle, sp, weiter){
+  const P = TP[sp], fs = faelle.filter(f => FUER[f]).sort(), hier = weiter && SEITE && hat(SEITE); if (!fs.length){ if (weiter) weiter(); return; }
+  const adr = f => (f === 'fall1' ? '/spiel.html' : '/' + f + '/') + '?lang=' + sp + (STORE ? '&quelle=app' : '');
+  blattAuf(P.auf, (hier ? `<button type="button" class="tfkk zu"><span>${esc(P.weiter)}<small>${esc(nameVon(SEITE, sp))}</small></span></button>` : '')
+    + fs.filter(f => !hier || f !== SEITE).map((f, i) => `<a class="tfkk${i || hier ? ' zwei' : ''}" style="text-decoration:none" href="${esc(adr(f))}"><span>${esc(nameVon(f, sp))}<small>${esc(fallName(T[sp], f))}</small></span></a>`).join('')
+    + (paketStandMem ? `<p class="tfkf">${esc(paketStandMem === 1 ? P.waehl1 : fuell(P.waehlX, {n: paketStandMem}))}</p>` : '')
+    + `<div class="tfkl"><span></span><button type="button" class="sp zu">${esc(P.zu)}</button></div>`, weiter);
+}
+// ---------- Laden: „Fälle kaufen“, von überall erreichbar (data-tf-kaufen) ----------
+// Pakete, einzelne Fälle, Gutscheine und „Schon gekauft“ auf einem Blatt. Sind in einem Paket noch Fälle frei, steht deren Auswahl ganz oben.
+async function laden(o){
+  o = o || {}; const sp = sprache(o.lang), P = TP[sp], L = T[sp], en = sp === 'en', fertig = () => { if (o.onFrei) o.onFrei(); };
+  const w0 = blattAuf(P.laden, `<p class="tfkt">${esc(L.warte)}</p><div class="tfkl"><span></span><button type="button" class="sp zu">${esc(L.spaeter)}</button></div>`);
+  if (offene().length) await offenePruefen();
+  if (wahlFehlt()) await nachsehen(true);
+  const kl = klaerung(), wartet = offene().some(x => !x.ok) || !!(kl && kl.id && !kl.teil), playWeg = STORE && !(await play());
+  const pr = (STORE && !playWeg && await playPreise()) || {}, ang = await paketAngebot(), pfrei = await paketFrei();
+  if (!w0.w.isConnected) return;
+  w0.weg();
+  const alleF = Object.keys(FUER), offen = alleF.filter(f => !hat(f)), wahl = playWeg || wartet ? [] : ang.wahl.filter(n => n <= offen.length).reverse();
+  const preis = f => STORE ? pr[FUER[f]] || '' : en ? PRODUKTE[FUER[f]].preisEn : PRODUKTE[FUER[f]].preis;
+  const pakete = wahl.map((n, i) => { const st = wahlStatt(n, hat('fall1') ? 'fall2' : 'fall1', en);   // verglichen wird mit dem, was die günstigsten Fälle einzeln kosten
+    return `<button type="button" class="tfkk${i || pfrei ? ' zwei' : ''}" data-w="${n}"><span>${esc(fuell(P.wahl, {n}))}${STORE ? '' : ` <i class="tfkr">−${st.spar}${en ? '' : ' '}%</i>`}${STORE ? '' : `<small>${esc(L.statt.replace('{p}', st.statt.replace(' ', '\u00a0')))}</small>`}</span><b>${esc(STORE ? ang.preis['wahl' + n] : wahlPreis(n, sp))}</b></button>`; }).join('');
+  const einzeln = playWeg ? '' : alleF.map(f => `<button type="button" class="tfkk zwei" data-f="${f}"${hat(f) ? ' disabled' : ''} style="padding:11px 16px;margin-bottom:8px"><span>${esc(nameVon(f, sp))}<small>${esc(fallName(L, f))}${hat(f) ? ' · ' + esc(P.schon) : ''}</small></span>${hat(f) ? '<b aria-hidden="true">✓</b>' : `<b>${esc(preis(f))}</b>`}</button>`).join('');
+  const text = !offen.length ? P.ladAlle : wartet ? (kl && kl.id ? klaerText(kl) : L.pruef) : P.ladX + (pakete ? ' ' + P.wahlKl2 : '');
+  const b = blattAuf(P.laden, `<p class="tfkt">${esc(text)}</p>`
+    + (pfrei && offen.length ? `<button type="button" class="tfkk pw"><span>${esc(P.waehl)}<small>${esc(fuell(P.mitKl, {n: pfrei}))}</small></span></button>` : '')
+    + (playWeg ? `<p class="tfkt">${esc(L.playWeg)}</p><button type="button" class="tfkk nm"><span>${esc(L.nochmal)}</span></button>` : '') + pakete
+    + (pakete ? `<p class="tfkf" style="margin:0 0 14px">${esc(L.einmal)} ${esc(STORE ? L.play : L.web)}.</p>` : '')
+    + (!offen.length ? einzeln : einzeln ? `<h3 style="font:700 16px Inter,system-ui,sans-serif;margin:18px 0 10px;color:#c9a25c">${esc(P.einz)}</h3>${einzeln}` : '')
+    + `<div class="tfkg" style="margin:14px 0 6px">${ang.geschenk.length ? `<button type="button" class="ge">${esc(P.sch)}</button>` : ''}<button type="button" class="ei">${esc(P.ein)}</button></div>`
+    + `<div class="tfkl">${offen.length && !playWeg ? `<button type="button" class="wd">${esc(L.wieder)}</button>` : '<span></span>'}<button type="button" class="sp zu">${esc(P.zu)}</button></div>`);
+  zaehl('Laden geöffnet', STORE ? 'Play' : 'Web');
+  const nach = neu => { fertig(); offenBlatt(neu, sp); }, an = (k, fn) => { const x = b.w.querySelector(k); if (x) x.addEventListener('click', fn); };
+  const waehlen = (n, meldung) => { b.weg(); wahlBlatt({frei: n, lang: sp, onFrei: nach, dank: meldung}); };
+  an('.pw', () => waehlen(pfrei)); an('.nm', () => { b.weg(); laden(o); });
+  an('.ge', () => { b.weg(); schenken({lang: sp}); }); an('.ei', () => { b.weg(); gutscheinBlatt({lang: sp, onFrei: nach}); });
+  an('.wd', () => { b.weg(); schranke({fall: SEITE && !hat(SEITE) ? SEITE : offen[0], lang: sp, wieder: true, quelle: 'laden', onFrei: fertig}); });
+  b.w.querySelectorAll('[data-f]').forEach(x => x.addEventListener('click', () => { const f = x.dataset.f; b.weg(); schranke({fall: f, lang: sp, titel: nameVon(f, sp), text: DIREKT[sp].x, nur: true, quelle: 'laden', onFrei: () => { fertig(); offenBlatt([f], sp); }}); }));
+  b.w.querySelectorAll('[data-w]').forEach(x => x.addEventListener('click', async () => {
+    const n = Number(x.dataset.w); b.msg.textContent = L.warte; zaehl('Kauf begonnen', 'Laden · wahl' + n);
+    if (!STORE) return paketKaufen('wahl', n, sp, '');
+    try { await playKaufen(ang.sku[n]); } catch (e) { b.msg.textContent = e && e.name === 'AbortError' ? '' : e && e.message === 'ausstehend' ? L.offen : L.fehler; return; }
+    waehlen(paketStandMem || n, P.gekauft);
+  }));
+}
+// Knöpfe auf beliebigen Seiten: data-tf-schenken öffnet das Verschenken, data-tf-einloesen das Einlösen, data-tf-kaufen den Laden.
+document.addEventListener('click', ev => { const x = ev.target.closest && ev.target.closest('[data-tf-schenken],[data-tf-einloesen],[data-tf-kaufen]'); if (!x) return; ev.preventDefault(); ev.stopPropagation(); if (x.hasAttribute('data-tf-schenken')) schenken({}); else if (x.hasAttribute('data-tf-kaufen')) laden({onFrei: knoepfe}); else gutscheinBlatt({}); }, true);
 
 // ---------- Kaufknopf im Spiel: auf dem Titelbild und im Archiv, von Anfang an sichtbar ----------
 // Die Schranke kommt erst am Ende von Akt I. Wer den Fall gleich ganz haben will, findet hier den Knopf dazu.
@@ -1234,6 +1295,16 @@ function schenkKnoepfe(){
   const ei = box.querySelector('[data-tf-einloesen]'); if (ei.textContent !== P.ein) ei.textContent = P.ein;
   setz(b => box.prepend(b), 'archiv', 'btn', g.map(n => fuell(P.schN, {n})).join(' · '), 'flex-direction:column;gap:2px;width:100%');
 }
+// Der Knopf „Fälle kaufen“; sind noch Fälle aus einem Paket frei, sagt er das und leuchtet golden.
+function ladenKnopf(nach, stil){
+  if (!nach) return;
+  const P = TP[sprache()], m = ladeL('tf_paket', null), frei = (m && m.frei) || paketStandMem || 0, t = frei ? fuell(P.ladenN, {n: frei}) : innerWidth < 380 && P.laden.length + nach.textContent.length > 26 ? P.ladenK : P.laden;
+  let b = nach.nextElementSibling; if (!b || !b.hasAttribute('data-tfk-laden')){ b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-tfk-laden', ''); b.setAttribute('data-tf-kaufen', ''); nach.insertAdjacentElement('afterend', b); }
+  if (b.textContent !== t) b.textContent = t;
+  b.title = frei ? P.waehl : P.laden; b.setAttribute('aria-label', b.title + (frei ? ': ' + t : ''));
+  b.style.cssText = stil + 'cursor:pointer;' + (frei ? 'background:#c9a25c;color:#1a120b;border-color:#c9a25c;' : 'border-color:rgba(201,162,92,.7);');
+  if (/absolute/.test(stil)){ b.style.top = nach.style.top; b.style.left = 14 + (nach.offsetWidth || 104) + 8 + 'px'; }
+}
 function knoepfe(){
   if (!SEITE || !document.body) return;
   schenkKnoepfe();
@@ -1250,6 +1321,9 @@ function knoepfe(){
   const HS = 'z-index:6;color:#efe6d4;font:600 14.5px Inter,system-ui,sans-serif;text-decoration:none;background:rgba(11,9,8,.55);border:1px solid rgba(238,228,210,.28);border-radius:20px;padding:8px 14px;line-height:1.2;';
   zurueck(document.getElementById('title'), HS + 'position:absolute;left:14px;top:calc(10px + env(safe-area-inset-top))');
   zurueck(document.querySelector('#home .sec'), HS + 'display:inline-block;margin:0 0 14px');
+  // Fester, ruhiger Platz zum Kaufen: neben „Startseite“ auf dem Titelbild und im Archiv. Im laufenden Fall bleibt es still.
+  ladenKnopf(document.querySelector('#title > [data-tfk-heim]'), HS + 'position:absolute;');
+  ladenKnopf(document.querySelector('#home .sec > [data-tfk-heim]'), HS + 'display:inline-block;margin:0 0 14px 10px;');
   // Im Archiv: Ist der Fall gekauft, liegt ein Stempel schräg oben rechts auf der Fallkarte (statt des gelben Schildchens).
   const karte = document.querySelector('#home #case1');
   if (karte){
@@ -1305,7 +1379,7 @@ if (SEITE){
     if (z){ ev.preventDefault(); ev.stopPropagation(); schranke({fall: SEITE, lang: sprache(), stimme: true, quelle: 'spiel', onFrei: knoepfe}); return; }
     setTimeout(knoepfe, 0);
   }, true);
-  hoerer.push(knoepfe); hoererS.push(knoepfe);
+  hoerer.push(knoepfe); hoererS.push(knoepfe); addEventListener('tf-paket', () => setTimeout(knoepfe, 0));
   // Zusatz: Den Schalter der Kasse einmal je Seitenaufruf holen (für den Knopf und für tfKauf.stimmePreis), in der Store-App dazu die Preise von Google Play.
   const warm = async () => { try { const z = await zusatzAn(); if (STORE && (z || (angebotStand && angebotStand.geschenk.length))) await playPreise(); knoepfe(); } catch (e) {} };
   if (document.readyState === 'complete') setTimeout(warm, 800); else addEventListener('load', () => setTimeout(warm, 800));
@@ -1313,7 +1387,7 @@ if (SEITE){
 
 // Zuletzt geöffnete Akte merken (für „Weiterspielen“ auf Website und App-Eingang).
 try { const z = /^\/fall([23456])\//.exec(location.pathname); const f = z ? 'fall' + z[1] : /^\/spiel\.html/.test(location.pathname) ? 'fall1' : ''; if (f) localStorage.setItem('tf_zuletzt', f); } catch (e) {}
-window.tfKauf = {hat, schranke, schenken, gutschein: gutscheinBlatt, fallTitel: (f, l) => fallName(T[sprache(l)], f) + ': ' + nameVon(f, sprache(l)), angebot: paketAngebot, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler,
+window.tfKauf = {hat, schranke, laden, schenken, gutschein: gutscheinBlatt, fallTitel: (f, l) => fallName(T[sprache(l)], f) + ': ' + nameVon(f, sprache(l)), angebot: paketAngebot, wennFrei: fn => hoerer.push(fn), faelle: alle, imApp: async () => !!(await play()), storeApp: () => STORE, offen: () => offene().length, pruefen: offenePruefen, produkte: PRODUKTE, spieler,
   stimme: hatStimme, stimmePreis, verhoerPass, verhoerPassInfo: neu => passHolen(!!neu), wennStimme: fn => hoererS.push(fn)};
 webRueckkehr();
 codeAusAdresse();
