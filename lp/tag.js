@@ -1,5 +1,5 @@
-/* Rätsel des Tages: Wer lügt? Die Rätsel stehen fertig gerechnet in lp/tag/JJJJ-MM.json (tools/tag_rechner.py), Orte, Leute und Satzbausteine
-   der jeweiligen Sprache in der Seite (tools/tag_orte.py, src/themen/0_tag.json). Ergebnisse und Einstellungen bleiben im Browser (tf_tag). */
+/* Rätsel des Tages: Wer lügt? Die Rätsel stehen fertig gerechnet in lp/tag/JJJJ-MM.json (tools/tag_rechner.py), Orte, Leute, Überschriften und Satzbausteine
+   der jeweiligen Sprache in der Seite (tools/tag_orte.py, tools/tag_titel.py, src/themen/0_tag.json). Ergebnisse und Einstellungen bleiben im Browser (tf_tag). */
 (() => {
 'use strict';
 const W = document.getElementById('tag'); if (!W) return;
@@ -31,6 +31,10 @@ const lager = {}, hole = n => lager[n] || (lager[n] = fetch(`${R}lp/tag/${n}.jso
 const fuelle = (v, w) => v.replace(/\[(\w+):([^|\]]*)\|([^\]]*)\]/g, (_, k, m, f) => w[k][1] === 'w' ? f : m)
   .replace(/\{(\w+)\}/g, (_, k) => w[k] === undefined ? w[k.slice(0, -1)][3] : Array.isArray(w[k]) ? w[k][2] : w[k]);
 const setze = (v, w) => fuelle(v, w).replace(/(^|[.!?]\s+)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
+/* Überschrift des Tages, eine Zahl je Tag: erst der Gegenstand, dann eine oder zwei Personen des Ortes. Ausgelost ohne Blick auf die Lösung (tools/tag_titel.py).
+   Der Wochentag bestimmt den Ort. Im Englischen beginnen in Überschriften auch die Hauptwörter groß. */
+const MARKEN = D.titel.split(' '), gross = l === 'en' ? s => s.split(' ').map(w => /^(an?|and|at|from|in|of|on|the|to)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)).join(' ') : s => s;
+const titel = s => { const n = nummer(quelle(s)), m = MARKEN[n - ANFANG], o = D.orte[(n + 3) % 7]; if (!m) return o.name; const p = [...m.slice(1)].map(i => gross(o.l[i][2])); return setze(U.titel[p.length - 1], {A: p[0], B: p[1], D: gross(o.d[m[0]][0])}); };
 const reihe = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + U.oder + ' ' + a[a.length - 1];
 
 let S = null;   // das laufende Rätsel
@@ -121,8 +125,8 @@ async function lade(wahl, springe) {
   S = {wahl, u: !!u, r, o, L: r.l.map(i => o.l[i]), nr: u ? 0 : nummer(wahl) - ANFANG + 1, an: new Set(), t: r.t, fokus: [], rot: new Set(), verm: alt ? alt.m : r.l.map(() => 0), v: alt ? alt.v : 0, h: alt ? alt.h : 0, falsch: new Set(alt ? alt.f : []), sek: alt ? alt.s : 0, ab: 0, ok: !u && !!mem.e[wahl], wahr: false};
   S.texte = aussagen(); S.hinweise = hinweise();
   q('.tagdatum', W).textContent = u ? U.uebung : `${setze(U.nr, {n: S.nr})}, ${datum(wahl)}`;
-  q('.tagort', W).textContent = o.name;
-  const st = q('.tagstufe', W); st.replaceChildren(el('span', '', U.stufe + DP + U.stufen[o.stufe - 1])); for (let i = 1; i < 5; i++) st.append(el('i', i <= o.stufe ? 'an' : ''));
+  q('.tagort', W).textContent = u ? o.name : titel(wahl); q('.tagzufall', W).hidden = !!u;
+  q('.tagstufe', W).replaceChildren(...(u ? [] : [el('span', '', o.name)]), stufe(o, U.stufe + DP));
   const ding = ['', '', ...o.d[r.d]];
   q('.tagtat', W).textContent = setze(U.tat, {t: uhr(r.t), D: ding, aus: o.r[r.r][7], wo: wo(r.r)});
   q('.tagwer', W).textContent = setze(U.leute, {n: U.zahl[r.s.length]});
@@ -130,9 +134,10 @@ async function lade(wahl, springe) {
   schilder.replaceChildren(...o.r.map((x, i) => { const s = el('span', 'schild' + (x[3] < 230 ? ' flach' : '')); s.style.cssText = `left:${x[0] / 12}%;top:${(x[1] + rand(x[3])) / 9}%;width:${x[2] / 12}%`; s.append(el('b', '', x[4])); if (i === r.r) { const m = el('em', '', U.tatort); m.append(el('span', '', `, ${o.tab[r.t]}`)); s.append(m); } return s; }));
   regeln.open = !mem.kennt; marken.replaceChildren(); ebene.replaceChildren(); passe(); baueUhren(); baueLeute(); S.ok ? zeigErgebnis(false) : baueUrteil(); tipp.hidden = S.ok || !!mem.kennt; zeig(); zeigKal();
   W.classList.remove('laedt');
-  if (springe) W.scrollIntoView({behavior: ruhig ? 'auto' : 'smooth', block: 'start'});
+  if (springe) W.scrollIntoView({behavior: ruhig ? 'instant' : 'smooth', block: 'start'});
 }
 
+const stufe = (o, vor = '') => { const s = el('span', 'stufe', vor + U.stufen[o.stufe - 1]); for (let i = 1; i < 5; i++) s.append(el('i', i <= o.stufe ? 'an' : '')); return s; };
 const rand = h => h < 230 ? 7 : 20;   // Abstand des Raumnamens von der Wand, in niedrigen Räumen knapper
 const passe = () => { for (const s of schilder.children) { const b = s.firstChild; b.style.fontSize = ''; const zu = b.scrollWidth / (s.clientWidth - 2); if (zu > 1) b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) / zu + 'px'; s.classList.toggle('eng', blatt.clientWidth < 460 && b.offsetHeight > 24); } };   // lange Raumnamen etwas kleiner; zweizeilige lassen auf kleinen Plänen das Wort Tatort weg, der Raum ist rot umrandet
 function baueUhren() {
@@ -222,7 +227,7 @@ const sicht = e => { clearTimeout(rolle); rolle = setTimeout(() => {   // erst w
   if (!e.isConnected) return;   // inzwischen durch eine neuere Meldung ersetzt
   const b = e.getBoundingClientRect(), p = q('.tagplan', W).getBoundingClientRect(), schmal = getComputedStyle(q('.tagspiel', W)).gridTemplateColumns.split(' ').length < 2, oben = schmal ? p.bottom + 8 : 14; let d = b.top < oben ? b.top - oben : b.bottom > innerHeight - 14 ? Math.min(b.bottom - innerHeight + 14, b.top - oben) : 0;
   if (!schmal && p.top - d < 10) d -= Math.max(0, Math.min(10 - p.top + d, innerHeight - 14 - b.bottom + d));   // zwei Spalten: möglichst auch den ganzen Plan zeigen
-  if (Math.abs(d) > 4) scrollBy({top: d, behavior: ruhig ? 'auto' : 'smooth'});
+  if (Math.abs(d) > 4) scrollBy({top: d, behavior: ruhig ? 'instant' : 'smooth'});
 }, 60); };
 
 /* ---------- Anklage, Hinweise ---------- */
@@ -273,7 +278,7 @@ function zeigErgebnis(frisch) {
   const k = el('div', 'tagknopf'); k.append(knopf('btn ghost', U.abend, abend));
   if (!S.u) { const m = el('span', 'tagkopiert'); m.setAttribute('role', 'status'); k.append(knopf('btn', U.teilen, () => teile(e, m)), m); }
   if (S.wahl !== heute() && nummer(heute()) >= ANFANG) k.append(knopf('btn', U.heute, () => geh(heute())));
-  a.append(k); if (!S.u) { const c = el('p', 'tagnaechst'); a.append(c); laufzeit(c); } urteilE.replaceChildren(a);
+  a.append(k); if (!S.u) { const c = el('p', 'tagnaechst'), n = el('p', 'tagmorgen', U.morgen + DP); n.append(el('b', '', titel(vonNr(nummer(heute()) + 1)))); a.append(c, n); laufzeit(c); } urteilE.replaceChildren(a);
   const w2 = el('a', 'tagmehr'), bild2 = el('img'); w2.href = D.fall[0]; bild2.src = D.fall[1]; bild2.alt = ''; bild2.width = 800; bild2.height = 450; const w3 = el('span'); w3.append(el('span', '', U.mehr), el('b', '', D.fall[2])); w2.append(bild2, w3); w2.addEventListener('click', () => zaehl('zum Fall', l)); a.append(w2);
   S.rot = new Set(); S.an = new Set(); if (frisch) { kopf.tabIndex = -1; kopf.focus({preventScroll: true}); abend(); sicht(a); } else { S.wahr = true; S.fokus = []; }
 }
@@ -283,7 +288,7 @@ function abend() {   // der wahre Abend, Uhrzeit für Uhrzeit
   const ich = S, weiter = () => { if (S !== ich || S.lauf !== lauf || S.t >= S.o.uhr.length - 1) return; S.t++; klang('uhr'); zeig(); setTimeout(weiter, 1700); }; setTimeout(weiter, 1500);
 }
 async function teile(e, m) {
-  const url = D.url + '#' + S.wahl, text = fuelle(U.teiltext, {nr: fuelle(U.nr, {n: S.nr}), ort: S.o.name, bild: '🟥'.repeat(e[0] - 1) + '🟩' + (e[1] ? ' ' + '💡'.repeat(e[1]) : ''), erg: ergebnis(e), u: url}); zaehl('geteilt', l);
+  const url = D.url + '#' + S.wahl, text = fuelle(U.teiltext, {nr: fuelle(U.nr, {n: S.nr}), titel: titel(S.wahl), bild: '🟥'.repeat(e[0] - 1) + '🟩' + (e[1] ? ' ' + '💡'.repeat(e[1]) : ''), erg: ergebnis(e), u: url}); zaehl('geteilt', l);
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({text}); return; } catch (f) { if (f && f.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text); m.textContent = U.kopiert; } catch (f) { m.textContent = text; }
 }
@@ -304,9 +309,20 @@ function zeigKal() {
   const t = el('div', 'kaltage'); for (let i = 0; i < 7; i++) { const x = new Date(2024, 0, 1 + i); t.append(el('span', 'wt', x.toLocaleDateString(l, {weekday: 'short'}).replace('.', '').slice(0, 3))); } for (let i = 0; i < leer; i++) t.append(el('span'));
   for (let i = 0; i < tage; i++) {
     const n = erster + i, s = vonNr(n); if (n < ANFANG || n > h) { t.append(el('span', 'zu', i + 1)); continue; }
-    const ok = !!mem.e[s], b = knopf((ok ? 'ok' : '') + (n === h ? ' heute' : '') + (s === S.wahl ? ' hier' : ''), null, () => geh(s)); b.append(el('span', '', i + 1)); b.setAttribute('aria-label', `${datum(s)}, ${ok ? U.geloest : U.offen}`); t.append(b);
+    const ok = !!mem.e[s], b = knopf((ok ? 'ok' : '') + (n === h ? ' heute' : '') + (s === S.wahl ? ' hier' : ''), null, () => geh(s)); b.append(el('span', '', i + 1)); b.title = titel(s); b.setAttribute('aria-label', `${datum(s)}, ${b.title}, ${ok ? U.geloest : U.offen}`); t.append(b);
   }
-  kal.replaceChildren(kopf, t);
+  kal.replaceChildren(kopf, t); zeigListe();
+}
+/* Die letzten Rätsel mit ihrer Überschrift, neben dem Kalender; das von heute steht schon oben */
+const liste = q('#tagliste'); let wieviele = 5;
+function zeigListe() {
+  if (!liste) return; const h = nummer(heute()) - 1, k = h - ANFANG + 1, z = el('ol'); if (k < 1) { liste.replaceChildren(); return; }
+  for (let n = h; n > h - Math.min(k, wieviele); n--) {
+    const s = vonNr(n), o = D.orte[(n + 3) % 7], a = el('a', (mem.e[s] ? 'ok' : '') + (s === S.wahl ? ' hier' : '')), [j, m, t] = s.split('-').map(Number), i = el('small', '', o.name); a.href = '#' + s;
+    i.append(stufe(o)); a.append(el('time', '', new Date(j, m - 1, t).toLocaleDateString(l, {day: 'numeric', month: 'short'})), el('b', '', titel(s)), i); if (mem.e[s]) a.append(el('span', 'nurhoer', ', ' + U.geloest));
+    a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); geh(s); }); const li = el('li'); li.append(a); z.append(li);
+  }
+  liste.replaceChildren(z); if (k > wieviele) liste.append(knopf('aeltere', U.aeltere, () => { const n = wieviele; wieviele += 10; zeigListe(); liste.querySelectorAll('a')[n].focus({preventScroll: true}); }));
 }
 function geh(wahl) { const h = wahl === heute() ? '' : '#' + wahl; history.replaceState(null, '', location.pathname + location.search + h); lade(wahl, true); }
 document.querySelectorAll('[data-uebung]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); geh('uebung-' + a.dataset.uebung); }));
@@ -319,6 +335,6 @@ addEventListener('hashchange', start);
 let breite = 0; new ResizeObserver(() => { if (S && Math.abs(blatt.clientWidth - breite) > 4) { breite = blatt.clientWidth; passe(); zeig(); } }).observe(blatt);
 // Um Mitternacht liegt ein neues Rätsel bereit: beim Zurückkommen auf die Seite nachladen, wenn das alte gelöst ist
 let geladen = heute(); document.addEventListener('visibilitychange', () => { if (!document.hidden && S && heute() !== geladen) { geladen = heute(); if (S.ok || (!S.an.size && !S.v)) start(); } });
-W.tagtest = {lade, setze, grund, stelle, get S() { return S; }, hole};
+W.tagtest = {lade, setze, grund, stelle, titel, get S() { return S; }, hole};
 start();
 })();

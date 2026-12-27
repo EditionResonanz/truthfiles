@@ -6,7 +6,7 @@ eine eigene Funktion, damit jede Seite etwas Eigenes zum Anfassen hat.
 tools/build.py übergibt sich selbst (b) und bekommt Adressen, Fußzeilenlinks und Sitemap-Einträge zurück.
 """
 import glob, html, json, os, re, sys
-import tag_orte
+import tag_orte, tag_titel
 
 e = lambda s: html.escape(s, quote=True)
 R = '../../'
@@ -28,6 +28,7 @@ STAND = {'raetsel': 2, 'hoeren': 2}   # Fassung der eigenen CSS-Datei einer Seit
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
+STAND.update({'tag': 2, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
 # Beispieltafel: Bild (lp/tafel/), Platz quer (1600 x 900) und hoch (900 x 1200) als [x, y, Größe], Drehung, Zettelfarbe; Texte je Sprache in 7_tafel.json
 TAFEL_BEISPIEL = [
     {'t': 'h', 'q': [800, 66], 'h': [450, 62, .95], 'r': -1},
@@ -330,7 +331,7 @@ class Themen:
 </div></section>'''
 
     def tag_daten(self, t, l):
-        """Orte, Leute und Dinge aus tools/tag_orte.py in der Sprache der Seite, dazu die Satzbausteine für lp/tag.js."""
+        """Orte, Leute und Dinge aus tools/tag_orte.py in der Sprache der Seite, dazu die Überschriften (tools/tag_titel.py) und die Satzbausteine für lp/tag.js."""
         uhr = {'de': lambda h, m: f'{h}:{m:02d}' if m else str(h), 'en': lambda h, m: f'{h % 12 or 12}:{m:02d}', 'fr': lambda h, m: f'{h}\u00a0h' + (f'\u00a0{m:02d}' if m else '')}.get(l, lambda h, m: f'{h}:{m:02d}')
         tab = uhr if l in ('en', 'fr') else lambda h, m: f'{h}:{m:02d}'
         def raum(id, x, y, b, h):
@@ -343,7 +344,7 @@ class Themen:
             x = x[l]; return [x, re.sub(r'^der (\w+e) (?=[A-ZÄÖÜ])', r'den \1n ', x) if re.match(r'der \w+e [A-ZÄÖÜ]', x) else re.sub(r'^der ', 'den ', x)] if l == 'de' else [x, x]
         return {'orte': [{'id': o['id'], 'name': o['name'][l], 'stufe': o['stufe'], 'min': o['zeiten'], 'uhr': [uhr(*divmod(z, 60)) for z in o['zeiten']], 'tab': [tab(*divmod(z, 60)) for z in o['zeiten']],
                           'r': [raum(*x) for x in o['raeume']], 'l': [wer(x) for x in o['leute']], 'd': [ding(x) for x in o['dinge']]} for o in tag_orte.ORTE],
-                'ui': t['ui'], 'satz': t['satz'], 'grund': t['grund'], 'anfang': tag_orte.ANFANG, 'ende': tag_orte.ENDE}
+                'titel': ' '.join(tag_titel.lesen()), 'ui': t['ui'], 'satz': t['satz'], 'grund': t['grund'], 'anfang': tag_orte.ANFANG, 'ende': tag_orte.ENDE}
 
     def tag(self, t, l):
         """Rätsel des Tages: Wer lügt? (lp/tag.js). Die Rätsel rechnet tools/tag_rechner.py vor. Ohne Skript bleiben Regeln, Beispiel und Wochenplan lesbar."""
@@ -375,7 +376,7 @@ class Themen:
           <p class="tagstufe">&nbsp;</p>
           <p class="tagtat">&nbsp;</p>
           <p class="tagwer">&nbsp;</p>
-          <details class="tagregeln" open><summary>{e(u["regeln_h"])}</summary><ol>{regeln}</ol></details>
+          <details class="tagregeln" open><summary>{e(u["regeln_h"])}</summary><div><ol>{regeln}</ol><p class="tagzufall">{e(u["zufall"])}</p></div></details>
         </div>
         <div class="tagplan">
           <div class="tagblatt"><img src="{R}lp/tag/villa.webp" alt="" width="1440" height="1080" fetchpriority="high"><div class="tagschilder" aria-hidden="true"></div><svg viewBox="0 0 1200 900" aria-hidden="true"></svg><div class="tagmarken" aria-hidden="true"></div><div class="tagpaare" aria-hidden="true" hidden></div></div>
@@ -397,7 +398,7 @@ class Themen:
     <h2 class="rv">{e(t["woche_h"])}</h2>
     <p class="lead rv">{e(t["woche_p"])}</p>
     <ol class="wochenplan">{woche}</ol>
-    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
+    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p><nav id="tagliste" aria-label="{e(u["letzte"])}"></nav></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
   </div>
 </section>
 <section class="band paper tagbsp">
@@ -637,7 +638,7 @@ class Themen:
             out, n = re.subn(r'(</button>) <a class="btn ghost gplay" href="[^"]*" rel="noopener">[^<]*</a> <a class="btn gpl big".*?</a>(</p>\s*<nav class="tmehr)', r'\1\2', out, count=1, flags=re.S); assert n == 1
         if d['id'] in EIGENE:
             i = EIGENE[d['id']]
-            for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v=1"></script>')):
+            for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v={STAND.get(i + ".js", 1)}"></script>')):
                 assert a in out, a
                 out = out.replace(a, a + n)
         return out.replace('<script src="../../lp/lang.js">', b['alt_json'](l, rel) + '\n<script src="../../lp/lang.js">')

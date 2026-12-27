@@ -18,6 +18,10 @@
   "ui": {
    "nr": "Nr. {n}",
    "uebung": "Übungsrätsel",
+   "titel": [
+    "{A} und {D}",
+    "{A}, {B} und {D}"
+   ],
    "stufe": "Schwierigkeit",
    "stufen": [
     "leicht",
@@ -44,6 +48,7 @@
     "Von einer Uhrzeit zur nächsten kommt man höchstens einen Raum weiter, durch eine Tür oder über eine Treppe.",
     "Zwei Leute, die zur selben Zeit im selben Raum sind, sehen sich."
    ],
+   "zufall": "Wer in der Überschrift steht, ist ausgelost. Das verrät nichts.",
    "tipp": "Tipp einen Satz an. Der Plan zeigt dir, was er behauptet.",
    "alle_k": "Alle zeigen",
    "aus_k": "Leeren",
@@ -106,8 +111,9 @@
    "abend": "Den wahren Abend ansehen",
    "teilen": "Ergebnis teilen",
    "kopiert": "Kopiert. Du kannst es jetzt einfügen.",
-   "teiltext": "Truth Files, Rätsel des Tages {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "teiltext": "Truth Files, Rätsel des Tages {nr}: {titel}\n{bild}  {erg}\n{u}",
    "naechstes": "Das nächste Rätsel kommt in {h} Std. {m} Min.",
+   "morgen": "Morgen",
    "heute": "Zum Rätsel von heute",
    "fehler": "Das Rätsel lässt sich gerade nicht laden. Prüfe die Verbindung.",
    "nochmal": "Noch einmal laden",
@@ -117,6 +123,8 @@
    "kal": "Kalender",
    "vor": "Vorheriger Monat",
    "nach": "Nächster Monat",
+   "letzte": "Die letzten Rätsel",
+   "aeltere": "Ältere zeigen",
    "geloest": "gelöst",
    "offen": "offen",
    "ohne": "Zum Mitspielen braucht die Seite JavaScript. Das Beispiel weiter unten kannst du auch so lösen."
@@ -228,7 +236,7 @@
   "tag_z": "{n} Leute, {s}",
   "ueben": "Üben",
   "kal_h": "Einen Tag verpasst?",
-  "kal_p": "Alle vergangenen Rätsel bleiben im Kalender. Was du gelöst hast, bekommt ein Siegel. Das merkt sich nur dein Browser.",
+  "kal_p": "Alle vergangenen Rätsel bleiben online. Was du gelöst hast, bekommt ein Siegel. Das merkt sich nur dein Browser.",
   "fall_h": "Ein Rätsel dauert Minuten, ein Fall einen ganzen Abend",
   "fall_p": "Hier sagt jeder nur ein oder zwei Sätze. In „{fall}“ verhörst du {p} Menschen selbst und hörst ihre Stimmen, sicherst {i} Indizien und deckst {lu} Lügen auf. Der Fall beruht auf einem wahren Verbrechen und dauert 1,5 bis 3 Stunden.",
   "fall_btn": "Fall beginnen, Akt I gratis",
@@ -297,6 +305,10 @@
   "ui": {
    "nr": "No. {n}",
    "uebung": "Practice puzzle",
+   "titel": [
+    "{A} and {D}",
+    "{A}, {B} and {D}"
+   ],
    "stufe": "Difficulty",
    "stufen": [
     "easy",
@@ -323,6 +335,7 @@
     "From one time to the next, nobody gets further than one room, through a door or by the stairs.",
     "People who are in the same room at the same time see each other."
    ],
+   "zufall": "The people in the title are drawn at random. They give nothing away.",
    "tipp": "Tap a statement. The plan shows you what it claims.",
    "alle_k": "Show all",
    "aus_k": "Clear",
@@ -385,8 +398,9 @@
    "abend": "Watch what really happened",
    "teilen": "Share your result",
    "kopiert": "Copied. You can paste it now.",
-   "teiltext": "Truth Files, Riddle of the Day {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "teiltext": "Truth Files, Riddle of the Day {nr}: {titel}\n{bild}  {erg}\n{u}",
    "naechstes": "The next riddle arrives in {h} h {m} min.",
+   "morgen": "Tomorrow",
    "heute": "Go to today’s riddle",
    "fehler": "The riddle cannot be loaded right now. Please check your connection.",
    "nochmal": "Try again",
@@ -396,6 +410,8 @@
    "kal": "Calendar",
    "vor": "Previous month",
    "nach": "Next month",
+   "letzte": "The latest riddles",
+   "aeltere": "Show older ones",
    "geloest": "solved",
    "offen": "open",
    "ohne": "You need JavaScript to play. The example further down works without it."
@@ -506,7 +522,7 @@
   "tag_z": "{n} people, {s}",
   "ueben": "Practice",
   "kal_h": "Missed a day?",
-  "kal_p": "All past riddles stay in the calendar. The ones you have solved get a seal. Only your browser remembers that.",
+  "kal_p": "All past riddles stay online. The ones you have solved get a seal. Only your browser remembers that.",
   "fall_h": "A riddle takes minutes, a case takes a whole evening",
   "fall_p": "Here, everyone says just one or two sentences. In “{fall}” you question {p} people yourself and hear their voices, secure {i} pieces of evidence and expose {lu} lies. The case is based on a real crime and takes 1.5 to 3 hours.",
   "fall_btn": "Start the case, Act I free",
@@ -575,6 +591,10 @@
   "ui": {
    "nr": "n° {n}",
    "uebung": "Énigme d’entraînement",
+   "titel": [
+    "{A} et {D}",
+    "{A}, {B} et {D}"
+   ],
    "stufe": "Difficulté",
    "stufen": [
     "facile",
@@ -601,6 +621,7 @@
     "D’un horaire au suivant, on ne peut avancer que d’une pièce, par une porte ou un escalier.",
     "Les personnes qui sont dans la même pièce au même moment se voient."
    ],
+   "zufall": "Les personnes citées dans le titre sont tirées au sort. Cela ne révèle rien.",
    "tipp": "Touchez une phrase. Le plan vous montre ce qu’elle affirme.",
    "alle_k": "Tout montrer",
    "aus_k": "Vider",
@@ -663,8 +684,9 @@
    "abend": "Revoir ce qui s’est vraiment passé",
    "teilen": "Partager le résultat",
    "kopiert": "Copié. Vous pouvez le coller.",
-   "teiltext": "Truth Files, énigme du jour {nr} : {ort}\n{bild}  {erg}\n{u}",
+   "teiltext": "Truth Files, énigme du jour {nr} : {titel}\n{bild}  {erg}\n{u}",
    "naechstes": "La prochaine énigme arrive dans {h} h {m} min.",
+   "morgen": "Demain",
    "heute": "Aller à l’énigme du jour",
    "fehler": "Impossible de charger l’énigme pour le moment. Vérifiez la connexion.",
    "nochmal": "Réessayer",
@@ -674,6 +696,8 @@
    "kal": "Calendrier",
    "vor": "Mois précédent",
    "nach": "Mois suivant",
+   "letzte": "Les dernières énigmes",
+   "aeltere": "Voir les précédentes",
    "geloest": "résolue",
    "offen": "à résoudre",
    "ohne": "Il faut JavaScript pour jouer. L’exemple plus bas se résout aussi sans."
@@ -784,7 +808,7 @@
   "tag_z": "{n} personnes, {s}",
   "ueben": "S’entraîner",
   "kal_h": "Un jour manqué ?",
-  "kal_p": "Toutes les énigmes passées restent dans le calendrier. Celles que vous avez résolues reçoivent un sceau. Seul votre navigateur s’en souvient.",
+  "kal_p": "Toutes les énigmes passées restent en ligne. Celles que vous avez résolues reçoivent un sceau. Seul votre navigateur s’en souvient.",
   "fall_h": "Une énigme prend quelques minutes, une affaire toute une soirée",
   "fall_p": "Ici, chacun ne dit qu’une ou deux phrases. Dans « {fall} », vous interrogez vous-même {p} personnes et vous entendez leurs voix, vous relevez {i} indices et vous démasquez {lu} mensonges. L’affaire s’inspire d’un crime réel et dure de 1 h 30 à 3 h.",
   "fall_btn": "Commencer l’affaire, acte I gratuit",
@@ -840,7 +864,7 @@
  "it": {
   "slug": "enigma-del-giorno",
   "fuss": "Enigma del giorno",
-  "title": "Enigma del giorno: enigmi logici da risolvere online | Truth Files",
+  "title": "Enigma del giorno: indovinelli logici online | Truth Files",
   "description": "Ogni giorno un nuovo enigma logico: qualcosa sparisce, tutti parlano e una sola persona mente. Gratis, senza registrazione, facile il lunedì, molto difficile la domenica.",
   "h1": "Enigma del giorno: chi mente?",
   "lead": "È sparito qualcosa. Ognuno dice dov’era, e una sola persona mente. Ogni giorno a mezzanotte arriva un nuovo enigma.",
@@ -853,6 +877,10 @@
   "ui": {
    "nr": "n. {n}",
    "uebung": "Enigma di prova",
+   "titel": [
+    "{A} e {D}",
+    "{A}, {B} e {D}"
+   ],
    "stufe": "Difficoltà",
    "stufen": [
     "facile",
@@ -879,6 +907,7 @@
     "Da un orario al successivo si può avanzare al massimo di una stanza, passando per una porta o una scala.",
     "Le persone che si trovano nella stessa stanza alla stessa ora si vedono."
    ],
+   "zufall": "Chi compare nel titolo è estratto a sorte. Non rivela nulla.",
    "tipp": "Tocca una frase. La pianta ti mostra che cosa afferma.",
    "alle_k": "Mostra tutte",
    "aus_k": "Svuota",
@@ -941,8 +970,9 @@
    "abend": "Rivedi che cosa è successo davvero",
    "teilen": "Condividi il risultato",
    "kopiert": "Copiato. Ora puoi incollarlo.",
-   "teiltext": "Truth Files, enigma del giorno {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "teiltext": "Truth Files, enigma del giorno {nr}: {titel}\n{bild}  {erg}\n{u}",
    "naechstes": "Il prossimo enigma arriva tra {h} h {m} min.",
+   "morgen": "Domani",
    "heute": "Vai all’enigma di oggi",
    "fehler": "Ora non è possibile caricare l’enigma. Controlla la connessione.",
    "nochmal": "Riprova",
@@ -952,6 +982,8 @@
    "kal": "Calendario",
    "vor": "Mese precedente",
    "nach": "Mese successivo",
+   "letzte": "Gli ultimi enigmi",
+   "aeltere": "Mostra i precedenti",
    "geloest": "risolto",
    "offen": "da risolvere",
    "ohne": "Per giocare serve JavaScript. L’esempio più in basso si risolve anche senza."
@@ -1062,7 +1094,7 @@
   "tag_z": "{n} persone, {s}",
   "ueben": "Prova",
   "kal_h": "Hai saltato un giorno?",
-  "kal_p": "Tutti gli enigmi passati restano nel calendario. Quelli che hai risolto ricevono un sigillo. Lo ricorda solo il tuo browser.",
+  "kal_p": "Tutti gli enigmi passati restano online. Quelli che hai risolto ricevono un sigillo. Lo ricorda solo il tuo browser.",
   "fall_h": "Un enigma dura pochi minuti, un caso una serata intera",
   "fall_p": "Qui ognuno dice solo una o due frasi. In «{fall}» interroghi di persona {p} persone e ne senti la voce, raccogli {i} indizi e smascheri {lu} bugie. Il caso si basa su un crimine vero e dura da 1,5 a 3 ore.",
   "fall_btn": "Inizia il caso, atto I gratis",
@@ -1131,6 +1163,10 @@
   "ui": {
    "nr": "n.º {n}",
    "uebung": "Acertijo de práctica",
+   "titel": [
+    "{A} y {D}",
+    "{A}, {B} y {D}"
+   ],
    "stufe": "Dificultad",
    "stufen": [
     "fácil",
@@ -1157,6 +1193,7 @@
     "De una hora a la siguiente se puede avanzar como mucho una sala, por una puerta o una escalera.",
     "Quienes están en la misma sala a la misma hora se ven."
    ],
+   "zufall": "Quienes aparecen en el título salen por sorteo. Eso no revela nada.",
    "tipp": "Toca una frase. El plano te muestra lo que afirma.",
    "alle_k": "Ver todas",
    "aus_k": "Vaciar",
@@ -1219,8 +1256,9 @@
    "abend": "Ver lo que pasó de verdad",
    "teilen": "Compartir el resultado",
    "kopiert": "Copiado. Ya puedes pegarlo.",
-   "teiltext": "Truth Files, acertijo del día {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "teiltext": "Truth Files, acertijo del día {nr}: {titel}\n{bild}  {erg}\n{u}",
    "naechstes": "El próximo acertijo llega en {h} h {m} min.",
+   "morgen": "Mañana",
    "heute": "Ir al acertijo de hoy",
    "fehler": "Ahora no se puede cargar el acertijo. Comprueba la conexión.",
    "nochmal": "Volver a intentar",
@@ -1230,6 +1268,8 @@
    "kal": "Calendario",
    "vor": "Mes anterior",
    "nach": "Mes siguiente",
+   "letzte": "Los últimos acertijos",
+   "aeltere": "Ver los anteriores",
    "geloest": "resuelto",
    "offen": "por resolver",
    "ohne": "Para jugar hace falta JavaScript. El ejemplo de más abajo se puede resolver sin él."
@@ -1340,7 +1380,7 @@
   "tag_z": "{n} personas, {s}",
   "ueben": "Practicar",
   "kal_h": "¿Te perdiste un día?",
-  "kal_p": "Todos los acertijos pasados siguen en el calendario. Los que has resuelto llevan un sello. Solo lo recuerda tu navegador.",
+  "kal_p": "Todos los acertijos pasados siguen en línea. Los que has resuelto llevan un sello. Solo lo recuerda tu navegador.",
   "fall_h": "Un acertijo dura minutos, un caso toda una noche",
   "fall_p": "Aquí cada uno dice solo una o dos frases. En «{fall}» interrogas tú a {p} personas y oyes sus voces, reúnes {i} pruebas y destapas {lu} mentiras. El caso se basa en un crimen real y dura de 1,5 a 3 horas.",
   "fall_btn": "Empezar el caso, Acto I gratis",

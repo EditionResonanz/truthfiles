@@ -1,5 +1,6 @@
 """Rechnet die Rätsel des Tages: python3 tools/tag_rechner.py 2026-12-28 2027-12-31 (ein Jahr dauert rund eine Viertelstunde)
 und die sieben Übungsrätsel, je Ort eines: python3 tools/tag_rechner.py uebung
+Danach neue Überschriften auslosen: python3 tools/tag_titel.py
 
 Regeln: Genau eine Person lügt. Von einer Uhrzeit zur nächsten kommt man höchstens durch eine Tür.
 Wer im selben Raum ist, sieht einander.
