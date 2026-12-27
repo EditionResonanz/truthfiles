@@ -7,9 +7,9 @@
 const V = 'tf-122';
 const FRISCH = ['/lp/kauf.js', '/lp/verhoer.js', '/lp/post.js', '/lp/wende/wende.js', '/lp/szenen/szenen.js','/lp/lack/lack.js','/lp/blatt/blatt.js','/lp/zettel/zettel.js','/lp/klammer/klammer.js','/lp/kreide/kreide.js','/lp/lotse/lotse.js','/lp/zug/zug.js','/lp/sturz/sturz.js','/lp/licht/licht.js','/lp/walze/walze.js', '/lp/faden/faden.js', '/lp/ort/ort.js', '/lp/stein/stein.js', '/lp/bote/bote.js', '/lp/lebend/lebend.js', '/lp/lebend/figur.js', '/lp/rueckblende/rueckblende.js', '/lp/tatort/tatort.js', '/lp/tatort/raum.js', '/lp/tatort/orte/lotte.js', '/lp/tatort/orte/dunkel.js', '/lp/tatort/russ.js', '/lp/karte/karte.js', '/lp/tatort/orte/apotheke.js', '/lp/tatort/orte/salon.js', '/lp/tatort/orte/kessler.js', '/lp/tatort/orte/halle.js', '/lp/tatort/orte/lepic.js'];
 const DAUER = 'tf-bilder-1', HOECHSTENS = 700, TAG = 864e5;
-const ERSETZT = ['/fall3/img/cover.webp', '/fall3/img/ev_telegraphon.webp', '/lp/szenen/img/o_telefon.webp', '/fall2/img/ev_foto.webp'];
+const ERSETZT = ['/apple-touch-icon.png', '/fall3/img/cover.webp', '/fall3/img/ev_telegraphon.webp', '/lp/szenen/img/o_telefon.webp', '/fall2/img/ev_foto.webp'];
 // M30: auch der App-Einstieg (Startadresse der installierten App), die Sprachseiten, Fall 2 und 3 und der Kaufbaustein
-const SHELL = ['/spiel.html', '/icons/icon-192.png', '/lp/fonts.css', '/app/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
+const SHELL = ['/spiel.html', '/icons/fall-192.png', '/lp/fonts.css', '/app/', '/lp/kauf.js', '/lp/verhoer.js', '/lp/app.js'];
 // Rund 1 MB: nur vorab, wenn die Verbindung gut ist und niemand Daten spart, oder wenn das Gerät sie schon hatte.
 const WEITER = ['/de/app/', '/en/app/', '/fr/app/', '/it/app/', '/es/app/', '/fall2/', '/fall3/', '/fall4/'];
 const frisch = (c, p) => c.add(new Request(p, {cache: 'no-cache'})).catch(() => {});
