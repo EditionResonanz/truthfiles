@@ -2503,18 +2503,18 @@ function voMark(){
   if(MG&&AC){try{MG.gain.setTargetAtTime(S.snd?(voC?.4:1):0,AC.currentTime,.2)}catch(e){}}}
 function voPart(){clearTimeout(voT);const c=voC,a=voEl();if(!c||!a)return;
   if(c.i>=c.d.length)return voDone();
-  const my=++voTok,dur=c.d[c.i],vr=window.tfVoraus,ki=c.i;let v=c.v=voSrc(c.key,ki);c.i++;
+  const my=++voTok,dur=c.d[c.i],vr=window.tfVoraus,ki=c.i;let v=c.v=voSrc(c.key,ki),wt=false;/* wt: Satz lädt noch, was der Spieler jetzt meldet, gehört zum vorigen */c.i++;
   const nx=ok=>{if(my!==voTok)return;if(ok===false){if(v.vor){vr.aus(v,!!a.error);/* noch nichts gehört: derselbe Satz auf dem alten Weg, sonst weiter wie bisher */if(a._s===v.src&&a.currentTime>v.off+.4)voBad++;else c.i--}else voBad++}voPart()};
-  a.onended=()=>nx(true);a.onerror=()=>nx(false);a.ontimeupdate=a.onplaying=null;voLog.push(c.key+'-'+(c.i-1));if(voLog.length>80)voLog.shift();
+  a.onended=()=>{if(!wt)nx(true)};a.onerror=()=>nx(false);a.ontimeupdate=a.onplaying=null;voLog.push(c.key+'-'+(c.i-1));if(voLog.length>80)voLog.shift();
   if(v.end){/* Sammeldatei: am Zeilenende anhalten (Uhr ab dem Start, dazu die Abspielzeit als Sicherung) */
     const stop=()=>{if(my!==voTok)return;try{a.pause()}catch(e){}nx(true)},
       chk=()=>{if(my!==voTok)return;const r=v.end-a.currentTime;if(r>.1){if(!a.paused){clearTimeout(c.st);c.st=setTimeout(chk,r*1000/voR()+60)}return}stop()};
-    a.ontimeupdate=()=>{if(my===voTok&&a.currentTime>=v.end)stop()};
-    a.onplaying=()=>{if(my!==voTok)return;clearTimeout(c.st);c.st=setTimeout(chk,Math.max(0,(v.end-a.currentTime)*1000/voR()+60))}}
+    a.ontimeupdate=()=>{if(!wt&&my===voTok&&a.currentTime>=v.end)stop()};
+    a.onplaying=()=>{if(wt||my!==voTok)return;clearTimeout(c.st);c.st=setTimeout(chk,Math.max(0,(v.end-a.currentTime)*1000/voR()+60))}}
   const go=()=>{if(my!==voTok)return;try{if(v.end)a.currentTime=Math.max(0,v.off-.05);tonRate(a);a.muted=false;const p=a.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;nx(false)})}catch(e){nx(false)}};
   /* Mit /lp/voraus/ kommt nur der Satz selbst (Zeiten dann im Stück, c.v), sonst die Stelle in der Sammeldatei */
   const los=x=>{if(my!==voTok)return;if(x)v=c.v=x;try{if(a._s!==v.src||!v.end){a._s=v.src;a.src=v.src}if(v.end&&a.readyState<1)a.addEventListener('loadedmetadata',go,{once:true});else go()}catch(e){nx(false)}};
-  const st=vr?vr.hol(c.key,ki,v,dur):null;if(st&&st.then){a.onerror=null;try{a.pause()}catch(e){}st.then(x=>{if(my!==voTok)return;a.onerror=()=>nx(false);los(x)})}else los(st);
+  const st=vr?vr.hol(c.key,ki,v,dur):null;if(st&&st.then){wt=true;a.onerror=null;try{a.pause()}catch(e){}st.then(x=>{if(my!==voTok)return;wt=false;a.onerror=()=>nx(false);los(x)})}else los(st);
   c.wd=(dur/voR()+(st&&st.then?15:8))*1000;voT=setTimeout(()=>nx(false),c.wd)}
 function voFlush(){const w=voW;voW=[];w.forEach(f=>{try{f()}catch(e){}})}
 function voDone(){const c=voC;voC=null;clearTimeout(voT);voTok++;if(c&&c.o.end){try{c.o.end()}catch(e){}}
