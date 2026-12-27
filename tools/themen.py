@@ -6,6 +6,7 @@ eine eigene Funktion, damit jede Seite etwas Eigenes zum Anfassen hat.
 tools/build.py übergibt sich selbst (b) und bekommt Adressen, Fußzeilenlinks und Sitemap-Einträge zurück.
 """
 import glob, html, json, os, re, sys
+import tag_orte
 
 e = lambda s: html.escape(s, quote=True)
 R = '../../'
@@ -22,7 +23,8 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+STAND = {'raetsel': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
@@ -74,6 +76,7 @@ class Themen:
         if d['id'] == 'fern': return f'<a class="btn big" href="#akte">{e(t["btn"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'valentin': return f'<a class="btn big" href="#vorladung">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l, LAND[l][0])}">{e(t["btn2"])}</a>'
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
+        if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
     # ---------- der eigene Teil je Thema ----------
@@ -323,6 +326,93 @@ class Themen:
   <div class="rv"><h2>{e(t["g_h"])}</h2><p class="lead">{e(t["g_p"])}</p><a class="btn ghost" href="../{self.weg("gruppe", l)}">{e(t["g_btn"])}</a></div>
 </div></section>'''
 
+    def tag_daten(self, t, l):
+        """Orte, Leute und Dinge aus tools/tag_orte.py in der Sprache der Seite, dazu die Satzbausteine für lp/tag.js."""
+        uhr = {'de': lambda h, m: f'{h}:{m:02d}' if m else str(h), 'en': lambda h, m: f'{h % 12 or 12}:{m:02d}', 'fr': lambda h, m: f'{h}\u00a0h' + (f'\u00a0{m:02d}' if m else '')}.get(l, lambda h, m: f'{h}:{m:02d}')
+        tab = uhr if l in ('en', 'fr') else lambda h, m: f'{h}:{m:02d}'
+        def raum(id, x, y, b, h):
+            f = tag_orte.RAUM[id][l].split('|'); return [x, y, b, h, f[0], f[1], f[2] if l in ('de', 'es') else '', '' if l == 'fr' else f[-1]]   # Schild, wo, wen, woher
+        def wer(id):
+            bild, g, n = tag_orte.LEUTE[id]; n = n[l].split('|'); akk = n[-1]
+            if l == 'es': akk = 'al ' + akk[3:] if akk.startswith('el ') else 'a ' + akk
+            return [bild, g, n[0], akk]
+        def ding(x):
+            x = x[l]; return [x, re.sub(r'^der (\w+e) (?=[A-ZÄÖÜ])', r'den \1n ', x) if re.match(r'der \w+e [A-ZÄÖÜ]', x) else re.sub(r'^der ', 'den ', x)] if l == 'de' else [x, x]
+        return {'orte': [{'id': o['id'], 'name': o['name'][l], 'stufe': o['stufe'], 'min': o['zeiten'], 'uhr': [uhr(*divmod(z, 60)) for z in o['zeiten']], 'tab': [tab(*divmod(z, 60)) for z in o['zeiten']],
+                          'r': [raum(*x) for x in o['raeume']], 'l': [wer(x) for x in o['leute']], 'd': [ding(x) for x in o['dinge']]} for o in tag_orte.ORTE],
+                'ui': t['ui'], 'satz': t['satz'], 'grund': t['grund'], 'anfang': tag_orte.ANFANG, 'ende': tag_orte.ENDE}
+
+    def tag(self, t, l):
+        """Rätsel des Tages: Wer lügt? (lp/tag.js). Die Rätsel rechnet tools/tag_rechner.py vor. Ohne Skript bleiben Regeln, Beispiel und Wochenplan lesbar."""
+        b = self.b; u = t['ui']; d = next(x for x in self.D if x['id'] == 'tag'); n0 = LAND[l][0]; i, p, lu = ZAHLEN[n0]
+        daten = json.dumps({**self.tag_daten(t, l), 'url': self.url(d, l), 'fall': [self.los(l, n0), f'{R}{b["COVER"][n0]}.webp', t['fall_btn']]}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+        regeln = ''.join(f'<li>{e(x)}</li>' for x in u['regeln']); zahl = lambda n: u['zahl'][n]
+        # Beispiel: vier Leute in der Villa, die Siegel stehen dort, wo die Sätze sie hinstellen (Mitte des Raums, Prozent vom Plan)
+        v = tag_orte.ORTE[0]; mitte = {k: ((x + w / 2) / 12, (y + h / 2 + 22) / 9) for k, x, y, w, h in v['raeume']}
+        bild = lambda k: tag_orte.LEUTE[k][0]; wer = ('butler', 'koechin', 'gaertner', 'notar')
+        siegel = lambda n, z='', s='': f'<span class="siegel f{n}{z}"{s}><svg class="tz" viewBox="0 0 256 256" aria-hidden="true"><use href="{R}lp/tag/zeichen.svg#{bild(wer[n])}"/></svg></span>'
+        frueh = {'fr': '21\u00a0h\u00a045', 'en': '9:45'}.get(l, '21:45')   # die Köchin und der Notar um Viertel vor zehn
+        marke = lambda n, raum, dx=0, z='', x='': siegel(n, ' marke da' + z, f' style="left:{mitte[raum][0] + dx:.1f}%;top:{mitte[raum][1]:.1f}%"').replace('</svg></span>', '</svg>' + (f'<small>{x}</small>' if x else '') + '</span>')
+        schilder = ''.join(f'<span class="schild" style="left:{x / 12:.2f}%;top:{(y + 20) / 9:.2f}%;width:{w / 12:.2f}%"><b>{e(tag_orte.RAUM[k][l].split("|")[0])}</b></span>' for k, x, y, w, h in v['raeume'])
+        (wx, wy), (sx, sy), (dx, dy) = [(mitte[k][0] * 12, mitte[k][1] * 9) for k in ('wintergarten', 'salon', 'diele')]; faden = f'M{wx + 60:.0f} {wy:.0f}Q{wx + 70:.0f} {sy + 170:.0f} {sx + 30:.0f} {sy + 40:.0f}Q{dx + 120:.0f} {sy + 170:.0f} {dx + 60:.0f} {dy:.0f}'
+        bsp = ''.join(f'<li class="zettel f{n}">{siegel(n)}<h3>{e(a)}</h3><p>{e(s)}</p></li>' for n, (a, s) in enumerate(t['bsp']))
+        schritte = ''.join(f'<li><h3>{e(h)}</h3><p>{e(x)}</p></li>' for h, x in t['bsp_s'])
+        woche = ''.join(f'<li><a href="#uebung-{n + 1}" data-uebung="{n + 1}"><img src="{R}lp/tag/{o["id"]}_k.webp" alt="" width="480" height="360" loading="lazy"><span class="wtag">{e(t["tage"][n])}</span><h3>{e(o["name"][l])}</h3><p>{e(t["tag_z"].format(n=zahl(o["leute_n"]), s=u["stufen"][o["stufe"] - 1])[:1].upper() + t["tag_z"].format(n=zahl(o["leute_n"]), s=u["stufen"][o["stufe"] - 1])[1:])}</p><span class="wueb">{e(t["ueben"])}</span></a></li>' for n, o in enumerate(tag_orte.ORTE))
+        return f'''<section class="tagtisch laedt" id="tag" data-r="{R}" aria-labelledby="tagh">
+  <div class="taggrund" aria-hidden="true"></div>
+  <div class="inner">
+    <header class="tagkopf"><h1 id="tagh">{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p></header>
+    <noscript><p class="tagohne">{e(u["ohne"])}</p></noscript>
+    <div class="tagspiel nurjs">
+      <div class="taglinks">
+        <div class="tagfall">
+          <button class="tagton" type="button"></button>
+          <p class="tagdatum">&nbsp;</p>
+          <h2 class="tagort">&nbsp;</h2>
+          <p class="tagstufe">&nbsp;</p>
+          <p class="tagtat">&nbsp;</p>
+          <p class="tagwer">&nbsp;</p>
+          <details class="tagregeln" open><summary>{e(u["regeln_h"])}</summary><ol>{regeln}</ol></details>
+        </div>
+        <div class="tagplan">
+          <div class="tagblatt"><img src="{R}lp/tag/villa.webp" alt="" width="1440" height="1080" fetchpriority="high"><div class="tagschilder" aria-hidden="true"></div><svg viewBox="0 0 1200 900" aria-hidden="true"></svg><div class="tagmarken" aria-hidden="true"></div><div class="tagpaare" aria-hidden="true" hidden></div></div>
+          <div class="tagleiste"><div class="taguhren" role="group" aria-label="{e(u["uhren"])}"></div><button class="tagalle" type="button">{e(u["alle_an"])}</button></div>
+          <p class="nurhoer taghoer" role="status"></p>
+        </div>
+      </div>
+      <div class="tagrechts">
+        <p class="tagtipp">{e(u["tipp"])}</p>
+        <div class="tagleute"></div>
+        <div class="tagurteil"></div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="tag-daten">{daten}</script>
+</section>
+<section class="band tagwoche">
+  <div class="inner">
+    <h2 class="rv">{e(t["woche_h"])}</h2>
+    <p class="lead rv">{e(t["woche_p"])}</p>
+    <ol class="wochenplan">{woche}</ol>
+    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
+  </div>
+</section>
+<section class="band paper tagbsp">
+  <div class="inner">
+    <h2 class="rv">{e(t["bsp_h"])}</h2>
+    <p class="lead rv">{e(t["bsp_p"])}</p>
+    <div class="bspw">
+      <ul class="bspl">{bsp}</ul>
+      <div class="tagblatt bspplan"><img src="{R}lp/tag/villa.webp" alt="{e(t["bsp_alt"])}" width="1440" height="1080" loading="lazy">{schilder}<svg viewBox="0 0 1200 900" aria-hidden="true"><path class="faden rot" d="{faden}"/><circle class="nadel" cx="{sx + 30:.0f}" cy="{sy + 40:.0f}" r="11"/></svg>{marke(0, "kueche")}{marke(2, "diele", -5)}{marke(3, "diele", 5, " luege")}{marke(3, "wintergarten", 5, " geist", frueh)}{marke(1, "wintergarten", -5, "", frueh)}</div>
+      <ol class="bsps">{schritte}</ol>
+    </div>
+  </div>
+</section>
+<section class="band tagfallband"><div class="inner zwei">
+  <a class="rv" href="../{b["slug"](l, n0)}/" tabindex="-1" aria-hidden="true"><img src="{R}{b["COVER"][n0]}.webp" alt="" width="800" height="450" loading="lazy"></a>
+  <div class="rv"><h2>{e(t["fall_h"])}</h2><p class="lead">{e(t["fall_p"].format(fall=b["txt"](l, n0)["case_h"], p=p, i=i, lu=lu))}</p><p class="tknopf"><a class="btn" href="{self.los(l, n0)}">{e(t["fall_btn"])}</a> <a class="btn ghost" href="../{self.weg("raetsel", l)}">{e(t["fall_btn2"])}</a></p></div>
+</div></section>'''
+
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -362,10 +452,11 @@ class Themen:
     <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(t["tipp"])}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
     <details class="rloes"><summary>{e(t["loes"])}</summary><p>{e(f["loes"])}</p></details></div>
 </div></section>'''
-        tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps'])
+        tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps']); tag = next(x for x in self.D if x['id'] == 'tag')[l]['auf_raetsel']
         return ''.join(fall(f, RAETSEL_BILD[i], i + 1) for i, f in enumerate(t['faelle'])) + f'''
 <section class="band rende" hidden data-satz="{e(t["ende"])}"><p></p><a class="btn big" href="{self.los(l)}">{e(t["ende_btn"])}</a></section>
-<section class="band paper"><div class="inner"><h2 class="rv">{e(t["tipps_h"])}</h2><div class="rtipps">{tipps}</div></div></section>'''
+<section class="band paper"><div class="inner"><h2 class="rv">{e(t["tipps_h"])}</h2><div class="rtipps">{tipps}</div></div></section>
+<section class="band"><div class="inner zwei rtag"><a class="rv" href="../{self.weg("tag", l)}" tabindex="-1" aria-hidden="true"><img src="{R}lp/tag/titel.webp" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(tag[0])}</h2><p class="lead">{e(tag[1])}</p><p class="tknopf"><a class="btn" href="../{self.weg("tag", l)}">{e(tag[2])}</a></p></div></div></section>'''
     def sofort(self, t, l):
         fr = ''.join(f'<li class="vf"><button type="button">{e(q)}</button><p>{e(a)}</p></li>' for q, a in t['fragen'])
         w = ''.join(f'<article class="rv"><img src="{R}{SOFORT_BILD[i]}.webp" alt="" width="1280" height="720" loading="lazy"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for i, (h, p) in enumerate(t['weiter']))
@@ -394,23 +485,25 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
-        c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d["bild"].replace("{l}", l)}.webp', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
+        c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
                   'FAQ_H': e(t['faq_h']), 'TFAQ': '\n      '.join(f'<details{" open" if i == 0 else ""}><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for i, q in enumerate(t['faq'])),
                   'SCHLUSS_H': e(t['schluss_h']), 'PLAY_URL': b['PLAY_URL'], 'GPL_THEMA': b['play_knopf'](b['T'][l], 'themenseite', True), 'THEMEN_H': e(b['T'][l]['themen_h']), 'THEMEN': self.links(l, '../', d['id']), 'JSONLD': self.jsonld(d, l)})
         out = b['fill'](self.tpl, l, c)
+        if d.get('og'): out = out.replace(f'<meta property="og:image" content="{c["OGIMG"]}">', f'<meta property="og:image" content="{c["OGIMG"]}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
         if d['id'] in WERKZEUG:   # eigenes Werkzeug: eigene Stile und Skripte, bei tafel und sofort beginnt die Seite damit
             i = d['id']; js = f'<script src="{R}lp/{i}.js?v=1"></script>'
-            out = out.replace('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'<link rel="stylesheet" href="{R}lp/thema.css?v=1">\n<link rel="stylesheet" href="{R}lp/{i}.css?v=1">')
+            out = out.replace('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'<link rel="stylesheet" href="{R}lp/thema.css?v=1">\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">')
             if i == 'sofort': js += f'\n<script type="module" src="{R}lp/lebend/lebend.js"></script>'
             if i == 'tafel': js = '<img id="tdruck" alt=""><style id="tseite"></style>\n' + js
             if i != 'raetsel': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>\n', '', out, count=1)
             out = out.replace('<script src="../../lp/zaehl.js"', js + '\n<script src="../../lp/zaehl.js"')
+        if d['id'] == 'tag': out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}img/tisch_h.webp" as="image" media="(max-width:700px)">\n<link rel="preload" href="{R}img/tisch_g.webp" as="image" media="(min-width:701px)">', out, count=1)   # die Seite beginnt mit dem Rätsel
         if d['id'] in EIGENE:
             i = EIGENE[d['id']]
-            for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v=1">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v=1"></script>')):
+            for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v=1"></script>')):
                 assert a in out, a
                 out = out.replace(a, a + n)
         return out.replace('<script src="../../lp/lang.js">', b['alt_json'](l, rel) + '\n<script src="../../lp/lang.js">')

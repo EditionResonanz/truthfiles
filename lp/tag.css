@@ -1,0 +1,293 @@
+/* Rätsel des Tages: Wer lügt? (tools/themen.py tag(), lp/tag.js). Ein Schreibtisch bei Nacht: Grundriss, Aussagen auf Zetteln, Wachssiegel für jede Person. */
+.f0{--c:#3a5a96}.f1{--c:#477a3f}.f2{--c:#b07b16}.f3{--c:#87447f}.f4{--c:#1f7f84}.f5{--c:#b9602c}
+.siegel{position:relative;display:inline-grid;place-items:center;width:44px;aspect-ratio:1;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(20,8,2,.5))}
+.siegel.f0{background-image:url(tag/s0.webp)}.siegel.f1{background-image:url(tag/s1.webp)}.siegel.f2{background-image:url(tag/s2.webp)}.siegel.f3{background-image:url(tag/s3.webp)}.siegel.f4{background-image:url(tag/s4.webp)}.siegel.f5{background-image:url(tag/s5.webp)}
+.nurhoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.t-tag{overflow-anchor:none}   /* sonst springt die Seite, wenn sich die Anklage ausklappt */
+.t-tag .langbar{position:absolute}   /* liegt sonst beim Rollen über dem Grundriss */
+.tz{width:1em;height:1em;fill:currentColor;display:block}
+.siegel .tz{width:55%;height:55%;color:#fff6e2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+
+/* ---------- Tisch ---------- */
+.tagtisch{position:relative;padding:92px 22px clamp(56px,7vw,100px);overflow-x:clip}   /* clip statt hidden, sonst klebt der Plan nicht */
+body:has(.langbar) .tagtisch{padding-top:calc(92px + var(--sprachschild,62px))}
+.taggrund{position:absolute;inset:0;z-index:0}
+.taggrund::before{content:"";position:sticky;top:0;display:block;height:100vh;height:100svh;max-height:100%;background:linear-gradient(180deg,rgba(11,9,8,.62) 0,rgba(11,9,8,.18) 24%,rgba(11,9,8,.3) 100%),url(../img/tisch_g.webp) 50% 0/cover no-repeat}
+.taggrund::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(180deg,transparent,var(--ink))}
+.tagtisch>.inner{max-width:1320px}
+.tagkopf{max-width:900px}
+.tagkopf h1{font:900 clamp(33px,4.3vw,62px)/1.04 var(--serif);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 3px 26px #000}
+.tagkopf .lead{margin-top:12px;max-width:44em;color:#efe3cd;text-shadow:0 1px 12px #000}
+.tagohne{margin-top:26px;padding:18px 20px;background:var(--paper);color:#2a1f16;font:18px/1.45 var(--type)}
+.tagspiel{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-areas:"plan fall" "plan rechts";grid-template-rows:auto 1fr;gap:26px clamp(26px,3.4vw,54px);align-items:start;margin-top:clamp(22px,2.6vw,38px);transition:opacity .25s}
+.laedt .tagspiel{opacity:.25}
+.taglinks{display:contents}
+.tagfall{grid-area:fall;position:relative;min-width:0;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.tagdatum{font:17px/1.35 var(--type);color:#e3bf7d;padding-right:56px}
+.tagort{margin-top:6px;font:900 clamp(27px,2.5vw,36px)/1.08 var(--serif)}
+.tagstufe{display:flex;align-items:center;gap:5px;margin-top:8px;font:600 15px/1.3 var(--sans);color:#e9dcc4}
+.tagstufe span{margin-right:7px}
+.tagstufe i{width:9px;height:15px;border:1.5px solid #d0a65b;transform:skewX(-12deg)}
+.tagstufe i.an{background:#d0a65b}
+.tagtat{margin-top:14px;font:700 clamp(19px,1.65vw,23px)/1.35 var(--serif);color:#fff6e4}
+.tagwer{margin-top:6px;color:#ecdfc8}
+.tagregeln{margin-top:14px;text-shadow:none}
+.tagregeln summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font:700 17px/1.3 var(--serif);color:#f2dcae;list-style:none;text-shadow:0 1px 10px #000}
+.tagregeln summary::-webkit-details-marker{display:none}
+.tagregeln summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .2s;margin-right:3px}
+.tagregeln[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.tagregeln ol{list-style:none;counter-reset:r;display:grid;gap:9px;padding:16px 18px 17px;background:#efe3cc url(../img/papier.webp) 50% 30%/cover;color:#2b2016;box-shadow:0 12px 26px rgba(0,0,0,.55);transform:rotate(.35deg)}
+.tagregeln li{counter-increment:r;position:relative;padding-left:27px;font-size:16px;line-height:1.45}
+.tagregeln li::before{content:counter(r);position:absolute;left:0;top:-1px;font:900 21px/1.15 var(--serif);color:var(--blood)}
+.tagton{position:absolute;right:0;top:-6px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(11,9,8,.5);color:#f0ddb6;font-size:21px;cursor:pointer}
+.tagton:hover{background:#0b0908}
+
+/* ---------- Grundriss ---------- */
+.tagplan{grid-area:plan;position:sticky;top:18px;min-width:0;width:min(100%,calc((100svh - 128px)*1.3333));justify-self:center}
+.tagblatt{position:relative;aspect-ratio:4/3;box-shadow:0 22px 46px rgba(0,0,0,.62),0 2px 5px rgba(0,0,0,.5);background:#efe3cc}
+.tagplan .tagblatt{transform:rotate(-.5deg)}
+.tagblatt>img{position:absolute;inset:0;width:100%;height:100%}
+.tagblatt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tagschilder,.tagmarken{position:absolute;inset:0}
+.schild{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:start;gap:0 7px;text-align:center;color:#2a1d12;pointer-events:none;text-shadow:0 0 5px #f4ead4,0 0 5px #f4ead4,0 0 9px #f4ead4}
+.schild b{font:17px/1.15 var(--type);overflow-wrap:normal}
+.schild em{flex:1 0 100%;order:3;font:normal 700 14px/1.2 var(--sans);color:#8e1b1b}
+.schild i{order:4;display:inline-flex;align-items:center;gap:4px;font:700 14px/1.25 var(--sans);color:#fff;background:var(--c);padding:1px 7px 2px;border-radius:9px;text-shadow:none}
+.marke{position:absolute;width:7.33%;margin:0;transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.3,.9,.3,1),top .5s cubic-bezier(.3,.9,.3,1),width .3s,opacity .25s,scale .35s cubic-bezier(.3,1.5,.5,1)}
+.marke.neu{opacity:0;scale:1.9}
+.marke.weg{opacity:0;scale:.6}
+.marke.geist{opacity:.5;scale:.8;filter:none}
+.marke.geist.neu,.marke.geist.weg{opacity:0}
+.marke small{position:absolute;left:50%;top:calc(100% - 3px);transform:translateX(-50%);font:700 13px/1 var(--sans);color:#2a1d12;white-space:nowrap;text-shadow:0 0 4px #f4ead4,0 0 4px #f4ead4,0 0 4px #f4ead4}
+.marke.geist small{scale:1.2}
+.marke.nie{filter:grayscale(.55) drop-shadow(0 2px 3px rgba(20,8,2,.4))}
+.marke.nie::before,.marke.nie::after{content:"";position:absolute;z-index:1;left:-9%;right:-9%;top:44%;height:13%;background:#a3171a;border-radius:3px;transform:rotate(44deg)}
+.marke.nie::after{transform:rotate(-46deg)}
+.marke.luege{filter:drop-shadow(0 0 7px #d01f1f) drop-shadow(0 3px 4px rgba(20,8,2,.5))}
+.faden{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 13;opacity:.9}
+.faden.rot{stroke:#a3171a;stroke-dasharray:none;stroke-width:5.5;filter:drop-shadow(0 4px 3px rgba(20,8,2,.35))}
+.tatkreis{fill:rgba(163,23,26,.055);stroke:#a3171a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;opacity:.72}
+.tagpaare{position:absolute;left:12%;right:8%;bottom:.8%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.tagpaare[hidden]{display:none}
+.tagpaare>span{display:flex;align-items:center;gap:4px;padding:2px 8px;background:#f6ecd7;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tagpaare .siegel{width:26px}
+.tagpaare b{font:900 24px/1 var(--sans);color:#a3171a}
+.tagleiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:16px}
+.taguhren{display:flex;gap:8px}
+.taguhr{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 14px 4px 5px;border:0;border-radius:30px;background:rgba(11,9,8,.55);color:#ecdfc8;font:600 16px/1.1 var(--sans);text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.taguhr svg{width:44px;height:44px;flex:none}
+.taguhr small{display:block;margin-top:3px;font:600 13px/1 var(--sans);color:#ff9d8f}
+.taguhr .rand{fill:#a57c39}.taguhr .blatt{fill:#efe3cc}.taguhr line{stroke:#5a4630;stroke-width:3}.taguhr .zeiger{stroke:#1d130b;stroke-width:6;stroke-linecap:round;fill:#1d130b}.taguhr .zeiger.d{stroke-width:4}
+.taguhr:hover{background:#0b0908}
+.taguhr[aria-pressed=true]{background:#f0e2c4;color:#20160d;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.taguhr[aria-pressed=true] small{color:#8e1b1b}
+.taguhr[aria-pressed=true] .rand{fill:#8e1b1b}
+.tagalle{min-height:44px;padding:8px 4px;border:0;background:none;color:#f2dcae;font:600 16px/1.3 var(--sans);text-decoration:underline;text-decoration-color:rgba(226,190,120,.6);text-underline-offset:5px;cursor:pointer;text-shadow:0 1px 8px #000}
+.tagalle:hover{color:#fff}
+
+/* ---------- Aussagen ---------- */
+.tagrechts{grid-area:rechts;min-width:0}
+.tagtipp{margin-bottom:14px;font:18px/1.4 var(--type);color:#f2dcae;text-shadow:0 1px 8px #000}
+.tagtipp[hidden]{display:none}
+.tagleute{display:grid;gap:16px}
+.zettel{position:relative;min-width:0;padding:12px 14px 12px 16px;background:#efe3cc url(../img/papier.webp) 50% 0/cover;color:#241a11;box-shadow:0 12px 24px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}
+.zettel:nth-child(odd){transform:rotate(-.45deg)}
+.zettel:nth-child(3n+2){transform:rotate(.4deg);background-position:50% 55%}
+.zettel:nth-child(4n){transform:rotate(-.2deg);background-position:50% 100%}
+.zettel header{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+.zettel h3{flex:1;min-width:0;font:900 20px/1.15 var(--serif)}
+.vermerk{width:44px;height:44px;margin:-4px -6px -4px 0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#7a6348;font-size:20px;cursor:pointer}
+.vermerk:hover{background:rgba(60,40,20,.12)}
+.vermerk.v1{color:#2f6b2c;font-size:27px}
+.vermerk.v2{color:#a3171a;font-size:27px}
+.satz{position:relative;display:block;width:100%;min-height:44px;padding:9px 10px 8px 30px;border:0;background:none;color:inherit;font:17px/1.42 var(--type);text-align:left;cursor:pointer}
+.satz+.satz{border-top:1px dashed rgba(90,65,35,.4)}
+.satz::before{content:"";position:absolute;left:5px;top:13px;width:14px;height:14px;border:2px solid #7a6348;border-radius:50%;transition:background .15s,border-color .15s}
+.satz:hover{background:rgba(90,65,35,.09)}
+.satz[aria-pressed=true]{background:color-mix(in srgb,var(--c) 17%,transparent)}
+.satz[aria-pressed=true]::before{background:var(--c);border-color:var(--c)}
+.satz.rot span{text-decoration:underline;text-decoration-color:#b3201f;text-decoration-thickness:2.5px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.satz.falsch span{text-decoration:line-through;text-decoration-color:#a3171a;text-decoration-thickness:2.5px}
+.tagtipp:not([hidden])+.tagleute .zettel:first-child .satz:first-of-type::before{animation:tagpuls 1.7s ease-out infinite}
+@keyframes tagpuls{0%{box-shadow:0 0 0 0 rgba(163,23,26,.65)}70%,100%{box-shadow:0 0 0 14px rgba(163,23,26,0)}}
+.zettel.gelogen{box-shadow:0 0 0 3px #a3171a,0 16px 30px rgba(0,0,0,.55)}
+.tagstempel{position:absolute;right:54px;top:4px;padding:5px 12px 3px;border:4px solid #a3171a;border-radius:5px;color:#a3171a;font:900 clamp(22px,2.2vw,30px)/1.05 var(--serif);transform:rotate(-7deg);opacity:.86;mix-blend-mode:multiply;pointer-events:none}
+.tagstempel.frisch{animation:tagstempel .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tagstempel{0%{opacity:0;transform:rotate(-13deg) scale(2.7)}60%{opacity:1;transform:rotate(-7deg) scale(.94)}100%{opacity:.86}}
+
+/* ---------- Anklage und Auflösung ---------- */
+.tagurteil{margin-top:26px}
+.tagakte{position:relative;padding:22px 22px 24px;background:linear-gradient(172deg,#7c1c1b,#551011 90%);color:#fbeedb;box-shadow:0 18px 38px rgba(0,0,0,.55)}
+.tagakte::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(240,205,150,.38);pointer-events:none}
+.tagakte>*{position:relative}
+.tagakte h2{font:900 clamp(26px,2.4vw,34px)/1.1 var(--serif);outline:0}
+.tagakte h3{font:700 20px/1.3 var(--serif)}
+.tagakte p{margin-top:8px;color:#fbe8d0}
+.tagnamen{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px;margin-top:16px}
+.tagname{display:flex;align-items:center;gap:9px;min-height:56px;padding:5px 10px 5px 7px;border:0;background:rgba(20,4,4,.42);color:#fff3e0;font:700 16px/1.2 var(--serif);text-align:left;cursor:pointer;transition:background .15s}
+.tagname:hover{background:rgba(20,4,4,.7)}
+.tagname[aria-pressed=true]{background:#f3e5c9;color:#2a1410}
+.tagname .siegel{width:40px}
+.tagname.frei{opacity:.62;cursor:default}
+.tagname.frei span:last-child{text-decoration:line-through}
+.tagname.frei:hover{background:rgba(20,4,4,.42)}
+.tagmeld:not(:empty){margin-top:18px}
+.tagfrage{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+.tagfrage p{flex:1 0 100%;margin:0;font:700 20px/1.3 var(--serif);color:#fff6e4}
+.tagakte .btn{cursor:pointer;font-size:16px;min-height:48px;background:#f3e5c9;border-color:#f3e5c9;color:#30100f;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.tagakte .btn:hover{background:#fff}
+.tagakte .btn.ghost{background:none;border-color:rgba(250,225,185,.65);color:#fff1da;box-shadow:none}
+.tagakte .btn.ghost:hover{background:rgba(20,4,4,.35)}
+.taghinweis{display:inline-flex;align-items:center;gap:9px;margin-top:18px}
+.taghinweis[hidden]{display:none}
+.taghinweis .tz{font-size:20px}
+.taghinw{list-style:none;display:grid;gap:10px}
+.taghinw li{padding:11px 14px 12px;background:rgba(255,240,214,.13);line-height:1.5}
+.taghinw li:last-child{background:#f3e5c9;color:#2a1a10}
+.tagfalsch{padding:14px 16px 16px;background:#f3e5c9;color:#2a1a10}
+.tagfalsch p{margin-top:5px;color:#3b2a1b}
+.tagloes h3{margin-top:18px}
+.taggel{font:700 19px/1.4 var(--serif)}
+.taggrund_{list-style:none;margin-top:8px;display:grid;gap:8px}
+.taggrund_ li{position:relative;padding-left:26px;line-height:1.5}
+.taggrund_ li::before{content:"×";position:absolute;left:2px;top:-3px;font:900 25px/1.2 var(--sans);color:#f2b48d}
+.tagerg{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:86px;margin-top:16px!important;padding:12px 0 4px 88px;border-top:1.5px solid rgba(240,205,150,.38);font:18px/1.45 var(--type)}
+.tagerg::before{content:"";position:absolute;left:0;top:14px;width:72px;height:72px;background:url(tag/rot.webp) center/contain no-repeat;transform:rotate(-14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6)) brightness(1.25)}
+.tagerg.frisch::before{animation:tagsiegel .45s .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tagsiegel{0%{opacity:0;transform:rotate(-40deg) scale(2.6)}65%{opacity:1;transform:rotate(-14deg) scale(.92)}100%{transform:rotate(-14deg)}}
+.tagerg b{font-weight:400;color:#ffd48a}
+.tagknopf{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.tagkopiert{flex:1 0 100%;order:9;font-size:15px;white-space:pre-line}
+.tagkopiert:empty{display:none}
+.tagnaechst{font:17px/1.4 var(--type)}
+.tagmehr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center;margin:20px -8px -10px;padding:10px;background:rgba(20,4,4,.42);text-decoration:none;color:#fbe8d0;transition:background .2s}
+.tagmehr:hover{background:rgba(20,4,4,.72)}
+.tagmehr img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.tagmehr span{display:block;font-size:16px;line-height:1.45}
+.tagmehr b{display:inline-block;margin-top:7px;font:600 16px/1.3 var(--sans);color:#ffd48a;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,212,138,.55)}
+.tagfehler{padding:22px;background:var(--paper);color:#2a1f16}
+.tagfehler .btn{margin-top:14px;cursor:pointer}
+
+/* ---------- Wochenplan ---------- */
+.tagwoche{background:var(--ink);overflow:clip}
+.wochenplan{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(30px,3.6vw,52px) clamp(14px,1.6vw,24px);margin-top:clamp(34px,4vw,56px)}
+.wochenplan li{grid-column:span 3;min-width:0}
+.wochenplan li:nth-child(n+5){grid-column:span 4}
+.wochenplan a{display:block;text-decoration:none;color:inherit}
+.wochenplan img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;box-shadow:0 16px 34px rgba(0,0,0,.7);transition:transform .3s}
+.wochenplan li:nth-child(odd) img{transform:rotate(-1.6deg)}
+.wochenplan li:nth-child(even) img{transform:rotate(1.2deg)}
+.wochenplan a:hover img,.wochenplan a:focus-visible img{transform:rotate(0) scale(1.03)}
+.wtag{display:block;margin-top:16px;font:17px/1.3 var(--type);color:var(--brass)}
+.wochenplan h3{margin-top:2px;font:900 clamp(20px,1.9vw,25px)/1.15 var(--serif)}
+.wochenplan p{margin-top:4px;color:#d8ccb7;font-size:16px;line-height:1.45}
+.wueb{display:inline-block;margin-top:7px;font:600 16px/1.4 var(--sans);color:#f2dcae;text-decoration:underline;text-decoration-color:rgba(201,162,92,.6);text-underline-offset:4px}
+
+/* ---------- Kalender ---------- */
+.kalender{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(60px,7vw,110px)}
+#tagkal{padding:16px 18px 20px;background:#efe3cc url(../img/papier.webp) 50% 50%/cover;color:#241a11;box-shadow:0 20px 44px rgba(0,0,0,.65);transform:rotate(1deg)}
+.kalkopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kalkopf h3{font:900 22px/1.2 var(--serif)}
+.kalkopf h3::first-letter{text-transform:uppercase}
+.kalkopf button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#4a321c;font-size:22px;cursor:pointer}
+.kalkopf button:disabled{opacity:.28;cursor:default}
+.kaltage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
+.kaltage>*{min-width:0}
+.kaltage .wt{font:600 14px/2 var(--sans);color:#6b5238}
+.kaltage .zu{display:grid;place-items:center;height:46px;color:#8a7355;font:17px var(--type)}
+.kaltage button{position:relative;height:46px;border:0;background:rgba(90,65,35,.1);color:#241a11;font:17px var(--type);cursor:pointer}
+.kaltage button:hover{background:rgba(90,65,35,.24)}
+.kaltage button.heute{box-shadow:inset 0 0 0 2.5px #a3171a}
+.kaltage button.hier{background:rgba(163,23,26,.16)}
+.kaltage button.ok::before{content:"";position:absolute;inset:2px;background:url(tag/rot.webp) center/contain no-repeat}
+.kaltage button.ok span{position:relative;color:#fff3df;font-weight:700;text-shadow:0 1px 2px #400}
+
+/* ---------- Beispiel ---------- */
+.bspw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:clamp(30px,3.6vw,50px)}
+.bspl{list-style:none;display:grid;gap:14px}
+.bspl .zettel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 13px;align-items:center;padding:12px 16px 13px 13px;background:#fbf4e4;box-shadow:0 8px 18px rgba(70,45,20,.28)}
+.bspl .siegel{grid-row:span 2;width:50px}
+.bspl h3{align-self:end;font-size:18px}
+.bspl p{align-self:start;margin-top:2px;font:17px/1.4 var(--type)}
+.bspplan{transform:rotate(.6deg);box-shadow:0 18px 40px rgba(70,45,20,.42)}
+.bsps{grid-column:1/-1;list-style:none;counter-reset:b;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,54px)}
+.bsps li{counter-increment:b;position:relative;padding-left:46px}
+.bsps li::before{content:counter(b);position:absolute;left:0;top:-7px;font:900 52px/1 var(--serif);color:var(--blood)}
+.bsps h3{font:900 clamp(20px,1.8vw,24px)/1.2 var(--serif);color:#1a120c}
+.bsps p{margin-top:6px;color:#43342a}
+
+.tagfallband{background:radial-gradient(ellipse 60% 80% at 20% 40%,#2c1d14,var(--ink) 74%)}
+.tagfallband .zwei{align-items:center}
+.tagfallband img{width:100%;height:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+
+.tagtisch :focus-visible,.tagwoche :focus-visible{outline:3px solid #ffd48a;outline-offset:2px}
+.tagakte h2:focus-visible{outline:0}
+.zettel :focus-visible,.kaltage :focus-visible,.kalkopf :focus-visible{outline-color:#a3171a}
+
+/* ---------- Schmal ---------- */
+@media (min-width:1240px) and (min-height:900px){.tagleute{gap:18px}}
+@media (max-width:1000px){
+  .wochenplan li,.wochenplan li:nth-child(n+5){grid-column:span 4}
+  .bsps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .tagtisch{padding:78px 14px 56px}
+  body:has(.langbar) .tagtisch{padding-top:calc(78px + var(--sprachschild,62px))}
+  .taggrund::before{background-image:linear-gradient(180deg,rgba(11,9,8,.62) 0,rgba(11,9,8,.2) 24%,rgba(11,9,8,.36) 100%),url(../img/tisch_h.webp)}
+  .tagkopf .lead{font-size:17px;line-height:1.5}
+  .tagspiel{grid-template-columns:minmax(0,1fr);grid-template-areas:"fall" "plan" "rechts";grid-template-rows:none;gap:18px;margin-top:20px}
+  .tagplan{top:0;z-index:5;width:calc(100% + 28px);margin:0 -14px;padding:10px 14px 2px;justify-self:stretch;background:#1c110b}
+  .tagplan::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(180deg,#1c110b,rgba(28,17,11,0));pointer-events:none}
+  .tagplan .tagblatt{width:min(100%,calc(44svh*1.3333));margin:0 auto;transform:none;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+  .tagleiste{margin-top:8px;gap:2px 10px;justify-content:center}
+  .taguhren{gap:6px;flex:1 0 100%;justify-content:center}
+  .taguhr{flex:0 1 auto;gap:6px;min-height:44px;padding:3px 11px 3px 4px;font-size:15px;white-space:nowrap}
+  .taguhr svg{width:36px;height:36px}
+  .taguhr small{font-size:12px}
+  .taguhr:nth-last-child(n+4),.taguhr:nth-last-child(n+4)~.taguhr{flex:1 1 0;justify-content:center;gap:4px;padding:3px 6px 3px 3px;font-size:14px}   /* vier Uhrzeiten (Sonntag) */
+  .taguhr:nth-last-child(n+4) svg,.taguhr:nth-last-child(n+4)~.taguhr svg{width:27px;height:27px}
+  .schild{gap:0 4px}
+  .schild b{font-size:13.5px}
+  .schild em,.schild i{font-size:12px}
+  .flach em{flex:0 0 auto}
+  .flach em span{display:none}
+  .eng em{display:none}
+  .schild i{padding:0 5px 1px}
+  .marke small{font-size:12px;top:calc(100% - 2px)}
+  .tagpaare>span{padding:1px 6px}
+  .tagpaare .siegel{width:21px}
+  .tagpaare b{font-size:17px}
+  .satz{font-size:17px;padding-right:4px}
+  .tagakte{padding:20px 18px 22px}
+  .tagnamen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tagmehr{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:13px}
+  .tagmehr img{aspect-ratio:1}
+  .tagname{font-size:15.5px;hyphens:auto}
+  .tagname .siegel{width:34px}
+  .wochenplan{gap:20px}
+  .wochenplan li,.wochenplan li:nth-child(n+5){grid-column:1/-1}
+  .wochenplan a{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:18px;align-items:start}
+  .wochenplan img{grid-row:1/5;align-self:center}
+  .wochenplan .wtag{margin-top:0}
+  .kalender{grid-template-columns:minmax(0,1fr);align-items:start}
+  #tagkal{padding:12px 10px 16px}
+  .bspw{grid-template-columns:minmax(0,1fr)}
+}
+/* Handy quer: Plan links, Zettel rechts */
+@media (max-height:520px) and (min-width:600px){
+  .tagtisch{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .tagspiel{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"fall fall" "plan rechts";gap:16px 18px}
+  .tagplan{top:6px;width:calc((100svh - 74px)*1.3333);max-width:54vw;margin:0;padding:0;background:none}
+  .tagplan::after{display:none}
+  .tagplan .tagblatt{width:100%}
+  .tagleiste{margin-top:4px;flex-wrap:nowrap}
+  .taguhren{flex:0 1 auto}
+  .taguhr{padding:4px 12px;font-size:14px;white-space:nowrap}
+  .taguhr svg{display:none}
+  .tagalle{font-size:0;white-space:nowrap}
+  .schild b{font-size:13.5px}
+  .schild em,.schild i{font-size:12px}
+  .tagalle::after{content:attr(data-k);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+}
+@media (prefers-reduced-motion:reduce){.marke,.wochenplan img{transition:none}}
+.nadel{fill:#a3171a;stroke:#6b0d0f;stroke-width:2;filter:drop-shadow(0 4px 3px rgba(20,8,2,.45))}

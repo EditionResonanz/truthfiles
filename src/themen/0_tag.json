@@ -1,0 +1,1396 @@
+{
+ "id": "tag",
+ "bild": "lp/tag/titel",
+ "og": "lp/tag/og_{l}.jpg",
+ "de": {
+  "slug": "raetsel-des-tages",
+  "fuss": "Rätsel des Tages",
+  "title": "Rätsel des Tages: tägliches Logikrätsel online | Truth Files",
+  "description": "Jeden Tag ein neues Logikrätsel: Etwas verschwindet, alle reden, genau eine Person lügt. Kostenlos, ohne Anmeldung, montags leicht, sonntags sehr schwer.",
+  "h1": "Rätsel des Tages: Wer lügt?",
+  "lead": "Etwas ist verschwunden. Jeder sagt, wo er war, und genau eine Person lügt. Jeden Tag um Mitternacht kommt ein neues Rätsel.",
+  "btn": "Zum Rätsel von heute",
+  "auf_raetsel": [
+   "Jeden Tag ein neues Rätsel",
+   "Im Rätsel des Tages sagen vier bis sechs Leute, wo sie waren. Eine Person lügt, und der Grundriss verrät sie. Montag ist es leicht, Sonntag sehr schwer.",
+   "Zum Rätsel des Tages"
+  ],
+  "ui": {
+   "nr": "Nr. {n}",
+   "uebung": "Übungsrätsel",
+   "stufe": "Schwierigkeit",
+   "stufen": [
+    "leicht",
+    "mittel",
+    "schwer",
+    "sehr schwer"
+   ],
+   "zahl": [
+    "",
+    "",
+    "zwei",
+    "drei",
+    "vier",
+    "fünf",
+    "sechs",
+    "sieben",
+    "acht"
+   ],
+   "tat": "Um {t} Uhr verschwindet {D} {aus}.",
+   "leute": "{n} Leute kommen infrage. Genau eine Person lügt, und wer lügt, hat gestohlen.",
+   "regeln_h": "Drei Regeln",
+   "regeln": [
+    "Genau eine Person lügt. Mindestens einer ihrer Sätze ist falsch. Alle anderen sagen in jedem Satz die Wahrheit.",
+    "Von einer Uhrzeit zur nächsten kommt man höchstens einen Raum weiter, durch eine Tür oder über eine Treppe.",
+    "Zwei Leute, die zur selben Zeit im selben Raum sind, sehen sich."
+   ],
+   "tipp": "Tipp einen Satz an. Der Plan zeigt dir, was er behauptet.",
+   "alle_k": "Alle zeigen",
+   "aus_k": "Leeren",
+   "mehr": "Lust auf mehr als ein Rätsel? In einem ganzen Fall verhörst du die Verdächtigen selbst und hörst ihre Stimmen.",
+   "alle_an": "Alle Sätze auf den Plan",
+   "alle_aus": "Plan leeren",
+   "tatort": "Tatort",
+   "plan": "Grundriss: {n}",
+   "uhren": "Uhrzeit auf dem Plan",
+   "zeit": "{t} Uhr",
+   "tatzeit": "Tatzeit",
+   "allein": "allein",
+   "nie": "nie hier",
+   "zwei_nie": "nie begegnet",
+   "vermerk": [
+    "kein Vermerk",
+    "glaubhaft",
+    "verdächtig"
+   ],
+   "vermerk_l": "{F}, Vermerk",
+   "frage_h": "Wer lügt?",
+   "frage_p": "Such Sätze, die nicht zusammenpassen. Wer in jedem dieser Widersprüche steckt, hat gelogen.",
+   "verdacht": "{F} soll gelogen haben?",
+   "ja": "Ja, anklagen",
+   "nein": "Noch nicht",
+   "falsch_h": "Falscher Verdacht.",
+   "falsch": "Auch ohne {F4} passt der Abend nicht zusammen. {E}",
+   "hinweis": "Hinweis",
+   "hinweis_n": "Hinweis {n} von {m}",
+   "folge": "Was über {F4} gesagt wird, passt nicht zusammen. Vergleiche die Uhrzeiten.",
+   "zaehle": "Zähl nach, wer um {t} Uhr {wo} gewesen ist.",
+   "treffe": "Vergleiche, wo {P} und {Q} zur selben Zeit gewesen sind.",
+   "also": "{E} Also lügt {L}.",
+   "noch": "Noch ein Widerspruch: {E} Also lügt {L}.",
+   "oder": "oder",
+   "logik": "Jeder dieser Widersprüche braucht eine Lüge, und nur {F} steckt in allen. {F} hat gelogen.",
+   "gel_h": "{F} hat gelogen.",
+   "gel_p": "Um {t} Uhr war {F} allein {wo} und nahm {D4}.",
+   "stempel": "Gelogen",
+   "warum": "So verrät sich die Lüge",
+   "schluss": "Nur {F} steckt in jedem dieser Widersprüche.",
+   "erg": "Gelöst {v}, in {z}, {h}.",
+   "versuch": [
+    "",
+    "beim ersten Verdacht",
+    "beim zweiten Verdacht",
+    "beim dritten Verdacht",
+    "beim vierten Verdacht",
+    "beim fünften Verdacht",
+    "beim sechsten Verdacht"
+   ],
+   "minuten": "{z} Minuten",
+   "stunde": "mehr als einer Stunde",
+   "hilfe": [
+    "ohne Hinweis",
+    "mit einem Hinweis",
+    "mit {n} Hinweisen"
+   ],
+   "serie": "{n} Tage in Folge gelöst.",
+   "abend": "Den wahren Abend ansehen",
+   "teilen": "Ergebnis teilen",
+   "kopiert": "Kopiert. Du kannst es jetzt einfügen.",
+   "teiltext": "Truth Files, Rätsel des Tages {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "naechstes": "Das nächste Rätsel kommt in {h} Std. {m} Min.",
+   "heute": "Zum Rätsel von heute",
+   "fehler": "Das Rätsel lässt sich gerade nicht laden. Prüfe die Verbindung.",
+   "nochmal": "Noch einmal laden",
+   "kommt": "Dieses Rätsel kommt erst noch. Hier ist das von heute.",
+   "ton_an": "Ton einschalten",
+   "ton_aus": "Ton ausschalten",
+   "kal": "Kalender",
+   "vor": "Vorheriger Monat",
+   "nach": "Nächster Monat",
+   "geloest": "gelöst",
+   "offen": "offen",
+   "ohne": "Zum Mitspielen braucht die Seite JavaScript. Das Beispiel weiter unten kannst du auch so lösen."
+  },
+  "satz": {
+   "w": [
+    "Um {t} Uhr war ich {wo}.",
+    "Ich war um {t} Uhr {wo}."
+   ],
+   "a": [
+    "Um {t} Uhr war ich allein {wo}.",
+    "Ich war um {t} Uhr {wo}, ganz allein."
+   ],
+   "s": [
+    "Um {t} Uhr war ich {wo} und habe dort {P4} gesehen.",
+    "{P4} habe ich um {t} Uhr {wo} getroffen.",
+    "Um {t} Uhr traf ich {wo} {P4}."
+   ],
+   "b": [
+    "Von {t1} bis {t2} Uhr war ich {wo}.",
+    "Ich bin von {t1} bis {t2} Uhr {wo} geblieben."
+   ],
+   "i": [
+    "Ich war die ganze Zeit {wo}.",
+    "Ich habe den ganzen Abend {wo} verbracht."
+   ],
+   "n": [
+    "{wen} habe ich den ganzen Abend nicht betreten.",
+    "Ich war heute Abend kein einziges Mal {wo}."
+   ],
+   "x": [
+    "{P4} habe ich den ganzen Abend nicht gesehen.",
+    "{P} und ich sind uns den ganzen Abend nicht begegnet."
+   ],
+   "z2": [
+    "Um {t} Uhr waren wir {wo} zu zweit."
+   ],
+   "z3": [
+    "Um {t} Uhr waren wir {wo} zu dritt."
+   ],
+   "z4": [
+    "Um {t} Uhr waren wir {wo} zu viert."
+   ]
+  },
+  "grund": {
+   "ort1": "{F} will um {t} Uhr {wo1} gewesen sein. {B} hat {F4} zur selben Zeit {wo2} gesehen.",
+   "ort2": "{A} will {F4} um {t} Uhr {wo1} gesehen haben, {B} aber {wo2}.",
+   "weit": "Um {t1} Uhr soll {F} {wo1} gewesen sein, um {t2} Uhr {wo2}. Das sind {d} Räume weiter, {max}.",
+   "max": [
+    "",
+    "möglich ist höchstens einer",
+    "möglich sind höchstens zwei",
+    "möglich sind höchstens drei"
+   ],
+   "allein1": "{C} will um {t} Uhr allein {wo} gewesen sein. {F} will zur selben Zeit auch dort gewesen sein.",
+   "allein2": "{C} will um {t} Uhr allein {wo} gewesen sein. {B} hat dort aber {F4} gesehen.",
+   "nie": "{F} will nie {wo} gewesen sein. {B} hat {F4} aber um {t} Uhr dort gesehen.",
+   "weg_a": "Um {t1} Uhr soll {F} {wo1} gewesen sein, um {t2} Uhr {wo2}. Dann kann {F} um {t} Uhr nur {wo} gewesen sein. Dort will aber {C} allein gewesen sein.",
+   "weg_n": "Um {t1} Uhr soll {F} {wo1} gewesen sein, um {t2} Uhr {wo2}. Dann kann {F} um {t} Uhr nur {wo} gewesen sein, will aber den ganzen Abend nie dort gewesen sein.",
+   "nichtsah": "{P} will {Q4} den ganzen Abend nicht gesehen haben. Um {t} Uhr sollen aber beide {wo} gewesen sein.",
+   "zuviel": "{P} zählt um {t} Uhr {wo} {k} Leute. Nach den anderen Aussagen waren es mindestens {k1}."
+  },
+  "bsp_h": "So findest du die Lüge: ein Beispiel",
+  "bsp_p": "Um 22 Uhr verschwindet in der Villa ein Brieföffner aus dem Salon. Vier Leute sagen aus.",
+  "bsp": [
+   [
+    "Der Butler",
+    "Um 22 Uhr war ich in der Küche."
+   ],
+   [
+    "Die Köchin",
+    "Um 21:45 Uhr war ich im Wintergarten und habe dort den Notar gesehen."
+   ],
+   [
+    "Der Gärtner",
+    "Um 22 Uhr war ich allein in der Diele."
+   ],
+   [
+    "Der Notar",
+    "Um 22 Uhr war ich in der Diele."
+   ]
+  ],
+  "bsp_s": [
+   [
+    "Such zwei Sätze, die nicht zusammenpassen",
+    "Der Gärtner will um 22 Uhr allein in der Diele gewesen sein, der Notar will zur selben Zeit auch dort gewesen sein. Einer von beiden lügt."
+   ],
+   [
+    "Such den nächsten Widerspruch",
+    "Um 21:45 Uhr sah die Köchin den Notar im Wintergarten. Von dort geht es nur durch den Salon in die Diele, das sind zwei Räume weiter. Möglich ist höchstens einer. Also lügt die Köchin oder der Notar."
+   ],
+   [
+    "Wer steckt in beiden?",
+    "Nur der Notar. Er hat gelogen, und der Brieföffner steckt in seiner Tasche."
+   ]
+  ],
+  "bsp_alt": "Grundriss der Villa am See mit Küche, Diele, Bibliothek, Salon und Wintergarten",
+  "woche_h": "Sieben Orte, von leicht bis sehr schwer",
+  "woche_p": "Am Montag beginnt die Woche mit vier Leuten in der Villa am See. Am Sonntag stehen im alten Schloss sechs Leute und vier Uhrzeiten vor dir. An jedem Ort wartet ein Übungsrätsel.",
+  "tage": [
+   "Montag",
+   "Dienstag",
+   "Mittwoch",
+   "Donnerstag",
+   "Freitag",
+   "Samstag",
+   "Sonntag"
+  ],
+  "tag_z": "{n} Leute, {s}",
+  "ueben": "Üben",
+  "kal_h": "Einen Tag verpasst?",
+  "kal_p": "Alle vergangenen Rätsel bleiben im Kalender. Was du gelöst hast, bekommt ein Siegel. Das merkt sich nur dein Browser.",
+  "fall_h": "Ein Rätsel dauert Minuten, ein Fall einen ganzen Abend",
+  "fall_p": "Hier sagt jeder nur ein oder zwei Sätze. In „{fall}“ verhörst du {p} Menschen selbst und hörst ihre Stimmen, sicherst {i} Indizien und deckst {lu} Lügen auf. Der Fall beruht auf einem wahren Verbrechen und dauert 1,5 bis 3 Stunden.",
+  "fall_btn": "Fall beginnen, Akt I gratis",
+  "fall_btn2": "Kurze Krimirätsel",
+  "fakten_h": "Zum Rätsel des Tages",
+  "fakten": [
+   [
+    "Neu",
+    "jeden Tag um Mitternacht, nach deiner Uhr"
+   ],
+   [
+    "Dauer",
+    "montags wenige Minuten, sonntags deutlich länger"
+   ],
+   [
+    "Preis",
+    "gratis, ohne Anmeldung"
+   ],
+   [
+    "Personen",
+    "allein oder gemeinsam vor einem Bildschirm"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch, Spanisch"
+   ]
+  ],
+  "faq_h": "Fragen zum Rätsel des Tages",
+  "faq": [
+   {
+    "q": "Wann kommt das nächste Rätsel?",
+    "a": "Jeden Tag um Mitternacht nach der Uhr deines Geräts. Vergangene Rätsel bleiben im Kalender, du kannst sie jederzeit nachholen."
+   },
+   {
+    "q": "Gibt es immer genau eine Lösung?",
+    "a": "Ja. Jedes Rätsel wird vorher von zwei Programmen durchgerechnet. Nur wenn man die Aussage einer einzigen Person weglässt, passt alles andere zusammen. Raten musst du nie."
+   },
+   {
+    "q": "Was mache ich, wenn ich nicht weiterkomme?",
+    "a": "Der Hinweis hilft Schritt für Schritt: Erst sagt er, worauf du achten solltest, dann zeigt er einen Widerspruch nach dem anderen. So kommt jeder ans Ziel."
+   },
+   {
+    "q": "Kostet das Rätsel des Tages etwas?",
+    "a": "Nein. Es ist gratis, ohne Anmeldung und ohne Werbung anderer Firmen. Deine Ergebnisse bleiben in deinem Browser."
+   },
+   {
+    "q": "Was hat das mit Truth Files zu tun?",
+    "a": "Truth Files ist ein Krimispiel nach wahren historischen Fällen. Das Tagesrätsel übt nur einen Griff daraus, das Vergleichen von Aussagen. In einem ganzen Fall verhörst du die Leute selbst, sicherst Spuren und erhebst am Ende Anklage."
+   }
+  ],
+  "schluss_h": "Morgen verschwindet wieder etwas"
+ },
+ "en": {
+  "slug": "riddle-of-the-day",
+  "fuss": "Riddle of the day",
+  "title": "Riddle of the Day: A Daily Deduction Puzzle | Truth Files",
+  "description": "A new deduction puzzle every day: something goes missing, everyone talks, and exactly one person is lying. Free, no sign-up, easy on Monday, very hard on Sunday.",
+  "h1": "Riddle of the Day: Who Is Lying?",
+  "lead": "Something has gone missing. Everyone says where they were, and exactly one person is lying. There is a new puzzle every day at midnight.",
+  "btn": "Play today’s riddle",
+  "auf_raetsel": [
+   "A new riddle every day",
+   "In the Riddle of the Day, four to six people say where they were. One of them is lying, and the floor plan gives them away. Monday is easy, Sunday is very hard.",
+   "Go to the Riddle of the Day"
+  ],
+  "ui": {
+   "nr": "No. {n}",
+   "uebung": "Practice puzzle",
+   "stufe": "Difficulty",
+   "stufen": [
+    "easy",
+    "medium",
+    "hard",
+    "very hard"
+   ],
+   "zahl": [
+    "",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight"
+   ],
+   "tat": "At {t} p.m., {D} disappears {aus}.",
+   "leute": "{n} people could have done it. Exactly one of them is lying, and the liar is the thief.",
+   "regeln_h": "Three rules",
+   "regeln": [
+    "Exactly one person is lying. At least one of that person’s statements is false. Everyone else tells the truth in every sentence.",
+    "From one time to the next, nobody gets further than one room, through a door or by the stairs.",
+    "People who are in the same room at the same time see each other."
+   ],
+   "tipp": "Tap a statement. The plan shows you what it claims.",
+   "alle_k": "Show all",
+   "aus_k": "Clear",
+   "mehr": "Want more than a riddle? In a full case you question the suspects yourself and hear their voices.",
+   "alle_an": "Put every statement on the plan",
+   "alle_aus": "Clear the plan",
+   "tatort": "Theft",
+   "plan": "Floor plan: {n}",
+   "uhren": "Time shown on the plan",
+   "zeit": "{t} p.m.",
+   "tatzeit": "the theft",
+   "allein": "alone",
+   "nie": "never here",
+   "zwei_nie": "never met",
+   "vermerk": [
+    "no note",
+    "credible",
+    "suspicious"
+   ],
+   "vermerk_l": "{F}, note",
+   "frage_h": "Who is lying?",
+   "frage_p": "Look for statements that cannot both be true. Whoever is part of every contradiction is the liar.",
+   "verdacht": "You think {F} lied?",
+   "ja": "Yes, accuse",
+   "nein": "Not yet",
+   "falsch_h": "Wrong suspect.",
+   "falsch": "Even without {F}, the evening does not add up. {E}",
+   "hinweis": "Hint",
+   "hinweis_n": "Hint {n} of {m}",
+   "folge": "What people say about {F} does not add up. Compare the times.",
+   "zaehle": "Count how many people were {wo} at {t}.",
+   "treffe": "Compare where {P} and {Q} were at the same time.",
+   "also": "{E} So {L} is lying.",
+   "noch": "Here is another contradiction. {E} So {L} is lying.",
+   "oder": "or",
+   "logik": "Each of these contradictions needs a lie, and only {F} is part of all of them. {F} lied.",
+   "gel_h": "{F} lied.",
+   "gel_p": "At {t} {F} was alone {wo} and took {D}.",
+   "stempel": "A lie",
+   "warum": "How the lie gives itself away",
+   "schluss": "Only {F} is part of every one of these contradictions.",
+   "erg": "Solved {v}, in {z}, {h}.",
+   "versuch": [
+    "",
+    "on the first accusation",
+    "on the second accusation",
+    "on the third accusation",
+    "on the fourth accusation",
+    "on the fifth accusation",
+    "on the sixth accusation"
+   ],
+   "minuten": "{z} minutes",
+   "stunde": "more than an hour",
+   "hilfe": [
+    "without a hint",
+    "with one hint",
+    "with {n} hints"
+   ],
+   "serie": "{n} days solved in a row.",
+   "abend": "Watch what really happened",
+   "teilen": "Share your result",
+   "kopiert": "Copied. You can paste it now.",
+   "teiltext": "Truth Files, Riddle of the Day {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "naechstes": "The next riddle arrives in {h} h {m} min.",
+   "heute": "Go to today’s riddle",
+   "fehler": "The riddle cannot be loaded right now. Please check your connection.",
+   "nochmal": "Try again",
+   "kommt": "That riddle is still to come. Here is today’s.",
+   "ton_an": "Turn sound on",
+   "ton_aus": "Turn sound off",
+   "kal": "Calendar",
+   "vor": "Previous month",
+   "nach": "Next month",
+   "geloest": "solved",
+   "offen": "open",
+   "ohne": "You need JavaScript to play. The example further down works without it."
+  },
+  "satz": {
+   "w": [
+    "At {t} I was {wo}.",
+    "I was {wo} at {t}."
+   ],
+   "a": [
+    "At {t} I was alone {wo}.",
+    "I was {wo} at {t}, all by myself."
+   ],
+   "s": [
+    "At {t} I was {wo}, and I saw {P} there.",
+    "I met {P} {wo} at {t}."
+   ],
+   "b": [
+    "From {t1} to {t2} I was {wo}.",
+    "I stayed {wo} from {t1} to {t2}."
+   ],
+   "i": [
+    "I was {wo} the whole time.",
+    "I spent the whole evening {wo}."
+   ],
+   "n": [
+    "I did not set foot {wo} all evening.",
+    "I was never {wo} tonight."
+   ],
+   "x": [
+    "I did not see {P} all evening.",
+    "{P} and I never crossed paths tonight."
+   ],
+   "z2": [
+    "At {t} there were two of us {wo}."
+   ],
+   "z3": [
+    "At {t} there were three of us {wo}."
+   ],
+   "z4": [
+    "At {t} there were four of us {wo}."
+   ]
+  },
+  "grund": {
+   "ort1": "{F} claims to have been {wo1} at {t}. {B} saw {F} {wo2} at the same time.",
+   "ort2": "{A} says {F} was {wo1} at {t}, but {B} says {wo2}.",
+   "weit": "{F} is said to have been {wo1} at {t1} and {wo2} at {t2}. That is {d} rooms away, and {max}.",
+   "max": [
+    "",
+    "nobody can get further than one",
+    "nobody can get further than two in that time",
+    "nobody can get further than three in that time"
+   ],
+   "allein1": "{C} claims to have been alone {wo} at {t}. {F} claims to have been there at the same time.",
+   "allein2": "{C} claims to have been alone {wo} at {t}. {B} saw {F} there.",
+   "nie": "{F} claims never to have been {wo}. {B} saw {F} there at {t}.",
+   "weg_a": "{F} is said to have been {wo1} at {t1} and {wo2} at {t2}. So at {t} {F} can only have been {wo}. But {C} claims to have been alone there.",
+   "weg_n": "{F} is said to have been {wo1} at {t1} and {wo2} at {t2}. So at {t} {F} can only have been {wo}, but claims never to have been there.",
+   "nichtsah": "{P} claims not to have seen {Q} all evening. But at {t} both are said to have been {wo}.",
+   "zuviel": "{P} counts {k} people {wo} at {t}. According to the others, there were at least {k1}."
+  },
+  "bsp_h": "How to find the lie: an example",
+  "bsp_p": "At 10:00 p.m. a letter opener disappears from the drawing room of the villa. Four people make a statement.",
+  "bsp": [
+   [
+    "The butler",
+    "At 10:00 I was in the kitchen."
+   ],
+   [
+    "The cook",
+    "At 9:45 I was in the conservatory, and I saw the notary there."
+   ],
+   [
+    "The gardener",
+    "At 10:00 I was alone in the hall."
+   ],
+   [
+    "The notary",
+    "At 10:00 I was in the hall."
+   ]
+  ],
+  "bsp_s": [
+   [
+    "Find two statements that cannot both be true",
+    "The gardener claims to have been alone in the hall at 10:00, and the notary claims to have been there at the same time. One of them is lying."
+   ],
+   [
+    "Find the next contradiction",
+    "At 9:45 the cook saw the notary in the conservatory. The only way from there to the hall leads through the drawing room, so the hall is two rooms away. Nobody can get further than one. So the cook or the notary is lying."
+   ],
+   [
+    "Who is part of both?",
+    "Only the notary, so the notary lied and has the letter opener."
+   ]
+  ],
+  "bsp_alt": "Floor plan of the villa on the lake with kitchen, hall, library, drawing room and conservatory",
+  "woche_h": "Seven places, from easy to very hard",
+  "woche_p": "On Monday the week starts with four people in the villa on the lake. On Sunday the old castle confronts you with six people and four different times. Every place has a practice puzzle.",
+  "tage": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday",
+   "Sunday"
+  ],
+  "tag_z": "{n} people, {s}",
+  "ueben": "Practice",
+  "kal_h": "Missed a day?",
+  "kal_p": "All past riddles stay in the calendar. The ones you have solved get a seal. Only your browser remembers that.",
+  "fall_h": "A riddle takes minutes, a case takes a whole evening",
+  "fall_p": "Here, everyone says just one or two sentences. In “{fall}” you question {p} people yourself and hear their voices, secure {i} pieces of evidence and expose {lu} lies. The case is based on a real crime and takes 1.5 to 3 hours.",
+  "fall_btn": "Start the case, Act I free",
+  "fall_btn2": "Short mystery riddles",
+  "fakten_h": "About the riddle of the day",
+  "fakten": [
+   [
+    "New",
+    "every day at midnight, by your clock"
+   ],
+   [
+    "Length",
+    "a few minutes on Monday, much longer on Sunday"
+   ],
+   [
+    "Price",
+    "free, no sign-up"
+   ],
+   [
+    "Players",
+    "alone or together in front of one screen"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian, Spanish"
+   ]
+  ],
+  "faq_h": "Questions about the riddle of the day",
+  "faq": [
+   {
+    "q": "When does the next riddle come out?",
+    "a": "Every day at midnight by the clock of your device. Past riddles stay in the calendar, so you can catch up at any time."
+   },
+   {
+    "q": "Is there always exactly one solution?",
+    "a": "Yes. Two programs check every riddle in advance. Everything fits together only if you leave out the statement of one single person. You never have to guess."
+   },
+   {
+    "q": "What if I get stuck?",
+    "a": "The hints help you step by step. The first one tells you what to look at, the next ones show you one contradiction after another. Everyone gets there in the end."
+   },
+   {
+    "q": "Does the riddle of the day cost anything?",
+    "a": "No. It is free, without an account and without ads from other companies. Your results stay in your browser."
+   },
+   {
+    "q": "What does this have to do with Truth Files?",
+    "a": "Truth Files is a detective game based on real historical cases. The daily riddle trains just one skill from it, comparing statements. In a full case you question people yourself, secure evidence and make a charge at the end."
+   }
+  ],
+  "schluss_h": "Tomorrow, something else goes missing"
+ },
+ "fr": {
+  "slug": "enigme-du-jour",
+  "fuss": "Énigme du jour",
+  "title": "Énigme du jour : une énigme logique chaque jour | Truth Files",
+  "description": "Chaque jour, une nouvelle énigme logique : un objet disparaît, tout le monde parle, une seule personne ment. Gratuit, sans inscription, facile le lundi, très difficile le dimanche.",
+  "h1": "Énigme du jour : qui ment ?",
+  "lead": "Un objet a disparu. Chacun dit où il était, et une seule personne ment. Une nouvelle énigme vous attend chaque jour à minuit.",
+  "btn": "Résoudre l’énigme du jour",
+  "auf_raetsel": [
+   "Une nouvelle énigme chaque jour",
+   "Dans l’énigme du jour, quatre à six personnes disent où elles étaient. L’une d’elles ment, et le plan des lieux la trahit. Le lundi est facile, le dimanche très difficile.",
+   "Voir l’énigme du jour"
+  ],
+  "ui": {
+   "nr": "n° {n}",
+   "uebung": "Énigme d’entraînement",
+   "stufe": "Difficulté",
+   "stufen": [
+    "facile",
+    "moyenne",
+    "difficile",
+    "très difficile"
+   ],
+   "zahl": [
+    "",
+    "une",
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit"
+   ],
+   "tat": "À {t}, quelqu’un vole {D} {wo}.",
+   "leute": "{n} personnes ont pu le faire. Une seule ment, et c’est elle qui a volé.",
+   "regeln_h": "Trois règles",
+   "regeln": [
+    "Une seule personne ment. Au moins une de ses phrases est fausse. Toutes les autres disent la vérité dans chaque phrase.",
+    "D’un horaire au suivant, on ne peut avancer que d’une pièce, par une porte ou un escalier.",
+    "Les personnes qui sont dans la même pièce au même moment se voient."
+   ],
+   "tipp": "Touchez une phrase. Le plan vous montre ce qu’elle affirme.",
+   "alle_k": "Tout montrer",
+   "aus_k": "Vider",
+   "mehr": "Envie de plus qu’une énigme ? Dans une affaire complète, vous interrogez vous-même les suspects et entendez leurs voix.",
+   "alle_an": "Mettre toutes les phrases sur le plan",
+   "alle_aus": "Vider le plan",
+   "tatort": "Vol",
+   "plan": "Plan : {n}",
+   "uhren": "Heure affichée sur le plan",
+   "zeit": "{t}",
+   "tatzeit": "le vol",
+   "allein": "sans témoin",
+   "nie": "jamais ici",
+   "zwei_nie": "jamais croisés",
+   "vermerk": [
+    "sans note",
+    "crédible",
+    "suspect"
+   ],
+   "vermerk_l": "{F}, note",
+   "frage_h": "Qui ment ?",
+   "frage_p": "Cherchez les phrases qui ne vont pas ensemble. La personne mêlée à chacune de ces contradictions a menti.",
+   "verdacht": "{F} aurait menti ?",
+   "ja": "Oui, accuser",
+   "nein": "Pas encore",
+   "falsch_h": "Mauvaise piste.",
+   "falsch": "Même sans {F}, la soirée ne tient pas debout. {E}",
+   "hinweis": "Indice",
+   "hinweis_n": "Indice {n} sur {m}",
+   "folge": "Ce que l’on dit sur {F} ne colle pas. Comparez les heures.",
+   "zaehle": "Comptez combien de personnes étaient {wo} à {t}.",
+   "treffe": "Comparez où se trouvaient {P} et {Q} au même moment.",
+   "also": "{E} Donc {L} ment.",
+   "noch": "Encore une contradiction. {E} Donc {L} ment.",
+   "oder": "ou",
+   "logik": "Chacune de ces contradictions suppose un mensonge, et seule une personne est mêlée à toutes : {F}.",
+   "gel_h": "{F} a menti.",
+   "gel_p": "À {t}, {F} était {wo} sans témoin et a pris {D}.",
+   "stempel": "Mensonge",
+   "warum": "Ce qui trahit le mensonge",
+   "schluss": "Une seule personne est mêlée à toutes ces contradictions : {F}.",
+   "erg": "Résolue {v}, en {z}, {h}.",
+   "versuch": [
+    "",
+    "à la première accusation",
+    "à la deuxième accusation",
+    "à la troisième accusation",
+    "à la quatrième accusation",
+    "à la cinquième accusation",
+    "à la sixième accusation"
+   ],
+   "minuten": "{m} min {s} s",
+   "stunde": "plus d’une heure",
+   "hilfe": [
+    "sans indice",
+    "avec un indice",
+    "avec {n} indices"
+   ],
+   "serie": "{n} jours résolus d’affilée.",
+   "abend": "Revoir ce qui s’est vraiment passé",
+   "teilen": "Partager le résultat",
+   "kopiert": "Copié. Vous pouvez le coller.",
+   "teiltext": "Truth Files, énigme du jour {nr} : {ort}\n{bild}  {erg}\n{u}",
+   "naechstes": "La prochaine énigme arrive dans {h} h {m} min.",
+   "heute": "Aller à l’énigme du jour",
+   "fehler": "Impossible de charger l’énigme pour le moment. Vérifiez la connexion.",
+   "nochmal": "Réessayer",
+   "kommt": "Cette énigme n’est pas encore parue. Voici celle d’aujourd’hui.",
+   "ton_an": "Activer le son",
+   "ton_aus": "Couper le son",
+   "kal": "Calendrier",
+   "vor": "Mois précédent",
+   "nach": "Mois suivant",
+   "geloest": "résolue",
+   "offen": "à résoudre",
+   "ohne": "Il faut JavaScript pour jouer. L’exemple plus bas se résout aussi sans."
+  },
+  "satz": {
+   "w": [
+    "À {t}, j’étais {wo}.",
+    "J’étais {wo} à {t}."
+   ],
+   "a": [
+    "À {t}, j’étais [ich:seul|seule] {wo}.",
+    "J’étais {wo} à {t}, sans personne d’autre."
+   ],
+   "s": [
+    "À {t}, j’étais {wo} et j’y ai vu {P}.",
+    "J’ai croisé {P} {wo} à {t}."
+   ],
+   "b": [
+    "De {t1} à {t2}, j’étais {wo}.",
+    "Je suis [ich:resté|restée] {wo} de {t1} à {t2}."
+   ],
+   "i": [
+    "J’étais {wo} tout le temps.",
+    "J’ai passé toute la soirée {wo}."
+   ],
+   "n": [
+    "Je n’ai pas mis les pieds {wo} de toute la soirée.",
+    "Je ne suis jamais [ich:allé|allée] {wo} ce soir."
+   ],
+   "x": [
+    "Je n’ai pas vu {P} de toute la soirée.",
+    "Je n’ai croisé {P} à aucun moment de la soirée."
+   ],
+   "z2": [
+    "À {t}, nous étions deux {wo}."
+   ],
+   "z3": [
+    "À {t}, nous étions trois {wo}."
+   ],
+   "z4": [
+    "À {t}, nous étions quatre {wo}."
+   ]
+  },
+  "grund": {
+   "ort1": "{F} dit avoir été {wo1} à {t}. {B} dit pourtant avoir vu {F} {wo2} à la même heure.",
+   "ort2": "Selon {A}, {F} était {wo1} à {t}. Selon {B}, [F:il|elle] était {wo2}.",
+   "weit": "{F} aurait été {wo1} à {t1} et {wo2} à {t2}. Il y a {d} pièces d’écart, et {max}.",
+   "max": [
+    "",
+    "on ne peut avancer que d’une",
+    "on ne peut avancer que de deux en ce laps de temps",
+    "on ne peut avancer que de trois en ce laps de temps"
+   ],
+   "allein1": "{C} dit avoir été [C:seul|seule] {wo} à {t}. {F} dit y avoir été à la même heure.",
+   "allein2": "{C} dit avoir été [C:seul|seule] {wo} à {t}. {B} dit pourtant y avoir vu {F}.",
+   "nie": "{F} dit n’avoir jamais été {wo}. {B} dit pourtant y avoir vu {F} à {t}.",
+   "weg_a": "{F} aurait été {wo1} à {t1} et {wo2} à {t2}. À {t}, [F:il|elle] n’a donc pu être que {wo}. Or {C} dit y avoir été [C:seul|seule].",
+   "weg_n": "{F} aurait été {wo1} à {t1} et {wo2} à {t2}. À {t}, [F:il|elle] n’a donc pu être que {wo}. Or [F:il|elle] dit n’y avoir jamais été.",
+   "nichtsah": "{P} dit ne pas avoir vu {Q} de la soirée. Pourtant, à {t}, {P} et {Q} auraient été {wo}.",
+   "zuviel": "{P} compte {k} personnes {wo} à {t}. D’après les autres, il y en avait au moins {k1}."
+  },
+  "bsp_h": "Comment trouver le mensonge : un exemple",
+  "bsp_p": "À 22 h, un coupe-papier disparaît dans le salon de la villa. Quatre personnes témoignent.",
+  "bsp": [
+   [
+    "Le majordome",
+    "À 22 h, j’étais dans la cuisine."
+   ],
+   [
+    "La cuisinière",
+    "À 21 h 45, j’étais dans le jardin d’hiver et j’y ai vu le notaire."
+   ],
+   [
+    "Le jardinier",
+    "À 22 h, j’étais seul dans le vestibule."
+   ],
+   [
+    "Le notaire",
+    "À 22 h, j’étais dans le vestibule."
+   ]
+  ],
+  "bsp_s": [
+   [
+    "Cherchez deux phrases qui ne vont pas ensemble",
+    "Le jardinier dit avoir été seul dans le vestibule à 22 h, le notaire dit y avoir été à la même heure. L’un des deux ment."
+   ],
+   [
+    "Cherchez la contradiction suivante",
+    "À 21 h 45, la cuisinière a vu le notaire dans le jardin d’hiver. De là, on ne rejoint le vestibule qu’en passant par le salon, il est donc deux pièces plus loin. On ne peut avancer que d’une. Donc la cuisinière ou le notaire ment."
+   ],
+   [
+    "Qui est mêlé aux deux ?",
+    "Seulement le notaire. Il a menti, et le coupe-papier est dans sa poche."
+   ]
+  ],
+  "bsp_alt": "Plan de la villa du lac avec cuisine, vestibule, bibliothèque, salon et jardin d’hiver",
+  "woche_h": "Sept lieux, de facile à très difficile",
+  "woche_p": "Le lundi, la semaine commence avec quatre personnes dans la villa du lac. Le dimanche, le vieux château vous oppose six personnes et quatre horaires. Chaque lieu a son énigme d’entraînement.",
+  "tage": [
+   "Lundi",
+   "Mardi",
+   "Mercredi",
+   "Jeudi",
+   "Vendredi",
+   "Samedi",
+   "Dimanche"
+  ],
+  "tag_z": "{n} personnes, {s}",
+  "ueben": "S’entraîner",
+  "kal_h": "Un jour manqué ?",
+  "kal_p": "Toutes les énigmes passées restent dans le calendrier. Celles que vous avez résolues reçoivent un sceau. Seul votre navigateur s’en souvient.",
+  "fall_h": "Une énigme prend quelques minutes, une affaire toute une soirée",
+  "fall_p": "Ici, chacun ne dit qu’une ou deux phrases. Dans « {fall} », vous interrogez vous-même {p} personnes et vous entendez leurs voix, vous relevez {i} indices et vous démasquez {lu} mensonges. L’affaire s’inspire d’un crime réel et dure de 1 h 30 à 3 h.",
+  "fall_btn": "Commencer l’affaire, acte I gratuit",
+  "fall_btn2": "Courtes énigmes policières",
+  "fakten_h": "À propos de l’énigme du jour",
+  "fakten": [
+   [
+    "Nouveau",
+    "chaque jour à minuit, à votre heure"
+   ],
+   [
+    "Durée",
+    "quelques minutes le lundi, bien plus le dimanche"
+   ],
+   [
+    "Prix",
+    "gratuit, sans inscription"
+   ],
+   [
+    "Joueurs",
+    "seul ou à plusieurs devant un écran"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien, espagnol"
+   ]
+  ],
+  "faq_h": "Questions sur l’énigme du jour",
+  "faq": [
+   {
+    "q": "Quand arrive la prochaine énigme ?",
+    "a": "Chaque jour à minuit, à l’heure de votre appareil. Les énigmes passées restent dans le calendrier, vous pouvez les rattraper à tout moment."
+   },
+   {
+    "q": "Y a-t-il toujours une seule solution ?",
+    "a": "Oui. Deux programmes vérifient chaque énigme à l’avance. Tout concorde uniquement si l’on écarte le témoignage d’une seule personne. Il n’est jamais nécessaire de deviner."
+   },
+   {
+    "q": "Et si je suis bloqué ?",
+    "a": "Les indices vous aident pas à pas : le premier vous dit où regarder, les suivants montrent les contradictions l’une après l’autre. Tout le monde arrive au bout."
+   },
+   {
+    "q": "L’énigme du jour est-elle payante ?",
+    "a": "Non. Elle est gratuite, sans inscription et sans publicité d’autres sociétés. Vos résultats restent dans votre navigateur."
+   },
+   {
+    "q": "Quel est le lien avec Truth Files ?",
+    "a": "Truth Files est un jeu d’enquête inspiré d’affaires historiques réelles. L’énigme du jour n’en exerce qu’un seul geste, comparer les témoignages. Dans une affaire entière, vous interrogez les gens vous-même, vous relevez des indices et vous portez l’accusation à la fin."
+   }
+  ],
+  "schluss_h": "Demain, autre chose disparaîtra"
+ },
+ "it": {
+  "slug": "enigma-del-giorno",
+  "fuss": "Enigma del giorno",
+  "title": "Enigma del giorno: enigmi logici da risolvere online | Truth Files",
+  "description": "Ogni giorno un nuovo enigma logico: qualcosa sparisce, tutti parlano e una sola persona mente. Gratis, senza registrazione, facile il lunedì, molto difficile la domenica.",
+  "h1": "Enigma del giorno: chi mente?",
+  "lead": "È sparito qualcosa. Ognuno dice dov’era, e una sola persona mente. Ogni giorno a mezzanotte arriva un nuovo enigma.",
+  "btn": "Risolvi l’enigma di oggi",
+  "auf_raetsel": [
+   "Ogni giorno un nuovo enigma",
+   "Nell’enigma del giorno da quattro a sei persone dicono dov’erano. Una mente, e la pianta la tradisce. Il lunedì è facile, la domenica molto difficile.",
+   "Vai all’enigma del giorno"
+  ],
+  "ui": {
+   "nr": "n. {n}",
+   "uebung": "Enigma di prova",
+   "stufe": "Difficoltà",
+   "stufen": [
+    "facile",
+    "media",
+    "difficile",
+    "molto difficile"
+   ],
+   "zahl": [
+    "",
+    "una",
+    "due",
+    "tre",
+    "quattro",
+    "cinque",
+    "sei",
+    "sette",
+    "otto"
+   ],
+   "tat": "Alle {t} {D} sparisce {aus}.",
+   "leute": "{n} persone sono sospette. Una sola mente, e chi mente ha rubato.",
+   "regeln_h": "Tre regole",
+   "regeln": [
+    "Una sola persona mente. Almeno una delle sue frasi è falsa. Tutte le altre dicono la verità in ogni frase.",
+    "Da un orario al successivo si può avanzare al massimo di una stanza, passando per una porta o una scala.",
+    "Le persone che si trovano nella stessa stanza alla stessa ora si vedono."
+   ],
+   "tipp": "Tocca una frase. La pianta ti mostra che cosa afferma.",
+   "alle_k": "Mostra tutte",
+   "aus_k": "Svuota",
+   "mehr": "Vuoi più di un enigma? In un caso completo interroghi tu i sospettati e ne senti le voci.",
+   "alle_an": "Metti tutte le frasi sulla pianta",
+   "alle_aus": "Svuota la pianta",
+   "tatort": "Furto",
+   "plan": "Pianta: {n}",
+   "uhren": "Ora mostrata sulla pianta",
+   "zeit": "{t}",
+   "tatzeit": "il furto",
+   "allein": "senza altri",
+   "nie": "mai qui",
+   "zwei_nie": "mai incontrati",
+   "vermerk": [
+    "nessuna nota",
+    "credibile",
+    "sospetto"
+   ],
+   "vermerk_l": "{F}, nota",
+   "frage_h": "Chi mente?",
+   "frage_p": "Cerca le frasi che non possono stare insieme. Chi compare in ognuna di queste contraddizioni ha mentito.",
+   "verdacht": "Pensi che {F} abbia mentito?",
+   "ja": "Sì, accusa",
+   "nein": "Non ancora",
+   "falsch_h": "Pista sbagliata.",
+   "falsch": "Anche senza {F} la serata non torna. {E}",
+   "hinweis": "Indizio",
+   "hinweis_n": "Indizio {n} di {m}",
+   "folge": "C’è qualcosa che non torna, e riguarda {F}. Confronta gli orari.",
+   "zaehle": "Conta quante persone erano {wo} alle {t}.",
+   "treffe": "Confronta dove si trovavano {P} e {Q} alla stessa ora.",
+   "also": "{E} Quindi mente {L}.",
+   "noch": "C’è un’altra contraddizione. {E} Quindi mente {L}.",
+   "oder": "o",
+   "logik": "Ognuna di queste contraddizioni richiede una bugia, e solo {F} compare in tutte. Ha mentito {F}.",
+   "gel_h": "{F} ha mentito.",
+   "gel_p": "Alle {t} {F} era {wo}, senza testimoni, e ha preso {D}.",
+   "stempel": "Bugia",
+   "warum": "Che cosa tradisce la bugia",
+   "schluss": "Solo {F} compare in ognuna di queste contraddizioni.",
+   "erg": "Risolto {v}, in {z}, {h}.",
+   "versuch": [
+    "",
+    "alla prima accusa",
+    "alla seconda accusa",
+    "alla terza accusa",
+    "alla quarta accusa",
+    "alla quinta accusa",
+    "alla sesta accusa"
+   ],
+   "minuten": "{z} minuti",
+   "stunde": "più di un’ora",
+   "hilfe": [
+    "senza indizi",
+    "con un indizio",
+    "con {n} indizi"
+   ],
+   "serie": "{n} giorni risolti di fila.",
+   "abend": "Rivedi che cosa è successo davvero",
+   "teilen": "Condividi il risultato",
+   "kopiert": "Copiato. Ora puoi incollarlo.",
+   "teiltext": "Truth Files, enigma del giorno {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "naechstes": "Il prossimo enigma arriva tra {h} h {m} min.",
+   "heute": "Vai all’enigma di oggi",
+   "fehler": "Ora non è possibile caricare l’enigma. Controlla la connessione.",
+   "nochmal": "Riprova",
+   "kommt": "Questo enigma deve ancora uscire. Ecco quello di oggi.",
+   "ton_an": "Attiva l’audio",
+   "ton_aus": "Disattiva l’audio",
+   "kal": "Calendario",
+   "vor": "Mese precedente",
+   "nach": "Mese successivo",
+   "geloest": "risolto",
+   "offen": "da risolvere",
+   "ohne": "Per giocare serve JavaScript. L’esempio più in basso si risolve anche senza."
+  },
+  "satz": {
+   "w": [
+    "Alle {t} ero {wo}.",
+    "Ero {wo} alle {t}."
+   ],
+   "a": [
+    "Alle {t} ero [ich:da solo|da sola] {wo}.",
+    "Ero {wo} alle {t}, senza nessun altro."
+   ],
+   "s": [
+    "Alle {t} ero {wo} e lì ho visto {P}.",
+    "Ho incontrato {P} {wo} alle {t}."
+   ],
+   "b": [
+    "Dalle {t1} alle {t2} ero {wo}.",
+    "Sono [ich:rimasto|rimasta] {wo} dalle {t1} alle {t2}."
+   ],
+   "i": [
+    "Sono [ich:stato|stata] {wo} tutto il tempo.",
+    "Ho passato tutta la sera {wo}."
+   ],
+   "n": [
+    "Non ho messo piede {wo} per tutta la sera.",
+    "Stasera non sono mai [ich:stato|stata] {wo}."
+   ],
+   "x": [
+    "Non ho visto {P} per tutta la sera.",
+    "Stasera non ho mai incontrato {P}."
+   ],
+   "z2": [
+    "Alle {t} eravamo in due {wo}."
+   ],
+   "z3": [
+    "Alle {t} eravamo in tre {wo}."
+   ],
+   "z4": [
+    "Alle {t} eravamo in quattro {wo}."
+   ]
+  },
+  "grund": {
+   "ort1": "{F} dice di essere [F:stato|stata] {wo1} alle {t}. {B} però dice di aver visto {F} {wo2} alla stessa ora.",
+   "ort2": "Secondo {A}, alle {t} {F} era {wo1}. Secondo {B}, era {wo2}.",
+   "weit": "{F} sarebbe [F:stato|stata] {wo1} alle {t1} e {wo2} alle {t2}. Sono {d} stanze di distanza, e {max}.",
+   "max": [
+    "",
+    "si può avanzare al massimo di una",
+    "in quel tempo si può avanzare al massimo di due",
+    "in quel tempo si può avanzare al massimo di tre"
+   ],
+   "allein1": "{C} dice che alle {t} era [C:da solo|da sola] {wo}. {F} dice di essere [F:stato|stata] lì alla stessa ora.",
+   "allein2": "{C} dice che alle {t} era [C:da solo|da sola] {wo}. {B} però dice di aver visto lì {F}.",
+   "nie": "{F} dice di non essere mai [F:stato|stata] {wo}. {B} però dice di aver visto lì {F} alle {t}.",
+   "weg_a": "{F} sarebbe [F:stato|stata] {wo1} alle {t1} e {wo2} alle {t2}. Quindi alle {t} poteva essere solo {wo}. Lì però {C} dice che era [C:da solo|da sola].",
+   "weg_n": "{F} sarebbe [F:stato|stata] {wo1} alle {t1} e {wo2} alle {t2}. Quindi alle {t} poteva essere solo {wo}, dove però dice di non essere mai [F:stato|stata].",
+   "nichtsah": "{P} dice di non aver visto {Q} per tutta la sera. Eppure alle {t} {P} e {Q} sarebbero stati {wo}.",
+   "zuviel": "{P} conta {k} persone {wo} alle {t}. Secondo gli altri erano almeno {k1}."
+  },
+  "bsp_h": "Come trovare la bugia: un esempio",
+  "bsp_p": "Alle 22:00 un tagliacarte sparisce dal salotto della villa. Quattro persone danno la loro versione.",
+  "bsp": [
+   [
+    "Il maggiordomo",
+    "Alle 22:00 ero in cucina."
+   ],
+   [
+    "La cuoca",
+    "Alle 21:45 ero nel giardino d’inverno e lì ho visto il notaio."
+   ],
+   [
+    "Il giardiniere",
+    "Alle 22:00 ero da solo nell’ingresso."
+   ],
+   [
+    "Il notaio",
+    "Alle 22:00 ero nell’ingresso."
+   ]
+  ],
+  "bsp_s": [
+   [
+    "Cerca due frasi che non possono stare insieme",
+    "Il giardiniere dice che alle 22:00 era da solo nell’ingresso, il notaio dice di essere stato lì alla stessa ora. Uno dei due mente."
+   ],
+   [
+    "Cerca la contraddizione successiva",
+    "Alle 21:45 la cuoca ha visto il notaio nel giardino d’inverno. Da lì si arriva nell’ingresso solo passando dal salotto, quindi è due stanze più in là. Si può avanzare al massimo di una. Quindi mente la cuoca o il notaio."
+   ],
+   [
+    "Chi compare in entrambe?",
+    "Solo il notaio. Ha mentito, e il tagliacarte è nella sua tasca."
+   ]
+  ],
+  "bsp_alt": "Pianta della villa sul lago con cucina, ingresso, biblioteca, salotto e giardino d’inverno",
+  "woche_h": "Sette luoghi, da facile a molto difficile",
+  "woche_p": "Il lunedì la settimana comincia con quattro persone nella villa sul lago. La domenica, nel vecchio castello, ti aspettano sei persone e quattro orari. In ogni luogo c’è un enigma di prova.",
+  "tage": [
+   "Lunedì",
+   "Martedì",
+   "Mercoledì",
+   "Giovedì",
+   "Venerdì",
+   "Sabato",
+   "Domenica"
+  ],
+  "tag_z": "{n} persone, {s}",
+  "ueben": "Prova",
+  "kal_h": "Hai saltato un giorno?",
+  "kal_p": "Tutti gli enigmi passati restano nel calendario. Quelli che hai risolto ricevono un sigillo. Lo ricorda solo il tuo browser.",
+  "fall_h": "Un enigma dura pochi minuti, un caso una serata intera",
+  "fall_p": "Qui ognuno dice solo una o due frasi. In «{fall}» interroghi di persona {p} persone e ne senti la voce, raccogli {i} indizi e smascheri {lu} bugie. Il caso si basa su un crimine vero e dura da 1,5 a 3 ore.",
+  "fall_btn": "Inizia il caso, atto I gratis",
+  "fall_btn2": "Brevi enigmi polizieschi",
+  "fakten_h": "L’enigma del giorno in breve",
+  "fakten": [
+   [
+    "Nuovo",
+    "ogni giorno a mezzanotte, secondo il tuo orologio"
+   ],
+   [
+    "Durata",
+    "pochi minuti il lunedì, molto di più la domenica"
+   ],
+   [
+    "Prezzo",
+    "gratis, senza registrazione"
+   ],
+   [
+    "Persone",
+    "da soli o insieme davanti a uno schermo"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese, spagnolo"
+   ]
+  ],
+  "faq_h": "Domande sull’enigma del giorno",
+  "faq": [
+   {
+    "q": "Quando arriva il prossimo enigma?",
+    "a": "Ogni giorno a mezzanotte, secondo l’orologio del tuo dispositivo. Gli enigmi passati restano nel calendario e puoi recuperarli quando vuoi."
+   },
+   {
+    "q": "C’è sempre una sola soluzione?",
+    "a": "Sì. Due programmi controllano ogni enigma in anticipo. Tutto torna solo se si toglie la deposizione di un’unica persona. Non devi mai tirare a indovinare."
+   },
+   {
+    "q": "E se non riesco ad andare avanti?",
+    "a": "Gli indizi ti aiutano passo dopo passo: il primo ti dice a che cosa fare attenzione, i successivi mostrano una contraddizione dopo l’altra. Così tutti arrivano alla fine."
+   },
+   {
+    "q": "L’enigma del giorno costa qualcosa?",
+    "a": "No. È gratis, senza registrazione e senza pubblicità di altre aziende. I tuoi risultati restano nel tuo browser."
+   },
+   {
+    "q": "Che cosa c’entra con Truth Files?",
+    "a": "Truth Files è un gioco investigativo basato su veri casi storici. L’enigma del giorno allena una sola abilità, confrontare le deposizioni. In un caso intero interroghi tu le persone, raccogli gli indizi e alla fine formuli l’accusa."
+   }
+  ],
+  "schluss_h": "Domani sparirà qualcos’altro"
+ },
+ "es": {
+  "slug": "acertijo-del-dia",
+  "fuss": "Acertijo del día",
+  "title": "Acertijo del día: un caso de lógica nuevo cada día | Truth Files",
+  "description": "Cada día un nuevo acertijo de lógica: algo desaparece, todos hablan y solo una persona miente. Gratis, sin registro, fácil los lunes, muy difícil los domingos.",
+  "h1": "Acertijo del día: ¿quién miente?",
+  "lead": "Algo ha desaparecido. Cada uno dice dónde estaba y solo una persona miente. Cada día a medianoche llega un acertijo nuevo.",
+  "btn": "Ir al acertijo de hoy",
+  "auf_raetsel": [
+   "Un acertijo nuevo cada día",
+   "En el acertijo del día, de cuatro a seis personas dicen dónde estaban. Una miente, y el plano la delata. El lunes es fácil, el domingo muy difícil.",
+   "Ir al acertijo del día"
+  ],
+  "ui": {
+   "nr": "n.º {n}",
+   "uebung": "Acertijo de práctica",
+   "stufe": "Dificultad",
+   "stufen": [
+    "fácil",
+    "media",
+    "difícil",
+    "muy difícil"
+   ],
+   "zahl": [
+    "",
+    "una",
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco",
+    "seis",
+    "siete",
+    "ocho"
+   ],
+   "tat": "A las {t} desaparece {D} {aus}.",
+   "leute": "Hay {n} personas sospechosas. Solo una miente, y quien miente ha robado.",
+   "regeln_h": "Tres reglas",
+   "regeln": [
+    "Solo una persona miente. Al menos una de sus frases es falsa. Las demás dicen la verdad en cada frase.",
+    "De una hora a la siguiente se puede avanzar como mucho una sala, por una puerta o una escalera.",
+    "Quienes están en la misma sala a la misma hora se ven."
+   ],
+   "tipp": "Toca una frase. El plano te muestra lo que afirma.",
+   "alle_k": "Ver todas",
+   "aus_k": "Vaciar",
+   "mehr": "¿Quieres más que un acertijo? En un caso completo interrogas tú a los sospechosos y oyes sus voces.",
+   "alle_an": "Poner todas las frases en el plano",
+   "alle_aus": "Vaciar el plano",
+   "tatort": "Robo",
+   "plan": "Plano: {n}",
+   "uhren": "Hora que muestra el plano",
+   "zeit": "{t}",
+   "tatzeit": "el robo",
+   "allein": "a solas",
+   "nie": "nunca aquí",
+   "zwei_nie": "no se vieron",
+   "vermerk": [
+    "sin nota",
+    "creíble",
+    "sospechoso"
+   ],
+   "vermerk_l": "{F}, nota",
+   "frage_h": "¿Quién miente?",
+   "frage_p": "Busca frases que no puedan ser ciertas a la vez. Quien aparece en todas esas contradicciones ha mentido.",
+   "verdacht": "¿Crees que mintió {F}?",
+   "ja": "Sí, acusar",
+   "nein": "Todavía no",
+   "falsch_h": "Pista falsa.",
+   "falsch": "Ni siquiera sin {F} encaja la noche. {E}",
+   "hinweis": "Pista",
+   "hinweis_n": "Pista {n} de {m}",
+   "folge": "Lo que se dice sobre {F} no encaja. Compara las horas.",
+   "zaehle": "Cuenta cuántas personas había {wo} a las {t}.",
+   "treffe": "Compara dónde estaban {P} y {Q} a la misma hora.",
+   "also": "{E} Así que miente {L}.",
+   "noch": "Hay otra contradicción. {E} Así que miente {L}.",
+   "oder": "o",
+   "logik": "Cada una de estas contradicciones necesita una mentira, y solo {F} aparece en todas. Mintió {F}.",
+   "gel_h": "{F} mintió.",
+   "gel_p": "A las {t} {F} estaba a solas {wo} y se llevó {D}.",
+   "stempel": "Mentira",
+   "warum": "Lo que delata la mentira",
+   "schluss": "Solo {F} aparece en todas estas contradicciones.",
+   "erg": "Resuelto {v}, en {z}, {h}.",
+   "versuch": [
+    "",
+    "a la primera acusación",
+    "a la segunda acusación",
+    "a la tercera acusación",
+    "a la cuarta acusación",
+    "a la quinta acusación",
+    "a la sexta acusación"
+   ],
+   "minuten": "{z} minutos",
+   "stunde": "más de una hora",
+   "hilfe": [
+    "sin pistas",
+    "con una pista",
+    "con {n} pistas"
+   ],
+   "serie": "{n} días seguidos resueltos.",
+   "abend": "Ver lo que pasó de verdad",
+   "teilen": "Compartir el resultado",
+   "kopiert": "Copiado. Ya puedes pegarlo.",
+   "teiltext": "Truth Files, acertijo del día {nr}: {ort}\n{bild}  {erg}\n{u}",
+   "naechstes": "El próximo acertijo llega en {h} h {m} min.",
+   "heute": "Ir al acertijo de hoy",
+   "fehler": "Ahora no se puede cargar el acertijo. Comprueba la conexión.",
+   "nochmal": "Volver a intentar",
+   "kommt": "Ese acertijo aún no ha salido. Aquí tienes el de hoy.",
+   "ton_an": "Activar el sonido",
+   "ton_aus": "Quitar el sonido",
+   "kal": "Calendario",
+   "vor": "Mes anterior",
+   "nach": "Mes siguiente",
+   "geloest": "resuelto",
+   "offen": "por resolver",
+   "ohne": "Para jugar hace falta JavaScript. El ejemplo de más abajo se puede resolver sin él."
+  },
+  "satz": {
+   "w": [
+    "A las {t} estaba {wo}.",
+    "Estaba {wo} a las {t}."
+   ],
+   "a": [
+    "A las {t} estaba a solas {wo}.",
+    "Estaba {wo} a las {t}, sin nadie más."
+   ],
+   "s": [
+    "A las {t} estaba {wo} y allí vi {P4}.",
+    "Coincidí con {P} {wo} a las {t}."
+   ],
+   "b": [
+    "De {t1} a {t2} estuve {wo}.",
+    "Me quedé {wo} de {t1} a {t2}."
+   ],
+   "i": [
+    "Estuve {wo} todo el tiempo.",
+    "Pasé toda la noche {wo}."
+   ],
+   "n": [
+    "No pisé {wen} en toda la noche.",
+    "Esta noche no estuve {wo} en ningún momento."
+   ],
+   "x": [
+    "No vi {P4} en toda la noche.",
+    "No me crucé con {P} en toda la noche."
+   ],
+   "z2": [
+    "A las {t} éramos dos {wo}."
+   ],
+   "z3": [
+    "A las {t} éramos tres {wo}."
+   ],
+   "z4": [
+    "A las {t} éramos cuatro {wo}."
+   ]
+  },
+  "grund": {
+   "ort1": "{F} dice que estaba {wo1} a las {t}. {B}, en cambio, dice que vio {F4} {wo2} a la misma hora.",
+   "ort2": "Según {A}, {F} estaba {wo1} a las {t}. Según {B}, estaba {wo2}.",
+   "weit": "{F} habría estado {wo1} a las {t1} y {wo2} a las {t2}. Son {d} salas de distancia, y {max}.",
+   "max": [
+    "",
+    "se puede avanzar una como mucho",
+    "en ese tiempo se puede avanzar dos como mucho",
+    "en ese tiempo se puede avanzar tres como mucho"
+   ],
+   "allein1": "{C} dice que estaba a solas {wo} a las {t}. {F} dice que estaba allí a la misma hora.",
+   "allein2": "{C} dice que estaba a solas {wo} a las {t}. {B}, en cambio, dice que vio allí {F4}.",
+   "nie": "{F} dice que nunca estuvo {wo}. {B}, en cambio, dice que vio allí {F4} a las {t}.",
+   "weg_a": "{F} habría estado {wo1} a las {t1} y {wo2} a las {t2}. Entonces, a las {t} solo pudo estar {wo}. Pero {C} dice que allí estaba a solas.",
+   "weg_n": "{F} habría estado {wo1} a las {t1} y {wo2} a las {t2}. Entonces, a las {t} solo pudo estar {wo}, pero dice que nunca estuvo allí.",
+   "nichtsah": "{P} dice que no vio {Q4} en toda la noche. Sin embargo, a las {t} {P} y {Q} habrían estado {wo}.",
+   "zuviel": "{P} cuenta {k} personas {wo} a las {t}. Según los demás, había al menos {k1}."
+  },
+  "bsp_h": "Cómo encontrar la mentira: un ejemplo",
+  "bsp_p": "A las 22:00 desaparece un abrecartas del salón de la villa. Cuatro personas declaran.",
+  "bsp": [
+   [
+    "El mayordomo",
+    "A las 22:00 estaba en la cocina."
+   ],
+   [
+    "La cocinera",
+    "A las 21:45 estaba en el invernadero y allí vi al notario."
+   ],
+   [
+    "El jardinero",
+    "A las 22:00 estaba a solas en el vestíbulo."
+   ],
+   [
+    "El notario",
+    "A las 22:00 estaba en el vestíbulo."
+   ]
+  ],
+  "bsp_s": [
+   [
+    "Busca dos frases que no puedan ser ciertas a la vez",
+    "El jardinero dice que a las 22:00 estaba a solas en el vestíbulo y el notario dice que estaba allí a la misma hora. Uno de los dos miente."
+   ],
+   [
+    "Busca la siguiente contradicción",
+    "A las 21:45 la cocinera vio al notario en el invernadero. Desde allí solo se llega al vestíbulo pasando por el salón, así que está a dos salas. Se puede avanzar una como mucho. Así que miente la cocinera o el notario."
+   ],
+   [
+    "¿Quién aparece en las dos?",
+    "Solo el notario. Mintió, y el abrecartas está en su bolsillo."
+   ]
+  ],
+  "bsp_alt": "Plano de la villa del lago con cocina, vestíbulo, biblioteca, salón e invernadero",
+  "woche_h": "Siete lugares, de fácil a muy difícil",
+  "woche_p": "El lunes, la semana empieza con cuatro personas en la villa del lago. El domingo, en el viejo castillo, te esperan seis personas y cuatro horas distintas. En cada lugar hay un acertijo de práctica.",
+  "tage": [
+   "Lunes",
+   "Martes",
+   "Miércoles",
+   "Jueves",
+   "Viernes",
+   "Sábado",
+   "Domingo"
+  ],
+  "tag_z": "{n} personas, {s}",
+  "ueben": "Practicar",
+  "kal_h": "¿Te perdiste un día?",
+  "kal_p": "Todos los acertijos pasados siguen en el calendario. Los que has resuelto llevan un sello. Solo lo recuerda tu navegador.",
+  "fall_h": "Un acertijo dura minutos, un caso toda una noche",
+  "fall_p": "Aquí cada uno dice solo una o dos frases. En «{fall}» interrogas tú a {p} personas y oyes sus voces, reúnes {i} pruebas y destapas {lu} mentiras. El caso se basa en un crimen real y dura de 1,5 a 3 horas.",
+  "fall_btn": "Empezar el caso, Acto I gratis",
+  "fall_btn2": "Enigmas policiales cortos",
+  "fakten_h": "El acertijo del día en breve",
+  "fakten": [
+   [
+    "Nuevo",
+    "cada día a medianoche, según tu reloj"
+   ],
+   [
+    "Duración",
+    "pocos minutos el lunes, bastante más el domingo"
+   ],
+   [
+    "Precio",
+    "gratis, sin registro"
+   ],
+   [
+    "Personas",
+    "a solas o en grupo ante una pantalla"
+   ],
+   [
+    "Idiomas",
+    "español, alemán, inglés, francés, italiano"
+   ]
+  ],
+  "faq_h": "Preguntas sobre el acertijo del día",
+  "faq": [
+   {
+    "q": "¿Cuándo sale el próximo acertijo?",
+    "a": "Cada día a medianoche, según el reloj de tu dispositivo. Los acertijos pasados siguen en el calendario y puedes recuperarlos cuando quieras."
+   },
+   {
+    "q": "¿Hay siempre una única solución?",
+    "a": "Sí. Dos programas comprueban cada acertijo de antemano. Todo encaja solo si se descarta la declaración de una única persona. Nunca hace falta adivinar."
+   },
+   {
+    "q": "¿Y si me atasco?",
+    "a": "Las pistas te ayudan paso a paso: la primera te dice en qué fijarte y las siguientes muestran una contradicción tras otra. Así todo el mundo llega al final."
+   },
+   {
+    "q": "¿Cuesta algo el acertijo del día?",
+    "a": "No. Es gratis, sin registro y sin publicidad de otras empresas. Tus resultados se quedan en tu navegador."
+   },
+   {
+    "q": "¿Qué tiene que ver con Truth Files?",
+    "a": "Truth Files es un juego de detectives basado en casos históricos reales. El acertijo del día entrena una sola destreza, comparar declaraciones. En un caso completo interrogas tú a la gente, reúnes pruebas y al final presentas la acusación."
+   }
+  ],
+  "schluss_h": "Mañana desaparecerá otra cosa"
+ }
+}
