@@ -1,0 +1,4236 @@
+{
+ "id": "schwer",
+ "bild": "lp/schwer/hafen_g",
+ "og": "lp/schwer/og_{l}.jpg",
+ "quellen": [
+  "https://en.wikipedia.org/wiki/Exeter_Book_Riddles",
+  "https://en.wikipedia.org/wiki/Wason_selection_task",
+  "https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/cases/vucetich.html",
+  "https://apps.dtic.mil/sti/pdfs/ADA045772.pdf",
+  "https://en.wikipedia.org/wiki/Forensic_footwear_evidence",
+  "https://www.merriam-webster.com/dictionary/alibi",
+  "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg",
+  "",
+  "https://www.nationalarchives.gov.uk/explore-the-collection/stories/karl-muller-and-the-fatal-lemon/",
+  "https://en.wikipedia.org/wiki/Grille_(cryptography)",
+  "https://en.wikipedia.org/wiki/Cheryl%27s_Birthday",
+  "https://www.history.com/articles/pope-ring-smashed-after-death",
+  "https://en.wikipedia.org/wiki/The_Hardest_Logic_Puzzle_Ever"
+ ],
+ "loch": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   5
+  ]
+ ],
+ "de": {
+  "slug": "schwere-raetsel-mit-loesung",
+  "fuss": "Schwere Rätsel mit Lösung",
+  "title": "Schwere Rätsel mit Lösung: 12 harte Nüsse für Erwachsene",
+  "description": "Zwölf schwere Rätsel mit Lösung, neu geschrieben und rund um Spuren, Lügen und Verstecke. Drei Hinweise je Rätsel, gratis, auch als PDF zum Ausdrucken.",
+  "h1": "Schwere Rätsel mit Lösung",
+  "lead": "Zwölf neue Rätsel für Erwachsene, fünf kurze und sieben zum Festbeißen. Zu jedem gibt es drei Hinweise, und die Lösung steht gleich darunter.",
+  "btn": "Jetzt ein ganzer Fall, Akt I gratis",
+  "ui": {
+   "liste": "Die zwölf Rätsel",
+   "zu": "Rätsel {n}: {h}",
+   "zu_g": "Rätsel {n}: {h}, gelöst",
+   "zu_l": "Rätsel {n}: {h}, Lösung gelesen",
+   "nr": "Rätsel {n}",
+   "du": [
+    "Du bist",
+    "."
+   ],
+   "pruef": "Prüfen",
+   "leer": "Schreib erst ein Wort in die Lücke.",
+   "hin": [
+    "Erster Hinweis",
+    "Zweiter Hinweis",
+    "Dritter Hinweis"
+   ],
+   "loes": "Lösung",
+   "wahr": "Und das ist wahr:",
+   "quelle": "Quelle",
+   "richtig": [
+    "Richtig.",
+    "Genau.",
+    "Stimmt.",
+    "So ist es."
+   ],
+   "schick": "Rätsel verschicken",
+   "schick_t": "„{h}“. Ein schweres Rätsel für dich:",
+   "kopiert": "Der Link ist kopiert.",
+   "weiter": "Weiter zu Rätsel {n}",
+   "stand": [
+    "Noch keines gelöst.",
+    "1 von 12 gelöst.",
+    "{n} von 12 gelöst."
+   ],
+   "ohne": "Die Hinweise und Lösungen kannst du auch ohne JavaScript aufklappen. Nur die Werkzeuge zum Antippen brauchen es."
+  },
+  "r": [
+   {
+    "h": "Leer und voll",
+    "t": [
+     "Leer lasse ich deinen Blick hinein und dich nicht.",
+     "Gefüllt lasse ich dich hinein und deinen Blick nicht."
+    ],
+    "f": "Was bin ich?",
+    "ok": [
+     "schlüsselloch",
+     "schlüssellöcher",
+     "schloss",
+     "türschloss",
+     "das loch im schloss"
+    ],
+    "nah": [
+     [
+      "schlüssel",
+      "Ganz nah. Der Schlüssel ist das, womit ich gefüllt werde."
+     ],
+     [
+      "tür|haustür|tor|türe",
+      "Ich sitze mitten in ihr."
+     ],
+     [
+      "fenster|fensterscheibe|scheibe|glas",
+      "Durch ein Fenster siehst du immer, ob es leer ist oder nicht. Wer oder was wird denn gefüllt?"
+     ],
+     [
+      "raum|zimmer|haus|wohnung|keller|höhle|tunnel",
+      "Viel kleiner. Ich bin kaum so groß wie dein Daumen."
+     ],
+     [
+      "türspion|spion",
+      "Durch ihn schaust du auch, aber niemand füllt ihn, um hineinzukommen."
+     ],
+     [
+      "auge|pupille",
+      "Schöner Gedanke. Aber in ein Auge kommst du nie hinein."
+     ],
+     [
+      "flasche|becher|tasse|topf|eimer|glas wasser",
+      "Da passt du nicht hinein, ob leer oder voll."
+     ]
+    ],
+    "nein": "Das ist es nicht. Beide Sätze müssen stimmen: leer nur der Blick, gefüllt nur du.",
+    "hin": [
+     "Denk kleiner als an ein Fenster. Ich bin kaum so groß wie dein Daumen.",
+     "Was mich füllt, ist aus Metall und steckt sonst in deiner Tasche.",
+     "Wer neugierig ist, geht vor mir in die Knie."
+    ],
+    "loes": [
+     "Das Schlüsselloch. Ist es leer, kannst du hindurchspähen, aber die Tür bleibt zu. Steckt der Schlüssel darin, siehst du nichts mehr. Dafür kommst du hinein."
+    ],
+    "wahr": "Rätsel, in denen ein Ding von sich selbst erzählt, sind über tausend Jahre alt. Im Exeter-Buch, einer englischen Handschrift aus dem 10. Jahrhundert, stehen mehr als neunzig davon. Eines wird bis heute als Schlüssel gelesen.",
+    "q": "Exeter Book Riddles",
+    "echo": "Schau hindurch. Dahinter liegt das nächste Rätsel."
+   },
+   {
+    "h": "Vier Kisten am Kai",
+    "t": [
+     "Am Kai stehen vier Kisten. In jeder ist entweder Tee oder Tabak, das steht auf dem Deckel. Unter jedem Boden klebt eine Zollmarke, rot oder blau. Zwei Kisten stehen auf dem Kopf, darum siehst du von jeder nur eine Seite.",
+     "Der Zöllner sagt: „Wo Rot klebt, ist Tee drin.“"
+    ],
+    "f": "Welche Kisten musst du umdrehen, um sicher zu wissen, ob das stimmt? Dreh keine mehr als nötig.",
+    "tu": "Tipp die Kisten an, die du umdrehen willst.",
+    "btn": "Diese umdrehen",
+    "deckel": [
+     "Tee",
+     "Tabak"
+    ],
+    "kiste": [
+     "Kiste auf dem Kopf, am Boden eine rote Marke",
+     "Kiste auf dem Kopf, am Boden eine blaue Marke",
+     "Kiste mit der Aufschrift Tee",
+     "Kiste mit der Aufschrift Tabak"
+    ],
+    "grund": {
+     "leer": "Wähl erst mindestens eine Kiste.",
+     "tee": "Der Tee verrät dir nichts: Unter ihm darf Rot oder Blau kleben, beides passt zum Satz.",
+     "blau": "Über Blau hat der Zöllner gar nichts gesagt.",
+     "eine": "Und eine Kiste, die du stehen lässt, könnte ihn noch zum Lügner machen.",
+     "zwei": "Zwei Kisten, die du stehen lässt, könnten ihn noch zum Lügner machen.",
+     "nur_eine": "Damit weißt du es noch nicht sicher. Eine andere Kiste könnte ihn immer noch zum Lügner machen.",
+     "umsonst": "Du wüsstest es sicher, hättest aber mehr Kisten gedreht als nötig."
+    },
+    "hin": [
+     "Frag dich bei jeder Kiste: Könnte das, was ich nicht sehe, den Zöllner zum Lügner machen?",
+     "Unter Tee darf Rot oder Blau kleben. Beides passt zu seinem Satz.",
+     "Gefährlich wird ihm nur eines: Rot und Tabak an derselben Kiste."
+    ],
+    "loes": [
+     "Die Kiste mit der roten Marke und die Kiste mit Tabak. Nur Rot und Tabak an derselben Kiste widerlegen den Satz. In der Kiste mit der roten Marke könnte Tabak sein, unter dem Tabak könnte Rot kleben. Also musst du beide umdrehen.",
+     "Der Tee hilft dir nicht, denn unter ihm darf jede Farbe kleben. Und über Blau hat der Zöllner nichts gesagt."
+    ],
+    "danach": "Unter dem Tabak klebt Rot. Der Zöllner hat gelogen.",
+    "wahr": "Der Psychologe Peter Wason stellte 1966 eine Aufgabe derselben Bauart, mit Karten statt Kisten. Nicht einmal jeder Zehnte fand die Lösung.",
+    "q": "Wason selection task, Wikipedia"
+   },
+   {
+    "h": "Zurückgelassen",
+    "t": [
+     "Du lässt mich zurück und merkst es nicht.",
+     "Staub deckt alles zu. Nur mich deckt er auf."
+    ],
+    "f": "Was bin ich?",
+    "ok": [
+     "fingerabdruck",
+     "fingerabdrücke",
+     "fingerspur",
+     "fingerspuren",
+     "fingerprint",
+     "daumenabdruck",
+     "abdruck meines fingers"
+    ],
+    "nah": [
+     [
+      "spur|spuren",
+      "Genauer. Welche Spur kommt ausgerechnet durch Staub ans Licht?"
+     ],
+     [
+      "abdruck|abdrücke",
+      "Fast. Wovon?"
+     ],
+     [
+      "fußabdruck|fußabdrücke|fußspur|fußspuren|schuhabdruck|schuhabdrücke|schritt|schritte",
+      "Den würde Staub zudecken. Ich komme durch ihn erst zum Vorschein."
+     ],
+     [
+      "schatten",
+      "Den nimmst du mit, sobald du gehst."
+     ],
+     [
+      "haar|haare|schuppen|hautschuppen",
+      "Ein Haar verschwindet unter dem Staub."
+     ],
+     [
+      "geruch|duft|parfüm|schweiß",
+      "Den findet ein Hund, aber kein Staub."
+     ],
+     [
+      "dna|dns",
+      "Auch unsichtbar und auch verräterisch. Aber mit Staub findet dich so niemand."
+     ],
+     [
+      "erinnerung|erinnerungen|vergangenheit",
+      "Schöner Gedanke. Ich bin aber etwas, das auf Glas haftet."
+     ]
+    ],
+    "nein": "Das ist es nicht. Such etwas, das du jeden Tag hinterlässt und das erst durch Staub sichtbar wird.",
+    "hin": [
+     "Heute hast du mich schon hundertfach hinterlassen, wahrscheinlich auch gerade eben.",
+     "Kein anderer Mensch hinterlässt mich genauso wie du.",
+     "Auf Glas halte ich besonders gut. Gesucht werde ich mit Pulver und einem weichen Pinsel."
+    ],
+    "loes": [
+     "Der Fingerabdruck. Er bleibt unbemerkt auf fast allem, was du anfasst. Erst wenn feines Pulver darüberkommt, wird er sichtbar."
+    ],
+    "wahr": "1892 klärte in Argentinien zum ersten Mal ein Fingerabdruck einen Mord auf. Die Täterin hatte bestritten, die Toten berührt zu haben. Als man ihr den Abdruck vorlegte, gestand sie.",
+    "q": "National Library of Medicine",
+    "echo": [
+     "Und hier sind deine. Jede Stelle, die du auf diesem Blatt berührt hast.",
+     "Und hier ist deiner. Du hast ihn gerade eben auf diesem Blatt hinterlassen."
+    ]
+   },
+   {
+    "h": "Die rote Droschke",
+    "t": [
+     "Nach dem Einbruch in die Bank springt ein Mann in eine Droschke. Eine Blumenfrau hat sie wegfahren sehen und sagt: „Sie war rot.“",
+     "In der Stadt fahren hundert Droschken, neunzig schwarze und zehn rote. Jede von ihnen könnte es gewesen sein. Am nächsten Abend lässt der Inspektor alle hundert im selben Licht an ihr vorbeifahren. Von fünf Droschken nennt sie vier richtig, bei den roten wie bei den schwarzen."
+    ],
+    "f": "Wie wahrscheinlich war die Droschke wirklich rot?",
+    "wahl": [
+     "Ungefähr 8 von 10",
+     "Ungefähr 5 von 10",
+     "Ungefähr 3 von 10",
+     "Ungefähr 1 von 10"
+    ],
+    "grund": [
+     "Vier von fünf heißt: So oft erkennt sie eine Droschke richtig. Gefragt ist aber, wie oft ihr „rot“ stimmt. Zähl mit, wie viele schwarze sie für rot hält.",
+     "So schlecht ist ihr Blick nicht, und so viele rote gibt es nicht. Lass in Gedanken alle hundert vorbeifahren.",
+     "",
+     "Das wäre richtig, wenn sie gar nichts gesehen hätte. Ihr Wort zählt aber etwas."
+    ],
+    "hin": [
+     "Rechne mit hundert Droschken statt mit Prozenten.",
+     "Von den zehn roten nennt sie acht rot. Und wie viele der neunzig schwarzen?",
+     "Achtzehn schwarze hält sie für rot. Wie oft sagt sie also „rot“, und wie oft stimmt es?"
+    ],
+    "loes": [
+     "Ungefähr 3 von 10. Von den zehn roten Droschken nennt sie acht rot, von den neunzig schwarzen aber auch achtzehn. Sie sagt also 26 Mal „rot“, und nur acht Mal stimmt es. Das sind 31 Prozent.",
+     "Wahrscheinlich saß der Mann in einer schwarzen Droschke, obwohl die Zeugin meistens recht hat."
+    ],
+    "bild": "Alle hundert Droschken im selben Licht. Umrandet sind die 26, zu denen sie „rot“ sagt. Rot sind davon nur acht.",
+    "wahr": "Amos Tversky und Daniel Kahneman stellten in den Siebzigerjahren eine ganz ähnliche Aufgabe mit Taxis. Die häufigste Antwort war 80 Prozent. Richtig waren 41.",
+    "q": "Tversky und Kahneman, 1977 (PDF)"
+   },
+   {
+    "h": "Drei Spuren im Schnee",
+    "t": [
+     "In der Nacht hat es geschneit. Am Morgen gehen drei Leute zum Brunnen im Hof und wieder fort: die Wirtin kommt aus dem Haus, der Briefträger durchs Tor, der Kutscher aus dem Stall. Um den Brunnen ist der Schnee zertrampelt. Nur an drei Stellen kreuzen sich ihre Spuren, und dort sieht man, wer auf wen getreten ist.",
+     "Der Briefträger trat in die Spur der Wirtin, der Kutscher in die des Briefträgers, die Wirtin in die des Kutschers. Jeder ging also nach einem anderen. Das ist nur möglich, weil jemand am Brunnen gewartet hat, bis die beiden anderen wieder fort waren."
+    ],
+    "f": "Wer?",
+    "wahl": [
+     "Die Wirtin",
+     "Der Briefträger",
+     "Der Kutscher"
+    ],
+    "ort": [
+     "Haus",
+     "Tor",
+     "Stall"
+    ],
+    "wer": [
+     "Wirtin",
+     "Briefträger",
+     "Kutscher"
+    ],
+    "lupe": [
+     "Lupe: oben am Haus trat der Briefträger in die Spur der Wirtin",
+     "Lupe: links unten trat der Kutscher in die Spur des Briefträgers",
+     "Lupe: rechts unten trat die Wirtin in die Spur des Kutschers"
+    ],
+    "alt": "Blick von oben auf einen verschneiten Hof mit einem Brunnen in der Mitte und drei Fußspuren, die einander an drei Stellen kreuzen",
+    "tu": "Tipp auf eine Lupe, um eine Kreuzung aus der Nähe zu sehen.",
+    "worte_h": "Die drei Wege in Worten",
+    "worte": [
+     "Die Wirtin kreuzt auf dem Hinweg die Spur des Briefträgers und auf dem Rückweg die des Kutschers.",
+     "Der Briefträger kreuzt auf dem Hinweg die Spur der Wirtin und auf dem Rückweg die des Kutschers.",
+     "Der Kutscher kreuzt auf dem Hinweg die Spur des Briefträgers und auf dem Rückweg die der Wirtin."
+    ],
+    "grund": [
+     "",
+     "Der Kutscher trat in die Spur, die der Briefträger beim Weggehen hinterließ. Als der Kutscher zum Brunnen kam, war der Briefträger also schon fort.",
+     "Er kam als Letzter. Aber sieh nach, wer beim Weggehen in seine Spur trat."
+    ],
+    "hin": [
+     "Wo sich zwei Spuren kreuzen, ging später, wer oben liegt. Achte auch darauf, ob die Leute gerade zum Brunnen gehen oder von ihm weg.",
+     "Der Briefträger trat auf dem Hinweg in die Spur der Wirtin. Sie war also vor ihm am Brunnen.",
+     "Der Kutscher trat auf dem Hinweg in die Spur, die der Briefträger beim Weggehen hinterlassen hatte. Der eine kam also erst, als der andere fort war. Und wer trat ganz zuletzt in eine fremde Spur?"
+    ],
+    "loes": [
+     "Die Wirtin. Sie war als Erste am Brunnen, denn der Briefträger trat auf dem Hinweg schon in ihre Spur. Als der Kutscher kam, war der Briefträger wieder fort. Und als die Wirtin ging, trat sie in die Spur, die der Kutscher beim Weggehen hinterlassen hatte.",
+     "Sie hat also beide kommen und gehen sehen."
+    ],
+    "wahr": "Gips wird beim Erstarren warm, und das nimmt der Schnee übel. Darum gießt die Spurensicherung Schuhabdrücke im Schnee manchmal mit geschmolzenem Schwefel aus, kurz bevor er fest wird.",
+    "q": "Forensic footwear evidence, Wikipedia"
+   },
+   {
+    "h": "Anderswo",
+    "t": [
+     "Wer mich hat, war nicht dort.",
+     "Wer dort war, hätte mich gern."
+    ],
+    "f": "Was bin ich?",
+    "ok": [
+     "alibi",
+     "alibis",
+     "ein gutes alibi",
+     "wasserdichtes alibi"
+    ],
+    "nah": [
+     [
+      "zeuge|zeugin|zeugen",
+      "Wer einen Zeugen hat, kommt der Sache nah. Wofür braucht man ihn?"
+     ],
+     [
+      "ausrede|ausreden|entschuldigung",
+      "Nah dran. Eine Ausrede kann aber jeder haben, auch wer dort war."
+     ],
+     [
+      "unschuld|gutes gewissen|gewissen|reines gewissen",
+      "Nah dran. Aber unschuldig kann auch sein, wer dort war."
+     ],
+     [
+      "heimweh|sehnsucht|fernweh",
+      "Schöner Gedanke. Es geht aber um einen Ort, an dem niemand gewesen sein will."
+     ],
+     [
+      "ticket|eintrittskarte|karte|souvenir|foto|erinnerung|postkarte",
+      "Wer das hat, war meistens gerade dort."
+     ],
+     [
+      "glück|pech",
+      "Glück hatte er vielleicht. Aber was hat er, wenn die Polizei fragt?"
+     ]
+    ],
+    "nein": "Das ist es nicht. „Dort“ ist ein Ort, an dem hinterher niemand gewesen sein will.",
+    "hin": [
+     "Man kann mich nicht anfassen. Trotzdem kann man mich haben, prüfen und verlieren.",
+     "„Dort“ ist ein Ort, an dem hinterher niemand gewesen sein will.",
+     "Die Polizei fragt nach mir, und oft hängt alles an einer Uhrzeit."
+    ],
+    "loes": [
+     "Das Alibi. Wer eines hat, war zur Tatzeit nachweislich woanders. Und wer am Tatort war, hätte gern eines."
+    ],
+    "wahr": "Alibi ist Latein und heißt „anderswo“. Die Antwort stand also schon als Überschrift über dem Rätsel.",
+    "q": "Merriam-Webster",
+    "echo": [
+     "Dein Alibi",
+     "Am {datum} war die Person an diesem Gerät von {von} bis {bis} Uhr auf dieser Seite und hat gerätselt. Wer hier war, war nicht dort.",
+     "Gilt nur, solange niemand fragt, wer am Gerät saß.",
+     "Am {datum} um {von} Uhr war die Person an diesem Gerät auf dieser Seite und hat gerätselt. Wer hier war, war nicht dort."
+    ]
+   },
+   {
+    "h": "Der letzte Rundgang",
+    "t": [
+     "Der Wachmann des Museums beginnt jeden Abend in der Pforte. Auf seiner Runde geht er durch jede Tür genau einmal, und hinter ihm fällt sie ins Schloss. Damit ihm niemand auflauern kann, nimmt er jede Nacht einen anderen Weg.",
+     "Zwei Diebe kennen nur den Grundriss. Den Weg kennen sie nicht. Trotzdem wissen sie, in welchem Raum die Runde endet."
+    ],
+    "f": "In welchem?",
+    "tu": "Geh die Runde selbst: Tipp auf den nächsten Raum.",
+    "raum": {
+     "P": [
+      "Pforte",
+      "in der Pforte"
+     ],
+     "A": [
+      "Münz\u00adkabinett",
+      "im Münzkabinett"
+     ],
+     "B": [
+      "Karten\u00adzimmer",
+      "im Kartenzimmer"
+     ],
+     "C": [
+      "Porzellan\u00adzimmer",
+      "im Porzellanzimmer"
+     ],
+     "D": [
+      "Biblio\u00adthek",
+      "in der Bibliothek"
+     ],
+     "E": [
+      "Waffen\u00adkammer",
+      "in der Waffenkammer"
+     ],
+     "F": [
+      "Garde\u00adrobe",
+      "in der Garderobe"
+     ],
+     "G": [
+      "Mumien\u00adsaal",
+      "im Mumiensaal"
+     ],
+     "H": [
+      "Ritter\u00adsaal",
+      "im Rittersaal"
+     ]
+    },
+    "start": "Du stehst in der Pforte. Alle 13 Türen sind offen.",
+    "geht": [
+     "Du stehst {wo}. Noch 1 Tür ist offen.",
+     "Du stehst {wo}. Noch {n} Türen sind offen."
+    ],
+    "keine": "Dorthin führt von hier keine offene Tür.",
+    "fest": [
+     "Hier kommst du nicht weiter. Du stehst {wo}, und eine Tür ist noch offen.",
+     "Hier kommst du nicht weiter. Du stehst {wo}, und {n} Türen sind noch offen."
+    ],
+    "ganz": "Alle 13 Türen sind zu, und du stehst {wo}.",
+    "zurueck": "Einen Schritt zurück",
+    "neu": "Von vorn",
+    "wahl_h": "Die Runde endet",
+    "egal": "Das kommt auf den Weg an",
+    "alt": "Grundriss eines Museums mit neun Räumen und dreizehn Türen",
+    "tueren_h": "Die dreizehn Türen in Worten",
+    "tueren": "Die Pforte hat Türen zur Garderobe, zum Rittersaal und zum Mumiensaal. Das Münzkabinett hat Türen zum Kartenzimmer, zum Rittersaal und zur Bibliothek. Der Rittersaal hat außerdem Türen zum Kartenzimmer, zum Porzellanzimmer, zur Bibliothek, zur Waffenkammer, zur Garderobe und zum Mumiensaal. Zwischen Porzellanzimmer und Waffenkammer gibt es eine letzte Tür.",
+    "grund": {
+     "egal": "Das denkt man. Geh zwei verschiedene Runden und vergleich, wo du landest.",
+     "P": "Dort beginnt er. Die Pforte hat drei Türen: einmal hinaus, einmal herein, einmal hinaus. Am Ende ist er wieder draußen.",
+     "sonst": "Zähl die Türen dort: Es sind {n}. So oft er hineingeht, so oft kommt er auch wieder heraus."
+    },
+    "hin": [
+     "Für jeden Raum, durch den er nur hindurchgeht, braucht er zwei Türen: eine hinein, eine hinaus.",
+     "Zähl die Türen jedes Raums. Es kommt darauf an, ob die Zahl gerade oder ungerade ist.",
+     "Nur zwei Räume haben eine ungerade Zahl von Türen. In einem davon beginnt er."
+    ],
+    "loes": [
+     "Im Münzkabinett. Jedes Mal, wenn er einen Raum betritt und wieder verlässt, verbraucht er zwei Türen. Räume mit gerader Türenzahl kann er also immer wieder verlassen. Ungerade viele Türen haben nur zwei Räume: die Pforte, in der er beginnt, und das Münzkabinett. Dort fällt die letzte Tür hinter ihm zu.",
+     "432 verschiedene Runden sind möglich, und alle enden hier."
+    ],
+    "wahr": "Leonhard Euler zeigte 1736 auf dieselbe Weise, dass man nicht über alle sieben Brücken von Königsberg spazieren kann, ohne eine zweimal zu nehmen. Daraus entstand ein ganzer Zweig der Mathematik.",
+    "q": "Seven Bridges of Königsberg, Wikipedia"
+   },
+   {
+    "h": "Vier Lügen und eine Perle",
+    "t": [
+     "Fünf Leute sitzen um einen runden Tisch, und eine Perle ist verschwunden. Vier von ihnen lügen heute Abend. Die Wahrheit sagt nur, wer die Perle hat. Das glaubt ohnehin niemand."
+    ],
+    "f": "Wer hat die Perle?",
+    "tu": "Tipp auf die Person, die sie hat.",
+    "wer": [
+     "Baronin",
+     "Pianist",
+     "Witwe",
+     "Kapitän",
+     "Notar"
+    ],
+    "wahl": [
+     "Die Baronin",
+     "Der Pianist",
+     "Die Witwe",
+     "Der Kapitän",
+     "Der Notar"
+    ],
+    "satz": [
+     "„Der Pianist war es.“",
+     "„Der Kapitän war es.“",
+     "„Wer sie hat, sitzt direkt neben mir.“",
+     "„Der Pianist war es.“",
+     "„Die Witwe war es nicht.“"
+    ],
+    "alt": "Runder Tisch von oben. Im Uhrzeigersinn sitzen dort Baronin, Pianist, Witwe, Kapitän und Notar.",
+    "grund": [
+     "Hätte sie die Perle, müsste ihr Satz stimmen. Sie zeigt aber auf den Pianisten.",
+     "So löst man solche Rätsel sonst. Hier sagt aber die Person mit der Perle die Wahrheit. Prüf, was der Pianist sagt.",
+     "Hätte sie die Perle, säße die Person mit der Perle auf ihrem Stuhl und nicht daneben. Ihr Satz wäre gelogen.",
+     "Hätte er die Perle, müsste sein Satz stimmen. Er zeigt aber auf den Pianisten.",
+     ""
+    ],
+    "hin": [
+     "Vergiss, was du aus anderen Rätseln gewohnt bist. Hier lügen die Unschuldigen.",
+     "Nimm an, die Baronin hat die Perle. Dann müsste ihr Satz stimmen. Kann er das?",
+     "Wer die Perle hat und die Wahrheit sagt, kann niemand anderen beschuldigen."
+    ],
+    "loes": [
+     "Der Notar. Wer die Perle hat, sagt die Wahrheit und kann deshalb niemand anderen beschuldigen. Baronin, Pianist, Witwe und Kapitän zeigen aber alle auf jemand anderen. Übrig bleibt der Notar, und sein Satz stimmt: Die Witwe war es nicht. Die vier übrigen Sätze sind gelogen, wie es sein muss."
+    ],
+    "wahr_h": "Zum Weiterdenken:",
+    "wahr": "Einen Satz kann an diesem Tisch niemand sagen: „Ich habe die Perle nicht.“ Von den Unschuldigen wäre er wahr, und die lügen. Von der Person mit der Perle wäre er gelogen, und die sagt die Wahrheit.",
+    "q": ""
+   },
+   {
+    "h": "Zwischen den Zeilen",
+    "t": [
+     "Ich stehe auf dem Blatt, und du siehst mich nicht.",
+     "Wird es mir zu heiß, fange ich an zu reden."
+    ],
+    "f": "Was bin ich?",
+    "ok": [
+     "geheimtinte",
+     "unsichtbare tinte",
+     "zaubertinte",
+     "zitronentinte",
+     "zitronensaft",
+     "geheimschrift",
+     "unsichtbare schrift",
+     "sympathetische tinte",
+     "sympathietinte",
+     "milch"
+    ],
+    "nah": [
+     [
+      "tinte|schrift|text|wort|wörter|buchstabe|buchstaben|satz",
+      "Welche Art? Die gewöhnliche siehst du sofort."
+     ],
+     [
+      "geheimbotschaft|geheime botschaft|botschaft|nachricht|geheime nachricht|geheimnis",
+      "Fast. Womit ist sie geschrieben?"
+     ],
+     [
+      "wasserzeichen",
+      "Das siehst du im Gegenlicht. Hitze braucht es nicht."
+     ],
+     [
+      "thermopapier|kassenbon|kassenzettel",
+      "Moderner Gedanke, und er passt sogar. Ich bin aber viel älter, und mich schreibt man mit der Feder."
+     ],
+     [
+      "zitrone|zitronen",
+      "Fast. Was macht man daraus?"
+     ],
+     [
+      "zeuge|verdächtiger|spion|verräter",
+      "Der redet auch, wenn es ihm zu heiß wird. Aber er steht nicht auf dem Blatt."
+     ],
+     [
+      "wachs|kerze",
+      "Ich werde nicht weich, ich werde braun."
+     ]
+    ],
+    "nein": "Das ist es nicht. Nimm den zweiten Satz wörtlich.",
+    "hin": [
+     "Ich bin geschrieben, mit einer Feder, Wort für Wort. Nimm den zweiten Satz wörtlich.",
+     "Kinder machen mich aus einer Frucht. Spione haben das auch getan.",
+     "Reib mit dem Finger oder der Maus über dieses Blatt, bis es warm wird."
+    ],
+    "loes": [
+     "Die Geheimtinte. Mit Zitronensaft geschrieben, bleibt die Schrift unsichtbar, bis das Papier heiß wird. Dann wird sie braun, und der Brief fängt an zu reden."
+    ],
+    "wahr": "1915 überführten Zitronen in England den deutschen Spion Karl Muller. Mit ihrem Saft hatte er zwischen die Zeilen seiner Briefe geschrieben. Zwei der Zitronen liegen bis heute im Britischen Nationalarchiv, schwarz und verschrumpelt.",
+    "q": "The National Archives",
+    "tinte": "Geschrieben mit dem Saft einer Zitrone"
+   },
+   {
+    "h": "Die gelochte Fahrkarte",
+    "t": [
+     "Im Umschlag stecken ein Blatt mit 36 Buchstaben und eine Fahrkarte. Ein Schaffner knipst eine Karte einmal. Diese hat neun Löcher.",
+     "Im Bahnhof hängen vier Uhren. Die am Eingang geht auf die Sekunde genau, die am Kiosk geht fünf Minuten vor, die im Wartesaal zehn Minuten nach, und die an Gleis 3 steht seit dem Brand."
+    ],
+    "f": "Unter welcher Uhr wartet der Bote?",
+    "druck": [
+     "Rückfahrkarte",
+     "3. Klasse"
+    ],
+    "auf": "Karte auf das Blatt legen",
+    "dreh": "Karte drehen",
+    "ab": "Karte weglegen",
+    "liest": "In den Löchern steht: {b}",
+    "blatt": "Blatt mit 36 Buchstaben in sechs Zeilen:",
+    "loch": "Die Löcher der Karte: {l}",
+    "loch_z": "Zeile {z}, Stelle {s}",
+    "uhr": [
+     "Eingang",
+     "Kiosk",
+     "Wartesaal",
+     "Gleis 3"
+    ],
+    "geht": [
+     "geht genau",
+     "geht 5 Minuten vor",
+     "geht 10 Minuten nach",
+     "steht"
+    ],
+    "tu": "Tipp auf die Uhr, unter der er wartet.",
+    "grund": [
+     "Die geht den ganzen Tag richtig. Lies noch einmal, wie oft die gesuchte Uhr richtig geht.",
+     "Wer immer fünf Minuten vorgeht, zeigt nie die richtige Zeit. Lies noch einmal, was auf dem Blatt steht.",
+     "Wer immer zehn Minuten nachgeht, zeigt nie die richtige Zeit. Lies noch einmal, was auf dem Blatt steht.",
+     ""
+    ],
+    "hin": [
+     "Neun Löcher, 36 Buchstaben. Vier mal neun ist 36.",
+     "Leg die Karte auf das Blatt und lies die Buchstaben in den Löchern, Zeile für Zeile. Dann dreh die Karte um ein Viertel und lies weiter.",
+     "Der Satz endet mit „zweimal am Tag richtig geht“. Welche Uhr schafft das?"
+    ],
+    "loes": [
+     "Unter der Uhr an Gleis 3. Legst du die Karte auf das Blatt und drehst sie dreimal um ein Viertel nach rechts, liest du Stück für Stück: „Komm zur Uhr, die zweimal am Tag richtig geht.“",
+     "Eine Uhr, die steht, zeigt zweimal am Tag die richtige Zeit. Eine, die immer gleich viel vor- oder nachgeht, zeigt sie nie."
+    ],
+    "wahr": "Solche Schablonen heißen nach dem österreichischen Offizier Eduard Fleißner, der sie 1881 in einem Handbuch beschrieb. Jules Verne ließ 1885 in „Mathias Sandorf“ einen Geheimbrief damit verschlüsseln. Ende 1916 verschlüsselte sogar das deutsche Heer damit, aber nur vier Monate lang. Es war zu leicht zu knacken.",
+    "q": "Grille (cryptography), Wikipedia",
+    "blatt36": "AKLCRHOAMMTDTIIMEGZGAWEZHEUGRRITMUIH"
+   },
+   {
+    "h": "Zwei am Bahnhof",
+    "t": [
+     "Ein Kurier nimmt heute Abend einen dieser neun Züge. Im Bahnhofscafé sitzen eine Kommissarin und ihr Kollege. Sie weiß nur das Gleis, er weiß nur die Uhrzeit. Den Fahrplan kennen beide."
+    ],
+    "rede": [
+     [
+      "Sie",
+      "„Ich weiß nicht, welcher Zug es ist. Aber du weißt es auch nicht.“"
+     ],
+     [
+      "Er",
+      "„Stimmt. Und ich weiß es immer noch nicht.“"
+     ],
+     [
+      "Sie",
+      "„Dann weiß ich es jetzt.“"
+     ]
+    ],
+    "t2": "Am Nebentisch faltet jemand die Zeitung zusammen, geht zum richtigen Bahnsteig und steigt ein.",
+    "f": "In welchen Zug?",
+    "kopf": [
+     "Abfahrt",
+     "Zeit",
+     "nach",
+     "Gleis"
+    ],
+    "zeit": [
+     "21:50",
+     "22:05",
+     "22:10",
+     "22:25",
+     "22:40"
+    ],
+    "ziel": [
+     "Köln",
+     "Basel",
+     "Triest",
+     "Prag",
+     "Wien",
+     "Genf",
+     "Lyon",
+     "Brüssel",
+     "Zürich"
+    ],
+    "tu": "Tipp auf einen Zug, um ihn zu streichen.",
+    "strich": "{z} nach {o} streichen oder wieder aufnehmen",
+    "ein": "Einsteigen",
+    "ein_l": "In den Zug um {z} nach {o}, Gleis {g}, einsteigen",
+    "grund": {
+     "einzeln": "Um {z} Uhr fährt nur ein einziger Zug. Ihr Kollege hätte ihn an der Uhrzeit sofort erkannt. Sie konnte also nicht sicher sein, dass er es nicht weiß.",
+     "falle": "Das ist die Falle. Auf Gleis 4 fährt auch um 22:05 und um 22:40 ein Zug, und die hätte ihr Kollege an der Uhrzeit sofort erkannt. Wie könnte sie dann sicher sein, dass er es nicht weiß?",
+     "er": "Nach ihrem ersten Satz wüsste ihr Kollege bei 22:25 Uhr Bescheid. Er sagt aber, dass er es immer noch nicht weiß.",
+     "sie": "Auf Gleis {g} kommen am Ende noch zwei Züge infrage. Dann könnte sie nicht sagen: „Jetzt weiß ich es.“"
+    },
+    "hin": [
+     "Fang mit ihrem ersten Satz an, und zwar mit der zweiten Hälfte. Woher weiß sie so sicher, dass ihr Kollege es nicht weiß?",
+     "Zwei Uhrzeiten kommen nur einmal vor. Auf dem Gleis dieser beiden Züge kann der Kurier nicht abfahren, sonst wäre sie sich nicht sicher.",
+     "Gleis 4 fällt also weg. Bei welcher Uhrzeit wüsste ihr Kollege jetzt Bescheid? Auch die fällt weg."
+    ],
+    "loes": [
+     "Um 22:10 Uhr von Gleis 2. Sie ist sicher, dass er es nicht weiß. Also kann es nicht Gleis 4 sein, denn dort fahren die Züge um 22:05 und 22:40, und die hätte er an der Uhrzeit erkannt.",
+     "Das weiß er jetzt auch. Wäre es 22:25, bliebe für ihn nur Gleis 2 übrig. Er weiß es aber immer noch nicht, also fällt 22:25 weg.",
+     "Übrig sind 21:50 von Gleis 1 und 3 und 22:10 von Gleis 1, 2 und 3. Bei Gleis 1 oder 3 müsste sie weiter raten. Sie weiß es aber. Also ist es Gleis 2."
+    ],
+    "wahr": "2015 ging eine Aufgabe dieser Bauart um die Welt: „Cheryls Geburtstag“. Sie stammte aus einem Mathematikwettbewerb für Vierzehnjährige in Singapur.",
+    "q": "Cheryl’s Birthday, Wikipedia"
+   },
+   {
+    "h": "Unversehrt",
+    "t": [
+     "Heiß und weich komme ich zur Welt, kalt und hart tue ich meinen Dienst.",
+     "Ich halte keinen Dieb auf, aber ich verrate ihn.",
+     "Nur wer mich zerbricht, erfährt, was ich hüte."
+    ],
+    "f": "Was bin ich?",
+    "ok": [
+     "siegel",
+     "wachssiegel",
+     "briefsiegel",
+     "siegelwachs",
+     "siegellack",
+     "amtssiegel",
+     "petschaft",
+     "plombe"
+    ],
+    "nah": [
+     [
+      "spiegel",
+      "Fast richtig geschrieben. Oder meinst du wirklich den Spiegel? Der verrät jeden, nicht nur den Dieb."
+     ],
+     [
+      "schloss|vorhängeschloss|tresor",
+      "Ein Schloss hält den Dieb auf. Ich nicht."
+     ],
+     [
+      "wachs|kerze|kerzenwachs",
+      "Nah dran. Was macht man daraus?"
+     ],
+     [
+      "ei|eier",
+      "Ein Ei hütet auch etwas, bis es zerbricht. Aber einen Dieb verrät es nicht."
+     ],
+     [
+      "glas|fenster|fensterscheibe|scheibe|flasche",
+      "Glas passt erstaunlich gut. Aber durch eine Scheibe siehst du auch so, was dahinter liegt."
+     ],
+     [
+      "sparschwein",
+      "Das wird zerbrochen, stimmt. Aber einen Dieb verrät es nicht."
+     ],
+     [
+      "brief|umschlag|briefumschlag|kuvert",
+      "Auf dem klebe ich."
+     ],
+     [
+      "eisen|stahl|schwert|messer",
+      "Heiß und weich kommt es zur Welt, stimmt. Aber wer zerbricht es, um etwas zu erfahren?"
+     ],
+     [
+      "marke|stempel",
+      "Nah dran. Aus welchem Stoff?"
+     ]
+    ],
+    "nein": "Das ist es nicht. Such etwas, das zerbrechen muss, damit jemand etwas erfährt.",
+    "hin": [
+     "Ich bin klein, meistens rot und trage oft ein Wappen.",
+     "Könige haben mir ihren Ring aufgedrückt.",
+     "Zwölf von mir kleben ganz am Anfang dieser Seite, und eines klebt genau hier."
+    ],
+    "loes": [
+     "Das Siegel. Das Wachs wird heiß aufgetropft und dann hart. Aufhalten kann es niemanden. Aber wer den Brief heimlich öffnet, muss es brechen, und das sieht man."
+    ],
+    "wahr": "Stirbt ein Papst, wird sein Siegelring unbrauchbar gemacht, damit niemand in seinem Namen Urkunden fälschen kann. Als Benedikt XVI. 2013 zurücktrat, meißelte man ein tiefes Kreuz hinein.",
+    "q": "History.com",
+    "echo": "Brich es"
+   }
+  ],
+  "wort": "MEISTERSTÜCK",
+  "ende": {
+   "h": "Zwölf Rätsel, zwölf Buchstaben",
+   "alle": "Du hast alle zwölf gelöst. Zusammen ergeben die Buchstaben, was du abgeliefert hast.",
+   "alle_ohne": "Du hast alle zwölf gelöst, und das ohne einen einzigen Hinweis. Zusammen ergeben die Buchstaben, was du abgeliefert hast.",
+   "teils": [
+    "Auf jeder Marke, die du dir verdienst, erscheint ein Buchstabe. Ein Buchstabe fehlt dir noch.",
+    "Auf jeder Marke, die du dir verdienst, erscheint ein Buchstabe. {n} Buchstaben fehlen dir noch."
+   ],
+   "offen": "Offen: {l}",
+   "teil": "Ergebnis teilen",
+   "teil_t": "Zwölf schwere Rätsel: {n} gelöst, davon {o} ohne Hinweis. Und du?",
+   "neu": "Alles zurücksetzen",
+   "neu_f": "Wirklich alles zurücksetzen?"
+  },
+  "druck": {
+   "h": "Zum Ausdrucken",
+   "p": "Alle zwölf Rätsel als PDF, die Hinweise und Lösungen stehen auf den letzten Seiten. Gut für den Spieleabend, den Unterricht oder eine lange Zugfahrt.",
+   "btn": "PDF laden",
+   "gr": "{n} Seiten, {m} MB",
+   "alt": "Erste Seite des Ausdrucks mit den Rätseln Leer und voll und Vier Kisten am Kai",
+   "datei": "schwere-raetsel-mit-loesung.pdf",
+   "loes_h": "Hinweise und Lösungen",
+   "unten": "Zwölf schwere Rätsel mit Lösung, truthfiles.app",
+   "schere": "Schneide die Karte und die neun grauen Felder aus und leg die Karte auf das Blatt."
+  },
+  "welt": {
+   "h": "Und das schwerste Rätsel der Welt?",
+   "p": "So nannte der Logiker George Boolos 1996 eine Aufgabe, die auf Raymond Smullyan zurückgeht. Sie ist nicht von uns, aber sie gehört hierher.",
+   "t": [
+    "Drei Götter heißen Wahr, Falsch und Zufall. Wahr sagt immer die Wahrheit, Falsch lügt immer, und bei Zufall entscheidet jedes Mal eine Münze.",
+    "Finde heraus, wer wer ist. Du hast drei Fragen, auf die man nur mit Ja oder Nein antworten kann, und jede darfst du nur einem Gott stellen. Die Götter verstehen dich, antworten aber in ihrer eigenen Sprache, mit „mu“ oder „ka“. Das eine heißt Ja, das andere Nein. Welches, weißt du nicht."
+   ],
+   "loes": [
+    "Der Trick steckt in der Form der Frage. Frag nicht: „Stimmt es, dass …?“ Frag: „Wenn ich dich fragte, ob es stimmt, würdest du dann mu sagen?“ Wahr und Falsch antworten darauf beide mit mu, wenn es stimmt, und mit ka, wenn es nicht stimmt. Eine Lüge über eine Lüge hebt sich auf, und das unbekannte Wort auch.",
+    "Frag so den mittleren Gott, ob der linke Zufall ist. Bei mu ist der rechte sicher nicht Zufall, bei ka ist es der linke sicher nicht. Das gilt auch dann, wenn du gerade mit Zufall gesprochen hast.",
+    "Frag den Gott, der sicher nicht Zufall ist, auf dieselbe Weise, ob er Falsch ist. Jetzt kennst du ihn. Frag ihn zuletzt, ob der mittlere Zufall ist. Damit kennst du alle drei."
+   ],
+   "q": "The Hardest Logic Puzzle Ever, Wikipedia"
+  },
+  "mehr": {
+   "h": "Morgen wieder eines",
+   "p": "Beim Rätsel des Tages sagen vier bis sechs Leute, wo sie waren. Eine Person lügt, und der Grundriss verrät sie. Montag ist es leicht, Sonntag sehr schwer.",
+   "tag": "Zum Rätsel des Tages",
+   "kurz": "Vier kurze Krimirätsel",
+   "flucht": "Kostenloser Escape-Room"
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   [
+    "Rätsel",
+    "zwölf, fünf kurze und sieben lange"
+   ],
+   [
+    "Schwer",
+    "ja, das vorletzte am meisten"
+   ],
+   [
+    "Hilfe",
+    "drei Hinweise je Rätsel, dann die Lösung"
+   ],
+   [
+    "Preis",
+    "gratis, ohne Anmeldung"
+   ],
+   [
+    "Drucken",
+    "als PDF, Lösungen am Ende"
+   ],
+   [
+    "Sprachen",
+    "Deutsch, Englisch, Französisch, Italienisch, Spanisch"
+   ]
+  ],
+  "faq_h": "Fragen zu den Rätseln",
+  "faq": [
+   {
+    "q": "Sind die Rätsel wirklich neu?",
+    "a": "Alle zwölf sind für diese Seite geschrieben. Die fünf kurzen haben wir uns ausgedacht. Von den sieben langen geben fünf einer klassischen Denkaufgabe eine neue Geschichte und neue Zahlen. Woher die Idee kommt, steht dann bei der Lösung."
+   },
+   {
+    "q": "Gibt es immer genau eine Lösung?",
+    "a": "Bei den sieben langen ja, die sind mit einem Programm durchgerechnet. Bei den kurzen passt manchmal auch ein zweiter Gedanke. Dann sagt dir die Seite, was daran fehlt."
+   },
+   {
+    "q": "Welches ist das schwerste?",
+    "a": "„Zwei am Bahnhof“. Dort führt schon ein überlesener halber Satz zum falschen Zug."
+   },
+   {
+    "q": "Was mache ich, wenn ich nicht weiterkomme?",
+    "a": "Klapp die Hinweise der Reihe nach auf. Der erste ist nur ein Schubs, der dritte bringt dich fast ans Ziel. Und die Lösung steht immer darunter."
+   },
+   {
+    "q": "Darf ich die Rätsel vorlesen, ausdrucken oder weitergeben?",
+    "a": "Ja, für Familie, Freunde, Unterricht und Spieleabend gern. Auf einer anderen Website bitte höchstens eines, mit einem Link hierher."
+   }
+  ],
+  "auf_tag": "Oder gleich zwölf auf einmal:",
+  "schluss_h": "Lust auf einen Fall, der einen ganzen Abend dauert?"
+ },
+ "en": {
+  "slug": "hard-riddles-with-answers",
+  "fuss": "Hard riddles with answers",
+  "title": "Hard Riddles with Answers: 12 New Brain Teasers for Adults",
+  "description": "Twelve hard riddles with answers, newly written, all about clues, lies and hidden messages. Three hints for each. Free, also as a printable PDF.",
+  "h1": "Hard riddles with answers",
+  "lead": "Twelve new brain teasers for adults, five short ones and seven to get your teeth into. Each comes with three hints, and the answer is right below.",
+  "btn": "Now a full case, Act I free",
+  "ui": {
+   "liste": "The twelve riddles",
+   "zu": "Riddle {n}: {h}",
+   "zu_g": "Riddle {n}: {h}, solved",
+   "zu_l": "Riddle {n}: {h}, answer read",
+   "nr": "Riddle {n}",
+   "du": [
+    "You are",
+    "."
+   ],
+   "pruef": "Check",
+   "leer": "Write a word in the blank first.",
+   "hin": [
+    "First hint",
+    "Second hint",
+    "Third hint"
+   ],
+   "loes": "Answer",
+   "wahr": "And this is true:",
+   "quelle": "Source",
+   "richtig": [
+    "Correct.",
+    "Exactly.",
+    "That’s it.",
+    "Right."
+   ],
+   "schick": "Send this riddle",
+   "schick_t": "“{h}.” A hard riddle for you:",
+   "kopiert": "Link copied.",
+   "weiter": "On to riddle {n}",
+   "stand": [
+    "None solved yet.",
+    "1 of 12 solved.",
+    "{n} of 12 solved."
+   ],
+   "ohne": "You can open the hints and answers without JavaScript. Only the things you tap need it."
+  },
+  "r": [
+   {
+    "h": "Empty and filled",
+    "t": [
+     "Empty, I let your gaze through but not you.",
+     "Filled, I let you through but not your gaze."
+    ],
+    "f": "What am I?",
+    "ok": [
+     "keyhole",
+     "key hole",
+     "keyholes",
+     "lock",
+     "door lock",
+     "hole in the lock",
+     "keyway"
+    ],
+    "nah": [
+     [
+      "key|keys",
+      "So close. The key is what fills me."
+     ],
+     [
+      "door|gate|doorway",
+      "I sit right in the middle of it."
+     ],
+     [
+      "window|glass|pane|window pane",
+      "Nobody fills a window to get in. So what does get filled?"
+     ],
+     [
+      "room|house|building|cellar|cave|tunnel",
+      "Much smaller. I am hardly as big as your thumb."
+     ],
+     [
+      "peephole|spyhole",
+      "You look through that too, but nobody fills it to get in."
+     ],
+     [
+      "eye|pupil",
+      "A lovely thought. But you can never get into an eye."
+     ],
+     [
+      "bottle|cup|mug|jar|bucket|glass of water",
+      "You don’t fit in there, empty or full."
+     ]
+    ],
+    "nein": "That’s not it. Both sentences have to be true: empty, only your gaze; filled, only you.",
+    "hin": [
+     "Think smaller than a window. I am hardly as big as your thumb.",
+     "What fills me is made of metal and usually sits in your pocket.",
+     "Curious people go down on one knee in front of me."
+    ],
+    "loes": [
+     "The keyhole. When it is empty you can peek through, but the door stays shut. When the key is in it you can’t see a thing. But you can get in."
+    ],
+    "wahr": "Riddles in which a thing talks about itself are more than a thousand years old. The Exeter Book, an English manuscript from the 10th century, holds over ninety of them. One is still read as a key.",
+    "q": "Exeter Book Riddles",
+    "echo": "Look through it. The next riddle is on the other side."
+   },
+   {
+    "h": "Four crates on the quay",
+    "t": [
+     "Four crates stand on the quay. Each holds either tea or tobacco, and the lid says which. On the bottom of each crate is a customs label, red or blue. Two of the crates are upside down, so you can see only one side of each.",
+     "The customs officer says, “If the label is red, there is tea in the crate.”"
+    ],
+    "f": "Which crates must you turn over to know for certain whether that is true? Turn no more than you need.",
+    "tu": "Tap the crates you want to turn over.",
+    "btn": "Turn these over",
+    "deckel": [
+     "Tea",
+     "Tobacco"
+    ],
+    "kiste": [
+     "Upside-down crate with a red label on its bottom",
+     "Upside-down crate with a blue label on its bottom",
+     "Crate marked Tea",
+     "Crate marked Tobacco"
+    ],
+    "grund": {
+     "leer": "Pick at least one crate first.",
+     "tee": "The tea tells you nothing. Its label may be red or blue, and both fit what he said.",
+     "blau": "He said nothing at all about blue labels.",
+     "eine": "And one crate you are leaving alone could still make a liar of him.",
+     "zwei": "Two crates you are leaving alone could still make a liar of him.",
+     "nur_eine": "You still don’t know for certain. Another crate could make a liar of him.",
+     "umsonst": "You would know for certain, but you would have turned more crates than you needed."
+    },
+    "hin": [
+     "Ask yourself for each crate: could the side I can’t see make a liar of him?",
+     "The label under the tea may be red or blue. Both fit what he said.",
+     "Only one thing can catch him out: red and tobacco on the same crate."
+    ],
+    "loes": [
+     "The crate with the red label and the crate marked Tobacco. Only red and tobacco on the same crate would prove him wrong. The crate with the red label might hold tobacco, and the tobacco might have a red label. So you have to turn both.",
+     "The tea doesn’t help you, because its label may be any color. And he said nothing about blue."
+    ],
+    "danach": "The label under the tobacco is red. The officer lied.",
+    "wahr": "In 1966 the psychologist Peter Wason set a puzzle of the same kind, with cards instead of crates. Not even one person in ten found the answer.",
+    "q": "Wason selection task, Wikipedia"
+   },
+   {
+    "h": "Left behind",
+    "t": [
+     "You leave me behind and never notice.",
+     "Dust covers everything else up. Me it uncovers."
+    ],
+    "f": "What am I?",
+    "ok": [
+     "fingerprint",
+     "fingerprints",
+     "finger print",
+     "finger prints",
+     "thumbprint",
+     "thumb print",
+     "fingermark",
+     "finger mark"
+    ],
+    "nah": [
+     [
+      "trace|traces|trail|evidence|clue|mark|marks",
+      "More precisely. Which one comes to light with dust, of all things?"
+     ],
+     [
+      "print|prints",
+      "Almost. A print of what?"
+     ],
+     [
+      "footprint|footprints|foot print|shoe print|footstep|footsteps|step|steps|tracks",
+      "Dust would cover that up. It is what makes me appear."
+     ],
+     [
+      "shadow",
+      "That goes with you when you leave."
+     ],
+     [
+      "hair|hairs|skin|dandruff",
+      "A hair disappears under the dust."
+     ],
+     [
+      "smell|scent|odor|sweat|perfume",
+      "A dog can find that, but dust can’t."
+     ],
+     [
+      "dna",
+      "Also invisible, and also a giveaway. But nobody finds it with dust."
+     ],
+     [
+      "memory|memories|past|the past",
+      "A lovely thought. But I am something that sticks to glass."
+     ]
+    ],
+    "nein": "That’s not it. Look for something you leave every day that only dust makes visible.",
+    "hin": [
+     "You have left me a hundred times today, quite possibly just now.",
+     "Nobody else in the world leaves me quite the way you do.",
+     "I last especially well on glass. People look for me with powder and a soft brush."
+    ],
+    "loes": [
+     "A fingerprint. It stays unnoticed on almost everything you touch. Only when fine powder settles on it does it show."
+    ],
+    "wahr": "In 1892, in Argentina, a fingerprint solved a murder for the first time. The killer had denied touching the bodies. Shown the print, she confessed.",
+    "q": "National Library of Medicine",
+    "echo": [
+     "And here are yours. Every spot you touched on this sheet.",
+     "And here is yours. You left it on this sheet just now."
+    ]
+   },
+   {
+    "h": "The red cab",
+    "t": [
+     "After breaking into the bank, a man jumps into a horse cab. A flower seller saw it drive off and says, “It was red.”",
+     "A hundred cabs drive around the town, ninety black and ten red. It could have been any of them. The next evening the inspector has all hundred drive past her in the same light. She names four out of five correctly, among the red ones and the black ones alike."
+    ],
+    "f": "How likely is it that the cab really was red?",
+    "wahl": [
+     "About 8 in 10",
+     "About 5 in 10",
+     "About 3 in 10",
+     "About 1 in 10"
+    ],
+    "grund": [
+     "Four out of five is how often she gets a cab right. The question is how often her “red” is right. Count how many black cabs she takes for red.",
+     "Her eyes aren’t that bad, and there aren’t that many red cabs. Let all hundred drive past in your mind.",
+     "",
+     "That would be right if she had seen nothing at all. But her word counts for something."
+    ],
+    "hin": [
+     "Work with a hundred cabs instead of percentages.",
+     "Of the ten red cabs she calls eight red. And how many of the ninety black ones?",
+     "She takes eighteen black cabs for red. So how often does she say “red,” and how often is she right?"
+    ],
+    "loes": [
+     "About 3 in 10. She calls eight of the ten red cabs red, but also eighteen of the ninety black ones. So she says “red” 26 times and is right only eight times. That is 31 percent.",
+     "The man was probably sitting in a black cab, even though the witness is usually right."
+    ],
+    "bild": "All hundred cabs in the same light. The 26 she calls “red” are outlined. Only eight of them are.",
+    "wahr": "In the 1970s Amos Tversky and Daniel Kahneman set a very similar problem with taxis. The most common answer was 80 percent. The right answer was 41.",
+    "q": "Tversky and Kahneman, 1977 (PDF)"
+   },
+   {
+    "h": "Three trails in the snow",
+    "t": [
+     "It snowed in the night. In the morning three people walk to the well in the yard and away again: the innkeeper comes out of the house, the postman through the gate, the coachman from the stable. Around the well the snow is all trampled. Their trails cross in just three places, and there you can see who stepped on whose tracks.",
+     "The postman stepped on the innkeeper’s tracks, the coachman on the postman’s, the innkeeper on the coachman’s. So each of them walked after one of the others. That is possible only because somebody waited at the well until the other two had left again."
+    ],
+    "f": "Who?",
+    "wahl": [
+     "The innkeeper",
+     "The postman",
+     "The coachman"
+    ],
+    "ort": [
+     "House",
+     "Gate",
+     "Stable"
+    ],
+    "wer": [
+     "Innkeeper",
+     "Postman",
+     "Coachman"
+    ],
+    "lupe": [
+     "Magnifier: at the top, near the house, the postman stepped on the innkeeper’s tracks",
+     "Magnifier: at the bottom left, the coachman stepped on the postman’s tracks",
+     "Magnifier: at the bottom right, the innkeeper stepped on the coachman’s tracks"
+    ],
+    "alt": "A snowy yard seen from above, with a well in the middle and three trails of footprints that cross one another in three places",
+    "tu": "Tap a magnifier to see a crossing up close.",
+    "worte_h": "The three trails in words",
+    "worte": [
+     "The innkeeper crosses the postman’s trail on the way there and the coachman’s on the way back.",
+     "The postman crosses the innkeeper’s trail on the way there and the coachman’s on the way back.",
+     "The coachman crosses the postman’s trail on the way there and the innkeeper’s on the way back."
+    ],
+    "grund": [
+     "",
+     "The coachman stepped on the tracks the postman left when walking away. So by the time the coachman came to the well, the postman was already gone.",
+     "The coachman came last. But look who stepped on the coachman’s tracks when leaving."
+    ],
+    "hin": [
+     "Where two trails cross, the one on top is the later one. Notice too whether people are walking to the well or away from it.",
+     "The postman stepped on the innkeeper’s tracks on the way there. So the innkeeper was at the well first.",
+     "On the way there, the coachman stepped on the tracks the postman had left when walking away. So one came only after the other had gone. And who was the last to step on somebody else’s tracks?"
+    ],
+    "loes": [
+     "The innkeeper. She was the first at the well, because the postman was already stepping on her tracks on his way there. When the coachman came, the postman had gone. And when the innkeeper left, she stepped on the tracks the coachman had made when walking away.",
+     "So she saw both of them come and go."
+    ],
+    "wahr": "Plaster warms up as it sets, and snow doesn’t take that well. So investigators sometimes cast shoe prints in snow with molten sulfur, poured just before it hardens.",
+    "q": "Forensic footwear evidence, Wikipedia"
+   },
+   {
+    "h": "Elsewhere",
+    "t": [
+     "If you have me, you weren’t there.",
+     "If you were there, you wish you had me."
+    ],
+    "f": "What am I?",
+    "ok": [
+     "alibi",
+     "alibis",
+     "a good alibi",
+     "solid alibi",
+     "airtight alibi"
+    ],
+    "nah": [
+     [
+      "witness|witnesses",
+      "With a witness you are getting close. What do you need one for?"
+     ],
+     [
+      "excuse|excuses|story",
+      "Close. But anyone can have an excuse, even someone who was there."
+     ],
+     [
+      "innocence|clear conscience|conscience|good conscience",
+      "Close. But you can be innocent and still have been there."
+     ],
+     [
+      "homesickness|longing|fomo|wanderlust|regret",
+      "A lovely thought. But this is a place nobody wants to have been."
+     ],
+     [
+      "ticket|souvenir|photo|picture|postcard|memory",
+      "If you have that, you usually were there."
+     ],
+     [
+      "luck|bad luck",
+      "Lucky, perhaps. But what do you have when the police ask?"
+     ]
+    ],
+    "nein": "That’s not it. “There” is a place where, afterwards, nobody wants to have been.",
+    "hin": [
+     "You can’t touch me. But you can have me, check me and lose me.",
+     "“There” is a place where, afterwards, nobody wants to have been.",
+     "The police ask for me, and often everything hangs on a time of day."
+    ],
+    "loes": [
+     "An alibi. If you have one, you were provably somewhere else at the time of the crime. And if you were at the scene, you wish you had one."
+    ],
+    "wahr": "Alibi is Latin for “elsewhere.” So the answer was there all along, in the title of the riddle.",
+    "q": "Merriam-Webster",
+    "echo": [
+     "Your alibi",
+     "On {datum}, from {von} to {bis}, the person using this device was on this page, solving riddles. Whoever was here wasn’t there.",
+     "Valid only as long as nobody asks who was holding the device.",
+     "On {datum}, at {von}, the person using this device was on this page, solving riddles. Whoever was here wasn’t there."
+    ]
+   },
+   {
+    "h": "The last round",
+    "t": [
+     "The museum’s night watchman starts every evening in the gatehouse. On his round he goes through every door exactly once, and it locks behind him. So that nobody can lie in wait for him, he takes a different route every night.",
+     "Two thieves have only the floor plan. They don’t know the route. And yet they know in which room the round ends."
+    ],
+    "f": "Which one?",
+    "tu": "Walk the round yourself: tap the next room.",
+    "raum": {
+     "P": [
+      "Gate\u00adhouse",
+      "in the gatehouse"
+     ],
+     "A": [
+      "Coin room",
+      "in the coin room"
+     ],
+     "B": [
+      "Map room",
+      "in the map room"
+     ],
+     "C": [
+      "China room",
+      "in the china room"
+     ],
+     "D": [
+      "Library",
+      "in the library"
+     ],
+     "E": [
+      "Armory",
+      "in the armory"
+     ],
+     "F": [
+      "Cloak\u00adroom",
+      "in the cloakroom"
+     ],
+     "G": [
+      "Mummy room",
+      "in the mummy room"
+     ],
+     "H": [
+      "Knights’ hall",
+      "in the knights’ hall"
+     ]
+    },
+    "start": "You are in the gatehouse. All 13 doors are open.",
+    "geht": [
+     "You are {wo}. 1 door is still open.",
+     "You are {wo}. {n} doors are still open."
+    ],
+    "keine": "No open door leads there from here.",
+    "fest": [
+     "You are stuck. You are {wo}, and one door is still open.",
+     "You are stuck. You are {wo}, and {n} doors are still open."
+    ],
+    "ganz": "All 13 doors are shut, and you are {wo}.",
+    "zurueck": "One step back",
+    "neu": "Start over",
+    "wahl_h": "The round ends",
+    "egal": "That depends on the route",
+    "alt": "Floor plan of a museum with nine rooms and thirteen doors",
+    "tueren_h": "The thirteen doors in words",
+    "tueren": "The gatehouse has doors to the cloakroom, the knights’ hall and the mummy room. The coin room has doors to the map room, the knights’ hall and the library. The knights’ hall also has doors to the map room, the china room, the library, the armory, the cloakroom and the mummy room. One last door joins the china room and the armory.",
+    "grund": {
+     "egal": "You would think so. Walk two different rounds and compare where you end up.",
+     "P": "That is where he starts. The gatehouse has three doors: once out, once in, once out. In the end he is outside it again.",
+     "sonst": "Count the doors there: {n}. Every time he goes in, he can get out again."
+    },
+    "hin": [
+     "For every room he only passes through he needs two doors, one in and one out.",
+     "Count the doors of each room. What matters is whether the number is even or odd.",
+     "Only two rooms have an odd number of doors. He starts in one of them."
+    ],
+    "loes": [
+     "In the coin room. Every time he enters a room and leaves it again, he uses up two doors. So he can always get out of a room with an even number of doors. Only two rooms have an odd number: the gatehouse, where he starts, and the coin room. That is where the last door closes behind him.",
+     "There are 432 different rounds, and every one of them ends here."
+    ],
+    "wahr": "In 1736 Leonhard Euler showed in the same way that you can’t stroll across all seven bridges of Königsberg without using one of them twice. A whole branch of mathematics grew out of it.",
+    "q": "Seven Bridges of Königsberg, Wikipedia"
+   },
+   {
+    "h": "Four lies and a pearl",
+    "t": [
+     "Five people are sitting at a round table, and a pearl is missing. Four of them are lying tonight. Only the one who has the pearl tells the truth. Nobody would believe it anyway."
+    ],
+    "f": "Who has the pearl?",
+    "tu": "Tap the person who has it.",
+    "wer": [
+     "Baroness",
+     "Pianist",
+     "Widow",
+     "Captain",
+     "Notary"
+    ],
+    "wahl": [
+     "The baroness",
+     "The pianist",
+     "The widow",
+     "The captain",
+     "The notary"
+    ],
+    "satz": [
+     "“The pianist did it.”",
+     "“The captain did it.”",
+     "“Whoever has it is sitting right next to me.”",
+     "“The pianist did it.”",
+     "“It wasn’t the widow.”"
+    ],
+    "alt": "A round table seen from above. Clockwise around it sit the baroness, the pianist, the widow, the captain and the notary.",
+    "grund": [
+     "If she had the pearl, her sentence would have to be true. But she points at the pianist.",
+     "That is how you would solve most puzzles like this. But here the one with the pearl tells the truth. Check what the pianist says.",
+     "If she had the pearl, the person with the pearl would be sitting in her chair, not next to it. Her sentence would be a lie.",
+     "If he had the pearl, his sentence would have to be true. But he points at the pianist.",
+     ""
+    ],
+    "hin": [
+     "Forget what you are used to from other puzzles. Here it is the innocent who lie.",
+     "Suppose the baroness has the pearl. Then her sentence would have to be true. Can it be?",
+     "Anyone who has the pearl and tells the truth can’t accuse somebody else."
+    ],
+    "loes": [
+     "The notary. Whoever has the pearl tells the truth, and so can’t accuse anybody else. But the baroness, the pianist, the widow and the captain all point at somebody else. That leaves the notary, whose sentence is true: it wasn’t the widow. The other four sentences are lies, just as they should be."
+    ],
+    "wahr_h": "One more thought:",
+    "wahr": "There is one sentence nobody at this table can say: “I don’t have the pearl.” From the innocent it would be true, and they lie. From the one with the pearl it would be a lie, and that person tells the truth.",
+    "q": ""
+   },
+   {
+    "h": "Between the lines",
+    "t": [
+     "I am right here on the page and you can’t see me.",
+     "When things get too hot for me, I start to talk."
+    ],
+    "f": "What am I?",
+    "ok": [
+     "invisible ink",
+     "secret ink",
+     "lemon juice",
+     "lemon ink",
+     "hidden ink",
+     "disappearing ink",
+     "sympathetic ink",
+     "invisible writing",
+     "secret writing",
+     "milk"
+    ],
+    "nah": [
+     [
+      "ink|writing|text|word|words|letter|letters|sentence",
+      "What kind? The ordinary kind you would see at once."
+     ],
+     [
+      "secret message|message|hidden message|secret|code|cipher",
+      "Almost. What is it written with?"
+     ],
+     [
+      "watermark",
+      "You see that when you hold it up to the light. It doesn’t need heat."
+     ],
+     [
+      "thermal paper|receipt",
+      "A modern thought, and it even fits. But I am much older, and I am written with a pen."
+     ],
+     [
+      "lemon|lemons",
+      "Almost. What do you make with it?"
+     ],
+     [
+      "witness|suspect|spy|traitor|informant",
+      "Those talk too when things get hot. But they aren’t on the page."
+     ],
+     [
+      "wax|candle",
+      "I don’t go soft, I go brown."
+     ]
+    ],
+    "nein": "That’s not it. Take the second sentence literally.",
+    "hin": [
+     "I am written, with a pen, word by word. Take the second sentence literally.",
+     "Children make me from a fruit. So did spies.",
+     "Rub this sheet with your finger or your mouse until it gets warm."
+    ],
+    "loes": [
+     "Invisible ink. Written in lemon juice, the words stay hidden until the paper gets hot. Then they turn brown, and the letter starts to talk."
+    ],
+    "wahr": "In 1915 lemons gave away the German spy Karl Muller in England. He had used their juice to write between the lines of his letters. Two of the lemons are still in the National Archives in Kew, black and shriveled.",
+    "q": "The National Archives",
+    "tinte": "Written with the juice of a lemon"
+   },
+   {
+    "h": "The punched ticket",
+    "t": [
+     "In the envelope are a sheet with 36 letters and a train ticket. A conductor punches a ticket once. This one has nine holes.",
+     "Four clocks hang in the station. The one at the entrance is right to the second, the one at the newsstand is five minutes fast, the one in the waiting room is ten minutes slow, and the one on platform 3 has stood still since the fire."
+    ],
+    "f": "Under which clock is the messenger waiting?",
+    "druck": [
+     "Return ticket",
+     "3rd class"
+    ],
+    "auf": "Lay the ticket on the sheet",
+    "dreh": "Turn the ticket",
+    "ab": "Take it off",
+    "liest": "The holes show: {b}",
+    "blatt": "Sheet with 36 letters in six rows:",
+    "loch": "The holes in the ticket: {l}",
+    "loch_z": "row {z}, place {s}",
+    "uhr": [
+     "Entrance",
+     "Newsstand",
+     "Waiting room",
+     "Platform 3"
+    ],
+    "geht": [
+     "right to the second",
+     "5 minutes fast",
+     "10 minutes slow",
+     "stopped"
+    ],
+    "tu": "Tap the clock where the messenger is waiting.",
+    "grund": [
+     "That one is right all day long. Read again how often the clock you want is right.",
+     "A clock that is always five minutes fast is never right. Read again what the sheet says.",
+     "A clock that is always ten minutes slow is never right. Read again what the sheet says.",
+     ""
+    ],
+    "hin": [
+     "Nine holes, 36 letters. Four times nine is 36.",
+     "Lay the ticket on the sheet and read the letters in the holes, row by row. Then give the ticket a quarter turn and read on.",
+     "The message ends in “right twice a day.” Which clock can manage that?"
+    ],
+    "loes": [
+     "Under the clock on platform 3. Lay the ticket on the sheet, then give it three quarter turns to the right, and piece by piece you read: “Meet me at the clock that is right twice a day.”",
+     "A clock that has stopped shows the right time twice a day. One that is always fast or slow by the same amount never does."
+    ],
+    "wahr": "Such cards are called Fleissner grilles, after the Austrian officer Eduard Fleissner, who described them in a handbook in 1881. In 1885 Jules Verne hid a message with one in his novel “Mathias Sandorf.” At the end of 1916 even the German army used them, but only for four months. They were too easy to break.",
+    "q": "Grille (cryptography), Wikipedia",
+    "blatt36": "AMTTHWEIESIERCCTLEOAICDMAKEGAHTYHTTT"
+   },
+   {
+    "h": "Two at the station",
+    "t": [
+     "Tonight a courier is taking one of these nine trains. An inspector and her colleague are sitting in the station café. She knows only the platform, he knows only the time. Both of them know the timetable."
+    ],
+    "rede": [
+     [
+      "She",
+      "“I don’t know which train it is. But you don’t know either.”"
+     ],
+     [
+      "He",
+      "“True. And I still don’t know.”"
+     ],
+     [
+      "She",
+      "“Then now I know.”"
+     ]
+    ],
+    "t2": "At the next table somebody folds up a newspaper, walks to the right platform and gets on.",
+    "f": "Which train?",
+    "kopf": [
+     "Departures",
+     "Time",
+     "To",
+     "Platform"
+    ],
+    "zeit": [
+     "9:50",
+     "10:05",
+     "10:10",
+     "10:25",
+     "10:40"
+    ],
+    "ziel": [
+     "Cologne",
+     "Basel",
+     "Trieste",
+     "Prague",
+     "Vienna",
+     "Geneva",
+     "Lyon",
+     "Brussels",
+     "Zurich"
+    ],
+    "tu": "Tap a train to cross it out.",
+    "strich": "Cross out the {z} to {o}, or bring it back",
+    "ein": "Get on",
+    "ein_l": "Get on the {z} to {o}, platform {g}",
+    "grund": {
+     "einzeln": "Only one train leaves at {z}. Her colleague would have known it at once from the time. So she couldn’t be sure that he doesn’t know.",
+     "falle": "This is the trap. Platform 4 also has trains at 10:05 and 10:40, and her colleague would have known either of them at once from the time. So how could she be sure that he doesn’t know?",
+     "er": "After her first remark, 10:25 would have told her colleague everything. But he says he still doesn’t know.",
+     "sie": "On platform {g} two trains are still possible at the end. She couldn’t say, “Now I know.”"
+    },
+    "hin": [
+     "Start with the second half of her first remark. How can she be so sure that her colleague doesn’t know?",
+     "Two of the times appear only once. The courier can’t be leaving from the platform of those two trains, or she wouldn’t be so sure.",
+     "So platform 4 is out. At which time would her colleague know now? That one is out as well."
+    ],
+    "loes": [
+     "The 10:10 from platform 2. She is sure that he doesn’t know. So it can’t be platform 4, because that is where the 10:05 and the 10:40 leave, and he would have known either of them from the time.",
+     "Now he knows that too. If it were 10:25, only platform 2 would be left for him. But he still doesn’t know, so 10:25 is out.",
+     "That leaves 9:50 from platforms 1 and 3 and 10:10 from platforms 1, 2 and 3. With platform 1 or 3 she would still be guessing. But she knows. So it is platform 2."
+    ],
+    "wahr": "In 2015 a puzzle of this kind went around the world: “Cheryl’s Birthday.” It came from a math competition for fourteen-year-olds in Singapore.",
+    "q": "Cheryl’s Birthday, Wikipedia"
+   },
+   {
+    "h": "Unbroken",
+    "t": [
+     "I am born hot and soft, and I do my work cold and hard.",
+     "I can’t stop a thief, but I can give one away.",
+     "Break me and you will learn what I was keeping."
+    ],
+    "f": "What am I?",
+    "ok": [
+     "seal",
+     "wax seal",
+     "seals",
+     "letter seal",
+     "sealing wax",
+     "seal of wax",
+     "signet",
+     "wax stamp"
+    ],
+    "nah": [
+     [
+      "lock|padlock|safe",
+      "A lock stops a thief. I don’t."
+     ],
+     [
+      "wax|candle|candle wax",
+      "Close. What do people make with it?"
+     ],
+     [
+      "egg|eggs",
+      "An egg keeps something until it breaks, too. But it doesn’t give a thief away."
+     ],
+     [
+      "glass|window|window pane|bottle",
+      "Glass fits surprisingly well. But you can see what is behind a pane without breaking it."
+     ],
+     [
+      "piggy bank",
+      "That does get broken. But it doesn’t give a thief away."
+     ],
+     [
+      "letter|envelope",
+      "That is what I am stuck to."
+     ],
+     [
+      "iron|steel|sword|knife|metal",
+      "It is born hot and soft, true. But who breaks it to learn something?"
+     ],
+     [
+      "stamp|sticker|label",
+      "Close. What is it made of?"
+     ],
+     [
+      "fortune cookie|cookie",
+      "Ha, that nearly works. But no thief has ever been given away by one."
+     ]
+    ],
+    "nein": "That’s not it. Look for something that has to break so that somebody can learn something.",
+    "hin": [
+     "I am small, usually red, and I often carry a coat of arms.",
+     "Kings pressed their rings into me.",
+     "Twelve of me are stuck at the very top of this page, and one is stuck right here."
+    ],
+    "loes": [
+     "A seal. The wax is dripped on hot and then sets hard. It can’t stop anybody. But anyone who opens the letter in secret has to break it, and that shows."
+    ],
+    "wahr": "When a pope dies, his signet ring is made useless so that nobody can forge documents in his name. When Benedict XVI resigned in 2013, a deep cross was cut into it with a chisel.",
+    "q": "History.com",
+    "echo": "Break it"
+   }
+  ],
+  "wort": "MASTERSTROKE",
+  "ende": {
+   "h": "Twelve riddles, twelve letters",
+   "alle": "You have solved all twelve. Together the letters spell what you have just pulled off.",
+   "alle_ohne": "You have solved all twelve, and without a single hint. Together the letters spell what you have just pulled off.",
+   "teils": [
+    "Every riddle you solve earns you a letter. One letter is still missing.",
+    "Every riddle you solve earns you a letter. {n} letters are still missing."
+   ],
+   "offen": "Still open: {l}",
+   "teil": "Share your result",
+   "teil_t": "Twelve hard riddles: {n} solved, {o} of them without a hint. How about you?",
+   "neu": "Reset everything",
+   "neu_f": "Really reset everything?"
+  },
+  "druck": {
+   "h": "Print them out",
+   "p": "All twelve riddles as a PDF, with the hints and answers on the last pages. Good for game night, the classroom or a long train ride.",
+   "btn": "Get the PDF",
+   "gr": "{n} pages, {m} MB",
+   "alt": "First page of the printout with the riddles Empty and filled and Four crates on the quay",
+   "datei": "hard-riddles-with-answers.pdf",
+   "loes_h": "Hints and answers",
+   "unten": "Twelve hard riddles with answers, truthfiles.app",
+   "schere": "Cut out the ticket and the nine gray squares, then lay the ticket on the sheet."
+  },
+  "welt": {
+   "h": "And the hardest riddle in the world?",
+   "p": "In 1996 the logician George Boolos gave that name to a puzzle that goes back to Raymond Smullyan. It isn’t ours, but it belongs here.",
+   "t": [
+    "Three gods are called True, False and Random. True always tells the truth, False always lies, and with Random a coin decides every time.",
+    "Find out who is who. You have three questions that can be answered only with yes or no, and you may put each of them to one god only. The gods understand you, but they answer in their own language, with “mu” or “ka.” One means yes, the other means no. You don’t know which."
+   ],
+   "loes": [
+    "The trick is in the way you ask. Don’t ask, “Is it true that …?” Ask, “If I asked you whether it is true, would you say mu?” Both True and False will answer mu if it is true and ka if it isn’t. A lie about a lie cancels itself out, and so does the unknown word.",
+    "In this way, ask the god in the middle whether the one on the left is Random. If the answer is mu, the one on the right is certainly not Random; if it is ka, the one on the left certainly isn’t. That holds even if you were talking to Random just now.",
+    "Ask the god who is certainly not Random, in the same way, whether he is False. Now you know who he is. Finally, ask him whether the one in the middle is Random. That gives you all three."
+   ],
+   "q": "The Hardest Logic Puzzle Ever, Wikipedia"
+  },
+  "mehr": {
+   "h": "Another one tomorrow",
+   "p": "In the riddle of the day, four to six people say where they were. One of them is lying, and the floor plan gives that person away. Monday is easy, Sunday is very hard.",
+   "tag": "Go to the riddle of the day",
+   "kurz": "Four 5-minute mysteries",
+   "flucht": "Free online escape room"
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   [
+    "Riddles",
+    "twelve, five short and seven long"
+   ],
+   [
+    "Hard",
+    "yes, the last but one most of all"
+   ],
+   [
+    "Help",
+    "three hints per riddle, then the answer"
+   ],
+   [
+    "Price",
+    "free, no sign-up"
+   ],
+   [
+    "Printing",
+    "as a PDF, answers at the end"
+   ],
+   [
+    "Languages",
+    "English, German, French, Italian, Spanish"
+   ]
+  ],
+  "faq_h": "Questions about the riddles",
+  "faq": [
+   {
+    "q": "Are these riddles really new?",
+    "a": "All twelve were written for this page. We made up the five short ones ourselves. Five of the seven long ones give a classic brain teaser a new story and new numbers, and then the answer tells you where the idea comes from."
+   },
+   {
+    "q": "Is there always exactly one answer?",
+    "a": "For the seven long ones, yes. A program has worked through all of them. With the short ones a second idea sometimes fits too. Then the page tells you what is missing."
+   },
+   {
+    "q": "Which one is the hardest?",
+    "a": "“Two at the station.” Overlook half a sentence and you are on the wrong train."
+   },
+   {
+    "q": "What if I get stuck?",
+    "a": "Open the hints one after the other. The first is only a nudge, the third takes you almost all the way. And the answer is always right below."
+   },
+   {
+    "q": "May I read them aloud, print them or pass them on?",
+    "a": "Yes, please do, for family, friends, class and game night. On another website, please use one at most, with a link to this page."
+   }
+  ],
+  "auf_tag": "Or twelve at once:",
+  "schluss_h": "Ready for a case that takes a whole evening?"
+ },
+ "fr": {
+  "slug": "enigmes-difficiles-avec-reponses",
+  "fuss": "Énigmes difficiles avec réponses",
+  "title": "Énigmes difficiles avec réponses : 12 casse-têtes adultes",
+  "description": "Douze énigmes difficiles avec réponses, inédites, pleines d’indices, de mensonges et de messages secrets. Trois indices par énigme, gratuit, aussi en PDF.",
+  "h1": "Énigmes difficiles avec réponses",
+  "lead": "Douze énigmes inédites pour adultes, cinq devinettes courtes et sept casse-têtes plus longs. Chacune a trois indices, et la réponse se trouve juste en dessous.",
+  "btn": "Passer à une affaire entière, acte I gratuit",
+  "ui": {
+   "liste": "Les douze énigmes",
+   "zu": "Énigme {n} : {h}",
+   "zu_g": "Énigme {n} : {h}, résolue",
+   "zu_l": "Énigme {n} : {h}, réponse lue",
+   "nr": "Énigme {n}",
+   "du": [
+    "Vous êtes",
+    "."
+   ],
+   "pruef": "Vérifier",
+   "leer": "Écrivez d’abord un mot dans le blanc.",
+   "hin": [
+    "Premier indice",
+    "Deuxième indice",
+    "Troisième indice"
+   ],
+   "loes": "Réponse",
+   "wahr": "Et cela est vrai :",
+   "quelle": "Source",
+   "richtig": [
+    "Exact.",
+    "C’est ça.",
+    "Bien vu.",
+    "Juste."
+   ],
+   "schick": "Envoyer cette énigme",
+   "schick_t": "« {h} ». Une énigme difficile pour vous :",
+   "kopiert": "Le lien est copié.",
+   "weiter": "Aller à l’énigme {n}",
+   "stand": [
+    "Aucune résolue pour l’instant.",
+    "1 résolue sur 12.",
+    "{n} résolues sur 12."
+   ],
+   "ohne": "Les indices et les réponses s’ouvrent aussi sans JavaScript. Seuls les outils à toucher en ont besoin."
+  },
+  "r": [
+   {
+    "h": "Vide et plein",
+    "t": [
+     "Vide, je laisse passer votre regard, mais pas vous.",
+     "Rempli, je vous laisse passer, mais pas votre regard."
+    ],
+    "f": "Que suis-je ?",
+    "ok": [
+     "trou de serrure",
+     "trou de la serrure",
+     "serrure",
+     "trou de la clé",
+     "le trou d’une serrure",
+     "entrée de serrure"
+    ],
+    "nah": [
+     [
+      "clé|clef|clés|clefs",
+      "Tout près. La clé, c’est ce qui me remplit."
+     ],
+     [
+      "porte|portail|entrée",
+      "Je me trouve en plein dedans."
+     ],
+     [
+      "fenêtre|vitre|verre|carreau",
+      "Personne ne remplit une fenêtre pour entrer. Alors, que remplit-on ?"
+     ],
+     [
+      "pièce|chambre|maison|cave|grotte|tunnel|appartement",
+      "Bien plus petit. Je suis à peine plus grand que votre pouce."
+     ],
+     [
+      "judas|œilleton",
+      "On y regarde aussi, mais personne ne le remplit pour entrer."
+     ],
+     [
+      "œil|pupille|yeux",
+      "Belle idée. Mais on n’entre jamais dans un œil."
+     ],
+     [
+      "bouteille|tasse|gobelet|seau|bocal|verre d’eau",
+      "Vous n’y tenez pas, vide ou plein."
+     ]
+    ],
+    "nein": "Ce n’est pas ça. Les deux phrases doivent être vraies : vide, seul le regard passe ; rempli, vous seul.",
+    "hin": [
+     "Pensez plus petit qu’une fenêtre. Je suis à peine plus grand que votre pouce.",
+     "Ce qui me remplit est en métal et se trouve d’habitude dans votre poche.",
+     "Les curieux mettent un genou à terre devant moi."
+    ],
+    "loes": [
+     "Le trou de la serrure. Vide, il permet de regarder à travers, mais la porte reste fermée. Quand la clé est dedans, on ne voit plus rien. En revanche, on peut entrer."
+    ],
+    "wahr": "Les devinettes où un objet parle de lui-même ont plus de mille ans. Le Livre d’Exeter, un manuscrit anglais du Xe siècle, en contient plus de quatre-vingt-dix. On lit encore aujourd’hui l’une d’elles comme une clé.",
+    "q": "Exeter Book Riddles",
+    "echo": "Regardez à travers. L’énigme suivante est de l’autre côté."
+   },
+   {
+    "h": "Quatre caisses sur le quai",
+    "t": [
+     "Quatre caisses attendent sur le quai. Chacune contient soit du thé, soit du tabac, c’est écrit sur le couvercle. Sous chaque caisse est collée une étiquette de douane, rouge ou bleue. Deux caisses sont à l’envers, si bien que vous ne voyez qu’un seul côté de chacune.",
+     "Le douanier affirme : « Si l’étiquette est rouge, il y a du thé dans la caisse. »"
+    ],
+    "f": "Quelles caisses devez-vous retourner pour savoir avec certitude si c’est vrai ? N’en retournez pas plus qu’il ne faut.",
+    "tu": "Touchez les caisses que vous voulez retourner.",
+    "btn": "Retourner celles-ci",
+    "deckel": [
+     "Thé",
+     "Tabac"
+    ],
+    "kiste": [
+     "Caisse à l’envers, étiquette rouge sur le fond",
+     "Caisse à l’envers, étiquette bleue sur le fond",
+     "Caisse marquée Thé",
+     "Caisse marquée Tabac"
+    ],
+    "grund": {
+     "leer": "Choisissez d’abord au moins une caisse.",
+     "tee": "Le thé ne vous apprend rien : son étiquette peut être rouge ou bleue, les deux vont avec la phrase.",
+     "blau": "Le douanier n’a rien dit des étiquettes bleues.",
+     "eine": "Et une caisse que vous laissez en place pourrait encore faire de lui un menteur.",
+     "zwei": "Deux caisses que vous laissez en place pourraient encore faire de lui un menteur.",
+     "nur_eine": "Vous n’en êtes pas encore certain. Une autre caisse pourrait faire de lui un menteur.",
+     "umsonst": "Vous le sauriez avec certitude, mais vous auriez retourné plus de caisses qu’il ne faut."
+    },
+    "hin": [
+     "Pour chaque caisse, demandez-vous : le côté que je ne vois pas pourrait-il faire du douanier un menteur ?",
+     "Sous le thé, l’étiquette peut être rouge ou bleue. Les deux vont avec sa phrase.",
+     "Une seule chose peut le trahir : du rouge et du tabac sur la même caisse."
+    ],
+    "loes": [
+     "La caisse à l’étiquette rouge et la caisse marquée Tabac. Seuls du rouge et du tabac sur la même caisse contredisent la phrase. La caisse à l’étiquette rouge pourrait contenir du tabac, et sous le tabac pourrait se trouver du rouge. Il faut donc retourner les deux.",
+     "Le thé ne vous aide pas, car son étiquette peut être de n’importe quelle couleur. Et du bleu, le douanier n’a rien dit."
+    ],
+    "danach": "Sous le tabac, l’étiquette est rouge. Le douanier a menti.",
+    "wahr": "En 1966, le psychologue Peter Wason a posé un problème du même genre, avec des cartes au lieu de caisses. Moins d’une personne sur dix a trouvé la réponse.",
+    "q": "Wason selection task, Wikipédia"
+   },
+   {
+    "h": "Sans le savoir",
+    "t": [
+     "Vous me laissez derrière vous sans le savoir.",
+     "La poussière cache tout. Moi, elle me révèle."
+    ],
+    "f": "Que suis-je ?",
+    "ok": [
+     "empreinte digitale",
+     "empreintes digitales",
+     "empreinte",
+     "empreintes",
+     "empreinte de doigt",
+     "empreintes de doigts",
+     "trace de doigt",
+     "traces de doigts",
+     "trace de doigts"
+    ],
+    "nah": [
+     [
+      "trace|traces|indice|marque|marques",
+      "Plus précisément. Laquelle apparaît justement grâce à la poussière ?"
+     ],
+     [
+      "empreinte de pas|empreintes de pas|empreinte de pied|pas|empreinte de chaussure|trace de pas|traces de pas",
+      "La poussière la recouvrirait. Moi, c’est elle qui me fait apparaître."
+     ],
+     [
+      "ombre",
+      "Elle part avec vous."
+     ],
+     [
+      "cheveu|cheveux|poil|poils|peau",
+      "Un cheveu disparaît sous la poussière."
+     ],
+     [
+      "odeur|parfum|sueur",
+      "Un chien la trouverait, la poussière non."
+     ],
+     [
+      "adn",
+      "Invisible aussi, et révélateur aussi. Mais personne ne le cherche avec de la poussière."
+     ],
+     [
+      "souvenir|souvenirs|passé",
+      "Belle idée. Mais moi, je colle au verre."
+     ]
+    ],
+    "nein": "Ce n’est pas ça. Cherchez ce que vous laissez chaque jour et que seule la poussière rend visible.",
+    "hin": [
+     "Aujourd’hui, vous m’avez déjà laissée cent fois, peut-être même à l’instant.",
+     "Personne d’autre au monde ne me laisse exactement comme vous.",
+     "Je tiens très bien sur le verre. On me cherche avec de la poudre et un pinceau doux."
+    ],
+    "loes": [
+     "L’empreinte digitale. Elle reste sur presque tout ce que vous touchez, sans qu’on la remarque. Il faut une poudre très fine pour la rendre visible."
+    ],
+    "wahr": "En 1892, en Argentine, une empreinte digitale a permis pour la première fois d’élucider un meurtre. La coupable avait nié avoir touché les corps. Quand on lui a montré l’empreinte, elle a avoué.",
+    "q": "National Library of Medicine",
+    "echo": [
+     "Et voici les vôtres. Chaque endroit que vous avez touché sur cette feuille.",
+     "Et voici la vôtre. Vous venez de la laisser sur cette feuille."
+    ]
+   },
+   {
+    "h": "Le fiacre rouge",
+    "t": [
+     "Après le cambriolage de la banque, un homme saute dans un fiacre. Une marchande de fleurs l’a vu partir et déclare : « Il était rouge. »",
+     "Cent fiacres circulent en ville, quatre-vingt-dix noirs et dix rouges. Ce pourrait être n’importe lequel. Le lendemain soir, l’inspecteur les fait passer tous les cent devant elle, dans la même lumière. Elle en reconnaît quatre sur cinq, chez les rouges comme chez les noirs."
+    ],
+    "f": "Quelle est la probabilité que le fiacre ait vraiment été rouge ?",
+    "wahl": [
+     "Environ 8 sur 10",
+     "Environ 5 sur 10",
+     "Environ 3 sur 10",
+     "Environ 1 sur 10"
+    ],
+    "grund": [
+     "Quatre sur cinq, c’est la part des fiacres qu’elle reconnaît. La question est de savoir combien de fois son « rouge » est juste. Comptez les noirs qu’elle prend pour des rouges.",
+     "Ses yeux ne sont pas si mauvais, et il n’y a pas tant de fiacres rouges. Faites-les passer tous les cent dans votre tête.",
+     "",
+     "Ce serait juste si elle n’avait rien vu du tout. Mais sa parole compte un peu."
+    ],
+    "hin": [
+     "Comptez avec cent fiacres plutôt qu’avec des pourcentages.",
+     "Sur les dix rouges, elle en dit huit rouges. Et combien des quatre-vingt-dix noirs ?",
+     "Elle prend dix-huit noirs pour des rouges. Combien de fois dit-elle donc « rouge », et combien de fois est-ce vrai ?"
+    ],
+    "loes": [
+     "Environ 3 sur 10. Elle dit rouges huit des dix fiacres rouges, mais aussi dix-huit des quatre-vingt-dix noirs. Elle dit donc 26 fois « rouge » et n’a raison que huit fois. Cela fait 31 pour cent.",
+     "L’homme était sans doute dans un fiacre noir, même si le témoin a presque toujours raison."
+    ],
+    "bild": "Les cent fiacres dans la même lumière. Les 26 qu’elle dit « rouges » sont entourés. Huit seulement le sont.",
+    "wahr": "Dans les années 1970, Amos Tversky et Daniel Kahneman ont posé un problème très proche avec des taxis. La réponse la plus fréquente était 80 pour cent. La bonne était 41.",
+    "q": "Tversky et Kahneman, 1977 (PDF)"
+   },
+   {
+    "h": "Trois pistes dans la neige",
+    "t": [
+     "Il a neigé cette nuit. Au matin, trois personnes vont au puits de la cour et en repartent : l’aubergiste sort de la maison, le facteur entre par le portail, le cocher vient de l’écurie. Autour du puits, la neige est toute piétinée. Leurs pistes ne se croisent qu’à trois endroits, et là, on voit qui a marché sur les pas de qui.",
+     "Le facteur a marché sur les pas de l’aubergiste, le cocher sur ceux du facteur, l’aubergiste sur ceux du cocher. Chacun est donc passé après un autre. Ce n’est possible que parce que quelqu’un a attendu au puits que les deux autres soient repartis."
+    ],
+    "f": "Qui ?",
+    "wahl": [
+     "L’aubergiste",
+     "Le facteur",
+     "Le cocher"
+    ],
+    "ort": [
+     "Maison",
+     "Portail",
+     "Écurie"
+    ],
+    "wer": [
+     "Aubergiste",
+     "Facteur",
+     "Cocher"
+    ],
+    "lupe": [
+     "Loupe : en haut, près de la maison, le facteur a marché sur les pas de l’aubergiste",
+     "Loupe : en bas à gauche, le cocher a marché sur les pas du facteur",
+     "Loupe : en bas à droite, l’aubergiste a marché sur les pas du cocher"
+    ],
+    "alt": "Une cour enneigée vue d’en haut, avec un puits au milieu et trois pistes de pas qui se croisent à trois endroits",
+    "tu": "Touchez une loupe pour voir un croisement de près.",
+    "worte_h": "Les trois chemins en mots",
+    "worte": [
+     "L’aubergiste croise la piste du facteur à l’aller et celle du cocher au retour.",
+     "Le facteur croise la piste de l’aubergiste à l’aller et celle du cocher au retour.",
+     "Le cocher croise la piste du facteur à l’aller et celle de l’aubergiste au retour."
+    ],
+    "grund": [
+     "",
+     "Le cocher a marché sur les pas que le facteur a laissés en repartant. Quand le cocher est arrivé au puits, le facteur était donc déjà parti.",
+     "Il est arrivé le dernier. Mais regardez qui a marché sur ses pas en repartant."
+    ],
+    "hin": [
+     "Là où deux pistes se croisent, celle du dessus est la plus récente. Regardez aussi si la personne va au puits ou en revient.",
+     "Le facteur a marché à l’aller sur les pas de l’aubergiste. Elle était donc au puits avant lui.",
+     "Le cocher a marché à l’aller sur les pas que le facteur a laissés en repartant. L’un est donc arrivé après le départ de l’autre. Et qui a marché en tout dernier sur les pas d’un autre ?"
+    ],
+    "loes": [
+     "L’aubergiste. Elle était la première au puits, car le facteur a marché sur ses pas dès l’aller. Quand le cocher est arrivé, le facteur était déjà reparti. Et quand elle est repartie, elle a marché sur les pas que le cocher avait laissés en s’en allant.",
+     "Elle les a donc vus tous les deux arriver et repartir."
+    ],
+    "wahr": "Le plâtre chauffe en prenant, et la neige le supporte mal. C’est pourquoi les enquêteurs moulent parfois les pas dans la neige avec du soufre fondu, versé juste avant qu’il ne durcisse.",
+    "q": "Forensic footwear evidence, Wikipedia"
+   },
+   {
+    "h": "Ailleurs",
+    "t": [
+     "Qui m’a n’y était pas.",
+     "Qui y était voudrait m’avoir."
+    ],
+    "f": "Que suis-je ?",
+    "ok": [
+     "alibi",
+     "alibis",
+     "un bon alibi",
+     "un alibi en béton",
+     "alibi en béton"
+    ],
+    "nah": [
+     [
+      "témoin|témoins",
+      "Avec un témoin, vous brûlez. À quoi sert-il ?"
+     ],
+     [
+      "excuse|excuses|prétexte",
+      "Tout près. Mais n’importe qui peut avoir une excuse, même qui y était."
+     ],
+     [
+      "innocence|bonne conscience|conscience tranquille|conscience",
+      "Tout près. Mais on peut être innocent et y avoir été."
+     ],
+     [
+      "mal du pays|nostalgie|regret|regrets|envie",
+      "Belle idée. Mais il s’agit d’un endroit où personne ne veut avoir été."
+     ],
+     [
+      "billet|ticket|souvenir|photo|carte postale|entrée",
+      "Qui l’a y était, en général."
+     ],
+     [
+      "chance|malchance",
+      "De la chance, peut-être. Mais qu’a-t-on quand la police pose des questions ?"
+     ]
+    ],
+    "nein": "Ce n’est pas ça. « Y », c’est un endroit où, après coup, personne ne veut avoir été.",
+    "hin": [
+     "On ne peut pas me toucher. On peut pourtant m’avoir, me vérifier et me perdre.",
+     "« Y », c’est un endroit où, après coup, personne ne veut avoir été.",
+     "La police me demande, et souvent tout dépend d’une heure."
+    ],
+    "loes": [
+     "L’alibi. Qui en a un était ailleurs à l’heure du crime, et peut le prouver. Et qui était sur les lieux voudrait bien en avoir un."
+    ],
+    "wahr": "En latin, alibi veut dire « ailleurs ». La réponse était donc déjà là, dans le titre de l’énigme.",
+    "q": "Merriam-Webster",
+    "echo": [
+     "Votre alibi",
+     "Le {datum}, de {von} à {bis}, la personne qui utilisait cet appareil était sur cette page, à chercher des énigmes. Qui était ici n’était pas là-bas.",
+     "Valable tant que personne ne demande qui tenait l’appareil.",
+     "Le {datum}, à {von}, la personne qui utilisait cet appareil était sur cette page, à chercher des énigmes. Qui était ici n’était pas là-bas."
+    ]
+   },
+   {
+    "h": "La dernière ronde",
+    "t": [
+     "Le gardien de nuit du musée commence chaque soir dans la loge. Pendant sa ronde, il passe par chaque porte exactement une fois, et elle se verrouille derrière lui. Pour que personne ne puisse le guetter, il prend chaque nuit un autre chemin.",
+     "Deux voleurs n’ont que le plan. Le chemin, ils ne le connaissent pas. Et pourtant, ils savent dans quelle salle la ronde se termine."
+    ],
+    "f": "Laquelle ?",
+    "tu": "Faites la ronde vous-même : touchez la salle suivante.",
+    "raum": {
+     "P": [
+      "Loge",
+      "dans la loge"
+     ],
+     "A": [
+      "Cabinet des monnaies",
+      "dans le cabinet des monnaies"
+     ],
+     "B": [
+      "Salle des cartes",
+      "dans la salle des cartes"
+     ],
+     "C": [
+      "Salle des porce\u00adlaines",
+      "dans la salle des porcelaines"
+     ],
+     "D": [
+      "Biblio\u00adthèque",
+      "dans la bibliothèque"
+     ],
+     "E": [
+      "Armu\u00adrerie",
+      "dans l’armurerie"
+     ],
+     "F": [
+      "Vesti\u00adaire",
+      "dans le vestiaire"
+     ],
+     "G": [
+      "Salle des momies",
+      "dans la salle des momies"
+     ],
+     "H": [
+      "Salle des cheva\u00adliers",
+      "dans la salle des chevaliers"
+     ]
+    },
+    "start": "Vous êtes dans la loge. Les 13 portes sont ouvertes.",
+    "geht": [
+     "Vous êtes {wo}. 1 porte est encore ouverte.",
+     "Vous êtes {wo}. {n} portes sont encore ouvertes."
+    ],
+    "keine": "D’ici, aucune porte ouverte n’y mène.",
+    "fest": [
+     "Vous êtes coincé. Vous êtes {wo}, et une porte est encore ouverte.",
+     "Vous êtes coincé. Vous êtes {wo}, et {n} portes sont encore ouvertes."
+    ],
+    "ganz": "Les 13 portes sont fermées, et vous êtes {wo}.",
+    "zurueck": "Un pas en arrière",
+    "neu": "Recommencer",
+    "wahl_h": "La ronde se termine",
+    "egal": "Cela dépend du chemin",
+    "alt": "Plan d’un musée avec neuf salles et treize portes",
+    "tueren_h": "Les treize portes en mots",
+    "tueren": "La loge a des portes vers le vestiaire, la salle des chevaliers et la salle des momies. Le cabinet des monnaies a des portes vers la salle des cartes, la salle des chevaliers et la bibliothèque. La salle des chevaliers a aussi des portes vers la salle des cartes, la salle des porcelaines, la bibliothèque, l’armurerie, le vestiaire et la salle des momies. Une dernière porte relie la salle des porcelaines et l’armurerie.",
+    "grund": {
+     "egal": "C’est ce qu’on croit. Faites deux rondes différentes et comparez où vous finissez.",
+     "P": "C’est là qu’il commence. La loge a trois portes : une fois dehors, une fois dedans, une fois dehors. À la fin, il n’y est plus.",
+     "sonst": "Comptez les portes de cette salle : il y en a {n}. Chaque fois qu’il y entre, il peut aussi en ressortir."
+    },
+    "hin": [
+     "Pour chaque salle qu’il ne fait que traverser, il lui faut deux portes : une pour entrer, une pour sortir.",
+     "Comptez les portes de chaque salle. Ce qui compte, c’est que le nombre soit pair ou impair.",
+     "Deux salles seulement ont un nombre impair de portes. Il commence dans l’une d’elles."
+    ],
+    "loes": [
+     "Dans le cabinet des monnaies. Chaque fois qu’il entre dans une salle et en ressort, il use deux portes. Il peut donc toujours ressortir d’une salle qui a un nombre pair de portes. Deux salles seulement en ont un nombre impair : la loge, où il commence, et le cabinet des monnaies. C’est là que la dernière porte se ferme derrière lui.",
+     "Il existe 432 rondes différentes, et toutes finissent ici."
+    ],
+    "wahr": "En 1736, Leonhard Euler a montré de la même façon qu’on ne peut pas se promener sur les sept ponts de Königsberg sans passer deux fois sur l’un d’eux. Toute une branche des mathématiques en est née.",
+    "q": "Seven Bridges of Königsberg, Wikipedia"
+   },
+   {
+    "h": "Quatre mensonges et une perle",
+    "t": [
+     "Cinq personnes sont assises autour d’une table ronde, et une perle a disparu. Quatre d’entre elles mentent ce soir. Seule la personne qui a la perle dit la vérité. De toute façon, on ne la croirait pas."
+    ],
+    "f": "Qui a la perle ?",
+    "tu": "Touchez la personne qui l’a.",
+    "wer": [
+     "Baronne",
+     "Pianiste",
+     "Veuve",
+     "Capitaine",
+     "Notaire"
+    ],
+    "wahl": [
+     "La baronne",
+     "Le pianiste",
+     "La veuve",
+     "Le capitaine",
+     "Le notaire"
+    ],
+    "satz": [
+     "« C’est le pianiste. »",
+     "« C’est le capitaine. »",
+     "« Qui l’a est assis juste à côté de moi. »",
+     "« C’est le pianiste. »",
+     "« Ce n’est pas la veuve. »"
+    ],
+    "alt": "Une table ronde vue d’en haut. Dans le sens des aiguilles d’une montre : la baronne, le pianiste, la veuve, le capitaine et le notaire.",
+    "grund": [
+     "Si elle avait la perle, sa phrase devrait être vraie. Or elle désigne le pianiste.",
+     "C’est ainsi qu’on résout d’habitude ce genre d’énigme. Mais ici, qui a la perle dit la vérité. Vérifiez ce que dit le pianiste.",
+     "Si elle avait la perle, la personne qui l’a serait assise sur sa chaise et non à côté. Sa phrase serait un mensonge.",
+     "S’il avait la perle, sa phrase devrait être vraie. Or il désigne le pianiste.",
+     ""
+    ],
+    "hin": [
+     "Oubliez vos habitudes. Ici, ce sont les innocents qui mentent.",
+     "Supposez que la baronne a la perle. Sa phrase devrait alors être vraie. Est-ce possible ?",
+     "Qui a la perle et dit la vérité ne peut accuser personne d’autre."
+    ],
+    "loes": [
+     "Le notaire. Qui a la perle dit la vérité et ne peut donc accuser personne d’autre. Or la baronne, le pianiste, la veuve et le capitaine désignent tous quelqu’un d’autre. Reste le notaire, et sa phrase est vraie : ce n’est pas la veuve. Les quatre autres phrases sont des mensonges, comme il se doit."
+    ],
+    "wahr_h": "Pour aller plus loin :",
+    "wahr": "Il y a une phrase que personne ne peut dire à cette table : « Je n’ai pas la perle. » De la part des innocents, elle serait vraie, et ils mentent. De la part de la personne qui a la perle, elle serait fausse, et cette personne dit la vérité.",
+    "q": ""
+   },
+   {
+    "h": "Entre les lignes",
+    "t": [
+     "Je suis sur la page et vous ne me voyez pas.",
+     "Quand j’ai trop chaud, je me mets à parler."
+    ],
+    "f": "Que suis-je ?",
+    "ok": [
+     "encre sympathique",
+     "encre invisible",
+     "encre secrète",
+     "jus de citron",
+     "encre au citron",
+     "écriture invisible",
+     "écriture secrète",
+     "encre magique",
+     "lait"
+    ],
+    "nah": [
+     [
+      "encre|écriture|texte|mot|mots|lettre|lettres|phrase",
+      "De quelle sorte ? L’ordinaire, vous la verriez tout de suite."
+     ],
+     [
+      "message secret|message|message caché|secret|code",
+      "Presque. Avec quoi est-il écrit ?"
+     ],
+     [
+      "filigrane",
+      "On le voit à contre-jour. Il n’a pas besoin de chaleur."
+     ],
+     [
+      "papier thermique|ticket de caisse|reçu",
+      "Idée moderne, et elle convient même. Mais je suis bien plus vieille, et on m’écrit à la plume."
+     ],
+     [
+      "citron|citrons",
+      "Presque. Qu’en fait-on ?"
+     ],
+     [
+      "témoin|suspect|espion|traître",
+      "Eux aussi parlent quand ça chauffe. Mais ils ne sont pas sur la page."
+     ],
+     [
+      "cire|bougie",
+      "Je ne deviens pas molle, je deviens brune."
+     ]
+    ],
+    "nein": "Ce n’est pas ça. Prenez la deuxième phrase au pied de la lettre.",
+    "hin": [
+     "On m’a écrite à la plume, mot après mot. Prenez la deuxième phrase au pied de la lettre.",
+     "Les enfants me fabriquent avec un fruit. Les espions aussi l’ont fait.",
+     "Frottez cette feuille du doigt ou avec la souris jusqu’à ce qu’elle soit chaude."
+    ],
+    "loes": [
+     "L’encre sympathique, ou encre invisible. Écrits au jus de citron, les mots restent cachés jusqu’à ce que le papier chauffe. Alors ils brunissent, et la lettre se met à parler."
+    ],
+    "wahr": "En 1915, en Angleterre, des citrons ont trahi l’espion allemand Karl Muller. Il écrivait avec leur jus entre les lignes de ses lettres. Deux de ces citrons se trouvent encore aux Archives nationales britanniques, noirs et ratatinés.",
+    "q": "The National Archives",
+    "tinte": "Écrit avec le jus d’un citron"
+   },
+   {
+    "h": "Le billet poinçonné",
+    "t": [
+     "Dans l’enveloppe se trouvent une feuille avec 36 lettres et un billet de train. Un contrôleur poinçonne un billet une fois. Celui-ci a neuf trous.",
+     "Quatre horloges sont accrochées dans la gare. Celle de l’entrée est juste à la seconde près, celle du kiosque avance de cinq minutes, celle de la salle d’attente retarde de dix minutes, et celle de la voie 3 est arrêtée depuis l’incendie."
+    ],
+    "f": "Sous quelle horloge le messager attend-il ?",
+    "druck": [
+     "Aller et retour",
+     "3e classe"
+    ],
+    "auf": "Poser le billet sur la feuille",
+    "dreh": "Tourner le billet",
+    "ab": "Retirer le billet",
+    "liest": "Dans les trous, on lit : {b}",
+    "blatt": "Feuille avec 36 lettres sur six lignes :",
+    "loch": "Les trous du billet : {l}",
+    "loch_z": "ligne {z}, place {s}",
+    "uhr": [
+     "Entrée",
+     "Kiosque",
+     "Salle d’attente",
+     "Voie 3"
+    ],
+    "geht": [
+     "à l’heure exacte",
+     "avance de 5 minutes",
+     "retarde de 10 minutes",
+     "arrêtée"
+    ],
+    "tu": "Touchez l’horloge sous laquelle il attend.",
+    "grund": [
+     "Celle-là est exacte toute la journée. Relisez combien de fois l’horloge cherchée est exacte.",
+     "Une horloge qui avance toujours de cinq minutes n’est jamais exacte. Relisez ce que dit la feuille.",
+     "Une horloge qui retarde toujours de dix minutes n’est jamais exacte. Relisez ce que dit la feuille.",
+     ""
+    ],
+    "hin": [
+     "Neuf trous, 36 lettres. Quatre fois neuf font 36.",
+     "Posez le billet sur la feuille et lisez les lettres dans les trous, ligne par ligne. Puis faites faire au billet un quart de tour et continuez.",
+     "Le message se termine par « exacte deux fois par jour ». Quelle horloge en est capable ?"
+    ],
+    "loes": [
+     "Sous l’horloge de la voie 3. Posez le billet sur la feuille, puis tournez-le trois fois d’un quart de tour vers la droite, et vous lisez morceau par morceau : « À l’horloge qui est exacte deux fois par jour. »",
+     "Une horloge arrêtée donne l’heure juste deux fois par jour. Une horloge qui avance ou retarde toujours d’autant ne la donne jamais."
+    ],
+    "wahr": "Ces cartes portent le nom de l’officier autrichien Eduard Fleissner, qui les a décrites dans un manuel en 1881. En 1885, Jules Verne a chiffré ainsi un billet secret dans « Mathias Sandorf ». Fin 1916, même l’armée allemande s’en est servie, mais quatre mois seulement. C’était trop facile à percer.",
+    "q": "Grille (cryptography), Wikipedia",
+    "blatt36": "CATIQSLEHDPUEIAOERSJUTORUELXOFXRAGOE"
+   },
+   {
+    "h": "Deux à la gare",
+    "t": [
+     "Ce soir, un courrier prend l’un de ces neuf trains. Une commissaire et son collègue sont assis au café de la gare. Elle ne connaît que la voie, lui que l’heure. Tous deux connaissent l’horaire."
+    ],
+    "rede": [
+     [
+      "Elle",
+      "« Je ne sais pas de quel train il s’agit. Mais toi non plus. »"
+     ],
+     [
+      "Lui",
+      "« C’est vrai. Et je ne le sais toujours pas. »"
+     ],
+     [
+      "Elle",
+      "« Alors maintenant, je le sais. »"
+     ]
+    ],
+    "t2": "À la table voisine, quelqu’un replie son journal, va jusqu’au bon quai et monte.",
+    "f": "Dans quel train ?",
+    "kopf": [
+     "Départs",
+     "Heure",
+     "Pour",
+     "Voie"
+    ],
+    "zeit": [
+     "21 h 50",
+     "22 h 05",
+     "22 h 10",
+     "22 h 25",
+     "22 h 40"
+    ],
+    "ziel": [
+     "Cologne",
+     "Bâle",
+     "Trieste",
+     "Prague",
+     "Vienne",
+     "Genève",
+     "Lyon",
+     "Bruxelles",
+     "Zurich"
+    ],
+    "tu": "Touchez un train pour le rayer.",
+    "strich": "Rayer le train de {z} pour {o}, ou le rétablir",
+    "ein": "Monter",
+    "ein_l": "Monter dans le train de {z} pour {o}, voie {g}",
+    "grund": {
+     "einzeln": "Un seul train part à {z}. Son collègue l’aurait reconnu tout de suite à l’heure. Elle ne pouvait donc pas être sûre qu’il ne sait pas.",
+     "falle": "C’est le piège. De la voie 4 partent aussi des trains à 22 h 05 et à 22 h 40, et son collègue les aurait reconnus tout de suite à l’heure. Comment pourrait-elle alors être sûre qu’il ne sait pas ?",
+     "er": "Après sa première phrase, 22 h 25 aurait tout dit à son collègue. Or il dit qu’il ne sait toujours pas.",
+     "sie": "Sur la voie {g}, deux trains restent possibles à la fin. Elle ne pourrait pas dire : « Maintenant, je le sais. »"
+    },
+    "hin": [
+     "Commencez par la seconde moitié de sa première phrase. Comment peut-elle être si sûre que son collègue ne sait pas ?",
+     "Deux heures n’apparaissent qu’une fois. Le courrier ne peut pas partir de la voie de ces deux trains, sinon elle ne serait pas si sûre.",
+     "La voie 4 est donc exclue. À quelle heure son collègue saurait-il maintenant ? Celle-là est exclue aussi."
+    ],
+    "loes": [
+     "À 22 h 10, voie 2. Elle est sûre qu’il ne sait pas. Ce ne peut donc pas être la voie 4, car c’est de là que partent les trains de 22 h 05 et de 22 h 40, et il les aurait reconnus à l’heure.",
+     "Cela, il le sait maintenant aussi. Si c’était 22 h 25, il ne lui resterait que la voie 2. Or il ne sait toujours pas, donc 22 h 25 est exclu.",
+     "Restent 21 h 50, voies 1 et 3, et 22 h 10, voies 1, 2 et 3. Avec la voie 1 ou 3, elle hésiterait encore. Mais elle sait. C’est donc la voie 2."
+    ],
+    "wahr": "En 2015, une énigme de ce genre a fait le tour du monde : « L’anniversaire de Cheryl ». Elle venait d’un concours de mathématiques pour élèves de quatorze ans à Singapour.",
+    "q": "Cheryl’s Birthday, Wikipedia"
+   },
+   {
+    "h": "Intact",
+    "t": [
+     "Je nais chaud et mou, je fais mon travail froid et dur.",
+     "Je n’arrête aucun voleur, mais je le trahis.",
+     "Seul qui me brise apprend ce que je garde."
+    ],
+    "f": "Que suis-je ?",
+    "ok": [
+     "cachet",
+     "cachet de cire",
+     "sceau",
+     "sceau de cire",
+     "sceaux",
+     "cachets",
+     "scellé",
+     "scellés",
+     "cire à cacheter"
+    ],
+    "nah": [
+     [
+      "cachot",
+      "Une lettre de travers ? Au cachot, on y met les voleurs. Moi, je les trahis."
+     ],
+     [
+      "seau",
+      "Presque la bonne orthographe. Ou pensez-vous vraiment au seau ?"
+     ],
+     [
+      "serrure|cadenas|coffre-fort|coffre",
+      "Une serrure arrête le voleur. Moi non."
+     ],
+     [
+      "cire|bougie",
+      "Tout près. Qu’en fait-on ?"
+     ],
+     [
+      "œuf|œufs",
+      "Un œuf garde aussi quelque chose jusqu’à ce qu’il se brise. Mais il ne trahit aucun voleur."
+     ],
+     [
+      "verre|vitre|fenêtre|bouteille",
+      "Le verre convient étonnamment bien. Mais à travers une vitre, on voit sans rien briser."
+     ],
+     [
+      "tirelire",
+      "On la brise, c’est vrai. Mais elle ne trahit aucun voleur."
+     ],
+     [
+      "lettre|enveloppe",
+      "C’est là-dessus que je suis collé."
+     ],
+     [
+      "fer|acier|épée|couteau|métal",
+      "Il naît chaud et mou, c’est vrai. Mais qui le brise pour apprendre quelque chose ?"
+     ],
+     [
+      "tampon|étiquette|timbre",
+      "Tout près. En quelle matière ?"
+     ]
+    ],
+    "nein": "Ce n’est pas ça. Cherchez ce qui doit se briser pour que quelqu’un apprenne quelque chose.",
+    "hin": [
+     "Je suis petit, le plus souvent rouge, et je porte souvent des armoiries.",
+     "Les rois ont pressé leur anneau sur moi.",
+     "Douze comme moi sont collés tout en haut de cette page, et un autre juste ici."
+    ],
+    "loes": [
+     "Le cachet de cire, ou sceau. On verse la cire chaude, puis elle durcit. Elle n’arrête personne. Mais qui ouvre la lettre en secret doit la briser, et cela se voit."
+    ],
+    "wahr": "Quand un pape meurt, on rend son anneau inutilisable pour que personne ne puisse falsifier des actes en son nom. Quand Benoît XVI a renoncé en 2013, on y a gravé une croix profonde au ciseau.",
+    "q": "History.com",
+    "echo": "Le briser"
+   }
+  ],
+  "wort": "COUPDEMAITRE",
+  "ende": {
+   "h": "Douze énigmes, douze lettres",
+   "alle": "Vous avez tout résolu. Mises bout à bout, les lettres disent ce que vous venez de réussir.",
+   "alle_ohne": "Vous avez tout résolu, et sans un seul indice. Mises bout à bout, les lettres disent ce que vous venez de réussir.",
+   "teils": [
+    "Chaque énigme résolue vous donne une lettre. Il vous manque encore une lettre.",
+    "Chaque énigme résolue vous donne une lettre. Il vous manque encore {n} lettres."
+   ],
+   "offen": "Encore à résoudre : {l}",
+   "teil": "Partager le résultat",
+   "teil_t": "Douze énigmes difficiles : {n} résolues, dont {o} sans indice. Et vous ?",
+   "neu": "Tout remettre à zéro",
+   "neu_f": "Vraiment tout remettre à zéro ?"
+  },
+  "druck": {
+   "h": "À imprimer",
+   "p": "Les douze énigmes en PDF, avec les indices et les réponses sur les dernières pages. Pour une soirée jeux, la classe ou un long trajet en train.",
+   "btn": "Télécharger le PDF",
+   "gr": "{n} pages, {m} Mo",
+   "alt": "Première page à imprimer avec les énigmes Vide et plein et Quatre caisses sur le quai",
+   "datei": "enigmes-difficiles-avec-reponses.pdf",
+   "loes_h": "Indices et réponses",
+   "unten": "Douze énigmes difficiles avec réponses, truthfiles.app",
+   "schere": "Découpez le billet et les neuf cases grises, puis posez le billet sur la feuille."
+  },
+  "welt": {
+   "h": "Et l’énigme la plus difficile du monde ?",
+   "p": "C’est ainsi que le logicien George Boolos a appelé en 1996 un problème inspiré de Raymond Smullyan. Il n’est pas de nous, mais il a sa place ici.",
+   "t": [
+    "Trois dieux s’appellent Vrai, Faux et Hasard. Vrai dit toujours la vérité, Faux ment toujours, et pour Hasard, une pièce de monnaie décide à chaque fois.",
+    "Trouvez qui est qui. Vous avez trois questions auxquelles on ne peut répondre que par oui ou par non, et vous ne pouvez poser chacune qu’à un seul dieu. Les dieux vous comprennent, mais répondent dans leur langue, par « mu » ou « ka ». L’un veut dire oui, l’autre non. Lequel, vous l’ignorez."
+   ],
+   "loes": [
+    "L’astuce est dans la forme de la question. Ne demandez pas : « Est-il vrai que … ? » Demandez : « Si je te demandais si c’est vrai, dirais-tu mu ? » Vrai et Faux répondent alors tous deux mu si c’est vrai, et ka si ce ne l’est pas. Un mensonge sur un mensonge s’annule, et le mot inconnu aussi.",
+    "Demandez de cette façon au dieu du milieu si celui de gauche est Hasard. S’il répond mu, celui de droite n’est certainement pas Hasard ; s’il répond ka, c’est celui de gauche qui ne l’est pas. C’est vrai même si vous venez de parler à Hasard.",
+    "Demandez de la même façon au dieu qui n’est certainement pas Hasard s’il est Faux. Vous savez alors qui il est. Demandez-lui enfin si celui du milieu est Hasard. Vous les connaissez alors tous les trois."
+   ],
+   "q": "The Hardest Logic Puzzle Ever, Wikipedia"
+  },
+  "mehr": {
+   "h": "Une autre demain",
+   "p": "Dans l’énigme du jour, quatre à six personnes disent où elles étaient. L’une d’elles ment, et le plan la trahit. Le lundi, c’est facile, le dimanche, très difficile.",
+   "tag": "Voir l’énigme du jour",
+   "kurz": "Quatre petites enquêtes",
+   "flucht": "Escape game gratuit"
+  },
+  "fakten_h": "En bref",
+  "fakten": [
+   [
+    "Énigmes",
+    "douze, cinq courtes et sept longues"
+   ],
+   [
+    "Difficile",
+    "oui, surtout l’avant-dernière"
+   ],
+   [
+    "Aide",
+    "trois indices par énigme, puis la réponse"
+   ],
+   [
+    "Prix",
+    "gratuit, sans inscription"
+   ],
+   [
+    "À imprimer",
+    "en PDF, réponses à la fin"
+   ],
+   [
+    "Langues",
+    "français, allemand, anglais, italien, espagnol"
+   ]
+  ],
+  "faq_h": "Questions sur les énigmes",
+  "faq": [
+   {
+    "q": "Ces énigmes sont-elles vraiment inédites ?",
+    "a": "Les douze ont été écrites pour cette page. Les cinq courtes sont de notre invention. Cinq des sept longues donnent à un problème classique une nouvelle histoire et de nouveaux nombres, et la réponse dit alors d’où vient l’idée."
+   },
+   {
+    "q": "Y a-t-il toujours une seule réponse ?",
+    "a": "Pour les sept longues, oui : un programme les a toutes vérifiées. Pour les courtes, une seconde idée convient parfois aussi. La page vous dit alors ce qui lui manque."
+   },
+   {
+    "q": "Laquelle est la plus difficile ?",
+    "a": "« Deux à la gare ». Une moitié de phrase mal lue, et vous voilà dans le mauvais train."
+   },
+   {
+    "q": "Et si je bloque ?",
+    "a": "Ouvrez les indices l’un après l’autre. Le premier n’est qu’un coup de pouce, le troisième vous mène presque au but. Et la réponse est toujours juste en dessous."
+   },
+   {
+    "q": "Puis-je les lire à voix haute, les imprimer ou les transmettre ?",
+    "a": "Oui, avec plaisir, en famille, entre amis, en classe ou pour une soirée jeux. Sur un autre site, une seule au maximum, avec un lien vers cette page."
+   }
+  ],
+  "auf_tag": "Ou douze d’un coup :",
+  "schluss_h": "Envie d’une affaire qui dure toute une soirée ?"
+ },
+ "it": {
+  "slug": "indovinelli-difficili-con-soluzione",
+  "fuss": "Indovinelli difficili con soluzione",
+  "title": "Indovinelli difficili con soluzione: 12 enigmi per adulti",
+  "description": "Dodici indovinelli difficili con soluzione, scritti da noi, tra tracce, bugie e messaggi segreti. Tre indizi per ognuno, gratis, anche in PDF da stampare.",
+  "h1": "Indovinelli difficili con soluzione",
+  "lead": "Dodici indovinelli nuovi per adulti: cinque brevi e sette enigmi più lunghi. Per ognuno ci sono tre indizi, e la soluzione sta subito sotto.",
+  "btn": "Passa a un caso intero, atto I gratis",
+  "ui": {
+   "liste": "I dodici indovinelli",
+   "zu": "Indovinello {n}: {h}",
+   "zu_g": "Indovinello {n}: {h}, risolto",
+   "zu_l": "Indovinello {n}: {h}, soluzione letta",
+   "nr": "Indovinello {n}",
+   "du": [
+    "Sei",
+    "."
+   ],
+   "pruef": "Controlla",
+   "leer": "Prima scrivi una parola nello spazio vuoto.",
+   "hin": [
+    "Primo indizio",
+    "Secondo indizio",
+    "Terzo indizio"
+   ],
+   "loes": "Soluzione",
+   "wahr": "E questo è vero:",
+   "quelle": "Fonte",
+   "richtig": [
+    "Giusto.",
+    "Esatto.",
+    "Proprio così.",
+    "È così."
+   ],
+   "schick": "Manda questo indovinello",
+   "schick_t": "«{h}». Un indovinello difficile per te:",
+   "kopiert": "Link copiato.",
+   "weiter": "Vai all’indovinello {n}",
+   "stand": [
+    "Ancora nessuno risolto.",
+    "1 risolto su 12.",
+    "{n} risolti su 12."
+   ],
+   "ohne": "Indizi e soluzioni si aprono anche senza JavaScript. Serve solo per gli strumenti da toccare."
+  },
+  "r": [
+   {
+    "h": "Vuoto e pieno",
+    "t": [
+     "Vuoto, lascio passare il tuo sguardo ma non te.",
+     "Pieno, lascio passare te ma non il tuo sguardo."
+    ],
+    "f": "Che cosa sono?",
+    "ok": [
+     "buco della serratura",
+     "buco di serratura",
+     "serratura",
+     "serrature",
+     "toppa",
+     "toppa della porta",
+     "toppa della serratura",
+     "foro della serratura",
+     "buco della chiave",
+     "buco nella serratura"
+    ],
+    "nah": [
+     [
+      "chiave|chiavi",
+      "Ci sei quasi. La chiave è ciò che mi riempie."
+     ],
+     [
+      "porta|portone|ingresso|entrata",
+      "Ci sto proprio in mezzo."
+     ],
+     [
+      "finestra|vetro|finestrino",
+      "Nessuno riempie una finestra per entrare. E allora, che cosa si riempie?"
+     ],
+     [
+      "stanza|camera|casa|cantina|grotta|tunnel|galleria|appartamento",
+      "Molto più piccolo. Sono grande appena quanto il tuo pollice."
+     ],
+     [
+      "spioncino",
+      "Anche da lì si guarda, ma nessuno lo riempie per entrare."
+     ],
+     [
+      "occhio|occhi|pupilla",
+      "Bel pensiero. Ma in un occhio non si entra mai."
+     ],
+     [
+      "bottiglia|tazza|bicchiere|secchio|barattolo|bicchiere d’acqua",
+      "Lì dentro non ci stai, che sia vuoto o pieno."
+     ]
+    ],
+    "nein": "Non è questo. Devono essere vere tutte e due le frasi: vuoto, passa solo lo sguardo; pieno, passi solo tu.",
+    "hin": [
+     "Pensa a qualcosa di più piccolo di una finestra. Sono grande appena quanto il tuo pollice.",
+     "Ciò che mi riempie è di metallo e di solito sta nella tua tasca.",
+     "I curiosi si mettono in ginocchio davanti a me."
+    ],
+    "loes": [
+     "Il buco della serratura. Se è vuoto puoi spiarci attraverso, ma la porta resta chiusa. Se dentro c’è la chiave, non vedi più niente. In compenso puoi entrare."
+    ],
+    "wahr": "Gli indovinelli in cui una cosa parla di sé hanno più di mille anni. Il Libro di Exeter, un manoscritto inglese del X secolo, ne contiene più di novanta. Uno viene letto ancora oggi come una chiave.",
+    "q": "Exeter Book Riddles",
+    "echo": "Guarda attraverso. Dall’altra parte c’è il prossimo indovinello."
+   },
+   {
+    "h": "Quattro casse sul molo",
+    "t": [
+     "Sul molo ci sono quattro casse. Ognuna contiene tè oppure tabacco, e il coperchio dice quale dei due. Sul fondo di ogni cassa è incollata un’etichetta della dogana, rossa o blu. Due casse sono capovolte, perciò di ognuna vedi un lato solo.",
+     "Il doganiere dice: «Se l’etichetta è rossa, nella cassa c’è tè.»"
+    ],
+    "f": "Quali casse devi girare per sapere con certezza se è vero? Non girarne più del necessario.",
+    "tu": "Tocca le casse che vuoi girare.",
+    "btn": "Gira queste",
+    "deckel": [
+     "Tè",
+     "Tabacco"
+    ],
+    "kiste": [
+     "Cassa capovolta, etichetta rossa sul fondo",
+     "Cassa capovolta, etichetta blu sul fondo",
+     "Cassa con la scritta Tè",
+     "Cassa con la scritta Tabacco"
+    ],
+    "grund": {
+     "leer": "Prima scegli almeno una cassa.",
+     "tee": "Il tè non ti dice niente: la sua etichetta può essere rossa o blu, e vanno bene tutte e due.",
+     "blau": "Delle etichette blu il doganiere non ha detto niente.",
+     "eine": "E una cassa che lasci stare potrebbe ancora farne un bugiardo.",
+     "zwei": "Due casse che lasci stare potrebbero ancora farne un bugiardo.",
+     "nur_eine": "Così non lo sai ancora con certezza. Un’altra cassa potrebbe farne un bugiardo.",
+     "umsonst": "Lo sapresti con certezza, ma avresti girato più casse del necessario."
+    },
+    "hin": [
+     "Per ogni cassa chiediti: il lato che non vedo potrebbe fare del doganiere un bugiardo?",
+     "Sotto il tè l’etichetta può essere rossa o blu. Tutte e due vanno d’accordo con la sua frase.",
+     "Una cosa sola può smentirlo: rosso e tabacco sulla stessa cassa."
+    ],
+    "loes": [
+     "La cassa con l’etichetta rossa e la cassa con la scritta Tabacco. Solo rosso e tabacco sulla stessa cassa smentiscono la frase. Nella cassa con l’etichetta rossa potrebbe esserci tabacco, e sotto il tabacco potrebbe esserci un’etichetta rossa. Quindi devi girarle tutte e due.",
+     "Il tè non ti aiuta, perché la sua etichetta può avere qualsiasi colore. E del blu il doganiere non ha detto niente."
+    ],
+    "danach": "Sotto il tabacco c’è un’etichetta rossa. Il doganiere ha mentito.",
+    "wahr": "Nel 1966 lo psicologo Peter Wason propose un problema dello stesso tipo, con carte al posto delle casse. Nemmeno una persona su dieci trovò la soluzione.",
+    "q": "Wason selection task, Wikipedia"
+   },
+   {
+    "h": "Senza accorgertene",
+    "t": [
+     "Mi lasci dietro di te senza accorgertene.",
+     "La polvere copre ogni cosa. Scopre soltanto me."
+    ],
+    "f": "Che cosa sono?",
+    "ok": [
+     "impronta digitale",
+     "impronte digitali",
+     "impronta",
+     "impronte",
+     "impronta del dito",
+     "impronta di un dito",
+     "impronta delle dita",
+     "impronte delle dita",
+     "impronta del pollice",
+     "ditata",
+     "ditate"
+    ],
+    "nah": [
+     [
+      "traccia|tracce|indizio|segno|segni|prova",
+      "Più preciso. Quale viene alla luce proprio con la polvere?"
+     ],
+     [
+      "orma|orme|passo|passi|impronta di scarpa|impronte di scarpe|impronta del piede",
+      "Quella la polvere la coprirebbe. Io invece compaio proprio grazie a lei."
+     ],
+     [
+      "ombra",
+      "Quella viene via con te."
+     ],
+     [
+      "capello|capelli|pelo|peli|pelle|forfora",
+      "Un capello sparisce sotto la polvere."
+     ],
+     [
+      "odore|profumo|sudore",
+      "Quello lo trova un cane, la polvere no."
+     ],
+     [
+      "dna",
+      "Anche quello è invisibile, e anche quello tradisce. Ma nessuno lo cerca con la polvere."
+     ],
+     [
+      "ricordo|ricordi|memoria|passato",
+      "Bel pensiero. Ma io resto sul vetro."
+     ]
+    ],
+    "nein": "Non è questo. Cerca ciò che lasci ogni giorno e che solo la polvere rende visibile.",
+    "hin": [
+     "Oggi mi hai già lasciata cento volte, magari anche un attimo fa.",
+     "Nessun altro al mondo mi lascia proprio come te.",
+     "Sul vetro resisto benissimo. Mi cercano con la polvere e un pennello morbido."
+    ],
+    "loes": [
+     "L’impronta digitale. Resta su quasi tutto ciò che tocchi, senza che nessuno la noti. Diventa visibile solo con una polvere finissima."
+    ],
+    "wahr": "Nel 1892, in Argentina, un’impronta digitale risolse per la prima volta un omicidio. La colpevole aveva negato di aver toccato i corpi. Quando le mostrarono l’impronta, confessò.",
+    "q": "National Library of Medicine",
+    "echo": [
+     "Ed ecco le tue. Ogni punto che hai toccato su questo foglio.",
+     "Ed ecco la tua. L’hai lasciata su questo foglio proprio adesso."
+    ]
+   },
+   {
+    "h": "La carrozza rossa",
+    "t": [
+     "Dopo il furto in banca un uomo salta su una carrozza. Una fioraia l’ha vista partire e dice: «Era rossa.»",
+     "In città girano cento carrozze, novanta nere e dieci rosse. Potrebbe essere stata una qualsiasi. La sera dopo l’ispettore gliele fa passare davanti tutte e cento, nella stessa luce. Lei ne riconosce quattro su cinque, tra le rosse come tra le nere."
+    ],
+    "f": "Quanto è probabile che la carrozza fosse davvero rossa?",
+    "wahl": [
+     "Circa 8 su 10",
+     "Circa 5 su 10",
+     "Circa 3 su 10",
+     "Circa 1 su 10"
+    ],
+    "grund": [
+     "Quattro su cinque è quante volte riconosce una carrozza. La domanda però è quante volte il suo «rossa» è giusto. Conta le nere che lei scambia per rosse.",
+     "La sua vista non è così cattiva, e di carrozze rosse non ce ne sono tante. Falle passare tutte e cento nella tua mente.",
+     "",
+     "Sarebbe giusto se non avesse visto proprio niente. Ma la sua parola qualcosa conta."
+    ],
+    "hin": [
+     "Fai i conti con cento carrozze invece che con le percentuali.",
+     "Delle dieci rosse ne chiama rosse otto. E quante delle novanta nere?",
+     "Scambia per rosse diciotto nere. Quante volte dice quindi «rossa», e quante volte è vero?"
+    ],
+    "loes": [
+     "Circa 3 su 10. Chiama rosse otto delle dieci carrozze rosse, ma anche diciotto delle novanta nere. Dice quindi «rossa» 26 volte e ha ragione solo otto volte. Fa il 31 per cento.",
+     "Probabilmente l’uomo era su una carrozza nera, anche se la testimone di solito ha ragione."
+    ],
+    "bild": "Le cento carrozze nella stessa luce. Sono cerchiate le 26 che lei chiama «rosse». Lo sono davvero soltanto otto.",
+    "wahr": "Negli anni Settanta Amos Tversky e Daniel Kahneman proposero un problema molto simile con i taxi. La risposta più frequente fu 80 per cento. Quella giusta era 41.",
+    "q": "Tversky e Kahneman, 1977 (PDF)"
+   },
+   {
+    "h": "Tre tracce nella neve",
+    "t": [
+     "Stanotte ha nevicato. Al mattino tre persone vanno al pozzo del cortile e poi se ne vanno: l’ostessa esce di casa, il postino entra dal cancello, il cocchiere arriva dalla stalla. Intorno al pozzo la neve è tutta calpestata. Le loro tracce si incrociano solo in tre punti, e lì si vede chi ha calpestato le orme di chi.",
+     "Il postino ha calpestato le orme dell’ostessa, il cocchiere quelle del postino, l’ostessa quelle del cocchiere. Ognuno è quindi passato dopo un altro. È possibile solo perché qualcuno ha aspettato al pozzo finché gli altri due non se ne sono andati."
+    ],
+    "f": "Chi?",
+    "wahl": [
+     "L’ostessa",
+     "Il postino",
+     "Il cocchiere"
+    ],
+    "ort": [
+     "Casa",
+     "Cancello",
+     "Stalla"
+    ],
+    "wer": [
+     "Ostessa",
+     "Postino",
+     "Cocchiere"
+    ],
+    "lupe": [
+     "Lente: in alto, vicino alla casa, il postino ha calpestato le orme dell’ostessa",
+     "Lente: in basso a sinistra, il cocchiere ha calpestato le orme del postino",
+     "Lente: in basso a destra, l’ostessa ha calpestato le orme del cocchiere"
+    ],
+    "alt": "Un cortile innevato visto dall’alto, con un pozzo al centro e tre file di orme che si incrociano in tre punti",
+    "tu": "Tocca una lente per vedere un incrocio da vicino.",
+    "worte_h": "I tre percorsi a parole",
+    "worte": [
+     "L’ostessa incrocia le orme del postino all’andata e quelle del cocchiere al ritorno.",
+     "Il postino incrocia le orme dell’ostessa all’andata e quelle del cocchiere al ritorno.",
+     "Il cocchiere incrocia le orme del postino all’andata e quelle dell’ostessa al ritorno."
+    ],
+    "grund": [
+     "",
+     "Il cocchiere ha calpestato le orme che il postino ha lasciato andandosene. Quando il cocchiere è arrivato al pozzo, quindi, il postino era già andato via.",
+     "È arrivato per ultimo. Ma guarda chi ha calpestato le sue orme andandosene."
+    ],
+    "hin": [
+     "Dove due tracce si incrociano, quella che sta sopra è la più recente. Fai attenzione anche a chi va verso il pozzo e a chi se ne allontana.",
+     "Il postino, all’andata, ha calpestato le orme dell’ostessa. Quindi lei era al pozzo prima di lui.",
+     "Il cocchiere, all’andata, ha calpestato le orme che il postino aveva lasciato andandosene. Uno è quindi arrivato quando l’altro era già via. E chi, per ultimo, ha calpestato orme altrui?"
+    ],
+    "loes": [
+     "L’ostessa. È stata la prima al pozzo, perché il postino ha calpestato le sue orme già all’andata. Quando è arrivato il cocchiere, il postino se n’era già andato. E quando se n’è andata lei, ha calpestato le orme che il cocchiere aveva lasciato andandosene.",
+     "Li ha quindi visti arrivare e andare via tutti e due."
+    ],
+    "wahr": "Il gesso si scalda mentre fa presa, e la neve lo sopporta male. Per questo gli investigatori a volte prendono il calco delle orme nella neve con zolfo fuso, versato poco prima che si solidifichi.",
+    "q": "Forensic footwear evidence, Wikipedia"
+   },
+   {
+    "h": "Altrove",
+    "t": [
+     "Chi mi ha non c’era.",
+     "Chi c’era vorrebbe avermi."
+    ],
+    "f": "Che cosa sono?",
+    "ok": [
+     "alibi",
+     "un buon alibi",
+     "alibi di ferro",
+     "un alibi di ferro",
+     "alibi perfetto"
+    ],
+    "nah": [
+     [
+      "testimone|testimoni|testimonianza",
+      "Con un testimone ci sei vicino. A che cosa serve?"
+     ],
+     [
+      "scusa|scuse|pretesto|giustificazione",
+      "Ci sei vicino. Ma una scusa può averla chiunque, anche chi c’era."
+     ],
+     [
+      "innocenza|coscienza pulita|coscienza|coscienza a posto",
+      "Ci sei vicino. Ma si può essere innocenti ed esserci stati."
+     ],
+     [
+      "nostalgia|rimpianto|rimpianti|invidia|voglia",
+      "Bel pensiero. Ma qui si parla di un posto dove nessuno vuole essere stato."
+     ],
+     [
+      "biglietto|souvenir|foto|fotografia|cartolina|ricordo|invito",
+      "Chi ce l’ha, di solito c’era."
+     ],
+     [
+      "fortuna|sfortuna",
+      "Fortuna, forse. Ma che cosa serve quando la polizia fa domande?"
+     ]
+    ],
+    "nein": "Non è questo. Si parla di un posto dove, a cose fatte, nessuno vuole essere stato.",
+    "hin": [
+     "Non mi si può toccare. Eppure mi si può avere, controllare e perdere.",
+     "Si parla di un posto dove, a cose fatte, nessuno vuole essere stato.",
+     "La polizia mi chiede, e spesso tutto dipende da un orario."
+    ],
+    "loes": [
+     "L’alibi. Chi ne ha uno era altrove all’ora del delitto, e può provarlo. E chi era sul posto vorrebbe tanto averne uno."
+    ],
+    "wahr": "In latino alibi vuol dire «altrove». La risposta era quindi già lì, nel titolo dell’indovinello.",
+    "q": "Merriam-Webster",
+    "echo": [
+     "Il tuo alibi",
+     "In data {datum}, dalle ore {von} alle ore {bis}, la persona che usava questo dispositivo era su questa pagina a risolvere indovinelli. Chi era qui non era là.",
+     "Vale solo finché nessuno chiede chi teneva in mano il dispositivo.",
+     "In data {datum}, alle ore {von}, la persona che usava questo dispositivo era su questa pagina a risolvere indovinelli. Chi era qui non era là."
+    ]
+   },
+   {
+    "h": "L’ultima ronda",
+    "t": [
+     "Il guardiano notturno del museo comincia ogni sera in portineria. Nella sua ronda passa da ogni porta esattamente una volta, e alle sue spalle la porta si chiude a chiave. Perché nessuno possa tendergli un agguato, ogni notte cambia strada.",
+     "Due ladri hanno solo la pianta. La strada non la conoscono. Eppure sanno in quale stanza finisce la ronda."
+    ],
+    "f": "In quale?",
+    "tu": "Fai la ronda tu: tocca la prossima stanza.",
+    "raum": {
+     "P": [
+      "Porti\u00adneria",
+      "in portineria"
+     ],
+     "A": [
+      "Sala delle monete",
+      "nella sala delle monete"
+     ],
+     "B": [
+      "Sala delle mappe",
+      "nella sala delle mappe"
+     ],
+     "C": [
+      "Sala delle porcel\u00adlane",
+      "nella sala delle porcellane"
+     ],
+     "D": [
+      "Biblio\u00adteca",
+      "in biblioteca"
+     ],
+     "E": [
+      "Armeria",
+      "nell’armeria"
+     ],
+     "F": [
+      "Guarda\u00adroba",
+      "nel guardaroba"
+     ],
+     "G": [
+      "Sala delle mummie",
+      "nella sala delle mummie"
+     ],
+     "H": [
+      "Sala dei cavalieri",
+      "nella sala dei cavalieri"
+     ]
+    },
+    "start": "Sei in portineria. Tutte e 13 le porte sono aperte.",
+    "geht": [
+     "Sei {wo}. È ancora aperta 1 porta.",
+     "Sei {wo}. Sono ancora aperte {n} porte."
+    ],
+    "keine": "Da qui nessuna porta aperta conduce lì.",
+    "fest": [
+     "Da qui non esci più. Sei {wo}, e una porta è ancora aperta.",
+     "Da qui non esci più. Sei {wo}, e {n} porte sono ancora aperte."
+    ],
+    "ganz": "Tutte e 13 le porte sono chiuse, e tu sei {wo}.",
+    "zurueck": "Un passo indietro",
+    "neu": "Ricomincia",
+    "wahl_h": "La ronda finisce",
+    "egal": "Dipende dalla strada",
+    "alt": "Pianta di un museo con nove stanze e tredici porte",
+    "tueren_h": "Le tredici porte a parole",
+    "tueren": "La portineria ha porte verso il guardaroba, la sala dei cavalieri e la sala delle mummie. La sala delle monete ha porte verso la sala delle mappe, la sala dei cavalieri e la biblioteca. La sala dei cavalieri ha inoltre porte verso la sala delle mappe, la sala delle porcellane, la biblioteca, l’armeria, il guardaroba e la sala delle mummie. Un’ultima porta unisce la sala delle porcellane e l’armeria.",
+    "grund": {
+     "egal": "Così sembra. Fai due ronde diverse e confronta dove finisci.",
+     "P": "Da lì comincia. La portineria ha tre porte: una volta fuori, una volta dentro, una volta fuori. Alla fine è di nuovo fuori.",
+     "sonst": "Conta le porte di quella stanza: sono {n}. Ogni volta che entra, può anche uscire."
+    },
+    "hin": [
+     "Per ogni stanza che attraversa soltanto gli servono due porte: una per entrare, una per uscire.",
+     "Conta le porte di ogni stanza. Quello che importa è se il numero è pari o dispari.",
+     "Solo due stanze hanno un numero dispari di porte. In una delle due comincia."
+    ],
+    "loes": [
+     "Nella sala delle monete. Ogni volta che entra in una stanza e ne esce, consuma due porte. Da una stanza con un numero pari di porte può quindi sempre uscire. Solo due stanze ne hanno un numero dispari: la portineria, dove comincia, e la sala delle monete. È lì che l’ultima porta si chiude alle sue spalle.",
+     "Le ronde possibili sono 432, e finiscono tutte qui."
+    ],
+    "wahr": "Nel 1736 Leonhard Euler dimostrò allo stesso modo che non si può passeggiare su tutti e sette i ponti di Königsberg senza passare due volte su uno di essi. Ne nacque un intero ramo della matematica.",
+    "q": "Seven Bridges of Königsberg, Wikipedia"
+   },
+   {
+    "h": "Quattro bugie e una perla",
+    "t": [
+     "Cinque persone siedono intorno a un tavolo rotondo, e una perla è sparita. Quattro di loro stasera mentono. Dice la verità solo chi ha la perla. Tanto non ci crederebbe nessuno."
+    ],
+    "f": "Chi ha la perla?",
+    "tu": "Tocca la persona che ce l’ha.",
+    "wer": [
+     "Baronessa",
+     "Pianista",
+     "Vedova",
+     "Capitano",
+     "Notaio"
+    ],
+    "wahl": [
+     "La baronessa",
+     "Il pianista",
+     "La vedova",
+     "Il capitano",
+     "Il notaio"
+    ],
+    "satz": [
+     "«È stato il pianista.»",
+     "«È stato il capitano.»",
+     "«Chi ce l’ha è proprio accanto a me.»",
+     "«È stato il pianista.»",
+     "«Non è stata la vedova.»"
+    ],
+    "alt": "Un tavolo rotondo visto dall’alto. In senso orario siedono la baronessa, il pianista, la vedova, il capitano e il notaio.",
+    "grund": [
+     "Se avesse lei la perla, la sua frase dovrebbe essere vera. Invece indica il pianista.",
+     "Di solito gli enigmi così si risolvono in questo modo. Ma qui chi ha la perla dice la verità. Controlla che cosa dice il pianista.",
+     "Se avesse lei la perla, chi ce l’ha starebbe sulla sua sedia e non accanto. La sua frase sarebbe una bugia.",
+     "Se avesse lui la perla, la sua frase dovrebbe essere vera. Invece indica il pianista.",
+     ""
+    ],
+    "hin": [
+     "Dimentica le abitudini degli altri enigmi. Qui a mentire sono gli innocenti.",
+     "Supponi che la perla ce l’abbia la baronessa. Allora la sua frase dovrebbe essere vera. È possibile?",
+     "Chi ha la perla e dice la verità non può accusare nessun altro."
+    ],
+    "loes": [
+     "Il notaio. Chi ha la perla dice la verità e quindi non può accusare nessun altro. Ma la baronessa, il pianista, la vedova e il capitano indicano tutti qualcun altro. Resta il notaio, e la sua frase è vera: non è stata la vedova. Le altre quattro frasi sono bugie, come deve essere."
+    ],
+    "wahr_h": "Per pensarci ancora:",
+    "wahr": "C’è una frase che a questo tavolo nessuno può dire: «Io non ho la perla.» Detta dagli innocenti sarebbe vera, e loro mentono. Detta da chi ha la perla sarebbe una bugia, e quella persona dice la verità.",
+    "q": ""
+   },
+   {
+    "h": "Tra le righe",
+    "t": [
+     "Sono lì sul foglio e non mi vedi.",
+     "Quando la cosa si scalda, comincio a parlare."
+    ],
+    "f": "Che cosa sono?",
+    "ok": [
+     "inchiostro simpatico",
+     "inchiostro invisibile",
+     "inchiostro segreto",
+     "inchiostro magico",
+     "inchiostro di limone",
+     "succo di limone",
+     "scrittura invisibile",
+     "scrittura segreta",
+     "scritta invisibile",
+     "latte"
+    ],
+    "nah": [
+     [
+      "inchiostro|scritta|scrittura|testo|parola|parole|lettera|lettere|frase",
+      "Di che tipo? Quello normale lo vedresti subito."
+     ],
+     [
+      "messaggio segreto|messaggio|messaggio nascosto|segreto|codice",
+      "Quasi. Con che cosa è scritto?"
+     ],
+     [
+      "filigrana",
+      "Quella si vede controluce. Il calore non le serve."
+     ],
+     [
+      "carta termica|scontrino",
+      "Idea moderna, e funziona perfino. Ma io sono molto più antico, e mi si scrive con la penna."
+     ],
+     [
+      "limone|limoni",
+      "Quasi. Che cosa se ne ricava?"
+     ],
+     [
+      "testimone|sospettato|spia|traditore",
+      "Anche loro parlano quando la cosa si scalda. Ma non sono sul foglio."
+     ],
+     [
+      "cera|candela",
+      "Io non divento morbido, divento marrone."
+     ]
+    ],
+    "nein": "Non è questo. Prendi la seconda frase alla lettera.",
+    "hin": [
+     "Sono scritto con la penna, parola per parola. Prendi la seconda frase alla lettera.",
+     "I bambini mi fanno con un frutto. Lo facevano anche le spie.",
+     "Strofina questo foglio con il dito o con il mouse finché non diventa caldo."
+    ],
+    "loes": [
+     "L’inchiostro simpatico, cioè invisibile. Scritte con il succo di limone, le parole restano nascoste finché la carta non si scalda. Allora diventano marroni, e la lettera comincia a parlare."
+    ],
+    "wahr": "Nel 1915, in Inghilterra, dei limoni tradirono la spia tedesca Karl Muller. Con il loro succo aveva scritto tra le righe delle sue lettere. Due di quei limoni sono ancora oggi negli Archivi nazionali britannici, neri e raggrinziti.",
+    "q": "The National Archives",
+    "tinte": "Scritto con il succo di un limone"
+   },
+   {
+    "h": "Il biglietto bucato",
+    "t": [
+     "Nella busta ci sono un foglio con 36 lettere e un biglietto del treno. Un controllore fora un biglietto una volta sola. Questo ha nove buchi.",
+     "Nella stazione ci sono quattro orologi. Quello dell’ingresso è preciso al secondo, quello dell’edicola è avanti di cinque minuti, quello della sala d’attesa è indietro di dieci minuti, e quello del binario 3 è fermo dal giorno dell’incendio."
+    ],
+    "f": "Sotto quale orologio aspetta il messaggero?",
+    "druck": [
+     "Andata e ritorno",
+     "3ª classe"
+    ],
+    "auf": "Metti il biglietto sul foglio",
+    "dreh": "Gira il biglietto",
+    "ab": "Togli il biglietto",
+    "liest": "Nei buchi si legge: {b}",
+    "blatt": "Foglio con 36 lettere su sei righe:",
+    "loch": "I buchi del biglietto: {l}",
+    "loch_z": "riga {z}, posto {s}",
+    "uhr": [
+     "Ingresso",
+     "Edicola",
+     "Sala d’attesa",
+     "Binario 3"
+    ],
+    "geht": [
+     "preciso",
+     "avanti di 5 minuti",
+     "indietro di 10 minuti",
+     "fermo"
+    ],
+    "tu": "Tocca l’orologio sotto cui aspetta.",
+    "grund": [
+     "Quello è giusto tutto il giorno. Rileggi quante volte è giusto l’orologio che cerchi.",
+     "Un orologio sempre avanti di cinque minuti non segna mai l’ora giusta. Rileggi che cosa dice il foglio.",
+     "Un orologio sempre indietro di dieci minuti non segna mai l’ora giusta. Rileggi che cosa dice il foglio.",
+     ""
+    ],
+    "hin": [
+     "Nove buchi, 36 lettere. Quattro per nove fa 36.",
+     "Metti il biglietto sul foglio e leggi le lettere nei buchi, riga per riga. Poi gira il biglietto di un quarto e continua a leggere.",
+     "La frase finisce con «giusto due volte al dì». Quale orologio ci riesce?"
+    ],
+    "loes": [
+     "Sotto l’orologio del binario 3. Metti il biglietto sul foglio, giralo tre volte di un quarto verso destra e leggi pezzo per pezzo: «Sotto l’orologio che è giusto due volte al dì.»",
+     "Un orologio fermo segna l’ora giusta due volte al giorno. Uno che va sempre avanti o indietro della stessa misura non la segna mai."
+    ],
+    "wahr": "Queste griglie portano il nome dell’ufficiale austriaco Eduard Fleissner, che le descrisse in un manuale nel 1881. Nel 1885 Jules Verne cifrò così un messaggio segreto in «Mathias Sandorf». Alla fine del 1916 le usò perfino l’esercito tedesco, ma solo per quattro mesi. Erano troppo facili da decifrare.",
+    "q": "Grille (cryptography), Wikipedia",
+    "blatt36": "GSIVLOOUTSLOTGTTIEOAOCLODHLDOUEIEREO"
+   },
+   {
+    "h": "Due alla stazione",
+    "t": [
+     "Stasera un corriere prende uno di questi nove treni. Al caffè della stazione siedono una commissaria e il suo collega. Lei conosce solo il binario, lui solo l’ora. L’orario dei treni lo conoscono tutti e due."
+    ],
+    "rede": [
+     [
+      "Lei",
+      "«Non so quale treno sia. Ma non lo sai nemmeno tu.»"
+     ],
+     [
+      "Lui",
+      "«È vero. E non lo so ancora.»"
+     ],
+     [
+      "Lei",
+      "«Allora adesso lo so.»"
+     ]
+    ],
+    "t2": "Al tavolo accanto qualcuno ripiega il giornale, va al binario giusto e sale.",
+    "f": "Su quale treno?",
+    "kopf": [
+     "Partenze",
+     "Ora",
+     "Per",
+     "Binario"
+    ],
+    "zeit": [
+     "21:50",
+     "22:05",
+     "22:10",
+     "22:25",
+     "22:40"
+    ],
+    "ziel": [
+     "Colonia",
+     "Basilea",
+     "Trieste",
+     "Praga",
+     "Vienna",
+     "Ginevra",
+     "Lione",
+     "Bruxelles",
+     "Zurigo"
+    ],
+    "tu": "Tocca un treno per cancellarlo.",
+    "strich": "Cancella il treno delle {z} per {o}, o rimettilo",
+    "ein": "Sali",
+    "ein_l": "Sali sul treno delle {z} per {o}, binario {g}",
+    "grund": {
+     "einzeln": "Alle {z} parte un solo treno. Il suo collega l’avrebbe riconosciuto subito dall’ora. Quindi lei non poteva essere sicura che lui non lo sapesse.",
+     "falle": "Questa è la trappola. Dal binario 4 parte un treno anche alle 22:05 e alle 22:40, e il suo collega li avrebbe riconosciuti subito dall’ora. Come potrebbe allora essere sicura che lui non lo sa?",
+     "er": "Dopo la prima frase di lei, con le 22:25 il collega avrebbe capito tutto. Invece dice che non lo sa ancora.",
+     "sie": "Al binario {g} alla fine restano possibili due treni. Lei non potrebbe dire: «Adesso lo so.»"
+    },
+    "hin": [
+     "Comincia dalla seconda metà della prima frase. Come fa lei a essere così sicura che il collega non lo sa?",
+     "Due orari compaiono una volta sola. Dal binario di quei due treni il corriere non può partire, altrimenti lei non sarebbe così sicura.",
+     "Il binario 4 è quindi escluso. Con quale orario il collega adesso lo saprebbe? È escluso anche quello."
+    ],
+    "loes": [
+     "Alle 22:10, dal binario 2. Lei è sicura che lui non lo sa. Quindi non può essere il binario 4, perché da lì partono i treni delle 22:05 e delle 22:40, e lui li avrebbe riconosciuti dall’ora.",
+     "Questo adesso lo sa anche lui. Se fossero le 22:25, gli resterebbe solo il binario 2. Ma lui non lo sa ancora, quindi le 22:25 sono escluse.",
+     "Restano le 21:50, binari 1 e 3, e le 22:10, binari 1, 2 e 3. Con il binario 1 o 3 lei dovrebbe ancora tirare a indovinare. Invece lo sa. Quindi è il binario 2."
+    ],
+    "wahr": "Nel 2015 un enigma di questo tipo ha fatto il giro del mondo: «Il compleanno di Cheryl». Veniva da una gara di matematica per quattordicenni di Singapore.",
+    "q": "Cheryl’s Birthday, Wikipedia"
+   },
+   {
+    "h": "Intatto",
+    "t": [
+     "Nasco caldo e morbido, faccio il mio lavoro freddo e duro.",
+     "Non fermo nessun ladro, ma lo tradisco.",
+     "Solo chi mi spezza scopre che cosa custodisco."
+    ],
+    "f": "Che cosa sono?",
+    "ok": [
+     "sigillo",
+     "sigilli",
+     "sigillo di ceralacca",
+     "sigillo di cera",
+     "ceralacca",
+     "bollo di ceralacca",
+     "piombino"
+    ],
+    "nah": [
+     [
+      "serratura|lucchetto|cassaforte",
+      "Una serratura il ladro lo ferma. Io no."
+     ],
+     [
+      "cera|candela",
+      "Ci sei vicino. Che cosa se ne fa?"
+     ],
+     [
+      "uovo|uova",
+      "Anche un uovo custodisce qualcosa finché non si rompe. Ma non tradisce nessun ladro."
+     ],
+     [
+      "vetro|finestra|bottiglia|vetrina",
+      "Il vetro ci sta sorprendentemente bene. Ma attraverso un vetro vedi che cosa c’è dietro anche senza romperlo."
+     ],
+     [
+      "salvadanaio",
+      "Quello si rompe, è vero. Ma non tradisce nessun ladro."
+     ],
+     [
+      "lettera|busta",
+      "È lì che sto."
+     ],
+     [
+      "ferro|acciaio|spada|coltello|metallo",
+      "Nasce caldo e morbido, è vero. Ma chi lo spezza per scoprire qualcosa?"
+     ],
+     [
+      "timbro|francobollo|etichetta|bollo",
+      "Ci sei vicino. Di che cosa è fatto?"
+     ],
+     [
+      "biscotto della fortuna|biscotto",
+      "Quasi funziona. Ma nessun biscotto ha mai tradito un ladro."
+     ]
+    ],
+    "nein": "Non è questo. Cerca qualcosa che deve spezzarsi perché qualcuno scopra qualcosa.",
+    "hin": [
+     "Sono piccolo, quasi sempre rosso, e spesso porto uno stemma.",
+     "I re mi hanno premuto sopra il loro anello.",
+     "Dodici come me stanno in cima a questa pagina, e un altro proprio qui."
+    ],
+    "loes": [
+     "Il sigillo di ceralacca. La ceralacca si versa calda e poi indurisce. Non può fermare nessuno. Ma chi apre la lettera di nascosto deve spezzarlo, e si vede."
+    ],
+    "wahr": "Quando muore un papa, il suo anello viene reso inutilizzabile, perché nessuno possa falsificare documenti a suo nome. Quando Benedetto XVI rinunciò nel 2013, vi fu incisa con lo scalpello una croce profonda.",
+    "q": "History.com",
+    "echo": "Spezzalo"
+   }
+  ],
+  "wort": "COLPODIGENIO",
+  "ende": {
+   "h": "Dodici indovinelli, dodici lettere",
+   "alle": "Li hai risolti tutti e dodici. Messe insieme, le lettere dicono che cosa hai appena fatto.",
+   "alle_ohne": "Li hai risolti tutti e dodici, e senza un solo indizio. Messe insieme, le lettere dicono che cosa hai appena fatto.",
+   "teils": [
+    "Ogni indovinello risolto ti dà una lettera. Te ne manca ancora una.",
+    "Ogni indovinello risolto ti dà una lettera. Te ne mancano ancora {n}."
+   ],
+   "offen": "Da risolvere: {l}",
+   "teil": "Condividi il risultato",
+   "teil_t": "Dodici indovinelli difficili: {n} risolti, di cui {o} senza indizi. E tu?",
+   "neu": "Azzera tutto",
+   "neu_f": "Azzerare davvero tutto?"
+  },
+  "druck": {
+   "h": "Da stampare",
+   "p": "I dodici indovinelli in PDF, con indizi e soluzioni nelle ultime pagine. Per una serata di giochi, per la scuola o per un lungo viaggio in treno.",
+   "btn": "Scarica il PDF",
+   "gr": "{n} pagine, {m} MB",
+   "alt": "Prima pagina da stampare con gli indovinelli Vuoto e pieno e Quattro casse sul molo",
+   "datei": "indovinelli-difficili-con-soluzione.pdf",
+   "loes_h": "Indizi e soluzioni",
+   "unten": "Dodici indovinelli difficili con soluzione, truthfiles.app",
+   "schere": "Ritaglia il biglietto e le nove caselle grigie, poi metti il biglietto sul foglio."
+  },
+  "welt": {
+   "h": "E l’enigma più difficile del mondo?",
+   "p": "Così il logico George Boolos chiamò nel 1996 un problema che risale a Raymond Smullyan. Non è nostro, ma qui ci sta bene.",
+   "t": [
+    "Tre dei si chiamano Vero, Falso e Caso. Vero dice sempre la verità, Falso mente sempre, e per Caso decide ogni volta una moneta.",
+    "Scopri chi è chi. Hai tre domande a cui si può rispondere solo sì o no, e ognuna puoi farla a un solo dio. Gli dei ti capiscono, ma rispondono nella loro lingua, con «mu» o «ka». Uno vuol dire sì, l’altro no. Quale dei due, non lo sai."
+   ],
+   "loes": [
+    "Il trucco sta nella forma della domanda. Non chiedere: «È vero che…?» Chiedi: «Se ti chiedessi se è vero, diresti mu?» Vero e Falso rispondono allora tutti e due mu se è vero, e ka se non lo è. Una bugia su una bugia si annulla, e la parola sconosciuta anche.",
+    "Chiedi in questo modo al dio di mezzo se quello a sinistra è Caso. Se risponde mu, quello a destra di sicuro non è Caso; se risponde ka, di sicuro non lo è quello a sinistra. Vale anche se hai appena parlato con Caso.",
+    "Al dio che di sicuro non è Caso chiedi, nello stesso modo, se è Falso. Adesso sai chi è. Infine chiedigli se quello di mezzo è Caso. Così li conosci tutti e tre."
+   ],
+   "q": "The Hardest Logic Puzzle Ever, Wikipedia"
+  },
+  "mehr": {
+   "h": "Domani un altro",
+   "p": "Nell’enigma del giorno da quattro a sei persone dicono dov’erano. Una mente, e la pianta la tradisce. Il lunedì è facile, la domenica molto difficile.",
+   "tag": "Vai all’enigma del giorno",
+   "kurz": "Quattro piccoli casi",
+   "flucht": "Escape room online gratis"
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   [
+    "Indovinelli",
+    "dodici, cinque brevi e sette lunghi"
+   ],
+   [
+    "Difficili",
+    "sì, soprattutto il penultimo"
+   ],
+   [
+    "Aiuto",
+    "tre indizi ciascuno, poi la soluzione"
+   ],
+   [
+    "Prezzo",
+    "gratis, senza registrazione"
+   ],
+   [
+    "Da stampare",
+    "in PDF, soluzioni alla fine"
+   ],
+   [
+    "Lingue",
+    "italiano, tedesco, inglese, francese, spagnolo"
+   ]
+  ],
+  "faq_h": "Domande sugli indovinelli",
+  "faq": [
+   {
+    "q": "Questi indovinelli sono davvero nuovi?",
+    "a": "Tutti e dodici sono stati scritti per questa pagina. I cinque brevi li abbiamo inventati noi. Cinque dei sette lunghi danno a un problema classico una storia nuova e numeri nuovi, e la soluzione dice allora da dove viene l’idea."
+   },
+   {
+    "q": "C’è sempre una sola soluzione?",
+    "a": "Per i sette lunghi sì: un programma li ha controllati tutti. Per quelli brevi a volte va bene anche una seconda idea. In quel caso la pagina ti dice che cosa le manca."
+   },
+   {
+    "q": "Qual è il più difficile?",
+    "a": "«Due alla stazione». Basta una mezza frase letta male e sei sul treno sbagliato."
+   },
+   {
+    "q": "E se mi blocco?",
+    "a": "Apri gli indizi uno dopo l’altro. Il primo è solo una spinta, il terzo ti porta quasi alla fine. E la soluzione è sempre lì sotto."
+   },
+   {
+    "q": "Posso leggerli ad alta voce, stamparli o passarli ad altri?",
+    "a": "Sì, volentieri, in famiglia, con gli amici, a scuola o a una serata di giochi. Su un altro sito al massimo uno, con un link a questa pagina."
+   }
+  ],
+  "auf_tag": "O dodici in un colpo solo:",
+  "schluss_h": "Ti va un caso che dura un’intera serata?"
+ },
+ "es": {
+  "slug": "acertijos-dificiles-con-respuesta",
+  "fuss": "Acertijos difíciles con respuesta",
+  "title": "Acertijos y adivinanzas difíciles con respuesta: 12 retos",
+  "description": "Doce acertijos difíciles con respuesta para adultos, nuevos, con pistas, mentiras y mensajes secretos. Tres pistas para cada uno, gratis, también en PDF.",
+  "h1": "Acertijos difíciles con respuesta",
+  "lead": "Doce acertijos nuevos para adultos: cinco adivinanzas cortas y siete retos más largos. Cada uno tiene tres pistas, y la respuesta está justo debajo.",
+  "btn": "Ahora un caso completo, Acto I gratis",
+  "ui": {
+   "liste": "Los doce acertijos",
+   "zu": "Acertijo {n}: {h}",
+   "zu_g": "Acertijo {n}: {h}, resuelto",
+   "zu_l": "Acertijo {n}: {h}, respuesta leída",
+   "nr": "Acertijo {n}",
+   "du": [
+    "Eres",
+    "."
+   ],
+   "pruef": "Comprobar",
+   "leer": "Escribe primero una palabra en el hueco.",
+   "hin": [
+    "Primera pista",
+    "Segunda pista",
+    "Tercera pista"
+   ],
+   "loes": "Respuesta",
+   "wahr": "Y esto es verdad:",
+   "quelle": "Fuente",
+   "richtig": [
+    "Correcto.",
+    "Exacto.",
+    "Eso es.",
+    "Así es."
+   ],
+   "schick": "Enviar este acertijo",
+   "schick_t": "«{h}». Un acertijo difícil para ti:",
+   "kopiert": "Enlace copiado.",
+   "weiter": "Ir al acertijo {n}",
+   "stand": [
+    "Ninguno resuelto todavía.",
+    "1 resuelto de 12.",
+    "{n} resueltos de 12."
+   ],
+   "ohne": "Las pistas y las respuestas se abren también sin JavaScript. Solo lo necesitan las herramientas que se tocan."
+  },
+  "r": [
+   {
+    "h": "Vacío y lleno",
+    "t": [
+     "Vacío, dejo pasar tu mirada, pero no a ti.",
+     "Lleno, te dejo pasar a ti, pero no a tu mirada."
+    ],
+    "f": "¿Qué soy?",
+    "ok": [
+     "ojo de la cerradura",
+     "ojo de cerradura",
+     "ojo de una cerradura",
+     "cerradura",
+     "cerraduras",
+     "bocallave",
+     "agujero de la cerradura",
+     "agujero de la llave",
+     "hueco de la cerradura",
+     "hueco de la llave",
+     "cerradura de la puerta",
+     "chapa"
+    ],
+    "nah": [
+     [
+      "llave|llaves",
+      "Casi. La llave es lo que me llena."
+     ],
+     [
+      "puerta|portón|entrada",
+      "Estoy justo en medio de ella."
+     ],
+     [
+      "ventana|cristal|vidrio",
+      "Nadie llena una ventana para entrar. Entonces, ¿qué es lo que se llena?"
+     ],
+     [
+      "habitación|cuarto|casa|sótano|cueva|túnel|apartamento",
+      "Mucho más pequeño. Soy poco más grande que tu pulgar."
+     ],
+     [
+      "mirilla",
+      "Por ella también se mira, pero nadie la llena para entrar."
+     ],
+     [
+      "ojo",
+      "Mucho más cerca de lo que crees. ¿El ojo de qué?"
+     ],
+     [
+      "ojos|pupila",
+      "Bonita idea. Pero ahí no se entra nunca."
+     ],
+     [
+      "botella|taza|vaso|cubo|frasco|vaso de agua",
+      "Ahí no cabes, ni vacío ni lleno."
+     ]
+    ],
+    "nein": "No es eso. Tienen que cumplirse las dos frases: vacío, solo pasa la mirada; lleno, solo pasas tú.",
+    "hin": [
+     "Piensa en algo más pequeño que una ventana. Soy poco más grande que tu pulgar.",
+     "Lo que me llena es de metal y suele estar en tu bolsillo.",
+     "Los curiosos se ponen de rodillas delante de mí."
+    ],
+    "loes": [
+     "El ojo de la cerradura. Si está vacío puedes espiar por él, pero la puerta sigue cerrada. Con la llave dentro ya no ves nada. En cambio, puedes entrar."
+    ],
+    "wahr": "Las adivinanzas en las que una cosa habla de sí misma tienen más de mil años. El Libro de Exeter, un manuscrito inglés del siglo X, reúne más de noventa. Una de ellas se sigue leyendo hoy como una llave.",
+    "q": "Exeter Book Riddles",
+    "echo": "Asómate. Al otro lado está el siguiente acertijo."
+   },
+   {
+    "h": "Cuatro cajas en el muelle",
+    "t": [
+     "En el muelle hay cuatro cajas. En cada una hay té o tabaco, y la tapa dice cuál de los dos. En el fondo de cada caja hay pegada una etiqueta de aduana, roja o azul. Dos cajas están boca abajo, así que de cada una solo ves un lado.",
+     "El aduanero dice: «Si la etiqueta es roja, en la caja hay té»."
+    ],
+    "f": "¿Qué cajas tienes que girar para saber con certeza si es verdad? No gires ninguna de más.",
+    "tu": "Toca las cajas que quieras girar.",
+    "btn": "Girar estas",
+    "deckel": [
+     "Té",
+     "Tabaco"
+    ],
+    "kiste": [
+     "Caja boca abajo, con una etiqueta roja en el fondo",
+     "Caja boca abajo, con una etiqueta azul en el fondo",
+     "Caja con el letrero Té",
+     "Caja con el letrero Tabaco"
+    ],
+    "grund": {
+     "leer": "Elige primero al menos una caja.",
+     "tee": "El té no te dice nada: su etiqueta puede ser roja o azul, y las dos encajan con la frase.",
+     "blau": "De las etiquetas azules el aduanero no ha dicho nada.",
+     "eine": "Y una caja que dejas sin tocar todavía podría dejarlo por mentiroso.",
+     "zwei": "Dos cajas que dejas sin tocar todavía podrían dejarlo por mentiroso.",
+     "nur_eine": "Así aún no lo sabes con certeza. Otra caja podría dejarlo por mentiroso.",
+     "umsonst": "Lo sabrías con certeza, pero habrías girado más cajas de las necesarias."
+    },
+    "hin": [
+     "Pregúntate con cada caja: ¿podría el lado que no veo dejar por mentiroso al aduanero?",
+     "Debajo del té la etiqueta puede ser roja o azul. Las dos encajan con su frase.",
+     "Solo una cosa puede delatarlo: rojo y tabaco en la misma caja."
+    ],
+    "loes": [
+     "La caja de la etiqueta roja y la caja del letrero Tabaco. Solo rojo y tabaco en la misma caja desmienten la frase. En la caja de la etiqueta roja podría haber tabaco, y debajo del tabaco podría haber una etiqueta roja. Por eso tienes que girar las dos.",
+     "El té no te ayuda, porque su etiqueta puede ser de cualquier color. Y del azul el aduanero no ha dicho nada."
+    ],
+    "danach": "Debajo del tabaco hay una etiqueta roja. El aduanero ha mentido.",
+    "wahr": "En 1966 el psicólogo Peter Wason planteó un problema del mismo tipo, con cartas en lugar de cajas. Ni siquiera una de cada diez personas encontró la respuesta.",
+    "q": "Wason selection task, Wikipedia"
+   },
+   {
+    "h": "Sin darte cuenta",
+    "t": [
+     "Me dejas atrás sin darte cuenta.",
+     "El polvo lo cubre todo. A mí me descubre."
+    ],
+    "f": "¿Qué soy?",
+    "ok": [
+     "huella dactilar",
+     "huellas dactilares",
+     "huella digital",
+     "huellas digitales",
+     "huella",
+     "huellas",
+     "huella del dedo",
+     "huella de un dedo",
+     "huella de dedo",
+     "huellas de dedos",
+     "huellas de los dedos",
+     "huella del pulgar",
+     "marca de dedos",
+     "marcas de dedos"
+    ],
+    "nah": [
+     [
+      "rastro|rastros|pista|marca|marcas|señal",
+      "Más preciso. ¿Cuál sale a la luz precisamente con polvo?"
+     ],
+     [
+      "pisada|pisadas|paso|pasos|huella de zapato|huellas de zapatos|huella del pie",
+      "Esa la taparía el polvo. Yo aparezco gracias a él."
+     ],
+     [
+      "sombra",
+      "Esa se va contigo."
+     ],
+     [
+      "pelo|pelos|cabello|cabellos|piel|caspa",
+      "Un pelo desaparece bajo el polvo."
+     ],
+     [
+      "olor|perfume|sudor|aroma",
+      "Eso lo encuentra un perro, el polvo no."
+     ],
+     [
+      "adn",
+      "También invisible, y también delator. Pero nadie lo busca con polvo."
+     ],
+     [
+      "recuerdo|recuerdos|memoria|pasado",
+      "Bonita idea. Pero yo me quedo en el cristal."
+     ]
+    ],
+    "nein": "No es eso. Busca algo que dejas cada día y que solo el polvo hace visible.",
+    "hin": [
+     "Hoy ya me has dejado cien veces, quizá también hace un momento.",
+     "Nadie más en el mundo me deja exactamente como tú.",
+     "En el cristal aguanto muy bien. Me buscan con polvo y un pincel suave."
+    ],
+    "loes": [
+     "La huella dactilar. Se queda en casi todo lo que tocas sin que nadie la note. Solo se ve cuando le cae encima un polvo muy fino."
+    ],
+    "wahr": "En 1892, en Argentina, una huella dactilar resolvió por primera vez un asesinato. La culpable había negado haber tocado los cuerpos. Cuando le enseñaron la huella, confesó.",
+    "q": "National Library of Medicine",
+    "echo": [
+     "Y aquí están las tuyas. Cada punto que has tocado en esta hoja.",
+     "Y aquí está la tuya. La acabas de dejar en esta hoja."
+    ]
+   },
+   {
+    "h": "El carruaje rojo",
+    "t": [
+     "Después del robo en el banco, un hombre sube de un salto a un carruaje. Una florista lo vio marcharse y dice: «Era rojo».",
+     "Por la ciudad circulan cien carruajes, noventa negros y diez rojos. Pudo ser cualquiera de ellos. A la noche siguiente, el inspector los hace pasar a los cien delante de ella, con la misma luz. De cada cinco reconoce cuatro, tanto entre los rojos como entre los negros."
+    ],
+    "f": "¿Qué probabilidad hay de que el carruaje fuera de verdad rojo?",
+    "wahl": [
+     "Más o menos 8 de 10",
+     "Más o menos 5 de 10",
+     "Más o menos 3 de 10",
+     "Más o menos 1 de 10"
+    ],
+    "grund": [
+     "Cuatro de cada cinco son las veces que reconoce un carruaje. La pregunta es cuántas veces acierta cuando dice «rojo». Cuenta los negros que toma por rojos.",
+     "No tiene tan mala vista, y tampoco hay tantos carruajes rojos. Haz pasar los cien en tu cabeza.",
+     "",
+     "Sería correcto si no hubiera visto nada en absoluto. Pero su palabra algo cuenta."
+    ],
+    "hin": [
+     "Haz la cuenta con cien carruajes en lugar de con porcentajes.",
+     "De los diez rojos, llama rojos a ocho. ¿Y a cuántos de los noventa negros?",
+     "Toma por rojos dieciocho negros. Entonces, ¿cuántas veces dice «rojo» y cuántas es verdad?"
+    ],
+    "loes": [
+     "Más o menos 3 de 10. Llama rojos a ocho de los diez carruajes rojos, pero también a dieciocho de los noventa negros. Así que dice «rojo» 26 veces y solo acierta ocho. Es el 31 por ciento.",
+     "Lo más probable es que el hombre fuera en un carruaje negro, aunque la testigo acierte casi siempre."
+    ],
+    "bild": "Los cien carruajes con la misma luz. Van rodeados los 26 que ella llama «rojos». Solo ocho lo son.",
+    "wahr": "En los años setenta, Amos Tversky y Daniel Kahneman plantearon un problema muy parecido con taxis. La respuesta más frecuente fue el 80 por ciento. La correcta era el 41.",
+    "q": "Tversky y Kahneman, 1977 (PDF)"
+   },
+   {
+    "h": "Tres rastros en la nieve",
+    "t": [
+     "Esta noche ha nevado. Por la mañana, tres personas van al pozo del patio y se marchan otra vez: la posadera sale de la casa, el cartero entra por el portón, el cochero viene del establo. Alrededor del pozo la nieve está toda pisoteada. Sus rastros solo se cruzan en tres puntos, y ahí se ve quién pisó las huellas de quién.",
+     "El cartero pisó las huellas de la posadera, el cochero las del cartero, la posadera las del cochero. Así que cada uno pasó después de otro. Eso solo es posible porque alguien esperó junto al pozo hasta que los otros dos se marcharon."
+    ],
+    "f": "¿Quién?",
+    "wahl": [
+     "La posadera",
+     "El cartero",
+     "El cochero"
+    ],
+    "ort": [
+     "Casa",
+     "Portón",
+     "Establo"
+    ],
+    "wer": [
+     "Posadera",
+     "Cartero",
+     "Cochero"
+    ],
+    "lupe": [
+     "Lupa: arriba, junto a la casa, el cartero pisó las huellas de la posadera",
+     "Lupa: abajo a la izquierda, el cochero pisó las huellas del cartero",
+     "Lupa: abajo a la derecha, la posadera pisó las huellas del cochero"
+    ],
+    "alt": "Un patio nevado visto desde arriba, con un pozo en el centro y tres rastros de pisadas que se cruzan en tres puntos",
+    "tu": "Toca una lupa para ver un cruce de cerca.",
+    "worte_h": "Los tres caminos en palabras",
+    "worte": [
+     "La posadera cruza el rastro del cartero a la ida y el del cochero a la vuelta.",
+     "El cartero cruza el rastro de la posadera a la ida y el del cochero a la vuelta.",
+     "El cochero cruza el rastro del cartero a la ida y el de la posadera a la vuelta."
+    ],
+    "grund": [
+     "",
+     "El cochero pisó las huellas que el cartero dejó al marcharse. Así que, cuando el cochero llegó al pozo, el cartero ya se había ido.",
+     "Llegó el último. Pero mira quién pisó sus huellas al marcharse."
+    ],
+    "hin": [
+     "Donde se cruzan dos rastros, el que está encima es el más reciente. Fíjate también en si la persona va hacia el pozo o se aleja de él.",
+     "A la ida, el cartero pisó las huellas de la posadera. Así que ella estaba en el pozo antes que él.",
+     "A la ida, el cochero pisó las huellas que el cartero había dejado al marcharse. Uno llegó, pues, cuando el otro ya se había ido. ¿Y quién fue la última persona en pisar huellas ajenas?"
+    ],
+    "loes": [
+     "La posadera. Fue la primera en llegar al pozo, porque el cartero ya pisó sus huellas a la ida. Cuando llegó el cochero, el cartero se había marchado. Y cuando se fue la posadera, pisó las huellas que el cochero había dejado al marcharse.",
+     "Así que los vio llegar y marcharse a los dos."
+    ],
+    "wahr": "El yeso se calienta al fraguar, y la nieve lo lleva mal. Por eso los investigadores a veces sacan el molde de las pisadas en la nieve con azufre fundido, vertido justo antes de que se endurezca.",
+    "q": "Forensic footwear evidence, Wikipedia"
+   },
+   {
+    "h": "En otro lugar",
+    "t": [
+     "Quien me tiene no estaba allí.",
+     "Quien estaba allí quisiera tenerme."
+    ],
+    "f": "¿Qué soy?",
+    "ok": [
+     "coartada",
+     "coartadas",
+     "una buena coartada",
+     "buena coartada",
+     "coartada perfecta",
+     "alibi"
+    ],
+    "nah": [
+     [
+      "testigo|testigos|testimonio",
+      "Con un testigo vas bien. ¿Para qué sirve?"
+     ],
+     [
+      "excusa|excusas|pretexto|disculpa",
+      "Cerca. Pero una excusa la puede tener cualquiera, también quien estaba allí."
+     ],
+     [
+      "inocencia|conciencia tranquila|conciencia|conciencia limpia",
+      "Cerca. Pero se puede ser inocente y haber estado allí."
+     ],
+     [
+      "nostalgia|añoranza|envidia|ganas",
+      "Bonita idea. Pero se trata de un lugar donde nadie quiere haber estado."
+     ],
+     [
+      "entrada|billete|boleto|recuerdo|foto|fotografía|postal",
+      "Quien tiene eso, por lo general estaba allí."
+     ],
+     [
+      "suerte|mala suerte",
+      "Suerte, quizá. Pero ¿qué hace falta cuando pregunta la policía?"
+     ]
+    ],
+    "nein": "No es eso. «Allí» es un lugar donde, después, nadie quiere haber estado.",
+    "hin": [
+     "No se me puede tocar. Y aun así se me puede tener, comprobar y perder.",
+     "«Allí» es un lugar donde, después, nadie quiere haber estado.",
+     "La policía pregunta por mí, y a menudo todo depende de una hora."
+    ],
+    "loes": [
+     "La coartada. Quien tiene una estaba en otro lugar a la hora del crimen y puede demostrarlo. Y quien sí estaba allí quisiera tener una."
+    ],
+    "wahr": "En muchos idiomas la coartada se llama alibi, que en latín significa «en otro lugar». Así que la respuesta ya estaba ahí, en el título del acertijo.",
+    "q": "Merriam-Webster",
+    "echo": [
+     "Tu coartada",
+     "El {datum}, de {von} a {bis}, la persona que usaba este dispositivo estaba en esta página resolviendo acertijos. Quien estaba aquí no estaba allí.",
+     "Solo vale mientras nadie pregunte quién tenía el dispositivo en la mano.",
+     "El {datum}, a las {von}, la persona que usaba este dispositivo estaba en esta página resolviendo acertijos. Quien estaba aquí no estaba allí."
+    ]
+   },
+   {
+    "h": "La última ronda",
+    "t": [
+     "El vigilante nocturno del museo empieza cada noche en la portería. En su ronda pasa por cada puerta exactamente una vez, y a su espalda la puerta queda cerrada con llave. Para que nadie pueda acecharlo, cada noche toma un camino distinto.",
+     "Dos ladrones solo tienen el plano. El camino no lo conocen. Y aun así saben en qué sala termina la ronda."
+    ],
+    "f": "¿En cuál?",
+    "tu": "Haz tú la ronda: toca la siguiente sala.",
+    "raum": {
+     "P": [
+      "Portería",
+      "en la portería"
+     ],
+     "A": [
+      "Sala de las monedas",
+      "en la sala de las monedas"
+     ],
+     "B": [
+      "Sala de los mapas",
+      "en la sala de los mapas"
+     ],
+     "C": [
+      "Sala de las porce\u00adlanas",
+      "en la sala de las porcelanas"
+     ],
+     "D": [
+      "Biblio\u00adteca",
+      "en la biblioteca"
+     ],
+     "E": [
+      "Armería",
+      "en la armería"
+     ],
+     "F": [
+      "Guarda\u00adrropa",
+      "en el guardarropa"
+     ],
+     "G": [
+      "Sala de las momias",
+      "en la sala de las momias"
+     ],
+     "H": [
+      "Salón de los caba\u00adlleros",
+      "en el salón de los caballeros"
+     ]
+    },
+    "start": "Estás en la portería. Las 13 puertas están abiertas.",
+    "geht": [
+     "Estás {wo}. Queda 1 puerta abierta.",
+     "Estás {wo}. Quedan {n} puertas abiertas."
+    ],
+    "keine": "Desde aquí ninguna puerta abierta lleva allí.",
+    "fest": [
+     "De aquí ya no sales. Estás {wo}, y queda una puerta abierta.",
+     "De aquí ya no sales. Estás {wo}, y quedan {n} puertas abiertas."
+    ],
+    "ganz": "Las 13 puertas están cerradas, y tú estás {wo}.",
+    "zurueck": "Un paso atrás",
+    "neu": "Volver a empezar",
+    "wahl_h": "La ronda termina",
+    "egal": "Depende del camino",
+    "alt": "Plano de un museo con nueve salas y trece puertas",
+    "tueren_h": "Las trece puertas en palabras",
+    "tueren": "La portería tiene puertas al guardarropa, al salón de los caballeros y a la sala de las momias. La sala de las monedas tiene puertas a la sala de los mapas, al salón de los caballeros y a la biblioteca. El salón de los caballeros tiene además puertas a la sala de los mapas, a la sala de las porcelanas, a la biblioteca, a la armería, al guardarropa y a la sala de las momias. Una última puerta une la sala de las porcelanas y la armería.",
+    "grund": {
+     "egal": "Eso parece. Haz dos rondas distintas y compara dónde acabas.",
+     "P": "Ahí empieza. La portería tiene tres puertas: una vez fuera, una vez dentro, una vez fuera. Al final está otra vez fuera.",
+     "sonst": "Cuenta las puertas de esa sala: son {n}. Cada vez que entra, también puede salir."
+    },
+    "hin": [
+     "Para cada sala que solo atraviesa necesita dos puertas: una para entrar y otra para salir.",
+     "Cuenta las puertas de cada sala. Lo que importa es si el número es par o impar.",
+     "Solo dos salas tienen un número impar de puertas. En una de ellas empieza."
+    ],
+    "loes": [
+     "En la sala de las monedas. Cada vez que entra en una sala y sale de ella, gasta dos puertas. Así que de una sala con un número par de puertas siempre puede salir. Solo dos salas tienen un número impar: la portería, donde empieza, y la sala de las monedas. Ahí se cierra a su espalda la última puerta.",
+     "Hay 432 rondas posibles, y todas terminan aquí."
+    ],
+    "wahr": "En 1736 Leonhard Euler demostró del mismo modo que no se puede pasear por los siete puentes de Königsberg sin cruzar uno de ellos dos veces. De ahí nació toda una rama de las matemáticas.",
+    "q": "Seven Bridges of Königsberg, Wikipedia"
+   },
+   {
+    "h": "Cuatro mentiras y una perla",
+    "t": [
+     "Cinco personas están sentadas alrededor de una mesa redonda, y ha desaparecido una perla. Cuatro de ellas mienten esta noche. Solo dice la verdad quien tiene la perla. De todos modos, nadie se lo creería."
+    ],
+    "f": "¿Quién tiene la perla?",
+    "tu": "Toca a la persona que la tiene.",
+    "wer": [
+     "Baronesa",
+     "Pianista",
+     "Viuda",
+     "Capitán",
+     "Notario"
+    ],
+    "wahl": [
+     "La baronesa",
+     "El pianista",
+     "La viuda",
+     "El capitán",
+     "El notario"
+    ],
+    "satz": [
+     "«Fue el pianista».",
+     "«Fue el capitán».",
+     "«Quien la tiene está justo a mi lado».",
+     "«Fue el pianista».",
+     "«No fue la viuda»."
+    ],
+    "alt": "Una mesa redonda vista desde arriba. En el sentido de las agujas del reloj están sentados la baronesa, el pianista, la viuda, el capitán y el notario.",
+    "grund": [
+     "Si ella tuviera la perla, su frase tendría que ser verdad. Pero señala al pianista.",
+     "Así se resuelven normalmente estos acertijos. Pero aquí quien tiene la perla dice la verdad. Comprueba lo que dice el pianista.",
+     "Si ella tuviera la perla, quien la tiene estaría en su silla y no al lado. Su frase sería mentira.",
+     "Si él tuviera la perla, su frase tendría que ser verdad. Pero señala al pianista.",
+     ""
+    ],
+    "hin": [
+     "Olvida lo que sueles hacer en otros acertijos. Aquí mienten los inocentes.",
+     "Supón que la perla la tiene la baronesa. Entonces su frase tendría que ser verdad. ¿Puede serlo?",
+     "Quien tiene la perla y dice la verdad no puede acusar a otra persona."
+    ],
+    "loes": [
+     "El notario. Quien tiene la perla dice la verdad y, por eso, no puede acusar a otra persona. Pero la baronesa, el pianista, la viuda y el capitán señalan todos a alguien más. Queda el notario, y su frase es verdad: no fue la viuda. Las otras cuatro frases son mentira, como tiene que ser."
+    ],
+    "wahr_h": "Para seguir pensando:",
+    "wahr": "Hay una frase que nadie puede decir en esta mesa: «Yo no tengo la perla». En boca de los inocentes sería verdad, y ellos mienten. En boca de quien tiene la perla sería mentira, y esa persona dice la verdad.",
+    "q": ""
+   },
+   {
+    "h": "Entre líneas",
+    "t": [
+     "Estoy en la hoja y no me ves.",
+     "Cuando la cosa se calienta, empiezo a hablar."
+    ],
+    "f": "¿Qué soy?",
+    "ok": [
+     "tinta invisible",
+     "tinta simpática",
+     "tinta secreta",
+     "tinta mágica",
+     "tinta de limón",
+     "zumo de limón",
+     "jugo de limón",
+     "escritura invisible",
+     "escritura secreta",
+     "leche"
+    ],
+    "nah": [
+     [
+      "tinta|escritura|texto|palabra|palabras|letra|letras|frase",
+      "¿De qué clase? La normal la verías enseguida."
+     ],
+     [
+      "mensaje secreto|mensaje|mensaje oculto|secreto|código",
+      "Casi. ¿Con qué está escrito?"
+     ],
+     [
+      "marca de agua|filigrana",
+      "Esa se ve a contraluz. No necesita calor."
+     ],
+     [
+      "papel térmico|recibo|tique|ticket",
+      "Idea moderna, y hasta encaja. Pero yo soy mucho más antigua, y se me escribe con pluma."
+     ],
+     [
+      "limón|limones",
+      "Casi. ¿Qué se saca de él?"
+     ],
+     [
+      "testigo|sospechoso|espía|traidor",
+      "Esos también hablan cuando la cosa se calienta. Pero no están en la hoja."
+     ],
+     [
+      "cera|vela",
+      "Yo no me ablando, me pongo marrón."
+     ]
+    ],
+    "nein": "No es eso. Toma la segunda frase al pie de la letra.",
+    "hin": [
+     "Estoy escrita con pluma, palabra por palabra. Toma la segunda frase al pie de la letra.",
+     "Los niños me hacen con una fruta. Los espías también lo hicieron.",
+     "Frota esta hoja con el dedo o con el ratón hasta que se caliente."
+    ],
+    "loes": [
+     "La tinta invisible. Escritas con jugo de limón, las palabras siguen ocultas hasta que el papel se calienta. Entonces se vuelven marrones, y la carta empieza a hablar."
+    ],
+    "wahr": "En 1915, en Inglaterra, unos limones delataron al espía alemán Karl Muller. Con su jugo había escrito entre las líneas de sus cartas. Dos de esos limones siguen hoy en los Archivos Nacionales británicos, negros y arrugados.",
+    "q": "The National Archives",
+    "tinte": "Escrito con el jugo de un limón"
+   },
+   {
+    "h": "El billete perforado",
+    "t": [
+     "En el sobre hay una hoja con 36 letras y un billete de tren. Un revisor perfora un billete una sola vez. Este tiene nueve agujeros.",
+     "En la estación hay cuatro relojes. El de la entrada va exacto al segundo, el del quiosco va cinco minutos adelantado, el de la sala de espera va diez minutos atrasado, y el del andén 3 está parado desde el incendio."
+    ],
+    "f": "¿Bajo qué reloj espera el mensajero?",
+    "druck": [
+     "Ida y vuelta",
+     "3.ª clase"
+    ],
+    "auf": "Poner el billete sobre la hoja",
+    "dreh": "Girar el billete",
+    "ab": "Quitar el billete",
+    "liest": "En los agujeros se lee: {b}",
+    "blatt": "Hoja con 36 letras en seis filas:",
+    "loch": "Los agujeros del billete: {l}",
+    "loch_z": "fila {z}, lugar {s}",
+    "uhr": [
+     "Entrada",
+     "Quiosco",
+     "Sala de espera",
+     "Andén 3"
+    ],
+    "geht": [
+     "exacto",
+     "5 minutos adelantado",
+     "10 minutos atrasado",
+     "parado"
+    ],
+    "tu": "Toca el reloj bajo el que espera.",
+    "grund": [
+     "Ese va bien todo el día. Lee otra vez cuántas veces acierta el reloj que buscas.",
+     "Un reloj que siempre va cinco minutos adelantado nunca da la hora correcta. Lee otra vez lo que dice la hoja.",
+     "Un reloj que siempre va diez minutos atrasado nunca da la hora correcta. Lee otra vez lo que dice la hoja.",
+     ""
+    ],
+    "hin": [
+     "Nueve agujeros, 36 letras. Cuatro por nueve son 36.",
+     "Pon el billete sobre la hoja y lee las letras de los agujeros, fila por fila. Luego gira el billete un cuarto de vuelta y sigue leyendo.",
+     "El mensaje termina en «acierta dos veces cada día». ¿Qué reloj es capaz de eso?"
+    ],
+    "loes": [
+     "Bajo el reloj del andén 3. Pon el billete sobre la hoja, gíralo tres veces un cuarto de vuelta a la derecha y lee trozo a trozo: «Bajo el reloj que acierta dos veces cada día».",
+     "Un reloj parado da la hora correcta dos veces al día. Uno que siempre va adelantado o atrasado lo mismo no la da nunca."
+    ],
+    "wahr": "Estas plantillas llevan el nombre del oficial austriaco Eduard Fleissner, que las describió en un manual en 1881. En 1885 Julio Verne cifró así un mensaje secreto en «Matías Sandorf». A finales de 1916 las usó incluso el ejército alemán, pero solo durante cuatro meses. Eran demasiado fáciles de descifrar.",
+    "q": "Grille (cryptography), Wikipedia",
+    "blatt36": "RBTEOSAAJDCJOQAOUDEASADEICLVREIAEECL"
+   },
+   {
+    "h": "Dos en la estación",
+    "t": [
+     "Esta noche un mensajero toma uno de estos nueve trenes. En el café de la estación están sentados una inspectora y su compañero. Ella solo sabe el andén, él solo sabe la hora. El horario de trenes lo conocen los dos."
+    ],
+    "rede": [
+     [
+      "Ella",
+      "«No sé qué tren es. Pero tú tampoco lo sabes»."
+     ],
+     [
+      "Él",
+      "«Es verdad. Y sigo sin saberlo»."
+     ],
+     [
+      "Ella",
+      "«Entonces ahora ya lo sé»."
+     ]
+    ],
+    "t2": "En la mesa de al lado alguien dobla el periódico, va al andén correcto y sube.",
+    "f": "¿A qué tren?",
+    "kopf": [
+     "Salidas",
+     "Hora",
+     "Destino",
+     "Andén"
+    ],
+    "zeit": [
+     "21:50",
+     "22:05",
+     "22:10",
+     "22:25",
+     "22:40"
+    ],
+    "ziel": [
+     "Colonia",
+     "Basilea",
+     "Trieste",
+     "Praga",
+     "Viena",
+     "Ginebra",
+     "Lyon",
+     "Bruselas",
+     "Zúrich"
+    ],
+    "tu": "Toca un tren para tacharlo.",
+    "strich": "Tachar el tren de las {z} a {o} o recuperarlo",
+    "ein": "Subir",
+    "ein_l": "Subir al tren de las {z} a {o}, andén {g}",
+    "grund": {
+     "einzeln": "A las {z} sale un solo tren. Su compañero lo habría reconocido enseguida por la hora. Así que ella no podía estar segura de que él no lo sabe.",
+     "falle": "Esta es la trampa. Del andén 4 sale también un tren a las 22:05 y otro a las 22:40, y su compañero los habría reconocido enseguida por la hora. ¿Cómo podría entonces estar segura de que él no lo sabe?",
+     "er": "Después de la primera frase de ella, con las 22:25 su compañero ya lo sabría. Pero dice que sigue sin saberlo.",
+     "sie": "En el andén {g} al final aún quedan dos trenes posibles. Ella no podría decir: «Ahora ya lo sé»."
+    },
+    "hin": [
+     "Empieza por la segunda mitad de la primera frase. ¿Cómo puede ella estar tan segura de que su compañero no lo sabe?",
+     "Dos horas aparecen una sola vez. El mensajero no puede salir del andén de esos dos trenes, porque entonces ella no estaría tan segura.",
+     "Así que el andén 4 queda descartado. ¿Con qué hora lo sabría ahora su compañero? Esa también queda descartada."
+    ],
+    "loes": [
+     "A las 22:10, del andén 2. Ella está segura de que él no lo sabe. Así que no puede ser el andén 4, porque de ahí salen los trenes de las 22:05 y de las 22:40, y él los habría reconocido por la hora.",
+     "Eso ahora también lo sabe él. Si fueran las 22:25, solo le quedaría el andén 2. Pero sigue sin saberlo, así que las 22:25 quedan descartadas.",
+     "Quedan las 21:50, andenes 1 y 3, y las 22:10, andenes 1, 2 y 3. Con el andén 1 o el 3, ella seguiría dudando. Pero lo sabe. Así que es el andén 2."
+    ],
+    "wahr": "En 2015 un acertijo de este tipo dio la vuelta al mundo: «El cumpleaños de Cheryl». Venía de un concurso de matemáticas para alumnos de catorce años de Singapur.",
+    "q": "Cheryl’s Birthday, Wikipedia"
+   },
+   {
+    "h": "Intacto",
+    "t": [
+     "Nazco caliente y blando, y trabajo frío y duro.",
+     "No detengo a ningún ladrón, pero lo delato.",
+     "Solo quien me rompe descubre lo que guardo."
+    ],
+    "f": "¿Qué soy?",
+    "ok": [
+     "sello",
+     "sellos",
+     "sello de lacre",
+     "sello de cera",
+     "sello lacrado",
+     "lacre",
+     "precinto"
+    ],
+    "nah": [
+     [
+      "cerradura|candado|caja fuerte",
+      "Una cerradura detiene al ladrón. Yo no."
+     ],
+     [
+      "cera|vela",
+      "Cerca. ¿Qué se hace con ella?"
+     ],
+     [
+      "huevo|huevos",
+      "Un huevo también guarda algo hasta que se rompe. Pero no delata a ningún ladrón."
+     ],
+     [
+      "vidrio|cristal|ventana|botella",
+      "El cristal encaja sorprendentemente bien. Pero a través de un cristal ves lo que hay detrás sin romperlo."
+     ],
+     [
+      "hucha|alcancía|piñata",
+      "Se rompe, es verdad. Pero no delata a ningún ladrón."
+     ],
+     [
+      "carta|sobre",
+      "Ahí es donde estoy."
+     ],
+     [
+      "hierro|acero|espada|cuchillo|metal",
+      "Nace caliente y blando, es verdad. Pero ¿quién lo rompe para descubrir algo?"
+     ],
+     [
+      "etiqueta|tampón|timbre|estampilla",
+      "Cerca. ¿De qué está hecho?"
+     ],
+     [
+      "galleta de la suerte|galleta de la fortuna|galleta",
+      "Casi funciona. Pero ninguna galleta ha delatado nunca a un ladrón."
+     ]
+    ],
+    "nein": "No es eso. Busca algo que tiene que romperse para que alguien descubra algo.",
+    "hin": [
+     "Soy pequeño, casi siempre rojo, y a menudo llevo un escudo.",
+     "Los reyes me apretaban con su anillo.",
+     "Doce como yo están al principio de esta página, y otro justo aquí."
+    ],
+    "loes": [
+     "El sello de lacre. El lacre se vierte caliente y luego se endurece. No puede detener a nadie. Pero quien abre la carta a escondidas tiene que romperlo, y eso se nota."
+    ],
+    "wahr": "Cuando muere un papa, su anillo se inutiliza para que nadie pueda falsificar documentos en su nombre. Cuando Benedicto XVI renunció en 2013, le grabaron una cruz profunda con un cincel.",
+    "q": "History.com",
+    "echo": "Rómpelo"
+   }
+  ],
+  "wort": "GOLPEMAESTRO",
+  "ende": {
+   "h": "Doce acertijos, doce letras",
+   "alle": "Los has resuelto todos. Juntas, las letras dicen lo que acabas de lograr.",
+   "alle_ohne": "Los has resuelto todos, y sin una sola pista. Juntas, las letras dicen lo que acabas de lograr.",
+   "teils": [
+    "Cada acertijo resuelto te da una letra. Todavía te falta una.",
+    "Cada acertijo resuelto te da una letra. Todavía te faltan {n}."
+   ],
+   "offen": "Por resolver: {l}",
+   "teil": "Compartir el resultado",
+   "teil_t": "Doce acertijos difíciles: {n} resueltos, {o} de ellos sin pistas. ¿Y tú?",
+   "neu": "Borrar todo",
+   "neu_f": "¿Borrar todo de verdad?"
+  },
+  "druck": {
+   "h": "Para imprimir",
+   "p": "Los doce acertijos en PDF, con las pistas y las respuestas en las últimas páginas. Para una noche de juegos, para clase o para un viaje largo en tren.",
+   "btn": "Descargar el PDF",
+   "gr": "{n} páginas, {m} MB",
+   "alt": "Primera página para imprimir con los acertijos Vacío y lleno y Cuatro cajas en el muelle",
+   "datei": "acertijos-dificiles-con-respuesta.pdf",
+   "loes_h": "Pistas y respuestas",
+   "unten": "Doce acertijos difíciles con respuesta, truthfiles.app",
+   "schere": "Recorta el billete y las nueve casillas grises, y pon el billete sobre la hoja."
+  },
+  "welt": {
+   "h": "¿Y el acertijo más difícil del mundo?",
+   "p": "Así llamó el lógico George Boolos en 1996 a un problema que se remonta a Raymond Smullyan. No es nuestro, pero este es su sitio.",
+   "t": [
+    "Tres dioses se llaman Verdadero, Falso y Azar. Verdadero dice siempre la verdad, Falso miente siempre, y con Azar decide cada vez una moneda.",
+    "Averigua quién es quién. Tienes tres preguntas que solo se pueden contestar con sí o no, y cada una puedes hacérsela a un solo dios. Los dioses te entienden, pero contestan en su propio idioma, con «mu» o «ka». Una palabra significa sí, la otra no. Cuál es cuál, no lo sabes."
+   ],
+   "loes": [
+    "El truco está en la forma de preguntar. No preguntes: «¿Es verdad que…?». Pregunta: «Si te preguntara si es verdad, ¿dirías mu?». Verdadero y Falso contestan entonces los dos mu si es verdad, y ka si no lo es. Una mentira sobre una mentira se anula, y la palabra desconocida también.",
+    "Pregunta así al dios del centro si el de la izquierda es Azar. Si contesta mu, seguro que el de la derecha no es Azar; si contesta ka, seguro que no lo es el de la izquierda. Vale incluso si acabas de hablar con Azar.",
+    "Al dios que seguro que no es Azar pregúntale del mismo modo si es Falso. Ahora ya sabes quién es. Por último, pregúntale si el del centro es Azar. Con eso conoces a los tres."
+   ],
+   "q": "The Hardest Logic Puzzle Ever, Wikipedia"
+  },
+  "mehr": {
+   "h": "Mañana, otro",
+   "p": "En el acertijo del día, de cuatro a seis personas dicen dónde estaban. Una miente, y el plano la delata. El lunes es fácil, el domingo muy difícil.",
+   "tag": "Ir al acertijo del día",
+   "kurz": "Cuatro casos cortos",
+   "flucht": "Escape room online gratis"
+  },
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   [
+    "Acertijos",
+    "doce, cinco cortos y siete largos"
+   ],
+   [
+    "Difíciles",
+    "sí, sobre todo el penúltimo"
+   ],
+   [
+    "Ayuda",
+    "tres pistas por acertijo, después la respuesta"
+   ],
+   [
+    "Precio",
+    "gratis, sin registro"
+   ],
+   [
+    "Para imprimir",
+    "en PDF, respuestas al final"
+   ],
+   [
+    "Idiomas",
+    "español, alemán, inglés, francés, italiano"
+   ]
+  ],
+  "faq_h": "Preguntas sobre los acertijos",
+  "faq": [
+   {
+    "q": "¿De verdad son acertijos nuevos?",
+    "a": "Los doce se escribieron para esta página. Las cinco adivinanzas cortas las inventamos nosotros. Cinco de los siete retos largos dan a un problema clásico una historia nueva y números nuevos, y entonces la respuesta dice de dónde viene la idea."
+   },
+   {
+    "q": "¿Hay siempre una sola respuesta?",
+    "a": "En los siete largos, sí: un programa los ha comprobado todos. En las cortas a veces también encaja una segunda idea. Entonces la página te dice qué le falta."
+   },
+   {
+    "q": "¿Cuál es el más difícil?",
+    "a": "«Dos en la estación». Basta con leer mal media frase y ya estás en el tren equivocado."
+   },
+   {
+    "q": "¿Y si me atasco?",
+    "a": "Abre las pistas una tras otra. La primera es solo un empujón, la tercera te lleva casi hasta el final. Y la respuesta está siempre justo debajo."
+   },
+   {
+    "q": "¿Puedo leerlos en voz alta, imprimirlos o pasarlos?",
+    "a": "Sí, encantados, en familia, con amigos, en clase o en una noche de juegos. En otra web, uno como mucho, con un enlace a esta página."
+   }
+  ],
+  "auf_tag": "O doce de una vez:",
+  "schluss_h": "¿Quieres un caso que dure toda una noche?"
+ }
+}

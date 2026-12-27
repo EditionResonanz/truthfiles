@@ -1,0 +1,390 @@
+/* Schwere Rätsel mit Lösung (tools/themen.py schwer(), schwer.js). Zwölf Rätsel im Wechsel: kurze auf Papier, lange als gemalte Szene mit einem Werkzeug zum Anfassen. */
+@font-face{font-family:'La Belle Aurore';src:url(../../fonts/labelleaurore-latin.woff2) format('woff2');font-display:swap}
+.t-schwer{--hand:'La Belle Aurore',cursive;overflow-anchor:none}
+.t-schwer .langbar{position:absolute}
+.t-schwer [hidden]{display:none!important}
+.nurhoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t-schwer :focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+.spapier :focus-visible,.sblatt :focus-visible{outline-color:#8e1b1b}
+
+/* ---------- Marken aus Siegellack: rot offen, golden gelöst, gebrochen = Lösung zuerst gelesen ---------- */
+.smarke{position:relative;display:inline-grid;place-items:center;width:var(--m,54px);height:var(--m,54px);flex:none;background:url(../tag/rot.webp) center/contain no-repeat;color:#ffe6d0;font:900 calc(var(--m,54px)*.42)/1 var(--serif);text-decoration:none;filter:drop-shadow(0 3px 4px rgba(20,8,2,.5))}
+.smarke i{font-style:normal;font-variant-numeric:lining-nums;text-shadow:0 1px 1px rgba(60,5,5,.95),0 -1px 0 rgba(255,190,170,.25)}
+.smarke.gut{background-image:url(../tag/s2.webp);color:#38210a}
+.smarke.gut i{text-shadow:0 1px 0 rgba(255,236,180,.6)}
+.smarke.auf{background:none}
+.smarke.auf i{opacity:0}
+.smarke.auf::before,.smarke.auf::after{content:"";position:absolute;inset:0;background:url(../tag/rot.webp) center/contain no-repeat;filter:brightness(.78) saturate(.8)}
+.smarke.auf::before{clip-path:polygon(0 0,57% 0,47% 27%,59% 48%,43% 72%,52% 100%,0 100%);transform:translate(-6%,3%) rotate(-9deg)}
+.smarke.auf::after{clip-path:polygon(57% 0,100% 0,100% 100%,52% 100%,43% 72%,59% 48%,47% 27%);transform:translate(6%,-2%) rotate(7deg)}
+.smarke.frisch{animation:spraegen .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes spraegen{0%{transform:scale(1.7);opacity:0}60%{transform:scale(.93);opacity:1}100%{transform:none}}
+
+/* ---------- Schreibtisch mit Überschrift, zwölf Marken und Rätsel 1 ---------- */
+.sstart{position:relative;padding:96px 22px clamp(70px,9vw,140px);overflow-x:clip}
+body:has(.langbar) .sstart{padding-top:calc(96px + var(--sprachschild,62px))}
+.sgrund{position:absolute;inset:0;z-index:0}
+.sgrund::before{content:"";position:sticky;top:0;display:block;height:100vh;height:100svh;max-height:100%;background:linear-gradient(180deg,rgba(11,9,8,.66) 0,rgba(11,9,8,.2) 30%,rgba(11,9,8,.34) 100%),url(../../img/tisch_g.webp) 50% 0/cover no-repeat}
+.sgrund::after{content:"";position:absolute;inset:auto 0 0;height:200px;background:linear-gradient(180deg,transparent,var(--ink))}
+.sstart>.inner{position:relative;max-width:1180px}
+.skopf h1{max-width:11em;font:900 clamp(40px,7vw,98px)/.98 var(--serif);letter-spacing:-.018em;text-wrap:balance;text-shadow:0 3px 26px #000;overflow-wrap:break-word;hyphens:manual}
+.skopf .lead{margin-top:20px;max-width:32em;font-size:clamp(18px,1.55vw,21px);line-height:1.55;color:#f1e6d2;text-shadow:0 1px 12px #000}
+.smarken{margin-top:clamp(26px,3.4vw,44px)}
+.smarken ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px 14px}
+.smarken .smarke{--m:clamp(50px,5.2vw,68px);transition:transform .2s}
+.smarken .smarke:hover{transform:translateY(-3px) rotate(-4deg)}
+.smarken li:nth-child(3n) .smarke{rotate:5deg}.smarken li:nth-child(4n+1) .smarke{rotate:-6deg}.smarken li:nth-child(5n+2) .smarke{rotate:9deg}
+@media (min-width:640px){.smarken ol{display:grid;grid-template-columns:repeat(12,auto);justify-content:start;gap:clamp(6px,1.200vw,14px)}.smarken .smarke{--m:clamp(44px,6vw,68px)}}
+.sstand{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px;font:18px/1.45 var(--type);color:#f0dfc0;text-shadow:0 1px 10px #000}
+.sstand a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0;color:#f2dcae;text-underline-offset:5px}
+.sohne{margin-top:18px;padding:16px 20px;background:var(--paper);color:#2a1f16;font:17px/1.45 var(--type);max-width:40em}
+.sblatt{position:relative;max-width:900px;margin:clamp(40px,5.4vw,76px) auto 0;padding:clamp(30px,5vw,66px) clamp(20px,5.6vw,78px) clamp(26px,3.6vw,44px);background:#efe3cc url(../../img/papier.webp) 50% 24%/cover;color:#241a12;box-shadow:0 28px 64px rgba(0,0,0,.66),0 3px 8px rgba(0,0,0,.5);transform:rotate(-.5deg)}
+
+/* ---------- Gemeinsames aller Rätsel ---------- */
+.srl{scroll-margin-top:18px}
+.srl h2{display:flex;align-items:center;gap:.36em;text-wrap:balance}
+.skurz h2{font:400 clamp(20px,1.9vw,25px)/1.2 var(--type);color:#5b3a20;--m:50px}
+.sspruch{margin-top:clamp(20px,2.6vw,34px)}
+.sspruch p{max-width:21em;font:700 clamp(25px,3.7vw,49px)/1.2 var(--serif);letter-spacing:-.008em;text-wrap:pretty}
+.sspruch p+p{margin-top:.52em}
+.sfrage{font:700 clamp(20px,1.75vw,24px)/1.35 var(--serif)}
+.skurz .sfrage{margin-top:clamp(22px,2.8vw,36px);font-style:italic;font-weight:400}
+.santw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:end;max-width:600px;margin-top:8px}
+.sdu{display:flex;align-items:flex-end;gap:.3em;min-width:0;font:700 clamp(23px,2.4vw,32px)/1.5 var(--serif);white-space:nowrap}
+.sdu input{flex:1 1 0;min-width:0;height:2em;padding:.36em .1em 0;border:0;border-bottom:3px solid #5b3a20;border-radius:0;background:none;color:#1c2d5e;font:400 1.36em/1.1 var(--hand);-webkit-appearance:none;appearance:none}
+.sdu input:focus-visible{outline:0;border-bottom-color:#8e1b1b;box-shadow:0 5px 0 -1px rgba(142,27,27,.3)}
+.srl button,.smarke,.stuer{-webkit-tap-highlight-color:transparent}   /* jedes Werkzeug zeigt selbst, dass es berührt wurde */
+.smeld{grid-column:1/-1;font:600 17px/1.5 var(--sans);max-width:38em}
+.smeld:empty{display:none}
+.smeld.falsch{color:#8a1717}
+.sszene .smeld{margin-top:16px;padding:13px 16px;background:#efe3cc;color:#33160e;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.sszene .smeld.ja{color:#24501f}
+.smeld.smeld.still{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}   /* darunter steht es groß in der Lösung, hier nur für die Vorlesestimme */
+.swackeln{animation:swackeln .42s}
+@keyframes swackeln{20%{transform:translateX(-8px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}}
+.shilfe{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:0 30px;margin-top:clamp(20px,2.4vw,32px)}
+.shilfe details[open]{flex:1 0 100%;min-width:0}
+.shilfe summary,.swelt summary,.sworte summary{display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer;list-style:none;font:18px/1.3 var(--type)}
+.shilfe summary::-webkit-details-marker,.swelt summary::-webkit-details-marker,.sworte summary::-webkit-details-marker{display:none}
+.shilfe summary::before,.swelt summary::before,.sworte summary::before{content:"";width:9px;height:9px;margin:0 2px 0 2px;border:solid var(--brass);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .2s;flex:none}
+.shilfe details[open]>summary::before,.swelt details[open]>summary::before,.sworte[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.shilfe summary:hover,.swelt summary:hover,.sworte summary:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.shilfe details>p{padding:0 0 14px 25px;max-width:36em}
+.stufig details[data-h]:not([open]):not(.dran){display:none}   /* mit Skript erscheint immer nur der nächste Hinweis */
+.shilfe .sloes>summary{font:700 20px/1.3 var(--serif)}
+.sloes>div{padding:6px 0 18px 25px;max-width:41em;display:grid;gap:14px}
+.sja{font:900 clamp(30px,3.4vw,44px)/1.05 var(--serif)}
+.swahr{padding-top:2px;color:#d9c9ac}
+.swahr b{color:#f2dcae}
+.swahr a{display:inline-block;padding:4px 0;color:inherit;font-size:16px;text-underline-offset:4px}
+.sweiter{justify-self:start;display:inline-flex;align-items:center;min-height:48px;font:700 20px/1.3 var(--serif);color:#f2dcae;text-underline-offset:6px;text-decoration-thickness:2px}
+.sschick,.sklein{display:inline-flex;align-items:center;min-height:46px;padding:0 4px;border:0;background:none;color:#e9d3a5;font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.sschick{min-height:50px;margin-left:-4px}
+.sklein[disabled]{opacity:.4;cursor:default;text-decoration:none}
+.geloest .shilfe>details[data-h]{display:none!important}
+.spapier summary::before,.sblatt summary::before{border-color:#8e1b1b}
+.spapier .swahr,.sblatt .swahr{color:#57402c}.spapier .swahr b,.sblatt .swahr b{color:#241a12}
+.spapier .sweiter,.sblatt .sweiter,.spapier .sschick,.sblatt .sschick{color:#7a1717}
+.stu{margin-top:14px;font:17px/1.45 var(--type);color:#dcc9a6}
+.sknoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:14px}
+.sworte{margin-top:16px;border-top:1.5px solid rgba(201,162,92,.3)}
+.sworte p{padding-bottom:12px;max-width:40em}
+
+/* ---------- Kurze Rätsel auf Papier ---------- */
+.spapier{position:relative;padding:clamp(64px,8.4vw,132px) 22px;background:#e9dfcc;color:#241a12;overflow:hidden}
+.spapier>.inner{position:relative;z-index:1}
+.skurz .shilfe{max-width:640px}
+
+/* ---------- Lange Rätsel: gemalte Szene, davor Text und Werkzeug ---------- */
+.sszene{position:relative;padding:0 22px clamp(66px,8vw,120px);background:var(--g,var(--ink));overflow-x:clip}
+.sbild{position:relative;height:clamp(290px,44vw,680px);margin:0 -22px}
+.sbild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--g,var(--ink)) 0,transparent 16%,transparent 44%,var(--g,var(--ink)) 99%)}
+.sbild img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.sszene .inner{position:relative;z-index:1}
+.sszene h2{font:900 clamp(36px,5.6vw,80px)/1 var(--serif);letter-spacing:-.015em;text-shadow:0 2px 22px #000,0 0 60px #000;--m:clamp(52px,5vw,72px)}
+.sszene .stext{margin-top:26px;max-width:36em}
+.sszene .stext>p+p,.sszene .stext>dl+p{margin-top:16px}
+.swerk>:not(.skartentisch){position:relative}   /* sonst liegt der Schatten der Bilder über der Schrift darunter */
+.sszene .stext>.sfrage{margin-top:22px;color:#f6e3b9;max-width:26em}
+.sszene .sbild+.inner{margin-top:clamp(-150px,-10vw,-54px)}
+.sszene:not(:has(.sbild)){padding-top:clamp(64px,8vw,120px)}
+.swerk,.santwort{min-width:0;margin-top:26px}
+@media (min-width:900px){
+  .sszene .inner{display:grid;grid-template:"kopf kopf" auto "text werk" auto "antw werk" auto "hilf werk" 1fr/minmax(0,5fr) minmax(0,6fr);column-gap:clamp(38px,5vw,76px)}
+  .sszene h2{grid-area:kopf}.sszene .stext{grid-area:text}.sszene .swerk{grid-area:werk;margin-top:30px}.sszene .santwort{grid-area:antw}.sszene .shilfe{grid-area:hilf;align-content:flex-start}
+  .smuseum .inner{grid-template-columns:minmax(0,9fr) minmax(0,13fr)}
+}
+
+/* Antworten zum Antippen */
+.swahl{display:flex;flex-wrap:wrap;gap:10px}
+.swahl button{min-height:50px;padding:8px 18px 7px;border:0;background:#e6d8bd;color:#241a12;font:700 18px/1.25 var(--serif);cursor:pointer;box-shadow:0 5px 12px rgba(0,0,0,.5);transition:transform .15s,background .15s}
+.swahl button:hover{background:#fbf1dc;transform:translateY(-2px)}
+.swahl button:nth-child(3n+1){rotate:-.7deg}.swahl button:nth-child(3n){rotate:.8deg}
+.swahl .nein,.szehn .nein{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
+.swahl .ja{background:#e2b65b}
+.sklein_ button{min-height:46px;padding:6px 13px 5px;font-size:16px}
+.sende_h{margin-bottom:12px;font:18px/1.4 var(--type);color:#dcc9a6}
+
+/* ---------- 2 · Vier Kisten am Kai ---------- */
+.skai{--g:#0b0a0b;--op:50% 62%}
+.skisten{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;max-width:560px;margin-inline:auto}
+.skiste{--b:41cqw;--t:calc(var(--b)*.7333);--h:calc(var(--b)*.4688);position:relative;display:grid;place-items:center;height:calc(var(--b)*1.12);padding:0;border:0;background:none;color:#1b110a;cursor:pointer;perspective:1200px}
+.skiste::before{content:"";position:absolute;left:4%;right:0;top:56%;height:40%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.85),transparent);filter:blur(5px);transition:opacity .3s,transform .3s}
+.kasten{position:relative;width:var(--b);height:var(--h);transform-style:preserve-3d;transform:translateY(0) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(0deg);transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+.kasten i{position:absolute;left:50%;top:50%;display:grid;place-items:center;background:#4a3320 center/100% 100%;font-style:normal;backface-visibility:hidden}
+.kasten .o,.kasten .u{width:calc(var(--b) + .5px);height:calc(var(--t) + .5px);margin:calc(var(--t)/-2) 0 0 calc(var(--b)/-2)}
+.kasten .o{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.kasten .u{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.kasten .v,.kasten .h{width:calc(var(--b) + .5px);height:calc(var(--h) + .5px);margin:calc(var(--h)/-2) 0 0 calc(var(--b)/-2);background-image:url(kiste_seite.webp)}
+.kasten .v{transform:translateZ(calc(var(--t)/2));filter:brightness(.72)}
+.kasten .h{transform:rotateX(180deg) translateZ(calc(var(--t)/2));filter:brightness(.72)}
+.kasten .l,.kasten .r{width:calc(var(--t) + .5px);height:calc(var(--h) + .5px);margin:calc(var(--h)/-2) 0 0 calc(var(--t)/-2);background-image:url(kiste_seite.webp);filter:brightness(.5)}
+.kasten .l{transform:rotateY(-90deg) translateZ(calc(var(--b)/2))}
+.kasten .r{transform:rotateY(90deg) translateZ(calc(var(--b)/2))}
+[data-k=rot] .o,[data-k=blau] .o,[data-k=tee] .u,[data-k=tabak] .u{background-image:url(kiste_boden.webp)}
+[data-k=tee] .o,[data-k=tabak] .o,[data-k=rot] .u,[data-k=blau] .u{background-image:url(kiste_deckel.webp)}
+.kasten b{font:400 calc(var(--b)*.19)/1 var(--type);text-transform:uppercase;letter-spacing:.06em;color:#eadbb8;opacity:.9;text-shadow:0 0 1px #eadbb8,0 1px 1px rgba(20,10,4,.7);transform:rotate(-2deg)}
+.kasten em{display:grid;place-items:center;width:38%;aspect-ratio:1/1.16;transform:rotate(-5deg);background:#a3211c;box-shadow:0 0 0 calc(var(--b)*.012) #f1e3c6,0 0 0 calc(var(--b)*.022) #a3211c,1px 2px 4px 2px rgba(0,0,0,.45)}
+.kasten em.blau{background:#24508f;box-shadow:0 0 0 calc(var(--b)*.012) #f1e3c6,0 0 0 calc(var(--b)*.022) #24508f,1px 2px 4px 2px rgba(0,0,0,.45);transform:rotate(4deg)}
+.kasten svg{width:64%;fill:#f6e9cd}
+.skiste:nth-child(1){--y:5deg}.skiste:nth-child(2){--y:-3deg}.skiste:nth-child(3){--y:4deg}.skiste:nth-child(4){--y:-6deg}
+.skiste:hover .kasten{transform:translateY(-4px) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(0deg)}
+.skiste[aria-pressed=true] .kasten{transform:translateY(-16px) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(0deg)}
+.skiste[aria-pressed=true]::before{opacity:.6;transform:scale(.9)}
+.skiste .v::after{content:"";position:absolute;inset:14% 34% 14% 34%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 55C24 64 32 76 38 88 50 56 68 30 92 10' fill='none' stroke='%23fbf6ea' stroke-width='13' stroke-linecap='round' stroke-dasharray='190' /%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transition:opacity .2s}
+.skiste[aria-pressed=true] .v::after{opacity:.95}
+.skiste.zu .kasten{animation:skippeln .5s}
+@keyframes skippeln{30%{transform:translateY(-12px) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(13deg)}65%{transform:translateY(-4px) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(-7deg)}}
+.skiste.um .kasten{transform:translateY(0) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(180deg);transition:none;animation:sumdrehen 1.15s cubic-bezier(.5,.05,.3,1) backwards}
+@keyframes sumdrehen{0%{transform:translateY(-16px) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(0deg)}42%{transform:translateY(-74px) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(70deg)}86%{transform:translateY(0) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(184deg)}100%{transform:translateY(0) rotateX(-50deg) rotateY(var(--y,0deg)) rotateX(180deg)}}
+.skiste.um .v::after{display:none}
+.sdreh{margin-top:14px}
+
+/* ---------- 3 · Zurückgelassen: Fingerabdrücke auf diesem Blatt ---------- */
+.sstaub{background:linear-gradient(rgba(222,214,200,.42),rgba(206,194,176,.42)),#e2d8c5 url(../../img/papier.webp) 50% 0/max(100%,900px) auto}
+.sfinger{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sfinger i{position:absolute;width:78px;height:104px;margin:-52px 0 0 -39px;background:#2f2118;-webkit-mask:var(--p) center/contain no-repeat;mask:var(--p) center/contain no-repeat;transform:rotate(var(--w));animation:sstauben 1.3s calc(var(--n)*.16s) backwards;opacity:.62}
+@keyframes sstauben{0%{opacity:0;filter:blur(7px)}55%{opacity:.4;filter:blur(2.500px)}100%{opacity:.62;filter:none}}
+.secho{font:700 clamp(20px,2vw,26px)/1.35 var(--serif);color:#7a1717}
+
+/* ---------- 4 · Die rote Droschke ---------- */
+.sstadt{--g:#0b0a09;--op:56% 70%}
+.szehn{display:grid;gap:13px}
+.szehn button{display:grid;gap:7px;width:100%;padding:15px 18px 12px;border:0;background:#e9dcc0 url(../../img/karton.webp) 50% 12%/160% auto;color:#1f1712;text-align:left;cursor:pointer;box-shadow:0 9px 20px rgba(0,0,0,.6);transition:transform .18s}
+.szehn button:nth-child(odd){rotate:-.5deg}.szehn button:nth-child(even){rotate:.45deg}
+.szehn button:hover{transform:translateX(7px)}
+.szehn svg{width:100%;fill:currentColor}
+.szehn .rot,.sliste .rot{color:#b01f1a;fill:#b01f1a}
+.szehn b{font:700 19px/1.3 var(--serif)}
+.szehn .ja{outline:4px solid #e2b65b}
+.sliste{margin-top:6px;padding:clamp(12px,2.4vw,24px);background:#efe3cc url(../../img/papier.webp) 50% 40%/cover;color:#1d1511;box-shadow:0 12px 28px rgba(0,0,0,.55);transform:rotate(-.5deg)}
+.sliste svg{width:100%;fill:currentColor;overflow:visible}
+.ringe ellipse{fill:none;stroke:#1f4c94;stroke-width:3;stroke-linecap:round;stroke-dasharray:1.06}
+.sliste.malt ellipse{animation:sringeln .42s calc(var(--n)*.09s + .3s) ease-out backwards}
+@keyframes sringeln{from{stroke-dashoffset:1.06}to{stroke-dashoffset:0}}
+.sliste figcaption{margin-top:12px;font:16px/1.45 var(--type)}
+
+/* ---------- 5 · Drei Spuren im Schnee ---------- */
+.sschnee{--g:#10141d;background:linear-gradient(180deg,var(--ink),#161c29 26%,#161c29 74%,var(--ink))}
+.shof{position:relative;box-shadow:0 24px 54px rgba(0,0,0,.6)}
+.shof>img{width:100%;height:auto}
+.sort{position:absolute;transform:translate(-50%,-50%) rotate(-2deg);padding:4px 11px 2px;background:#efe3cc;color:#241a12;font:400 clamp(15px,1.3vw,18px)/1.25 var(--type);box-shadow:0 3px 8px rgba(0,0,0,.55);white-space:nowrap}
+.sort:nth-of-type(2){transform:translate(-50%,-50%) rotate(3deg)}@media(max-width:350px){.sort{padding-inline:7px;font-size:14px}.sort:nth-of-type(2){margin-left:6px}}
+.slupe{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:4px solid #c79a4b;border-radius:50%;background:rgba(255,246,220,.12);box-shadow:0 0 0 1.5px #3b2710,0 5px 12px rgba(0,0,0,.6),inset 0 0 10px rgba(255,255,255,.4);cursor:zoom-in;transition:transform .2s}
+.slupe::after{content:"";position:absolute;left:84%;top:84%;width:27px;height:8px;border-radius:2px 5px 5px 2px;background:linear-gradient(#6b4420,#2f1b0b);transform:rotate(45deg);transform-origin:0 50%;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.slupe:hover{transform:scale(1.1)}
+.slupe[aria-expanded=true]{visibility:hidden}
+.sglas{position:absolute;z-index:2;width:min(62%,380px);aspect-ratio:1;border-radius:50%;border:9px solid #b98d42;background:#8d98ad center/cover;box-shadow:0 0 0 2px #3b2710,inset 0 0 0 2px #3b2710,inset 0 10px 30px rgba(10,14,26,.6),0 26px 50px rgba(0,0,0,.75);cursor:zoom-out;animation:slupe .28s cubic-bezier(.2,1.2,.4,1)}
+.sglas::after{content:"";position:absolute;left:87%;top:87%;width:34%;height:7.500%;border-radius:4px 10px 10px 4px;background:linear-gradient(#7b5026,#2f1b0b);transform:rotate(45deg);transform-origin:0 50%;box-shadow:0 6px 12px rgba(0,0,0,.55)}
+@keyframes slupe{from{transform:scale(.25);opacity:0}}
+.ssohlen{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px clamp(14px,2.4vw,30px);margin-top:16px;list-style:none;font:17px/1.3 var(--type)}
+.ssohlen li{display:flex;align-items:center;gap:11px}
+.ssohlen i{width:44px;aspect-ratio:220/316;background:url(sohlen.webp) calc(var(--i)*50%) 50%/300% 100%;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+
+/* ---------- 6 · Anderswo ---------- */
+.sanders{background:linear-gradient(rgba(214,176,112,.26),rgba(190,146,84,.3)),#e4d3ae url(../../img/papier.webp) 50% 100%/max(100%,900px) auto}
+@media (min-width:900px){   /* die Überschrift steht hier, der Text steht anderswo. Dazwischen ein Platz im Album, aus dem das Foto fehlt */
+  .sanders .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:clamp(30px,4vw,60px)}
+  .sanders .inner>*{grid-column:2}.sanders .inner>h2{grid-column:1;grid-row:1}.sanders .inner>.sspruch{grid-row:1/span 2;margin-top:0}
+  .sanders .inner::before{content:"";grid-column:1;grid-row:2/span 4;align-self:start;justify-self:start;width:min(86%,300px);aspect-ratio:3/3.9;margin:26px 0 0 8px;transform:rotate(-3.5deg);background:linear-gradient(135deg,#33241a 50%,transparent 50.500%) 0 0/46px 46px,linear-gradient(225deg,#33241a 50%,transparent 50.500%) 100% 0/46px 46px,linear-gradient(45deg,#33241a 50%,transparent 50.500%) 0 100%/46px 46px,linear-gradient(315deg,#33241a 50%,transparent 50.500%) 100% 100%/46px 46px,rgba(255,250,234,.5);background-repeat:no-repeat;box-shadow:0 0 14px 3px rgba(255,248,226,.5)}
+}
+.sschein{position:relative;max-width:480px;margin:10px 0 4px;padding:26px 28px 22px;background:#f6ecd7 url(../../img/papier.webp) 50% 70%/cover;box-shadow:0 14px 30px rgba(60,35,10,.4);transform:rotate(-1.4deg);display:grid;gap:10px}
+.sschein[hidden]{display:none}
+.sschein b{font:900 30px/1.1 var(--serif);color:#7a1717}
+.sschein p{font:18px/1.55 var(--type)}
+.sschein small{font:15px/1.45 var(--sans);color:#6b4f38}
+
+/* ---------- 7 · Der letzte Rundgang ---------- */
+.smuseum{--g:#0d0a0b;--op:52% 60%}
+.splan{container-type:inline-size;position:relative;aspect-ratio:4/3;box-shadow:0 24px 54px rgba(0,0,0,.66);background:#efe3cc;transform:rotate(-.4deg)}
+.splan>img,.splan>svg{position:absolute;inset:0;width:100%;height:100%}
+.szimmer{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 1cqw;border:0;background:none;color:#241708;font:400 clamp(11px,2.150cqw,17px)/1.12 var(--type);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.szimmer span{max-width:100%;text-wrap:balance;padding:.2em .3em 0;text-shadow:0 0 5px #f1e7d1,0 0 5px #f1e7d1,0 0 10px #f1e7d1,0 0 14px #f1e7d1;overflow-wrap:break-word}
+.zA{padding:3cqw 1cqw 0 2cqw}.zB{padding-bottom:1.500cqw}.zC{padding:0 4cqw 2cqw 4.600cqw}.zD{padding:2cqw 2cqw 0 0}.zE{padding:1cqw 0 0 3.600cqw}.zF{padding:1.200cqw 0 0 .400cqw}.zG{padding:0 1cqw}.zH{align-items:flex-start;padding-top:5.400cqw}.zP{padding:0 0 3cqw 4cqw}
+@container (max-width:379px){.zC{padding:0 3cqw 2cqw 3cqw}}
+@container (min-width:560px){.zA{padding:2.200cqw 8cqw 0 3.400cqw}.zD{padding:6.200cqw 1.800cqw 0 1cqw}.zG{padding:0 3.400cqw 0 6cqw}}   /* lange Raumnamen in zwei Zeilen statt über Wand und Tür */
+.szimmer:hover{background:radial-gradient(60% 60% at 50% 50%,rgba(201,146,60,.26),transparent)}
+.szimmer.hier span{color:#7a1212}
+.szimmer.kann{background:radial-gradient(60% 60% at 50% 50%,rgba(221,160,60,.32),transparent)}
+.szimmer:focus-visible{outline-color:#8e1b1b;outline-offset:-8px}
+.splan svg{overflow:visible;pointer-events:none}
+.blatt{fill:none;stroke:#3a2312;stroke-width:6;transform:rotate(var(--a));transition:transform .45s cubic-bezier(.5,0,.7,1.4),stroke .2s .3s,stroke-width .2s .3s}
+.bogen{fill:none;stroke:#3a2312;stroke-width:1.600;stroke-dasharray:5 5;opacity:.6;transition:opacity .3s}
+.zu .blatt{transform:rotate(0);stroke:#8e1b1b;stroke-width:15}
+.zu .bogen{opacity:0}
+.sweg{fill:none;stroke:#8e1b1b;stroke-width:4;stroke-dasharray:3 12;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
+.slaterne{transition:transform .5s cubic-bezier(.45,.05,.4,1)}
+.slaterne circle:last-child{fill:#f6c95c;stroke:#5a2d08;stroke-width:4}
+.slage{min-height:3em;margin-top:16px;font:700 19px/1.45 var(--serif);color:#f6e3b9}
+
+/* ---------- 8 · Vier Lügen und eine Perle ---------- */
+.stisch{--g:#080504}
+.stafel{position:relative;margin:0 -22px}.stisch .swerk{padding-top:22px}
+.stafel>img{width:100%;height:auto;-webkit-mask:radial-gradient(56% 58% at 50% 50%,#000 66%,transparent 98%);mask:radial-gradient(56% 58% at 50% 50%,#000 66%,transparent 98%)}
+.sgast{position:absolute;transform:translate(-50%,-50%);min-height:46px;padding:7px 15px 5px;border:0;background:#efe3cc;color:#241a12;font:400 clamp(16px,1.35vw,19px)/1.2 var(--type);cursor:pointer;box-shadow:0 5px 12px rgba(0,0,0,.7);transition:background .15s,scale .15s;white-space:nowrap}
+.sgast:nth-of-type(odd){rotate:-2deg}.sgast:nth-of-type(even){rotate:1.6deg}
+.sgast:hover{background:#fffaf0;scale:1.05}
+.sgast.nein{opacity:.55;text-decoration:line-through}
+.sgast.ja{background:#e2b65b}
+.sperle{position:absolute;left:19.500%;top:44.500%;width:3.400%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#f3e7da 34%,#c4b0a4 68%,#7d6a63);box-shadow:0 3px 7px rgba(0,0,0,.6),0 0 26px 8px rgba(255,240,214,.55);opacity:0;transform:scale(.2);transition:opacity .4s .3s,transform .7s .3s cubic-bezier(.2,1.6,.4,1)}
+.geloest .sperle{opacity:1;transform:none}
+.ssaetze{display:grid;gap:11px;margin-top:22px}
+.ssaetze div{display:grid;grid-template-columns:6.4em 1fr;gap:12px;align-items:baseline}
+.ssaetze dt{font:17px/1.4 var(--type);color:#e0bd7a}
+.ssaetze dd{font:italic 400 19px/1.4 var(--serif);color:#f7ecd6}
+
+/* ---------- 9 · Zwischen den Zeilen ---------- */
+.swarm{background:#f0e6d1 url(../../img/papier.webp) 50% 60%/cover}
+.stinte{display:block;width:calc(100% + 80px);max-width:none;height:clamp(124px,calc(9vw + 40px),168px);margin:-16px -40px;touch-action:pan-y;cursor:crosshair}   /* 40 px Rand, damit der braune Fleck weich ausläuft */
+.swarm .sspruch p+canvas+p{margin-top:0}
+
+/* ---------- 10 · Die gelochte Fahrkarte ---------- */
+.sfahrt{--g:#0c0a09;--op:44% 60%}
+.skartentisch{--z:min(58px,calc((100vw - 40px)/8.6));position:relative;height:calc(var(--z)*10.900);max-width:calc(var(--z)*11);margin:0 auto}
+.sbogen{position:absolute;left:calc(var(--z)*.8);top:calc(var(--z)*.75);padding:calc(var(--z)*.5);background:#f1e6cf url(../../img/papier.webp) 50% 30%/cover;box-shadow:0 14px 30px rgba(0,0,0,.6);transform:rotate(-.3deg)}
+.sbuch{list-style:none;display:grid;grid-template-columns:repeat(6,var(--z));grid-auto-rows:var(--z);color:#23180f;font:400 calc(var(--z)*.58)/1 var(--type)}
+.sbuch li{display:grid;place-items:center;padding-top:.12em}
+.skarte{position:absolute;left:calc(var(--z)*(1.300 - 10/60));top:calc(var(--z)*(1.250 - 10/60));width:calc(var(--z)*446/60);height:calc(var(--z)*380/60);transform-origin:42.600% 50%;transform:translate(calc(var(--z)*1.350),calc(var(--z)*4.350)) rotate(-8deg) scale(.6);filter:drop-shadow(0 12px 16px rgba(0,0,0,.62));transition:transform .75s cubic-bezier(.45,.05,.25,1),filter .5s;overflow:visible}
+.skarte .rand circle{fill:none;stroke:#4a2513;stroke-width:1.500;opacity:.6}
+.skarte text{font:700 27px var(--type);letter-spacing:.04em}
+.skarte .k{font-size:21px}
+.liegt .skarte{transform:rotate(calc(var(--d,0)*90deg));filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+@media (min-width:700px){.skartentisch{height:calc(var(--z)*9.300)}.skarte{transform:translate(calc(var(--z)*2.900),calc(var(--z)*3)) rotate(-8deg) scale(.66)}}
+@media (min-width:900px) and (max-width:1199px){.skartentisch{--z:min(58px,calc((50vw - 8px)/8.6));height:calc(var(--z)*10.900)}.skarte{transform:translate(calc(var(--z)*1.350),calc(var(--z)*4.350)) rotate(-8deg) scale(.6)}}   /* zwei Spalten, aber noch schmal: Karte unter das Blatt statt daneben */
+.sliest{min-height:1.5em;margin-top:12px;font:22px/1.4 var(--type);letter-spacing:.05em;color:#f6e3b9}
+.suhren{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.suhr{display:grid;justify-items:center;align-content:start;gap:3px;padding:0 0 6px;border:0;background:none;color:#efe3cd;cursor:pointer}
+.suhr>span{position:relative;display:block;width:100%;max-width:170px;transition:transform .18s}
+.suhr:hover>span{transform:scale(1.05)}
+.suhr img{width:100%;height:auto;filter:drop-shadow(0 9px 12px rgba(0,0,0,.65))}
+.suhr svg{position:absolute;inset:0;width:100%;height:100%}
+.suhr path,.suhr circle{fill:#16100b}
+.suhr .zq{fill:#8e1b1b}
+.suhr b{font:400 18px/1.25 var(--type)}
+.suhr small{font:15px/1.35 var(--sans);color:#cbb692}
+.suhr.nein{opacity:.5}.suhr.nein b{text-decoration:line-through}
+.suhr.ja b{color:#f1c668}
+@media (max-width:599px){.suhren{grid-template-columns:1fr 1fr;gap:18px 14px}.suhr>span{max-width:142px}}
+
+/* ---------- 11 · Zwei am Bahnhof ---------- */
+.scafe{--g:#0c0809;--op:58% 40%}
+.srede{display:grid;gap:14px;margin-top:20px}
+.srede div{display:grid;grid-template-columns:3.1em 1fr;gap:10px;align-items:baseline}
+.srede dt{font:17px/1.4 var(--type);color:#e0bd7a}
+.srede dd{font:italic 400 clamp(19px,1.6vw,22px)/1.42 var(--serif);color:#f9eed8}
+.szuege{border:26px solid;border-image:url(rahmen.webp) 35 stretch;background:#23282a url(schiefer.webp) 0 0/100% 100%;background-clip:padding-box;box-shadow:0 24px 50px rgba(0,0,0,.68);color:#f3efe2;font:clamp(18px,1.6vw,22px)/1.2 var(--type);padding:12px 14px 14px}
+.sabfahrt{font:900 clamp(26px,2.8vw,38px)/1.1 var(--serif);text-align:center;color:#fbf6e6}
+.szuege ol{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;margin-top:10px}
+.szuege li{display:grid;grid-column:1/-1;grid-template-columns:4.600em minmax(0,1fr) 1.600em 7em;align-items:center;border-top:1.5px dotted rgba(243,239,226,.28)}
+.szug{position:relative;display:grid;grid-column:1/4;grid-template-columns:inherit;align-items:center;min-height:50px;padding:6px 0 3px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.szug time{padding:0 .8em 0 .2em}.szug i{padding:0 .8em;text-align:center}
+@supports (grid-template-columns:subgrid){.szuege li,.szug{grid-template-columns:subgrid}}
+.szug b{font-weight:400;overflow-wrap:anywhere}.szug i{font-style:normal}
+.szug::after{content:"";position:absolute;left:-4px;right:-6px;top:50%;height:20px;margin-top:-10px;background:url(kreide.webp) 0 50%/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .28s ease-out;pointer-events:none}
+.szug[aria-pressed=true]::after{clip-path:inset(0)}
+.szug[aria-pressed=true]>*{opacity:.5}
+.szuege .sspalten{border:0;color:#cdc8b8;font-size:clamp(14px,1.150vw,16px);line-height:1.3}.sspalten span:first-child{padding-left:.2em}.sspalten span:last-child{position:relative;right:.5em;justify-self:end;width:0;direction:rtl;white-space:nowrap}
+.sein{min-height:40px;padding:5px 9px 3px;border:1.5px solid #cda75e;background:rgba(0,0,0,.25);color:#f1d69c;font:16px/1.15 var(--type);cursor:pointer}
+.sein:hover{background:#cda75e;color:#1a1208}
+.sein.nein{opacity:.45;text-decoration:line-through}.sein.ja{background:#cda75e;color:#1a1208}
+@media (max-width:599px){.szuege{margin-inline:-8px;border-width:18px;padding:10px 8px 8px}.szug time{padding-right:.6em}.szug i{padding:0 .6em}.sein{min-height:44px;font-size:14.500px;padding-inline:6px}}
+@media (max-width:359px){.szuege{margin-inline:-14px;border-width:14px;padding-inline:6px;font-size:16px}.szug time{padding-right:.45em}.szug i{padding:0 .4em}.sein{min-width:44px;font-size:13px;padding-inline:4px}.szuege .sspalten{font-size:13px}}
+
+/* ---------- 12 · Unversehrt ---------- */
+.sversiegelt{position:relative;padding:clamp(66px,8vw,128px) 22px;background:radial-gradient(90% 70% at 70% 30%,#3a2114,transparent),#120b08;color:var(--txt);overflow:hidden}
+.sversiegelt h2{color:#e8c88e}
+.sversiegelt .sdu input{color:#f8e7bf;border-color:#c9a25c}.sversiegelt .sdu input:focus-visible{border-color:#ffe0a0;box-shadow:0 5px 0 -1px rgba(226,182,91,.42)}
+.sversiegelt .smeld.falsch{color:#ffb9a4}
+.sbrief{--w:min(100%,560px);position:relative;width:var(--w);aspect-ratio:1.5;margin:0 auto;perspective:1400px;filter:drop-shadow(0 26px 34px rgba(0,0,0,.7))}
+.sbrief>span{position:absolute;inset:0;display:block}
+.sbrief .innen{background:#bfa983 url(../../img/papier.webp) 50% 80%/cover;box-shadow:inset 0 0 60px rgba(60,30,8,.75)}
+.sbrief .bogen{inset:7% 6% 9%;background:#f5ebd5 url(../../img/papier.webp) 50% 30%/cover;transition:transform 1s .75s cubic-bezier(.3,.7,.2,1);z-index:1}
+.sbrief .tasche{z-index:2;background:linear-gradient(180deg,rgba(90,50,16,.34),rgba(255,240,205,.06) 60%),#dcc9a4 url(../../img/papier.webp) 50% 60%/cover;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.sbrief .klappe{z-index:3;transform-origin:50% 0;transition:transform .8s .35s cubic-bezier(.5,.05,.4,1),z-index 0s .75s;transform-style:preserve-3d;filter:drop-shadow(0 5px 5px rgba(50,25,8,.5))}
+.sbrief .klappe::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,214,.25),rgba(120,75,30,.2)),#e2d0ac url(../../img/papier.webp) 50% 10%/cover;clip-path:polygon(0 0,100% 0,52% 64%,50% 65.500%,48% 64%)}
+.sbrief .siegel{z-index:4;inset:auto;left:50%;top:60%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 6px rgba(30,8,4,.65))}
+.sbrief .siegel i{position:absolute;inset:0;background:url(../buch/siegel_w.webp) center/contain no-repeat;transition:transform .5s cubic-bezier(.3,.9,.4,1),opacity .5s .5s}
+.sbrief .siegel i:first-child{clip-path:polygon(0 0,57% 0,47% 27%,59% 48%,43% 72%,52% 100%,0 100%)}
+.sbrief .siegel i:last-child{clip-path:polygon(57% 0,100% 0,100% 100%,52% 100%,43% 72%,59% 48%,47% 27%)}
+.offen .siegel i:first-child{transform:translate(-34%,26%) rotate(-34deg);opacity:0}
+.offen .siegel i:last-child{transform:translate(38%,34%) rotate(28deg);opacity:0}
+.offen .klappe{transform:rotateX(180deg);z-index:0}
+.offen .bogen{transform:translateY(-34%)}
+.sbrich{margin-top:24px}
+.sversiegelt .swerk p{text-align:center}
+@media (min-width:900px){.sversiegelt .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 60px;max-width:1240px}.sversiegelt .swerk{margin-top:30px}.sversiegelt .shilfe,.sende{grid-column:1/-1}}
+.sende{margin-top:40px;padding:clamp(28px,4.4vw,58px) clamp(18px,4.6vw,64px);background:#efe3cc url(../../img/papier.webp) 50% 40%/cover;color:#241a12;box-shadow:0 26px 60px rgba(0,0,0,.6);text-align:center;outline:0}
+.sende[hidden]{display:none}
+.sende h2{display:block;font:900 clamp(30px,4vw,54px)/1.05 var(--serif);color:#241a12;text-wrap:balance}
+.slob{max-width:34em;margin:16px auto 0;font-size:18px}
+.swort{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0}
+.swort .smarke{--m:clamp(44px,6vw,70px)}
+.soffen{margin-top:18px;font:17px/1.6 var(--type)}
+.soffen a{color:#7a1717;text-underline-offset:4px}
+.sende .tknopf{justify-content:center;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
+.sende .sklein{color:#7a1717}
+
+/* ---------- Ausdruck, das schwerste Rätsel der Welt, mehr Rätsel ---------- */
+.sdruck .inner{align-items:center}
+.sdruck .tknopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.sdruck .tknopf span{font:17px/1.4 var(--type)}
+.sseite{display:block;justify-self:center;width:min(78%,400px);box-shadow:0 26px 54px rgba(50,28,8,.5),0 2px 6px rgba(50,28,8,.4);transform:rotate(2.2deg);background:#fff}
+.sseite img{width:100%;height:auto}
+.swelt{background:#0b0908}
+.sgoetter{margin-top:26px;display:grid;gap:18px;max-width:46em}
+.sgoetter p:first-child{font:700 clamp(21px,2.1vw,29px)/1.35 var(--serif);color:#f8ecd4}
+.swelt .sloes{margin-top:22px;border-top:1.5px solid rgba(201,162,92,.3)}
+.swelt .sloes>summary{font:700 21px/1.3 var(--serif)}
+.smehr{background:#14100e}
+.smehr .inner{align-items:center}
+.smehr img{width:100%;height:auto;box-shadow:0 20px 44px rgba(0,0,0,.6)}
+.sauch{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:16px}
+.sauch a{display:inline-flex;align-items:center;min-height:46px;font:700 18px/1.3 var(--serif);color:#f2dcae;text-underline-offset:5px}
+
+@media (max-width:599px){
+  .smarken ol{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 6px;justify-items:center}
+  .smarken .smarke{--m:min(52px,13.400vw)}
+  .sblatt{margin-inline:-8px}
+  .santw{grid-template-columns:minmax(0,1fr)}.santw .btn{justify-self:start}
+  .sszene h2{gap:.3em}
+  .sbild{height:78vw}
+  .shof,.splan{margin-inline:-22px}
+  .sszene{padding-inline:22px}
+  .sglas{width:78%}
+  .shilfe details>p,.sloes>div{padding-left:4px}
+  .szehn button{padding:12px 13px 9px}
+  .ssohlen{grid-template-columns:repeat(3,1fr);justify-items:center;font-size:16px}.ssohlen li{display:grid;justify-items:center;gap:6px;text-align:center}
+  .sgast{padding:7px 11px 5px}
+}
+@media (max-height:480px) and (orientation:landscape){.sstart{padding-top:76px}.sbild{height:88vh}}
+
+/* ---------- 1 · Die Tür mit dem Schlüsselloch und der Weg hindurch ---------- */
+.stuer{justify-self:start;display:grid;gap:14px;width:min(100%,360px);margin:8px 0 2px;color:#7a1717;text-decoration:none}
+.stuer>span{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#0b0908;box-shadow:0 14px 30px rgba(50,25,8,.55)}
+.stuer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stuer img:first-child{object-position:58% 60%;transform:scale(.62) translate(calc(var(--x,0)*-16%),calc(var(--y,0)*-12%));transition:transform .2s ease-out}
+.stuer b{font:700 clamp(19px,1.8vw,23px)/1.35 var(--serif);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.sdurch{position:fixed;inset:0;z-index:60;background:#0b0908;clip-path:circle(var(--r) at var(--l) var(--t));animation:sdurch .85s cubic-bezier(.6,.02,.8,.5) forwards;transition:opacity .6s}
+.sdurch img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.sdurch.weg{opacity:0}
+@keyframes sdurch{to{clip-path:circle(150vmax at var(--l) var(--t))}}

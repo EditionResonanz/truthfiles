@@ -23,12 +23,16 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
 STAND.update({'tag': 2, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
+# Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
+MUSEUM = {'A': (90, 90, 340, 240), 'B': (430, 90, 340, 240), 'C': (770, 90, 340, 240), 'D': (90, 330, 255, 240), 'H': (345, 330, 510, 240), 'E': (855, 330, 255, 240), 'F': (90, 570, 340, 240), 'P': (430, 570, 340, 240), 'G': (770, 570, 340, 240)}
+MUSEUMSTUEREN = (('AB', 430, 182, 90, 80), ('AH', 359, 330, 0, -80), ('AD', 189, 330, 0, 80), ('BH', 572, 330, 0, -80), ('CH', 840, 330, 180, 80), ('CE', 1010, 330, 180, -80), ('DH', 345, 478, 270, -80), ('EH', 855, 422, 90, -80), ('FH', 359, 570, 0, 80), ('HP', 572, 570, 0, 80), ('GH', 840, 570, 180, -80), ('FP', 430, 662, 90, 80), ('GP', 770, 662, 90, -80))
+ZUEGE = ((0, 1, 'sie'), (0, 3, 'sie'), (1, 4, 'einzeln'), (2, 1, 'sie'), (2, 2, ''), (2, 3, 'sie'), (3, 2, 'er'), (3, 4, 'falle'), (4, 4, 'einzeln'))   # neun Züge: Nummer der Uhrzeit, Gleis und warum es dieser nicht ist
 # Beispieltafel: Bild (lp/tafel/), Platz quer (1600 x 900) und hoch (900 x 1200) als [x, y, Größe], Drehung, Zettelfarbe; Texte je Sprache in 7_tafel.json
 TAFEL_BEISPIEL = [
     {'t': 'h', 'q': [800, 66], 'h': [450, 62, .95], 'r': -1},
@@ -48,6 +52,7 @@ def fr_zeichen(x):
     if isinstance(x, list): return [fr_zeichen(v) for v in x]
     if not isinstance(x, str): return x
     x = re.sub(r' ([;!?])', '\u202f\\1', x); x = re.sub(r' ([:»%€])', '\u00a0\\1', x)
+    x = re.sub(r'(\d) h (\d\d)', '\\1\u00a0h\u00a0\\2', x)
     return x.replace('« ', '«\u00a0')
 
 # Geschenkseite: welche Gutscheine verkauft werden, 3 und 5 Fälle nach Wahl
@@ -85,6 +90,7 @@ class Themen:
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
         if d['id'] == 'hoeren': return f'<a class="btn big" href="{self.los(d["ton"], 2)}">{e(t["btn"])}</a>'
+        if d['id'] == 'schwer': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(t["btn"])}</a>'
         if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
@@ -372,6 +378,7 @@ class Themen:
         bsp = ''.join(f'<li class="zettel f{n}">{siegel(n)}<h3>{e(a)}</h3><p>{e(s)}</p></li>' for n, (a, s) in enumerate(t['bsp']))
         schritte = ''.join(f'<li><h3>{e(h)}</h3><p>{e(x)}</p></li>' for h, x in t['bsp_s'])
         woche = ''.join(f'<li><a href="#uebung-{n + 1}" data-uebung="{n + 1}"><img src="{R}lp/tag/{o["id"]}_k.webp" alt="" width="480" height="360" loading="lazy"><span class="wtag">{e(t["tage"][n])}</span><h3>{e(o["name"][l])}</h3><p>{e(t["tag_z"].format(n=zahl(o["leute_n"]), s=u["stufen"][o["stufe"] - 1])[:1].upper() + t["tag_z"].format(n=zahl(o["leute_n"]), s=u["stufen"][o["stufe"] - 1])[1:])}</p><span class="wueb">{e(t["ueben"])}</span></a></li>' for n, o in enumerate(tag_orte.ORTE))
+        zw = next(x for x in self.D if x['id'] == 'schwer')[l]   # Verweis auf die zwölf schweren Rätsel
         return f'''<section class="tagtisch laedt" id="tag" data-r="{R}" aria-labelledby="tagh">
   <div class="taggrund" aria-hidden="true"></div>
   <div class="inner">
@@ -408,7 +415,7 @@ class Themen:
     <h2 class="rv">{e(t["woche_h"])}</h2>
     <p class="lead rv">{e(t["woche_p"])}</p>
     <ol class="wochenplan">{woche}</ol>
-    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p><nav id="tagliste" aria-label="{e(u["letzte"])}"></nav></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
+    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p><nav id="tagliste" aria-label="{e(u["letzte"])}"></nav><p class="lead">{e(zw["auf_tag"])} <a class="wueb" href="../{zw["slug"]}/">{e(zw["fuss"])}</a></p></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
   </div>
 </section>
 <section class="band paper tagbsp">
@@ -545,6 +552,116 @@ class Themen:
   <div class="rv"><h2>{e(t["m_h"])}</h2><p class="lead">{e(t["m_p"])}</p><p class="tknopf"><a class="btn" href="{self.los(l, n0)}">{e(t["m_btn"])}</a> <a class="btn ghost" href="../#faelle">{e(t["m_btn2"])}</a> {b["play_knopf"](b["T"][l], "escape_room")}</p></div>
 </div></section>'''
 
+    # ---------- Schwere Rätsel mit Lösung (lp/schwer/) ----------
+    # Zwölf Rätsel, abwechselnd kurze (Antwort tippen) und lange (gemalte Szene mit Werkzeug). Hinweise und Lösungen stehen als <details> im HTML, die Werkzeuge macht lp/schwer/schwer.js.
+    def schwer(self, t, l):
+        b = self.b; d = next(x for x in self.D if x['id'] == 'schwer'); B = R + 'lp/schwer/'; u, r, q = t['ui'], t['r'], d['quellen']
+        absatz = lambda a, k='': ''.join(f'<p{k}>{e(x)}</p>' for x in a)
+        def kopf(i): return f'<h2><span class="smarke" data-n="{i + 1}" aria-hidden="true"><i>{i + 1}</i></span><span class="nurhoer">{e(u["nr"].format(n=i + 1))}: </span>{e(r[i]["h"])}</h2>'
+        def hilfe(i, extra='', vor=''):
+            x = r[i]; h = ''.join(f'<details data-h="{n + 1}"><summary>{e(u["hin"][n])}</summary><p>{e(s)}</p></details>' for n, s in enumerate(x['hin']))
+            quelle = f' <a href="{e(q[i])}" rel="noopener">{e(u["quelle"])}: {e(x["q"])}</a>' if q[i] else ''
+            weiter = f'<a class="sweiter" href="#r{i + 2}">{e(u["weiter"].format(n=i + 2))}</a>' if i < 11 else ''
+            return f'<div class="shilfe">{h}<details class="sloes"><summary>{e(u["loes"])}</summary><div><p class="sja" hidden></p>{vor}{absatz(x["loes"])}{extra}<p class="swahr"><b>{e(x.get("wahr_h", u["wahr"]))}</b> {e(x["wahr"])}{quelle}</p>{weiter}</div></details><button class="sschick nurjs" type="button">{e(u["schick"])}</button></div>'
+        def frage(i): return f'<p class="sfrage">{e(r[i]["f"])}</p>'
+        def tippen(i):
+            v, n = u['du']; return f'{frage(i)}<form class="santw nurjs" novalidate><p class="sdu"><label for="a{i + 1}">{e(v)}</label> <input id="a{i + 1}" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"><span aria-hidden="true">{e(n)}</span></p><button class="btn" type="submit">{e(u["pruef"])}</button><p class="smeld" role="status"></p></form>'
+        def wahl(i, a, k=''): return f'<div class="swahl nurjs{k}" role="group" aria-label="{e(r[i]["f"])}">' + ''.join(f'<button type="button" data-w="{w}">{e(s)}</button>' for w, s in a) + '</div><p class="smeld nurjs" role="status"></p>'
+        def szene(i, bild, text, werk, k='', extra='', antwort=''):
+            g, kl = bild if bild else ('', ''); oben = f'<div class="sbild"><picture><source media="(min-width:900px)" srcset="{R}{g}.webp"><img src="{R}{kl}.webp" alt="" width="1280" height="720" loading="lazy"></picture></div>' if bild else ''
+            return f'<section class="srl sszene {k}" id="r{i + 1}" data-n="{i + 1}">{oben}<div class="inner">{kopf(i)}<div class="stext">{text}</div><div class="swerk">{werk}</div>{f'<div class="santwort">{antwort}</div>' if antwort else ""}{hilfe(i, extra)}</div></section>'
+        spruch = lambda i: f'<div class="sspruch">{absatz(r[i]["t"])}</div>'
+
+        # 1 Leer und voll: Die Lösung ist ein Loch in einer Tür, durch das man das nächste Rätsel sieht
+        tuer = f'<a class="stuer" href="#r2"><span aria-hidden="true"><img src="{R}fall2/img/hafen.webp" alt="" width="1280" height="720" loading="lazy"><img src="{B}schild.webp" alt="" width="720" height="720" loading="lazy"></span><b>{e(r[0]["echo"])}</b></a>'
+        marken = ''.join(f'<li><a class="smarke" href="#r{i + 1}" data-n="{i + 1}" aria-label="{e(u["zu"].format(n=i + 1, h=x["h"]))}"><i>{i + 1}</i></a></li>' for i, x in enumerate(r))
+        aus = [f'''<section class="sstart"><div class="sgrund" aria-hidden="true"></div><div class="inner">
+  <div class="skopf"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p></div>
+  <nav class="smarken" aria-label="{e(u["liste"])}"><ol>{marken}</ol></nav>
+  <p class="sstand"><span class="nurjs" role="status">{e(u["stand"][0])}</span> <a href="#druck">{e(t["druck"]["h"])}</a></p>
+  <noscript><p class="sohne">{e(u["ohne"])}</p></noscript>
+  <article class="srl skurz sblatt" id="r1" data-n="1">{kopf(0)}{spruch(0)}{tippen(0)}{hilfe(0, tuer)}</article>
+</div></section>''']
+
+        # 2 Vier Kisten am Kai
+        x = r[1]; seiten = lambda o, un: f'<span class="kasten" aria-hidden="true"><i class="o">{o}</i><i class="u">{un}</i><i class="v"></i><i class="h"></i><i class="l"></i><i class="r"></i></span>'
+        deckel = [f'<b>{e(s)}</b>' for s in x['deckel']]; marke = lambda f: f'<em class="{f}"><svg viewBox="0 0 256 256"><use href="{R}lp/tag/zeichen.svg#anchor"/></svg></em>'
+        kisten = ''.join(f'<button type="button" class="skiste" data-k="{k}" aria-pressed="false" aria-label="{e(n)}">{seiten(o, un)}</button>' for k, n, o, un in zip(('rot', 'blau', 'tee', 'tabak'), x['kiste'], (marke('rot'), marke('blau'), deckel[0], deckel[1]), (deckel[0], deckel[1], marke('blau'), marke('rot'))))
+        aus.append(szene(1, ('lp/schwer/hafen_g', 'fall2/img/hafen'), absatz(x['t']) + frage(1), f'<div class="skisten" role="group" aria-label="{e(x["tu"])}">{kisten}</div><p class="stu nurjs">{e(x["tu"])}</p><p class="nurjs"><button class="btn sdreh" type="button">{e(x["btn"])}</button></p><p class="smeld nurjs" role="status"></p>', 'skai'))
+
+        # 3 Zurückgelassen: Die Lösung zeigt, wo dieses Blatt berührt wurde
+        kurz = lambda i, k, extra='', nach='': f'<section class="srl skurz {k}" id="r{i + 1}" data-n="{i + 1}"><div class="inner">{kopf(i)}{spruch(i)}{tippen(i)}{hilfe(i, extra)}</div>{nach}</section>'
+        aus.append(kurz(2, 'spapier sstaub', '<p class="secho" hidden></p>', '<div class="sfinger" aria-hidden="true"></div>'))
+
+        # 4 Die rote Droschke: hundert Wagen, umrandet sind die 26, die sie rot nennt
+        x = r[3]; zehn = lambda n: '<svg viewBox="0 0 690 40" aria-hidden="true">' + ''.join(f'<use href="#wagen" x="{i * 69}" y="2" width="66" height="36"{" class=" + chr(34) + "rot" + chr(34) if i < n else ""}/>' for i in range(10)) + '</svg>'
+        zettel = f'<div class="szehn nurjs" role="group" aria-label="{e(x["f"])}">' + ''.join(f'<button type="button" data-w="{w}">{zehn(n)}<b>{e(s)}</b></button>' for w, (s, n) in enumerate(zip(x['wahl'], (8, 5, 3, 1)))) + '</div><p class="smeld nurjs" role="status"></p>'
+        mitte = lambda i: (35 + i % 10 * 70, 24 + i // 10 * 48)
+        nennt = list(range(8)) + list(range(10, 28)); wagen = ''.join(f'<use href="#wagen" x="{mitte(i)[0] - 33}" y="{mitte(i)[1] - 18}" width="66" height="36"{" class=" + chr(34) + "rot" + chr(34) if i < 10 else ""}/>' for i in range(100))
+        ringe = ''.join(f'<ellipse cx="{mitte(i)[0]}" cy="{mitte(i)[1]}" rx="{32.5 + i * 7 % 3 * .6}" ry="{20.4 + i * 5 % 4 * .5}" transform="rotate({i * 37 % 9 - 4} {mitte(i)[0]} {mitte(i)[1]})" pathLength="1" style="--n:{n}"/>' for n, i in enumerate(nennt))
+        zeichen = '<symbol id="wagen" viewBox="0 0 66 36" width="66" height="36"><path d="M3.2 12.8C3 11 5 9.6 6.6 7.6L8.6 4.2 9.8 6.6C13 7.6 15.4 10.4 17 13c3 1 8 .6 11.4.4 3-.2 4.6 1.6 4.6 4.6 1.4 2 1 6 .6 8h-1.2c.2-3 0-5-.6-6.4L31 23.4l1 4.2-.6 5.4h-2.2l.4-5-2-4.4-1.6-.2-1.4 4.6.8 5h-2l-1-5.4 1-5c-2.8.8-5.6.6-7.4 0l-.4 4.8.4 5.6h-2l-.6-5.4-.2-4.6-2.2 3.6-2.4 1.8.8 3-1.8.2-1.2-4 3.6-4c0-3.6.2-6 .6-8.2-1.2-1.4-2-2.8-2.6-3.6-1.4.8-2.6 2.2-3.6 2.4z"/><path fill-rule="evenodd" d="M40 6.4h21.8v1.8H61v11c0 4.800-2 6.200-5 6.200H46c-3 0-5-1.800-5-5.400V8.200h-1zM45 11v6h11.600v-6z"/><path d="M34.6 14.400h5.800v2h-2.200L37 22.400h-2.800v-1.800h1.200zM35.800 14.400c-.2-3.800.8-5.600 2.400-5.800 1.800.2 2.400 2.400 2.200 5.800zM36.600 1.600h3.100v3.100h.9v.9h-4.900v-.9h.9zM36.500 6h3.200v2.200h-3.200z"/><g fill="none" stroke="currentColor"><path stroke-width="1.100" d="M20 18l15.500 3.600"/><circle cx="39.800" cy="29" r="4.400" stroke-width="1.500"/><circle cx="56" cy="27.400" r="6" stroke-width="1.600"/><path stroke-width=".7" d="M35.400 29h8.800M39.800 24.600v8.800M50 27.400h12M56 21.400v12M51.800 23.200l8.400 8.400M60.200 23.200l-8.400 8.400"/></g></symbol>'
+        liste = f'<figure class="sliste"><svg viewBox="0 0 700 480" role="img" aria-label="{e(x["bild"])}">{wagen}<g class="ringe">{ringe}</g></svg><figcaption>{e(x["bild"])}</figcaption></figure>'
+        aus.append(szene(3, ('fall2/img/stadt_g', 'fall2/img/stadt'), f'<svg class="nurhoer" aria-hidden="true">{zeichen}</svg>' + absatz(x['t']) + frage(3), zettel, 'sstadt', liste))
+
+        # 5 Drei Spuren im Schnee
+        x = r[4]; orte = ''.join(f'<b class="sort" style="left:{a}%;top:{c}%">{e(n)}</b>' for n, (a, c) in zip(x['ort'], ((86.5, 11.5), (9.5, 24.5), (50.4, 95.6))))
+        lupen = ''.join(f'<button type="button" class="slupe nurjs" data-i="{i}" aria-expanded="false" style="left:{a}%;top:{c}%" aria-label="{e(n)}"></button>' for i, (n, (a, c)) in enumerate(zip(x['lupe'], ((49.6, 21.2), (28.2, 64.7), (71.9, 65.3)))))
+        hof = f'<div class="shof"><img src="{B}hof.webp" srcset="{B}hof_k.webp 900w, {B}hof.webp 1500w" sizes="(min-width:900px) 640px, 100vw" alt="{e(x["alt"])}" width="1500" height="1250" loading="lazy">{orte}{lupen}<div class="sglas" hidden></div></div><p class="stu nurjs">{e(x["tu"])}</p><ul class="ssohlen">' + ''.join(f'<li><i style="--i:{i}"></i>{e(n)}</li>' for i, n in enumerate(x['wer'])) + f'</ul><details class="sworte"><summary>{e(x["worte_h"])}</summary>{absatz(x["worte"])}</details>'
+        aus.append(szene(4, None, absatz(x['t']) + frage(4), hof, 'sschnee', antwort=wahl(4, enumerate(x['wahl']))))
+
+        # 6 Anderswo: Die Lösung stellt einen Zettel mit echten Uhrzeiten aus
+        x = r[5]; aus.append(kurz(5, 'spapier sanders', f'<div class="sschein" hidden><b>{e(x["echo"][0])}</b><p></p><small>{e(x["echo"][2])}</small></div>'))
+
+        # 7 Der letzte Rundgang
+        x = r[6]; zimmer = ''.join(f'<button type="button" class="szimmer z{k}" data-r="{k}" style="left:{a / 12:.3f}%;top:{c / 9:.3f}%;width:{w / 12:.3f}%;height:{h / 9:.3f}%"><span>{e(x["raum"][k][0])}</span></button>' for k, (a, c, w, h) in MUSEUM.items())
+        fluegel = ''.join(f'<g data-t="{k}" transform="translate({a} {c}) rotate({w})"><path class="bogen" d="M56 0A56 56 0 0 {int(o > 0)} 9.7 {55.2 if o > 0 else -55.2}"/><path class="blatt" d="M0 0H56" style="--a:{o}deg"/></g>' for k, a, c, w, o in MUSEUMSTUEREN)
+        plan = f'<div class="splan"><img src="{B}plan.webp" srcset="{B}plan_k.webp 960w, {B}plan.webp 1500w" sizes="(min-width:900px) 700px, 100vw" alt="{e(x["alt"])}" width="1500" height="1125" loading="lazy"><svg viewBox="0 0 1200 900" aria-hidden="true"><defs><radialGradient id="slicht"><stop offset=".12" stop-color="#f4a92f" stop-opacity=".72"/><stop offset="1" stop-color="#f4a92f" stop-opacity="0"/></radialGradient></defs><path class="sweg" d=""/>{fluegel}<g class="slaterne" style="transform:translate(508px,628px)"><circle r="78" fill="url(#slicht)"/><circle r="17"/></g></svg>{zimmer}</div><p class="slage nurjs" role="status">{e(x["start"])}</p><p class="stu nurjs">{e(x["tu"])}</p><p class="sknoepfe nurjs"><button type="button" class="sklein" data-zurueck>{e(x["zurueck"])}</button> <button type="button" class="sklein" data-neu>{e(x["neu"])}</button></p><details class="sworte"><summary>{e(x["tueren_h"])}</summary><p>{e(x["tueren"])}</p></details>'
+        enden = [(k, x['raum'][k][1]) for k in 'ABCDHEFPG'] + [('egal', x['egal'])]
+        aus.append(szene(6, ('lp/schwer/museum_g', 'lp/schwer/museum'), absatz(x['t']) + frage(6), plan, 'smuseum', antwort=f'<p class="sende_h nurjs">{e(x["wahl_h"])}</p>' + wahl(6, enden, ' sklein_')))
+
+        # 8 Vier Lügen und eine Perle
+        x = r[7]; platz = ((50, -1.5), (87.5, 25.5), (78.5, 95.2), (21.5, 95.2), (12.5, 25.5))
+        gaeste = ''.join(f'<button type="button" class="sgast" data-w="{i}" style="left:{a}%;top:{c}%" aria-label="{e(x["wahl"][i])}">{e(n)}</button>' for i, (n, (a, c)) in enumerate(zip(x['wer'], platz)))
+        saetze = '<dl class="ssaetze">' + ''.join(f'<div><dt>{e(n)}</dt><dd>{e(s)}</dd></div>' for n, s in zip(x['wer'], x['satz'])) + '</dl>'
+        aus.append(szene(7, None, absatz(x['t']) + saetze + frage(7), f'<div class="stafel" role="group" aria-label="{e(x["f"])}"><img src="{B}tafel.webp" srcset="{B}tafel_k.webp 840w, {B}tafel.webp 1200w" sizes="(min-width:900px) 640px, 100vw" alt="{e(x["alt"])}" width="1200" height="1140" loading="lazy">{gaeste}<i class="sperle" aria-hidden="true"></i></div><p class="smeld nurjs" role="status"></p><p class="stu nurjs">{e(x["tu"])}</p>', 'stisch'))
+
+        # 9 Zwischen den Zeilen: Reiben wärmt das Blatt, dann wird die Tinte braun
+        x = r[8]; s1, s2 = x['t']
+        aus.append(f'<section class="srl skurz spapier swarm" id="r9" data-n="9"><div class="inner">{kopf(8)}<div class="sspruch"><p>{e(s1)}</p><canvas class="stinte" aria-hidden="true"></canvas><p>{e(s2)}</p></div>{tippen(8)}{hilfe(8, vor="")}</div></section>')
+
+        # 10 Die gelochte Fahrkarte
+        x = r[9]; loch = d['loch']; loecher = '; '.join(x['loch_z'].format(z=z + 1, s=s + 1) for z, s in loch)
+        blatt = f'<ol class="sbuch" aria-label="{e(x["blatt"])}">' + ''.join(f'<li>{c}</li>' for c in x['blatt36']) + '</ol>'
+        kreise = ''.join(f'<circle cx="{s * 60 + 30}" cy="{z * 60 + 30}" r="22"/>' for z, s in loch); f1, f2 = x['druck']
+        karte = f'<svg class="skarte" viewBox="-10 -10 446 380" role="img" aria-label="{e(x["loch"].format(l=loecher))}"><defs><mask id="gelocht"><rect x="-10" y="-10" width="446" height="380" fill="#fff"/><g fill="#000">{kreise}</g></mask><pattern id="karton" width="446" height="380" x="-10" y="-10" patternUnits="userSpaceOnUse"><image href="{R}img/karton.webp" width="446" height="628" preserveAspectRatio="none"/></pattern></defs><g mask="url(#gelocht)"><path d="M-8 -6H430V366H-8Z" fill="url(#karton)"/><path d="M-8 -6H430V366H-8Z" fill="#8f3a22" opacity=".17"/><path d="M364 -6V366" stroke="#5a2414" stroke-width="1.600" stroke-dasharray="7 6"/><path d="M0 2H356V358H0Z" fill="none" stroke="#5a2414" stroke-width="2.400" opacity=".55"/><g transform="translate(392 180) rotate(90)" text-anchor="middle" fill="#5a2414"><text y="-3" textLength="{min(300, 21 * len(f1))}" lengthAdjust="spacingAndGlyphs">{e(f1)}</text><text class="k" y="22">{e(f2)}</text></g></g><g class="rand">{kreise}</g></svg>'
+        uhr = lambda i, n, g: f'<button type="button" class="suhr" data-w="{i}" aria-label="{e(n)}: {e(g)}"><span aria-hidden="true"><img src="{B}uhr{"_brand" if i == 3 else ""}.webp" alt="" width="330" height="330" loading="lazy"><svg viewBox="-100 -100 200 200"><path class="zs" d="M-3.600 14L-4.600 -36L0 -52L4.600 -36L3.600 14Z" transform="rotate({(305, 307.5, 300, 141.5)[i]})"/><path class="zm" d="M-2.700 17L-3.400 -58L0 -76L3.400 -58L2.700 17Z" transform="rotate({(60, 90, 0, 258)[i]})"/>{"" if i == 3 else f"<path class={chr(34)}zq{chr(34)} d={chr(34)}M-1 22L-.9 -74H.9L1 22Z{chr(34)}/>"}<circle r="5.500"/></svg></span><b>{e(n)}</b><small>{e(g)}</small></button>'
+        werk = f'<div class="skartentisch"><div class="sbogen">{blatt}</div>{karte}</div><p class="sknoepfe nurjs"><button type="button" class="btn" data-auf>{e(x["auf"])}</button> <button type="button" class="sklein" data-ab hidden>{e(x["ab"])}</button></p><p class="sliest nurjs" role="status"></p><p class="stu nurjs">{e(x["tu"])}</p><div class="suhren" role="group" aria-label="{e(x["f"])}">' + ''.join(uhr(i, n, g) for i, (n, g) in enumerate(zip(x['uhr'], x['geht']))) + '</div><p class="smeld nurjs" role="status"></p>'
+        aus.append(szene(9, ('fall4/img/bahnhof_g', 'fall4/img/bahnhof'), absatz(x['t']) + frage(9), werk, 'sfahrt'))
+
+        # 11 Zwei am Bahnhof: Züge als (Uhrzeit, Gleis, Grund)
+        x = r[10]; rede = '<dl class="srede">' + ''.join(f'<div><dt>{e(w)}</dt><dd>{e(s)}</dd></div>' for w, s in x['rede']) + '</dl>'
+        zuege = ''.join(f'<li><button type="button" class="szug" aria-pressed="false" aria-label="{e(x["strich"].format(z=x["zeit"][z], o=x["ziel"][i]))}"><time>{x["zeit"][z]}</time><b>{e(x["ziel"][i])}</b><i>{g}</i></button><button type="button" class="sein nurjs" data-w="{w}" data-z="{z}" data-g="{g}" aria-label="{e(x["ein_l"].format(z=x["zeit"][z], o=x["ziel"][i], g=g))}">{e(x["ein"])}</button></li>' for i, (z, g, w) in enumerate(ZUEGE))
+        tafel = f'<div class="szuege"><p class="sabfahrt">{e(x["kopf"][0])}</p><ol><li class="sspalten" aria-hidden="true"><span>{e(x["kopf"][1])}</span><span>{e(x["kopf"][2])}</span><span>{e(x["kopf"][3])}</span></li>{zuege}</ol></div><p class="stu nurjs">{e(x["tu"])}</p><p class="smeld nurjs" role="status"></p>'
+        aus.append(szene(10, ('fall4/img/cafe_g', 'fall4/img/cafe'), absatz(x['t']) + rede + f'<p>{e(x["t2"])}</p>' + frage(10), tafel, 'scafe'))
+
+        # 12 Unversehrt: ein versiegelter Brief, darin das Ergebnis
+        x = r[11]; n = t['ende']; buch = ''.join(f'<li><a class="smarke" href="#r{i + 1}" data-n="{i + 1}" aria-hidden="true" tabindex="-1"><i>{i + 1}</i></a></li>' for i in range(12))
+        brief = f'<div class="sbrief" aria-hidden="true"><span class="innen"></span><span class="bogen"></span><span class="tasche"></span><span class="klappe"></span><span class="siegel"><i></i><i></i></span></div><p class="nurjs"><button class="btn sbrich" type="button" hidden>{e(x["echo"])}</button></p>'
+        aus.append(f'''<section class="srl skurz sversiegelt" id="r12" data-n="12"><div class="inner"><div class="stext">{kopf(11)}{spruch(11)}{tippen(11)}</div><div class="swerk">{brief}</div>{hilfe(11)}
+  <div class="sende" id="ende" tabindex="-1" hidden><h2>{e(n["h"])}</h2><p class="slob" role="status"></p><ol class="swort">{buch}</ol><p class="soffen" hidden></p><p class="tknopf"><button class="btn steilen" type="button">{e(n["teil"])}</button> <button class="sklein sneu" type="button">{e(n["neu"])}</button></p></div>
+</div></section>''')
+
+        # Zum Ausdrucken, das schwerste Rätsel der Welt, mehr Rätsel
+        p = t['druck']; datei = f'lp/schwer/{l}/{p["datei"]}'; roh = open(os.path.join(b['ROOT'], datei), 'rb').read() if os.path.exists(os.path.join(b['ROOT'], datei)) else b''; mb = f'{len(roh) / 1e6:.1f}'
+        groesse = p['gr'].format(n=len(re.findall(rb'/Type\s*/Page[^s]', roh)), m=mb if l == 'en' else mb.replace('.', ','))
+        aus.append(f'<section class="band paper sdruck" id="druck"><div class="inner zwei"><div><h2 class="rv">{e(p["h"])}</h2><p class="lead rv">{e(p["p"])}</p><p class="tknopf rv"><a class="btn big" href="{R}{datei}" download>{e(p["btn"])}</a> <span>{e(groesse)}</span></p></div><a class="sseite rv" href="{R}{datei}" tabindex="-1" aria-hidden="true"><img src="{B}{l}/seite1.webp" alt="{e(p["alt"])}" width="620" height="{802 if l == "en" else 877}" loading="lazy"></a></div></section>')
+        w = t['welt']; aus.append(f'<section class="band swelt"><div class="inner"><h2 class="rv">{e(w["h"])}</h2><p class="lead rv">{e(w["p"])}</p><div class="sgoetter">{absatz(w["t"])}</div><details class="sloes"><summary>{e(u["loes"])}</summary><div>{absatz(w["loes"])}<p class="swahr"><a href="{e(q[12])}" rel="noopener">{e(u["quelle"])}: {e(w["q"])}</a></p></div></details></div></section>')
+        m = t['mehr']; aus.append(f'<section class="band smehr"><div class="inner zwei"><a class="rv" href="../{self.weg("tag", l)}" tabindex="-1" aria-hidden="true"><img src="{R}lp/tag/titel.webp" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(m["h"])}</h2><p class="lead">{e(m["p"])}</p><p class="tknopf"><a class="btn" href="../{self.weg("tag", l)}">{e(m["tag"])}</a></p><p class="sauch"><a href="../{self.weg("raetsel", l)}">{e(m["kurz"])}</a> <a href="../{self.weg("flucht", l)}">{e(m["flucht"])}</a></p></div></div></section>')
+        nimm = lambda i, *k: {s: r[i][s] for s in k if s in r[i]}
+        daten = {'l': l, 'ui': {k: u[k] for k in ('zu', 'zu_g', 'zu_l', 'leer', 'richtig', 'schick_t', 'kopiert', 'stand')}, 'wort': t['wort'], 'ende': n, 'h': [x['h'] for x in r],
+                 'r': {i + 1: nimm(i, *k) for i, k in {0: ('ok', 'nah', 'nein'), 1: ('grund', 'danach'), 2: ('ok', 'nah', 'nein', 'echo'), 3: ('grund',), 4: ('grund',), 5: ('ok', 'nah', 'nein', 'echo'), 6: ('raum', 'start', 'geht', 'keine', 'fest', 'ganz', 'grund'), 7: ('grund',), 8: ('ok', 'nah', 'nein', 'tinte'), 9: ('dreh', 'auf', 'liest', 'grund'), 10: ('grund', 'zeit'), 11: ('ok', 'nah', 'nein')}.items()}, 'loch': d['loch']}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="schwer-daten">{json.dumps(daten, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'
+
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -584,11 +701,11 @@ class Themen:
     <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(t["tipp"])}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
     <details class="rloes"><summary>{e(t["loes"])}</summary><p>{e(f["loes"])}</p></details></div>
 </div></section>'''
-        tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps']); tag = next(x for x in self.D if x['id'] == 'tag')[l]['auf_raetsel']
+        tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps']); tag, zw = next(x for x in self.D if x['id'] == 'tag')[l]['auf_raetsel'], next(x for x in self.D if x['id'] == 'schwer')[l]
         return ''.join(fall(f, RAETSEL_BILD[i], i + 1) for i, f in enumerate(t['faelle'])) + f'''
 <section class="band rende" hidden data-satz="{e(t["ende"])}"><p></p><a class="btn big" href="{self.los(l)}">{e(t["ende_btn"])}</a></section>
 <section class="band paper"><div class="inner"><h2 class="rv">{e(t["tipps_h"])}</h2><div class="rtipps">{tipps}</div></div></section>
-<section class="band"><div class="inner zwei rtag"><a class="rv" href="../{self.weg("tag", l)}" tabindex="-1" aria-hidden="true"><img src="{R}lp/tag/titel.webp" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(tag[0])}</h2><p class="lead">{e(tag[1])}</p><p class="tknopf"><a class="btn" href="../{self.weg("tag", l)}">{e(tag[2])}</a></p></div></div></section>'''
+<section class="band"><div class="inner zwei rtag"><a class="rv" href="../{self.weg("tag", l)}" tabindex="-1" aria-hidden="true"><img src="{R}lp/tag/titel.webp" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(tag[0])}</h2><p class="lead">{e(tag[1])}</p><p class="tknopf"><a class="btn" href="../{self.weg("tag", l)}">{e(tag[2])}</a> <a class="btn ghost" href="../{zw["slug"]}/">{e(zw["fuss"])}</a></p></div></div></section>'''
     def sofort(self, t, l):
         fr = ''.join(f'<li class="vf"><button type="button">{e(q)}</button><p>{e(a)}</p></li>' for q, a in t['fragen'])
         w = ''.join(f'<article class="rv"><img src="{R}{SOFORT_BILD[i]}.webp" alt="" width="1280" height="720" loading="lazy"><h3>{e(h)}</h3><p>{e(p)}</p></article>' for i, (h, p) in enumerate(t['weiter']))
@@ -667,10 +784,12 @@ class Themen:
             name = json.load(open(os.path.join(b['ROOT'], 'lp', 'flucht', l + '.json'), encoding='utf-8'))['titel']
             g.append({'@type': ['VideoGame', 'WebApplication'], '@id': url + '#escape-room', 'name': name, 'description': t['description'], 'url': url, 'image': f'{b["BASE"]}/{d["bild"]}.webp', 'inLanguage': self.L, 'genre': 'Escape room', 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'browserRequirements': 'JavaScript, WebGL',
                       'gamePlatform': 'Web browser', 'playMode': ['SinglePlayer', 'CoOp'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 6}, 'timeRequired': 'PT30M', 'typicalAgeRange': '12-', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'publisher': {'@id': f'{b["BASE"]}/#org'}})
+        if d['id'] == 'schwer':
+            g.append({'@type': 'ItemList', '@id': url + '#raetsel', 'name': t['h1'], 'numberOfItems': 12, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': r['h'], 'url': f'{url}#r{i + 1}'} for i, r in enumerate(t['r'])]})
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -696,6 +815,8 @@ class Themen:
         if d['id'] == 'flucht':   # die Seite beginnt mit der Ladentür; am Schluss steht nur der Escape-Room, die App hat ihren Platz beim nächsten Fall
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}lp/flucht/seite/tuer_h.webp" as="image" media="(max-aspect-ratio:4/5)" fetchpriority="high">\n<link rel="preload" href="{R}lp/flucht/seite/tuer_q.webp" as="image" media="(min-aspect-ratio:4/5)" fetchpriority="high">', out, count=1)
             out, n = re.subn(r'(</button>) <a class="btn ghost gplay" href="[^"]*" rel="noopener">[^<]*</a> <a class="btn gpl big".*?</a>(</p>\s*<nav class="tmehr)', r'\1\2', out, count=1, flags=re.S); assert n == 1
+        if d['id'] == 'schwer':   # die Seite beginnt mit dem ersten Rätsel auf dem Schreibtisch
+            out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{R}img/tisch_h.webp" as="image" media="(max-width:700px)">\n<link rel="preload" href="{R}img/tisch_g.webp" as="image" media="(min-width:701px)">', out, count=1)
         if d['id'] in EIGENE:
             i = EIGENE[d['id']]
             for a, n in (('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">'), ('<script src="../../lp/thema.js?v=1"></script>', f'\n<script src="{R}lp/{i}.js?v={STAND.get(i + ".js", 1)}"></script>')):
