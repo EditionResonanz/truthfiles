@@ -1,0 +1,1433 @@
+{
+ "id": "falt",
+ "bild": "lp/falt/{l}/titel",
+ "og": "lp/falt/{l}/og.jpg",
+ "quellen": {
+  "copp": [["National Museum of American History", "https://n2t.net/ark:/65665/ng49ca746b3-c854-704b-e053-15f76fa0b4fa"]],
+  "met": [
+   ["The Met", "https://www.metmuseum.org/perspectives/box-filled-with-love-historic-valentines"],
+   ["The Met, 1826", "https://www.metmuseum.org/art/collection/search/775441"]
+  ],
+  "alt": [
+   ["Princeton University Library", "https://graphicarts.princeton.edu/2015/09/18/my-dear-this-heart-which-you-behold-a-puzzle"],
+   ["Mental Floss", "https://www.mentalfloss.com/article/73449/show-tell-antique-love-token-broken-heart"],
+   ["Origami Resource Center", "https://origami-resource-center.com/valentine-puzzle-purses"]
+  ],
+  "blumen": [["Cooper Hewitt, Smithsonian Design Museum", "https://collection.cooperhewitt.org/view/objects/asitem/id/127611"]]
+ },
+ "qr": {
+  "de": {
+   "krimi": "33:1fdb72e7f,1046bca41,1754ec35d,175c6345d,1749c475d,105022441,1fd55557f,1ce8f00,afea79ed,18abf11e3,95a2a9b7,1700c7959,9eed59cb,19051b1d7,1e6bf96f2,93d2ff52,1c595bc52,d8014b2a,17eae9047,1204cfbe0,1157aef82,90d2914f,1963be469,99b5c8fa,12f969bfa,117e519,1fd99115e,105e30d11,174ebadf8,17556cd52,1747f9191,105ca6b00,1fcef791a",
+   "gutschein": "29:1fceef7f,1041e441,174d185d,1741675d,1743f45d,10512741,1fd5557f,96c00,12d6b1a0,123b51c9,57c965e,b0a97a6,15aa9eb,192b1380,1ae940df,29b99ca,ef829a2,2b2c9e9,146d1003,22c4a63,164d31f4,1b9117,1fcdd952,105ef51c,174059f0,17528a5e,17410a1d,10470f62,1fd7d932",
+   "falten": "33:1fcb1327f,104934541,175e74d5d,175c2435d,175074b5d,105f84541,1fd55557f,1417a00,17c6cf77c,f269fa6f,263f9196,1900acc5d,15f8505b8,eb72f247,1fdf398c2,1d1461cdc,16eb684b1,16a597aed,1e63e4436,163bf38bf,f68865b8,1095f3261,17cdc0dbe,15bc1580c,1668885f2,115eb17,1fcf39b56,10531ef1e,1752115fa,1757e789f,175ef0dec,104961edc,1fdd2f722"
+  },
+  "en": {
+   "krimi": "33:1fd8c0c7f,105fcb541,1754d295d,174a5df5d,17543e85d,10477da41,1fd55557f,af4000,13f64f397,3aeee1c,1f67b0f5f,193c88266,144ae340,abb4ca28,ec5eac5c,12b4501bd,1f5b316f0,1721af4d5,c5b2f2af,1b91d405e,97c151aa,141546e30,135448ee7,17b069435,1c7cd13f1,113db14,1fd76b354,1057af31f,1751597f3,175a962af,174f63b33,104c0543f,1fd8ff338",
+   "gutschein": "29:1fcbef7f,104ee441,1745185d,174d675d,1744f45d,10522741,1fd5557f,f6c00,12dbb1a0,a8a51c9,aca965e,19bf97a6,1cd5a9eb,1e2f1380,7e340df,1204d9ca,184a29a2,c0549e9,16ca9003,4af0a63,17fb31f4,199117,1fc5d952,1054f51c,174259f0,17580a5e,17444a1d,10410f62,1fdcd932",
+   "falten": "33:1fd308c7f,105f03141,17571695d,174028b5d,1751eec5d,104c8cb41,1fd55557f,cc6000,13ff6d397,c836661e,8f578f9f,1133486a6,fddf3360,17881ca04,1bea1bd54,68e211bd,1b51916f0,1c3d274d5,b44f3a6f,1b32044dd,145b64428,1c2fd6e3c,116339ed7,10199b617,1ac8231f1,1f75b16,1fd6e7354,105fe731d,175ccd3f2,1757076af,174b52b3b,10463547f,1fd9df338"
+  },
+  "fr": {
+   "krimi": "33:1fddda67f,1048a4a41,17591835d,1750da05d,17402525d,105393441,1fd55557f,1238f00,af797bed,1b81391e3,1cda66577,721f3d5a,a60f48c9,18ac4b557,17e7f16f2,1d1363f52,ec887c52,11b1e8b28,ce3dd487,ea043b61,7c35ff82,403a116f,1d69da461,9188a9c9,16e7559f2,1836519,1fd1e515e,1053b0d11,17454bdf8,175a3895a,17460d19d,105d3d900,1fcc99992",
+   "gutschein": "29:1fc6457f,105dd841,1756205d,175a985d,174d175d,1049c041,1fd5557f,105000,105e89ce,1205ae36,ec975d0,2aa7038,15510341,3092f73,adbf83c,3836635,25fca2c,19326e77,1ed77aa9,15b13690,164d09f7,1e6f18,1fcd3b5c,104d1312,174df3fa,1740b6ad,174332fe,1047709d,1fd77abc",
+   "falten": "33:1fc91327f,104338d41,175e64d5d,175d0875d,175077b5d,105145541,1fd55557f,1d56800,17c4cd57c,170ad7a6d,dece5996,1930b0c1e,165b4859a,199fae2cb,1741e98c2,13ba63ccc,1461aa6b1,8879f2ef,1bcaa0cb6,998e7c3e,18e5ea5bb,1a28223cd,16dd68cae,101596815,10ce185f1,1fd2315,1fce71754,105356f1d,1758895f8,1759d7c9b,175d7ddec,104835c1c,1fdeed762"
+  },
+  "it": {
+   "krimi": "33:1fc34047f,105fd8d41,175b90d5d,175a25f5d,174c26a5d,104a95d41,1fd55557f,1c45200,105ded5ce,193666e1c,14cd35d56,1ca9444be,1cd3df262,1f815fa6b,10de898e2,1498201bd,1461486b9,9a6bfacd,3c423e6d,1257f4de,177a7359b,10a71ee3c,134af4d92,111d8100e,1af2733f9,1ab2b15,1fccb5754,10486371e,174ec41fb,174b130bf,1745dab37,104d3563c,1fd68f7aa",
+   "gutschein": "29:1fd0457f,10551b41,1751b25d,1740985d,17545e5d,1047d841,1fd5557f,29300,13fc1b97,41fae36,17c53cf4,1e126859,ee50341,10c6c7f,cd1aa75,1ba32635,10628308,13867616,1dc2baa9,1c2bf59c,18e69bfe,156f18,1fd37358,10500b13,175ef3fa,175875a1,174060b7,104f309d,1fd03398",
+   "falten": "33:1fdc48c7f,105f13141,1753a295d,17445df5d,17515e85d,104cccb41,1fd55557f,495300,13fa7f197,7236ee1c,47970f9d,78e18226,acad6261,d3c7caa8,11e93bc5c,109dc20ad,6e4a36f0,1607af4d5,669f7a6d,1babc005e,1dea6852a,178c2ee9c,15e9acfc7,131e49616,1af4c13f8,1331b14,1fd7ebb54,1053a731f,175f817f1,17592f6a3,174ceab3b,10474767f,1fd17f3b0"
+  },
+  "es": {
+   "krimi": "33:1fcc9ba7f,1044f8141,1756b0d5d,175d7825d,175e23a5d,105df4441,1fd55557f,1965800,17cfed57c,b241726d,7e23dd96,173b70c9c,18dd2c5ba,1205ff64f,9f7099ee,13811ec4,16e61a4b1,1831dfaed,104c28836,391038fe,1ff59649b,1f08262c9,177bf1c8e,14896090f,14ed687f2,1612b15,1fc3b5b54,1057d6f1f,1757845fb,175bb7c9f,1752ccde4,104292c9c,1fd6cd722",
+   "gutschein": "29:1fd19e7f,10579541,1743965d,1757e95d,17407a5d,104e5641,1fd5557f,1d1d00,16eb3f4b,f10dff1,115e1866,1823e661,cf3d82c,1b2d6247,44dcee7,1f2e57f2,c44a79a,bb6f82e,17c6a1c4,4163ba4,8c7bffc,1c1f1f,1fd8575a,105a851b,174929f7,17537b99,175a0425,104dc15a,1fd9570a",
+   "falten": "33:1fc813a7f,104328d41,175f44d5d,17542835d,175bf7a5d,105745541,1fd55557f,1716800,17cbcd57c,6b09726f,17ecf5d16,190c9e,8ec485bb,4352e2cf,17f0698de,100163cec,bd4aa6b1,9ac9faed,cd1a0834,936b7c7d,15f8aa5b8,1895a23c9,10e460c82,11169291d,1048885f1,1c52317,1fcff1f56,105bd6f1e,1755c95f8,1751d7897,1756fddec,1044b3c94,1fd92f722"
+  }
+ },
+ "de": {
+  "slug": "liebesbrief-falten",
+  "fuss": "Liebesbrief falten",
+  "auf_tag": "Falte einen Liebesbrief so, wie man es um 1800 tat:",
+  "title": "Liebesbrief falten wie um 1800: Vorlage zum Ausdrucken",
+  "description": "Liebesbrief falten mit Vorlage: Worte eintippen, als PDF drucken und Schritt für Schritt mitfalten. Vier Klappen, ein Herz. Gratis, ohne Anmeldung.",
+  "h1": "Liebesbrief falten wie um 1800",
+  "lead": "Damals war der Liebesbrief sein eigener Umschlag. Öffne diesen hier, Klappe für Klappe. Dann schreib deinen eigenen, druck ihn aus und falte ihn mit dem Papier auf dem Bildschirm.",
+  "btn": "Zu zweit ermitteln, Akt I ist gratis",
+  "ui": {
+   "fuer": "Für",
+   "ziehen": "hier ziehen",
+   "oeffne": "Klappe {n} öffnen",
+   "zieh": "An zwei Ecken ziehen",
+   "schreib": "Eigenen schreiben",
+   "zufalten": "Zufalten",
+   "zurueck": "Zurück",
+   "tipp": "Tipp aufs Papier oder zieh an einer Klappe.",
+   "schritt": "Schritt {n} von {m}",
+   "vonvorn": "Von vorn",
+   "weiter": "Nächster Schritt",
+   "rueck": "Zurück",
+   "wieder": "Noch mal zeigen",
+   "zeig": "Zeig es mir",
+   "ton": "Papiergeräusche",
+   "an": "Für",
+   "an_p": "Name",
+   "von": "Von",
+   "von_p": "Name",
+   "worte": "Worte für den Anfang",
+   "neu": "Blatt leeren",
+   "aussen": "Auf den vier Klappen",
+   "aussen_p": "Diese vier Zeilen sieht man, bevor etwas geöffnet ist.",
+   "klappe": "Klappe {n}",
+   "innen": "Darunter",
+   "innen_p": "Mit jeder Klappe kommt ein Vers zum Vorschein.",
+   "arm": "Unter Klappe {n}",
+   "herz": "Im Herzen",
+   "herz_p": "Liest man zuletzt, wenn der Bogen offen liegt.",
+   "klein": "Kleine Zeile auf der Rückseite",
+   "hand": "Handschrift",
+   "haende": ["Feder", "Schräg", "Schwung", "Flink", "Schulheft"],
+   "papier": "Papier",
+   "letter": "US Letter",
+   "a4": "A4",
+   "linien": "Zarte Faltlinien mitdrucken",
+   "karten": "Kärtchen aus dem Papierrest",
+   "karten_p": "Auf dem Blatt bleibt ein Streifen übrig. Diese Kärtchen werden dort mitgedruckt und passen in den gefalteten Brief.",
+   "pdf": "Mein PDF machen",
+   "laeuft": "Beide Seiten werden geschrieben…",
+   "fertig": "Dein PDF ist fertig. Druck Seite 1 und 2 auf Vorder- und Rückseite eines Blattes.",
+   "noch": "Noch mal sichern",
+   "teilen": "Teilen oder drucken",
+   "leer": "Leere Vorlage zum Selberschreiben",
+   "verse": "Vorlage mit den alten Versen",
+   "fehler": "Das hat nicht geklappt. Versuch es noch mal oder nimm die leere Vorlage.",
+   "zulang": "Das ist zu lang für diese Stelle. Kürz es ein wenig.",
+   "ersetzt": "Die neuen Worte stehen auf dem Blatt.",
+   "zurueckholen": "Meine zurückholen",
+   "geleert": "Das Blatt ist leer.",
+   "ohne": "Das Papier bewegt sich nur mit JavaScript. Die Vorlagen zum Ausdrucken und alle neun Faltschritte gehen auch ohne.",
+   "alt": "Ein Liebesbrief, zum quadratischen Päckchen gefaltet, mit vier nummerierten Klappen in brauner Tinte und rot und gelb gemalten Blumen am Rand"
+  },
+  "pdf": {
+   "bild": "liebesbrief-falten-schritt-",
+   "datei": "liebesbrief-zum-falten",
+   "leer": "liebesbrief-falten-vorlage-leer",
+   "alt": "liebesbrief-falten-vorlage-alte-verse",
+   "titel": "Liebesbrief zum Falten",
+   "oben": "Seite 1 und 2 auf Vorder- und Rückseite eines Blattes drucken: 100 %, über die lange Kante wenden. Dann an der gestrichelten Linie ausschneiden.",
+   "schnitt": "Hier schneiden",
+   "seite": "truthfiles.app/de/liebesbrief-falten",
+   "schritte": "So wird gefaltet",
+   "nochmal": "Hier faltet sich das Papier zum Mitmachen:"
+  },
+  "karte": {
+   "krimi": [
+    "Einladung zum Krimiabend",
+    "Krimiabend zu zweit",
+    "Ein Fall, zwei Ermittler, und keiner steht vom Tisch auf, bevor er gelöst ist.",
+    "Akt I ist gratis",
+    "Wann:"
+   ],
+   "antwort": ["Antwortkarte", "Bitte antworten", ["Ja", "Ja, aber langsam", "Nur mit Nachtisch"], "Zusammenfalten und zurückgeben."],
+   "gutschein": [
+    "Gutscheinkarte für drei Fälle",
+    "Drei Kriminalfälle",
+    "für uns zwei. Du suchst sie aus.",
+    "Code:",
+    "Dafür brauchst du einen Geschenkgutschein.",
+    "Gutscheine ansehen"
+   ]
+  },
+  "werk": {
+   "h": "Schreib deinen eigenen",
+   "p": "Tipp auf ein Feld, und das Papier dreht sich an diese Stelle. Fang mit einer der acht Vorlagen an oder mit einem leeren Blatt."
+  },
+  "falten": {
+   "h": "Liebesbrief falten: Anleitung in neun Schritten",
+   "p": "Das Papier auf dem Bildschirm macht jeden Handgriff mit. Und der zweite Brief geht schneller als der erste.",
+   "alle": "Alle neun Schritte auf einen Blick",
+   "bilder": [
+    "Bedrucktes Blatt mit Herz, eine Schere schneidet an der gestrichelten Linie entlang",
+    "Das linke Drittel des Bogens ist über die Mitte gefaltet",
+    "Das untere Drittel ist nach oben gefaltet, der Bogen hat neun Felder",
+    "Bogen mit dem Herz nach oben, die vier Eckfelder sind schräg geknickt",
+    "Rückseite des Bogens mit dem Namen in der Mitte und schrägen Knicken in den vier Seitenfeldern",
+    "Der Bogen steht wie eine offene Schachtel, die Ecken schließen sich zu Spitzen",
+    "Der Bogen dreht sich zu einem Windrad mit vier Spitzen zusammen",
+    "Windrad, die Klappen 4 und 3 liegen schon über der Mitte",
+    "Fertig gefalteter Liebesbrief von hinten, mit dem Namen Johanna im gemalten Rahmen"
+   ],
+   "s": [
+    ["Drucken und ausschneiden", "Druck Seite 1 und 2 auf Vorder- und Rückseite eines Blattes, mit 100 Prozent, über die lange Kante gewendet. Schneide an der gestrichelten Linie entlang, dann hast du ein Quadrat."],
+    ["Die Seiten nach innen", "Das Herz liegt oben. Falte das linke Drittel über die Mitte, streich den Knick fest, dann rechts genauso. Klapp beides wieder auf."],
+    ["Unten und oben", "Jetzt das untere und das obere Drittel, genauso. Wieder aufklappen. Der Bogen hat nun neun Felder."],
+    ["Die Ecken knicken", "Jedes Eckfeld bekommt eine Diagonale, vom mittleren Feld bis zur Spitze. Führ die beiden Kanten neben der Spitze zusammen und knick nur bis zum mittleren Feld."],
+    ["Umdrehen", "Auf der Rückseite bekommt jedes der vier Felder zwischen den Ecken einen schrägen Knick. Die zarte Linie zeigt dir, wo."],
+    ["Die Wände aufstellen", "Dreh das Herz wieder nach oben. Heb alle vier Seiten zugleich an, bis der Bogen wie eine Schachtel steht und sich die Ecken zu Spitzen schließen."],
+    ["Drehen", "Schieb die vier Spitzen alle in dieselbe Richtung. Die Schachtel dreht sich in sich zusammen. Drück sie flach: ein Windrad, und in der Mitte blüht eine Blume, die vorher nicht da war."],
+    ["Die Klappen schließen", "Falte die Arme über die Mitte, zuerst die 4, dann 3, 2 und 1. Steck die Spitze der 1 unter die 4. Jetzt hält der Brief von allein."],
+    ["Umdrehen und überreichen", "Hinten steht der Name. Wenn du magst, kommt noch ein Band oder ein Tropfen Siegellack dazu. Geöffnet wird so: 1, 2, 3, 4, dann sacht an zwei gegenüberliegenden Ecken ziehen."]
+   ]
+  },
+  "worte": {
+   "h": "Was schreibt man in einen gefalteten Liebesbrief?",
+   "p": "Kurze Zeilen wirken am besten. Die vier Klappen machen neugierig, unter jeder steckt ein Vers, und das Herz hat das letzte Wort. Nimm eine Vorlage und ändere, was für euch nicht stimmt.",
+   "nimm": "Diese Worte aufs Blatt",
+   "k": "Auf den Klappen",
+   "a": "Darunter",
+   "h2": "Im Herzen"
+  },
+  "saetze": [
+   {
+    "n": "Alte Liebesverse",
+    "k": ["Du bist mein,", "ich bin dein,", "des sollst du", "gewiss sein."],
+    "a": ["Kein Feuer, keine Kohle kann brennen so heiß", "als heimliche Liebe, von der niemand nichts weiß.", "Keine Rose, keine Nelke kann blühen so schön,", "als wenn zwei verliebte Seelen so beieinander stehn."],
+    "h": "Du bist beschlossen in meinem Herzen. Verloren ist das Schlüsselein: Du musst für immer drinnen sein.",
+    "r": "Setze du mir einen Spiegel ins Herze hinein.",
+    "s": "feder"
+   },
+   {
+    "n": "Der Zettel aus der Schule",
+    "k": ["Willst du", "mit mir", "gehen?", "Kreuze an."],
+    "a": ["☐ Ja", "☐ Nein", "☐ Vielleicht", "☐ Frag mich nach der großen Pause noch mal"],
+    "h": "Egal, was du ankreuzt: Schön, dass du aufgemacht hast. Zurückgeben, wenn keiner guckt.",
+    "r": "Nicht in Mathe öffnen!",
+    "s": "schule"
+   },
+   {
+    "n": "Das Geständnis",
+    "k": ["Ich muss", "dir etwas", "gestehen.", "Setz dich."],
+    "a": ["Tatort: deine Küche, an dem Abend, als der Strom ausfiel.", "Tatwaffe: dein Lachen, das immer vor der Pointe kommt.", "Motiv: Ich wollte dich wiedersehen.", "Reue: keine."],
+    "h": "Ich habe damals etwas mitgenommen und nie zurückgebracht: deinen Schirm. Du hast mein Herz behalten. Ich finde, wir sind quitt.",
+    "r": "Aussage. Nur für deine Augen.",
+    "s": "schraeg"
+   },
+   {
+    "n": "Der Erpresserbrief",
+    "k": ["Wir haben", "dein Herz.", "Keine", "Polizei!"],
+    "a": ["Es geht ihm gut. Es bekommt dreimal am Tag Schokolade.", "Unsere Forderung: ein Abendessen, ein Nachtisch, zwei Löffel.", "Komm allein. Zieh den blauen Pullover an.", "Wenn du es jemandem erzählst, dann bitte alles."],
+    "h": "Du kannst es jederzeit wiederhaben. Aber ich würde es lieber behalten.",
+    "r": "Ort und Zeit folgen.",
+    "s": "flink"
+   },
+   {
+    "n": "Vier Spuren zu einem Geschenk",
+    "k": ["Vier Spuren,", "ein Versteck.", "Öffne sie", "der Reihe nach."],
+    "a": ["Dort ist es das ganze Jahr über kalt.", "Machst du auf, geht ein Licht an. Ob es danach wieder ausgeht, konnte noch niemand beweisen.", "Nachts stehst du davor und weißt nicht mehr, was du wolltest.", "Zweites Fach, hinter dem Senf."],
+    "h": "Gefunden? Gut ermittelt. Die Hälfte gehört mir.",
+    "r": "Beweisstück. Bitte kühl lagern.",
+    "s": "feder"
+   },
+   {
+    "n": "Weit weg voneinander",
+    "k": ["Wie weit", "ist es", "von hier", "bis zu dir?"],
+    "a": ["Sechshundert Kilometer, sagt die Karte.", "Sechs Stunden, sagt die Bahn. Also acht.", "Viermal falten, sagt dieser Brief.", "Einmal noch, dann bist du da."],
+    "h": "Das hier habe ich mit meinen Händen gefaltet. Jetzt liegt es in deinen. Näher kommt Papier nicht.",
+    "r": "Langsam öffnen. Es war lange unterwegs.",
+    "s": "schraeg"
+   },
+   {
+    "n": "Nach vielen Jahren",
+    "k": ["Du kennst", "alle meine", "Geschichten.", "Hier ist eine neue."],
+    "a": ["Heute Morgen hast du deine Brille gesucht. Sie saß auf deinem Kopf. Ich habe eine ganze Minute nichts gesagt.", "Das letzte Stück hebe ich immer noch für dich auf. Manchmal sage ich es dir sogar.", "Du wärmst deine kalten Füße immer noch an mir. Ich tue immer noch so, als würde es mich stören.", "Würde mich noch mal jemand fragen: Diesmal wäre ich schneller."],
+    "h": "Ich würde alles wieder genauso falten. Jeden einzelnen Knick.",
+    "r": "Für die kältesten Füße der Welt",
+    "s": "schwung"
+   },
+   {
+    "n": "Unter Freunden",
+    "k": ["Das hier ist", "kein", "Liebesbrief.", "Na gut. Doch."],
+    "a": ["Du weißt, wo der Ersatzschlüssel liegt und was in Zimmer 12 wirklich passiert ist.", "Du hast jedes Mal gewusst, dass es nichts wird. Gesagt hast du es mir immer erst hinterher.", "Du gehst ran. Auch wenn du gerade gar nicht reden kannst.", "Freitag bei mir. Bring Hausschuhe mit und einen Verdacht."],
+    "h": "Andere finden die große Liebe. Ich habe jemanden gefunden, bei dem ich mich darüber beschweren kann. Ich habe es besser getroffen.",
+    "r": "Streng geheim. Mit Keksen lesen.",
+    "s": "schwung"
+   }
+  ],
+  "muster": {"satz": 0, "an": "Johanna", "von": "Georg"},
+  "woher": {
+   "h": "Woher der gefaltete Liebesbrief kommt",
+   "q": "Quellen",
+   "copp": [
+    "Ein Vers aus Connecticut",
+    ["Dieses Päckchen wurde zwischen 1800 und 1840 gefaltet und gehörte der Familie Copp in Stonington, Connecticut. Heute liegt es im National Museum of American History. Im Uhrzeigersinn gelesen steht auf den Klappen:"],
+    ["The Heart that you do now behold", "Will break when you these lines unfold", "Even so my Heart with lovesick Pain", "Sore wounded is and broke in Twain"],
+    "Auf Deutsch etwa: Das Herz, das du hier vor dir siehst, zerbricht, sobald du weiterliest. So brach auch meines, wund und klein, entzwei vor lauter Liebespein.",
+    "Gefaltetes Papierpäckchen aus dem frühen 19. Jahrhundert mit Zickzackrand in brauner Tinte und einer handgeschriebenen Zeile auf jeder der vier Klappen"
+   ],
+   "s": [
+    ["Neun Felder, dann Dreiecke", ["So beschreibt das Metropolitan Museum in New York die Faltung. Es besitzt einen Brief, der am 14. Februar 1826 unterschrieben wurde. In manchen steckte noch etwas, eine Haarlocke oder ein Ring."]],
+    ["Der Patenbrief hat dieselben Falten", ["In Deutschland falteten Paten so die Briefe, die sie zur Taufe schenkten, mit einem Geldstück in der Mitte. Auswanderer nahmen die Sitte wohl mit nach Pennsylvania, und dort wurde ein Liebesbrief daraus. In Amerika heißt er „puzzle purse“, Rätselbeutel."]]
+   ],
+   "blumen": [
+    "Die Blumen sind von 1820",
+    ["Gemalt hat sie jemand für den Taufschein von Maria Schaeffer in Lancaster County, Pennsylvania. Er liegt heute im Museum Cooper Hewitt in New York. Wir haben Tulpe, Herz und Rand so zerlegt, dass sich vier Teile zu einer Blume finden, sobald sich das Papier dreht."],
+    "Handgemalter Bogen von 1820 mit einem großen Herz, einer Tulpe, runden Blüten und geschwungenen Ranken in Rot, Gelb, Blau und Grün"
+   ]
+  },
+  "papier": {
+   "h": "Papier, Drucker und was hineinpasst",
+   "l": [
+    ["Das Papier", "Ganz normales Druckerpapier faltet sich am besten, 80 bis 90 Gramm. Dicker Karton bricht an den Knicken. Cremefarbenes Papier sieht aus, als hätte es zweihundert Jahre in einer Schublade gewartet."],
+    ["Der Drucker kann nur eine Seite?", "Druck Seite 1, wende das Blatt wie eine Buchseite und druck Seite 2. Probier es erst mit Schmierpapier, denn jeder Drucker zieht das Papier anders ein."],
+    ["Ein Geschenk in der Mitte", "Das mittlere Feld ist 6,5 Zentimeter breit. Da passt ein Ring hinein, eine gepresste Blume, ein Foto oder eins der Kärtchen aus dem Papierrest."],
+    ["Mit echter Tinte", "Druck die leere Vorlage, schreib zuerst und falte danach. Lass die Tinte trocknen und nimm einen Stift, der nicht durchschlägt."]
+   ]
+  },
+  "mehr": {
+   "h": "Noch mehr für euch zwei",
+   "l": [
+    ["siegel", "Ein Brief per Link", "Wenn ihr weit auseinander wohnt: Der Brief geht nur auf, wenn das Rätsel gelöst ist."],
+    ["brief", "Wer schrieb den Liebesbrief?", "Fünf Nachbarn, eine Karte ohne Unterschrift und viel Schnee. Ein Rätsel mit genau einer Lösung."],
+    ["valentin", "Valentinstag als Kriminalfall", "Verschick eine Vorladung und verhör mit deinem Lieblingsmenschen einen Abend lang Verdächtige."]
+   ]
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "gratis, ohne Anmeldung"],
+   ["Papier", "ein Blatt, A4 oder US Letter"],
+   ["Offen", "19,5 mal 19,5 Zentimeter"],
+   ["Gefaltet", "6,5 mal 6,5 Zentimeter"],
+   ["Worte", "acht Vorlagen oder eigene"],
+   ["Handschrift", "fünf zur Auswahl"],
+   ["Speicherung", "keine, alles bleibt im Browser"]
+  ],
+  "faq_h": "Fragen zum Falten",
+  "faq": [
+   {
+    "q": "Wie faltet man einen Liebesbrief so, dass er ohne Umschlag hält?",
+    "a": "Mit einem quadratischen Blatt und neun Feldern. Die Ecken werden gedreht, bis ein Windrad entsteht, dann legt man die vier Arme übereinander und steckt den letzten unter den ersten. Der Brief ist dann sein eigener Umschlag."
+   },
+   {
+    "q": "Wie öffnet man den Brief wieder?",
+    "a": "Zuerst Klappe 1, dann 2, 3 und 4. Nun liegt ein Windrad da. Fass zwei gegenüberliegende Ecken an und zieh sacht. Das Papier dreht sich und geht von allein auf."
+   },
+   {
+    "q": "Wie drucke ich beide Seiten zu Hause?",
+    "a": "Wähle beidseitigen Druck, über die lange Kante spiegeln, und 100 Prozent oder „Tatsächliche Größe“. Das Herz ist auf Seite 1, die Verse sind auf Seite 2. Ein, zwei Millimeter Versatz fallen nicht auf."
+   },
+   {
+    "q": "Kann Truth Files lesen, was ich schreibe?",
+    "a": "Nein. Deine Worte bleiben in deinem Browser, bis du die Seite schließt. Das PDF entsteht auf deinem Gerät, und nichts davon geht an uns."
+   },
+   {
+    "q": "Darf ich die Vorlage für die Schule oder einen Bastelabend nehmen?",
+    "a": "Ja, druck so viele, wie du brauchst, für die Klasse, die Bücherei oder den Küchentisch. Nur verkaufen darfst du das PDF nicht."
+   },
+   {
+    "q": "Warum steht eure Adresse auf dem Ausdruck?",
+    "a": "Sie steht nur auf dem Papierrest, den du wegschneidest. Auf dem Brief selbst sind nur deine Worte und die gemalten Blumen."
+   }
+  ],
+  "verweis": {
+   "h": "Drei Briefe für den 14. Februar",
+   "t": "Ein Brief zum Falten",
+   "p": "Acht Vorlagen zum Ausfüllen, gedruckt auf ein Blatt. Gefaltet wie um 1800, öffnet er sich Klappe für Klappe."
+  },
+  "schluss_h": "Der Brief ist gefaltet. Und was macht ihr heute Abend?"
+ },
+ "en": {
+  "slug": "puzzle-purse-template",
+  "fuss": "Puzzle purse template",
+  "auf_tag": "Fold a love letter the way people did around 1800:",
+  "title": "Puzzle Purse Template: Write, Print and Fold Your Own, Free",
+  "description": "Make a puzzle purse, the folded love letter from around 1800. Type your words, print the template as a PDF and fold along step by step. Free, no sign-up.",
+  "h1": "Puzzle Purse: A Love Letter You Open Flap by Flap",
+  "lead": "Around 1800, a love letter was its own envelope. Open this one, then write yours, print it and fold it along with the paper on your screen.",
+  "btn": "Solve a case for two, Act I is free",
+  "ui": {
+   "fuer": "For",
+   "ziehen": "pull here",
+   "oeffne": "Open flap {n}",
+   "zieh": "Pull two corners",
+   "schreib": "Write your own",
+   "zufalten": "Fold it shut",
+   "zurueck": "Back",
+   "tipp": "Tap the paper or pull a flap.",
+   "schritt": "Step {n} of {m}",
+   "vonvorn": "Start again",
+   "weiter": "Next step",
+   "rueck": "Back",
+   "wieder": "Show again",
+   "zeig": "Show me",
+   "ton": "Paper sounds",
+   "an": "For",
+   "an_p": "Name",
+   "von": "From",
+   "von_p": "Name",
+   "worte": "Words to start with",
+   "neu": "Clear the sheet",
+   "aussen": "On the four flaps",
+   "aussen_p": "These four lines are visible before anything is opened.",
+   "klappe": "Flap {n}",
+   "innen": "Underneath",
+   "innen_p": "One verse appears with every flap.",
+   "arm": "Under flap {n}",
+   "herz": "In the heart",
+   "herz_p": "Read last, when the sheet lies open.",
+   "klein": "Small line on the back",
+   "hand": "Handwriting",
+   "haende": ["Quill", "Slanted", "Flourish", "Quick", "Schoolroom"],
+   "papier": "Paper",
+   "letter": "US Letter",
+   "a4": "A4",
+   "linien": "Print faint fold lines",
+   "karten": "Little cards from the offcut",
+   "karten_p": "The sheet has room to spare. These cards are printed there and fit inside the folded letter.",
+   "pdf": "Make my PDF",
+   "laeuft": "Writing both sides…",
+   "fertig": "Your PDF is ready. Print pages 1 and 2 on both sides of one sheet.",
+   "noch": "Save it again",
+   "teilen": "Share or print",
+   "leer": "Blank template to write by hand",
+   "verse": "Template with the old verses",
+   "fehler": "That didn’t work. Please try again, or take the blank template.",
+   "zulang": "That’s too long for this spot. Make it a little shorter.",
+   "ersetzt": "The new words are on the sheet.",
+   "zurueckholen": "Bring mine back",
+   "geleert": "The sheet is empty.",
+   "ohne": "The paper only moves with JavaScript. The templates to print and all nine folding steps work without it.",
+   "alt": "A love letter folded into a square packet, with four numbered flaps in brown ink and red and yellow flowers painted along the edges"
+  },
+  "pdf": {
+   "bild": "puzzle-purse-step-",
+   "datei": "puzzle-purse",
+   "leer": "puzzle-purse-template-blank",
+   "alt": "puzzle-purse-template-old-verses",
+   "titel": "Puzzle purse",
+   "oben": "Print pages 1 and 2 on both sides of one sheet: 100 %, flip on the long edge. Then cut along the dashed line.",
+   "schnitt": "Cut here",
+   "seite": "truthfiles.app/en/puzzle-purse-template",
+   "schritte": "How to fold it",
+   "nochmal": "Watch the paper fold itself:"
+  },
+  "karte": {
+   "krimi": [
+    "Invitation to a mystery night",
+    "Mystery night for two",
+    "One case, two detectives, and nobody leaves the table until it’s solved.",
+    "Act I is free",
+    "When:"
+   ],
+   "antwort": ["Reply card", "Please reply", ["Yes", "Yes, but slowly", "Only with dessert"], "Fold it up and send it back."],
+   "gutschein": [
+    "Voucher card for three cases",
+    "Three crime cases",
+    "for the two of you. You pick them.",
+    "Code:",
+    "You’ll need a gift voucher for this one.",
+    "See the vouchers"
+   ]
+  },
+  "werk": {"h": "Write your own", "p": "Tap a field, and the paper turns to that spot. Start with one of the eight sets of words or with an empty sheet."},
+  "falten": {
+   "h": "How to fold a puzzle purse",
+   "p": "Nine steps. The paper on the screen makes every move with you, and your second one will be faster.",
+   "alle": "All nine steps at a glance",
+   "bilder": [
+    "Printed puzzle purse template with a heart, scissors cutting along the dashed line",
+    "Left third of the sheet folded over the middle",
+    "Bottom third folded up, the sheet has nine squares",
+    "Sheet with the heart facing up, all four corner squares creased on the diagonal",
+    "Back of the sheet with the name in the middle and a slanted crease in each of the four side squares",
+    "The sheet stands like an open box, its corners closing into points",
+    "The sheet twists into a pinwheel with four points",
+    "Pinwheel with flaps 4 and 3 already folded over the middle",
+    "Finished puzzle purse from the back, with the name Eliza inside a painted border"
+   ],
+   "s": [
+    ["Print it and cut it out", "Print pages 1 and 2 on both sides of one sheet, at 100 percent, flipped on the long edge. Cut along the dashed line, and you have a square."],
+    ["Fold the sides in", "The heart faces you. Fold the left third over the middle and crease it, then do the same on the right. Open both again."],
+    ["Fold the bottom and the top", "Now the bottom third and the top third, the same way. Open them again. The sheet has nine squares."],
+    ["Crease the corners", "Each corner square gets a diagonal, from the middle square out to the tip. Bring the two edges beside the tip together and crease no farther than the middle square."],
+    ["Turn it over", "On the back, crease one diagonal into each of the four squares between the corners. The faint line shows which one."],
+    ["Raise the walls", "Turn the heart back up. Lift all four sides at once, so the sheet stands like a box and the corners close into points."],
+    ["Twist", "Push the four points around in the same direction. The box turns in on itself. Press it flat: a pinwheel, and in the middle a flower that wasn’t there before."],
+    ["Close the flaps", "Fold the arms over the middle, number 4 first, then 3, 2 and 1. Tuck the tip of number 1 under number 4. The letter now holds shut on its own."],
+    ["Turn it and hand it over", "The name is on the back. Add a ribbon or a drop of sealing wax if you like. To open it: 1, 2, 3, 4, then pull two opposite corners gently."]
+   ]
+  },
+  "worte": {
+   "h": "What to write in a puzzle purse",
+   "p": "Short lines work best. The four flaps make somebody curious, each flap hides a verse, and the heart gets the last word. Take a set and change whatever isn’t true for you.",
+   "nimm": "Put these words on the sheet",
+   "k": "On the flaps",
+   "a": "Underneath",
+   "h2": "In the heart"
+  },
+  "saetze": [
+   {
+    "n": "As written around 1800",
+    "k": ["The heart that you do now behold", "will break when you these lines unfold.", "Even so my heart with lovesick pain", "sore wounded is, and broke in twain."],
+    "a": ["My dearest dear and blest divine, I’ve pictured here your heart and mine.", "But Cupid with his fatal dart has deeply wounded my poor heart.", "My heart is fixed no more to range; I like my choice too well to change.", "O that my heart to yours could meet, then all my joys would be complete."],
+    "h": "My love is true to none but you.",
+    "r": "On the outside, sweet turtle dove, I write the passions of my love.",
+    "s": "feder"
+   },
+   {
+    "n": "The note from school",
+    "k": ["Will you", "go out", "with me?", "Check one."],
+    "a": ["☐ Yes", "☐ No", "☐ Maybe", "☐ Ask me again after lunch"],
+    "h": "Whatever you checked: I’m glad you opened it. Pass it back when nobody’s looking.",
+    "r": "Do not open in math class!",
+    "s": "schule"
+   },
+   {
+    "n": "The confession",
+    "k": ["I have", "something", "to confess.", "Sit down."],
+    "a": ["The scene: your kitchen, the night the power went out.", "The weapon: your laugh, which always gets there before the punch line.", "The motive: I wanted to see you again.", "Any remorse? None whatsoever."],
+    "h": "I took something that night and never brought it back: your umbrella. You kept my heart. I’d say we’re even.",
+    "r": "Statement. For your eyes only.",
+    "s": "schraeg"
+   },
+   {
+    "n": "The ransom note",
+    "k": ["We have", "your heart.", "Do not call", "the police."],
+    "a": ["It is doing well. It gets chocolate three times a day.", "Our demands: one dinner, one dessert, two spoons.", "Come alone. Wear the blue sweater.", "If you tell anyone, tell them everything."],
+    "h": "You can have it back at any time. But I’d rather keep it.",
+    "r": "Time and place to follow.",
+    "s": "flink"
+   },
+   {
+    "n": "Four clues to a gift",
+    "k": ["Four clues,", "one hiding place.", "Open them", "in order."],
+    "a": ["It’s cold in there all year round.", "When you open it, a light goes on. Whether it goes out again, nobody has ever proved.", "At midnight you stand in front of it and can’t remember what you wanted.", "Second shelf, behind the mustard."],
+    "h": "Found it? Good detective work. Half of it is mine.",
+    "r": "Evidence. Please keep refrigerated.",
+    "s": "feder"
+   },
+   {
+    "n": "Miles apart",
+    "k": ["How far", "is it", "from here", "to you?"],
+    "a": ["Twelve hundred miles, says the map.", "Two hours, says the clock. When you have breakfast, I’ve already been missing you since dawn.", "Four folds, says this letter.", "One more, and you’re here."],
+    "h": "I folded this with my own hands. Now it’s in yours. Paper can’t get any closer.",
+    "r": "Open it slowly. It’s come a long way.",
+    "s": "schraeg"
+   },
+   {
+    "n": "After all these years",
+    "k": ["You know", "all my", "stories.", "Here’s a new one."],
+    "a": ["This morning you were looking for your glasses. They were on your head. I didn’t say a word for a whole minute.", "I still save the last piece for you. Sometimes I even tell you.", "You still warm your cold feet on me. I still pretend to mind.", "If somebody asked me again, I’d be quicker this time."],
+    "h": "I’d fold everything the same way again. Every single crease.",
+    "r": "For the coldest feet in the world",
+    "s": "schwung"
+   },
+   {
+    "n": "For your best friend",
+    "k": ["This is", "not a", "love letter.", "All right, it is."],
+    "a": ["You know where the spare key is and what really happened in Room 12.", "You always knew it wouldn’t last. You only ever told me afterward.", "You pick up. Even when you can’t talk.", "Friday at my place. Bring slippers and a suspicion."],
+    "h": "Other people find the love of their life. I found somebody I can complain to about it. I got the better deal.",
+    "r": "Top secret. Read with cookies.",
+    "s": "schwung"
+   }
+  ],
+  "muster": {"satz": 0, "an": "Eliza", "von": "Samuel"},
+  "woher": {
+   "h": "Where puzzle purses come from",
+   "q": "Sources",
+   "copp": [
+    "A verse from Connecticut",
+    ["This packet was folded between 1800 and 1840 and belonged to the Copp family in Stonington, Connecticut. Today it’s in the National Museum of American History. Read clockwise, its flaps say:"],
+    ["The Heart that you do now behold", "Will break when you these lines unfold", "Even so my Heart with lovesick Pain", "Sore wounded is and broke in Twain"],
+    "Those are the words on our sample. The back of the packet begins with “On the outside sweet turtle Dove.”",
+    "Folded paper packet from the early 1800s with a zigzag border in brown ink and a line of handwriting on each of its four flaps"
+   ],
+   "s": [
+    ["Nine squares, then triangles", ["That’s how The Met describes the fold. The New York museum has one that was signed on February 14, 1826. Some packets had something inside, a lock of hair or a ring."]],
+    ["Victorian? Mostly older", ["Many people call them Victorian puzzle purses. But Princeton dates one of its own to the 1700s, and Victoria didn’t become queen until 1837. The custom probably came to Pennsylvania with German immigrants. In Germany, godparents folded their christening letters the same way."]]
+   ],
+   "blumen": [
+    "The flowers are from 1820",
+    ["Somebody painted them for the baptismal certificate of Maria Schaeffer in Lancaster County, Pennsylvania. The sheet is now in the Cooper Hewitt museum in New York. We cut the tulip, the heart and the border into parts, so that four of them meet and become a flower when the paper twists."],
+    "Hand-painted sheet from 1820 with a large heart, a tulip, round flowers and winding stems in red, yellow, blue and green"
+   ]
+  },
+  "papier": {
+   "h": "Paper, printer and what goes inside",
+   "l": [
+    ["Paper", "Ordinary printer paper folds best, 20 or 24 lb (80 to 90 gsm). Heavy cardstock cracks along the creases. Cream-colored paper looks as if it had been waiting in a drawer for two hundred years."],
+    ["No double-sided printing?", "Print page 1, turn the sheet over like a page in a book and print page 2. Try it on scrap paper first, because every printer pulls the paper in its own way."],
+    ["A gift in the middle", "The middle square is about 2½ inches wide (65 mm). There’s room for a ring, a pressed flower, a photo or one of the little cards from the offcut."],
+    ["With real ink", "Print the blank template, write first and fold later. Let the ink dry, and use a pen that doesn’t bleed through."]
+   ]
+  },
+  "mehr": {
+   "h": "More for the two of you",
+   "l": [
+    ["siegel", "A letter by link", "For people who live far apart: the letter only opens when the riddle is solved."],
+    ["brief", "Who wrote the love letter?", "Five neighbors, one unsigned card and a lot of snow. A mystery with one solution."],
+    ["valentin", "Valentine’s Day as a crime case", "Send a summons and spend the evening questioning suspects together."]
+   ]
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "free, no sign-up"],
+   ["Paper", "one sheet, US Letter or A4"],
+   ["Open", "7¾ inches square (195 mm)"],
+   ["Folded", "2½ inches square (65 mm)"],
+   ["Words", "eight sets or your own"],
+   ["Handwriting", "five to choose from"],
+   ["Storage", "none, everything stays in your browser"]
+  ],
+  "faq_h": "Questions about puzzle purses",
+  "faq": [
+   {
+    "q": "What is a puzzle purse?",
+    "a": "A letter that is its own envelope. A square sheet of paper is folded into a small packet with four flaps. Whoever opens it reads the flaps in order until the whole sheet lies open. People folded them in the 1700s and 1800s, often as valentines."
+   },
+   {
+    "q": "How do you open a puzzle purse?",
+    "a": "Start with flap 1, then open 2, 3 and 4. Now you have a pinwheel. Take two opposite corners and pull gently. The paper turns and opens on its own."
+   },
+   {
+    "q": "Can I print it on both sides at home?",
+    "a": "Yes. Choose double-sided printing, flip on the long edge and 100 percent or “actual size.” The heart is on page 1, the verses are on page 2. The two sides don’t have to line up perfectly, a millimeter or two won’t show."
+   },
+   {
+    "q": "Can Truth Files read my words?",
+    "a": "No. What you write stays in your browser until you close the tab. The PDF is made on your own device, and nothing is sent to us."
+   },
+   {
+    "q": "Can I use the template for a class or a craft night?",
+    "a": "Yes, print as many as you like, at school, in the library or at your kitchen table. Just please don’t sell the PDF."
+   },
+   {
+    "q": "Why does the printout have your address on it?",
+    "a": "Only the offcut does, the strip you cut away. There’s nothing on the letter itself but your words and the painted flowers."
+   }
+  ],
+  "verweis": {
+   "h": "Three letters for February 14",
+   "t": "A puzzle purse to print",
+   "p": "Eight sets of words to start from, one sheet to print. Folded the way people did around 1800, it opens flap by flap."
+  },
+  "schluss_h": "The letter is folded. What are you two doing tonight?"
+ },
+ "fr": {
+  "slug": "plier-une-lettre-d-amour",
+  "fuss": "Plier une lettre d’amour",
+  "auf_tag": "Pliez une lettre d’amour comme on le faisait vers 1800 :",
+  "title": "Plier une lettre d’amour comme en 1800 : modèle à imprimer",
+  "description": "Plier une lettre d’amour sans enveloppe : tapez vos mots, imprimez le modèle en PDF et suivez le pliage pas à pas. Quatre rabats, un cœur. Gratuit.",
+  "h1": "Plier une lettre d’amour comme vers 1800",
+  "lead": "À l’époque, la lettre d’amour était sa propre enveloppe. Ouvrez celle-ci, rabat après rabat. Puis écrivez la vôtre, imprimez-la et pliez-la en même temps que le papier à l’écran.",
+  "btn": "Mener une enquête à deux, acte I gratuit",
+  "ui": {
+   "fuer": "Pour",
+   "ziehen": "tirer ici",
+   "oeffne": "Ouvrir le rabat {n}",
+   "zieh": "Tirer deux coins",
+   "schreib": "Écrire la vôtre",
+   "zufalten": "Replier",
+   "zurueck": "Retour",
+   "tipp": "Touchez le papier ou tirez sur un rabat.",
+   "schritt": "Étape {n} sur {m}",
+   "vonvorn": "Recommencer",
+   "weiter": "Étape suivante",
+   "rueck": "Retour",
+   "wieder": "Revoir",
+   "zeig": "Montrez-moi",
+   "ton": "Bruits de papier",
+   "an": "Pour",
+   "an_p": "Prénom",
+   "von": "De",
+   "von_p": "Prénom",
+   "worte": "Des mots pour commencer",
+   "neu": "Vider la feuille",
+   "aussen": "Sur les quatre rabats",
+   "aussen_p": "Ces quatre lignes se voient avant qu’on ouvre la lettre.",
+   "klappe": "Rabat {n}",
+   "innen": "En dessous",
+   "innen_p": "Un vers apparaît avec chaque rabat.",
+   "arm": "Sous le rabat {n}",
+   "herz": "Dans le cœur",
+   "herz_p": "À lire en dernier, quand la feuille est ouverte.",
+   "klein": "Petite ligne au dos",
+   "hand": "Écriture",
+   "haende": ["Plume", "Penchée", "Déliée", "Rapide", "Écolière"],
+   "papier": "Papier",
+   "letter": "US Letter",
+   "a4": "A4",
+   "linien": "Imprimer de légères lignes de pli",
+   "karten": "Petites cartes dans la chute",
+   "karten_p": "Il reste une bande sur la feuille. Ces cartes y sont imprimées et tiennent dans la lettre pliée.",
+   "pdf": "Créer mon PDF",
+   "laeuft": "Les deux faces s’écrivent…",
+   "fertig": "Votre PDF est prêt. Imprimez les pages 1 et 2 au recto et au verso d’une même feuille.",
+   "noch": "L’enregistrer encore",
+   "teilen": "Partager ou imprimer",
+   "leer": "Modèle vierge à remplir à la main",
+   "verse": "Modèle avec les vers anciens",
+   "fehler": "Cela n’a pas fonctionné. Réessayez ou prenez le modèle vierge.",
+   "zulang": "C’est trop long pour cet endroit. Raccourcissez un peu.",
+   "ersetzt": "Les nouveaux mots sont sur la feuille.",
+   "zurueckholen": "Reprendre les miens",
+   "geleert": "La feuille est vide.",
+   "ohne": "Le papier ne bouge qu’avec JavaScript. Les modèles à imprimer et les neuf étapes du pliage restent accessibles sans lui.",
+   "alt": "Une lettre d’amour pliée en petit carré, avec quatre rabats numérotés à l’encre brune et des fleurs rouges et jaunes peintes sur les bords"
+  },
+  "pdf": {
+   "bild": "plier-une-lettre-d-amour-etape-",
+   "datei": "lettre-d-amour-a-plier",
+   "leer": "lettre-d-amour-a-plier-modele-vierge",
+   "alt": "lettre-d-amour-a-plier-vers-anciens",
+   "titel": "Lettre d’amour à plier",
+   "oben": "Imprimez les pages 1 et 2 au recto et au verso d’une même feuille : 100 %, retourner sur le bord long. Puis découpez le long des pointillés.",
+   "schnitt": "Couper ici",
+   "seite": "truthfiles.app/fr/plier-une-lettre-d-amour",
+   "schritte": "Comment la plier",
+   "nochmal": "Ici, le papier se plie sous vos yeux :"
+  },
+  "karte": {
+   "krimi": [
+    "Invitation à une soirée enquête",
+    "Soirée enquête à deux",
+    "Une affaire, deux enquêteurs, et personne ne quitte la table avant la solution.",
+    "L’acte I est gratuit",
+    "Quand :"
+   ],
+   "antwort": ["Carte-réponse", "Réponse attendue", ["Oui", "Oui, mais doucement", "Seulement avec dessert"], "À plier et à rendre."],
+   "gutschein": [
+    "Carte cadeau pour trois affaires",
+    "Trois affaires criminelles",
+    "pour nous deux. C’est toi qui choisis.",
+    "Code :",
+    "Pour cette carte, il vous faut un bon cadeau.",
+    "Voir les bons cadeaux"
+   ]
+  },
+  "werk": {"h": "Écrivez la vôtre", "p": "Touchez un champ, et le papier se tourne vers cet endroit. Partez de l’un des huit modèles ou d’une feuille vide."},
+  "falten": {
+   "h": "Comment plier une lettre d’amour, en neuf étapes",
+   "p": "Le papier à l’écran fait chaque geste avec vous. Et la deuxième lettre va plus vite que la première.",
+   "alle": "Les neuf étapes d’un coup d’œil",
+   "bilder": [
+    "Feuille imprimée avec un cœur, des ciseaux coupent le long des pointillés",
+    "Le tiers gauche de la feuille est rabattu sur le milieu",
+    "Le tiers du bas est rabattu vers le haut, la feuille compte neuf cases",
+    "Feuille avec le cœur vers le haut, les quatre cases d’angle pliées en diagonale",
+    "Dos de la feuille avec le prénom au milieu et un pli en biais dans chacune des quatre cases de côté",
+    "La feuille se dresse comme une boîte ouverte, les coins se ferment en pointes",
+    "La feuille tourne et devient un moulin à vent à quatre pointes",
+    "Moulin à vent, les rabats 4 et 3 sont déjà couchés sur le milieu",
+    "Lettre d’amour pliée vue de dos, le prénom Adèle dans un cadre peint"
+   ],
+   "s": [
+    ["Imprimer et découper", "Imprimez les pages 1 et 2 au recto et au verso d’une même feuille, à 100 %, en la retournant sur le bord long. Découpez le long des pointillés : vous avez un carré."],
+    ["Rabattre les côtés", "Le cœur est face à vous. Rabattez le tiers gauche sur le milieu, marquez le pli, puis faites de même à droite. Rouvrez les deux."],
+    ["Le bas et le haut", "Maintenant le tiers du bas et celui du haut, de la même façon. Rouvrez. La feuille compte neuf cases."],
+    ["Marquer les coins", "Chaque case d’angle reçoit une diagonale, de la case centrale jusqu’à la pointe. Rapprochez les deux bords voisins de la pointe et marquez le pli jusqu’à la case centrale, pas plus loin."],
+    ["Retourner", "Au dos, chacune des quatre cases entre les coins reçoit un pli en biais. La ligne légère vous montre lequel."],
+    ["Relever les parois", "Remettez le cœur vers le haut. Soulevez les quatre côtés en même temps, jusqu’à ce que la feuille se tienne comme une boîte et que les coins se ferment en pointes."],
+    ["Faire tourner", "Poussez les quatre pointes dans le même sens. La boîte tourne et se replie sur elle-même. Aplatissez-la : un moulin à vent, et au milieu une fleur qui n’y était pas."],
+    ["Fermer les rabats", "Rabattez les ailes du moulin vers le milieu, d’abord la 4, puis la 3, la 2 et la 1. Glissez la pointe de la 1 sous la 4. La lettre tient maintenant toute seule."],
+    ["Retourner et offrir", "Le nom est au dos. Ajoutez si vous voulez un ruban ou une goutte de cire. Pour l’ouvrir : 1, 2, 3, 4, puis tirez doucement deux coins opposés."]
+   ]
+  },
+  "worte": {
+   "h": "Que mettre dans une lettre d’amour pliée ?",
+   "p": "Les lignes courtes font le plus d’effet. Les quatre rabats intriguent, chacun cache un vers, et le cœur a le dernier mot. Prenez un modèle et changez ce qui n’est pas vrai pour vous.",
+   "nimm": "Mettre ces mots sur la feuille",
+   "k": "Sur les rabats",
+   "a": "En dessous",
+   "h2": "Dans le cœur"
+  },
+  "saetze": [
+   {
+    "n": "Vers anciens",
+    "k": ["Je t’aime un peu,", "beaucoup,", "passionnément,", "à la folie."],
+    "a": ["Mignonne, allons voir si la rose", "qui ce matin avait déclose sa robe de pourpre au soleil,", "a point perdu cette vesprée les plis de sa robe pourprée,", "et son teint au vôtre pareil."],
+    "h": "Il y a longtemps que je t’aime, jamais je ne t’oublierai.",
+    "r": "Chante, rossignol, chante, toi qui as le cœur gai.",
+    "s": "feder"
+   },
+   {
+    "n": "Le mot passé en classe",
+    "k": ["Veux-tu", "sortir", "avec moi ?", "Coche une case."],
+    "a": ["☐ Oui", "☐ Non", "☐ Peut-être", "☐ Redemande-moi après la cantine"],
+    "h": "Quelle que soit la case, ça me fait plaisir que tu aies ouvert. Rends-le quand personne ne regarde.",
+    "r": "Ne pas ouvrir en cours de maths !",
+    "s": "schule"
+   },
+   {
+    "n": "L’aveu",
+    "k": ["J’ai quelque", "chose", "à t’avouer.", "Assieds-toi."],
+    "a": ["Lieu du crime : ta cuisine, le soir de la panne de courant.", "Arme du crime : ton rire, qui arrive toujours avant la chute.", "Mobile : je voulais te revoir.", "Remords : aucun."],
+    "h": "Ce soir-là, j’ai emporté quelque chose et je ne l’ai jamais rendu : ton parapluie. Toi, tu as gardé mon cœur. Je dirais que nous sommes quittes.",
+    "r": "Déposition. Pour tes yeux seulement.",
+    "s": "schraeg"
+   },
+   {
+    "n": "La demande de rançon",
+    "k": ["Nous avons", "ton cœur.", "N’appelle pas", "la police."],
+    "a": ["Il va bien. Il reçoit du chocolat trois fois par jour.", "Nos exigences : un dîner, un dessert, deux cuillères.", "Viens sans témoin. Mets ton pull bleu.", "Si tu en parles à quelqu’un, raconte tout."],
+    "h": "Tu peux le récupérer quand tu veux. Mais je préférerais le garder.",
+    "r": "Lieu et heure suivront.",
+    "s": "flink"
+   },
+   {
+    "n": "Quatre indices vers un cadeau",
+    "k": ["Quatre indices,", "une cachette.", "Ouvre-les", "dans l’ordre."],
+    "a": ["Il y fait froid toute l’année.", "Quand on ouvre, une lumière s’allume. S’éteint-elle ensuite ? Personne ne l’a jamais prouvé.", "La nuit, tu te retrouves devant et tu ne sais plus ce que tu voulais.", "Deuxième étagère, derrière la moutarde."],
+    "h": "Trouvé ? Belle enquête. La moitié est pour moi.",
+    "r": "Pièce à conviction. À conserver au frais.",
+    "s": "feder"
+   },
+   {
+    "n": "Loin l’un de l’autre",
+    "k": ["Combien", "de chemin", "d’ici", "jusqu’à toi ?"],
+    "a": ["Six cents kilomètres, dit la carte.", "Trois heures, dit le train. Donc cinq.", "Quatre rabats, dit cette lettre.", "Encore un pli, et tu y es."],
+    "h": "J’ai plié ce papier de mes mains. Maintenant, il est dans les tiennes. Le papier ne peut pas venir plus près.",
+    "r": "À ouvrir doucement. Elle a fait un long voyage.",
+    "s": "schraeg"
+   },
+   {
+    "n": "Après toutes ces années",
+    "k": ["Tu connais", "toutes mes", "histoires.", "En voici une nouvelle."],
+    "a": ["Ce matin, tu cherchais tes lunettes. Elles étaient sur ta tête. Je n’ai rien dit pendant une minute entière.", "Je te garde encore le dernier morceau. Parfois, je te le dis même.", "Tu réchauffes toujours tes pieds froids contre moi. Je fais toujours semblant que ça me dérange.", "Si on me reposait la question, cette fois, je répondrais plus vite."],
+    "h": "Je replierais tout de la même façon. Chaque pli.",
+    "r": "Pour les pieds les plus froids du monde",
+    "s": "schwung"
+   },
+   {
+    "n": "Entre amis",
+    "k": ["Ceci n’est", "pas une", "lettre d’amour.", "Bon, d’accord. Si."],
+    "a": ["Tu sais où est la clé de secours et ce qui s’est vraiment passé dans la chambre 12.", "Tu as toujours su que ça ne durerait pas. Tu ne me l’as jamais dit qu’après.", "Tu décroches. Même quand tu ne peux pas parler.", "Vendredi chez moi. Apporte tes pantoufles et un soupçon."],
+    "h": "D’autres trouvent le grand amour. Moi, j’ai trouvé quelqu’un à qui m’en plaindre. C’est moi qui y gagne.",
+    "r": "Top secret. À lire avec des biscuits.",
+    "s": "schwung"
+   }
+  ],
+  "muster": {"satz": 0, "an": "Adèle", "von": "Étienne"},
+  "woher": {
+   "h": "D’où vient la lettre d’amour pliée",
+   "q": "Sources",
+   "copp": [
+    "Un poème du Connecticut",
+    ["Ce petit paquet a été plié entre 1800 et 1840 et appartenait à la famille Copp, à Stonington, dans le Connecticut. Il se trouve aujourd’hui au National Museum of American History. Lus dans le sens des aiguilles d’une montre, ses rabats disent :"],
+    ["The Heart that you do now behold", "Will break when you these lines unfold", "Even so my Heart with lovesick Pain", "Sore wounded is and broke in Twain"],
+    "En français, à peu près : Le cœur que voient ici tes yeux se brise dès que s’ouvre ce pli. Ainsi le mien, trop amoureux, est blessé et brisé aussi.",
+    "Petit paquet de papier plié du début du XIXe siècle, avec une bordure en zigzag à l’encre brune et une ligne manuscrite sur chacun de ses quatre rabats"
+   ],
+   "s": [
+    ["Neuf cases, puis des triangles", ["C’est ainsi que le Metropolitan Museum de New York décrit le pliage. Il possède une de ces lettres, signée le 14 février 1826. Dans certaines, on glissait quelque chose, une mèche de cheveux ou une bague."]],
+    ["Un pliage venu des baptêmes", ["En Allemagne, parrains et marraines pliaient ainsi les lettres qu’ils offraient au baptême, avec une pièce de monnaie au milieu. Des émigrants ont sans doute emporté la coutume en Pennsylvanie, et elle y est devenue lettre d’amour. Les Américains l’appellent « puzzle purse », la bourse à énigme."]]
+   ],
+   "blumen": [
+    "Les fleurs datent de 1820",
+    ["Quelqu’un les a peintes pour l’acte de baptême de Maria Schaeffer, dans le comté de Lancaster, en Pennsylvanie. La feuille est aujourd’hui au musée Cooper Hewitt, à New York. Nous avons découpé la tulipe, le cœur et la bordure pour que quatre morceaux se rejoignent et forment une fleur dès que le papier tourne."],
+    "Feuille peinte à la main en 1820, avec un grand cœur, une tulipe, des fleurs rondes et des tiges enroulées en rouge, jaune, bleu et vert"
+   ]
+  },
+  "papier": {
+   "h": "Papier, imprimante et ce qu’on glisse dedans",
+   "l": [
+    ["Le papier", "Le papier d’imprimante ordinaire se plie le mieux, 80 à 90 grammes. Le papier épais casse au pli. Un papier crème a l’air d’avoir attendu deux cents ans dans un tiroir."],
+    ["L’imprimante n’imprime que d’un côté ?", "Imprimez la page 1, tournez la feuille comme une page de livre et imprimez la page 2. Essayez d’abord sur du brouillon, car chaque imprimante prend le papier à sa façon."],
+    ["Un cadeau au milieu", "La case centrale mesure 6,5 centimètres de côté. Il y a de la place pour une bague, une fleur séchée, une photo ou l’une des petites cartes de la chute."],
+    ["À l’encre véritable", "Imprimez le modèle vierge, écrivez d’abord et pliez ensuite. Laissez sécher l’encre et prenez un stylo qui ne traverse pas le papier."]
+   ]
+  },
+  "mehr": {
+   "h": "Encore plus pour vous deux",
+   "l": [
+    ["siegel", "Une lettre par lien", "Pour ceux qui vivent loin l’un de l’autre : la lettre ne s’ouvre qu’une fois l’énigme résolue."],
+    ["brief", "Qui a écrit la lettre d’amour ?", "Cinq voisins, une carte sans signature et beaucoup de neige. Une énigme, une seule solution."],
+    ["valentin", "La Saint-Valentin en enquête", "Envoyez une convocation et passez la soirée à interroger des suspects à deux."]
+   ]
+  },
+  "fakten_h": "En bref",
+  "fakten": [
+   ["Prix", "gratuit, sans inscription"],
+   ["Papier", "une feuille, A4 ou US Letter"],
+   ["Ouverte", "19,5 centimètres de côté"],
+   ["Pliée", "6,5 centimètres de côté"],
+   ["Textes", "huit modèles ou les vôtres"],
+   ["Écriture", "cinq au choix"],
+   ["Conservation", "aucune, tout reste dans votre navigateur"]
+  ],
+  "faq_h": "Questions sur le pliage",
+  "faq": [
+   {
+    "q": "Comment plier une lettre pour qu’elle tienne sans enveloppe ?",
+    "a": "Avec une feuille carrée et neuf cases. On fait tourner les coins jusqu’à obtenir un moulin à vent, puis on superpose les quatre ailes et on glisse la dernière sous la première. La lettre devient sa propre enveloppe."
+   },
+   {
+    "q": "Comment rouvrir la lettre ?",
+    "a": "D’abord le rabat 1, puis le 2, le 3 et le 4. Vous avez alors un moulin à vent. Prenez deux coins opposés et tirez doucement. Le papier tourne et s’ouvre tout seul."
+   },
+   {
+    "q": "Comment imprimer les deux faces à la maison ?",
+    "a": "Choisissez l’impression recto verso, retourner sur le bord long, et 100 % ou « Taille réelle ». Le cœur est à la page 1, les vers sont à la page 2. Un décalage d’un ou deux millimètres ne se voit pas."
+   },
+   {
+    "q": "Truth Files peut-il lire ce que j’écris ?",
+    "a": "Non. Vos mots restent dans votre navigateur jusqu’à ce que vous fermiez l’onglet. Le PDF est créé sur votre appareil, et rien ne nous est envoyé."
+   },
+   {
+    "q": "Puis-je utiliser le modèle en classe ou pour un atelier ?",
+    "a": "Oui, imprimez-en autant qu’il vous faut, pour la classe, la bibliothèque ou la table de la cuisine. Nous vous demandons seulement de ne pas vendre le PDF."
+   },
+   {
+    "q": "Pourquoi votre adresse figure-t-elle sur la feuille ?",
+    "a": "Elle n’est que sur la chute, la bande que vous coupez. Sur la lettre elle-même, il n’y a que vos mots et les fleurs peintes."
+   }
+  ],
+  "verweis": {
+   "h": "Trois lettres pour le 14 février",
+   "t": "Une lettre à plier",
+   "p": "Huit modèles à compléter, une seule feuille à imprimer. Pliée comme vers 1800, elle s’ouvre rabat après rabat."
+  },
+  "schluss_h": "La lettre est pliée. Et ce soir, que faites-vous à deux ?"
+ },
+ "it": {
+  "slug": "piegare-una-lettera-d-amore",
+  "fuss": "Piegare una lettera d’amore",
+  "auf_tag": "Piega una lettera d’amore come si faceva nell’Ottocento:",
+  "title": "Piegare una lettera d’amore: modello da stampare e guida",
+  "description": "Come piegare una lettera d’amore senza busta: scrivi le tue parole, stampa il modello in PDF e piega passo dopo passo. Quattro lembi, un cuore. Gratis.",
+  "h1": "Piegare una lettera d’amore come nell’Ottocento",
+  "lead": "Un tempo la lettera d’amore faceva da busta a sé stessa. Apri questa, un lembo alla volta. Poi scrivi la tua, stampala e piegala insieme alla carta sullo schermo.",
+  "btn": "Risolvete un caso in due, atto I gratis",
+  "ui": {
+   "fuer": "Per",
+   "ziehen": "tira qui",
+   "oeffne": "Apri il lembo {n}",
+   "zieh": "Tira due angoli",
+   "schreib": "Scrivi la tua",
+   "zufalten": "Richiudi",
+   "zurueck": "Indietro",
+   "tipp": "Tocca la carta o tira un lembo.",
+   "schritt": "Passo {n} di {m}",
+   "vonvorn": "Da capo",
+   "weiter": "Passo successivo",
+   "rueck": "Indietro",
+   "wieder": "Rivedi",
+   "zeig": "Fammi vedere",
+   "ton": "Rumori della carta",
+   "an": "Per",
+   "an_p": "Nome",
+   "von": "Da",
+   "von_p": "Nome",
+   "worte": "Parole per cominciare",
+   "neu": "Svuota il foglio",
+   "aussen": "Sui quattro lembi",
+   "aussen_p": "Queste quattro righe si vedono prima di aprire la lettera.",
+   "klappe": "Lembo {n}",
+   "innen": "Sotto",
+   "innen_p": "Con ogni lembo compare un verso.",
+   "arm": "Sotto il lembo {n}",
+   "herz": "Nel cuore",
+   "herz_p": "Si legge per ultimo, quando il foglio è aperto.",
+   "klein": "Riga piccola sul retro",
+   "hand": "Calligrafia",
+   "haende": ["Penna d’oca", "Inclinata", "Svolazzo", "Svelta", "Di scuola"],
+   "papier": "Carta",
+   "letter": "US Letter",
+   "a4": "A4",
+   "linien": "Stampa leggere linee di piega",
+   "karten": "Bigliettini dal ritaglio",
+   "karten_p": "Sul foglio avanza una striscia. Questi bigliettini si stampano lì ed entrano nella lettera piegata.",
+   "pdf": "Crea il mio PDF",
+   "laeuft": "Scrittura dei due lati…",
+   "fertig": "Il tuo PDF è pronto. Stampa le pagine 1 e 2 fronte e retro sullo stesso foglio.",
+   "noch": "Salvalo di nuovo",
+   "teilen": "Condividi o stampa",
+   "leer": "Modello vuoto da scrivere a mano",
+   "verse": "Modello con i versi antichi",
+   "fehler": "Non ha funzionato. Riprova o prendi il modello vuoto.",
+   "zulang": "È troppo lungo per questo punto. Accorcialo un po’.",
+   "ersetzt": "Le nuove parole sono sul foglio.",
+   "zurueckholen": "Riprendi le mie",
+   "geleert": "Il foglio è vuoto.",
+   "ohne": "La carta si muove solo con JavaScript. I modelli da stampare e i nove passi della piegatura ci sono anche senza.",
+   "alt": "Una lettera d’amore piegata in un pacchetto quadrato, con quattro lembi numerati a inchiostro marrone e fiori rossi e gialli dipinti lungo i bordi"
+  },
+  "pdf": {
+   "bild": "piegare-una-lettera-d-amore-passo-",
+   "datei": "lettera-d-amore-da-piegare",
+   "leer": "lettera-d-amore-da-piegare-modello-vuoto",
+   "alt": "lettera-d-amore-da-piegare-versi-antichi",
+   "titel": "Lettera d’amore da piegare",
+   "oben": "Stampa le pagine 1 e 2 fronte e retro sullo stesso foglio: 100%, capovolgi sul lato lungo. Poi ritaglia lungo la linea tratteggiata.",
+   "schnitt": "Taglia qui",
+   "seite": "truthfiles.app/it/piegare-una-lettera-d-amore",
+   "schritte": "Come si piega",
+   "nochmal": "Guarda la carta piegarsi da sola:"
+  },
+  "karte": {
+   "krimi": [
+    "Invito a una serata in giallo",
+    "Serata in giallo per due",
+    "Un caso, due detective, e nessuno si alza da tavola finché non è risolto.",
+    "L’atto I è gratis",
+    "Quando:"
+   ],
+   "antwort": ["Biglietto di risposta", "Si prega di rispondere", ["Sì", "Sì, ma con calma", "Solo con il dolce"], "Piegalo e restituiscilo."],
+   "gutschein": [
+    "Biglietto con buono per tre casi",
+    "Tre casi criminali",
+    "per noi due. Li scegli tu.",
+    "Codice:",
+    "Per questo biglietto ti serve un buono regalo.",
+    "Vedi i buoni"
+   ]
+  },
+  "werk": {"h": "Scrivi la tua", "p": "Tocca un campo e la carta si gira verso quel punto. Parti da uno degli otto modelli o da un foglio vuoto."},
+  "falten": {
+   "h": "Come piegare una lettera d’amore in nove passi",
+   "p": "La carta sullo schermo fa ogni gesto insieme a te. E la seconda lettera viene più in fretta della prima.",
+   "alle": "Tutti i nove passi in un colpo d’occhio",
+   "bilder": [
+    "Foglio stampato con un cuore, le forbici tagliano lungo la linea tratteggiata",
+    "Il terzo sinistro del foglio è piegato sul centro",
+    "Il terzo inferiore è piegato verso l’alto, il foglio ha nove caselle",
+    "Foglio con il cuore verso l’alto, le quattro caselle d’angolo piegate in diagonale",
+    "Retro del foglio con il nome al centro e una piega obliqua in ognuna delle quattro caselle laterali",
+    "Il foglio sta in piedi come una scatola aperta, gli angoli si chiudono in punte",
+    "Il foglio gira su sé stesso e diventa una girandola a quattro punte",
+    "Girandola con i lembi 4 e 3 già ripiegati sul centro",
+    "Lettera d’amore piegata vista da dietro, con il nome Caterina in una cornice dipinta"
+   ],
+   "s": [
+    ["Stampa e ritaglia", "Stampa le pagine 1 e 2 fronte e retro sullo stesso foglio, al 100%, capovolgendo sul lato lungo. Ritaglia lungo la linea tratteggiata e avrai un quadrato."],
+    ["Piega i lati verso l’interno", "Il cuore è rivolto verso di te. Piega il terzo sinistro sopra il centro, segna bene la piega, poi fai lo stesso a destra. Riapri tutti e due."],
+    ["Sotto e sopra", "Ora il terzo in basso e quello in alto, allo stesso modo. Riapri. Il foglio adesso ha nove caselle."],
+    ["Segna gli angoli", "Ogni casella d’angolo riceve una diagonale, dalla casella centrale fino alla punta. Avvicina i due bordi accanto alla punta e segna la piega solo fino alla casella centrale."],
+    ["Gira il foglio", "Sul retro, ognuna delle quattro caselle tra gli angoli riceve una piega obliqua. La linea leggera ti mostra quale."],
+    ["Alza le pareti", "Rimetti il cuore verso l’alto. Solleva i quattro lati tutti insieme, finché il foglio sta in piedi come una scatola e gli angoli si chiudono a punta."],
+    ["Fai girare", "Spingi le quattro punte tutte nella stessa direzione. La scatola gira e si chiude su sé stessa. Schiacciala: una girandola, e al centro un fiore che prima non c’era."],
+    ["Chiudi i lembi", "Piega le ali della girandola verso il centro, prima la 4, poi la 3, la 2 e la 1. Infila la punta della 1 sotto la 4. Adesso la lettera resta chiusa da sola."],
+    ["Gira e consegna", "Sul retro c’è il nome. Se vuoi, aggiungi un nastro o una goccia di ceralacca. Per aprirla: 1, 2, 3, 4, poi tira piano due angoli opposti."]
+   ]
+  },
+  "worte": {
+   "h": "Cosa scrivere in una lettera d’amore piegata",
+   "p": "Le righe brevi funzionano meglio. I quattro lembi incuriosiscono, ognuno nasconde un verso, e il cuore ha l’ultima parola. Prendi un modello e cambia quello che per voi non è vero.",
+   "nimm": "Metti queste parole sul foglio",
+   "k": "Sui lembi",
+   "a": "Sotto",
+   "h2": "Nel cuore"
+  },
+  "saetze": [
+   {
+    "n": "Versi antichi",
+    "k": ["Benedetto sia ’l giorno,", "e ’l mese, e l’anno,", "e la stagione, e ’l tempo,", "e l’ora, e ’l punto,"],
+    "a": ["e ’l bel paese, e ’l loco ov’io fui giunto da’ duo begli occhi che legato m’hanno;", "e benedetto il primo dolce affanno ch’i’ ebbi ad esser con Amor congiunto,", "e l’arco, e le saette ond’i’ fui punto,", "e le piaghe che ’nfin al cor mi vanno."],
+    "h": "Amor, ch’a nullo amato amar perdona.",
+    "r": "Da aprire in ordine, un lembo alla volta.",
+    "s": "feder"
+   },
+   {
+    "n": "Il bigliettino in classe",
+    "k": ["Ti vuoi", "mettere", "con me?", "Fai una crocetta."],
+    "a": ["☐ Sì", "☐ No", "☐ Forse", "☐ Richiedimelo dopo la ricreazione"],
+    "h": "Qualunque casella tu scelga, mi fa piacere che tu l’abbia aperto. Restituiscilo quando nessuno guarda.",
+    "r": "Non aprire durante matematica!",
+    "s": "schule"
+   },
+   {
+    "n": "La confessione",
+    "k": ["Devo", "confessarti", "una cosa.", "Siediti."],
+    "a": ["Luogo del delitto: la tua cucina, la sera in cui andò via la luce.", "Arma del delitto: la tua risata, che arriva sempre prima della battuta.", "Movente: volevo rivederti.", "Rimorso: nessuno."],
+    "h": "Quella sera ho portato via una cosa e non l’ho mai restituita: il tuo ombrello. Tu hai tenuto il mio cuore. Direi che siamo pari.",
+    "r": "Deposizione. Solo per i tuoi occhi.",
+    "s": "schraeg"
+   },
+   {
+    "n": "La richiesta di riscatto",
+    "k": ["Abbiamo", "il tuo cuore.", "Non chiamare", "la polizia."],
+    "a": ["Sta bene. Riceve cioccolato tre volte al giorno.", "Le nostre richieste: una cena, un dolce, due cucchiaini.", "Niente testimoni. Metti il maglione blu.", "Se lo racconti a qualcuno, racconta tutto."],
+    "h": "Puoi riaverlo quando vuoi. Ma preferirei tenerlo.",
+    "r": "Seguiranno luogo e ora.",
+    "s": "flink"
+   },
+   {
+    "n": "Quattro indizi per un regalo",
+    "k": ["Quattro indizi,", "un nascondiglio.", "Aprili", "in ordine."],
+    "a": ["Lì dentro fa freddo tutto l’anno.", "Quando apri, si accende una luce. Se poi si spenga, nessuno l’ha mai dimostrato.", "Di notte ti ci fermi davanti e non ricordi più cosa volevi.", "Secondo ripiano, dietro la senape."],
+    "h": "Trovato? Ottima indagine. Metà è per me.",
+    "r": "Corpo del reato. Tenere al fresco.",
+    "s": "feder"
+   },
+   {
+    "n": "Lontani",
+    "k": ["Quanta", "strada c’è", "da qui", "fino a te?"],
+    "a": ["Seicento chilometri, dice la mappa.", "Quattro ore, dice il treno. Quindi sei.", "Quattro lembi, dice questa lettera.", "Ancora una piega, e ci sei."],
+    "h": "Questa l’ho piegata con le mie mani. Adesso è nelle tue. Più vicino di così la carta non arriva.",
+    "r": "Apri piano. Ha fatto un lungo viaggio.",
+    "s": "schraeg"
+   },
+   {
+    "n": "Dopo tanti anni",
+    "k": ["Conosci", "tutte le mie", "storie.", "Eccone una nuova."],
+    "a": ["Stamattina cercavi gli occhiali. Li avevi in testa. Per un minuto intero non ho detto niente.", "L’ultimo pezzo lo tengo ancora per te. A volte te lo dico anche.", "Ti scaldi ancora i piedi freddi su di me. Io faccio ancora finta che mi dia fastidio.", "Se qualcuno me lo chiedesse di nuovo, stavolta risponderei più in fretta."],
+    "h": "Ripiegherei tutto allo stesso modo. Ogni singola piega.",
+    "r": "Per i piedi più freddi del mondo",
+    "s": "schwung"
+   },
+   {
+    "n": "Tra amici",
+    "k": ["Questa non è", "una lettera", "d’amore.", "E va bene. Lo è."],
+    "a": ["Sai dov’è la chiave di riserva e cos’è successo davvero nella camera 12.", "Hai sempre saputo che non sarebbe durata. Me l’hai sempre detto solo dopo.", "Tu rispondi. Anche quando non puoi parlare.", "Venerdì da me. Porta le pantofole e un sospetto."],
+    "h": "Altri trovano il grande amore. Io ho trovato qualcuno con cui lamentarmene. È andata meglio a me.",
+    "r": "Segretissimo. Leggere con i biscotti.",
+    "s": "schwung"
+   }
+  ],
+  "muster": {"satz": 0, "an": "Caterina", "von": "Pietro"},
+  "woher": {
+   "h": "Da dove viene la lettera d’amore piegata",
+   "q": "Fonti",
+   "copp": [
+    "Versi dal Connecticut",
+    ["Questo pacchetto fu piegato tra il 1800 e il 1840 e apparteneva alla famiglia Copp di Stonington, nel Connecticut. Oggi si trova al National Museum of American History. Letti in senso orario, i suoi lembi dicono:"],
+    ["The Heart that you do now behold", "Will break when you these lines unfold", "Even so my Heart with lovesick Pain", "Sore wounded is and broke in Twain"],
+    "In italiano, più o meno: Il cuore che vedi qui davanti si spezza se apri e vai avanti. Così anche il mio, per mal d’amore, è rotto in due dal suo dolore.",
+    "Pacchetto di carta piegata dei primi dell’Ottocento, con un bordo a zigzag a inchiostro marrone e una riga scritta a mano su ognuno dei quattro lembi"
+   ],
+   "s": [
+    ["Nove caselle, poi triangoli", ["Così il Metropolitan Museum di New York descrive la piegatura. Ne possiede una firmata il 14 febbraio 1826. In alcune si nascondeva qualcosa, una ciocca di capelli o un anello."]],
+    ["Una piega nata per i battesimi", ["In Germania padrini e madrine piegavano così le lettere che regalavano per il battesimo, con una moneta al centro. Gli emigranti probabilmente portarono l’usanza in Pennsylvania, e lì diventò una lettera d’amore. In America si chiama «puzzle purse», il borsellino rompicapo."]]
+   ],
+   "blumen": [
+    "I fiori sono del 1820",
+    ["Qualcuno li dipinse per il certificato di battesimo di Maria Schaeffer, nella contea di Lancaster, in Pennsylvania. Il foglio oggi si trova al museo Cooper Hewitt di New York. Abbiamo diviso il tulipano, il cuore e il bordo in modo che quattro pezzi si incontrino e formino un fiore appena la carta gira."],
+    "Foglio dipinto a mano nel 1820 con un grande cuore, un tulipano, fiori rotondi e steli ricurvi in rosso, giallo, blu e verde"
+   ]
+  },
+  "papier": {
+   "h": "Carta, stampante e cosa metterci dentro",
+   "l": [
+    ["La carta", "La normale carta da stampante si piega meglio di tutte, da 80 a 90 grammi. Il cartoncino spesso si rompe sulle pieghe. La carta color crema sembra aver aspettato duecento anni in un cassetto."],
+    ["La stampante stampa solo da un lato?", "Stampa la pagina 1, gira il foglio come la pagina di un libro e stampa la pagina 2. Prova prima con un foglio usato, perché ogni stampante prende la carta a modo suo."],
+    ["Un regalo al centro", "La casella centrale è larga 6,5 centimetri. Ci sta un anello, un fiore pressato, una foto o uno dei bigliettini del ritaglio."],
+    ["Con inchiostro vero", "Stampa il modello vuoto, scrivi prima e piega dopo. Lascia asciugare l’inchiostro e usa una penna che non trapassi la carta."]
+   ]
+  },
+  "mehr": {
+   "h": "Altro per voi due",
+   "l": [
+    ["siegel", "Una lettera via link", "Per chi vive lontano: la lettera si apre solo quando l’indovinello è risolto."],
+    ["brief", "Chi ha scritto la lettera d’amore?", "Cinque vicini, un biglietto senza firma e tanta neve. Un enigma con una sola soluzione."],
+    ["valentin", "San Valentino in giallo", "Manda una convocazione e passate la serata a interrogare i sospettati."]
+   ]
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "gratis, senza registrazione"],
+   ["Carta", "un foglio, A4 o US Letter"],
+   ["Aperta", "19,5 centimetri per lato"],
+   ["Piegata", "6,5 centimetri per lato"],
+   ["Parole", "otto modelli o le tue"],
+   ["Calligrafia", "cinque a scelta"],
+   ["Conservazione", "nessuna, tutto resta nel tuo browser"]
+  ],
+  "faq_h": "Domande sulla piegatura",
+  "faq": [
+   {
+    "q": "Come si piega una lettera perché resti chiusa senza busta?",
+    "a": "Con un foglio quadrato e nove caselle. Si fanno girare gli angoli finché nasce una girandola, poi si sovrappongono le quattro ali e si infila l’ultima sotto la prima. La lettera diventa la busta di sé stessa."
+   },
+   {
+    "q": "Come si riapre la lettera?",
+    "a": "Prima il lembo 1, poi il 2, il 3 e il 4. Adesso hai davanti una girandola. Prendi due angoli opposti e tira piano. La carta gira e si apre da sola."
+   },
+   {
+    "q": "Come stampo i due lati a casa?",
+    "a": "Scegli la stampa fronte/retro, capovolgi sul lato lungo, e 100% o «Dimensioni effettive». Il cuore è a pagina 1, i versi sono a pagina 2. Uno o due millimetri di scarto non si notano."
+   },
+   {
+    "q": "Truth Files può leggere quello che scrivo?",
+    "a": "No. Le tue parole restano nel tuo browser finché non chiudi la scheda. Il PDF nasce sul tuo dispositivo e a noi non arriva nulla."
+   },
+   {
+    "q": "Posso usare il modello a scuola o per un laboratorio?",
+    "a": "Sì, stampane quanti ne vuoi, per la classe, la biblioteca o il tavolo della cucina. Ti chiediamo solo di non vendere il PDF."
+   },
+   {
+    "q": "Perché sulla stampa c’è il vostro indirizzo?",
+    "a": "C’è solo sul ritaglio, la striscia che tagli via. Sulla lettera ci sono soltanto le tue parole e i fiori dipinti."
+   }
+  ],
+  "verweis": {
+   "h": "Tre lettere per il 14 febbraio",
+   "t": "Una lettera da piegare",
+   "p": "Otto modelli da completare, un solo foglio da stampare. Piegata come nell’Ottocento, si apre un lembo alla volta."
+  },
+  "schluss_h": "La lettera è piegata. E voi due, stasera, che fate?"
+ },
+ "es": {
+  "slug": "doblar-una-carta-de-amor",
+  "fuss": "Doblar una carta de amor",
+  "auf_tag": "Dobla una carta de amor como se hacía hacia 1800:",
+  "title": "Cómo doblar una carta de amor: plantilla para imprimir",
+  "description": "Cómo doblar una carta de amor sin sobre: escribe tus palabras, imprime la plantilla en PDF y dóblala paso a paso. Cuatro solapas, un corazón. Gratis.",
+  "h1": "Doblar una carta de amor como hace dos siglos",
+  "lead": "Entonces la carta de amor era su propio sobre. Abre esta, solapa a solapa. Luego escribe la tuya, imprímela y dóblala a la vez que el papel de la pantalla.",
+  "btn": "Resolver un caso en pareja, Acto I gratis",
+  "ui": {
+   "fuer": "Para",
+   "ziehen": "tira aquí",
+   "oeffne": "Abrir la solapa {n}",
+   "zieh": "Tirar de dos esquinas",
+   "schreib": "Escribir la tuya",
+   "zufalten": "Volver a cerrar",
+   "zurueck": "Atrás",
+   "tipp": "Toca el papel o tira de una solapa.",
+   "schritt": "Paso {n} de {m}",
+   "vonvorn": "Desde el principio",
+   "weiter": "Siguiente paso",
+   "rueck": "Atrás",
+   "wieder": "Ver otra vez",
+   "zeig": "Muéstramelo",
+   "ton": "Sonidos de papel",
+   "an": "Para",
+   "an_p": "Nombre",
+   "von": "De",
+   "von_p": "Nombre",
+   "worte": "Palabras para empezar",
+   "neu": "Vaciar la hoja",
+   "aussen": "En las cuatro solapas",
+   "aussen_p": "Estas cuatro líneas se ven antes de abrir la carta.",
+   "klappe": "Solapa {n}",
+   "innen": "Debajo",
+   "innen_p": "Con cada solapa aparece un verso.",
+   "arm": "Debajo de la solapa {n}",
+   "herz": "En el corazón",
+   "herz_p": "Se lee al final, con la hoja abierta.",
+   "klein": "Línea pequeña en el reverso",
+   "hand": "Letra",
+   "haende": ["Pluma", "Inclinada", "Con rasgos", "Ágil", "Escolar"],
+   "papier": "Papel",
+   "letter": "Tamaño carta",
+   "a4": "A4",
+   "linien": "Imprimir líneas de doblez suaves",
+   "karten": "Tarjetitas del recorte",
+   "karten_p": "En la hoja sobra una tira. Estas tarjetitas se imprimen ahí y caben dentro de la carta doblada.",
+   "pdf": "Crear mi PDF",
+   "laeuft": "Escribiendo las dos caras…",
+   "fertig": "Tu PDF está listo. Imprime las páginas 1 y 2 por las dos caras de una misma hoja.",
+   "noch": "Guardarlo otra vez",
+   "teilen": "Compartir o imprimir",
+   "leer": "Plantilla en blanco para escribir a mano",
+   "verse": "Plantilla con los versos antiguos",
+   "fehler": "Algo falló. Inténtalo de nuevo o usa la plantilla en blanco.",
+   "zulang": "Es demasiado largo para este lugar. Acórtalo un poco.",
+   "ersetzt": "Las nuevas palabras están en la hoja.",
+   "zurueckholen": "Recuperar las mías",
+   "geleert": "La hoja está vacía.",
+   "ohne": "El papel solo se mueve con JavaScript. Las plantillas para imprimir y los nueve pasos del doblado funcionan también sin él.",
+   "alt": "Una carta de amor doblada en un paquetito cuadrado, con cuatro solapas numeradas en tinta marrón y flores rojas y amarillas pintadas en los bordes"
+  },
+  "pdf": {
+   "bild": "doblar-una-carta-de-amor-paso-",
+   "datei": "carta-de-amor-para-doblar",
+   "leer": "carta-de-amor-para-doblar-plantilla-en-blanco",
+   "alt": "carta-de-amor-para-doblar-versos-antiguos",
+   "titel": "Carta de amor para doblar",
+   "oben": "Imprime las páginas 1 y 2 por las dos caras de una misma hoja: 100 %, voltear por el lado largo. Luego recorta por la línea discontinua.",
+   "schnitt": "Cortar aquí",
+   "seite": "truthfiles.app/es/doblar-una-carta-de-amor",
+   "schritte": "Así se dobla",
+   "nochmal": "Mira cómo se dobla el papel:"
+  },
+  "karte": {
+   "krimi": [
+    "Invitación a una noche de misterio",
+    "Noche de misterio para dos",
+    "Un caso, dos detectives, y nadie se levanta de la mesa hasta resolverlo.",
+    "El Acto I es gratis",
+    "Cuándo:"
+   ],
+   "antwort": ["Tarjeta de respuesta", "Se ruega respuesta", ["Sí", "Sí, pero despacio", "Solo con postre"], "Dóblala y devuélvela."],
+   "gutschein": [
+    "Tarjeta con vale para tres casos",
+    "Tres casos criminales",
+    "para ti y para mí. Los eliges tú.",
+    "Código:",
+    "Para esta tarjeta necesitas un vale de regalo.",
+    "Ver los vales"
+   ]
+  },
+  "werk": {"h": "Escribe la tuya", "p": "Toca un campo y el papel se gira hacia ese lugar. Empieza con uno de los ocho modelos o con una hoja vacía."},
+  "falten": {
+   "h": "Cómo doblar una carta de amor en nueve pasos",
+   "p": "El papel de la pantalla hace cada movimiento contigo. Y la segunda carta sale más rápido que la primera.",
+   "alle": "Los nueve pasos de un vistazo",
+   "bilder": [
+    "Hoja impresa con un corazón, unas tijeras cortan por la línea discontinua",
+    "El tercio izquierdo de la hoja está doblado sobre el centro",
+    "El tercio inferior está doblado hacia arriba, la hoja tiene nueve casillas",
+    "Hoja con el corazón hacia arriba, las cuatro casillas de las esquinas dobladas en diagonal",
+    "Reverso de la hoja con el nombre en el centro y un pliegue en diagonal en cada una de las cuatro casillas laterales",
+    "La hoja queda de pie como una caja abierta, las esquinas se cierran en punta",
+    "La hoja gira sobre sí misma y se convierte en un molinillo de cuatro puntas",
+    "Molinillo con las solapas 4 y 3 ya dobladas sobre el centro",
+    "Carta de amor doblada vista por detrás, con el nombre Inés en un marco pintado"
+   ],
+   "s": [
+    ["Imprimir y recortar", "Imprime las páginas 1 y 2 por las dos caras de una misma hoja, al 100 %, volteándola por el lado largo. Recorta por la línea discontinua y tendrás un cuadrado."],
+    ["Los lados hacia dentro", "El corazón mira hacia ti. Dobla el tercio izquierdo sobre el centro, marca bien el pliegue y haz lo mismo a la derecha. Vuelve a abrir los dos."],
+    ["Abajo y arriba", "Ahora el tercio de abajo y el de arriba, de la misma manera. Vuelve a abrir. La hoja tiene ahora nueve casillas."],
+    ["Marcar las esquinas", "Cada casilla de esquina lleva una diagonal, desde la casilla central hasta la punta. Junta los dos bordes que rodean la punta y marca el pliegue solo hasta la casilla central."],
+    ["Dar la vuelta", "En el reverso, cada una de las cuatro casillas entre las esquinas lleva un pliegue en diagonal. La línea suave te muestra cuál."],
+    ["Levantar las paredes", "Pon otra vez el corazón hacia arriba. Levanta los cuatro lados a la vez, hasta que la hoja quede en pie como una caja y las esquinas se cierren en punta."],
+    ["Girar", "Empuja las cuatro puntas en la misma dirección. La caja gira y se cierra sobre sí misma. Aplástala: un molinillo, y en el centro una flor que antes no estaba."],
+    ["Cerrar las solapas", "Dobla las aspas del molinillo hacia el centro, primero la 4, luego la 3, la 2 y la 1. Mete la punta de la 1 debajo de la 4. Ahora la carta se mantiene cerrada sola."],
+    ["Dar la vuelta y entregar", "Detrás está el nombre. Si quieres, añade una cinta o una gota de lacre. Para abrirla: 1, 2, 3, 4, y luego tira suavemente de dos esquinas opuestas."]
+   ]
+  },
+  "worte": {
+   "h": "Qué escribir en una carta de amor doblada",
+   "p": "Las líneas cortas funcionan mejor. Las cuatro solapas despiertan la curiosidad, cada una esconde un verso, y el corazón tiene la última palabra. Toma un modelo y cambia lo que no encaje con tu historia.",
+   "nimm": "Poner estas palabras en la hoja",
+   "k": "En las solapas",
+   "a": "Debajo",
+   "h2": "En el corazón"
+  },
+  "saetze": [
+   {
+    "n": "Versos antiguos",
+    "k": ["Por vos nací,", "por vos tengo la vida,", "por vos he de morir", "y por vos muero."],
+    "a": ["Yo no nací sino para quereros;", "mi alma os ha cortado a su medida;", "por hábito del alma misma os quiero.", "Cuanto tengo confieso yo deberos."],
+    "h": "Escrito está en mi alma vuestro gesto.",
+    "r": "Ábreme en orden, solapa a solapa.",
+    "s": "feder"
+   },
+   {
+    "n": "La nota de clase",
+    "k": ["¿Quieres", "salir", "conmigo?", "Marca una."],
+    "a": ["☐ Sí", "☐ No", "☐ Tal vez", "☐ Pregúntame otra vez después del recreo"],
+    "h": "Marques lo que marques, me alegra que la hayas abierto. Devuélvela cuando nadie mire.",
+    "r": "¡No abrir en clase de matemáticas!",
+    "s": "schule"
+   },
+   {
+    "n": "La confesión",
+    "k": ["Tengo", "algo que", "confesarte.", "Siéntate."],
+    "a": ["Lugar de los hechos: tu cocina, la noche en que se fue la luz.", "Arma: tu risa, que siempre llega antes que el final del chiste.", "Móvil: quería volver a verte.", "Arrepentimiento: ninguno."],
+    "h": "Aquella noche me llevé algo y nunca lo devolví: tu paraguas. Tú te quedaste con mi corazón. Yo diría que estamos en paz.",
+    "r": "Declaración. Solo para tus ojos.",
+    "s": "schraeg"
+   },
+   {
+    "n": "La nota de rescate",
+    "k": ["Tenemos", "tu corazón.", "No llames", "a la policía."],
+    "a": ["Está bien. Recibe chocolate tres veces al día.", "Exigimos una cena, un postre y dos cucharas.", "Ven sin testigos. Ponte el suéter azul.", "Si se lo cuentas a alguien, cuéntalo todo."],
+    "h": "Puedes recuperarlo cuando quieras. Pero preferiría quedármelo.",
+    "r": "Lugar y hora por confirmar.",
+    "s": "flink"
+   },
+   {
+    "n": "Cuatro pistas para un regalo",
+    "k": ["Cuatro pistas,", "un escondite.", "Ábrelas", "en orden."],
+    "a": ["Ahí hace frío todo el año.", "Al abrir se enciende una luz. Si luego se apaga, nadie ha podido demostrarlo.", "De noche te paras delante y ya no recuerdas qué querías.", "Segundo estante, detrás de la mostaza."],
+    "h": "¿Lo encontraste? Buena investigación. La mitad es para mí.",
+    "r": "Prueba. Conservar en frío.",
+    "s": "feder"
+   },
+   {
+    "n": "Lejos",
+    "k": ["¿Cuánto", "camino hay", "de aquí", "hasta ti?"],
+    "a": ["Seiscientos kilómetros, dice el mapa.", "Seis horas, dice el autobús. O sea, ocho.", "Cuatro solapas, dice esta carta.", "Un doblez más, y ya estás aquí."],
+    "h": "Esto lo doblé con mis manos. Ahora está en las tuyas. Más cerca no puede llegar el papel.",
+    "r": "Ábrela despacio. Viene de lejos.",
+    "s": "schraeg"
+   },
+   {
+    "n": "Después de tantos años",
+    "k": ["Conoces", "todas mis", "historias.", "Aquí va una nueva."],
+    "a": ["Esta mañana buscabas las llaves. Las llevabas en la mano. Pasé un minuto entero sin decir nada.", "Todavía te guardo el último trozo. A veces hasta te lo digo.", "Todavía calientas tus pies fríos conmigo. Todavía finjo que me molesta.", "Si alguien me lo preguntara otra vez, esta vez contestaría más rápido."],
+    "h": "Volvería a doblarlo todo igual. Cada pliegue.",
+    "r": "Para los pies más fríos del mundo",
+    "s": "schwung"
+   },
+   {
+    "n": "Entre amigos",
+    "k": ["Esto no es", "una carta", "de amor.", "Bueno. Sí lo es."],
+    "a": ["Sabes dónde está la llave de repuesto y lo que pasó de verdad en la habitación 12.", "Siempre supiste que no iba a durar. Siempre me lo dijiste después.", "Tú contestas. Incluso cuando no puedes hablar.", "El viernes en mi casa. Trae pantuflas y una sospecha."],
+    "h": "Otros encuentran el gran amor. Yo encontré a alguien con quien quejarme de él. Salí ganando.",
+    "r": "Alto secreto. Leer con galletas.",
+    "s": "schwung"
+   }
+  ],
+  "muster": {"satz": 0, "an": "Inés", "von": "Mateo"},
+  "woher": {
+   "h": "De dónde viene la carta de amor doblada",
+   "q": "Fuentes",
+   "copp": [
+    "Unos versos de Connecticut",
+    ["Este paquetito se dobló entre 1800 y 1840 y perteneció a la familia Copp, de Stonington, Connecticut. Hoy está en el National Museum of American History. Leídas en el sentido de las agujas del reloj, sus solapas dicen:"],
+    ["The Heart that you do now behold", "Will break when you these lines unfold", "Even so my Heart with lovesick Pain", "Sore wounded is and broke in Twain"],
+    "En español, más o menos: El corazón que ves aquí se rompe si me abres a mí. Así también, de tanto amar, el mío se fue a quebrar.",
+    "Paquetito de papel doblado de principios del siglo XIX, con un borde en zigzag en tinta marrón y una línea escrita a mano en cada una de sus cuatro solapas"
+   ],
+   "s": [
+    ["Nueve casillas, luego triángulos", ["Así describe el doblado el Metropolitan Museum de Nueva York. Tiene una carta firmada el 14 de febrero de 1826. En algunas se guardaba algo, un mechón de pelo o un anillo."]],
+    ["Un doblado que nació en los bautizos", ["En Alemania, padrinos y madrinas doblaban así las cartas que regalaban en el bautizo, con una moneda en el centro. Los emigrantes probablemente llevaron la costumbre a Pensilvania, y allí se convirtió en carta de amor. En Estados Unidos la llaman «puzzle purse», el monedero rompecabezas."]]
+   ],
+   "blumen": [
+    "Las flores son de 1820",
+    ["Alguien las pintó para el certificado de bautismo de Maria Schaeffer, en el condado de Lancaster, Pensilvania. La hoja está hoy en el museo Cooper Hewitt de Nueva York. Dividimos el tulipán, el corazón y el borde para que cuatro partes se encuentren y formen una flor cuando el papel gira."],
+    "Hoja pintada a mano en 1820 con un gran corazón, un tulipán, flores redondas y tallos curvos en rojo, amarillo, azul y verde"
+   ]
+  },
+  "papier": {
+   "h": "Papel, impresora y qué meter dentro",
+   "l": [
+    ["El papel", "El papel normal de impresora es el que mejor se dobla, de 80 a 90 gramos. La cartulina gruesa se quiebra en los pliegues. El papel color crema parece haber esperado doscientos años en un cajón."],
+    ["¿La impresora solo imprime por una cara?", "Imprime la página 1, dale la vuelta a la hoja como a la página de un libro e imprime la página 2. Prueba antes con papel usado, porque cada impresora toma el papel a su manera."],
+    ["Un regalo en el centro", "La casilla central mide 6,5 centímetros de ancho. Cabe un anillo, una flor prensada, una foto o una de las tarjetitas del recorte."],
+    ["Con tinta de verdad", "Imprime la plantilla en blanco, escribe primero y dobla después. Deja secar la tinta y usa una pluma que no traspase el papel."]
+   ]
+  },
+  "mehr": {
+   "h": "Más para compartir en pareja",
+   "l": [
+    ["siegel", "Una carta por enlace", "Para quien vive lejos: la carta solo se abre cuando se resuelve la adivinanza."],
+    ["brief", "¿Quién escribió la carta de amor?", "Cinco vecinos, una tarjeta sin firma y mucha nieve. Un enigma con una sola solución."],
+    ["valentin", "San Valentín como un caso criminal", "Envía una citación y pasa la noche interrogando sospechosos en pareja."]
+   ]
+  },
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   ["Precio", "gratis, sin registro"],
+   ["Papel", "una hoja, A4 o carta"],
+   ["Abierta", "19,5 centímetros por lado"],
+   ["Doblada", "6,5 centímetros por lado"],
+   ["Palabras", "ocho modelos o las tuyas"],
+   ["Letra", "cinco para elegir"],
+   ["Almacenamiento", "ninguno, todo queda en tu navegador"]
+  ],
+  "faq_h": "Preguntas sobre el doblado",
+  "faq": [
+   {
+    "q": "¿Cómo se dobla una carta para que quede cerrada sin sobre?",
+    "a": "Con una hoja cuadrada y nueve casillas. Se giran las esquinas hasta que aparece un molinillo, luego se ponen las cuatro aspas una sobre otra y se mete la última debajo de la primera. La carta se convierte en su propio sobre."
+   },
+   {
+    "q": "¿Cómo se vuelve a abrir la carta?",
+    "a": "Primero la solapa 1, luego la 2, la 3 y la 4. Ahora tienes un molinillo. Toma dos esquinas opuestas y tira suavemente. El papel gira y se abre solo."
+   },
+   {
+    "q": "¿Cómo imprimo las dos caras en casa?",
+    "a": "Elige impresión a doble cara, voltear por el lado largo, y 100 % o «Tamaño real». El corazón está en la página 1, los versos están en la página 2. Uno o dos milímetros de diferencia no se notan."
+   },
+   {
+    "q": "¿Puede Truth Files leer lo que escribo?",
+    "a": "No. Tus palabras se quedan en tu navegador hasta que cierras la pestaña. El PDF se crea en tu dispositivo y a Truth Files no le llega nada."
+   },
+   {
+    "q": "¿Puedo usar la plantilla en clase o en un taller?",
+    "a": "Sí, imprime todas las que necesites, para la clase, la biblioteca o la mesa de la cocina. Solo te pedimos que no vendas el PDF."
+   },
+   {
+    "q": "¿Por qué aparece la dirección de Truth Files en la hoja?",
+    "a": "Solo está en el recorte, la tira que cortas. En la carta misma solo están tus palabras y las flores pintadas."
+   }
+  ],
+  "verweis": {
+   "h": "Tres cartas para el 14 de febrero",
+   "t": "Una carta para doblar",
+   "p": "Ocho modelos para completar, una sola hoja para imprimir. Doblada como hace dos siglos, se abre solapa a solapa."
+  },
+  "schluss_h": "La carta está doblada. ¿Y qué plan hay para esta noche?"
+ }
+}

@@ -24,12 +24,12 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
-STAND.update({'valentin': 2, 'fern': 2})   # Bildverweise auf die Briefseiten
+STAND.update({'valentin': 3, 'fern': 2})   # Bildverweise auf die Briefseiten
 STAND.update({'tag': 2, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
 STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die rechte Spalte dem Sprachschild Platz
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
@@ -97,7 +97,7 @@ class Themen:
         if d['id'] == 'sofort': return f'<a class="btn big" href="{self.los(l, 2)}">{e(t["btn"])}</a>'
         if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
         if d['id'] == 'hoeren': return f'<a class="btn big" href="{self.los(d["ton"], 2)}">{e(t["btn"])}</a>'
-        if d['id'] in ('schwer', 'einstein', 'brief', 'siegel'): return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(t["btn"])}</a>'
+        if d['id'] in ('schwer', 'einstein', 'brief', 'siegel', 'falt'): return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(t["btn"])}</a>'
         if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
@@ -296,7 +296,7 @@ class Themen:
   </div>
 </section>
 <section class="band paper"><div class="inner"><h2 class="rv">{e(t["a_h"])}</h2><ol class="leitung">{abend}</ol></div></section>
-<section class="band fbrief"><div class="inner zwei"><a class="rv" href="../{self.weg("siegel", l)}" tabindex="-1" aria-hidden="true"><img src="{self.kachel("siegel", l)}" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(zb["h"])}</h2><p class="lead">{e(zb["p"])}</p><p class="tknopf"><a class="btn" href="../{self.weg("siegel", l)}">{e(zb["btn"])}</a></p></div></div></section>'''
+<section class="band fbrief"><div class="inner zwei"><a class="rv" href="../{self.weg("siegel", l)}" tabindex="-1" aria-hidden="true"><img src="{self.kachel("siegel", l)}" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(zb["h"])}</h2><p class="lead">{e(zb["p"])}</p><p class="tknopf"><a class="btn" href="../{self.weg("siegel", l)}">{e(zb["btn"])}</a> <a class="btn ghost" href="../{self.weg("falt", l)}">{e(self.kurz("falt", l))}</a></p></div></div></section>'''
 
     def vfaelle(self, l=None):
         """Fälle der Valentinsseite: alle, zu denen es ein Menü gibt, aufsteigend (so zählt auch lp/valentin.js)."""
@@ -315,7 +315,7 @@ class Themen:
                             'weg': [f'../{b["slug"](l, n)}/' for n in self.vfaelle(l)], 'antw': v['antw'], 'kopiert': v['kopiert'], 'gesichert': v['gesichert'], 'papier': R + 'img/papier.webp', 'siegel': R + 'lp/buch/siegel_w.webp'}, ensure_ascii=False).replace('<', '\\u003c')
         karten = ''.join(f'<li class="rv"><img src="{R}{b["COVER"][n]}.webp" alt="" width="800" height="450" loading="lazy"><h3>{e(ort(n))}</h3><p class="vname">{e(name(n))}</p><dl><dt>{e(t["essen_l"])}</dt><dd>{e(t["menue"][n - 1]["essen"])}</dd><dt>{e(t["musik_l"])}</dt><dd>{e(t["menue"][n - 1]["musik"])}</dd></dl><a href="../{b["slug"](l, n)}/">{e(t["akte_l"])}</a></li>' for n in LAND[l] if n in self.vfaelle())
         abend = ''.join(f'<li><h3>{e(a["h"])}</h3><p>{e(a["p"])}</p></li>' for a in t['abend'])
-        zb = next(x for x in self.D if x['id'] == 'brief')[l]['verweis']['valentin']
+        zb = next(x for x in self.D if x['id'] == 'brief')[l]['verweis']['valentin']; fb = self.kurz('falt', l, 'verweis'); zb = {'h': fb['h'], 'l': zb['l'] + [['falt', fb['t'], fb['p']]]}
         briefe = ''.join(f'<li class="rv"><a href="../{self.weg(k, l)}"><img src="{self.kachel(k, l)}" alt="" width="1280" height="720" loading="lazy"><h3>{e(h)}</h3><p>{e(x)}</p></a></li>' for k, h, x in zb['l'])
         return f'''<section class="band vband" id="vorladung">
   <div class="inner">
@@ -833,12 +833,83 @@ class Themen:
         x = t['saetze']; aus.append(f'<section class="band ssaetze" id="saetze"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><p class="lead rv">{e(x["p"])}</p><div class="sgruppen">' + ''.join(f'<div><h3>{e(h)}</h3><ul>' + ''.join(f'<li><button type="button" class="h{(i + k) % 3}" title="{e(x["nimm"])}">{e(s)}</button></li>' for k, s in enumerate(g)) + '</ul></div>' for i, (h, g) in enumerate(x['g'])) + '</div></div></section>')
         x = t['briefe']; aus.append(f'<section class="band paper sbeispiele" id="beispiele"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><p class="lead rv">{e(x["p"])}</p><div class="sdrei">' + ''.join(f'<article><h3>{e(h)}</h3><div class="sblatt h{i}">{absatz(p)}</div><p class="nurjs"><button type="button" class="btn">{e(x["nimm"])}</button></p></article>' for i, (h, p) in enumerate(x['b'])) + '</div></div></section>')
         x = t['frueher']; s = x['s']; tafel = '<ul class="stafel">' + ''.join(f'<li>{kuvert(i)}<p><b>{e(n)}</b> {e(w)}</p></li>' for i, (n, w) in enumerate(t['marken']) if i) + '</ul>'
-        aus.append(f'<section class="band sfrueher" id="frueher"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><div class="s1800"><div class="sbild">{bild("paket_900", x["alt"], 900, 900)}</div><div><h3>{e(s[0][0])}</h3>{absatz(s[0][1])}{quellen("falten")}</div></div>'
+        aus.append(f'<section class="band sfrueher" id="frueher"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><div class="s1800"><div class="sbild">{bild("paket_900", x["alt"], 900, 900)}</div><div><h3>{e(s[0][0])}</h3>{absatz(s[0][1])}<p class="tknopf"><a class="btn ghost" href="../{self.weg("falt", l)}">{e(self.kurz("falt", l))}</a></p>{quellen("falten")}</div></div>'
                    f'<div class="szwei"><div><h3>{e(s[1][0])}</h3>{absatz(s[1][1])}{quellen("siegel")}</div><div><h3>{e(s[2][0])}</h3>{absatz(s[2][1])}{tafel}{quellen("marken")}</div></div></div></section>')
         x = t['gabe']; g = next(x for x in self.D if x['id'] == 'geschenk')[l]; aus.append(f'<section class="band paper sgabe"><div class="inner"><a class="sgaben rv" href="../{g["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{B}{l}/gutschein.webp" alt="{e(x["alt"])}" width="640" height="905" loading="lazy"><img src="{B}{l}/paket.webp" alt="" width="620" height="620" loading="lazy"></a><div><h2 class="rv">{e(x["h"])}</h2><p class="lead rv">{e(x["p"].format(preis=g["kauf"]["3"][1]))}</p><p class="tknopf rv"><a class="btn big" href="../{g["slug"]}/#kaufen">{e(x["btn"])}</a></p></div></div></section>')
         x = t['spiel']; aus.append(f'<section class="sspiel"><a href="{zu_a}" tabindex="-1" aria-hidden="true"><img src="{B}titel_1100.webp" srcset="{B}titel_1100.webp 1100w, {B}titel_1600.webp 1600w" sizes="100vw" alt="{e(x["alt"])}" width="1600" height="900" loading="lazy"></a><div class="inner"><h2 class="rv">{e(x["h"])}</h2><p class="lead rv">{e(x["p"])}</p><p class="tknopf rv"><a class="btn big" href="{zu_a}">{e(x["btn"])}</a></p></div></section>')
         aus.append(f'<script type="application/json" id="siegel-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>')
         return '\n'.join(aus)
+
+    def falt(self, t, l):
+        """Ein Liebesbrief zum Falten wie um 1800 (lp/falt/): öffnen, beschriften, als PDF drucken, mitfalten. falt.js bewegt den Bogen in 3D; ohne Skript stehen Standbilder, alle Schritte, alle Texte und zwei fertige PDF-Vorlagen da."""
+        b = self.b; d = next(x for x in self.D if x['id'] == 'falt'); B = R + 'lp/falt/'; u, w, f, h, S = t['ui'], t['werk'], t['falten'], t['woher'], t['saetze']; kreuz = lambda x: x.replace('☐ ', '')
+        absatz = lambda x: ''.join(f'<p>{e(y)}</p>' for y in x)
+        quellen = lambda *k: f'<p class="pp-quelle">{e(h["q"])}{chr(160) if l == "fr" else ""}: ' + ', '.join(f'<a href="{e(z)}" rel="noopener">{e(q)}</a>' for n in k for q, z in d['quellen'][n]) + '</p>'
+        vorlage = lambda k: f'{B}{l}/{t["pdf"][k]}.pdf'
+        still = lambda n, alt='', k=' loading="lazy"': f'<img src="{B}{l}/{n}_800.webp" srcset="{B}{l}/{n}_800.webp 800w, {B}{l}/{n}_1400.webp 1400w" sizes="(min-width:860px) 50vw, 100vw" alt="{e(alt)}" width="1400" height="1120"{k}>'
+        zeile = lambda n, m, k='': f'<input type="text" id="pp-{n}" name="{n}" maxlength="{m}" autocapitalize="words"{k}>'; feld = lambda n, m, z=1: f'<textarea id="pp-{n}" name="{n}" rows="{z}" maxlength="{m}"></textarea>'
+        aus = [f"""<section class="pp-start" id="brief">
+  <div class="pp-platz" data-platz="start"><picture><source media="(max-width:859px)" srcset="{B}{l}/start_h_800.webp 800w, {B}{l}/start_h_1200.webp 1200w" sizes="100vw"><source media="(max-aspect-ratio:3/2)" srcset="{B}{l}/start_m_1440.webp"><img src="{B}{l}/start_q_1800.webp" srcset="{B}{l}/start_q_1200.webp 1200w, {B}{l}/start_q_1800.webp 1800w" sizes="100vw" alt="{e(u["alt"])}" width="1800" height="1000" fetchpriority="high"></picture></div>
+  <div class="pp-kopf"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p></div>
+  <div class="pp-lies"><p class="pp-zeile nurjs" aria-live="polite"></p><p class="pp-knoepfe"><button type="button" class="btn big pp-weiter nurjs">{e(u["oeffne"].format(n=1))}</button><a class="btn ghost pp-selbst" href="#schreiben">{e(u["schreib"])}</a><button type="button" class="pp-zurueck nurjs" hidden>{e(u["zurueck"])}</button></p></div>
+</section>"""]
+
+        # Schreiben: links dreht sich der Bogen mit, rechts das Formular
+        saetze = ''.join(f'<label><input type="radio" name="satz" value="{i}"{" checked" if not i else ""}><span>{e(s["n"])}</span></label>' for i, s in enumerate(S))
+        klappen = ''.join(f'<li><label for="pp-k{i}"><b aria-hidden="true">{i + 1}</b><span class="nurhoer">{e(u["klappe"].format(n=i + 1))}</span></label>{feld(f"k{i}", 60)}</li>' for i in range(4))
+        arme = ''.join(f'<li><label for="pp-a{i}"><b aria-hidden="true">{i + 1}</b><span class="nurhoer">{e(u["arm"].format(n=i + 1))}</span></label>{feld(f"a{i}", 150, 2)}</li>' for i in range(4))
+        haende = ''.join(f'<label><input type="radio" name="hand" value="{k}"{" checked" if not i else ""}><span><b class="pp-h-{k}">{e(min(t["muster"]["an"], t["muster"]["von"], key=len))}</b>{e(n)}</span></label>' for i, (k, n) in enumerate(zip(('feder', 'schraeg', 'schwung', 'flink', 'schule'), u['haende'])))
+        us = l == 'en'; karte = t['karte']
+        karten = ''.join(f'<label class="pp-haken"><input type="checkbox" name="karte" value="{k}"{" checked" if k != "gutschein" else ""}><span>{e(karte[k][0])}</span></label>' for k in ('krimi', 'antwort', 'gutschein'))
+        aus.append(f"""<section class="pp-werk" id="schreiben">
+  <div class="pp-steht"><div class="pp-platz" data-platz="werk">{still("zu")}</div></div>
+  <div class="pp-pult"><h2>{e(w["h"])}</h2><p class="lead">{e(w["p"])}</p>
+    <noscript><p class="pp-ohne">{e(u["ohne"])}</p></noscript>
+    <form class="pp-form nurjs" novalidate autocomplete="off">
+      <fieldset class="pp-wahl"><legend>{e(u["worte"])}</legend><div>{saetze}</div><p class="pp-meld" role="status"></p></fieldset>
+      <div class="pp-paar"><label>{e(u["an"])}{zeile("an", 40, f' placeholder="{e(u["an_p"])}"')}</label><label>{e(u["von"])}{zeile("von", 40, f' placeholder="{e(u["von_p"])}"')}</label></div>
+      <fieldset class="pp-teil"><legend>{e(u["aussen"])}</legend><p>{e(u["aussen_p"])}</p><ol>{klappen}</ol></fieldset>
+      <fieldset class="pp-teil"><legend>{e(u["innen"])}</legend><p>{e(u["innen_p"])}</p><ol>{arme}</ol></fieldset>
+      <div class="pp-feld"><label for="pp-herz">{e(u["herz"])}</label><p>{e(u["herz_p"])}</p>{feld("herz", 260, 3)}</div>
+      <div class="pp-feld"><label for="pp-klein">{e(u["klein"])}</label>{feld("klein", 90)}</div>
+      <fieldset class="pp-hand"><legend>{e(u["hand"])}</legend><div>{haende}</div></fieldset>
+      <p class="pp-leer"><button type="button" class="pp-neu">{e(u["neu"])}</button></p>
+      <div class="pp-druck">
+        <fieldset class="pp-blatt"><legend>{e(u["papier"])}</legend><div><label><input type="radio" name="papier" value="letter"{" checked" if us else ""}><span>{e(u["letter"])}</span></label><label><input type="radio" name="papier" value="a4"{"" if us else " checked"}><span>{e(u["a4"])}</span></label></div></fieldset>
+        <label class="pp-haken"><input type="checkbox" name="linien" checked><span>{e(u["linien"])}</span></label>
+        <fieldset class="pp-karten"><legend>{e(u["karten"])}</legend><p>{e(u["karten_p"])}</p>{karten}<p class="pp-gut nurweb" hidden>{e(karte["gutschein"][4])} <a href="../{self.weg("geschenk", l)}">{e(karte["gutschein"][5])}</a></p></fieldset>
+        <button type="submit" class="btn big pp-pdf">{e(u["pdf"])}</button><p class="pp-stand" role="status"></p><p class="pp-danach" hidden><a class="btn" download>{e(u["noch"])}</a> <button type="button" class="btn pp-teilen" hidden>{e(u["teilen"])}</button></p>
+      </div>
+    </form>
+    <ul class="pp-vorlage"><li><a href="{vorlage("leer")}" download>{e(u["leer"])}</a> (PDF)</li><li><a href="{vorlage("alt")}" download>{e(u["verse"])}</a> (PDF)</li></ul>
+  </div>
+</section>""")
+
+        # Mitfalten: ein Schritt auf einmal, darunter alle neun mit Bild
+        aus.append(f"""<section class="pp-falten" id="falten">
+  <div class="pp-fuehrung"><h2>{e(f["h"])}</h2><p class="lead">{e(f["p"])}</p>
+    <div class="pp-schritt nurjs"><p class="pp-nr"></p><div class="pp-jetzt" aria-live="polite"></div><p class="pp-knoepfe"><button type="button" class="btn big pp-vor">{e(u["weiter"])}</button><button type="button" class="btn ghost pp-wieder">{e(u["wieder"])}</button><button type="button" class="pp-rueck">{e(u["rueck"])}</button></p></div></div>
+  <div class="pp-steht"><div class="pp-platz" data-platz="falten">{still("flach")}</div></div>
+</section>
+<section class="band paper pp-neun" id="schritte"><div class="inner"><h2 class="rv">{e(f["alle"])}</h2><ol class="pp-schritte">""" + ''.join(f'<li id="schritt-{i}"><img src="{B}{l}/{t["pdf"]["bild"]}{i}.webp" alt="{e(f["bilder"][i - 1])}" width="640" height="560" loading="lazy"><h3><b>{i}</b> {e(x)}</h3><p>{e(p)}</p><button type="button" class="nurjs">{e(u["zeig"])}</button></li>' for i, (x, p) in enumerate(f['s'], 1)) + '</ol></div></section>')
+
+        # Was hineinschreiben: alle acht Vorlagen zum Lesen und Übernehmen
+        x = t['worte']
+        def worte(i, s): return f'<details{" open" if not i else ""}><summary><h3>{e(s["n"])}</h3><span>{e(" ".join(s["k"]))}</span></summary><div class="pp-satz"><div><h4>{e(x["a"])}</h4><ol>{"".join(f"<li>{e(kreuz(y))}</li>" for y in s["a"])}</ol></div><div><h4>{e(x["h2"])}</h4><p class="pp-h-{s["s"]}">{e(s["h"])}</p><button type="button" class="btn nurjs" data-satz="{i}">{e(x["nimm"])}</button></div></div></details>'
+        aus.append(f'<section class="band pp-worte" id="worte"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><p class="lead rv">{e(x["p"])}</p><div class="pp-liste">' + ''.join(worte(i, s) for i, s in enumerate(S)) + '</div></div></section>')
+
+        # Herkunft: das Päckchen der Familie Copp mit seinem Vers, die Faltung, die Blumen von 1820
+        c, bl = h['copp'], h['blumen']
+        aus.append(f"""<section class="band paper pp-woher" id="woher"><div class="inner"><h2 class="rv">{e(h["h"])}</h2>
+  <div class="pp-copp"><img class="rv" src="{B}bild/copp_1000.webp" srcset="{B}bild/copp_600.webp 600w, {B}bild/copp_1000.webp 1000w" sizes="(min-width:860px) 44vw, 92vw" alt="{e(c[4])}" width="1000" height="1000" loading="lazy"><div><h3>{e(c[0])}</h3>{absatz(c[1])}<blockquote lang="en">{"<br>".join(e(y) for y in c[2])}</blockquote><p>{e(c[3])}</p>{quellen("copp")}</div></div>
+  <div class="pp-zwei"><div><h3>{e(h["s"][0][0])}</h3>{absatz(h["s"][0][1])}{quellen("met")}</div><div><h3>{e(h["s"][1][0])}</h3>{absatz(h["s"][1][1])}{quellen("alt")}</div></div>
+  <div class="pp-blumen"><div><h3>{e(bl[0])}</h3>{absatz(bl[1])}{quellen("blumen")}</div><img class="rv" src="{B}bild/blumen_1100.webp" srcset="{B}bild/blumen_700.webp 700w, {B}bild/blumen_1100.webp 1100w" sizes="(min-width:860px) 50vw, 92vw" alt="{e(bl[2])}" width="1100" height="906" loading="lazy"></div>
+</div></section>""")
+        x = t['papier']; aus.append(f'<section class="band pp-papier" id="papier"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><dl>' + ''.join(f'<div class="rv"><dt>{e(k)}</dt><dd>{e(y)}</dd></div>' for k, y in x['l']) + f'</dl><p class="tknopf rv"><a class="btn big nurjs" href="#schreiben">{e(u["schreib"])}</a> <a class="btn ghost" href="{vorlage("leer")}" download>{e(u["leer"])}</a></p></div></section>')
+        kacheln = {'siegel': f'lp/brief/{l}/siegel', 'brief': 'lp/brief/titel', 'valentin': next(y['bild'] for y in self.D if y['id'] == 'valentin').replace('{l}', l)}; x = t['mehr']
+        aus.append(f'<section class="band paper pp-mehr"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><ul>' + ''.join(f'<li class="rv"><a href="../{self.weg(k, l)}"><img src="{R}{kacheln[k]}.webp" alt="" width="1280" height="720" loading="lazy"><h3>{e(y)}</h3><p>{e(p)}</p></a></li>' for k, y, p in x['l']) + '</ul></div></section>')
+        daten = {'l': l, 'ui': {k: v for k, v in u.items() if k not in ('alt', 'ohne', 'aussen', 'aussen_p', 'innen', 'innen_p', 'karten_p', 'haende', 'zeig')}, 'saetze': [{k: s[k] for k in ('k', 'a', 'h', 'r', 's')} for s in S], 'muster': t['muster'], 'pdf': t['pdf'], 'karte': karte, 'schritte': f['s'], 'qr': d['qr'][l]}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="falt-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
 
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
@@ -971,7 +1042,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -1005,6 +1076,9 @@ class Themen:
         if d['id'] in ('brief', 'siegel'):   # beide beginnen mit einem eigenen Kopf
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); hin = lambda n, k: f'<link rel="preload" href="{R}lp/brief/{n[0][0]}.webp" as="image" imagesrcset="{", ".join(f"{R}lp/brief/{x}.webp {w}w" for x, w in n)}" imagesizes="100vw" media="{k}" fetchpriority="high">'
             out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>\n', (hin([('hoch_760', 760), ('hoch_1080', 1080)], '(max-width:899px) and (min-height:501px),(max-width:639px)') + '\n' + hin([('titel_1100', 1100), ('titel_1600', 1600)], ZWEISPALTIG) + '\n') if d['id'] == 'brief' else '', out, count=1)
+        if d['id'] == 'falt':   # die Seite beginnt mit dem gefalteten Brief auf dem Tisch
+            hin = lambda n, k: f'<link rel="preload" href="{R}lp/falt/{l}/{n[0][0]}.webp" as="image" imagesrcset="{", ".join(f"{R}lp/falt/{l}/{x}.webp {w}w" for x, w in n)}" imagesizes="100vw" media="{k}" fetchpriority="high">'
+            out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin([('start_h_800', 800), ('start_h_1200', 1200)], '(max-width:859px)') + '\n' + hin([('start_q_1200', 1200), ('start_q_1800', 1800)], '(min-width:860px) and (min-aspect-ratio:301/200)') + '\n' + hin([('start_m_1440', 1440)], '(min-width:860px) and (max-aspect-ratio:3/2)'), out, count=1)
         if d['id'] == 'siegel':   # die Linkvorschau spricht die Person an, die den Brief bekommt
             for k, v in (('title', t['og_titel']), ('description', t['og_text'])): out = re.sub(rf'(<meta property="og:{k}" content=")[^"]*', lambda m: m[1] + e(v), out, count=1)
         if d['id'] in EIGENE:

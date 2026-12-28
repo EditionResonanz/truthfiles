@@ -1,0 +1,282 @@
+/* Liebesbrief zum Falten wie um 1800 (tools/themen.py falt(), falt.js, druck.js): ein Bogen Papier auf dem Tisch, der sich öffnen, beschriften, drucken und mitfalten lässt */
+@font-face{font-family:"TF Feder";src:url(../../fonts/meddon-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"TF Schraeg";src:url(../../fonts/labelleaurore-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"TF Schwung";src:url(schwung.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"TF Flink";src:url(flink.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"TF Schule";src:url(schule.woff2) format("woff2");font-display:swap}
+.t-falt{overflow-anchor:none;--rot:#a3301d;--tinte:#33211a}
+.t-falt .langbar{position:absolute}
+.t-falt [hidden]{display:none!important}
+.t-falt :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.t-falt .paper :focus-visible,.pp-pult :focus-visible{outline-color:#8e1b1b}
+.t-falt button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nurhoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (scripting:none){.t-falt .nurjs{display:none!important}}
+.pp-h-feder{font-family:"TF Feder",cursive;font-size:.72em}
+.pp-h-schraeg{font-family:"TF Schraeg",cursive;font-size:1.06em}
+.pp-h-schwung{font-family:"TF Schwung",cursive;font-size:1.16em}
+.pp-h-flink{font-family:"TF Flink",cursive;font-size:.9em}
+.pp-h-schule{font-family:"TF Schule",cursive;font-size:.78em}
+
+/* ---------- Bühne: eine Leinwand, die in den Abschnitt umzieht, der zu sehen ist ---------- */
+.pp-platz{position:absolute;inset:0;overflow:hidden;background:#0c0705}
+.pp-platz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp-platz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pp-platz.lebt img{visibility:hidden}
+.ohne3d .pp-zeile,.ohne3d .pp-weiter,.ohne3d .pp-falten,.ohne3d .pp-schritte button{display:none}
+.pp-platz canvas.fass{cursor:grab}
+.pp-platz canvas.zieht{cursor:grabbing}
+.pp-ton{position:absolute;right:14px;bottom:14px;z-index:3;width:44px;height:44px;border:1px solid rgba(233,223,204,.4);border-radius:50%;background:rgba(12,7,5,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efe4d0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5zM15.5 9a4.2 4.2 0 010 6M18 6.6a7.6 7.6 0 010 10.8'/%3E%3C/svg%3E") 50%/22px no-repeat;cursor:pointer}
+.pp-ton[aria-pressed=false]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efe4d0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5zM16 9.6l4.8 4.8M20.8 9.6L16 14.4'/%3E%3C/svg%3E")}
+.pp-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.pp-zurueck,.pp-rueck{min-height:44px;padding:8px 12px;border:0;background:none;color:#f3dcae;font:600 16.5px/1.3 var(--sans);text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(201,162,92,.7);cursor:pointer}
+.pp-rueck[disabled]{opacity:.38;cursor:default}
+
+/* ---------- Oben ---------- */
+.pp-start{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:74px 0 30px;background:#0c0705}
+body:has(.langbar) .pp-start{padding-top:calc(76px + var(--sprachschild,62px))}
+.pp-kopf{padding:0 20px;position:relative;z-index:2}
+.pp-kopf h1{font:900 clamp(31px,8.6vw,48px)/1.05 var(--serif);letter-spacing:-.014em;text-wrap:balance;hyphens:manual;max-width:15em}
+.pp-kopf .lead{margin-top:12px;font-size:17.5px;line-height:1.5;color:#eadfcb;text-wrap:pretty;max-width:36em}
+.pp-start .pp-platz{position:relative;inset:auto;order:1;height:min(92vw,46svh);margin-top:4px}
+.pp-lies{order:2;position:relative;z-index:2;padding:0 20px}
+.pp-zeile{display:flex;align-items:baseline;gap:12px;min-height:2.7em;color:#f8eed9;font:italic 400 clamp(19px,5.2vw,24px)/1.34 var(--serif);text-wrap:balance}
+.pp-zeilen{display:grid}
+.pp-zeilen>*{grid-area:1/1}
+.pp-geist{visibility:hidden}
+.pp-zeile b{flex:none;color:#e0714f;font:700 1.15em/1 var(--serif)}
+.pp-lies .pp-knoepfe{margin-top:14px}
+@media (min-width:860px){
+  .pp-start,body:has(.langbar) .pp-start{display:grid;grid-template-rows:1fr auto auto 1.1fr;grid-template-columns:minmax(0,1fr);min-height:min(100svh,900px);padding:96px clamp(24px,5vw,84px) 48px}
+  .pp-start .pp-platz{position:absolute;inset:0;height:auto;margin:0;z-index:0}
+  .pp-start .pp-platz::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,7,5,.93) 0,rgba(12,7,5,.8) 26%,rgba(12,7,5,.34) 45%,transparent 58%),linear-gradient(0deg,rgba(12,7,5,.8),transparent 16%)}
+  .pp-kopf{grid-row:2;padding:0;max-width:min(600px,40vw)}
+  .pp-kopf h1{font-size:clamp(38px,4.5vw,68px)}
+  .pp-kopf .lead{margin-top:18px;font-size:clamp(17.5px,1.35vw,20px);max-width:28em}
+  .pp-lies{grid-row:3;padding:0;margin-top:26px;max-width:min(560px,40vw)}
+  .pp-lies .pp-knoepfe{width:min(560px,42vw)}   /* drei Knöpfe in einer Reihe brauchen etwas mehr als die Textspalte */
+  .t-falt .pp-lies .pp-zurueck[hidden]{display:block!important;visibility:hidden}
+  .pp-zeile{min-height:2.9em;font-size:clamp(20px,1.9vw,27px)}
+}
+/* Am Handy zuerst der Brief und der Knopf, die Erklärung darunter: So passt beides auf den ersten Bildschirm */
+@media (max-width:639px),(max-width:859px) and (min-height:501px){
+  .pp-kopf{display:contents}
+  .pp-kopf h1{padding:0 20px}
+  .pp-kopf .lead{order:3;margin-top:20px;padding:0 20px}
+  .pp-lies{margin-top:8px}
+}
+@media (max-width:859px){.pp-geist:last-child{display:none}.pp-start .pp-platz img{object-fit:contain}}
+@media (min-width:860px) and (max-width:1339px){.pp-lies .pp-knoepfe{align-content:flex-start;min-height:150px}}
+/* flache Fenster am Laptop: kleiner setzen und dem offenen Sprachschild Platz lassen */
+@media (min-width:860px) and (max-height:700px){
+  .pp-start{padding-top:78px;padding-bottom:26px}
+  body:has(.langbar) .pp-start{padding-top:calc(76px + var(--sprachschild,62px));padding-bottom:26px}
+  .pp-kopf h1{font-size:clamp(34px,3.7vw,50px)}
+  .pp-kopf .lead{margin-top:12px;font-size:17px;line-height:1.45}
+  .pp-lies{margin-top:12px}
+  .pp-lies .pp-knoepfe{margin-top:8px}
+  .pp-zeile{min-height:2.76em;font-size:20px}
+}
+@media (min-width:640px) and (max-width:859px) and (max-height:500px){
+  .pp-start,body:has(.langbar) .pp-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:auto 1fr;gap:0 10px;padding:calc(72px + var(--sprachschild,0px)) 0 16px}
+  .pp-kopf{grid-area:1/1;padding-right:0}
+  .pp-kopf h1{font-size:26px}
+  .pp-kopf .lead{margin-top:8px;font-size:15px;line-height:1.38}
+  .pp-lies{grid-area:2/1;padding-right:0;margin-top:8px}
+  .pp-zeile{font-size:18px;min-height:2.8em}
+  .pp-start .pp-platz{grid-area:1/2/3/3;align-self:start;height:calc(100svh - 72px);min-height:240px;margin:0}
+}
+
+/* ---------- Schreiben: links dreht sich der Bogen mit, rechts das Formular ---------- */
+.pp-werk,.pp-falten{position:relative;background:#0c0705}
+.pp-steht{position:sticky;top:0;z-index:4;height:min(38svh,340px);box-shadow:0 10px 24px rgba(12,7,5,.45)}
+.pp-pult{position:relative;padding:44px 20px 56px;background:#e9dfcc url(../../img/papier.webp) 50% 0/900px;color:#241a12}
+.pp-pult h2{font:900 clamp(30px,8vw,44px)/1.06 var(--serif);text-wrap:balance}
+.pp-pult .lead{margin-top:12px;color:#4a3b2c;font-size:18px;line-height:1.5}
+.pp-form{margin-top:26px}
+.pp-form fieldset{min-width:0;padding:0;border:0}
+.pp-form legend,.pp-feld>label,.pp-paar label{padding:0;color:#241a12;font:700 19px/1.3 var(--serif)}
+.pp-teil>p,.pp-feld>p,.pp-karten>p{margin-top:3px;color:#5a4834;font-size:15.5px;line-height:1.45}
+.pp-form input[type=text],.pp-form textarea{display:block;width:100%;min-width:0;padding:11px 13px;border:1px solid #9b7f5a;border-radius:2px;background:#fbf6ea;color:#241a12;font:17px/1.42 var(--sans);transition:border-color .2s,box-shadow .2s}
+.pp-form textarea{resize:none;overflow:hidden;field-sizing:content}
+.pp-form input[type=text]:focus,.pp-form textarea:focus{outline:0;border-color:#8e1b1b;box-shadow:0 0 0 2px #8e1b1b}
+.pp-form ::placeholder{color:#7d6a52;opacity:1}
+.pp-form .zulang{border-color:#8e1b1b;background:#fbeae2}
+.pp-wahl>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.pp-wahl label,.pp-hand label,.pp-blatt label{position:relative;cursor:pointer}
+.pp-form input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.pp-wahl span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #9b7f5a;border-radius:2px;background:#f6eedd;font:600 15.5px/1.25 var(--sans);transition:background .2s,color .2s}
+.pp-wahl label:hover span{background:#fffaf0}
+.pp-wahl input:checked+span,.pp-blatt input:checked+span{border-color:#8e1b1b;background:#8e1b1b;color:#fbf3e2}
+.pp-form input:focus-visible+span{outline:3px solid #8e1b1b;outline-offset:2px}
+.pp-meld{margin-top:10px;color:#4a3b2c;font-size:16px;line-height:1.45}
+.pp-meld:empty{margin:0}
+.pp-meld button,.pp-neu{min-height:44px;padding:6px 2px;border:0;background:none;color:#8e1b1b;font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pp-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.pp-paar input{margin-top:7px;font-weight:400}
+.pp-teil,.pp-feld,.pp-hand{margin-top:28px!important}
+.pp-teil ol{list-style:none;display:grid;gap:9px;margin-top:12px}
+.pp-teil li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center}
+.pp-teil li label{color:var(--rot);font:900 27px/1 var(--serif);cursor:pointer}
+.pp-feld>label{display:block}
+.pp-feld input,.pp-feld textarea{margin-top:9px}
+.pp-hand>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:12px}
+.pp-hand label{grid-column:span 2}
+.pp-hand label:nth-child(n+4){grid-column:span 3}
+.pp-hand label>span{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:86px;padding:6px 6px 9px;border:1px solid #9b7f5a;border-radius:2px;background:#fbf6ea;color:#5a4834;font:600 14.5px/1.2 var(--sans);overflow:hidden}
+.pp-hand b{display:grid;place-items:center;flex:1;max-width:100%;color:var(--tinte);font-weight:400;line-height:1.1;white-space:nowrap}
+.pp-hand .pp-h-feder{font-size:21px}.pp-hand .pp-h-schraeg{font-size:29px}.pp-hand .pp-h-schwung{font-size:31px}.pp-hand .pp-h-flink{font-size:25px}.pp-hand .pp-h-schule{font-size:22px}
+.pp-hand input:checked+span{border-color:#8e1b1b;box-shadow:inset 0 0 0 2px #8e1b1b;color:#8e1b1b}
+.pp-leer{margin-top:12px}
+.pp-druck{margin-top:22px;padding-top:26px;border-top:2px dashed #a5886a}
+.pp-blatt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.pp-blatt legend{float:left}
+.pp-blatt>div{display:flex}
+.pp-blatt label span{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid #9b7f5a;background:#f6eedd;font:600 15.5px/1.2 var(--sans)}
+.pp-blatt label+label span{border-left:0}
+.pp-haken{display:flex;align-items:center;gap:12px;min-height:44px;font:500 16.5px/1.35 var(--sans);cursor:pointer}
+.pp-haken input{flex:none;width:22px;height:22px;accent-color:#8e1b1b}
+.pp-karten{margin-top:14px!important}
+.pp-karten>p{margin-bottom:6px}
+.pp-karten .pp-gut{margin:4px 0 0 34px}
+.pp-gut a{color:#8e1b1b;font-weight:600}
+.pp-bogen{display:block;width:min(100%,300px);height:auto;margin:22px auto 0;background:#fff;box-shadow:0 1px 2px rgba(60,40,20,.4),0 14px 30px rgba(60,40,20,.28);transform:rotate(-.8deg)}
+.pp-form .btn.big{width:100%;margin-top:22px;text-align:center}
+.pp-stand{margin-top:14px;color:#241a12;font-size:17px;line-height:1.5}
+.pp-stand:empty{margin:0}
+.pp-danach{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.pp-pult .pp-danach .btn{border:1px solid #8e1b1b;background:none;color:#8e1b1b;box-shadow:none}
+.pp-vorlage{margin-top:22px;padding:0;list-style:none;color:#4a3b2c;font-size:17px;line-height:1.5}
+.pp-vorlage li{padding:7px 0}
+.pp-vorlage a{color:#8e1b1b;font-weight:600;text-underline-offset:4px}
+.pp-ohne{margin-top:18px;padding:16px 18px;border-left:3px solid #8e1b1b;background:#f6eedd;font-size:17px;line-height:1.5}
+@media (min-width:860px){
+  .pp-werk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+  .pp-steht{height:100svh;box-shadow:none}
+  .pp-pult{padding:clamp(64px,7vw,104px) clamp(28px,4.4vw,76px)}
+  .pp-pult>*{max-width:620px}
+  .pp-pult h2{font-size:clamp(34px,3.7vw,54px)}
+  .pp-hand>div{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .pp-hand label,.pp-hand label:nth-child(n+4){grid-column:auto}
+}
+@media (min-width:640px) and (max-width:859px) and (max-height:500px){
+  .pp-werk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .pp-werk .pp-steht{height:100svh}
+}
+
+/* ---------- Mitfalten ---------- */
+.pp-falten{color:#efe4d0}
+.pp-fuehrung{padding:52px 20px 20px}
+.pp-fuehrung h2{font:900 clamp(29px,7.6vw,44px)/1.08 var(--serif);text-wrap:balance}
+.pp-fuehrung .lead{margin-top:12px;font-size:18px;line-height:1.5;color:#dccfb9}
+.pp-falten .pp-steht{position:relative;height:min(100vw,52svh);box-shadow:none}
+.pp-schritt{margin-top:22px}
+.pp-nr{color:var(--brass);font:17px/1.3 var(--type)}
+.pp-jetzt{min-height:11.2em}
+.pp-jetzt h3{margin-top:4px;font:900 clamp(25px,6.4vw,34px)/1.12 var(--serif);text-wrap:balance}
+.pp-jetzt p{margin-top:9px;font-size:17.5px;line-height:1.52;color:#eadfcb}
+@media (max-width:859px){
+  .pp-falten{display:flex;flex-direction:column}
+  .pp-fuehrung{display:contents}
+  .pp-fuehrung>*{padding:0 20px}
+  .pp-fuehrung h2{padding-top:52px}
+  .pp-falten .pp-steht{order:1;margin-top:14px}
+  .pp-falten .pp-schritt{order:2;margin:0;padding:14px 20px 44px}
+}
+@media (min-width:860px){
+  .pp-falten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr)}
+  .pp-falten .pp-steht{height:min(100svh,900px);position:sticky}
+  .pp-fuehrung{display:flex;flex-direction:column;justify-content:center;min-height:min(100svh,900px);padding:56px clamp(28px,3vw,56px) 56px clamp(24px,5vw,84px)}
+  .pp-fuehrung h2{font-size:clamp(32px,3.4vw,52px)}
+  .pp-schritt{margin-top:clamp(20px,3vw,40px);padding-top:clamp(18px,2.4vw,32px);border-top:1px solid rgba(201,162,92,.35)}
+  .pp-jetzt h3{font-size:clamp(25px,2.3vw,34px)}
+}
+@media (min-width:640px) and (max-width:859px) and (max-height:500px){
+  .pp-falten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pp-fuehrung{display:block;padding:20px 10px 20px 20px}
+  .pp-fuehrung>*,.pp-falten .pp-schritt{padding:0}
+  .pp-falten .pp-schritt{margin-top:14px}
+  .pp-falten .pp-steht{height:100svh;margin:0;position:sticky}
+}
+/* Handy quer: Schritt, Text und Knopf passen zusammen auf einen Bildschirm, das Papier bleibt daneben stehen */
+@media (min-width:640px) and (max-height:500px){
+  .pp-pult{padding:26px 24px 40px 22px}
+  .pp-pult h2{font-size:28px}
+  .pp-pult .lead{margin-top:6px;font-size:16px;line-height:1.42}
+  .pp-fuehrung{display:block;min-height:0;padding:14px 14px 14px 22px}
+  .pp-fuehrung h2{padding-top:0;font-size:22px}
+  .pp-fuehrung .lead{margin-top:5px;font-size:14.5px;line-height:1.4}
+  .pp-falten .pp-schritt{margin-top:9px;padding-top:0;border:0}
+  .pp-nr{font-size:14.5px;line-height:1.2}
+  .pp-jetzt{min-height:104px}
+  .pp-jetzt h3{margin-top:1px;font-size:19.5px}
+  .pp-jetzt p{margin-top:3px;font-size:14.5px;line-height:1.4}
+  .pp-falten .pp-schritt .pp-knoepfe{gap:6px 9px;margin-top:8px}
+  .pp-falten .pp-knoepfe .btn{min-height:44px;padding:8px 14px;font-size:15px}
+  .pp-falten .pp-rueck{padding:8px 5px;font-size:15px}
+}
+
+/* Alle neun Schritte auf Papier */
+.pp-schritte{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:40px 30px;margin-top:clamp(26px,3.6vw,52px)}
+.pp-schritte img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 14px}
+.pp-schritte h3{color:#1a120c;font:900 clamp(19px,1.6vw,24px)/1.16 var(--serif)}
+.pp-schritte h3 b{color:var(--rot)}
+.pp-schritte p{margin-top:6px;color:#4a3b2c;font-size:16.5px;line-height:1.48}
+.pp-schritte button{justify-self:start;min-height:44px;padding:6px 0;border:0;background:none;color:#8e1b1b;font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (min-width:860px){
+  .pp-schritte{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px clamp(26px,3.4vw,56px)}
+  .pp-schritte img{max-width:none;margin-bottom:16px}
+}
+
+/* Was hineinschreiben */
+.pp-liste{margin-top:clamp(24px,3vw,44px);border-top:1px solid rgba(201,162,92,.3)}
+.pp-liste details{border-bottom:1px solid rgba(201,162,92,.3)}
+.pp-liste summary{position:relative;display:block;padding:18px 44px 18px 0;cursor:pointer;list-style:none}
+.pp-liste summary::-webkit-details-marker{display:none}
+.pp-liste summary::after{content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;margin-top:-9px;border:solid var(--brass);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.pp-liste details[open] summary::after{margin-top:-3px;transform:rotate(225deg)}
+.pp-liste h3{font:900 clamp(21px,2vw,28px)/1.2 var(--serif);color:#f6ecd8}
+.pp-liste summary span{display:block;margin-top:4px;color:#d9c7a6;font:italic 400 17.5px/1.45 var(--serif)}
+.pp-satz{display:grid;gap:22px;padding:4px 0 30px}
+.pp-satz h4{color:var(--brass);font:16.5px/1.3 var(--type)}
+.pp-satz ol{margin:10px 0 0 1.25em;color:#eadfcb;font-size:17px;line-height:1.55}
+.pp-satz li{padding-left:.3em}
+.pp-satz li+li{margin-top:5px}
+.pp-satz li::marker{color:#e0714f;font:700 18px var(--serif)}
+.pp-satz div>p{margin-top:10px;color:#fbf3e2;line-height:1.5}
+.pp-satz .pp-h-feder{font-size:20px;line-height:1.9}.pp-satz .pp-h-schraeg{font-size:28px;line-height:1.36}.pp-satz .pp-h-schwung{font-size:31px;line-height:1.24}.pp-satz .pp-h-flink{font-size:24px}.pp-satz .pp-h-schule{font-size:21px;line-height:1.6}
+.pp-satz .btn{margin-top:18px}
+@media (min-width:860px){.pp-satz{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,84px)}}
+
+/* Herkunft */
+.pp-copp{display:grid;gap:26px;margin-top:clamp(24px,3.4vw,50px)}
+.pp-copp img{width:100%;height:auto;box-shadow:0 22px 44px rgba(60,40,20,.4)}
+.pp-woher h3{color:#1a120c;font:900 clamp(23px,2.2vw,32px)/1.15 var(--serif);text-wrap:balance}
+.pp-woher p{margin-top:12px;color:#3f3226;font-size:17.5px;line-height:1.56}
+.pp-woher blockquote{margin:18px 0 6px;padding-left:18px;border-left:3px solid var(--rot);color:#1a120c;font:italic 400 clamp(20px,1.9vw,26px)/1.5 var(--serif)}
+@media (max-width:480px){.pp-woher blockquote{font-size:min(20px,4.75vw)}}
+.pp-woher .pp-quelle{color:#6b553d;font-size:15px}
+.pp-quelle a{color:inherit;text-underline-offset:3px}
+.pp-zwei{display:grid;gap:34px;margin-top:clamp(38px,5vw,72px)}
+.pp-blumen{display:grid;gap:24px;margin-top:clamp(38px,5vw,72px)}
+.pp-blumen img{width:100%;height:auto;mix-blend-mode:multiply}
+@media (min-width:860px){
+  .pp-copp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,84px);align-items:center}
+  .pp-zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,84px)}
+  .pp-blumen{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,5vw,84px);align-items:center}
+}
+
+/* Papier und Drucker */
+.pp-papier dl{display:grid;gap:26px;margin-top:clamp(24px,3.4vw,50px)}
+.pp-papier dt{color:#f6ecd8;font:900 clamp(21px,1.9vw,27px)/1.2 var(--serif)}
+.pp-papier dd{margin-top:8px;color:#dccfb9;font-size:17.5px;line-height:1.56}
+@media (min-width:860px){.pp-papier dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(36px,5vw,84px)}}
+
+.pp-mehr ul{list-style:none;display:grid;gap:30px;margin-top:clamp(24px,3.4vw,50px)}
+.pp-mehr a{display:block;color:inherit;text-decoration:none}
+.pp-mehr img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;box-shadow:0 14px 30px rgba(60,40,20,.35)}
+.pp-mehr h3{margin-top:14px;color:#1a120c;font:900 clamp(21px,1.8vw,26px)/1.2 var(--serif);text-decoration:underline;text-decoration-color:rgba(142,27,27,.5);text-underline-offset:5px}
+.pp-mehr a:hover h3{text-decoration-color:#8e1b1b}
+.pp-mehr p{margin-top:6px;color:#4a3b2c;font-size:16.5px;line-height:1.5}
+@media (min-width:860px){.pp-mehr ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}}
+@media (max-width:350px){.pp-hand label{grid-column:span 3}.pp-hand label:nth-child(5){grid-column:span 6}.pp-kopf,.pp-lies{padding-left:16px;padding-right:16px}}
