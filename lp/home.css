@@ -85,7 +85,7 @@ body.home{background:var(--ink)}
 .hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,9,8,.85) 0%,rgba(11,9,8,.55) 40%,rgba(11,9,8,0) 70%);transition:opacity .9s}
 .hwrap.s1 .hshade{opacity:0}
 /* Titel */
-.htitle{position:absolute;z-index:2;left:0;right:0;bottom:0;top:0;display:flex;flex-direction:column;justify-content:center;padding:110px max(22px,6vw) 90px;max-width:900px;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.htitle{position:absolute;z-index:2;left:0;right:0;bottom:0;top:0;display:flex;flex-direction:column;justify-content:center;padding:110px max(22px,6vw) 90px;max-width:calc(800px + 12vw);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .htitle h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,7vw,104px);line-height:.98;letter-spacing:-.01em;text-shadow:0 4px 40px #000,0 2px 6px rgba(0,0,0,.8)}
 .htitle h1 em{font-style:italic;font-weight:400;color:#c4302b;text-shadow:0 0 30px rgba(0,0,0,.9),0 2px 6px #000}
 .htitle .kicker{text-shadow:0 1px 6px #000}
