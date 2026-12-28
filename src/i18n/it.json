@@ -551,5 +551,6 @@
     }
   ],
   "abend_p": "Ognuno prende il suo cellulare e il salotto diventa un commissariato. Non c’è nulla da preparare: il gioco vi guida nel caso e dà voce a tutti i personaggi.",
-  "abend_btn": "Organizza una serata"
+  "abend_btn": "Organizza una serata",
+  "menue": {"knopf": "Menu", "alles": "Tutti i contenuti", "zu": "Chiudi", "weiter": "Riprendi", "geloest": "Risolto", "begonnen": "Iniziato", "zusammen": "Indagare insieme", "raetseln": "Enigmi gratis", "schenken": "Da regalare", "hoeren": "Da ascoltare", "ueber": "Informazioni su Truth Files", "gruppe": "Crea un gruppo o unisciti", "so": "Come funziona", "faq": "Domande frequenti", "code": "Riscatta un codice", "recht": "Informazioni legali"}
 }

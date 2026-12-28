@@ -1,0 +1,97 @@
+/* Truth Files · Menü: Knopf im Kopf, Blatt mit allen Inhalten */
+.mknopf{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 13px;color:#1a120b;background:#e9dfcc;border:1px solid #e9dfcc;border-radius:30px;font:600 12px/1 var(--sans,system-ui);letter-spacing:.04em;white-space:nowrap;cursor:pointer;position:relative}
+.mknopf::after{content:"";position:absolute;inset:-6px -4px}
+.mknopf i{width:14px;height:10px;border:solid currentColor;border-width:1.7px 0;position:relative;flex:none}
+.mknopf i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .85px);height:1.7px;background:currentColor}
+.mknopf:hover{background:#fff6e2}
+.top .mknopf{margin-left:10px;flex:none}
+/* Ist der Kopf weggescrollt, bleibt der Knopf oben rechts erreichbar */
+.mknopf.lose{position:fixed;z-index:45;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:42px;padding:0 16px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .2s,transform .2s,visibility .2s}
+.mknopf.lose.da{opacity:1;visibility:visible;transform:none}
+/* Wachtmeister und Mutter gehören dem Besucher allein: solange kein Menü */
+.appell-an .mknopf.lose{opacity:0;visibility:hidden}
+/* Eine festklebende Werkzeugleiste liegt genau dort (lp/menue/menue.js) */
+.mknopf.lose.weicht{opacity:0;visibility:hidden}
+.mknopf:focus-visible,.mblatt :focus-visible{outline:3px solid #c9a25c;outline-offset:3px}
+@media (max-width:620px){.top .hpost{display:none}.top .mknopf{order:9;margin-left:7px;padding:0 11px}}
+@media (max-width:345px){.top .mknopf span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+.mblatt{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#120d0b;color:#eee4d2;overflow-y:auto;overscroll-behavior:contain;font-family:var(--sans,system-ui)}
+.mblatt[open]{animation:mauf .22s ease-out}
+@keyframes mauf{from{opacity:0}}
+.mblatt::backdrop{background:#120d0b}
+.mblatt *{box-sizing:border-box}
+.mblatt a,.mblatt button{font-family:inherit}
+.mkopf{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#120d0b;border-bottom:1px solid #3a2e26;padding:max(10px,env(safe-area-inset-top)) max(20px,calc((100% - 1200px)/2)) 10px}
+.mkopf h2{font:900 22px/1.2 var(--serif,Georgia,serif);margin:0;color:#eee4d2}
+.mzu{min-height:44px;padding:0 18px;border-radius:30px;border:1px solid #6d5a45;background:none;color:#eee4d2;font-size:15px;font-weight:600;cursor:pointer}
+.mzu:hover{border-color:#c9a25c}
+.minhalt{max-width:1240px;margin:0 auto;padding:18px 20px max(28px,env(safe-area-inset-bottom))}
+.mweiter{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:14px 18px;margin-bottom:18px;border-radius:6px;background:#c9a25c;color:#1a120b;text-decoration:none;font-size:16px}
+.mweiter b{font-weight:700}
+.mfaelle{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.mfaelle a{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:5px 0;color:inherit;text-decoration:none}
+.mfaelle img{width:62px;height:62px;object-fit:cover;border-radius:4px;display:block}
+.mfaelle b{display:block;font:700 17px/1.25 var(--serif,Georgia,serif)}
+.mfaelle small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:#bfb19b}
+.mfaelle em{font-style:normal;font-size:13px;font-weight:600;color:#e0bd7b;white-space:nowrap}
+.mfaelle a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mgr{border-top:1px solid #3a2e26}
+.mgr summary{display:flex;justify-content:space-between;align-items:center;min-height:54px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+.mgr summary::-webkit-details-marker{display:none}
+.mgr summary::after{content:"";width:9px;height:9px;margin:-5px 6px 0 14px;border:solid #c9a25c;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;transition:transform .2s}
+.mgr[open] summary::after{transform:rotate(225deg);margin-top:5px}
+.mgr ul{list-style:none;margin:0;padding:0 0 12px}
+.mgr li a,.mgr li button{display:flex;align-items:center;width:100%;min-height:46px;padding:4px 0;border:0;background:none;color:#ddd0bb;font-size:16px;line-height:1.35;text-align:left;text-decoration:none;cursor:pointer}
+.mgr li a:hover,.mgr li button:hover{color:#fff6e2;text-decoration:underline;text-underline-offset:3px}
+.mtat{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 4px;border-top:1px solid #3a2e26}
+.mtat a,.mtat button{display:inline-flex;align-items:center;justify-content:center;flex:1 1 150px;min-height:48px;padding:0 18px;border-radius:4px;border:1px solid #8a6f42;background:none;color:#eee4d2;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.mtat a:hover,.mtat button:hover{background:#2a1f18}
+.msprache{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:14px}
+.msprache a,.mrecht a{display:inline-flex;align-items:center;min-height:44px;color:#bfb19b;font-size:15px;text-decoration:none}
+.msprache a[aria-current]{color:#eee4d2;font-weight:600}
+.msprache a:hover,.mrecht a:hover{color:#fff6e2;text-decoration:underline;text-underline-offset:3px}
+.mrecht{display:flex;flex-wrap:wrap;gap:0 18px}
+@media (min-width:900px){
+  .minhalt{padding-top:26px}
+  .mfaelle{grid-template-columns:repeat(6,1fr);gap:18px;margin-bottom:26px}
+  .mfaelle a{display:block;padding:0}
+  .mfaelle img{width:100%;height:auto;aspect-ratio:1.12;margin-bottom:11px}
+  .mfaelle em{display:block;margin-top:5px;font-size:14px}
+  .mgruppen{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;border-top:1px solid #3a2e26;padding:14px 0 12px}
+  .mgr{border:0}
+  .mgr summary{pointer-events:none;min-height:42px}
+  .mgr summary::after{display:none}
+  .mgr li a,.mgr li button{font-size:15px;min-height:38px}
+  .mfuss{display:flex;align-items:center;gap:30px;border-top:1px solid #3a2e26;padding-top:16px}
+  .mtat{border:0;padding:0;flex:none}
+  .mtat a,.mtat button{flex:none}
+  .msprache{margin:0}
+  .mrecht{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.mblatt[open]{animation:none}.mknopf.lose,.mgr summary::after{transition:none}}
+html:has(.mblatt[open]){overflow:hidden}
+/* Unter dem goldenen Balken „Weiterspielen“ */
+.hasweiter .mknopf.lose{top:calc(46px + env(safe-area-inset-top))}
+/* Ohne JavaScript gibt es kein Menü, die Links stehen dann in der Fußzeile */
+@media (scripting:none){.mknopf{display:none}}
+@media print{.mknopf,.mblatt{display:none!important}}
+.mblatt [hidden]{display:none}
+.mblatt a[aria-current=page]{color:#e0bd7b}
+.thema .top .langs{margin-left:auto}
+/* Fallseiten: Der Kopf liegt lose auf der Szene. Von rechts: Menü, Sprache, Ton */
+#scene>.mknopf{position:absolute;z-index:8;top:max(16px,env(safe-area-inset-top));right:18px}
+#scene>.langs{right:114px}
+#scene>.snd{right:344px}
+@media (max-width:620px){
+  #scene>.mknopf{right:12px;top:calc(max(16px,env(safe-area-inset-top)) + 3px);padding:0 11px}
+  #scene>.langs{right:98px}
+  #scene>.snd{right:170px;top:calc(max(16px,env(safe-area-inset-top)) + 6px)}
+  #scene>.brand small{max-width:128px;white-space:normal;line-height:1.35}
+  body:has(.langbar) #scene>.brand small{display:none}   /* das Sprachschild liegt genau dort */
+}
+@media (max-width:345px){
+  #scene>.mknopf span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #scene>.langs{right:58px}
+  #scene>.snd{right:130px}
+}

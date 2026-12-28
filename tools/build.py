@@ -14,7 +14,7 @@ Texte von Fall 1, die Vorlage src/case.html bleibt dieselbe.
 import glob, hashlib, html, json, os, re, sys, urllib.parse
 from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import themen
+import menue, themen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = lambda *p: os.path.join(ROOT, 'src', *p)
@@ -199,6 +199,7 @@ def common(l, url_of, rel, themen_vor='../'):
         'OGALT': '\n'.join(f'<meta property="og:locale:alternate" content="{T[x]["og_locale"]}">' for x in LANGS if x != l),
         'LANGNOTE': f'<p class="langnote">{e(t["case_lang_note"])}</p>' if t['case_lang_note'] else '',
         'FUSS_LINKS': THEMEN.fuss(l, themen_vor) + '\n  ' + fuss(l), 'VERKAUF': verkauf(l),
+        'MENUE_CSS': menue.css(themen_vor + '../'), 'MKNOPF': menue.knopf(t), 'MENUE': menue.blatt(globals(), l, themen_vor),
         'FAQ': '\n      '.join(f'<details class="rv"><summary><h3>{e(q["q"])}</h3></summary><p>{e(q["a"])}</p></details>' for q in t['faq']),
     }
 
@@ -417,7 +418,7 @@ open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(nf)
 STAND = json.load(open(src('stand.json'), encoding='utf-8')) if os.path.exists(src('stand.json')) else {}
 def stand(url):
     weg = url[len(BASE) + 1:]; pfad = os.path.join(ROOT, weg, 'index.html'); h = open(pfad, encoding='utf-8').read()
-    kern = re.sub(r'\?v=\d+', '', re.sub(r'(?s)<(script|style|footer|nav)\b.*?</\1>', '', h)); k = hashlib.sha256(kern.encode()).hexdigest()[:12]
+    kern = re.sub(r'\?v=\d+', '', re.sub(r'(?s)<(script|style|footer|nav)\b.*?</\1>', '', menue.OHNE.sub('', h))); k = hashlib.sha256(kern.encode()).hexdigest()[:12]
     if STAND.get(weg, [''])[0] != k: STAND[weg] = [k, date.today().isoformat()]
     neu = re.sub(r'("dateModified": ")[^"]*', r'\g<1>' + STAND[weg][1], h)
     if neu != h: open(pfad, 'w', encoding='utf-8').write(neu)
@@ -433,6 +434,7 @@ sm.append('</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 open(src('stand.json'), 'w', encoding='utf-8').write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(STAND[k])}' for k in sorted(STAND)) + '\n}\n')
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(THEMEN.llms())
-import seiten; seiten.build(ROOT, LANGS)
+import seiten; seiten.MENUE = lambda l: (menue.css('../../'), menue.knopf(T[l]), menue.blatt(globals(), l, '../'))
+seiten.build(ROOT, LANGS)
 seiten.tester_seiten.build(globals(), seiten.PRIV)   # Bewerbung und Fragebogen für Testspieler
 print('gebaut:', ', '.join(LANGS))

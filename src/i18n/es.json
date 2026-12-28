@@ -551,5 +551,6 @@
   }
  ],
  "abend_p": "Cada persona toma su teléfono y la sala se convierte en comisaría. No hay nada que preparar: el juego los guía por el caso y pone voz a todos los personajes.",
- "abend_btn": "Planear una noche"
+ "abend_btn": "Planear una noche",
+ "menue": {"knopf": "Menú", "alles": "Todos los contenidos", "zu": "Cerrar", "weiter": "Seguir jugando", "geloest": "Resuelto", "begonnen": "Empezado", "zusammen": "Investigar en grupo", "raetseln": "Acertijos gratis", "schenken": "Para regalar", "hoeren": "Para escuchar", "ueber": "Sobre Truth Files", "gruppe": "Crear un grupo o unirte", "so": "Cómo funciona", "faq": "Preguntas frecuentes", "code": "Canjear un código", "recht": "Información legal"}
 }

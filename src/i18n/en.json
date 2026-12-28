@@ -545,5 +545,6 @@
     }
   ],
   "abend_p": "Everyone picks up a phone, and the living room becomes the police station. There is nothing to prepare, because the game leads you through the case and voices every character.",
-  "abend_btn": "Plan a mystery night"
+  "abend_btn": "Plan a mystery night",
+  "menue": {"knopf": "Menu", "alles": "Browse everything", "zu": "Close", "weiter": "Continue", "geloest": "Solved", "begonnen": "Started", "zusammen": "Play together", "raetseln": "Free puzzles", "schenken": "Gifts and letters", "hoeren": "Listen", "ueber": "About Truth Files", "gruppe": "Start or join a group", "so": "How it works", "faq": "Common questions", "code": "Redeem a code", "recht": "Legal"}
 }

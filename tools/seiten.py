@@ -13,7 +13,10 @@ p,li{color:#d8cdb8;overflow-wrap:anywhere}a{color:#c9a25c}
 .lead{font-size:20px}.btn{display:inline-block;margin-top:18px;background:#9b1c1c;color:#fff;text-decoration:none;padding:13px 22px;font:600 16px system-ui,sans-serif}
 .dim{color:#9d917c;font-size:15px}'''
 
+MENUE = None   # setzt tools/build.py: Stil, Knopf und Blatt des Menüs (tools/menue.py)
+
 def page(lang, title, body, back, robots='noindex'):
+    stil, knopf, blatt = MENUE(lang)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -24,13 +27,15 @@ def page(lang, title, body, back, robots='noindex'):
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <style>{STYLE}</style>
+{stil}
 </head>
 <body>
-<header class="top"><a class="brand" href="../"><span>Truth</span> <b>Files</b></a></header>
+<header class="top"><a class="brand" href="../"><span>Truth</span> <b>Files</b></a>{knopf}</header>
 <main>
 {body}
 <p><a class="btn" href="../">{back}</a></p>
 </main>
+{blatt}
 </body>
 </html>
 '''

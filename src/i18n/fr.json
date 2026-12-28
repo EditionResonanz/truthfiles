@@ -551,5 +551,6 @@
     }
   ],
   "abend_p": "Chacun prend son téléphone et le salon devient un commissariat. Rien à préparer : le jeu vous guide dans l’affaire et donne une voix à chaque personnage.",
-  "abend_btn": "Préparer une soirée"
+  "abend_btn": "Préparer une soirée",
+  "menue": {"knopf": "Menu", "alles": "Tous les contenus", "zu": "Fermer", "weiter": "Reprendre", "geloest": "Résolue", "begonnen": "Commencée", "zusammen": "Enquêter ensemble", "raetseln": "Énigmes gratuites", "schenken": "Offrir", "hoeren": "Écouter", "ueber": "À propos de Truth Files", "gruppe": "Créer ou rejoindre un groupe", "so": "Comment ça marche", "faq": "Questions fréquentes", "code": "Utiliser un code", "recht": "Informations légales"}
 }

@@ -549,5 +549,6 @@
     }
   ],
   "abend_p": "Jeder nimmt sein Handy, und das Wohnzimmer wird zur Wachstube. Vorbereiten müsst ihr nichts, denn das Spiel führt euch durch den Fall und spricht alle Figuren.",
-  "abend_btn": "Krimiabend planen"
+  "abend_btn": "Krimiabend planen",
+  "menue": {"knopf": "Menü", "alles": "Alle Inhalte", "zu": "Schließen", "weiter": "Weiterspielen", "geloest": "Gelöst", "begonnen": "Begonnen", "zusammen": "Gemeinsam ermitteln", "raetseln": "Kostenlos rätseln", "schenken": "Verschenken", "hoeren": "Zuhören", "ueber": "Über Truth Files", "gruppe": "Gruppe eröffnen oder beitreten", "so": "So funktioniert es", "faq": "Häufige Fragen", "code": "Code einlösen", "recht": "Rechtliches"}
 }
