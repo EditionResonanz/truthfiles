@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer;margin:0}:focus{outline:none}:f
 .rund{flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #ffffff2b;background:#140c0ec7;display:grid;place-items:center;pointer-events:auto}.rund svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 header{position:absolute;z-index:4;inset:0 0 auto 0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 30px calc(max(12px,env(safe-area-inset-left)) + 58px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px;pointer-events:none;background:linear-gradient(#080506c4,transparent);opacity:0;transition:opacity .8s}
 .frei header{opacity:1}
-#stand{position:relative;flex:1;min-width:0;padding-top:3px}#stand>b{display:block;font:700 19px/1.15 'Playfair Display',serif}
+#stand{position:relative;flex:1;min-width:0;padding-top:3px}#stand>b{display:block;white-space:nowrap;font:700 19px/1.15 'Playfair Display',serif;font-size:calc(19px*var(--tk,1))}header.ortum #stand>b{white-space:normal;text-wrap:balance}header.uhrum #uhr span{display:block;white-space:normal;text-wrap:balance;max-width:7.6em;margin-left:auto}.unters header.uhrum #uhr span{visibility:hidden}header.eng #stand{order:1;flex:0 0 100%;box-sizing:border-box;padding-right:58px}header.eng #ziel{order:2}header.eng #uhr{margin-left:auto}.unters header.eng #stand{visibility:hidden}#punkte{transition:opacity .3s}.unters #punkte{opacity:0}
 #punkte{display:flex;gap:6px;margin-top:8px}#punkte i{width:10px;height:10px;border-radius:50%;border:1.5px solid #e8c27a99;transition:.5s}#punkte i.da{background:#e8c27a;border-color:#e8c27a;box-shadow:0 0 9px #e8b45e}
 /* Worum es hier geht. Ruht, solange ein Blatt offen ist */
 #ziel{flex:0 0 100%;margin:0;font:400 14.5px/1.35 Inter,system-ui,sans-serif;color:#f3e9d6;text-shadow:0 1px 3px #000,0 0 5px #000,0 0 14px #000;opacity:0;transition:opacity .5s}#ziel.an{opacity:1;animation:zieln 2.8s ease-out}.unters #ziel{opacity:0;animation:none}
@@ -159,7 +159,7 @@ header{position:absolute;z-index:4;inset:0 0 auto 0;padding:max(12px,env(safe-ar
 @keyframes ring{0%{transform:scale(.35);opacity:.85}80%,100%{transform:scale(1.35);opacity:0}}
 .sp b{position:absolute;left:50%;top:50px;transform:translateX(-50%) scale(var(--m,1));transform-origin:50% 0;white-space:nowrap;text-align:center;font:700 17px/1 'Playfair Display',serif;color:#fff3dc;text-shadow:0 1px 3px #000,0 0 12px #000,0 0 22px #000;opacity:0;transition:opacity .35s}
 .sp small{display:block;margin-top:6px;font:600 12.5px/1 Inter,sans-serif;color:#f0dcb6}
-.sp.nah b{opacity:1}
+.sp.nah{z-index:4}.sp.nah b{opacity:1}
 .sp.da i{animation:none;inset:22px;background:radial-gradient(circle,#e8c27a99 0 22%,transparent 60%)}.sp.da i:after{animation:none}.sp.da small{display:none}.sp.da b:after{content:" ✓"}
 #pfeil{position:absolute;z-index:4;top:50%;width:56px;height:76px;margin-top:-38px;border:0;background:none;opacity:0;pointer-events:none;transition:opacity .5s}
 #pfeil.an{opacity:1;pointer-events:auto}#pfeil svg{width:44px;height:44px;stroke:#ffdc9e;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #000) drop-shadow(0 0 10px #ffb84c88);animation:stoss 1.3s ease-in-out infinite}
@@ -182,10 +182,10 @@ header{position:absolute;z-index:4;inset:0 0 auto 0;padding:max(12px,env(safe-ar
 @media (max-width:640px){#tafel h2{font-size:25px;margin-bottom:8px}#tafel ul{flex-direction:column;width:min(100%,348px);margin:0 auto}#tafel li{flex:none;flex-direction:row;gap:16px;padding:12px 0;text-align:left}#tafel li+li{border-left:0;border-top:1px solid #e8c27a38}#tafel b{margin:0 0 3px}.bi{width:95px;height:57px}.gl i{inset:0 19px}.neu #fuss,#gut{margin-top:16px}}
 @media (max-width:599px){#frag{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 55px)}#ruckel{top:calc(max(12px,env(safe-area-inset-top)) + 132px)}#ziel{padding-right:58px}}
 @media (max-width:640px) and (max-height:700px){#tafel li{padding:8px 0}.neu #laedt{padding-top:84px;padding-bottom:16px;background:linear-gradient(transparent,#080506d9 60px,#080506f2 130px,#080506f5)}#hilfe{padding-top:62px}.neu #fuss,#gut{margin-top:10px}}
-@media (max-width:389px){header{gap:8px}#stand>b{font-size:17px;white-space:nowrap}[lang=fr] #stand>b,[lang=it] #stand>b,[lang=es] #stand>b{white-space:normal}}
-@media (max-width:359px){header{gap:7px}#stand>b{font-size:16px}#punkte{gap:4px}#punkte i{width:9px;height:9px}#uhr{font-size:12px}#uhr b{font-size:15px}[lang=en] #uhr b{font-size:13px}}
+@media (max-width:389px){header{gap:8px}#stand>b{font-size:calc(17px*var(--tk,1))}}
+@media (max-width:359px){header{gap:7px}#stand>b{font-size:calc(16px*var(--tk,1))}#punkte{gap:4px}#punkte i{width:9px;height:9px}#uhr{font-size:12px}#uhr b{font-size:15px}[lang=en] #uhr b{font-size:13px}}
 @media (orientation:landscape) and (max-height:540px){#ziel{font-size:13.5px;margin-top:-3px}#hand{bottom:84px}#hinweis{bottom:18px}#laedt{padding:60px 24px 16px}.neu #laedt{padding:70px 64px 14px;background:linear-gradient(transparent,#080506d0 56px,#080506f2 120px,#080506f5)}#hilfe{padding:14px 64px 12px}#tafel h2{font-size:22px;margin-bottom:10px}#tafel li{padding:0 12px}#tafel b{font-size:18px;margin:6px 0 3px}#tafel p{font-size:15px}.bi{width:100px;height:60px}.gl i{inset:0 20px}.neu #fuss,#gut{margin-top:12px}.neu #fuss{min-height:52px}#schluss{bottom:14px}#schluss p{margin-bottom:8px}.haupt{min-height:46px}}
-@media (min-width:1000px) and (min-height:541px){#ziel{font-size:16px}#stand>b{font-size:23px}#uhr{font-size:14px}#uhr b{font-size:19px}#hinweis{bottom:44px;max-width:640px}.sp b{font-size:19px}.sp small{font-size:13.5px}}
+@media (min-width:1000px) and (min-height:541px){#ziel{font-size:16px}#stand>b{font-size:calc(23px*var(--tk,1))}#uhr{font-size:14px}#uhr b{font-size:19px}#hinweis{bottom:44px;max-width:640px}.sp b{font-size:19px}.sp small{font-size:13.5px}}
 :host(.gross) #hinweis,:host(.gross) #laedt p,:host(.gross) #schluss p{font-size:19px}:host(.gross) #ziel{font-size:17px}:host(.gross) .sp b{font-size:20px}:host(.gross) .sp small{font-size:14.5px}:host(.gross) #karte b{font-size:19px}:host(.gross) .leise{font-size:17px}:host(.gross) #tafel p{font-size:18px}:host(.gross) #tafel b{font-size:22px}
 @media (prefers-reduced-motion:reduce){.sp i,.sp i:after,#pfeil svg,#hand.an,#uhr em,#stand em,#ziel.an,.haupt.ruft,.gl i,.gl i:after,.wa,.da #los{animation:none}}`;
 /* Zeichen der Anleitung: dieselbe Hand, dasselbe Leuchten und derselbe Kreis am Boden wie im Raum */
@@ -239,6 +239,14 @@ function oeffne(o) {
     try { if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); } catch (e) {} z.r(grund);
   }
   z.ende = ende; $('#raus').onclick = () => { if (!schritt()) ende('zu'); }; $('#fertig').onclick = () => ende('zu'); $('#lieber').onclick = $('#ruckel').onclick = () => ende(ORT[ort].alsBild ? 'bild' : 'zu'); $('#tonb').onclick = () => o.tonBlatt();
+  /* Ort und Uhrzeit stoßen nie aneinander, auch nicht bei großer Systemschrift: Der Ort wird erst etwas kleiner, dann zweizeilig; reicht das nicht, bricht auch die zweite Zeile der Uhr um; auf ganz schmalen Bildschirmen bekommt der Ort seine eigene Zeile */
+  const kopf = $('header'), ortB = $('#stand>b'), ortUhr = $('#uhr'), strecke = document.createRange(), felder = (e) => { strecke.selectNodeContents(e); return [...strecke.getClientRects()].filter((r) => r.width > 1); };
+  const ortEng = () => { const kasten = (e) => e.getBoundingClientRect(), u = [...felder($('#uhr b')), ...felder($('#uhr span')), kasten($('#frag'))], l = [...felder(ortB), ...[...$('#punkte').children].slice(-1).map(kasten)]; return $('#tonb').offsetTop > ortUhr.offsetTop + 4 || l.some((a) => u.some((b) => a.right > b.left - 8 && a.top < b.bottom - 3 && b.top < a.bottom - 3)); };
+  const ortPasst = () => {
+    const nimm = (eng, uhr, um, k) => { for (const [k, an] of [['eng', eng], ['uhrum', uhr], ['ortum', um]]) kopf.classList.toggle(k, an); ortB.style.setProperty('--tk', k); return !ortEng() && (!um || new Set(felder(ortB).map((r) => Math.round(r.top / 4))).size < 3); };
+    for (const [eng, uhr] of [[false, false], [false, true], [true, false], [true, true]]) for (const [um, k] of [[0, 1], [0, .92], [0, .85], [1, 1], [1, .92], [1, .85], [0, .78], [1, .78]]) if (nimm(eng, uhr, !!um, k)) return;
+  };
+  try { const ro = new ResizeObserver(() => requestAnimationFrame(ortPasst)); ro.observe(w); ro.observe(ortUhr); document.fonts.ready.then(ortPasst); } catch (e) {}
   /* Fragezeichen: die Steuerung noch einmal zeigen */
   const hilfe = $('#hilfe'), hilfeZu = () => { hilfe.classList.remove('an'); $('#h').classList.remove('hilft'); try { w.focus({ preventScroll: true }); } catch (e) {} };
   $('#frag').onclick = () => { tiefer(); hilfe.prepend($('#tafel')); hilfe.classList.add('an'); $('#h').classList.add('hilft'); $('#gut').focus({ preventScroll: true }); }; hilfe.onclick = (e) => { if (e.target === hilfe || e.target.id === 'gut') hilfeZu(); };
