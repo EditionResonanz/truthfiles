@@ -270,7 +270,7 @@
    },
    {
     "h": "The face in the courtyard",
-    "ort": "An inn near Burgos, Spain, 30 August 1905",
+    "ort": "An inn near Burgos, Spain, August 30, 1905",
     "gesch": "At midday the day turns to night: a total eclipse of the sun. Onlookers and astronomers have come from many countries, and the inn is full. That same night somebody empties the cash box. One guest accuses the stable hand.",
     "wer": "Statement of the guest",
     "luege": 4,
@@ -292,16 +292,16 @@
       "Thieves rarely bring a light. That proves nothing yet."
      ],
      [
-      "It was a bright night, the full moon shone right in his face, and I recognised him clearly.",
+      "It was a bright night, the full moon shone right in his face, and I recognized him clearly.",
       ""
      ]
     ],
-    "loes": "A solar eclipse only happens at new moon, because the moon has to stand exactly between the sun and the earth. The night that follows can’t have a bright full moon; it is moonless. Without a lantern, the guest couldn’t have recognised a face in the courtyard. He invented the stable hand to draw attention away from himself."
+    "loes": "A solar eclipse only happens at new moon, because the moon has to stand exactly between the sun and the earth. The night that follows can’t have a bright full moon; it is moonless. Without a lantern, the guest couldn’t have recognized a face in the courtyard. He invented the stable hand to draw attention away from himself."
    },
    {
-    "h": "Christmas Eve in St Petersburg",
-    "ort": "Berlin, 28 December 1910",
-    "gesch": "In the night of 24 to 25 December a jeweller’s shop is broken into. Four days later a travelling watch salesman sits at the police station. He says he was far away that night.",
+    "h": "Christmas Eve in St. Petersburg",
+    "ort": "Berlin, December 28, 1910",
+    "gesch": "On the night of December 24 to 25, a jeweler’s shop is broken into. Four days later a traveling watch salesman sits at the police station. He says he was far away that night.",
     "wer": "Statement of the salesman",
     "luege": 3,
     "saetze": [
@@ -310,7 +310,7 @@
       "His sample cases and old invoices bear that out."
      ],
      [
-      "On the evening you’re asking about, I was in St Petersburg.",
+      "On the evening you’re asking about, I was in St. Petersburg.",
       "So he claims. Look for something you can check."
      ],
      [
@@ -326,7 +326,7 @@
       "That would work. The journey took one to two days."
      ]
     ],
-    "loes": "Until 1918 Russia kept the old Julian calendar, which by then was 13 days behind. When it was 24 December in Berlin, it was only 11 December in St Petersburg. The cathedral celebrated Christmas Eve when Berlin had already reached 6 January. The salesman hadn’t travelled at all that night."
+    "loes": "Until 1918 Russia kept the old Julian calendar, which by then was 13 days behind. When it was December 24 in Berlin, it was only December 11 in St. Petersburg. The cathedral celebrated Christmas Eve when Berlin had already reached January 6. The salesman hadn’t traveled at all that night."
    }
   ],
   "tipps_h": "How to spot the lie faster",
