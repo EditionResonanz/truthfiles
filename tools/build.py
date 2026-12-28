@@ -354,6 +354,7 @@ gate = f'''<!DOCTYPE html>
 <title>Truth Files</title>
 <meta name="description" content="{e(T[site['default']]['description'])}">
 <meta name="theme-color" content="#0b0908">
+<meta name="p:domain_verify" content="823aa47ba75f05468e0639f8928fba86">
 <link rel="canonical" href="{BASE}/{site['default']}/">
 {alts}
 <link rel="alternate" hreflang="x-default" href="{BASE}/{site['default']}/">
