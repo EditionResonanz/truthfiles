@@ -2391,7 +2391,7 @@ if(!S.solved&&(S.evs||[]).includes(2)&&!S.found.includes('telegramm'))S.found.pu
 const total=Object.keys(EV).length,totalLies=Object.values(P).reduce((n,p)=>n+(p.lies||[]).length,0);
 const has=id=>S.found.includes(id)||S.ded.includes(id);
 /* 8.28: Fassungsnummer an einer Stelle (Testbericht, Archiv) */
-const TFVER='8.98';
+const TFVER='8.99';
 const LIM=()=>LIMIT0+(S.bonus||0)+(S.zb||0)+(S.auf||0),AUFMIN=360;
 /* 8.22: Zeitbonus der Pinnwand */
 const PZ=30,PZMAX=180,pzLeft=()=>Math.max(0,PZMAX-(S.zb||0)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -4597,6 +4597,11 @@ const ALIBI={
 const ALIBIX={r:'Reuter hört kaum zwei Minuten zu, dann hebt er die Hand. „Gegen diese Person spricht kein einziges Blatt in Ihrer Akte. Kein Motiv, keine Gelegenheit, kein Beweis. So klage ich niemanden an.“',out:'wrong'};;LXC('ALIBIX',ALIBIX);
 const LDFL=['Und was soll das beweisen?','Das hat mit mir nichts zu tun.','Sie greifen nach Strohhalmen. Wie rührend.'];;LXC('LDFL',LDFL);
 const canAccuse=()=>ans.who==='none'||(!!ans.who&&S.act>=3&&!!ans.how&&!!ans.why&&!!ans.help);
+/* 28.12.2026: In Akt I beendet „Akte schließen“ den Fall nicht mehr. Es kommt ein Einwand mit dem Denkanstoß zur nächsten Spur (gratis). */
+let einw=false;
+const EINW={t:{"de": "Dr. Reuter unterschreibt nicht", "en": "Dr Reuter will not sign", "fr": "Le Dr Reuter ne signe pas", "it": "Il dottor Reuter non firma", "es": "El doctor Reuter no firma"},x:{"de": "Dr. Reuter schiebt die Akte zurück über den Tisch. „Selbstmord. Das hat mir die Gendarmerie schon geschrieben. Zeigen Sie mir, was sie übersehen hat.“", "en": "Dr Reuter pushes the file back across the desk. “Suicide. The gendarmerie has already written me that. Show me what they missed.”", "fr": "Le Dr Reuter repousse le dossier sur la table. « Un suicide. La gendarmerie me l’a déjà écrit. Montrez-moi ce qui lui a échappé. »", "it": "Il dottor Reuter respinge il fascicolo sul tavolo. «Suicidio. Questo la gendarmeria me l’ha già scritto. Mi mostri che cosa le è sfuggito.»", "es": "El doctor Reuter devuelve el expediente por encima de la mesa. “Suicidio. Eso ya me lo ha escrito la Gendarmería. Muéstreme lo que se le ha escapado.”"},s:{"de": "Nächste Spur:", "en": "Next lead:", "fr": "Prochaine piste :", "it": "Prossima pista:", "es": "Siguiente pista:"},f:{"de": "Schon bewiesen:", "en": "Already proven:", "fr": "Déjà prouvé :", "it": "Già dimostrato:", "es": "Ya demostrado:"}};
+function einwZiel(){const t=LEIT[1].done()?null:hintTarget();return t?{l:t.l[0],p:{spot:'ort',q:'per',lie:'per',ded:'ind',ex:'ind'}[t.go[0]]||'akte'}:{l:LEIT[1].done()?LEIT[1].q+' '+LEIT[1].a:LEIT[1].h(),p:'akte'}}
+function einwBox(){const z=einwZiel(),w=LEIT[1].done()?EINW.f:EINW.s;return `<div class="task" id="einw" style="margin:0 0 20px;border-color:var(--gold)" role="status"><h3>${EINW.t[LANG]||EINW.t.en}</h3><p style="color:var(--ink)">${EINW.x[LANG]||EINW.x.en}</p><p style="margin-top:12px"><b style="color:var(--gold)">${w[LANG]||w.en}</b> ${esc(z.l)}</p><button class="btn" data-einw="${z.p}" style="margin-top:16px">${Lt('Weiter ermitteln')}</button></div>`}
 function renderSolve(){
   if(S.solved)return showResult(S.solved);
   const thin=S.ded.length<4&&!outOfTime(),A=S.act,full=GAPS.every(k=>ans[k]),same=!!S.chkR&&S.chkR[1]===ansSig();
@@ -4604,14 +4609,14 @@ function renderSolve(){
   $('#p-sol').innerHTML=Lh`${guideNote('sol')}${S.min>=LIM()?Lh`<div class="task" style="margin:0 0 16px;border-color:var(--red)"><h3>Die Glocken läuten</h3><p>${A<3?Lt('Nachspielzeit: Du kannst weiter ermitteln. Anklage erheben kannst du, sobald Akt III beginnt. Jede angefangene Stunde kostet 10 Ansehen, mehr als drei Sterne gibt es nicht mehr.'):Lt('Nachspielzeit: Du kannst weiter ermitteln oder jetzt Anklage erheben. Jede angefangene Stunde kostet 10 Ansehen, mehr als drei Sterne gibt es nicht mehr.')}</p></div>`:''}
   <div class="scene" style="margin-bottom:14px"><img src="${IMG('amtszimmer')}" alt="Zimmer des Staatsanwalts"></div>
   ${A<2?Lh`<div class="task" style="margin:0 0 20px"><h3>Noch gibt es keinen Fall</h3><p>Die Gendarmerie hat die Akte als Selbstmord geschlossen. Anklagen kannst du erst, wenn die Mordermittlung eröffnet ist. Beantworte dazu die Leitfrage in der Akte.</p></div>
-  <div class="q"><h3>Oder hat die Gendarmerie recht?</h3><button class="opt ${ans.who==='none'?'on':''}" data-k="who" data-v="none" style="width:100%">Ja. Es war Selbstmord, ich schließe die Akte.</button></div>`:Lh`<div class="task" style="margin:0 0 20px"><h3>Die Gegenüberstellung</h3><p>Du trittst der beschuldigten Person im Zimmer von Staatsanwalt Dr. Reuter gegenüber. Jede Ausrede musst du mit einem Beweis widerlegen. Nach drei Fehlern lässt er die Anklage fallen. Ein zweiter Anlauf kostet Zeit und Sterne.${thin?Lh` <b style="color:var(--gold)">Du hast erst ${S.ded.length===1?Lt('eine Erkenntnis'):Lh`${S.ded.length} Erkenntnisse`}. Das wird knapp.</b>`:''}</p></div>
+  ${einw&&A<2?einwBox():Lh`<div class="q"><h3>Oder hat die Gendarmerie recht?</h3><button class="opt ${ans.who==='none'?'on':''}" data-k="who" data-v="none" style="width:100%">Ja. Es war Selbstmord, ich schließe die Akte.</button></div>`}`:Lh`<div class="task" style="margin:0 0 20px"><h3>Die Gegenüberstellung</h3><p>Du trittst der beschuldigten Person im Zimmer von Staatsanwalt Dr. Reuter gegenüber. Jede Ausrede musst du mit einem Beweis widerlegen. Nach drei Fehlern lässt er die Anklage fallen. Ein zweiter Anlauf kostet Zeit und Sterne.${thin?Lh` <b style="color:var(--gold)">Du hast erst ${S.ded.length===1?Lt('eine Erkenntnis'):Lh`${S.ded.length} Erkenntnisse`}. Das wird knapp.</b>`:''}</p></div>
   <div class="q"><h3>Deine Anklageschrift</h3>
   <div class="paper lz"><span class="stamp">ENTWURF</span>${ans.who==='none'?Lt('Carl Wendler nahm sich selbst das Leben. Die Akte wird geschlossen.'):Lh`${gp('who',Lt('Wer?'))} tötete Carl Wendler mit ${gp('how',Lt('Womit?'),'.')} Das Motiv: ${gp('why',Lt('Weshalb?'),'.')} Geholfen hat ${gp('help',Lt('Wer?'),'.')}${S.pg?Lh`<span class="sig">gez. ${esc(pWho())}</span>`:''}`}</div>
   ${ans.who==='none'?'':Lh`<p class="cap2">Tippe auf eine Lücke. Zur Wahl steht nur, was du in der Akte gesammelt hast: bisher ${wordCount()} Stichworte.${A<3?Lt(' Die Gegenüberstellung öffnet sich in Akt III, wenn auch Motiv und Helfer zur Wahl stehen.'):''}</p>`}
   <button class="opt ${ans.who==='none'?'on':''}" data-k="who" data-v="none" style="width:100%;margin-top:12px">${ans.who==='none'?Lt('Doch kein Selbstmord: zurück zur Anklageschrift'):Lt('Oder: Niemand. Es war Selbstmord, ich schließe die Akte.')}</button></div>
   ${A>=3&&ans.who!=='none'?Lh`<button class="btn ghost" id="chk" ${full&&!same?'':'disabled'}>Dr. Reuter den Entwurf vorlegen (45 Min.)</button><p class="note" style="margin:8px 0 16px">${S.chkR?Lh`<b style="color:var(--gold)">Dr. Reuter${same?'':Lt(' zu deinem vorigen Entwurf')}: ${S.chkR[0]} von 4 Angaben stimmen.</b> `:''}Er sagt nur, wie viele Angaben stimmen. Welche, musst du selbst herausfinden.</p>`:''}`}
   ${A>=3&&full&&ans.who!=='none'&&has('tasse')?`<p class="cap2 rueck">${Lt("Bevor du unterschreibst: Denk noch einmal an den ersten Morgen. In einem Zimmer, in dem ein Mann allein gestorben sein sollte, stand eine frisch gespülte Tasse.")}</p>`:''}
-  <button class="btn" id="accuse" ${canAccuse()?'':'disabled'}>${ans.who==='none'||A<2?Lt('Akte schließen'):A<3?Lt('Gegenüberstellung ab Akt III'):Lt('Zur Gegenüberstellung')}</button>`;
+  <button class="btn" id="accuse" ${einw&&A<2?'hidden style="display:none"':''} ${canAccuse()?'':'disabled'}>${ans.who==='none'||A<2?Lt('Akte schließen'):A<3?Lt('Gegenüberstellung ab Akt III'):Lt('Zur Gegenüberstellung')}</button>`;
 }
 function shSay(w,t,vk){const d=document.createElement('div');d.className='m '+w;d.textContent=t;vhFoto(d,w,t);$('#shMsgs').appendChild(d);$('#shMsgs').scrollTop=1e9;if(vk&&VK[vk]){d.dataset.vk=vk;voSay(vk,{el:d,ctx:'show',q:true})}}
 $('#shSkip').onclick=()=>voStop();
@@ -4783,6 +4788,8 @@ $('#p-sol').addEventListener('click',e=>{
   const o=e.target.closest('[data-k]');if(o){if(ans.who==='none')delete ans.who;else ans.who='none';ansSave();renderSolve();return}
   const gq=e.target.closest('[data-gap]');if(gq)return gapSheet(gq.dataset.gap);
   if(e.target.id==='chk')return reuterCheck();
+  const ez=e.target.closest('[data-einw]');if(ez){einw=false;tab(ez.dataset.einw);renderSolve();scrollTo(0,0);return}
+  if(e.target.id==='accuse'&&S.act<2&&ans.who==='none'){einw=true;delete ans.who;ansSave();tfz(TFF+' Einwand','Akte schließen · '+LANG,tfMin());renderSolve();const b=$('#einw');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return}
   if(e.target.id==='accuse'&&canAccuse())startShow();
   if(e.target.id==='replay')film(()=>{});
   if(e.target.id==='reset')return restartAsk();
