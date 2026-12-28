@@ -265,6 +265,19 @@ body:has(.langbar) .estart{padding-top:calc(84px + var(--sprachschild,62px))}
 .eauf thead th,.eauf thead td{border-top:0;font:15px/1.2 var(--type);color:#7a1717}
 .eauf tbody th{color:#7a1717;font:16px/1.15 var(--type);white-space:nowrap}
 .eauf tbody th span{display:none}
+/* Schmales Handy: jedes Haus eine Zeile „Haus 1  Rot, Köchin, Hund …“, sonst brächen in fünf Spalten die Wörter */
+@media (max-width:559px){
+  .eauf table,.eauf tbody{display:block}
+  .eauf thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .eauf tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:9px 8px;border-top:1px solid rgba(90,60,30,.3);font-size:15.5px;line-height:1.4}
+  .eauf tbody tr:first-child{border-top:0}
+  .eauf tbody th,.eauf tbody td{padding:0;border:0;overflow-wrap:normal;hyphens:manual}
+  .eauf tbody th{flex:0 0 100%}
+  .eauf tbody th span{display:inline}
+  .eauf tbody td:not(:last-child)::after{content:",\00a0"}
+  .eauf .ziel{background:rgba(201,140,30,.3)}
+  .eauf tbody .ziel td,.eauf tbody .ziel th{background:none}
+}
 .eauf .ziel td,.eauf .ziel th{background:rgba(201,140,30,.3)}
 .eauf h3{margin-top:26px;font:900 21px/1.2 var(--serif)}
 .eluege p{margin-top:10px;font-size:17px}

@@ -282,11 +282,11 @@ body:has(.langbar) .tagtisch{padding-top:calc(92px + var(--sprachschild,62px))}
   .tagpaare b{font-size:17px}
   .satz{font-size:17px;padding-right:4px}
   .tagakte{padding:20px 18px 22px}
-  .tagnamen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tagnamen{display:flex;flex-wrap:wrap}   /* lange Berufe wie „Krankenschwester“ bekommen eine ganze Zeile, statt getrennt zu werden */
   .tagmehr{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:13px}
   .tagmehr img{aspect-ratio:1}
-  .tagname{font-size:15.5px;hyphens:auto}
-  .tagname .siegel{width:34px}
+  .tagname{flex:1 1 calc(50% - 4px);min-width:min-content;font-size:15px}
+  .tagname .siegel{width:32px}
   .wochenplan{gap:20px}
   .wochenplan li,.wochenplan li:nth-child(n+5){grid-column:1/-1}
   .wochenplan a{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:18px;align-items:start}

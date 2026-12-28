@@ -62,7 +62,7 @@
   "zi": [
    {
     "name": "Das Bücherbrett",
-    "kurz": "Bücher­brett",
+    "kurz": "Bücher",
     "stufe": 1,
     "was": "Auf dem Nachttisch lag eine Leseliste ohne einen einzigen Titel. Da steht nur „das zweite links vom Raben“. Wer die Bücher findet, liest die Nummern auf ihren Rücken der Reihe nach.",
     "braucht": "nur gute Augen",
@@ -70,7 +70,7 @@
    },
    {
     "name": "Die Fingerabdrücke",
-    "kurz": "Finger­abdrücke",
+    "kurz": "Abdrücke",
     "stufe": 1,
     "was": "Eine Karteikarte mit zehn Fingerabdrücken, jeder trägt eine Nummer. Darunter kleben die Spuren vom Schloss, für jeden Ring eine. Welcher Finger hat wo gedreht?",
     "braucht": "eine Lupe, falls ihr eine habt",
@@ -78,7 +78,7 @@
    },
    {
     "name": "Die Lochkarten",
-    "kurz": "Loch­karten",
+    "kurz": "Lochkarten",
     "stufe": 2,
     "was": "Zwei Karten voller Striche, die einzeln nichts bedeuten. Schneidet sie aus, legt sie übereinander und haltet sie gegen das Licht. An manchen Stellen wird es ganz dunkel, und daraus wird eure Zahl.",
     "braucht": "eine Schere und eine Lampe oder ein Fenster",
@@ -94,7 +94,7 @@
    },
    {
     "name": "Die Taschenuhren",
-    "kurz": "Taschen­uhren",
+    "kurz": "Uhren",
     "stufe": 2,
     "was": "Jede Uhr blieb in dem Augenblick stehen, als ein Zug hielt. Auf der Tafel steht, wann er hätte da sein sollen. Aus den Verspätungen wird eure Zahl.",
     "braucht": "Stift und Zettel",
@@ -565,7 +565,7 @@
    },
    {
     "name": "The Fingerprints",
-    "kurz": "Finger­prints",
+    "kurz": "Prints",
     "stufe": 1,
     "was": "A card with ten fingerprints, each with a number. Below it are the prints lifted from the lock, one for every ring. Which finger turned which ring?",
     "braucht": "a magnifying glass, if you have one",
@@ -581,7 +581,7 @@
    },
    {
     "name": "The Folded Newspaper",
-    "kurz": "News­paper",
+    "kurz": "Newspaper",
     "stufe": 2,
     "was": "There are nine ticket numbers on the front page, and none of them fits. Only when you fold the paper the right way does a tenth one appear, and nobody ever printed it.",
     "braucht": "just the sheet",
@@ -1610,7 +1610,7 @@
    },
    {
     "name": "L’ingranaggio",
-    "kurz": "Ingra­naggio",
+    "kurz": "Ruote",
     "stufe": 3,
     "was": "Il disegno di una serratura con ruote dentate e una manovella. Nessuno ha fatto in tempo a girarla. Quali cifre finirebbero sotto le frecce rosse?",
     "braucht": "matita, un foglietto e divisioni con il resto",
@@ -2108,7 +2108,7 @@
    },
    {
     "name": "El engranaje",
-    "kurz": "Engra­naje",
+    "kurz": "Engranaje",
     "stufe": 3,
     "was": "El dibujo de una cerradura con ruedas dentadas y una manivela. Nadie llegó a girarla. ¿Qué cifras quedarían bajo las flechas rojas?",
     "braucht": "lápiz, papel y divisiones con resto",

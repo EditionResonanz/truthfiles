@@ -173,7 +173,7 @@ body:has(.langbar) .fe-start{padding-top:calc(86px + var(--sprachschild,62px))}
 .fe-stueck[data-quer="1"]>*{width:100%;aspect-ratio:7/5}
 .fe-stuecke [data-t="einladung"] [data-quer="1"]>img{visibility:hidden}
 .fe-stuecke li:nth-child(2n){--w:1.4deg}.fe-stuecke li:nth-child(3n){--w:.7deg}.fe-stuecke li:nth-child(5){--w:-1deg}
-.fe-stuecke b{grid-column:2;grid-row:2;font:700 19px/1.2 var(--serif);color:#fbf0da;hyphens:auto}
+.fe-stuecke b{grid-column:2;grid-row:2;font:700 19px/1.2 var(--serif);color:#fbf0da;overflow-wrap:break-word}
 .fe-stuecke b+span{grid-column:1/-1;grid-row:3;font-size:15px;line-height:1.4;color:#d3c5ab}
 .fe-stuecke input{grid-column:1;grid-row:2;width:22px;height:22px;margin:0;accent-color:#a32a22;cursor:pointer}
 .fe-stuecke .aus .fe-stueck{opacity:.34;filter:grayscale(1)}
@@ -228,7 +228,7 @@ body:has(.langbar) .fe-start{padding-top:calc(86px + var(--sprachschild,62px))}
 .fe-vergleich thead th:last-child{color:#8e1b1b}
 .fe-vergleich tbody th{font:16px/1.5 var(--type);color:#6d4a2a;width:22%}
 .fe-vergleich tbody td:last-child{font-weight:600;color:#241a12}
-@media (max-width:699px){.fe-vergleich table,.fe-vergleich thead,.fe-vergleich tbody{display:block}.fe-vergleich tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:4px 18px;padding:14px 0 16px;border-top:1px solid rgba(90,60,35,.38)}.fe-vergleich thead tr{border:0;padding:0 0 14px;align-items:end}.fe-vergleich thead td{display:none}.fe-vergleich th,.fe-vergleich td{display:block;width:auto!important;border:0;padding:0}.fe-vergleich thead th{font-size:18.5px;padding:0;hyphens:auto}.fe-vergleich tbody th{grid-column:1/-1}.fe-vergleich td{font-size:16px;line-height:1.45;hyphens:auto}}
+@media (max-width:699px){.fe-vergleich table,.fe-vergleich thead,.fe-vergleich tbody{display:block}.fe-vergleich tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:4px 18px;padding:14px 0 16px;border-top:1px solid rgba(90,60,35,.38)}.fe-vergleich thead tr{border:0;padding:0 0 14px;align-items:end}.fe-vergleich thead td{display:none}.fe-vergleich th,.fe-vergleich td{display:block;width:auto!important;border:0;padding:0}.fe-vergleich thead th{font-size:18.5px;padding:0;overflow-wrap:break-word}.fe-vergleich tbody th{grid-column:1/-1}.fe-vergleich td{font-size:16px;line-height:1.45;overflow-wrap:break-word}}
 
 /* ---------- Sechs Abende: jeder Streifen aus dem Papier und der Schrift seines Falls ---------- */
 .fe-abende{padding:clamp(56px,7vw,104px) 0 0;background:#0d0907}
