@@ -31,6 +31,7 @@ RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/co
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
 STAND.update({'valentin': 2, 'fern': 2})   # Bildverweise auf die Briefseiten
 STAND.update({'tag': 2, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
+STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die rechte Spalte dem Sprachschild Platz
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
 MUSEUM = {'A': (90, 90, 340, 240), 'B': (430, 90, 340, 240), 'C': (770, 90, 340, 240), 'D': (90, 330, 255, 240), 'H': (345, 330, 510, 240), 'E': (855, 330, 255, 240), 'F': (90, 570, 340, 240), 'P': (430, 570, 340, 240), 'G': (770, 570, 340, 240)}
 MUSEUMSTUEREN = (('AB', 430, 182, 90, 80), ('AH', 359, 330, 0, -80), ('AD', 189, 330, 0, 80), ('BH', 572, 330, 0, -80), ('CH', 840, 330, 180, 80), ('CE', 1010, 330, 180, -80), ('DH', 345, 478, 270, -80), ('EH', 855, 422, 90, -80), ('FH', 359, 570, 0, 80), ('HP', 572, 570, 0, 80), ('GH', 840, 570, 180, -80), ('FP', 430, 662, 90, 80), ('GP', 770, 662, 90, -80))

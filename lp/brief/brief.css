@@ -225,6 +225,8 @@ body:has(.langbar) .bkopf{padding-top:calc(84px + var(--sprachschild,62px))}
   .bflur{--hub:0px}
   .bstart{min-height:430px;align-items:end}
   .bflur::after{background:linear-gradient(rgba(10,14,15,.3),rgba(12,13,14,.6) 34%,rgba(11,10,10,.95))}
+  .bbrief{padding-top:64px}
+  body:has(.langbar) .bbrief{padding-top:calc(84px + var(--sprachschild,62px))}
   .bkopf h1{font-size:30px}.bkopf .lead,.bbrief p{font-size:15.5px;line-height:1.42}.bbrief p+p{margin-top:7px}.bbrief .nurjs{margin-top:12px}
   .spielt{min-height:360px}
   .blinks{position:relative;top:0}
