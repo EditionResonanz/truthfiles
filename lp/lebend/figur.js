@@ -14,20 +14,43 @@ void main(){u=p/s;vec2 q=p+o+y*k.x+n*k.y+r*k.z;q.y-=b.x*mix(.45,1.,smoothstep(.3
 q=mix(p,q,(1.-smoothstep(.74,.97,u.y))*mix(1.,smoothstep(0.,.14,u.x)*(1.-smoothstep(.86,1.,u.x)),smoothstep(.45,.6,u.y)));
 #endif
 x=q/s;gl_Position=vec4(q.x/s.x*2.-1.,1.-q.y/s.y*2.,0,1);}`;
-const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V,E;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mz,mo[8],ao[8],lo[2];uniform float mw[8],mi[8],aw[8],ai[8],ef;uniform vec4 l;uniform float l2,li,le;
+const FS=`precision highp float;varying vec2 u,x;uniform sampler2D B,T,F,H,V,E;uniform float gd,vm;uniform vec2 s,ts;uniform vec4 c,mb,ab;uniform vec2 mn,an,mz,mo[8],ao[8],lo[2];uniform float mw[8],mi[8],aw[8],ai[8],ef;uniform vec4 l;
+#ifdef NETZ
+uniform sampler2D N;
+#endif
+uniform float l2,li,le;
+#ifdef RAUCH
+uniform sampler2D R;uniform vec4 rr;uniform vec3 rf;
+#endif
 float m(vec2 q,vec2 g){vec2 a=q/g,e=min(a,1.-a);vec2 f=smoothstep(0.,.17,e);return f.x*f.y;}
 vec3 t(vec2 o,vec2 q){return texture2D(T,(o+q)/ts).rgb;}
 /* H: links der Hintergrund (am Rand der Figur nach innen weitergemalt), rechts der Freisteller. a = Anteil der Figur, h = Hintergrund an fester Stelle */
 vec2 z(vec2 q,float o){return vec2((clamp(q.x,.002,.998)+o)*.5,q.y);}
 float a(vec2 q){return clamp((texture2D(H,z(q,1.)).g-.02)*1.042,0.,1.);}
 vec3 h(vec2 q){return mix(texture2D(B,q).rgb,texture2D(H,z(q,0.)).rgb,smoothstep(0.,.1,a(q)));}
+/* Hintergrund an fester Stelle, davor der Rauch und davor die Figur */
+#ifdef RAUCH
+vec3 hx(){vec3 k=h(x);vec2 q=(x*s-rr.xy)/rr.zw,e=min(q,1.-q);if(min(e.x,e.y)>0.){float d=texture2D(R,q).r*smoothstep(0.,.07,min(e.x,e.y))*(.82+k.g*.9);k=mix(k,rf,1.-exp(-2.2*d));}return k;}
+#define HX hx()
+#else
+#define HX h(x)
+#endif
 void main(){vec3 k=texture2D(B,u).rgb;vec2 f=(u*s-c.xy)/c.z*512.,J=vec2(0);vec2 q=f-mb.xy;float jm=0.;
 if(q.x>0.&&q.y>0.&&q.x<mb.z&&q.y<mb.w){
 /* Erst die Lage der Lippen mitteln, dann jede Form dorthin ziehen: so gibt es zwischen zwei Mundformen keine doppelten Lippen */
 vec2 h=(q/mb.zw*23.+.5)/24.,g[8],D=vec2(0);float r=1.;for(int i=0;i<8;i++){g[i]=vec2(0);if(mw[i]>.004){g[i]=(texture2D(F,vec2((mi[i]+h.x)/20.,h.y)).rg*255.-128.)/4.;D+=g[i]*mw[i];r-=mw[i];}}
 /* Lächeln und Bitterkeit bleiben auch beim Sprechen in den Mundwinkeln */
 if(mz.x+mz.y>.004)D+=((texture2D(F,vec2((18.+h.x)/20.,h.y)).rg*255.-128.)*mz.x+(texture2D(F,vec2((19.+h.x)/20.,h.y)).rg*255.-128.)*mz.y)/4.;
-vec3 d=vec3(0);if(r>.004)d=t(mn,clamp(q-D,vec2(-1),mb.zw+1.))*r;for(int i=0;i<8;i++)if(mw[i]>.004)d+=t(mo[i],clamp(q+g[i]-D,vec2(-1),mb.zw+1.))*mw[i];jm=m(q,mb.zw)*l2;J=D*jm;k=mix(k,d,jm);}
+vec3 d=vec3(0);
+#ifdef NETZ
+/* an den Lippen gilt das Netz, zu Kinn, Hals und Kragen hin geht es in das feinere Bewegungsfeld über */
+vec4 nz=texture2D(N,q/mb.zw);if(nz.a<.996){
+#endif
+if(r>.004)d=t(mn,clamp(q-D,vec2(-1),mb.zw+1.))*r;for(int i=0;i<8;i++)if(mw[i]>.004)d+=t(mo[i],clamp(q+g[i]-D,vec2(-1),mb.zw+1.))*mw[i];
+#ifdef NETZ
+}d=mix(d,nz.rgb,nz.a);
+#endif
+jm=m(q,mb.zw)*l2;J=D*jm;k=mix(k,d,jm);}
 q=f-ab.xy;if(q.x>0.&&q.y>0.&&q.x<ab.z&&q.y<ab.w){/* Wie beim Mund: erst Brauen, Lider und Augäpfel an ihren Platz schieben, dann die Unterschiede dazugeben. So gleitet jede Miene in jeder Stärke */
 vec2 h=(q/ab.zw*23.+.5)/24.,g[8],D=vec2(0),M=vec2(0);for(int i=0;i<8;i++){g[i]=vec2(0);if(aw[i]>.004&&ef>0.){g[i]=(texture2D(E,vec2((ai[i]+h.x)/19.,h.y)).rg*255.-128.)/4.;D+=g[i]*aw[i];if(ai[i]>4.5)M+=g[i]*aw[i];}}
 vec3 n=t(an,clamp(q-D,vec2(-1),ab.zw+1.)),d=vec3(0),u0=n,u1=n;for(int i=0;i<8;i++)if(aw[i]>.004){vec3 w=t(ao[i],clamp(q+g[i]-D,vec2(-1),ab.zw+1.));d+=(w-n)*aw[i];u0=min(u0,w);u1=max(u1,w);}
@@ -39,9 +62,87 @@ vec3 e=mix(n+d,mix(t(lo[0],M),t(lo[1],M),clamp(li*2.-1.,0.,1.)),clamp(li*2.,0.,1
 /* Farbe der Figur ohne den gemalten Grund, dazu ihr Anteil als Deckung */
 {float w=a(u-J*c.z/512./s),e=smoothstep(0.,.85,w),d=clamp((w-.08)*1.19,0.,1.),j=clamp(jm*4.,0.,1.),A=mix(d,e,j);k=mix(max(k-(1.-w)*h(u),0.)*(d/max(w,.004)),k*e,j)*l.z;gl_FragColor=vec4(min(k,vec3(A)),A);return;}
 #endif
-if(gd>0.){float w=a(u-J*c.z/512./s);k=w<.004?h(x):mix(k+(1.-w)*(h(x)-h(u)),mix(h(x),k,smoothstep(0.,.85,w)),clamp(jm*4.,0.,1.));}
+if(gd>0.){float w=a(u-J*c.z/512./s);vec3 g=HX;k=w<.004?g:mix(k+(1.-w)*(g-h(u)),mix(g,k,smoothstep(0.,.85,w)),clamp(jm*4.,0.,1.));}
 if(vm>0.)k=mix(k,texture2D(V,x).rgb,vm);
 float g2=distance(x,l.xy);k*=l.z+l.w*exp(-g2*g2*5.);gl_FragColor=vec4(k,1);}`;
+/* ---- Lippen ---- Der Mund wird vorab in ein kleines Bild gemalt: ein Netz, dessen Punkte in jeder Mundform auf derselben Stelle der Lippen liegen (J.ln).
+   So decken sich die Lippen beim Übergang genau. Im offenen Mund stehen die oberen Zähne fest am Schädel, die unteren gehen mit dem Kiefer (J.zn = Blatt mit oberen Zähnen, Mundhöhle und Deckung).
+   e = Abstand zur Ober- und zur Unterlippe in Bildpunkten */
+const VL=`attribute vec4 g,a,b,c,d;attribute vec2 e;uniform vec2 mb;varying vec4 A,B,C,D,R;varying vec2 E;void main(){A=a;B=b;C=c;D=d;R=g;E=e;gl_Position=vec4(g.xy/mb*2.-1.,0,1);}`;
+const FL=`precision highp float;varying vec4 A,B,C,D,R;varying vec2 E;uniform sampler2D T,Z;uniform vec2 ts,mb,mn,mo[8],kf;uniform vec4 zo;uniform float mw[8],st;
+vec3 t(vec2 o,vec2 q){return texture2D(T,(o+clamp(q,vec2(-1),mb+1.))/ts).rgb;}
+vec3 z(float i,vec2 q){return texture2D(Z,vec2((clamp(q.x,.004,.996)+i)/3.,clamp(q.y,.01,.99))).rgb;}
+void main(){vec3 k=vec3(0);float r=1.;
+if(mw[0]>.004){k+=t(mo[0],A.xy)*mw[0];r-=mw[0];}if(mw[1]>.004){k+=t(mo[1],A.zw)*mw[1];r-=mw[1];}if(mw[2]>.004){k+=t(mo[2],B.xy)*mw[2];r-=mw[2];}if(mw[3]>.004){k+=t(mo[3],B.zw)*mw[3];r-=mw[3];}
+if(mw[4]>.004){k+=t(mo[4],C.xy)*mw[4];r-=mw[4];}if(mw[5]>.004){k+=t(mo[5],C.zw)*mw[5];r-=mw[5];}if(mw[6]>.004){k+=t(mo[6],D.xy)*mw[6];r-=mw[6];}if(mw[7]>.004){k+=t(mo[7],D.zw)*mw[7];r-=mw[7];}
+if(r>.004)k+=t(mn,R.zw)*r;
+if(st>0.){vec2 q=(R.xy-zo.xy)/zo.zw;float H=E.x+E.y,i=smoothstep(.2,1.8,min(E.x,E.y))*st,a=z(2.,q).g;
+float w=smoothstep(7.,32.,H);vec3 n=mix(z(1.,q-(kf+vec2(0.,(1.-w)*5.))/zo.zw)*mix(.32,.94,w),z(0.,q)*mix(.6,1.,smoothstep(0.,6.,E.x)),a)*mix(.55,1.,smoothstep(2.,12.,H));k=mix(k,n,i);}
+gl_FragColor=vec4(k,1.+min(E.x,0.));}`;
+class Lippen{
+ constructor(G,J,sh,zb){const L=J.ln,r=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer,P=this.P=G.createProgram(),V=this.V=L.n;this.G=G;this.J=J;this.p=new Int16Array(r(L.p));this.h=L.h;this.i=L.i;const I=new Uint16Array(r(L.t));this.n=I.length;
+  G.attachShader(P,sh(G.VERTEX_SHADER,VL));G.attachShader(P,sh(G.FRAGMENT_SHADER,FL));['g','a','b','c','d','e'].forEach((x,i)=>G.bindAttribLocation(P,i,x));G.linkProgram(P);G.useProgram(P);
+  this.U={};for(let i=0,n=G.getProgramParameter(P,G.ACTIVE_UNIFORMS);i<n;i++){const x=G.getActiveUniform(P,i).name.replace('[0]','');this.U[x]=G.getUniformLocation(P,x)}
+  this.v=new Float32Array(V*22);this.vb=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,this.vb);G.bufferData(G.ARRAY_BUFFER,this.v,G.DYNAMIC_DRAW);this.ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,this.ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,I,G.STATIC_DRAW);
+  const w=this.b=J.mb[2]*2,h=this.ho=J.mb[3]*2,tx=(i,f)=>{G.activeTexture(G.TEXTURE0+i);const x=G.createTexture();G.bindTexture(G.TEXTURE_2D,x);f();for(const[a,v]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,v);return x};
+  const x=tx(6,()=>G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,h,0,G.RGBA,G.UNSIGNED_BYTE,null));this.fb=G.createFramebuffer();G.bindFramebuffer(G.FRAMEBUFFER,this.fb);G.framebufferTexture2D(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.TEXTURE_2D,x,0);G.bindFramebuffer(G.FRAMEBUFFER,null);
+  this.z=zb&&J.zn;if(this.z)tx(7,()=>G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,zb));
+  const U=this.U;G.uniform1i(U.T,1);G.uniform1i(U.Z,this.z?7:1);G.uniform2f(U.ts,J.W,J.H);G.uniform2f(U.mb,J.mb[2],J.mb[3]);G.uniform2f(U.mn,...J.mu.n);if(this.z)G.uniform4f(U.zo,...J.zn.o)}
+ /* M = [[Form, Gewicht], …], z = Lächeln und Bitterkeit in den Mundwinkeln */
+ male(M,z){const{G,U,V,v,p,h}=this,F=M.map(x=>MU.indexOf(x[0])+1),W=M.map(x=>x[1]),r=1-W.reduce((a,b)=>a+b,0),X=new Float32Array(V*2);
+  for(let i=0;i<V*2;i++){let s=p[i]*r;for(let f=0;f<F.length;f++)s+=p[F[f]*V*2+i]*W[f];if(z[0]>.004)s+=(p[19*V*2+i]-p[i])*z[0];if(z[1]>.004)s+=(p[20*V*2+i]-p[i])*z[1];X[i]=s/16}
+  for(let i=0,o=0;i<V;i++,o+=22){v[o]=X[i*2];v[o+1]=X[i*2+1];v[o+2]=p[i*2]/16;v[o+3]=p[i*2+1]/16;for(let f=0;f<8;f++){const k=f<F.length?F[f]*V*2+i*2:0;v[o+4+f*2]=p[k]/16;v[o+5+f*2]=p[k+1]/16}v[o+20]=i<h*6?0:-1;v[o+21]=0}
+  let H=0;for(let j=1;j<h;j++){const u=h+j,d=Math.max(0,X[u*2+1]-X[j*2+1]);v[j*22+21]=d;v[u*22+20]=d;H=Math.max(H,d)}
+  G.useProgram(this.P);G.bindFramebuffer(G.FRAMEBUFFER,this.fb);G.viewport(0,0,this.b,this.ho);G.disable(G.SCISSOR_TEST);
+  G.bindBuffer(G.ARRAY_BUFFER,this.vb);G.bufferSubData(G.ARRAY_BUFFER,0,v);G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,this.ib);
+  for(let i=0;i<6;i++){G.enableVertexAttribArray(i);G.vertexAttribPointer(i,i<5?4:2,G.FLOAT,false,88,i*16)}
+  G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));
+  G.uniform1f(U.st,0);G.drawElements(G.TRIANGLES,this.n-this.i,G.UNSIGNED_SHORT,this.i*2);
+  if(this.z){const u=(h+h/2)*2,q=this.J.zn;G.uniform1f(U.st,glatt((H-1.5)/3.5));G.uniform2f(U.kf,X[u]-q.k[0],X[u+1]-q.k[1])}
+  G.drawElements(G.TRIANGLES,this.i,G.UNSIGNED_SHORT,0);G.bindFramebuffer(G.FRAMEBUFFER,null)}
+}
+/* ---- Rauch ---- Von der Glut steigt ein Band aus feinen Fäden auf. Jeder Faden besteht aus Punkten, die nacheinander an der Spitze entstehen und mit der Luft steigen:
+   Bewegt sich die Hand, wandert der Bogen im Rauch mit nach oben. J.ra = {p Glut, r Feld, b dasselbe Feld im Gemälde ohne Rauch, f Farbe, s Stärke, w Breite der Glut, n Neigung}.
+   Zuerst steht der gemalte Rauch da. Er zieht nach oben ab, während der bewegte von der Glut her nachwächst. */
+const VR=`attribute vec4 g;uniform vec4 r;varying vec2 k;void main(){k=g.zw;gl_Position=vec4((g.xy-r.xy)/r.zw*2.-1.,0,1);}`;
+const FRA=`precision highp float;varying vec2 k;uniform sampler2D M;uniform float m;void main(){float a=1.-k.x*k.x;gl_FragColor=vec4(m>0.?(k.y>1.||k.y<0.?0.:texture2D(M,k).r)*m:a*a*k.y);}`;
+class Rauch{
+ constructor(G,J,sh,b,klar){const R=this.R=J.ra,[x,y,w,h]=R.r,P=this.P=G.createProgram(),S=this.S=16,N=this.N=132;this.G=G;
+  Object.assign(this,{x:new Float32Array(S*N),y:new Float32Array(S*N),z:new Float32Array(S*N),v:new Float32Array(S*N*8),be:new Float32Array(N),zahl:0,rest:0,an:0,zug:0,t:0,te:.042,ax:new Float32Array(S),ay:new Float32Array(S),nx:new Float32Array(S),ny:new Float32Array(S)});
+  G.attachShader(P,sh(G.VERTEX_SHADER,VR));G.attachShader(P,sh(G.FRAGMENT_SHADER,FRA));G.bindAttribLocation(P,0,'g');G.linkProgram(P);G.useProgram(P);this.ur=G.getUniformLocation(P,'r');this.um=G.getUniformLocation(P,'m');G.uniform1i(G.getUniformLocation(P,'M'),7);
+  const I=[];for(let i=0;i<S;i++)for(let j=0;j<N-1;j++){const a=(j*S+i)*2,c=a+S*2;I.push(a,a+1,c,a+1,c+1,c)}
+  this.vb=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,this.vb);G.bufferData(G.ARRAY_BUFFER,this.v.byteLength+64,G.DYNAMIC_DRAW);this.ib=G.createBuffer();G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,this.ib);G.bufferData(G.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),G.STATIC_DRAW);
+  /* gemalter Rauch als Dichte: Unterschied zwischen dem Gemälde und demselben Feld ohne Rauch */
+  const W=this.b=Math.round(w*1.25),H=this.h=Math.round(h*1.25),bl=q=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(q,x/720*q.width,y/960*q.height,w/720*q.width,h/960*q.height,0,0,W,H);return g},o=bl(b),A=o.getImageData(0,0,W,H).data;o.drawImage(klar,0,0,W,H);
+  const B=o.getImageData(0,0,W,H).data,D=new Uint8Array(W*H*4),f=R.f.map(v=>v*255);for(let i=0;i<W*H*4;i+=4){let a=0,q=0;for(let c=0;c<3;c++){const e=f[c]-B[i+c];a+=(A[i+c]-B[i+c])*e;q+=e*e}D[i]=klemm(-Math.log(1-klemm((a/q-.05)/.95,0,.95))/2.2)*255;D[i+3]=255}
+  const tx=d=>{const t=G.createTexture();G.activeTexture(G.TEXTURE7);G.bindTexture(G.TEXTURE_2D,t);G.texImage2D(G.TEXTURE_2D,0,G.RGBA,W,H,0,G.RGBA,G.UNSIGNED_BYTE,d);for(const[a,v]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,v);return t};
+  this.alt=tx(D);this.neu=tx(null);this.fb=G.createFramebuffer();G.bindFramebuffer(G.FRAMEBUFFER,this.fb);G.framebufferTexture2D(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.TEXTURE_2D,this.neu,0);G.bindFramebuffer(G.FRAMEBUFFER,null);
+  /* Luftwirbel: einige Wellen in alle Richtungen, die langsam mit nach oben ziehen (quellfrei, damit der Rauch sich faltet statt zu klumpen) */
+  let q=R.p[0]*7.3+R.p[1];const z=()=>{q=(q*16807+11)%2147483647;return q/2147483647*2-1};
+  this.we=[[260,13],[170,13],[115,13],[80,12],[56,9],[38,6]].map(([l,a])=>{let k=[z(),z()*.8,z()],n=Math.hypot(...k)||1;k=k.map(v=>v/n);let c=[z(),z(),z()];c=[k[1]*c[2]-k[2]*c[1],k[2]*c[0]-k[0]*c[2],k[0]*c[1]-k[1]*c[0]];n=Math.hypot(...c)||1;return[...k.map(v=>v*6.283/l),...c.map(v=>v/n*a*1.35),z()*3.14,z()*.35]});
+  /* je Faden: Lage im Band, Lebensdauer; dazu Körnung, damit die Fäden wie Pinselstriche an- und absetzen */
+  this.la=Array.from({length:S},(_,i)=>(i/(S-1)-.5)*1.8+z()*.28);this.br=Array.from({length:S},(_,i)=>i%3?1.1+.8*Math.abs(z()):.55+.25*Math.abs(z()));this.le=Array.from({length:S},()=>.62+.38*Math.abs(z()));this.fl=Float32Array.from({length:512},()=>.5+.5*z())}
+ schritt(dt,px,py){const{x,y,z,S,N,R,we}=this;this.t+=dt;this.rest+=dt;const t=this.t,n=we.length;
+  if(this.rest>=this.te){this.rest-=this.te;for(const a of[x,y,z])a.copyWithin(S,0,S*(N-1));this.be.copyWithin(1,0,N-1);this.zahl=Math.min(N,this.zahl+1);this.nr=(this.nr||0)+1}
+  if(!this.zahl)this.zahl=1;
+  for(let j=1;j<this.zahl;j++){const a=(j-1)*this.te+this.rest,u=a<.35?mix(46,104,glatt(a/.35)):mix(104,64,glatt((a-.35)/3.2)),w=glatt((a-.12)/1.5)*(1+a*.1),sx=(R.n||0)*glatt(a/1.2)*13+Math.sin(t*.43+1)*5*glatt(a/1.5)+Math.sin(t*1.9-a*3.1)*5*glatt(a/.5);
+   for(let i=j*S,e=i+S;i<e;i++){const X=x[i],Y=y[i]+t*56,Z=z[i];let vx=sx,vy=-u,vz=0;for(let k=0;k<n;k++){const q=we[k],c=Math.cos(X*q[0]+Y*q[1]+Z*q[2]+q[6]+t*q[7])*w;vx+=q[3]*c;vy+=q[4]*c;vz+=q[5]*c}x[i]+=vx*dt;y[i]+=vy*dt;z[i]+=vz*dt}}
+  this.be[0]=t*1.7+Math.sin(t*.83)*1.1+Math.sin(t*2.1)*.45;for(let i=0;i<S;i++){x[i]=px;y[i]=py;z[i]=this.la[i]*9}}
+ /* aus = der gemalte Rauch soll stehen (Geste, stilles Bild) */
+ bild(dt,px,py,aus){const{G,S,N,x,y,v,R}=this;
+  if(aus){this.an=Math.max(0,this.an-dt/.22);if(!this.an){this.zahl=0;this.zug=0}}else{this.an=Math.min(1,this.an+dt/.3);this.zug+=dt;for(let k=Math.ceil(dt/.034),i=0;i<k;i++)this.schritt(dt/k,px,py)}
+  const zu=this.zug,ge=aus?1-this.an:1-glatt((zu-.5)/2.7);
+  G.useProgram(this.P);G.bindFramebuffer(G.FRAMEBUFFER,this.fb);G.viewport(0,0,this.b,this.h);G.disable(G.SCISSOR_TEST);G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.enable(G.BLEND);G.blendFunc(G.ONE,G.ONE);
+  G.bindBuffer(G.ARRAY_BUFFER,this.vb);G.enableVertexAttribArray(0);G.vertexAttribPointer(0,4,G.FLOAT,false,0,0);G.uniform4f(this.ur,...R.r);G.activeTexture(G.TEXTURE7);G.bindTexture(G.TEXTURE_2D,this.alt);
+  if(ge>.003){const[a,b,w,h]=R.r,o=aus?0:18*zu+20*zu*zu;G.uniform1f(this.um,ge);G.bufferSubData(G.ARRAY_BUFFER,0,new Float32Array([a,b,0,o/h,a+w,b,1,o/h,a,b+h,0,1+o/h,a+w,b+h,1,1+o/h]));G.drawArrays(G.TRIANGLE_STRIP,0,4)}
+  if(this.an>0&&this.zahl>2){const M=this.zahl,L=N*this.te;let o=0;const{ax,ay}=this;this.nx.fill(1);this.ny.fill(0);
+   const fl=this.fl,na=(this.nr||0)+512*50;
+   for(let j=0;j<M;j++){const a=Math.max(0,(j-1)*this.te+this.rest),e=R.s*this.an*glatt((a+.03)/.14)*(j>M-14&&M<N?(M-1-j)/13:1),b0=.75+a*1.2,W=R.w*.5+8.5*Math.pow(a,1.15),B=this.be[j]+a*.25,c=Math.cos(B)*W,s=Math.sin(B)*W*.4,h=j?-S:0,r=j<M-1?S:0;
+    for(let i=0;i<S;i++){const q=j*S+i,O=this.la[i];ax[i]=x[q]+O*c;ay[i]=y[q]+O*s}
+    for(let i=0;i<S;i++){const q=j*S+i,px=ax[i],py=ay[i],i0=i?i-1:0,i1=i<S-1?i+1:i,dx=x[q+r]-x[q+h],dy=y[q+r]-y[q+h],l=Math.hypot(dx,dy);if(l>.4){this.nx[i]=-dy/l;this.ny[i]=dx/l}
+     const b=Math.min(17,Math.max(b0*this.br[i],Math.hypot(ax[i1]-ax[i0],ay[i1]-ay[i0])*.62*this.br[i])),n=(na-j)/7+i*31.7,k=n&511,u=n-(n|0),g=mix(fl[k],fl[k+1&511],glatt(u)),d=e*Math.pow(klemm(1-a/L/this.le[i]),1.1)*(.25+1.1*g)*klemm(6.5/(l+1.2),.45,1.25)/(.35+b*.62),X=this.nx[i]*b,Y=this.ny[i]*b;v[o++]=px-X;v[o++]=py-Y;v[o++]=-1;v[o++]=d;v[o++]=px+X;v[o++]=py+Y;v[o++]=1;v[o++]=d}}
+   G.uniform1f(this.um,0);G.bufferSubData(G.ARRAY_BUFFER,0,v.subarray(0,o));G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,this.ib);for(let i=0;i<S;i++)G.drawElements(G.TRIANGLES,(M-1)*6,G.UNSIGNED_SHORT,i*(N-1)*12)}
+  G.disable(G.BLEND);G.bindFramebuffer(G.FRAMEBUFFER,null);G.bindTexture(G.TEXTURE_2D,this.neu)}}
 /* Zu manchen Mienen gehört ein eigener geschlossener Mund */
 const MUND={hart:'bitter',zorn:'bitter',trauer:'bitter',spott:'laech'};
 /* Spielart je Miene: a Lebhaftigkeit, n Kinn (+ gesenkt), l schwere Lider, x Lächeln und y Bitterkeit in den Mundwinkeln beim Reden */
@@ -90,13 +191,13 @@ export class Figur{
  static async lade(cv,basis,name,opt={}){
   const gr=bild(`${basis}${name}_grund.webp`).catch(()=>null); /* gleich mitladen, nicht erst nach den anderen */
   const [J,b,t]=await Promise.all([fetch(`${basis}${name}.json`).then(r=>r.json()),bild(`${basis}${name}.webp`),bild(`${basis}${name}_teile.webp`)]);
-  const h=J.gd?await gr:null;
-  return new Figur(cv,J,b,t,{name,...opt},h)}
- constructor(cv,J,b,t,opt,grund){
+  const[h,z,r]=await Promise.all([J.gd?gr:null,J.zn?bild(J.zn.b).catch(()=>null):null,J.ra?bild(J.ra.b).catch(()=>null):null]);
+  return new Figur(cv,J,b,t,{name,...opt},h,z,r)}
+ constructor(cv,J,b,t,opt,grund,zahn,klar){
   this.cv=cv;this.J=J;this.o={kopf:1,...opt};this.t0=performance.now()/1000;this.lebt=true;
   this.ziel={mi:'ruhe',y:0,n:0,r:0,g:0,gu:0};this.p={y:0,n:0,r:0,g:0,gu:0};this.v={y:0,n:0,r:0,g:0,gu:0};this.a={};this.stoss=0;this.lid=0;this.blinz=1.4;this.sak={g:0,gu:0,t:2};this.x={y:0,n:0,r:0};this.hal={y:0,n:0,r:0};this.kraft=.85;this.lz={n:0,v:.3};this.lg={n:0,v:.3,a:0,b:0};this.at=0;this.nach=0;this.neben={k:'',t:0,d:0,z:0,in:3+Math.random()*3};this.H=this.luft=this.lach=this.vor=0;this.seite=[...(this.o.name||'a').split('_')[0]].reduce((a,c)=>a+c.charCodeAt(0),0)%2?'skepl':'skepr';
   cv.width=opt.breite||900;cv.height=Math.round(cv.width*4/3);
-  if(opt.frei&&!grund)throw Error('kein Freisteller');const vor=opt.frei?'#define FREI\n':'',G=this.gl=cv.getContext('webgl',{alpha:!!opt.frei,antialias:true,preserveDrawingBuffer:!!opt.probe});if(!G)throw Error('kein WebGL');
+  if(opt.frei&&!grund)throw Error('kein Freisteller');/* wer weniger Bewegung möchte, behält den gemalten Rauch */const rau=klar&&grund&&!opt.frei&&this.o.kopf===1,vor=(opt.frei?'#define FREI\n':'')+(J.ln?'#define NETZ\n':'')+(rau?'#define RAUCH\n':''),G=this.gl=cv.getContext('webgl',{alpha:!!opt.frei,antialias:true,preserveDrawingBuffer:!!opt.probe});if(!G)throw Error('kein WebGL');
   const sh=(y,q)=>{const s=G.createShader(y);G.shaderSource(s,q);G.compileShader(s);if(!G.getShaderParameter(s,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(s));return s};
   const P=this.P=G.createProgram();G.attachShader(P,sh(G.VERTEX_SHADER,vor+VS));G.attachShader(P,sh(G.FRAGMENT_SHADER,vor+FS));G.linkProgram(P);G.useProgram(P);
   this.U={};for(let i=0,n=G.getProgramParameter(P,G.ACTIVE_UNIFORMS);i<n;i++){const x=G.getActiveUniform(P,i).name.replace('[0]','');this.U[x]=G.getUniformLocation(P,x)}
@@ -109,10 +210,12 @@ export class Figur{
   for(let j=-1;j<=Y+1;j++)for(let i=-1;i<=X+1;i++){const x=i/X*720,y=j/Y*960;V.push(x,y,...fl(0,x,y),...fl(1,x,y),...fl(2,x,y))}
   const I=[],Q=X+3;for(let j=0;j<Y+2;j++)for(let i=0;i<X+2;i++){const a=j*Q+i;I.push(a,a+1,a+Q,a+1,a+Q+1,a+Q)}this.n=I.length;
   this.vb=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,this.vb);G.bufferData(G.ARRAY_BUFFER,new Float32Array(V),G.STATIC_DRAW);
-  G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),G.STATIC_DRAW);
+  G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,this.ib=G.createBuffer());G.bufferData(G.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),G.STATIC_DRAW);
   this.leib=J.lb?new Leib(G,P,J.lb,V,J.crop):null;G.bindBuffer(G.ARRAY_BUFFER,this.vb);
   ['p','y','n','r'].forEach((q,i)=>{const l=G.getAttribLocation(P,q);G.enableVertexAttribArray(l);G.vertexAttribPointer(l,2,G.FLOAT,false,32,i*8)});
-  [b,t,null,grund].forEach((im,i)=>{if(!im)return;G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);
+  /* bei bewegtem Rauch: Gemälde und Hintergrund ohne den gemalten */
+  const ohne=im=>{if(!rau||!im)return im;const c=document.createElement('canvas'),[x,y,w,h]=J.ra.r,f=im===grund?im.width/2:im.width;c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.drawImage(klar,x/720*f,y/960*im.height,w/720*f,h/960*im.height);return c};
+  [ohne(b),t,null,ohne(grund)].forEach((im,i)=>{if(!im)return;G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);
    for(const[a,w]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,w)});
   {const q=Uint8Array.from(atob(J.mf),c=>c.charCodeAt(0)),w=480,p=new Uint8Array(w*24*4);for(let i=0;i<w*24;i++){p[i*4]=q[i*2];p[i*4+1]=q[i*2+1];p[i*4+3]=255}
    G.activeTexture(G.TEXTURE2);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,24,0,G.RGBA,G.UNSIGNED_BYTE,p);
@@ -122,7 +225,13 @@ export class Figur{
   if(J.af){const q=Uint8Array.from(atob(J.af),c=>c.charCodeAt(0)),w=AU.length*24,p=new Uint8Array(w*24*4);for(let i=0;i<w*24;i++){p[i*4]=q[i*2];p[i*4+1]=q[i*2+1];p[i*4+3]=255}
    G.activeTexture(G.TEXTURE5);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,24,0,G.RGBA,G.UNSIGNED_BYTE,p);
    for(const[a,v]of[[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE],[G.TEXTURE_MIN_FILTER,G.LINEAR],[G.TEXTURE_MAG_FILTER,G.LINEAR]])G.texParameteri(G.TEXTURE_2D,a,v)}
+  if(J.ln){this.lippen=new Lippen(G,J,sh,zahn);G.useProgram(P);G.uniform1i(U.N,6)}
+  if(rau){const p=J.ra.p,x=p[0]/720*X,y=p[1]/960*Y,i=x|0,j=y|0,a=(j+1)*Q+i+1;this.ko=[[a,(1-x+i)*(1-y+j)],[a+1,(x-i)*(1-y+j)],[a+Q,(1-x+i)*(y-j)],[a+Q+1,(x-i)*(y-j)]];this.kh=[0,1,2].map(q=>fl(q,...p));
+   this.rauch=new Rauch(G,J,sh,b,klar);G.useProgram(P);G.uniform1i(U.R,7);G.uniform4f(U.rr,...J.ra.r);G.uniform3f(U.rf,...J.ra.f);this.zeiger()}
   G.viewport(0,0,cv.width,cv.height);this.zeichne({},{},0)}
+ /* Wo die Glut gerade ist: dieselbe Rechnung wie im Netz (VS), für einen Punkt */
+ glut(k,b,z){const[px,py]=this.J.ra.p,u=py/960;let x=px,y=py;for(let i=0;i<3;i++){x+=this.kh[i][0]*k[i];y+=this.kh[i][1]*k[i]}if(this.leib)for(const[i,w]of this.ko){x+=this.leib.o[i*2]*w;y+=this.leib.o[i*2+1]*w}
+  y-=b[0]*mix(.45,1,glatt((u-.34)/.26))*glatt((1.08-u)/.48);const dx=x-360,dy=y-1555;x-=dy*b[1];y+=dx*b[1];return[(x-z[0])*z[2]+z[0],(y-z[1])*z[2]+z[1]]}
  /* ---- Geste ---- Ein kurzer Film (video) liegt über der Figur, bis er zu Ende ist, und geht dann weich in sie über.
     Das letzte Filmbild ist das Gemälde dieser Figur, deshalb sieht man keinen Wechsel. fertig() kommt, sobald die Figur sprechen kann. */
  film(v,fertig){this.vf=v;this.fm=1;this.vt=performance.now();this.vd=fertig;const G=this.gl;G.activeTexture(G.TEXTURE4);if(!this.vx){this.vx=G.createTexture();G.bindTexture(G.TEXTURE_2D,this.vx);
@@ -191,7 +300,7 @@ export class Figur{
   this.blinz-=dt;if(this.blinz<0){const q=-this.blinz;this.lid=q<.05?q/.05:q<.09?1:q<.2?1-(q-.09)/.11:0;if(q>.2){this.seitb=0;this.blinz=Math.random()<.1?.12:2.2+Math.random()*4.2}}else this.lid=0}
  seufz_(){return(this.seufz||0)*.5+(this.wein||0)*.45}
  bild(ton){const jetzt=performance.now()/1000;let dt=Math.min(.05,jetzt-(this.letzt||jetzt));this.letzt=jetzt;this.setze(jetzt-this.t0,dt,ton)}
- setze(t,dt,ts){if(this.vf)this.filmbild(dt);
+ setze(t,dt,ts){this.dt=dt;if(this.vf)this.filmbild(dt);
   if(!this.lebt){this.zeichne({},{},t,true);return}
   const n=Math.max(1,Math.ceil(dt/.008));for(let i=0;i<n;i++)this.schritt(dt/n,t,ts);
   const m=ts==null?{}:this.mund(ts),A={...this.a},auf=klemm(Object.entries(m).reduce((s,[k,v])=>s+v,0)),L=this.lid;
@@ -206,17 +315,23 @@ export class Figur{
  zucke(){this.v.n-=5;this.v.y+=(Math.random()<.5?-1:1)*3;this.blinz=.02;this.schock=.7}
  groesse(b){this.cv.width=b;this.cv.height=Math.round(b*4/3);this.gl.viewport(0,0,this.cv.width,this.cv.height)}
  ende(){this.lebt=false;const x=this.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
+ /* Zeiger und Programm der Figur wiederherstellen, nachdem die Lippen gemalt sind */
+ zeiger(){const G=this.gl,P=this.P;G.useProgram(P);G.viewport(0,0,this.cv.width,this.cv.height);G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,this.ib);const l=x=>G.getAttribLocation(P,x);this.zg=this.zg||['p','y','n','r','o'].map(l);
+  G.bindBuffer(G.ARRAY_BUFFER,this.vb);for(let i=0;i<4;i++)G.vertexAttribPointer(this.zg[i],2,G.FLOAT,false,32,i*8);
+  if(this.leib){G.bindBuffer(G.ARRAY_BUFFER,this.leib.b);G.vertexAttribPointer(this.zg[4],2,G.FLOAT,false,0,0)}else if(this.zg[4]>=0){G.disableVertexAttribArray(this.zg[4]);G.vertexAttrib2f(this.zg[4],0,0)}}
  zeichne(m,A,t,fest,L=0){this.zuletzt=m;const G=this.gl,U=this.U,k=this.o.kopf,p=this.p;
-  const M=Object.entries(m).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NM),su=M.reduce((a,x)=>a+x[1],0);if(su>1)M.forEach(x=>{x[1]/=su});   /* zusammen nie über 1, sonst blitzt das Gesicht hell auf */
+  const M=Object.entries(m).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NM),su=M.reduce((a,x)=>a+x[1],0);if(su>1)M.forEach(x=>{x[1]/=su});if(this.lippen){this.lippen.male(M,this.z||[0,0]);this.zeiger()}   /* zusammen nie über 1, sonst blitzt das Gesicht hell auf */
   G.uniform2fv(U.mo,Array.from({length:NM},(_,i)=>this.J.mu[M[i]?M[i][0]:'n']).flat());G.uniform1fv(U.mw,Array.from({length:NM},(_,i)=>M[i]?M[i][1]:0));G.uniform1fv(U.mi,Array.from({length:NM},(_,i)=>M[i]?MU.indexOf(M[i][0]):0));G.uniform2f(U.mz,...(this.z||[0,0]));
   const N=this.au.map(x=>[x,A[x]||0]).filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,NA),nz=(f,o)=>Array.from({length:NA},(_,i)=>N[i]?f(N[i]):o);G.uniform2fv(U.ao,nz(x=>this.J.au[x[0]],[0,0]).flat());G.uniform1fv(U.aw,nz(x=>x[1],0));G.uniform1fv(U.ai,nz(x=>AU.indexOf(x[0]),0));
   G.uniform1f(U.l2,fest?0:1);G.uniform1f(U.vm,this.fm||0);G.uniform1f(U.li,L);G.uniform1f(U.le,this.J.auge);
   if(fest&&this.leib)this.leib.setze(0);
+  let rk=[0,0,0],rb=[0,0],rz=[360,700,1];
   if(fest){G.uniform3f(U.k,0,0,0);G.uniform3f(U.zo,360,700,1);G.uniform3f(U.b,0,0,0);G.uniform4f(U.l,.5,.4,1,0)}
-  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;const lb=this.leib,h=lb?1-.55*lb.an:1;if(lb)lb.setze(k);G.uniform3f(U.k,so(p.y+x.y)*h,so(p.n+x.n)*h,so(p.r+x.r)*h);G.uniform3f(U.b,a*(lb?1.9:2.4)*k,lb?0:this.lg.n*.0096*k,0);
+  else{const x=this.x,a=this.at*2-1;/* weiche Grenze: weiter als gut sieben Grad trägt das Gemälde keine Drehung */const so=v=>1.15*Math.tanh(v/1.15)*k;const lb=this.leib,h=lb?1-.55*lb.an:1;if(lb)lb.setze(k);rk=[so(p.y+x.y)*h,so(p.n+x.n)*h,so(p.r+x.r)*h];rb=[a*(lb?1.9:2.4)*k,lb?0:this.lg.n*.0096*k];G.uniform3f(U.k,...rk);G.uniform3f(U.b,...rb,0);
    /* Wer mit Nachdruck spricht, kommt ein wenig näher */
-   G.uniform3f(U.zo,360,1008,this.o.nah===0||!this.gd?1:1.003+.011*klemm(this.lg.v)*k);
+   rz=[360,1008,this.o.nah===0||!this.gd?1:1.003+.011*klemm(this.lg.v)*k];G.uniform3f(U.zo,...rz);
    const f=Math.sin(t*.9)*.5+Math.sin(t*2.3+1)*.2;G.uniform4f(U.l,...(this.o.licht||[.48+Math.sin(t*.9)*.09,.3,.86,.2+.035*f]))}
+  if(this.rauch){this.rauch.bild(this.dt||0,...this.glut(rk,rb,rz),fest||!!this.vf||!!this.steif);this.zeiger()}
   if(this.sicht){const h=this.cv.height,a=Math.max(0,Math.floor(this.sicht[0]*h)),b=Math.min(h,Math.ceil(this.sicht[1]*h));G.enable(G.SCISSOR_TEST);G.scissor(0,h-b,this.cv.width,Math.max(1,b-a))}else G.disable(G.SCISSOR_TEST);
   G.drawElements(G.TRIANGLES,this.n,G.UNSIGNED_SHORT,0)}
 }
