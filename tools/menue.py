@@ -9,7 +9,7 @@ from datetime import date
 
 FASSUNG = 1   # bei jeder Änderung an lp/menue/menue.css oder menue.js hochzählen
 GRUPPEN = (('zusammen', ('zuzweit', 'fern', 'gruppe', 'fest', 'druck')),
-           ('raetseln', ('tag', 'flucht', 'sofort', 'raetsel', 'schwer', 'einstein', 'logik', 'tafel')),
+           ('raetseln', ('tag', 'flucht', 'schloss', 'sofort', 'raetsel', 'schwer', 'einstein', 'logik', 'tafel')),
            ('schenken', ('geschenk', 'siegel', 'falt', 'brief', 'valentin')),
            ('hoeren', ('hoer', 'hoeren')),
            ('ueber', ('wahr',)))

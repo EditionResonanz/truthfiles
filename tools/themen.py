@@ -24,7 +24,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -76,6 +76,9 @@ def fest_uhr(l, m, lang=False):
     return f'{h}:{m:02d}' + ({'de': '\u00a0Uhr', 'es': '\u00a0h'}.get(l, '') if lang else '')
 
 
+SCHLOSS_QUER = '(min-width:900px) and (min-aspect-ratio:5/4),(max-height:500px) and (min-aspect-ratio:3/2)'   # Escape-Room-Rätsel: ab hier steht die Kiste rechts neben dem Text, sonst darunter
+
+
 class Themen:
     def __init__(self, b):
         self.b = b; self.L = b['LANGS']; self.D = []
@@ -103,6 +106,7 @@ class Themen:
         if d['id'] == 'geschenk': return f'<a class="btn big nurweb" href="#kaufen">{e(t["btn"])}</a> <a class="btn ghost" href="{R}geschenk/gutschein/#l={l}" data-gen>{e(t["btn2"])}</a>'
         if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost nurjs" href="#planen">{e(t["plan"]["knopf"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'fest': return f'<a class="btn big" href="#planen">{e(t["btn_plan"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn"])}</a>'
+        if d['id'] == 'schloss': return f'<a class="btn big" href="#oben">{e(t["btn"])}</a> <a class="btn ghost" href="#bauen">{e(t["btn_bau"])}</a>'
         if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
         if d['id'] == 'fern': return f'<a class="btn big" href="#akte">{e(t["btn"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'valentin': return f'<a class="btn big" href="#vorladung">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l, LAND[l][0])}">{e(t["btn2"])}</a>'
@@ -544,6 +548,14 @@ class Themen:
 
     # ---------- Escape-Room „Die Nachtglocke“ ----------
     # Das Spiel steckt in lp/flucht/flucht.js (Texte lp/flucht/<l>.json, Raum lp/tatort/orte/nachtglocke.js); die Seite liefert nur die Knöpfe mit data-flucht. Die Bilder in lp/flucht/seite/ sind Ansichten desselben Raums.
+    def schlossband(self, l):
+        """Verweis auf die Rätsel für das eigene Zahlenschloss: die Kiste mit zwei Blättern, daneben zwei Sätze und ein Knopf."""
+        v = self.kurz('schloss', l, 'verweis'); hin = '../' + self.weg('schloss', l)
+        return f'''<section class="band paper schlossband"><div class="inner zwei">
+  <a class="rv" href="{hin}" tabindex="-1" aria-hidden="true"><img src="{self.kachel("schloss", l)}" alt="" width="1280" height="720" loading="lazy" style="width:100%;height:auto"></a>
+  <div class="rv"><h2>{e(v["h"])}</h2><p class="lead">{e(v["p"])}</p><p class="tknopf"><a class="btn" href="{hin}">{e(v["btn"])}</a></p></div>
+</div></section>'''
+
     def flucht(self, t, l):
         b = self.b; d = next(x for x in self.D if x['id'] == 'flucht'); q = d['quellen']; n0 = LAND[l][0]; B = f'{R}lp/flucht/seite/'; knopf = self.knopf(d, l); vor, haupt = re.split(r'(?<=:)\s', t['h1'], maxsplit=1)
         platz = ('left:19%;top:57%', 'left:33.6%;top:38%', 'left:54%;top:79%', 'left:71%;top:17%', 'left:85.6%;bottom:4%')   # Zettel im Rundblick: Mitte in Prozent, neben Uhr, Tür, Schaufenster, Kräuterschrank und Theke (der letzte steht auf dem unteren Rand)
@@ -585,7 +597,8 @@ class Themen:
 <section class="band ffall"><div class="inner zwei">
   <a class="rv" href="../{b["slug"](l, n0)}/" tabindex="-1" aria-hidden="true"><img src="{R}{b["COVER"][n0]}.webp" alt="" width="800" height="450" loading="lazy"></a>
   <div class="rv"><h2>{e(t["m_h"])}</h2><p class="lead">{e(t["m_p"])}</p><p class="tknopf"><a class="btn" href="{self.los(l, n0)}">{e(t["m_btn"])}</a> <a class="btn ghost" href="../#faelle">{e(t["m_btn2"])}</a> {b["play_knopf"](b["T"][l], "escape_room")}</p></div>
-</div></section>'''
+</div></section>
+{self.schlossband(l)}'''
 
     # ---------- Schwere Rätsel mit Lösung (lp/schwer/) ----------
     # Zwölf Rätsel, abwechselnd kurze (Antwort tippen) und lange (gemalte Szene mit Werkzeug). Hinweise und Lösungen stehen als <details> im HTML, die Werkzeuge macht lp/schwer/schwer.js.
@@ -1066,6 +1079,87 @@ class Themen:
         daten = {'l': l, 'ui': {k: v for k, v in u.items() if k not in ('alt', 'ohne', 'los', 'pdf', 'wahl', 'regeln', 'regeln_h')}, 'wer': {k: v[:2] for k, v in W.items()}, 'gruppen': G, 'dinge': n, 'r': d['r'], 'ab': [{'h': a['h'], **a['folge']} for _, _, a, _ in AB], 'fin': fin, 'quellen': quellen('fin'), 'btn': t['btn'], 'los': self.los(l, LAND[l][0])}
         return '\n'.join(aus) + f'\n<script type="application/json" id="logik-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
 
+    def schloss_teile(self, zahl='4729', klein=''):
+        """Das Ringschloss aus Einzelbildern (lp/schloss/bild/schloss/), damit schloss.js die Ringe drehen und den Bügel öffnen kann. Ziffer d steht in der Stellung (40 - 4d) mod 40 des Streifens mit 10 x 4 Bildern."""
+        B = R + 'lp/schloss/bild/schloss/'; n = len(zahl); bild = lambda k, x, b, h: f'<img class="{k}" src="{B}{x}.webp" srcset="{B}{x}-k.webp 1x, {B}{x}.webp 1.6x" alt="" width="{b}" height="{h}">'
+        ringe = ''.join(f'<i class="zs-ring" style="background-position:{(40 - 4 * int(z)) % 40 % 10 / 9 * 100:.3f}% {(40 - 4 * int(z)) % 40 // 10 / 3 * 100:.3f}%"></i>' for z in zahl)
+        return f'<div class="zs-schloss{klein}" style="--n:{n}"><img class="zs-sl" src="{B}schatten-l{n}.webp" alt="" width="253" height="221"><img class="zs-sr" src="{B}schatten-r{n}.webp" alt="" width="253" height="221">{bild("zs-buegel", f"buegel{n}", 786, 743)}<div class="zs-ringe">{ringe}</div>{bild("zs-kappe", "kappe", 146, 490)}<img class="zs-krampe" src="{B}krampe.webp" alt="" width="104" height="234"></div>'
+
+    def schloss(self, t, l):
+        """Escape-Room-Rätsel für das eigene Schloss (lp/schloss/): Zahl eindrehen, acht Blätter, ein ganzer Escape-Room als PDF, das Handy als Schloss. schloss.js zeichnet und rechnet alles im Browser; ohne Skript stehen die acht Blätter mit der Musterzahl 4729 als Bilder da."""
+        B = R + 'lp/schloss/'; sl, br, ba, ha, ga, muster = t['sl'], t['br'], t['ba'], t['ha'], t['ga'], '4729'; arten = ('buecherbrett', 'kartei', 'lochkarten', 'falz', 'uhren', 'plan', 'notizbuch', 'raederwerk'); code = f'<b class="zs-code">{muster}</b>'
+        wahl = lambda name, liste, an, k='': f'<div class="zs-wahl{k}">' + ''.join(f'<label><input type="radio" name="{name}" value="{w}"{" checked" if w == an else ""}><span>{x}</span></label>' for w, x in liste) + '</div>'
+        ton = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4L12 5v14l-5-4.5H3z" stroke="none"/><path class="zs-wellen" d="M15 9c1.7 1.6 1.7 4.4 0 6M17.6 6.5c3.2 3 3.2 8 0 11" fill="none" stroke-width="1.7" stroke-linecap="round"/><path class="zs-kreuz" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>'
+        hoch = lambda x: f'{B}bild/{x}_760.webp 760w, {B}bild/{x}_1144.webp 1144w'
+        aus = [f"""<section class="zs-start" id="oben">
+  <div class="zs-bild"><div class="zs-szene"><picture><source media="{SCHLOSS_QUER}" srcset="{B}bild/empfang_1280.webp 1280w, {B}bild/empfang_1920.webp 1920w, {B}bild/empfang_2560.webp 2560w" sizes="100vw"><img src="{B}bild/kiste_1144.webp" srcset="{hoch("kiste")}" sizes="max(100vw, 42svh)" alt="{e(t["alt"])}" width="1144" height="1540" fetchpriority="high"></picture>{self.schloss_teile(muster)}<p class="zs-wink nurjs" aria-hidden="true">{e(sl["wink"])}</p></div></div>
+  <div class="zs-kopf"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
+    <div class="zs-regler nurjs"><fieldset class="zs-laenge"><legend class="nurhoer">{e(sl["laenge"])}</legend><span aria-hidden="true">{e(sl["laenge"])}</span>{"".join(f'<label><input type="radio" name="zs-n" value="{n}"{" checked" if n == 4 else ""}><span>{n}</span></label>' for n in (3, 4, 5))}</fieldset><button type="button" class="zs-knapp zs-zufall">{e(sl["zufall"])}</button><button type="button" class="zs-tonknopf" aria-pressed="false" aria-label="{e(sl["ton_aus"])}">{ton}</button></div>
+    <p class="zs-knoepfe"><a class="btn big zs-machen" href="#raetsel">{e(t["btn"])}</a> <a class="btn ghost" href="#bauen">{e(t["btn_bau"])}</a></p><noscript><p class="zs-ohne">{e(sl["ohne"])}</p></noscript></div>
+</section>"""]
+
+        # Schlüsselbrett und je Zimmer ein Blatt
+        haken = ''.join(f'<a class="zs-haken" href="#zimmer{n}" data-z="{n}" id="zs-h{n}"><img src="{B}bild/schluessel/{n}.webp" alt="" width="296" height="496" loading="lazy"><span>{e(z["kurz"])}</span></a>' for n, z in enumerate(t['zi'], 1))
+        zimmer = ''
+        for n, z in enumerate(t['zi'], 1):
+            stern = '<span class="zs-stern" aria-hidden="true">' + ''.join(f'<i{" class=an" if k < z["stufe"] else ""}></i>' for k in range(3)) + '</span>'
+            tipps = ''.join(f'<details><summary>{e(br["tipp"].format(n=k))}</summary><p>{e(x)}</p></details>' for k, x in enumerate(z['tipp'], 1))
+            zimmer += f"""
+  <article class="zs-zimmer" id="zimmer{n}" data-z="{n}" data-art="{arten[n - 1]}">
+    <div class="zs-papier"><img src="{B}{l}/zimmer{n}.webp" alt="{e(br["alt"].format(n=n, name=z["name"]))}" width="940" height="1280" loading="lazy"><canvas hidden></canvas><button type="button" class="nurjs zs-lupe" aria-label="{e(br["gross"])}"></button></div>
+    <div class="zs-neben"><h3><span>{e(br["zimmer"].format(n=n))}</span>{e(z["name"])}</h3><p class="zs-was">{e(z["was"])}</p>
+      <dl class="zs-angaben"><dt>{e(br["braucht"])}</dt><dd>{e(z["braucht"])}</dd><dt>{e(br["schwer"])}</dt><dd>{stern}{e(br["stufen"][z["stufe"] - 1])}</dd></dl>
+      <div class="zs-tipps">{tipps}</div>
+      <p class="zs-knoepfe nurjs"><button type="button" class="btn zs-druck">{e(br["druck"])}</button><button type="button" class="btn ghost zs-zeig" aria-pressed="false">{e(br["zeigen"])}</button><button type="button" class="zs-knapp zs-anders">{e(br["neu"])}</button></p><p class="zs-meld" role="status"></p></div>
+  </article>"""
+        aus.append(f"""<section class="zs-regal" id="raetsel"><div class="zs-weit"><h2>{e(br["h"])}</h2><p class="lead zs-geschichte">{e(br["p"])}</p><p class="zs-nimm">{e(br["nimm"]).replace("{code}", code)}</p>
+  <nav class="zs-brett" aria-label="{e(br["h"])}">{haken}</nav>{zimmer}
+</div></section>""")
+
+        # Der ganze Escape-Room: Dauer, Schwierigkeit, Verstecke, Heft als PDF
+        inhalt = ''.join(f'<li>{e(x).replace("{n}", "<b class=zs-anzahl>6</b>")}</li>' for x in ba['inhalt'])
+        dauer = [(m, f'<b>{e(x)}</b> <small>{e(ba["blaetter"].format(n=k))}</small>') for (m, x), k in zip(ba['dauer_a'], (4, 5, 6, 8))]
+        aus.append(f"""<section class="zs-hell zs-bau" id="bauen"><div class="zs-weit"><div class="zs-zwei"><div><h2 class="zs-h2">{e(ba["h"])}</h2><p class="lead">{e(ba["p"])}</p><h3>{e(ba["inhalt_h"])}</h3><ul class="zs-inhalt">{inhalt}</ul></div><img class="zs-heft" src="{B}{l}/heft.webp" alt="" width="1100" height="690" loading="lazy"></div>
+  <form class="zs-form nurjs" novalidate autocomplete="off">
+    <div class="zs-fragen"><fieldset><legend>{e(ba["dauer"])}</legend>{wahl("dauer", dauer, "60")}</fieldset>
+      <fieldset><legend>{e(ba["art"])}</legend>{wahl("art", [(k, e(x)) for k, x in ba["art_a"]], "gemischt")}</fieldset>
+      <fieldset><legend>{e(ba["ende"])}</legend>{wahl("ende", [(k, e(x).replace("{code}", code)) for k, x in ba["ende_a"]], "schloss", " zs-lang")}</fieldset>
+      <div class="zs-artwahl"><fieldset><legend>{e(ba["papier"])}</legend>{wahl("papier", [(k, e(x)) for k, x in ba["papier_a"]], "letter" if l == "en" else "a4")}</fieldset><fieldset><legend>{e(ba["ton"])}</legend>{wahl("ton", [(k, e(x)) for k, x in ba["ton_a"]], "weiss")}</fieldset></div></div>
+    <fieldset class="zs-orte"><legend>{e(ba["stationen"])}</legend><ol></ol><p class="zs-kiste">{e(ba["kiste"])}</p><p class="zs-reihe"><button type="button" class="zs-knapp zs-raeum">{e(ba["raeum"])}</button><button type="button" class="zs-knapp zs-neuheft">{e(ba["neu"])}</button></p></fieldset>
+    <div class="zs-los"><button type="submit" class="btn big">{e(ba["knopf"])}</button><p class="zs-meld" role="status"></p><p class="zs-hilfe">{e(ba["hilfe"])} {e(ba["gleich"])}</p>
+      <div class="zs-danach" hidden><p class="zs-knoepfe"><a class="btn" download>{e(ba["noch"])}</a><button type="button" class="btn zs-teilen" hidden>{e(ba["teilen"])}</button></p><p>{e(ba["nach"])} <a class="blink" href="{self.gruppe(l)}">{e(ba["nach_btn"])}</a></p></div></div>
+  </form>
+</div></section>""")
+
+        # Das Handy als Schloss: eigene Botschaft in einen QR-Code packen
+        aus.append(f"""<section class="zs-handy" id="handy"><div class="zs-weit zs-zwei"><div><h2 class="zs-h2">{e(ha["h"])}</h2><p class="lead">{e(ha["p"])}</p>
+    <form class="zs-kasten nurjs" novalidate autocomplete="off"><label for="zs-text">{e(ha["text"])}</label><textarea id="zs-text" rows="3" maxlength="120" placeholder="{e(ha["text_probe"])}"></textarea><p class="zs-zaehler" aria-live="off"></p><p class="zs-womit">{e(ha["zahl"]).replace("{code}", code)}</p><p class="zs-knoepfe"><button type="submit" class="btn big">{e(ha["machen"])}</button></p><p class="zs-meld" role="status"></p></form>
+    <div class="zs-qr nurjs" hidden><canvas role="img" aria-label="{e(ha["qr"])}" width="720" height="720"></canvas><p class="zs-knoepfe"><a class="btn zs-qrladen" download>{e(ha["laden"])}</a><button type="button" class="btn ghost zs-kopie">{e(ha["kopieren"])}</button><button type="button" class="btn ghost zs-qrteilen" hidden>{e(ha["teilen"])}</button><a class="zs-knapp zs-test" href="#" target="_blank" rel="noopener">{e(ha["test"])}</a></p></div></div>
+  <div class="zs-geraet" role="img" aria-label="{e(ha["bild"])}"><div><div class="zs-bild"><div class="zs-szene"><img src="{B}bild/kiste_760.webp" alt="" width="760" height="1023" loading="lazy">{self.schloss_teile("1929")}</div></div><p aria-hidden="true">{e(ga["h"])}</p><span aria-hidden="true">{e(ga["ziehen"])}</span></div></div></div></section>""")
+
+        schritte = ''.join(f'<li class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t['sc'])
+        nr = iter(range(1, 99))       # Zeichnungen in der Reihenfolge der Ideen
+        ideen = ''.join(f'<section><h3>{e(h)}</h3><dl>' + ''.join(f'<div class="rv"><dt><img src="{B}bild/idee/{next(nr)}.webp" alt="" width="312" height="312" loading="lazy">{e(a)}</dt><dd>{e(p)}</dd><dd class="zs-ziffer">{e(z)}</dd></div>' for a, p, z in liste) + '</dl></section>' for h, liste in t['id'])
+        kopf, *zeilen = t['ta']; tabelle = '<thead><tr><td></td>' + ''.join(f'<th scope="col">{e(x)}</th>' for x in kopf[1:]) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{e(z[0])}</th>' + ''.join(f'<td data-k="{e(k)}">{e(x)}</td>' for k, x in zip(kopf[1:], z[1:])) + '</tr>' for z in zeilen) + '</tbody>'
+        ziel = {'flucht': '../' + self.weg('flucht', l), 'tisch': self.gruppe(l)}
+        if any(x['id'] == 'fest' for x in self.D): ziel['fest'] = '../' + self.weg('fest', l)
+        bild = {'flucht': self.kachel('flucht', l), 'tisch': self.kachel('gruppe', l), 'fest': self.kachel('fest', l) if 'fest' in ziel else ''}
+        weiter = ''.join(f'<li class="rv"><a href="{ziel[k]}" tabindex="-1" aria-hidden="true"><img src="{bild[k]}" alt="" width="1280" height="720" loading="lazy"></a><div><h3><a href="{ziel[k]}">{e(h)}</a></h3><p>{e(p)}</p></div></li>' for k, h, p in t['we'] if k in ziel)
+        aus.append(f"""<section class="band paper zs-schritte zs-hell" id="schritte"><div class="inner"><h2 class="rv">{e(t["sc_h"])}</h2><ol>{schritte}</ol></div></section>
+<section class="band zs-ideen" id="ideen"><div class="inner"><h2 class="rv">{e(t["id_h"])}</h2><p class="lead rv">{e(t["id_p"])}</p><div>{ideen}</div></div></section>
+<section class="band paper zs-dauer zs-hell" id="dauer"><div class="inner"><h2 class="rv">{e(t["ta_h"])}</h2><p class="lead rv">{e(t["ta_p"])}</p><table class="rv">{tabelle}</table>
+  <div class="zs-schule"><h2 class="rv">{e(t["le_h"])}</h2><div>{"".join(f'<p class="rv">{e(x)}</p>' for x in t["le"])}</div></div></div></section>
+<section class="band zs-weiter"><div class="inner"><h2 class="rv">{e(t["we_h"])}</h2><ul class="zs-w{len(ziel)}">{weiter}</ul></div></section>""")
+
+        # Ansicht für alle, die einen QR-Code gescannt haben: steht leer da und füllt sich aus dem Teil des Links hinter #k=
+        aus.append(f"""<section class="zs-gast" id="kiste" hidden><div class="zs-gasttext"><p class="zs-gz"></p><h2>{e(ga["h"])}</h2><p class="zs-gp"></p></div>
+  <div class="zs-bild"><div class="zs-szene"><img class="zs-zu" src="{B}bild/kiste_760.webp" srcset="{hoch("kiste")}" sizes="max(100vw, 50svh)" alt="" width="1144" height="1540" loading="lazy"><img class="zs-offen" data-src="{B}bild/offen_760.webp" data-srcset="{hoch("offen")}" sizes="max(100vw, 50svh)" alt="" width="1144" height="1540">{self.schloss_teile("0000")}<div class="zs-zettel" aria-hidden="true"><p></p></div><img class="zs-vorn" data-src="{B}bild/offen_760.webp" data-srcset="{hoch("offen")}" sizes="max(100vw, 50svh)" alt="" width="1144" height="1540"></div></div>
+  <div class="zs-gastfuss"><p class="zs-gm" role="status"></p><p class="zs-knoepfe"><button type="button" class="btn big zs-zieh">{e(ga["ziehen"])}</button></p><div class="zs-danach" hidden><p class="zs-werbung">{e(ga["werbung"])} <a class="blink" href="{self.gruppe(l)}">{e(ga["zum_fall"])}</a></p><p><a class="blink zs-selbst" href="./">{e(ga["selbst"])}</a></p></div></div></section>""")
+        daten = {'l': l, 'blatt': t['blatt'], 'sl': {k: sl[k] for k in ('gruppe', 'ring', 'hilfe', 'ton_an', 'ton_aus')}, 'br': {k: br[k] for k in ('zimmer', 'tipp', 'zeigen', 'verbergen', 'zu', 'fertig', 'laeuft', 'alt')}, 'zi': [{'name': z['name'], 'stufe': z['stufe'], 'tipp': z['tipp']} for z in t['zi']],
+                 'ba': {k: ba[k] for k in ('erst', 'liegt', 'schluss', 'schluss_probe', 'orte', 'laeuft', 'fertig', 'fehler', 'datei', 'datei_blatt', 'dauer_a')}, 'ha': {k: ha[k] for k in ('kopiert', 'datei', 'lang', 'leer', 'text_probe')}, 'ga': {k: ga[k] for k in ('zimmer', 'h', 'h_auf', 'p', 'p0', 'p_auf', 'p_ende', 'p0_auf', 'falsch', 'auf', 'naechstes', 'fertig', 'kaputt', 'alt')}, 'dr': t['dr'], 'gruppe': f'https://truthfiles.app/g/?lang={l}',
+                 'v': {k: STAND.get(f'schloss/{k}.js', 1) for k in ('zahlen', 'blaetter', 'qr', 'druck')}}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="schloss-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
+
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -1199,7 +1293,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -1244,6 +1338,10 @@ class Themen:
         if d['id'] == 'logik':   # die Seite beginnt mit der Runde im Kerzenlicht
             hin = lambda n, k: f'<link rel="preload" href="{R}lp/logik/{n[0][0]}.webp" as="image" imagesrcset="{", ".join(f"{R}lp/logik/{x}.webp {w}w" for x, w in n)}" imagesizes="100vw" media="{k}" fetchpriority="high">'
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin([('saal_h_760', 760), ('saal_h_1080', 1080)], '(max-aspect-ratio:4/5)') + '\n' + hin([('saal_1100', 1100), ('saal_1600', 1600)], '(min-aspect-ratio:4/5)'), out, count=1)
+        if d['id'] == 'schloss':   # die Seite beginnt mit der Kiste am Empfang
+            B = f'{R}lp/schloss/bild/'; hin = lambda x, n, k, s: f'<link rel="preload" href="{B}{x}_{n[0]}.webp" as="image" imagesrcset="{", ".join(f"{B}{x}_{w}.webp {w}w" for w in n)}" imagesizes="{s}" media="{k}" fetchpriority="high">'
+            hochkant = '(max-width:899.9px) and (min-height:500.1px),(max-aspect-ratio:124/100),(max-height:500px) and (max-aspect-ratio:299/200)'
+            out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin('kiste', (760, 1144), hochkant, 'max(100vw, 42svh)') + '\n' + hin('empfang', (1280, 1920, 2560), SCHLOSS_QUER, '100vw'), out, count=1)
         if d['id'] == 'siegel':   # die Linkvorschau spricht die Person an, die den Brief bekommt
             for k, v in (('title', t['og_titel']), ('description', t['og_text'])): out = re.sub(rf'(<meta property="og:{k}" content=")[^"]*', lambda m: m[1] + e(v), out, count=1)
         if d['id'] in EIGENE:

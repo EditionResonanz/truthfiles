@@ -1,0 +1,2490 @@
+{
+ "id": "schloss",
+ "bild": "lp/schloss/bild/titel",
+ "og": "lp/schloss/{l}/og.jpg",
+ "de": {
+  "slug": "escape-room-raetsel",
+  "fuss": "Escape-Room-Rätsel zum Ausdrucken",
+  "auf_tag": "Escape-Room zu Hause? Dreh deine Zahl ein und druck Rätsel, die genau dein Schloss öffnen:",
+  "verweis": {
+   "h": "Und jetzt einen eigenen bauen",
+   "p": "Du hast ein Zahlenschloss? Dann dreh deine Zahl ein. Du bekommst acht Rätsel zum Ausdrucken, die genau dieses Schloss öffnen, und auf Wunsch gleich den ganzen Escape-Room für zu Hause.",
+   "btn": "Rätsel für mein Schloss"
+  },
+  "title": "Escape-Room-Rätsel zum Ausdrucken: gratis für dein Schloss",
+  "description": "Escape-Room selber machen: Dreh die Zahl deines Schlosses ein und druck acht Rätsel aus, deren Lösung immer dein Code ist. Gratis, mit fertigem Plan.",
+  "h1": "Escape-Room-Rätsel, die dein eigenes Schloss öffnen",
+  "lead": "Dreh die Zahl deines Zahlenschlosses ein. Du bekommst acht Rätsel zum Ausdrucken, und bei jedem kommt am Ende genau diese Zahl heraus.",
+  "btn": "Rätsel mit dieser Zahl",
+  "btn_bau": "Ganzen Escape-Room bauen",
+  "alt": "Eine dunkle Holzkiste mit Messingbeschlägen steht nachts am Empfang eines alten Hotels, verschlossen mit einem Zahlenschloss aus Messing. Daneben eine Tischglocke und ein Zimmerschlüssel.",
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "gratis, ohne Anmeldung"],
+   ["Schloss", "jedes Zahlenschloss mit 3, 4 oder 5 Ziffern, zur Not das Handy"],
+   ["Rätsel", "acht Blätter, von leicht bis knifflig"],
+   ["Dauer", "30 bis 90 Minuten"],
+   ["Personen", "2 bis 5, größere Runden in zwei Teams"],
+   ["Papier", "A4 oder US Letter"],
+   ["Alter", "die leichten Blätter ab etwa 8, die kniffligen ab etwa 12"]
+  ],
+  "sl": {
+   "gruppe": "Zahlenschloss",
+   "ring": "Ring {n}",
+   "laenge": "Ziffern",
+   "zufall": "Andere Zahl",
+   "hilfe": "An den Ringen ziehen oder Ziffern tippen",
+   "wink": "An den Ringen ziehen",
+   "ton_an": "Ton einschalten",
+   "ton_aus": "Ton ausschalten",
+   "ohne": "Zum Einstellen der Zahl braucht diese Seite JavaScript. Ohne siehst du alle acht Rätsel mit der Musterzahl 4729."
+  },
+  "br": {
+   "h": "Acht Schlüssel am Brett, acht Rätsel",
+   "p": "Hotel Oktave, ein Dienstag im November 1929. Um sechs Uhr früh sind alle Zimmer leer, die Betten gemacht, die Rechnungen bezahlt. In jedem Zimmer liegt nur noch ein Blatt Papier. Und am Empfang steht eine verschlossene Kiste, die niemand bestellt hat.",
+   "nimm": "Nimm einen Schlüssel. Jedes Blatt führt zu {code}.",
+   "zimmer": "Zimmer {n}",
+   "reiter": "Zimmer {n}: {name}",
+   "stufen": ["leicht", "mittel", "knifflig"],
+   "braucht": "Ihr braucht",
+   "schwer": "Schwierigkeit",
+   "tipp": "Tipp {n}",
+   "zeigen": "Lösung ansehen",
+   "verbergen": "Lösung verbergen",
+   "gross": "Größer ansehen",
+   "zu": "Schließen",
+   "druck": "Dieses Blatt drucken",
+   "neu": "Anderes Rätsel, gleiche Zahl",
+   "fertig": "Das PDF ist fertig.",
+   "laeuft": "Das Blatt wird gezeichnet",
+   "alt": "Rätselblatt aus Zimmer {n}: {name}"
+  },
+  "zi": [
+   {
+    "name": "Das Bücherbrett",
+    "kurz": "Bücher­brett",
+    "stufe": 1,
+    "was": "Auf dem Nachttisch lag eine Leseliste ohne einen einzigen Titel. Da steht nur „das zweite links vom Raben“. Wer die Bücher findet, liest die Nummern auf ihren Rücken der Reihe nach.",
+    "braucht": "nur gute Augen",
+    "tipp": ["Sucht zuerst das Bild, das im Satz vorkommt. Von dort zählt ihr los, und das Buch gleich daneben ist Nummer eins.", "Ein Buch steht auf dem Kopf, seine Nummer auch. Bei 6 und 9 ist der Strich immer unten."]
+   },
+   {
+    "name": "Die Fingerabdrücke",
+    "kurz": "Finger­abdrücke",
+    "stufe": 1,
+    "was": "Eine Karteikarte mit zehn Fingerabdrücken, jeder trägt eine Nummer. Darunter kleben die Spuren vom Schloss, für jeden Ring eine. Welcher Finger hat wo gedreht?",
+    "braucht": "eine Lupe, falls ihr eine habt",
+    "tipp": ["Vergleicht zuerst die Mitte: Kringel, Schleife oder ein Bogen wie ein kleiner Hügel?", "Die Spuren liegen manchmal schief, und helle Streifen sind nur Kratzer vom Schloss. Finger 10 zählt als Null."]
+   },
+   {
+    "name": "Die Lochkarten",
+    "kurz": "Loch­karten",
+    "stufe": 2,
+    "was": "Zwei Karten voller Striche, die einzeln nichts bedeuten. Schneidet sie aus, legt sie übereinander und haltet sie gegen das Licht. An manchen Stellen wird es ganz dunkel, und daraus wird eure Zahl.",
+    "braucht": "eine Schere und eine Lampe oder ein Fenster",
+    "tipp": ["Die schräge Ecke gehört bei beiden Karten nach links oben, und die bedruckten Seiten schauen zu euch.", "Schiebt, bis die Ränder genau aufeinanderliegen. Schon zwei Millimeter daneben sieht alles gleich aus. Dann einen Schritt zurücktreten."]
+   },
+   {
+    "name": "Die Zeitung mit Knick",
+    "kurz": "Zeitung",
+    "stufe": 2,
+    "was": "Auf der Titelseite stehen neun Losnummern, und keine davon passt. Erst wenn man das Blatt richtig knickt, steht da eine zehnte, die niemand gedruckt hat.",
+    "braucht": "nur das Blatt",
+    "tipp": ["Am Rand sitzen vier schwarze Pfeile, zwei links und zwei rechts. Oben und unten möchten sich treffen.", "Knickt das Blatt am oberen Pfeilpaar nach hinten und zieht den Knick hinunter, bis er genau auf dem unteren Pfeilpaar liegt. Lest die Nummer an der Kante."]
+   },
+   {
+    "name": "Die Taschenuhren",
+    "kurz": "Taschen­uhren",
+    "stufe": 2,
+    "was": "Jede Uhr blieb in dem Augenblick stehen, als ein Zug hielt. Auf der Tafel steht, wann er hätte da sein sollen. Aus den Verspätungen wird eure Zahl.",
+    "braucht": "Stift und Zettel",
+    "tipp": ["Ganz unten auf der Tafel steht ein Satz in kleiner Schrift. Ohne ihn stimmt keine einzige Ziffer.", "Rechnet für jede Uhr: Zeit auf der Uhr, minus Vorsprung, minus Fahrplan. Danach ordnet ihr die Züge, der früheste kommt zuerst."]
+   },
+   {
+    "name": "Der Stadtplan",
+    "kurz": "Stadtplan",
+    "stufe": 2,
+    "was": "Der Gast aus Zimmer 6 fuhr Taxi und nahm die merkwürdigsten Umwege. Zeichnet seine Fahrten auf dem Plan nach, dann seht ihr, warum.",
+    "braucht": "ein paar Farbstifte",
+    "tipp": ["Sucht zuerst die Ecke, an der eingestiegen wird: zwei Straßennamen, eine Kreuzung.", "Zeichnet jede Fahrt in einer eigenen Farbe und dreht das Blatt dabei nicht. Fahrt 1 gehört zum ersten Ring."]
+   },
+   {
+    "name": "Das Notizbuch",
+    "kurz": "Notizbuch",
+    "stufe": 3,
+    "was": "Sie hat am Schloss Zahl um Zahl probiert und aufgeschrieben, was daran stimmte. Die richtige steht nicht dabei. Man kann sie trotzdem finden, ganz ohne Raten.",
+    "braucht": "Stift, Zettel und etwas Geduld",
+    "tipp": ["Schreibt die Ziffern 0 bis 9 auf und streicht weg, was nicht mehr infrage kommt. Eine Zeile ohne Treffer ist dabei Gold wert.", "Nehmt danach die Zeile, in der die wenigsten Ziffern übrig sind, und merkt euch bei jeder, auf welchem Platz sie noch stehen darf."]
+   },
+   {
+    "name": "Das Räderwerk",
+    "kurz": "Räderwerk",
+    "stufe": 3,
+    "was": "Die Zeichnung eines Schlosses mit Zahnrädern und Kurbel. Gedreht hat sie niemand mehr. Welche Ziffern stünden danach unter den roten Zeigern?",
+    "braucht": "Stift, Zettel und Teilen mit Rest",
+    "tipp": ["Räder, die ineinandergreifen, drehen sich gegeneinander. Dabei schieben sich an jedem Rad gleich viele Zähne vorbei.", "Zähne der Kurbel mal Umdrehungen, geteilt durch die Zähne eines Rades: Der Rest zeigt, wie weit sich dieses Rad noch dreht. Bei 20 Zähnen sind zwei Zähne eine Ziffer."]
+   }
+  ],
+  "ba": {
+   "h": "Einen ganzen Escape-Room selber machen",
+   "p": "Sag, wie lange es dauern soll und wo du die Blätter versteckst. Heraus kommt ein Heft als PDF, mit Geschichte, Plan für die Spielleitung und Lösungen. Jedes Blatt hat seine eigene Zahl. Wer sie am Handy eindreht, liest dort, wo das nächste Blatt liegt.",
+   "dauer": "Wie lange?",
+   "dauer_a": [["30", "30 Minuten"], ["45", "45 Minuten"], ["60", "60 Minuten"], ["90", "90 Minuten"]],
+   "blaetter": "{n} Blätter",
+   "art": "Wie schwer?",
+   "art_a": [["leicht", "leicht"], ["gemischt", "gemischt"], ["schwer", "knifflig"]],
+   "ende": "Am Ende wartet",
+   "ende_a": [["schloss", "mein eigenes Schloss mit der Zahl {code}"], ["handy", "ein Schloss auf dem Handy"]],
+   "stationen": "Wo liegt was?",
+   "erst": "Zimmer {n}, {name}, liegt am Anfang auf dem Tisch, zusammen mit dem Brief",
+   "liegt": "Zimmer {n}, {name}, liegt",
+   "schluss": "Botschaft am Ende",
+   "schluss_probe": "Geschafft! Der Nachtisch steht im Kühlschrank.",
+   "kiste": "Die Kiste mit deinem Schloss steht von Anfang an gut sichtbar im Raum.",
+   "raeum": "Andere Verstecke",
+   "orte": [
+    "unter dem Sofakissen",
+    "zwischen zwei Kochbüchern",
+    "in einem Schuh im Flur",
+    "hinter dem Vorhang",
+    "unter der Obstschale",
+    "an der Unterseite eines Stuhls",
+    "im Regal hinter den Tassen",
+    "in der Jacke an der Garderobe",
+    "unter dem Teppichrand",
+    "im Topf mit dem größten Deckel",
+    "hinter dem größten Bild",
+    "in der Spielesammlung",
+    "unter der Fußmatte",
+    "im Zeitungsstapel"
+   ],
+   "papier": "Papier",
+   "papier_a": [["a4", "A4"], ["letter", "US Letter"]],
+   "ton": "Grund",
+   "ton_a": [["weiss", "weiß, spart Tinte"], ["farbe", "Papierton wie auf den Bildern"]],
+   "knopf": "Heft als PDF laden",
+   "laeuft": "Zeichne Seite {i} von {n}",
+   "fertig": "Fertig. Das Heft hat {n} Seiten.",
+   "fehler": "Das PDF ist nicht zustande gekommen. Versuch es noch einmal oder an einem Rechner.",
+   "noch": "Noch einmal laden",
+   "teilen": "Teilen",
+   "nach": "Während der Drucker läuft: Für den nächsten Abend liegt schon ein Fall bereit, und Akt I ist für die ganze Runde gratis.",
+   "nach_btn": "Fall für die Runde ansehen",
+   "datei": "Escape-Room Hotel Oktave",
+   "datei_blatt": "Escape-Room-Rätsel Zimmer {n}",
+   "hilfe": "Einseitig und in „Tatsächlicher Größe“ drucken. Unten auf jeder Seite steht, für wen sie ist: für dich, für die Gruppe oder für die Kiste.",
+   "gleich": "Das Heft bleibt auf diesem Gerät gleich, auch wenn du es später noch einmal druckst. Neue Rätsel gibt es erst, wenn du es sagst.",
+   "neu": "Neue Rätsel und neue Zahlen",
+   "inhalt_h": "Im Heft",
+   "inhalt": [
+    "Plan für dich, mit allen Zahlen, Verstecken und Tipps",
+    "Brief des Nachtportiers zum Vorlesen",
+    "{n} Rätselblätter",
+    "die letzte Seite aus dem Gästebuch, für die Kiste",
+    "alle Lösungen zum Nachsehen"
+   ]
+  },
+  "ha": {
+   "h": "Kein Schloss im Haus? Nimm das Handy",
+   "p": "Schreib auf, was nur lesen darf, wer die Zahl kennt. Du bekommst einen QR-Code für deine eigenen Rätsel, für die Schnitzeljagd oder die Schultafel. Die Botschaft steckt verschlüsselt im Code selbst, bei uns wird nichts gespeichert.",
+   "text": "Was steht in der Kiste?",
+   "text_probe": "Der Schatz liegt unter der alten Eiche.",
+   "zahl": "Es öffnet mit der Zahl vom Schloss oben: {code}",
+   "machen": "QR-Code machen",
+   "kopieren": "Link kopieren",
+   "kopiert": "Kopiert",
+   "laden": "QR-Code laden",
+   "teilen": "Teilen",
+   "test": "Selbst ausprobieren",
+   "datei": "Schloss",
+   "qr": "QR-Code zum Schloss",
+   "lang": "Noch {n} Zeichen",
+   "leer": "Schreib zuerst etwas in die Kiste.",
+   "bild": "So sieht es auf dem Handy aus: eine Holzkiste mit einem Zahlenschloss, darunter ein Knopf zum Öffnen."
+  },
+  "ga": {
+   "zimmer": "Zimmer {n}",
+   "h": "Eine verschlossene Kiste",
+   "h_auf": "Die Kiste ist offen",
+   "p_auf": "Merkt euch die Stelle und seht nach.",
+   "p_ende": "Das war das letzte Schloss.",
+   "p0_auf": "Gut gedreht.",
+   "p": "Welche Zahl kam auf dem Blatt heraus? Dreht sie ein.",
+   "p0": "Hier drin liegt eine Botschaft für dich. Mit der richtigen Zahl geht sie auf.",
+   "ziehen": "Schloss öffnen",
+   "falsch": [
+    "Das Schloss klemmt. Rechnet noch einmal nach.",
+    "Es rührt sich nichts. Stimmt die Reihenfolge der Ziffern?",
+    "Immer noch zu. Vielleicht hilft ein Tipp der Spielleitung."
+   ],
+   "auf": "Offen!",
+   "naechstes": "Das nächste Blatt liegt",
+   "fertig": "In der Kiste steht:",
+   "selbst": "Selbst einen Escape-Room bauen",
+   "werbung": "Lust auf einen richtigen Fall? In Truth Files verhört ihr Zeugen, die euch antworten, und der erste Akt ist gratis.",
+   "zum_fall": "Fall ansehen",
+   "kaputt": "Dieser Code ist unvollständig. Scannt ihn noch einmal oder fragt die Spielleitung.",
+   "alt": "Dieses Gerät kann das Schloss leider nicht öffnen. Nehmt ein anderes Handy oder fragt die Spielleitung."
+  },
+  "sc_h": "Escape-Room zu Hause: so wird ein Abend daraus",
+  "sc": [
+   [
+    "Eine Kiste und ein Schloss suchen",
+    "Ein Karton mit Schnur genügt: Zieh das Schloss durch den Knoten. Auch ein Rucksack geht, wenn das Schloss beide Reißverschlüsse zusammenhält. Kofferschlösser haben meist drei Ziffern, Fahrradschlösser vier oder fünf."
+   ],
+   [
+    "Etwas hineinlegen, das sich lohnt",
+    "Süßes, ein Gutschein, die Karten fürs Konzert. Dazu kommt die letzte Seite aus dem Heft. Sie verrät, wer die ganze Zeit erwartet wurde."
+   ],
+   [
+    "Drucken und verstecken",
+    "Rechne mit einer halben Stunde. Leg die Blätter genau dorthin, wo es im Plan steht, und hak jedes Versteck ab. Ein vergessenes Blatt merkt man immer erst mitten im Spiel."
+   ],
+   [
+    "Einmal selbst durchgehen",
+    "Scann jeden Code mit deinem Handy und dreh die Zahl aus dem Plan ein. Das dauert drei Minuten, und du merkst sofort, wenn ein Versteck falsch eingetragen ist."
+   ],
+   ["Eine Grenze ziehen", "Sag vorher, welche Zimmer dazugehören und was tabu ist. Sonst liegt nach zehn Minuten dein Kleiderschrank auf dem Bett."],
+   [
+    "Licht herunter, Brief vorlesen",
+    "Lies den Brief des Nachtportiers langsam vor und stell dann einen Wecker, der tickt. Musik ist schön, Ticken ist besser."
+   ],
+   [
+    "Schweigen und im richtigen Moment helfen",
+    "Wenn fünf Minuten lang niemand etwas Neues sagt, gib einen Tipp. Zu jedem Blatt stehen zwei auf deinem Plan, der zweite hilft fast immer."
+   ],
+   [
+    "Eintragen lassen",
+    "Ist die Kiste offen, unterschreiben alle im Gästebuch. Die Seite ist das Andenken an den Abend, am besten mit der Zeit, die ihr gebraucht habt."
+   ]
+  ],
+  "id_h": "Sechzehn Ideen für Escape-Room-Rätsel ohne Drucker",
+  "id_p": "Du kannst sie zwischen die Blätter mischen oder ein ganzes Spiel daraus machen. Bei jeder steht, wie am Ende eine Ziffer herauskommt.",
+  "id": [
+   [
+    "In der Küche",
+    [["Zitronentinte", "Mit Zitronensaft und Wattestäbchen schreiben, trocknen lassen. Unter dem warmen Bügeleisen wird die Schrift braun. Bügeln dürfen Erwachsene.", "Schreib die Ziffern groß hin."], ["Schlüssel im Eis", "Einen kleinen Schlüssel oder einen Zettel in Folie einfrieren. Wer ihn haben will, muss sich etwas einfallen lassen.", "Gut als Pause: Das Eis braucht seine Zeit."], ["Falsches Rezept", "Ein Kuchenrezept mit ein paar unmöglichen Mengen: neun Eier, vier Prisen Mehl.", "Die unmöglichen Mengen sind die Ziffern, von oben nach unten."], ["Magnete am Kühlschrank", "Rote, blaue und gelbe Magnete, wild verteilt. Daneben drei Farbtupfer auf einem Zettel.", "Zählen, wie viele es von jeder Farbe gibt."]]
+   ],
+   [
+    "Im Bad",
+    [["Schrift auf dem Spiegel", "Mit einem Tropfen Spülmittel am Finger auf den Spiegel schreiben und trocknen lassen. Beim ersten heißen Wasser ist sie wieder da.", "Eine Ziffer genügt, sonst errät man den Rest."], ["Handtücher im Regal", "Gefaltete Handtücher in einer auffälligen Reihenfolge. Auf einem Zettel steht nur „blau, weiß, blau“.", "Das wievielte Handtuch von unten ist gemeint?"], ["Die zu enge Vase", "Ein leichtes Döschen mit einem Zettel liegt ganz unten in einer hohen, engen Vase. Mit der Hand kommt niemand hinein.", "Wasser einfüllen, dann schwimmt die Ziffer nach oben."], ["Geräusche am Handy", "Eine Sprachnachricht mit vier Geräuschen: Zähneputzen, Dusche, Föhn, Türklinke.", "Wie oft kommt jedes Geräusch vor?"]]
+   ],
+   [
+    "Im Wohnzimmer",
+    [["Buchcode", "Auf einem Zettel steht „112, 4, 3“. Gemeint sind Seite, Zeile und Wort in einem bestimmten Buch.", "Such Stellen, an denen ein Zahlwort steht: drei, sieben, eins."], ["Familienfotos", "Vier Fotos aus verschiedenen Jahren, auf jeder Rückseite eine Ziffer.", "In die richtige Reihenfolge bringen, das älteste zuerst."], ["Schachbrett", "Vier Figuren stehen auf dem Brett, sonst nichts. Ein Zettel nennt die Reihenfolge: König, Turm, Läufer, Bauer.", "Die Reihen sind von 1 bis 8 nummeriert."], ["Wort auf den Telefontasten", "Auf den Tasten eines Telefons stehen Buchstaben, ABC liegt auf der 2. Auf dem Zettel steht ein Wort, daneben ein Hörer.", "Aus HAUS wird 4287."]]
+   ],
+   [
+    "Überall",
+    [["Der Streifen am Kochlöffel", "Einen langen Papierstreifen schräg um einen Kochlöffel wickeln, quer darüber schreiben, abwickeln.", "Lesbar ist er nur, wenn man den passenden Löffel findet."], ["Puzzle mit Rückseite", "Ein kleines Puzzle zusammensetzen, zwischen zwei Brettern wenden, die Rückseite beschriften und wieder zerlegen.", "Die Zahl steht hinten, das Motiv ist der Köder."], ["Kalenderblatt mit Schablone", "Ein Stück Pappe mit vier Löchern, das genau auf ein Kalenderblatt passt.", "In den Löchern bleiben vier Ziffern stehen."], ["Lieder mit Zahlen", "Eine Liste mit vier Liedern, in deren Titel eine Zahl vorkommt, aber ohne Titel: nur anspielen.", "Wer das Lied erkennt, hat die Ziffer."]]
+   ]
+  ],
+  "ta_h": "Wie viele Rätsel für wie lange?",
+  "ta_p": "Unsere Faustregel für Leute, die so etwas nicht jede Woche machen. Eingespielte Runden sind schneller, Kinder brauchen länger und wollen mehr suchen.",
+  "ta": [
+   ["", "30 Minuten", "45 Minuten", "60 Minuten", "90 Minuten"],
+   ["Blätter", "4", "5", "6", "8"],
+   ["Personen", "2 bis 3", "2 bis 4", "3 bis 5", "4 bis 5"],
+   ["Vorbereitung", "15 Minuten", "20 Minuten", "25 Minuten", "35 Minuten"]
+  ],
+  "le_h": "Für Klasse, Verein und Kindergeburtstag",
+  "le": [
+   "Du darfst alle Blätter für Unterricht, Geburtstage, Jugendgruppen und Vereine ausdrucken und kopieren, so oft du magst. Bitte verkaufe sie nicht und stell sie nicht selbst zum Herunterladen ein. Ein Link auf diese Seite ist immer willkommen.",
+   "Im Unterricht passt Zimmer 1 zu Ortsangaben, Zimmer 5 zum Rechnen mit Uhrzeiten, Zimmer 6 zum Lesen von Plänen und Zimmer 8 zum Teilen mit Rest. Die Lochkarten aus Zimmer 3 sind ein kleiner Einstieg in die Verschlüsselung: Eine Karte allein verrät wirklich nichts.",
+   "Mit einer ganzen Klasse spielst du in Gruppen zu vier oder fünf. Jede Gruppe bekommt ihr eigenes Heft mit eigenen Zahlen, dann hilft Abschreiben nicht. Für Kinder unter zehn nimm die leichte Fassung und such dafür raffiniertere Verstecke aus."
+  ],
+  "we_h": "Heute lieber selbst gefangen sein?",
+  "we": [
+   [
+    "flucht",
+    "„Die Nachtglocke“",
+    "Ein kostenloser Escape-Room im Browser: eine Apotheke bei Nacht, eine Tür, die nicht aufgeht, und jemand, der trotzdem läutet."
+   ],
+   [
+    "tisch",
+    "Ein Fall für die ganze Runde",
+    "Jeder bekommt eine eigene Mappe auf sein Gerät, ermittelt wird zusammen. Akt I ist für den ganzen Tisch gratis."
+   ],
+   ["fest", "Einen Krimiabend planen", "Einladungen, Platzkarten und ein Ablauf auf die Minute, mit den Namen deiner Gäste zum Ausdrucken."]
+  ],
+  "faq_h": "Häufige Fragen",
+  "faq": [
+   {
+    "q": "Kosten die Escape-Room-Rätsel etwas?",
+    "a": "Nein. Die acht Blätter, das ganze Heft und das Schloss für das Handy sind kostenlos. Du brauchst kein Konto und gibst keine Mailadresse an."
+   },
+   {
+    "q": "Welche Schlösser passen?",
+    "a": "Jedes Zahlenschloss mit drei, vier oder fünf Ziffern von 0 bis 9: Kofferschloss, Fahrradschloss, Spindschloss, auch ein kleiner Tresor mit Tasten. Schlösser mit Buchstaben oder Richtungen passen nicht."
+   },
+   {
+    "q": "Wie stelle ich mein Schloss auf eine andere Zahl?",
+    "a": "Das musst du gar nicht. Lass die Zahl, wie sie ist, und dreh sie hier ein. Die Rätsel richten sich nach deinem Schloss."
+   },
+   {
+    "q": "Sieht jemand meine Zahl oder meine Verstecke?",
+    "a": "Nein. Die Blätter entstehen in deinem Browser, und weder die Zahl noch deine Verstecke werden an uns geschickt. In den QR-Codes steht das nächste Versteck verschlüsselt. Lesen kann es nur, wer die richtige Zahl eindreht."
+   },
+   {
+    "q": "Funktioniert das auch ohne Drucker?",
+    "a": "Zum Teil. Die meisten Blätter lassen sich am Bildschirm lösen, nur die Lochkarten und die Zeitung brauchen Papier. Weiter oben stehen sechzehn Ideen ganz ohne Drucker."
+   },
+   {
+    "q": "Ab welchem Alter geht das?",
+    "a": "Die leichten Blätter schaffen Kinder ab etwa acht Jahren, mit einem Erwachsenen in der Nähe. Notizbuch und Räderwerk sind eher etwas ab zwölf. Das ist unsere Einschätzung, du kennst deine Runde besser. Die Geschichte ist harmlos, es gibt keine Gewalt."
+   },
+   {
+    "q": "Was mache ich, wenn die Gruppe nicht weiterkommt?",
+    "a": "Auf deinem Plan stehen zu jedem Blatt zwei Tipps, der zweite ist sehr deutlich. Und auf den letzten Seiten siehst du jede Lösung eingezeichnet."
+   }
+  ],
+  "schluss_h": "Die Kiste steht bereit. Welche Zahl hat dein Schloss?",
+  "dr": {
+   "plan_h": "Nur für die Spielleitung",
+   "plan_u": "Escape-Room Hotel Oktave, {min} Minuten, {n} Blätter",
+   "plan": [
+    "Leg diese Seite, die Tipps und die Lösungen beiseite, bevor jemand ins Zimmer kommt.",
+    "Der Brief und das erste Blatt kommen auf den Tisch, die anderen Blätter in ihre Verstecke.",
+    "In die Kiste kommt, was die Gruppe finden soll, dazu die Seite aus dem Gästebuch. Verschließ sie mit deinem Schloss: {code}.",
+    "Brief vorlesen, {min} Minuten ansagen, los.",
+    "Wer eine Zahl hat, scannt den Code auf dem Blatt und dreht sie am Handy ein. Dort steht, wo es weitergeht.",
+    "Fünf Minuten Stillstand? Dann den ersten Tipp vorlesen."
+   ],
+   "plan_handy": "Die Seite aus dem Gästebuch behältst du. Die Gruppe bekommt sie, wenn das letzte Schloss am Handy aufgeht.",
+   "kopf": ["Station", "Blatt", "Zahl", "Versteck"],
+   "los": "Los ging es um",
+   "bis": "Der Direktor kommt um",
+   "tipps_h": "Tipps zum Vorlesen",
+   "tipps_u": "Immer nur einen, und den zweiten erst nach einer Pause",
+   "tisch": "auf dem Tisch",
+   "letztes": "öffnet das echte Schloss",
+   "letztes_handy": "öffnet die letzte Botschaft",
+   "brief_ort": "Hotel Oktave, Empfang",
+   "brief_tag": "in der Nacht zum 13. November 1929",
+   "brief_an": "An alle, die jetzt hier sitzen,",
+   "brief": [
+    "ich bin der Nachtportier. Gestern Abend waren alle acht Zimmer belegt. Heute früh waren sie leer. Kein Koffer, kein Gruß, und jede Rechnung war bezahlt. In jedem Zimmer lag nur noch ein Blatt Papier. Ich habe sie eingesammelt und dazugeschrieben, wo ich sie gefunden habe.",
+    "Seitdem steht am Empfang eine Kiste. Ich bekomme das Schloss nicht auf. Ich glaube, das soll jemand anderes tun.",
+    "In jedem Blatt steckt eine Zahl. Findet sie, dann erfahrt ihr, wo das nächste Blatt liegt. {wahl} In {min} Minuten kommt der Direktor. Bis dahin muss die Kiste offen sein, sonst lässt er sie abholen.",
+    "Eins noch. In unserem Gästebuch stehen neun Einträge. Wir haben aber nur acht Zimmer. Fragt mich nicht, ich mache hier nur die Nacht."
+   ],
+   "brief_teil": "Ich habe {n} für euch ausgesucht, das erste liegt schon hier.",
+   "brief_alle": "Es sind acht, das erste liegt schon hier.",
+   "brief_von": "Der Nachtportier",
+   "regeln_h": "Hausordnung",
+   "regeln": [
+    "Gesucht wird nur dort, wo es erlaubt ist.",
+    "Nichts wird aufgebrochen, auch nicht das Schloss.",
+    "Zu jedem Blatt gibt es höchstens zwei Tipps.",
+    "Wer am lautesten recht hat, hat nicht immer recht."
+   ],
+   "buch_h": "Gästebuch",
+   "buch_kopf": ["Zimmer", "Gast", "Abreise"],
+   "gaeste": [
+    "die Buchhändlerin",
+    "der Kommissar, im Urlaub",
+    "der Herr vom Statistischen Amt",
+    "die Reporterin",
+    "die Uhrmacherin",
+    "der Taxifahrer",
+    "die Dame ohne Gepäck",
+    "der Erfinder"
+   ],
+   "weg": "vor Sonnenaufgang",
+   "neun": "erwartet",
+   "neun_zeit": "heute",
+   "ende": [
+    "Ihr habt also gezählt: acht Zimmer, neun Einträge. Der Portier meint, wir hätten uns verschrieben. Haben wir nicht.",
+    "Eine Oktave hat acht Töne, und danach fängt die Leiter von vorn an. Zimmer 9 ist immer dort, wo gerade jemand diese Kiste öffnet. Wir sind nur vorausgegangen, um euch die Blätter hinzulegen.",
+    "Erwartet haben wir euch."
+   ],
+   "eintrag": "Eingetragen in Zimmer 9",
+   "zeit": "Gebraucht haben wir",
+   "datum": "Datum",
+   "weiter": "Noch nicht müde? In Truth Files liegt der nächste Fall schon auf dem Tisch, Akt I ist für die ganze Runde gratis.",
+   "loes_h": "Lösungen, nur für die Spielleitung",
+   "qr": "Zahl gefunden? Scannen und am Handy eindrehen",
+   "echt": "Diese Zahl öffnet das echte Schloss",
+   "zahlwort": {"4": "vier", "5": "fünf", "6": "sechs", "8": "acht"},
+   "seite": "Seite {i} von {n}",
+   "fuer_dich": "für die Spielleitung",
+   "fuer_alle": "für die Gruppe",
+   "fuer_kiste": "in die Kiste"
+  },
+  "blatt": {
+   "haus": "Hotel Oktave",
+   "zettel": "Fundzettel des Nachtportiers",
+   "ort": "Gefunden in",
+   "zimmer": "Zimmer {n}",
+   "ding": "Gegenstand",
+   "loesung": "Zahl für das Schloss",
+   "fuss": "truthfiles.app",
+   "zahlwort": ["null", "einer", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"],
+   "buecherbrett": {
+    "ding": "ein Zettel und ein Bücherbrett",
+    "notiz": "Die Dame aus Zimmer 1 war Buchhändlerin. Auf ihrem Nachttisch lag eine Leseliste. Gelesen hat sie genau in dieser Reihenfolge.",
+    "vor": "Vor dem Einschlafen, der Reihe nach:",
+    "bilder": [["vom Schlüssel", "dem Schlüssel"], ["vom Mond", "dem Mond"], ["vom Raben", "dem Raben"], ["vom Anker", "dem Anker"], ["von der Rose", "der Rose"], ["vom Auge", "dem Auge"], ["von der Krone", "der Krone"], ["vom Fisch", "dem Fisch"], ["von der Kerze", "der Kerze"], ["vom Stern", "dem Stern"]],
+    "arten": {"rechts": ["gleich rechts {a}", "das zweite rechts {a}", "das dritte rechts {a}"], "links": ["gleich links {a}", "das zweite links {a}", "das dritte links {a}"], "zwischen": "zwischen {a} und {b}", "mitte": "genau in der Mitte zwischen {a} und {b}", "kopf": "das auf dem Kopf steht", "hoch": "das höchste von allen", "duenn": "das dünnste", "dick": "das dickste", "neben": {"kopf": ["links neben dem, das auf dem Kopf steht", "rechts neben dem, das auf dem Kopf steht"], "hoch": ["gleich links neben dem höchsten", "gleich rechts neben dem höchsten"], "duenn": ["gleich links neben dem dünnsten", "gleich rechts neben dem dünnsten"], "dick": ["gleich links neben dem dicksten", "gleich rechts neben dem dicksten"]}}
+   },
+   "kartei": {
+    "ding": "Karteikarte und Spurenfolien",
+    "notiz": "Der Herr aus Zimmer 2 war Kommissar und hat sogar im Urlaub gearbeitet. Jeden Ring am Schloss hat genau ein Finger gedreht, sagt er. Finger 10 zählt als Null.",
+    "titel": "Zehnfingerkarte, Name unbekannt",
+    "nr": "oben rechte Hand, unten linke Hand",
+    "finger": ["Daumen", "Zeigefinger", "Mittelfinger", "Ringfinger", "Kleiner Finger"],
+    "spuren": "Spuren vom Schloss, von links nach rechts",
+    "ring": "Ring {n}"
+   },
+   "lochkarten": {
+    "ding": "zwei Lochkarten",
+    "notiz": "Einzeln sagen sie nichts. Der Herr vom Statistischen Amt hielt sie immer genau übereinander und dann gegen das Licht.",
+    "a": "KARTE A",
+    "b": "KARTE B",
+    "schnitt": "Beide Karten ausschneiden. Die schräge Ecke gehört nach links oben."
+   },
+   "falz": {
+    "ding": "die Abendzeitung",
+    "notiz": "Die Reporterin aus Zimmer 4 faltete ihre Zeitung immer so, dass Pfeil auf Pfeil lag. Dann las sie die Losnummer, die niemand gedruckt hatte.",
+    "name": "Die Abendlampe",
+    "datum": "Dienstag, 12. November 1929",
+    "ausgabe": "Abendausgabe",
+    "preis": "10 Pfennig",
+    "schlagzeile": "Alle Gäste fort, die Kiste bleibt",
+    "liste": "Lotterie: alle Gewinne von heute",
+    "gewinne": ["ein Regenschirm", "eine Taschenuhr", "zwei Stühle", "ein Koffer", "eine Tischlampe", "fünf Pfund Kaffee", "ein Grammophon", "ein Fahrrad", "eine Reise ans Meer"],
+    "links": [["Acht Zimmer, neun Gäste?", "Im Hotel Oktave rätselt man über das Gästebuch. Das Haus hat acht Zimmer. Eingetragen sind neun Gäste, und der letzte wird noch erwartet. „Für heute Abend“, sagt der Nachtportier. Mehr weiß er nicht."], ["Kein Diebstahl", "Nach Auskunft der Polizei fehlt im Hotel nichts. Es ist sogar etwas dazugekommen: eine Kiste mit einem Schloss, das niemand bestellt hat. Sie steht am Empfang und ist schwer."], ["Verloren", "Ein Handschuh, links, grau. Der rechte wartet am Empfang."], ["Schirme", "werden im Hotel Oktave über Nacht getrocknet und am Morgen meistens dem richtigen Gast zurückgegeben."]],
+    "rechts": [["Der Portier berichtet", "„Um elf brannte in allen Zimmern Licht. Um sechs waren die Betten gemacht und die Gäste fort. Bezahlt haben alle. In jedem Zimmer lag nur noch ein Blatt.“ Er hat sie eingesammelt und beschriftet."], ["Das Wetter", "Nebel bis zum Mittag. Wer nichts sieht, soll genauer hinsehen, rät die Wetterwarte."], ["Musik", "Der Klavierstimmer war am Montag im Hotel. Alle acht Töne seien in Ordnung, meldet er, nur der neunte fehle."], ["Leser fragen", "Was tut man mit einer Zahl, die nirgends steht? Man sucht dort, wo etwas doppelt oder halb ist, antwortet unser Rätselfreund."]]
+   },
+   "uhren": {
+    "ding": "Taschenuhren und ein Fahrplan",
+    "notiz": "Die Uhrmacherin aus Zimmer 5 bekam ihre Uhren mit der Bahn. Jede hielt sie an, sobald der Zug stand. Es zählt, wie viele Minuten er zu spät kam. Der erste Zug zuerst.",
+    "titel": "Ankunft",
+    "plan": "laut Fahrplan",
+    "hinweis": "Die Uhren aus Zimmer 5 gehen alle {n} Minuten vor.",
+    "orte": ["Prag", "Wien", "Paris", "Mailand", "Basel", "Brüssel", "Kopenhagen", "Budapest", "Triest", "Genf", "Marseille", "Warschau"]
+   },
+   "plan": {
+    "ding": "Stadtplan und Fahrtenbuch",
+    "notiz": "Der Herr aus Zimmer 6 fuhr Taxi und nahm seltsame Umwege. Zeichnet jede Fahrt auf dem Plan nach, am besten in einer eigenen Farbe.",
+    "nr": "Fahrt",
+    "ein": "Einstieg, Ecke",
+    "strecke": "Strecke",
+    "aus": "Ausstieg, Ecke",
+    "nord": "N",
+    "ecke": "{a} / {b}",
+    "wende": "(bis {a}, dort gewendet)",
+    "laengs": ["Hafenstraße", "Lindenallee", "Glockengasse", "Marktstraße", "Schulgasse", "Kastanienweg", "Theaterstraße", "Bahnhofstraße", "Gärtnerweg"],
+    "quer": ["Nordring", "Mühlengasse", "Parkstraße", "Kirchgasse", "Hauptstraße", "Laternengasse", "Brunnenweg", "Brückenstraße", "Uferstraße"]
+   },
+   "notizbuch": {
+    "ding": "ein Notizbuch",
+    "notiz": "Die Dame aus Zimmer 7 kam ohne Gepäck, aber mit diesem Notizbuch. Sie hat am Schloss probiert und nach jedem Versuch gelauscht. Nach dem letzten hörte sie Schritte.",
+    "zahl": "{n} Ziffern,",
+    "alle": "alle verschieden.",
+    "nur": "darunter nur {k} verschiedene.",
+    "eine": "und zwar immer dieselbe.",
+    "ende": "Jemand kommt. Aber jetzt habe ich die Zahl.",
+    "wert": {"00": "nichts davon", "10": "eine stimmt und sitzt richtig", "01": "eine stimmt, sitzt aber falsch", "20": "zwei stimmen und sitzen richtig", "02": "zwei stimmen, beide sitzen falsch", "11": "zwei stimmen, nur eine sitzt richtig", "03": "drei stimmen, alle sitzen falsch", "12": "drei stimmen, nur eine sitzt richtig", "21": "drei stimmen, eine davon sitzt falsch"}
+   },
+   "raederwerk": {
+    "ding": "die Zeichnung eines Räderwerks",
+    "notiz": "Der Erfinder aus Zimmer 8 hatte keine Zeit mehr, die Kurbel zu drehen. Welche Zahlen stünden dann unter den roten Zeigern?",
+    "titel": "Zahlenschloss mit Räderwerk",
+    "fig": "Fig. 1",
+    "jahr": "1929",
+    "zaehne": "{n} Zähne",
+    "kurbel": "Rad ohne Zahlen: {z} Zähne. Die Kurbel macht {n} volle Umdrehungen in Pfeilrichtung."
+   }
+  }
+ },
+ "en": {
+  "slug": "escape-room-puzzles",
+  "fuss": "Printable escape room puzzles",
+  "auf_tag": "Escape room at home? Dial in your number and print puzzles that open your very own lock:",
+  "verweis": {
+   "h": "Now build one of your own",
+   "p": "Do you have a combination lock? Dial in its number. You get eight printable puzzles that open exactly this lock and, if you like, a whole escape room for your living room.",
+   "btn": "Puzzles for my lock"
+  },
+  "title": "Free Escape Room Maker: Printable Puzzles for Your Own Lock",
+  "description": "Free escape room maker: Dial in the number of your own lock and print eight puzzles that lead to exactly that code. With a complete DIY escape room as a PDF.",
+  "h1": "Escape room puzzles that open your own lock",
+  "lead": "Dial in the number of your combination lock. You get eight printable puzzles, and every single one ends with exactly that number.",
+  "btn": "Puzzles with this number",
+  "btn_bau": "Build a whole escape room",
+  "alt": "A dark wooden box with brass fittings stands at the front desk of an old hotel at night, closed with a brass combination lock. Next to it are a desk bell and a room key.",
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "free, no sign-up"],
+   ["Lock", "any combination lock with 3, 4 or 5 digits, or simply a phone"],
+   ["Puzzles", "eight sheets, from easy to tricky"],
+   ["Time", "30 to 90 minutes"],
+   ["Players", "2 to 5, larger groups in two teams"],
+   ["Paper", "US Letter or A4"],
+   ["Age", "the easy sheets from about 8, the tricky ones from about 12"]
+  ],
+  "sl": {
+   "gruppe": "Combination lock",
+   "ring": "Ring {n}",
+   "laenge": "Digits",
+   "zufall": "New number",
+   "hilfe": "Drag the rings or type digits",
+   "wink": "Drag the rings",
+   "ton_an": "Turn sound on",
+   "ton_aus": "Turn sound off",
+   "ohne": "Setting your own number needs JavaScript. Without it you see all eight puzzles with the sample number 4729."
+  },
+  "br": {
+   "h": "Eight keys on the board, eight puzzles",
+   "p": "Hotel Octave, a Tuesday in November 1929. At six in the morning every room is empty, the beds are made and the bills are paid. All that is left in each room is a single sheet of paper. And at the front desk stands a locked box that nobody ordered.",
+   "nimm": "Take a key. Every sheet leads to {code}.",
+   "zimmer": "Room {n}",
+   "reiter": "Room {n}: {name}",
+   "stufen": ["easy", "medium", "tricky"],
+   "braucht": "You need",
+   "schwer": "Level",
+   "tipp": "Hint {n}",
+   "zeigen": "Show the solution",
+   "verbergen": "Hide the solution",
+   "gross": "View larger",
+   "zu": "Close",
+   "druck": "Print this sheet",
+   "neu": "New puzzle, same number",
+   "fertig": "Your PDF is ready.",
+   "laeuft": "Drawing the sheet",
+   "alt": "Puzzle sheet from room {n}: {name}"
+  },
+  "zi": [
+   {
+    "name": "The Bookshelf",
+    "kurz": "Bookshelf",
+    "stufe": 1,
+    "was": "On the nightstand lay a reading list without a single title. All it says is “the second one to the left of the raven.” Find the books and read the numbers on their spines in order.",
+    "braucht": "nothing but good eyes",
+    "tipp": ["First find the picture named in the sentence. Start counting from there: the book right next to it is number one.", "One book stands on its head, and so does its number. For 6 and 9, the line is always at the bottom."]
+   },
+   {
+    "name": "The Fingerprints",
+    "kurz": "Finger­prints",
+    "stufe": 1,
+    "was": "A card with ten fingerprints, each with a number. Below it are the prints lifted from the lock, one for every ring. Which finger turned which ring?",
+    "braucht": "a magnifying glass, if you have one",
+    "tipp": ["Compare the centers first: a whorl, a loop or an arch like a little hill?", "Some of the prints are tilted, and the pale streaks are only scratches from the lock. Finger 10 counts as zero."]
+   },
+   {
+    "name": "The Punch Cards",
+    "kurz": "Punch cards",
+    "stufe": 2,
+    "was": "Two cards full of dashes that mean nothing on their own. Cut them out, lay one on top of the other and hold them up to the light. In some places it gets completely dark, and that darkness spells out your number.",
+    "braucht": "scissors and a lamp or a window",
+    "tipp": ["On both cards the slanted corner belongs at the top left, with the printed sides facing you.", "Slide them until the edges line up exactly. A sixteenth of an inch off, and everything looks the same. Then take a step back."]
+   },
+   {
+    "name": "The Folded Newspaper",
+    "kurz": "News­paper",
+    "stufe": 2,
+    "was": "There are nine ticket numbers on the front page, and none of them fits. Only when you fold the paper the right way does a tenth one appear, and nobody ever printed it.",
+    "braucht": "just the sheet",
+    "tipp": ["There are four black arrows at the edges, two on the left and two on the right. The upper ones would like to meet the lower ones.", "Fold the sheet backward at the upper pair of arrows and pull the fold down until it lies exactly on the lower pair. Read the number along the edge."]
+   },
+   {
+    "name": "The Pocket Watches",
+    "kurz": "Pocket watches",
+    "stufe": 2,
+    "was": "Each watch was stopped the moment a train pulled in. The board says when that train should have been there. The delays give you your number.",
+    "braucht": "pencil and paper",
+    "tipp": ["At the very bottom of the board there is a sentence in small print. Without it, not a single digit comes out right.", "For each watch: take the time it shows, subtract the minutes it runs fast, then subtract the scheduled time. After that, put the trains in order, earliest first."]
+   },
+   {
+    "name": "The City Map",
+    "kurz": "City map",
+    "stufe": 2,
+    "was": "The guest in room 6 drove a taxi and took the strangest detours. Trace his trips on the map and you will see why.",
+    "braucht": "a few colored pencils",
+    "tipp": ["First find the corner where the passenger got in: two street names, one intersection.", "Draw each trip in its own color, and don’t turn the sheet while you do it. Trip 1 belongs to the first ring."]
+   },
+   {
+    "name": "The Notebook",
+    "kurz": "Notebook",
+    "stufe": 3,
+    "was": "She tried number after number on the lock and wrote down what was right about each of them. The correct one isn’t on the page. You can still find it, without guessing once.",
+    "braucht": "pencil, paper and some patience",
+    "tipp": ["Write down the digits 0 to 9 and cross out what is no longer possible. A line with no hits at all is worth its weight in gold.", "Then take the line with the fewest digits left and note for each of them which position it could still be in."]
+   },
+   {
+    "name": "The Gears",
+    "kurz": "Gears",
+    "stufe": 3,
+    "was": "The drawing of a lock with gears and a crank. Nobody ever got to turn it. Which digits would end up under the red pointers?",
+    "braucht": "pencil, paper and division with remainders",
+    "tipp": ["Gears that mesh turn in opposite directions, and the same number of teeth passes by on every one of them.", "Teeth of the crank wheel times turns, divided by the teeth of a gear: the remainder tells you how much farther that gear turns. With 20 teeth, two teeth make one digit."]
+   }
+  ],
+  "ba": {
+   "h": "Build a whole DIY escape room",
+   "p": "Say how long it should take and where you will hide the sheets. You get a booklet as a PDF, with the story, a plan for the game master and the solutions. Every sheet has its own number. Dial it in on a phone and it tells you where the next sheet is.",
+   "dauer": "How long?",
+   "dauer_a": [["30", "30 minutes"], ["45", "45 minutes"], ["60", "60 minutes"], ["90", "90 minutes"]],
+   "blaetter": "{n} sheets",
+   "art": "How hard?",
+   "art_a": [["leicht", "easy"], ["gemischt", "mixed"], ["schwer", "tricky"]],
+   "ende": "Waiting at the end",
+   "ende_a": [["schloss", "my own lock with the number {code}"], ["handy", "a lock on the phone"]],
+   "stationen": "What is hidden where?",
+   "erst": "Room {n}, {name}, starts out on the table, together with the letter",
+   "liegt": "Room {n}, {name}, is",
+   "schluss": "Message at the end",
+   "schluss_probe": "You did it! Dessert is in the fridge.",
+   "kiste": "The box with your lock stands in plain sight from the very start.",
+   "raeum": "Other hiding places",
+   "orte": [
+    "under the sofa cushion",
+    "between two cookbooks",
+    "inside a shoe in the hall",
+    "behind the curtain",
+    "under the fruit bowl",
+    "taped under a chair",
+    "on the shelf behind the mugs",
+    "in a coat pocket by the door",
+    "under the edge of the rug",
+    "in the pot with the big lid",
+    "behind the largest picture",
+    "in the box of a board game",
+    "under the doormat",
+    "in the pile of magazines"
+   ],
+   "papier": "Paper",
+   "papier_a": [["letter", "US Letter"], ["a4", "A4"]],
+   "ton": "Background",
+   "ton_a": [["weiss", "white, saves ink"], ["farbe", "old paper, as in the pictures"]],
+   "knopf": "Get the booklet as a PDF",
+   "laeuft": "Drawing page {i} of {n}",
+   "fertig": "Done. The booklet has {n} pages.",
+   "fehler": "The PDF didn’t work out. Please try again or use a computer.",
+   "noch": "Download again",
+   "teilen": "Share",
+   "nach": "While the printer is running: a case for your next evening is ready and waiting, and Act I is free for the whole group.",
+   "nach_btn": "See the case for groups",
+   "datei": "Escape Room Hotel Octave",
+   "datei_blatt": "Escape Room Puzzle Room {n}",
+   "hilfe": "Print single-sided and at “Actual size.” The bottom of each page says who it is for: for you, for the group or for the box.",
+   "gleich": "The booklet stays the same on this device, even if you print it again later. You only get new puzzles when you ask for them.",
+   "neu": "New puzzles and new numbers",
+   "inhalt_h": "In the booklet",
+   "inhalt": [
+    "a plan for you, with all numbers, hiding places and hints",
+    "the night porter’s letter, to read aloud",
+    "{n} puzzle sheets",
+    "the last page of the guest book, for the box",
+    "all solutions, to look up"
+   ]
+  },
+  "ha": {
+   "h": "No lock in the house? Use a phone",
+   "p": "Write something that only people who know the number may read. You get a QR code for puzzles of your own, for a scavenger hunt or for the classroom board. The message is encrypted inside the code itself, and nothing is stored on our side.",
+   "text": "What’s in the box?",
+   "text_probe": "The treasure is under the old oak tree.",
+   "zahl": "It opens with the number on the lock above: {code}",
+   "machen": "Make a QR code",
+   "kopieren": "Copy link",
+   "kopiert": "Copied",
+   "laden": "Download QR code",
+   "teilen": "Share",
+   "test": "Try it yourself",
+   "datei": "Lock",
+   "qr": "QR code for the lock",
+   "lang": "{n} characters left",
+   "leer": "Put something in the box first.",
+   "bild": "This is how it looks on a phone: a wooden box with a combination lock and a button below to open it."
+  },
+  "ga": {
+   "zimmer": "Room {n}",
+   "h": "A locked box",
+   "h_auf": "The box is open",
+   "p_auf": "Remember the place and go take a look.",
+   "p_ende": "That was the last lock.",
+   "p0_auf": "Nicely dialed.",
+   "p": "What number did the sheet give you? Dial it in.",
+   "p0": "There is a message for you in here. The right number opens it.",
+   "ziehen": "Open the lock",
+   "falsch": [
+    "The lock won’t budge. Check your numbers again.",
+    "Nothing moves. Are the digits in the right order?",
+    "Still shut. Maybe the game master has a hint for you."
+   ],
+   "auf": "Open!",
+   "naechstes": "The next sheet is",
+   "fertig": "Inside the box it says:",
+   "selbst": "Build an escape room yourself",
+   "werbung": "Ready for a real case? In Truth Files you question witnesses who answer you, and the first act is free.",
+   "zum_fall": "See the case",
+   "kaputt": "This code is incomplete. Scan it again or ask the game master.",
+   "alt": "Sorry, this device can’t open the lock. Use another phone or ask the game master."
+  },
+  "sc_h": "Escape room at home: how to turn it into an evening",
+  "sc": [
+   [
+    "Find a box and a lock",
+    "A cardboard box and some string will do: just put the lock through the knot. A backpack works too, as long as the lock holds both zippers together. Luggage locks usually have three digits, bike locks four or five."
+   ],
+   [
+    "Put something worth finding inside",
+    "Candy, a gift card, the concert tickets. Then add the last page of the booklet. It reveals who was expected all along."
+   ],
+   [
+    "Print and hide",
+    "Allow half an hour. Put the sheets exactly where the plan says and check off every hiding place. You only ever notice a forgotten sheet in the middle of the game."
+   ],
+   [
+    "Walk through it once yourself",
+    "Scan every code with your phone and dial in the number from the plan. It takes three minutes, and you will see right away if a hiding place is wrong."
+   ],
+   [
+    "Draw a line",
+    "Say beforehand which rooms are part of the game and what is off limits. Otherwise the contents of your closet will be on the bed in ten minutes."
+   ],
+   ["Dim the lights, read the letter", "Read the night porter’s letter slowly, then set a clock that ticks. Music is nice. Ticking is better."],
+   [
+    "Keep quiet, and help at the right moment",
+    "If nobody says anything new for five minutes, give a hint. Your plan has two for every sheet, and the second one almost always helps."
+   ],
+   [
+    "Have everyone sign",
+    "Once the box is open, everyone signs the guest book. That page is your souvenir of the evening, ideally with the time you needed."
+   ]
+  ],
+  "id_h": "16 escape room puzzle ideas without a printer",
+  "id_p": "Mix them in with the sheets or build a whole game from them. Each one tells you how it ends in a digit.",
+  "id": [
+   [
+    "In the kitchen",
+    [["Lemon juice ink", "Write with lemon juice and a cotton swab and let it dry. A warm iron turns the writing brown. Ironing is a job for adults.", "Write the digits nice and big."], ["Key in the ice", "Freeze a small key, or a note wrapped in plastic. Whoever wants it has to come up with something.", "Good as a breather, because ice takes its time."], ["The wrong recipe", "A cake recipe with a few impossible amounts: nine eggs, four pinches of flour.", "The impossible amounts are the digits, from top to bottom."], ["Fridge magnets", "Red, blue and yellow magnets all over the door. Next to them a note with three dabs of color.", "Count how many there are of each color."]]
+   ],
+   [
+    "In the bathroom",
+    [["Writing on the mirror", "Write on the mirror with a drop of dish soap on your finger and let it dry. As soon as the hot water runs, it comes back.", "One digit is enough, or the rest is too easy to guess."], ["Towels on the shelf", "Folded towels in a striking order. The note only says “blue, white, blue.”", "Which towel from the bottom is meant?"], ["The vase that is too narrow", "A light little container with a note sits at the bottom of a tall, narrow vase. No hand fits inside.", "Pour in water, and the digit floats up."], ["Sounds on the phone", "A voice message with four sounds: brushing teeth, the shower, a hair dryer, a door handle.", "How often does each sound come up?"]]
+   ],
+   [
+    "In the living room",
+    [["Book code", "The note says “112, 4, 3.” That means page, line and word in one particular book.", "Look for places with a number word: three, seven, one."], ["Family photos", "Four photos from different years, each with a digit on the back.", "Put them in the right order, oldest first."], ["Chessboard", "Four pieces stand on the board, nothing else. A note gives the order: king, rook, bishop, pawn.", "The rows are numbered from 1 to 8."], ["A word on the phone keypad", "The keys of a phone carry letters, with ABC on the 2. The note shows a word and, next to it, a drawing of a phone.", "CLUE turns into 2583."]]
+   ],
+   [
+    "Anywhere",
+    [["The strip around the wooden spoon", "Wind a long strip of paper around a wooden spoon at an angle, write across it and unwind it.", "It can only be read by someone who finds the right spoon."], ["A jigsaw with a back", "Put a small jigsaw puzzle together, flip it between two boards, write on the back and take it apart again.", "The number is on the back. The picture is the bait."], ["Calendar page with a stencil", "A piece of cardboard with four holes that fits a calendar page exactly.", "Four digits remain in the holes."], ["Songs with numbers", "Four songs with a number in the title, but you don’t give the titles away: just play the first few bars.", "Whoever knows the song has the digit."]]
+   ]
+  ],
+  "ta_h": "How many puzzles for how long?",
+  "ta_p": "Our rule of thumb for people who don’t do this every week. Practiced groups are faster. Children take longer and want more to search for.",
+  "ta": [
+   ["", "30 minutes", "45 minutes", "60 minutes", "90 minutes"],
+   ["Sheets", "4", "5", "6", "8"],
+   ["Players", "2 to 3", "2 to 4", "3 to 5", "4 to 5"],
+   ["Setup", "15 minutes", "20 minutes", "25 minutes", "35 minutes"]
+  ],
+  "le_h": "For classrooms, clubs and birthday parties",
+  "le": [
+   "You may print and copy all sheets for lessons, birthdays, youth groups and clubs as often as you like. Please don’t sell them, and don’t offer them for download yourself. A link to this page is always welcome.",
+   "In class, room 1 suits words of position, room 5 working with clock times, room 6 reading a map and room 8 division with remainders. The punch cards from room 3 are a small introduction to encryption: one card alone really gives nothing away.",
+   "With a whole class, play in groups of four or five. Each group gets its own booklet with its own numbers, so copying won’t help. For children under ten, take the easy version and pick craftier hiding places instead."
+  ],
+  "we_h": "Rather be the one who is locked in?",
+  "we": [
+   [
+    "flucht",
+    "“The Night Bell”",
+    "A free escape room in your browser: a pharmacy at night, a door that won’t open and someone who keeps ringing anyway."
+   ],
+   [
+    "tisch",
+    "A case for the whole group",
+    "Everyone gets a case folder on their own device, and you investigate together. Act I is free for the whole table."
+   ],
+   ["fest", "Plan a murder mystery party", "Invitations, place cards and a minute-by-minute schedule with your guests’ names, ready to print."]
+  ],
+  "faq_h": "Frequently asked questions",
+  "faq": [
+   {
+    "q": "Do the escape room puzzles cost anything?",
+    "a": "No. The eight sheets, the whole booklet and the lock for the phone are free. You don’t need an account, and you don’t have to give us an email address."
+   },
+   {
+    "q": "Which locks work?",
+    "a": "Any combination lock with three, four or five digits from 0 to 9: a luggage lock, a bike lock, even a small safe with a keypad. Locks with letters or directions don’t work, and neither does a round dial that goes up to 39."
+   },
+   {
+    "q": "How do I set my lock to a different number?",
+    "a": "You don’t have to. Leave it as it is and dial the same number in here. The puzzles adapt to your lock."
+   },
+   {
+    "q": "Can anyone see my number or my hiding places?",
+    "a": "No. The sheets are created in your browser, and neither the number nor your hiding places are sent to us. The QR codes contain the next hiding place in encrypted form. Only someone who dials in the right number can read it."
+   },
+   {
+    "q": "Does it work without a printer?",
+    "a": "In part. Most sheets can be solved on a screen. Only the punch cards and the newspaper need paper. Further up you will find sixteen ideas that need no printer at all."
+   },
+   {
+    "q": "What age is it for?",
+    "a": "Children from about eight can manage the easy sheets with an adult nearby. The notebook and the gears are more for twelve and up. That is our estimate, and you know your group better. The story is harmless, and there is no violence."
+   },
+   {
+    "q": "What if the group gets stuck?",
+    "a": "Your plan has two hints for every sheet, and the second one is very clear. And on the last pages you see every solution drawn in."
+   }
+  ],
+  "schluss_h": "The box is ready. What number does your lock have?",
+  "dr": {
+   "plan_h": "For the game master only",
+   "plan_u": "Escape Room Hotel Octave, {min} minutes, {n} sheets",
+   "plan": [
+    "Put this page, the hints and the solutions aside before anyone comes into the room.",
+    "The letter and the first sheet go on the table, the other sheets into their hiding places.",
+    "Into the box goes whatever the group is supposed to find, plus the page from the guest book. Close it with your lock: {code}.",
+    "Read the letter aloud, announce {min} minutes, go.",
+    "Whoever finds a number scans the code on the sheet and dials the number in on the phone. The phone says where to go next.",
+    "Five minutes without progress? Then read out the first hint."
+   ],
+   "plan_handy": "Keep the page from the guest book. The group gets it when the last lock on the phone opens.",
+   "kopf": ["Station", "Sheet", "Number", "Hiding place"],
+   "los": "Started at",
+   "bis": "The manager arrives at",
+   "tipps_h": "Hints to read out",
+   "tipps_u": "One at a time, and the second only after a pause",
+   "tisch": "on the table",
+   "letztes": "opens the real lock",
+   "letztes_handy": "opens the last message",
+   "brief_ort": "Hotel Octave, front desk",
+   "brief_tag": "Tuesday night, November 12, 1929",
+   "brief_an": "To everyone sitting here now,",
+   "brief": [
+    "I am the night porter. Last night all eight rooms were taken. This morning they were empty. No suitcase, no goodbye, and every bill was paid. All that was left in each room was a sheet of paper. I collected them and noted where I found each one.",
+    "Ever since, there has been a box at the front desk. I can’t get the lock open. I think someone else is meant to do that.",
+    "There is a number hidden in every sheet. Find it, and you will learn where the next sheet is. {wahl} The manager arrives in {min} minutes. The box has to be open by then, or he will have it taken away.",
+    "One more thing. There are nine entries in our guest book. But we only have eight rooms. Don’t ask me, I just work nights here."
+   ],
+   "brief_teil": "I have picked out {n} for you, and the first one is right here.",
+   "brief_alle": "There are eight of them, and the first one is right here.",
+   "brief_von": "The night porter",
+   "regeln_h": "House Rules",
+   "regeln": [
+    "Search only where it is allowed.",
+    "Nothing gets broken open, not even the lock.",
+    "There are at most two hints per sheet.",
+    "The loudest person isn’t always right."
+   ],
+   "buch_h": "Guest Book",
+   "buch_kopf": ["Room", "Guest", "Departure"],
+   "gaeste": [
+    "the bookseller",
+    "the inspector, on vacation",
+    "the gentleman from the statistics office",
+    "the reporter",
+    "the watchmaker",
+    "the taxi driver",
+    "the lady without luggage",
+    "the inventor"
+   ],
+   "weg": "before sunrise",
+   "neun": "expected",
+   "neun_zeit": "today",
+   "ende": [
+    "So you have counted: eight rooms, nine entries. The porter thinks we made a mistake. We did not.",
+    "An octave has eight notes, and then the scale starts over. Room 9 is always wherever someone happens to be opening this box. We only went ahead to lay out the sheets for you.",
+    "You are the ones we were expecting."
+   ],
+   "eintrag": "Signed in for room 9",
+   "zeit": "The time we needed",
+   "datum": "Date",
+   "weiter": "Not tired yet? In Truth Files the next case is already on the table, and Act I is free for the whole group.",
+   "loes_h": "Solutions, for the game master only",
+   "qr": "Got a number? Scan and dial it in on the phone",
+   "echt": "This number opens the real lock",
+   "zahlwort": {"4": "four", "5": "five", "6": "six", "8": "eight"},
+   "seite": "Page {i} of {n}",
+   "fuer_dich": "for the game master",
+   "fuer_alle": "for the group",
+   "fuer_kiste": "for the box"
+  },
+  "blatt": {
+   "haus": "Hotel Octave",
+   "zettel": "Found by the night porter",
+   "ort": "Found in",
+   "zimmer": "Room {n}",
+   "ding": "Item",
+   "loesung": "Number for the lock",
+   "fuss": "truthfiles.app",
+   "zahlwort": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+   "buecherbrett": {
+    "ding": "a note and a bookshelf",
+    "notiz": "The lady in room 1 sold books for a living. On her nightstand lay a reading list. She read them in exactly this order.",
+    "vor": "Before lights out, one after another:",
+    "bilder": [["the key", "the key"], ["the moon", "the moon"], ["the raven", "the raven"], ["the anchor", "the anchor"], ["the rose", "the rose"], ["the eye", "the eye"], ["the crown", "the crown"], ["the fish", "the fish"], ["the candle", "the candle"], ["the star", "the star"]],
+    "arten": {"rechts": ["just to the right of {a}", "the second one to the right of {a}", "the third one to the right of {a}"], "links": ["just to the left of {a}", "the second one to the left of {a}", "the third one to the left of {a}"], "zwischen": "between {a} and {b}", "mitte": "exactly halfway between {a} and {b}", "kopf": "the one standing upside down", "hoch": "the tallest of all", "duenn": "the thinnest", "dick": "the thickest", "neben": {"kopf": ["just left of the one standing upside down", "just right of the one standing upside down"], "hoch": ["just left of the tallest", "just right of the tallest"], "duenn": ["just left of the thinnest", "just right of the thinnest"], "dick": ["just left of the thickest", "just right of the thickest"]}}
+   },
+   "kartei": {
+    "ding": "a fingerprint card and lifted prints",
+    "notiz": "The gentleman in room 2 was a police inspector who worked even on vacation. Each ring of the lock was turned by exactly one finger, he says. Finger 10 counts as zero.",
+    "titel": "Fingerprint card, name unknown",
+    "nr": "right hand on top, left hand below",
+    "finger": ["Thumb", "Index finger", "Middle finger", "Ring finger", "Little finger"],
+    "spuren": "Prints from the lock, from left to right",
+    "ring": "Ring {n}"
+   },
+   "lochkarten": {
+    "ding": "two punch cards",
+    "notiz": "On their own they say nothing. The gentleman from the statistics office always held one exactly on top of the other, and then up to the light.",
+    "a": "CARD A",
+    "b": "CARD B",
+    "schnitt": "Cut out both cards. The slanted corner goes at the top left."
+   },
+   "falz": {
+    "ding": "the evening paper",
+    "notiz": "The reporter in room 4 always folded her paper so that arrow met arrow. Then she read the ticket number that nobody had printed.",
+    "name": "The Evening Lamp",
+    "datum": "Tuesday, November 12, 1929",
+    "ausgabe": "Evening edition",
+    "preis": "Two cents",
+    "schlagzeile": "All Guests Gone, the Box Remains",
+    "liste": "Lottery: all of today’s prizes",
+    "gewinne": ["an umbrella", "a pocket watch", "two chairs", "a suitcase", "a table lamp", "five pounds of coffee", "a phonograph", "a bicycle", "a trip to the sea"],
+    "links": [["Eight rooms, nine guests?", "The guest book at the Hotel Octave has everyone puzzled. The house has eight rooms. Nine guests are signed in, and the last one is still expected. “For tonight,” says the night porter. That is all he knows."], ["Nothing stolen", "According to the police, nothing is missing from the hotel. Something has even been added: a box with a lock that nobody ordered. It stands at the front desk, and it is heavy."], ["Lost", "One glove, left hand, gray. The right one is waiting at the front desk."], ["Umbrellas", "are dried overnight at the Hotel Octave and in the morning are usually returned to the right guest."]],
+    "rechts": [["The porter’s account", "“At eleven there was a light on in every room. At six the beds were made and the guests were gone. All of them had paid. The only thing left in each room was a sheet of paper.” He has collected and labeled them."], ["The weather", "Fog until noon. Anyone who can’t see a thing should look more closely, advises the weather bureau."], ["Music", "The piano tuner came to the hotel on Monday. All eight notes are in order, he reports, and only the ninth is missing."], ["Readers ask", "What do you do with a number that is written nowhere? You look where something is there twice, or only by half, says our puzzle editor."]]
+   },
+   "uhren": {
+    "ding": "pocket watches and a timetable",
+    "notiz": "The watchmaker in room 5 had her watches sent by train. She stopped each one the moment its train pulled in. What counts is how many minutes late it was. First train first.",
+    "titel": "Arrivals",
+    "plan": "as scheduled",
+    "hinweis": "The watches from room 5 all run {n} minutes fast.",
+    "orte": ["Prague", "Vienna", "Paris", "Milan", "Basel", "Brussels", "Copenhagen", "Budapest", "Trieste", "Geneva", "Marseille", "Warsaw"]
+   },
+   "plan": {
+    "ding": "a city map and a driver’s log",
+    "notiz": "The gentleman in room 6 drove a taxi and took some strange detours. Trace each trip on the map, ideally in its own color.",
+    "nr": "Trip",
+    "ein": "Picked up at",
+    "strecke": "Route",
+    "aus": "Dropped off at",
+    "nord": "N",
+    "ecke": "{a} & {b}",
+    "wende": "(as far as {a}, then back)",
+    "laengs": ["Harbor Street", "Linden Avenue", "Bell Lane", "Market Street", "School Lane", "Chestnut Way", "Theater Street", "Station Street", "Garden Way"],
+    "quer": ["North Ring", "Mill Lane", "Park Street", "Church Lane", "Main Street", "Lantern Lane", "Fountain Way", "Bridge Street", "River Road"]
+   },
+   "notizbuch": {
+    "ding": "a notebook",
+    "notiz": "The lady in room 7 arrived without luggage, but with this notebook. She tried the lock and listened after every attempt. After the last one she heard footsteps.",
+    "zahl": "{n} digits,",
+    "alle": "all different.",
+    "nur": "but only {k} different ones.",
+    "eine": "and always the same one.",
+    "ende": "Someone’s coming. But now I have the number.",
+    "wert": {"00": "none of these", "10": "one is right and in its place", "01": "one is right but in the wrong place", "20": "two are right and in their places", "02": "two are right, both in the wrong place", "11": "two are right, only one in its place", "03": "three are right, all in the wrong place", "12": "three are right, only one in its place", "21": "three are right, one in the wrong place"}
+   },
+   "raederwerk": {
+    "ding": "a drawing of a gear train",
+    "notiz": "The inventor in room 8 ran out of time before he could turn the crank. Which numbers would then be under the red pointers?",
+    "titel": "Combination lock with gear train",
+    "fig": "Fig. 1",
+    "jahr": "1929",
+    "zaehne": "{n} teeth",
+    "kurbel": "Wheel without numbers: {z} teeth. The crank makes {n} full turns in the direction of the arrow."
+   }
+  }
+ },
+ "fr": {
+  "slug": "enigmes-escape-game",
+  "fuss": "Énigmes d’escape game à imprimer",
+  "auf_tag": "Un escape game à la maison ? Composez votre code et imprimez des énigmes qui ouvrent votre propre cadenas :",
+  "verweis": {
+   "h": "Et maintenant, créez le vôtre",
+   "p": "Vous avez un cadenas à chiffres ? Composez son code. Vous obtenez huit énigmes à imprimer qui ouvrent exactement ce cadenas et, si vous voulez, tout un escape game pour votre salon.",
+   "btn": "Des énigmes pour mon cadenas"
+  },
+  "title": "Énigmes d’escape game gratuites à imprimer pour votre cadenas",
+  "description": "Composez le code de votre cadenas et imprimez huit énigmes d’escape game qui y mènent exactement. Avec un escape game maison complet en PDF, gratuit.",
+  "h1": "Des énigmes d’escape game qui ouvrent votre propre cadenas",
+  "lead": "Composez le code de votre cadenas. Vous obtenez huit énigmes à imprimer, et chacune mène exactement à ce code.",
+  "btn": "Des énigmes avec ce code",
+  "btn_bau": "Créer un escape game complet",
+  "alt": "La nuit, à la réception d’un vieil hôtel, un coffre en bois sombre aux ferrures de laiton est fermé par un cadenas à chiffres. À côté, une sonnette de comptoir et une clé de chambre.",
+  "fakten_h": "En bref",
+  "fakten": [
+   ["Prix", "gratuit, sans inscription"],
+   ["Cadenas", "tout cadenas à 3, 4 ou 5 chiffres, ou simplement un téléphone"],
+   ["Énigmes", "huit feuilles, de facile à corsé"],
+   ["Durée", "de 30 à 90 minutes"],
+   ["Joueurs", "de 2 à 5, au-delà en deux équipes"],
+   ["Papier", "A4 ou US Letter"],
+   ["Âge", "les feuilles faciles dès 8 ans environ, les plus corsées dès 12 ans"]
+  ],
+  "sl": {
+   "gruppe": "Cadenas à chiffres",
+   "ring": "Molette {n}",
+   "laenge": "Chiffres",
+   "zufall": "Autre code",
+   "hilfe": "Faites glisser les molettes ou tapez des chiffres",
+   "wink": "Faites tourner les molettes",
+   "ton_an": "Activer le son",
+   "ton_aus": "Couper le son",
+   "ohne": "Pour régler votre code, cette page a besoin de JavaScript. Sans lui, vous voyez les huit énigmes avec le code d’exemple 4729."
+  },
+  "br": {
+   "h": "Huit clés au tableau, huit énigmes",
+   "p": "Hôtel Octave, un mardi de novembre 1929. À six heures du matin, toutes les chambres sont vides, les lits faits, les notes réglées. Dans chacune, il ne reste qu’une feuille de papier. Et à la réception se trouve un coffre fermé que personne n’a commandé.",
+   "nimm": "Prenez une clé. Chaque feuille mène à {code}.",
+   "zimmer": "Chambre {n}",
+   "reiter": "Chambre {n} : {name}",
+   "stufen": ["facile", "moyen", "corsé"],
+   "braucht": "Il vous faut",
+   "schwer": "Niveau",
+   "tipp": "Indice {n}",
+   "zeigen": "Voir la solution",
+   "verbergen": "Cacher la solution",
+   "gross": "Voir en plus grand",
+   "zu": "Fermer",
+   "druck": "Imprimer cette feuille",
+   "neu": "Autre énigme, même code",
+   "fertig": "Le PDF est prêt.",
+   "laeuft": "La feuille se dessine",
+   "alt": "Énigme de la chambre {n} : {name}"
+  },
+  "zi": [
+   {
+    "name": "L’étagère",
+    "kurz": "Étagère",
+    "stufe": 1,
+    "was": "Sur la table de nuit, il y avait une liste de lecture sans un seul titre. On y lit seulement « le deuxième à gauche du corbeau ». Trouvez les livres et lisez dans l’ordre les numéros inscrits au dos.",
+    "braucht": "de bons yeux, rien d’autre",
+    "tipp": ["Cherchez d’abord l’image citée dans la phrase. Comptez à partir d’elle : le livre juste à côté est le numéro un.", "Un livre est à l’envers, et son numéro aussi. Pour le 6 et le 9, le trait est toujours en bas."]
+   },
+   {
+    "name": "Les empreintes",
+    "kurz": "Empreintes",
+    "stufe": 1,
+    "was": "Une fiche avec dix empreintes digitales, chacune numérotée. En dessous, les traces relevées sur le cadenas, une par molette. Quel doigt a tourné quelle molette ?",
+    "braucht": "une loupe, si vous en avez une",
+    "tipp": ["Comparez d’abord le centre : un tourbillon, une boucle ou un arc comme une petite colline ?", "Les traces sont parfois penchées, et les bandes claires ne sont que des rayures du cadenas. Le doigt 10 compte pour zéro."]
+   },
+   {
+    "name": "Les cartes perforées",
+    "kurz": "Cartes perforées",
+    "stufe": 2,
+    "was": "Deux cartes couvertes de traits qui, seules, ne veulent rien dire. Découpez-les, posez-les l’une sur l’autre et tenez-les face à la lumière. Par endroits, tout devient noir, et ce noir dessine votre code.",
+    "braucht": "des ciseaux et une lampe ou une fenêtre",
+    "tipp": ["Sur les deux cartes, le coin coupé va en haut à gauche, et les faces imprimées sont tournées vers vous.", "Faites glisser jusqu’à ce que les bords coïncident exactement. À deux millimètres près, on ne distingue plus rien. Puis reculez d’un pas."]
+   },
+   {
+    "name": "Le journal plié",
+    "kurz": "Journal",
+    "stufe": 2,
+    "was": "À la une, il y a neuf numéros de loterie, et aucun ne convient. Il faut plier la feuille comme il faut pour qu’un dixième apparaisse, que personne n’a jamais imprimé.",
+    "braucht": "seulement la feuille",
+    "tipp": ["Au bord, il y a quatre flèches noires, deux à gauche et deux à droite. Celles du haut aimeraient rejoindre celles du bas.", "Pliez la feuille vers l’arrière au niveau des flèches du haut, puis descendez le pli jusqu’à ce qu’il touche exactement les flèches du bas. Lisez le numéro le long du bord."]
+   },
+   {
+    "name": "Les montres",
+    "kurz": "Montres",
+    "stufe": 2,
+    "was": "Chaque montre a été arrêtée au moment où un train entrait en gare. Le tableau indique l’heure à laquelle il aurait dû arriver. Les retards donnent votre code.",
+    "braucht": "un crayon et du papier",
+    "tipp": ["Tout en bas du tableau, il y a une phrase en petits caractères. Sans elle, aucun chiffre n’est juste.", "Pour chaque montre : l’heure affichée, moins l’avance, moins l’heure prévue. Ensuite, rangez les trains dans l’ordre du tableau, le plus tôt d’abord."]
+   },
+   {
+    "name": "Le plan de la ville",
+    "kurz": "Plan",
+    "stufe": 2,
+    "was": "Le client de la chambre 6 conduisait un taxi et faisait les détours les plus étranges. Tracez ses courses sur le plan, et vous verrez pourquoi.",
+    "braucht": "quelques crayons de couleur",
+    "tipp": ["Cherchez d’abord l’angle où le passager est monté : deux noms de rues, un croisement.", "Tracez chaque course dans une couleur différente, sans tourner la feuille. La course 1 correspond à la première molette."]
+   },
+   {
+    "name": "Le carnet",
+    "kurz": "Carnet",
+    "stufe": 3,
+    "was": "Elle a essayé code après code et noté ce qu’il y avait de juste dans chacun. Le bon n’y figure pas. On peut pourtant le trouver, sans jamais répondre au hasard.",
+    "braucht": "un crayon, du papier et un peu de patience",
+    "tipp": ["Écrivez les chiffres de 0 à 9 et barrez ceux qui ne sont plus possibles. Une ligne sans aucun bon chiffre vaut de l’or.", "Prenez ensuite la ligne où il reste le moins de chiffres et notez pour chacun les places qu’il peut encore occuper."]
+   },
+   {
+    "name": "L’engrenage",
+    "kurz": "Engrenage",
+    "stufe": 3,
+    "was": "Le dessin d’une serrure avec des roues dentées et une manivelle. Personne ne l’a jamais tournée. Quels chiffres se trouveraient alors sous les flèches rouges ?",
+    "braucht": "un crayon, du papier et des divisions avec reste",
+    "tipp": ["Deux roues qui s’engrènent tournent en sens contraire. Et sur chaque roue, il passe le même nombre de dents.", "Les dents de la roue à manivelle fois le nombre de tours, divisées par les dents d’une roue : le reste indique de combien cette roue tourne encore. Avec 20 dents, deux dents font un chiffre."]
+   }
+  ],
+  "ba": {
+   "h": "Créer un escape game maison complet",
+   "p": "Dites combien de temps il doit durer et où vous cachez les feuilles. Vous obtenez un livret en PDF, avec l’histoire, un plan pour le maître du jeu et les solutions. Chaque feuille a son propre code. On le compose sur un téléphone, et on y lit où se trouve la feuille suivante.",
+   "dauer": "Quelle durée ?",
+   "dauer_a": [["30", "30 minutes"], ["45", "45 minutes"], ["60", "60 minutes"], ["90", "90 minutes"]],
+   "blaetter": "{n} feuilles",
+   "art": "Quel niveau ?",
+   "art_a": [["leicht", "facile"], ["gemischt", "varié"], ["schwer", "corsé"]],
+   "ende": "À la fin, il y a",
+   "ende_a": [["schloss", "mon propre cadenas avec le code {code}"], ["handy", "un cadenas sur le téléphone"]],
+   "stationen": "Où cacher quoi ?",
+   "erst": "Chambre {n}, {name} : sur la table dès le début, avec la lettre",
+   "liegt": "Chambre {n}, {name} :",
+   "schluss": "Message de la fin",
+   "schluss_probe": "Bravo ! Le dessert est au frigo.",
+   "kiste": "Le coffre avec votre cadenas est bien visible dans la pièce dès le début.",
+   "raeum": "Autres cachettes",
+   "orte": [
+    "sous le coussin du canapé",
+    "entre deux livres de cuisine",
+    "dans une chaussure de l’entrée",
+    "derrière le rideau",
+    "sous la corbeille de fruits",
+    "sous le siège d’une chaise",
+    "derrière les tasses",
+    "dans la poche d’un manteau",
+    "sous le bord du tapis",
+    "dans la plus grande casserole",
+    "derrière le plus grand tableau",
+    "dans une boîte de jeu",
+    "sous le paillasson",
+    "dans la pile de journaux"
+   ],
+   "papier": "Papier",
+   "papier_a": [["a4", "A4"], ["letter", "US Letter"]],
+   "ton": "Fond",
+   "ton_a": [["weiss", "blanc, économise l’encre"], ["farbe", "vieux papier, comme sur les images"]],
+   "knopf": "Télécharger le livret en PDF",
+   "laeuft": "Page {i} sur {n} en cours",
+   "fertig": "C’est prêt. Le livret a {n} pages.",
+   "fehler": "Le PDF n’a pas pu être créé. Réessayez ou passez sur un ordinateur.",
+   "noch": "Télécharger encore une fois",
+   "teilen": "Partager",
+   "nach": "Pendant que l’imprimante travaille : une affaire attend déjà votre prochaine soirée, et l’acte I est gratuit pour tout le groupe.",
+   "nach_btn": "Voir l’affaire pour les groupes",
+   "datei": "Escape game Hôtel Octave",
+   "datei_blatt": "Énigme d’escape game, chambre {n}",
+   "hilfe": "Imprimez en recto simple et en « Taille réelle ». En bas de chaque page, il est écrit à qui elle est destinée : à vous, au groupe ou au coffre.",
+   "gleich": "Le livret reste le même sur cet appareil, même si vous l’imprimez à nouveau plus tard. Les énigmes ne changent que si vous le demandez.",
+   "neu": "Nouvelles énigmes, nouveaux codes",
+   "inhalt_h": "Dans le livret",
+   "inhalt": [
+    "un plan pour vous, avec tous les codes, les cachettes et les indices",
+    "la lettre du portier de nuit, à lire à voix haute",
+    "{n} feuilles d’énigmes",
+    "la dernière page du registre, pour le coffre",
+    "toutes les solutions, pour vérifier"
+   ]
+  },
+  "ha": {
+   "h": "Pas de cadenas à la maison ? Prenez le téléphone",
+   "p": "Écrivez ce que l’on ne doit pouvoir lire qu’avec le bon code. Vous obtenez un QR code pour vos propres énigmes, pour une chasse au trésor ou pour le tableau de la classe. Le message est chiffré dans le QR code lui-même, rien n’est enregistré chez nous.",
+   "text": "Qu’y a-t-il dans le coffre ?",
+   "text_probe": "Le trésor est sous le vieux chêne.",
+   "zahl": "Il s’ouvre avec le code du cadenas ci-dessus : {code}",
+   "machen": "Créer le QR code",
+   "kopieren": "Copier le lien",
+   "kopiert": "Copié",
+   "laden": "Télécharger le QR code",
+   "teilen": "Partager",
+   "test": "Faire un essai",
+   "datei": "Cadenas",
+   "qr": "QR code du cadenas",
+   "lang": "Encore {n} caractères",
+   "leer": "Mettez d’abord quelque chose dans le coffre.",
+   "bild": "Voici ce que l’on voit sur le téléphone : un coffre en bois avec un cadenas à chiffres et, en dessous, un bouton pour l’ouvrir."
+  },
+  "ga": {
+   "zimmer": "Chambre {n}",
+   "h": "Un coffre fermé",
+   "h_auf": "Le coffre est ouvert",
+   "p_auf": "Retenez l’endroit et allez voir.",
+   "p_ende": "C’était le dernier cadenas.",
+   "p0_auf": "Bien joué.",
+   "p": "Quel code avez-vous trouvé sur la feuille ? Composez-le.",
+   "p0": "Il y a un message pour vous à l’intérieur. Le bon code l’ouvre.",
+   "ziehen": "Ouvrir le cadenas",
+   "falsch": [
+    "Le cadenas résiste. Refaites le calcul.",
+    "Rien ne bouge. Les chiffres sont-ils dans le bon ordre ?",
+    "Toujours fermé. Le maître du jeu a peut-être un indice pour vous."
+   ],
+   "auf": "Ouvert !",
+   "naechstes": "La prochaine feuille est",
+   "fertig": "Dans le coffre, on lit :",
+   "selbst": "Créer votre propre escape game",
+   "werbung": "Envie d’une vraie affaire ? Dans Truth Files, vous interrogez des témoins qui vous répondent, et le premier acte est gratuit.",
+   "zum_fall": "Voir l’affaire",
+   "kaputt": "Ce QR code est incomplet. Scannez-le encore une fois ou demandez au maître du jeu.",
+   "alt": "Cet appareil ne peut pas ouvrir le cadenas. Prenez un autre téléphone ou demandez au maître du jeu."
+  },
+  "sc_h": "Escape game à la maison : comment en faire une soirée",
+  "sc": [
+   [
+    "Trouver un coffre et un cadenas",
+    "Un carton et de la ficelle suffisent : passez le cadenas dans le nœud. Un sac à dos convient aussi, si le cadenas retient les deux curseurs de la fermeture éclair. Les cadenas de valise ont souvent trois chiffres, les antivols de vélo quatre ou cinq."
+   ],
+   [
+    "Y mettre quelque chose qui en vaut la peine",
+    "Des bonbons, un bon cadeau, les billets du concert. Ajoutez la dernière page du livret. Elle révèle qui était attendu depuis le début."
+   ],
+   [
+    "Imprimer et cacher",
+    "Comptez une demi-heure. Placez les feuilles exactement là où le plan l’indique et cochez chaque cachette. Une feuille oubliée, on ne s’en aperçoit qu’en plein jeu."
+   ],
+   [
+    "Faire un tour à blanc",
+    "Scannez chaque QR code avec votre téléphone et composez le code indiqué sur le plan. Cela prend trois minutes, et vous verrez tout de suite si une cachette est mal notée."
+   ],
+   [
+    "Fixer des limites",
+    "Dites avant de commencer quelles pièces font partie du jeu et ce qui est interdit. Sinon, au bout de dix minutes, toute votre penderie sera sur le lit."
+   ],
+   [
+    "Baisser la lumière, lire la lettre",
+    "Lisez lentement la lettre du portier de nuit, puis mettez en marche un réveil qui fait tic-tac. La musique, c’est bien. Le tic-tac, c’est mieux."
+   ],
+   [
+    "Se taire, et aider au bon moment",
+    "Si personne ne dit rien de nouveau pendant cinq minutes, donnez un indice. Votre plan en contient deux par feuille, et le second aide presque toujours."
+   ],
+   [
+    "Faire signer le registre",
+    "Une fois le coffre ouvert, tout le monde signe le registre. Cette page est le souvenir de la soirée, de préférence avec le temps qu’il vous a fallu."
+   ]
+  ],
+  "id_h": "Seize idées d’énigmes d’escape game sans imprimante",
+  "id_p": "Vous pouvez les glisser entre les feuilles ou en faire un jeu entier. Pour chacune, on vous dit comment on arrive à un chiffre.",
+  "id": [
+   [
+    "Dans la cuisine",
+    [["Encre au citron", "Écrivez avec du jus de citron et un coton-tige, puis laissez sécher. Sous un fer chaud, l’écriture brunit. Le fer, c’est pour les adultes.", "Écrivez les chiffres en grand."], ["La clé dans la glace", "Congelez une petite clé, ou un billet emballé dans du film plastique. Pour l’avoir, il faudra trouver une idée.", "Parfait pour une pause : la glace prend son temps."], ["La fausse recette", "Une recette de gâteau avec quelques quantités impossibles : neuf œufs, quatre pincées de farine.", "Les quantités impossibles sont les chiffres, de haut en bas."], ["Les aimants du frigo", "Des aimants rouges, bleus et jaunes, dans tous les sens. À côté, un billet avec trois taches de couleur.", "Comptez combien il y en a de chaque couleur."]]
+   ],
+   [
+    "Dans la salle de bains",
+    [["Écrit sur le miroir", "Écrivez sur le miroir avec une goutte de liquide vaisselle au bout du doigt et laissez sécher. Dès que l’eau chaude coule, le message revient.", "Un seul chiffre suffit, sinon on devine le reste."], ["Les serviettes sur l’étagère", "Des serviettes pliées dans un ordre qui se remarque. Le billet dit seulement « bleu, blanc, bleu ».", "De quelle serviette s’agit-il, en partant du bas ?"], ["Le vase trop étroit", "Une petite boîte légère avec un billet se trouve au fond d’un vase haut et étroit. Aucune main n’y passe.", "Versez de l’eau, et le chiffre remonte."], ["Des bruits au téléphone", "Un message vocal avec quatre bruits : brossage de dents, douche, sèche-cheveux, poignée de porte.", "Combien de fois entend-on chaque bruit ?"]]
+   ],
+   [
+    "Dans le salon",
+    [["Le code du livre", "Sur un billet, on lit « 112, 4, 3 ». C’est la page, la ligne et le mot, dans un livre bien précis.", "Cherchez des passages avec un nombre en lettres : trois, sept, un."], ["Photos de famille", "Quatre photos d’années différentes, avec un chiffre au dos de chacune.", "Remettez-les dans l’ordre, la plus ancienne d’abord."], ["L’échiquier", "Quatre pièces sur l’échiquier, rien d’autre. Un billet donne l’ordre : roi, tour, fou, pion.", "Les rangées sont numérotées de 1 à 8."], ["Un mot sur les touches du téléphone", "Les touches d’un téléphone portent des lettres, ABC se trouve sur le 2. Le billet montre un mot et, à côté, un combiné.", "NUIT devient 6848."]]
+   ],
+   [
+    "Partout",
+    [["La bande autour de la cuillère en bois", "Enroulez en biais une longue bande de papier autour d’une cuillère en bois, écrivez en travers, déroulez.", "Pour la lire, il faut trouver la bonne cuillère."], ["Le puzzle à deux faces", "Assemblez un petit puzzle, retournez-le entre deux planches, écrivez au dos, puis défaites-le.", "Le code est derrière, l’image n’est qu’un leurre."], ["La page de calendrier et son pochoir", "Un morceau de carton percé de quatre trous, à la taille exacte d’une page de calendrier.", "Quatre chiffres restent visibles dans les trous."], ["Des chansons à nombres", "Quatre chansons dont le titre contient un nombre, mais sans donner les titres : faites seulement écouter le début.", "Qui reconnaît la chanson tient le chiffre."]]
+   ]
+  ],
+  "ta_h": "Combien d’énigmes pour quelle durée ?",
+  "ta_p": "Notre règle pour les personnes qui ne font pas ça toutes les semaines. Les groupes rodés vont plus vite, les enfants mettent plus de temps et veulent chercher davantage.",
+  "ta": [
+   ["", "30 minutes", "45 minutes", "60 minutes", "90 minutes"],
+   ["Feuilles", "4", "5", "6", "8"],
+   ["Joueurs", "2 à 3", "2 à 4", "3 à 5", "4 à 5"],
+   ["Préparation", "15 minutes", "20 minutes", "25 minutes", "35 minutes"]
+  ],
+  "le_h": "Pour la classe, une association ou un anniversaire",
+  "le": [
+   "Vous pouvez imprimer et photocopier toutes les feuilles pour la classe, un anniversaire, un centre de loisirs ou une association, autant que vous voulez. Merci de ne pas les vendre et de ne pas les proposer vous-même au téléchargement. Un lien vers cette page est toujours le bienvenu.",
+   "En classe, la chambre 1 fait travailler le repérage dans l’espace, la chambre 5 le calcul avec les heures, la chambre 6 la lecture d’un plan et la chambre 8 la division avec reste. Les cartes perforées de la chambre 3 sont une petite initiation au chiffrement : une carte seule ne révèle vraiment rien.",
+   "Avec une classe entière, jouez par groupes de quatre ou cinq. Chaque groupe reçoit son propre livret avec ses propres codes, copier ne sert donc à rien. Pour des enfants de moins de dix ans, prenez la version facile et choisissez plutôt des cachettes plus malignes."
+  ],
+  "we_h": "Et si c’était à vous de sortir ?",
+  "we": [
+   [
+    "flucht",
+    "« La sonnette de nuit »",
+    "Un escape game gratuit dans le navigateur : une pharmacie la nuit, une porte qui ne s’ouvre pas et quelqu’un qui sonne quand même."
+   ],
+   [
+    "tisch",
+    "Une affaire pour tout le groupe",
+    "Chaque personne reçoit son propre dossier sur son appareil, et vous enquêtez ensemble. L’acte I est gratuit pour toute la table."
+   ],
+   [
+    "fest",
+    "Organiser une murder party",
+    "Des invitations, des marque-places et un déroulé à la minute près, avec les noms de vos invités, à imprimer."
+   ]
+  ],
+  "faq_h": "Questions fréquentes",
+  "faq": [
+   {
+    "q": "Les énigmes d’escape game sont-elles payantes ?",
+    "a": "Non. Les huit feuilles, le livret complet et le cadenas pour le téléphone sont gratuits. Vous n’avez besoin d’aucun compte et vous ne donnez pas d’adresse e-mail."
+   },
+   {
+    "q": "Quels cadenas conviennent ?",
+    "a": "Tout cadenas à trois, quatre ou cinq chiffres de 0 à 9 : cadenas de valise, antivol de vélo, cadenas de casier, et même un petit coffre-fort à touches. Les cadenas à lettres ou à directions ne conviennent pas."
+   },
+   {
+    "q": "Comment changer le code de mon cadenas ?",
+    "a": "Ce n’est pas nécessaire. Laissez-le tel quel et composez ici le même code. Ce sont les énigmes qui s’adaptent à votre cadenas."
+   },
+   {
+    "q": "Quelqu’un voit-il mon code ou mes cachettes ?",
+    "a": "Non. Les feuilles sont créées dans votre navigateur, et ni le code ni vos cachettes ne nous sont envoyés. Les QR codes contiennent la cachette suivante sous forme chiffrée. Pour la lire, il faut composer le bon code."
+   },
+   {
+    "q": "Est-ce que cela marche sans imprimante ?",
+    "a": "En partie. La plupart des feuilles se résolvent à l’écran, seuls les cartes perforées et le journal ont besoin de papier. Plus haut, vous trouverez seize idées sans aucune imprimante."
+   },
+   {
+    "q": "À partir de quel âge ?",
+    "a": "Les enfants à partir de huit ans environ réussissent les feuilles faciles, avec un adulte à proximité. Le carnet et l’engrenage conviennent plutôt dès douze ans. C’est notre estimation, et vous connaissez mieux votre groupe. L’histoire est inoffensive, il n’y a pas de violence."
+   },
+   {
+    "q": "Que faire si le groupe est bloqué ?",
+    "a": "Votre plan contient deux indices par feuille, et le second est très clair. Et sur les dernières pages, vous voyez chaque solution tracée."
+   }
+  ],
+  "schluss_h": "Le coffre est prêt. Quel est le code de votre cadenas ?",
+  "dr": {
+   "plan_h": "Réservé au maître du jeu",
+   "plan_u": "Escape game Hôtel Octave, {min} minutes, {n} feuilles",
+   "plan": [
+    "Mettez de côté cette page, les indices et les solutions avant que quelqu’un n’entre dans la pièce.",
+    "La lettre et la première feuille vont sur la table, les autres feuilles dans leurs cachettes.",
+    "Dans le coffre, mettez ce que le groupe doit trouver, avec la page du registre. Fermez-le avec votre cadenas : {code}.",
+    "Lisez la lettre à voix haute, annoncez {min} minutes, c’est parti.",
+    "Qui a trouvé un code scanne le QR code de la feuille, puis compose son code sur le téléphone. La suite s’affiche.",
+    "Cinq minutes sans avancer ? Lisez alors le premier indice."
+   ],
+   "plan_handy": "Gardez la page du registre. Le groupe la reçoit quand le dernier cadenas s’ouvre sur le téléphone.",
+   "kopf": ["Étape", "Feuille", "Code", "Cachette"],
+   "los": "Début à",
+   "bis": "Le directeur arrive à",
+   "tipps_h": "Indices à lire à voix haute",
+   "tipps_u": "Un seul à la fois, et le second après une pause",
+   "tisch": "sur la table",
+   "letztes": "ouvre le vrai cadenas",
+   "letztes_handy": "ouvre le dernier message",
+   "brief_ort": "Hôtel Octave, réception",
+   "brief_tag": "dans la nuit du 12 au 13 novembre 1929",
+   "brief_an": "À toutes les personnes assises ici,",
+   "brief": [
+    "je suis le portier de nuit. Hier soir, les huit chambres étaient occupées. Ce matin, elles étaient vides. Pas une valise, pas un au revoir, et toutes les notes étaient réglées. Dans chaque chambre, il ne restait qu’une feuille de papier. Je les ai ramassées et j’ai noté où je les avais trouvées.",
+    "Depuis, il y a un coffre à la réception. Je n’arrive pas à ouvrir le cadenas. Je crois que c’est à quelqu’un d’autre de le faire.",
+    "Dans chaque feuille se cache un code. Trouvez-le, et vous apprendrez où se trouve la feuille suivante. {wahl} Dans {min} minutes, le directeur arrive. D’ici là, le coffre doit être ouvert, sinon il le fera emporter.",
+    "Encore une chose. Notre registre contient neuf inscriptions. Or nous n’avons que huit chambres. Ne me demandez rien, je ne fais que les nuits."
+   ],
+   "brief_teil": "J’en ai choisi {n} pour vous, la première est déjà ici.",
+   "brief_alle": "Il y en a huit, la première est déjà ici.",
+   "brief_von": "Le portier de nuit",
+   "regeln_h": "Règlement",
+   "regeln": [
+    "On ne cherche que là où c’est permis.",
+    "On ne force rien, pas même le cadenas.",
+    "Deux indices au plus par feuille.",
+    "Parler le plus fort ne donne pas toujours raison."
+   ],
+   "buch_h": "Registre",
+   "buch_kopf": ["Chambre", "Client", "Départ"],
+   "gaeste": [
+    "la libraire",
+    "le commissaire, en vacances",
+    "le monsieur du bureau de la statistique",
+    "la journaliste",
+    "l’horlogère",
+    "le chauffeur de taxi",
+    "la dame sans bagages",
+    "l’inventeur"
+   ],
+   "weg": "avant l’aube",
+   "neun": "attendu",
+   "neun_zeit": "aujourd’hui",
+   "ende": [
+    "Vous avez donc compté : huit chambres, neuf inscriptions. Le portier pense à une erreur de notre part. Ce n’en est pas une.",
+    "Une octave compte huit notes, puis la gamme recommence. La chambre 9 est toujours là où quelqu’un ouvre ce coffre. Nous sommes seulement partis en avant pour vous préparer les feuilles.",
+    "C’est vous que nous attendions."
+   ],
+   "eintrag": "Inscrits dans la chambre 9",
+   "zeit": "Il nous a fallu",
+   "datum": "Date",
+   "weiter": "Pas encore envie de dormir ? Dans Truth Files, l’affaire suivante est déjà sur la table, et l’acte I est gratuit pour tout le groupe.",
+   "loes_h": "Solutions, réservées au maître du jeu",
+   "qr": "Code trouvé ? Scannez, puis composez-le sur le téléphone",
+   "echt": "Ce code ouvre le vrai cadenas",
+   "zahlwort": {"4": "quatre", "5": "cinq", "6": "six", "8": "huit"},
+   "seite": "Page {i} sur {n}",
+   "fuer_dich": "pour le maître du jeu",
+   "fuer_alle": "pour le groupe",
+   "fuer_kiste": "pour le coffre"
+  },
+  "blatt": {
+   "haus": "Hôtel Octave",
+   "zettel": "Note du portier de nuit",
+   "ort": "Trouvé dans",
+   "zimmer": "Chambre {n}",
+   "ding": "Objet",
+   "loesung": "Code du cadenas",
+   "fuss": "truthfiles.app",
+   "zahlwort": ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf"],
+   "buecherbrett": {
+    "ding": "un billet et une étagère",
+    "notiz": "La dame de la chambre 1 était libraire. Sur sa table de nuit, il y avait une liste de lecture. Elle a lu les livres exactement dans cet ordre.",
+    "vor": "Avant de dormir, l’un après l’autre :",
+    "bilder": [["de la clé", "la clé"], ["de la lune", "la lune"], ["du corbeau", "le corbeau"], ["de l’ancre", "l’ancre"], ["de la rose", "la rose"], ["de l’œil", "l’œil"], ["de la couronne", "la couronne"], ["du poisson", "le poisson"], ["de la bougie", "la bougie"], ["de l’étoile", "l’étoile"]],
+    "arten": {"rechts": ["juste à droite {a}", "le deuxième à droite {a}", "le troisième à droite {a}"], "links": ["juste à gauche {a}", "le deuxième à gauche {a}", "le troisième à gauche {a}"], "zwischen": "entre {a} et {b}", "mitte": "à mi-chemin entre {a} et {b}", "kopf": "celui qui est à l’envers", "hoch": "le plus haut de tous", "duenn": "le plus mince", "dick": "le plus épais", "neben": {"kopf": ["juste à gauche de celui qui est à l’envers", "juste à droite de celui qui est à l’envers"], "hoch": ["juste à gauche du plus haut", "juste à droite du plus haut"], "duenn": ["juste à gauche du plus mince", "juste à droite du plus mince"], "dick": ["juste à gauche du plus épais", "juste à droite du plus épais"]}}
+   },
+   "kartei": {
+    "ding": "une fiche d’empreintes et des relevés",
+    "notiz": "Le monsieur de la chambre 2 était commissaire et travaillait même en vacances. Chaque molette du cadenas a été tournée par un seul doigt, dit-il. Le doigt 10 compte pour zéro.",
+    "titel": "Fiche d’empreintes, nom inconnu",
+    "nr": "main droite en haut, main gauche en bas",
+    "finger": ["Pouce", "Index", "Majeur", "Annulaire", "Auriculaire"],
+    "spuren": "Traces relevées sur le cadenas, de gauche à droite",
+    "ring": "Molette {n}"
+   },
+   "lochkarten": {
+    "ding": "deux cartes perforées",
+    "notiz": "Séparément, elles ne disent rien. Le monsieur du bureau de la statistique les tenait toujours exactement l’une sur l’autre, puis face à la lumière.",
+    "a": "CARTE A",
+    "b": "CARTE B",
+    "schnitt": "Découpez les deux cartes. Le coin coupé va en haut à gauche."
+   },
+   "falz": {
+    "ding": "le journal du soir",
+    "notiz": "La journaliste de la chambre 4 pliait toujours son journal de façon à poser une flèche sur l’autre. Puis elle lisait le numéro de loterie que personne n’avait imprimé.",
+    "name": "La Lampe du Soir",
+    "datum": "Mardi 12 novembre 1929",
+    "ausgabe": "Édition du soir",
+    "preis": "25 centimes",
+    "schlagzeile": "Tous les clients partis, le coffre reste",
+    "liste": "Loterie : tous les lots du jour",
+    "gewinne": ["un parapluie", "une montre de poche", "deux chaises", "une valise", "une lampe de table", "cinq livres de café", "un gramophone", "une bicyclette", "un voyage à la mer"],
+    "links": [["Huit chambres, neuf clients ?", "À l’Hôtel Octave, le registre laisse tout le monde perplexe. La maison compte huit chambres. Neuf clients y sont inscrits, et l’on attend encore le dernier. « Pour ce soir », dit le portier de nuit. Il n’en sait pas plus."], ["Rien de volé", "D’après la police, il ne manque rien à l’hôtel. Il y a même quelque chose en plus : un coffre avec un cadenas que personne n’a commandé. Il se trouve à la réception et il est lourd."], ["Perdu", "Un gant gauche, gris. Le droit attend à la réception."], ["Les parapluies", "sont séchés pendant la nuit à l’Hôtel Octave et rendus le matin, le plus souvent, au bon client."]],
+    "rechts": [["Le portier raconte", "« À onze heures, il y avait de la lumière dans toutes les chambres. À six heures, les lits étaient faits et les clients partis. Tous avaient payé. Dans chaque chambre, il ne restait qu’une feuille. » Il les a ramassées et annotées."], ["Le temps", "Brouillard jusqu’à midi. Qui ne voit rien doit regarder de plus près, conseille la station météo."], ["Musique", "L’accordeur de piano est passé lundi à l’hôtel. Les huit notes sont justes, dit-il, il ne manque que la neuvième."], ["Nos lecteurs demandent", "Que faire d’un nombre qui n’est écrit nulle part ? On cherche là où quelque chose est en double ou à moitié, répond notre spécialiste des énigmes."]]
+   },
+   "uhren": {
+    "ding": "des montres de poche et un horaire",
+    "notiz": "L’horlogère de la chambre 5 recevait ses montres par le train. Elle arrêtait chacune dès que le train était à quai. Ce qui compte, c’est le retard en minutes. Le premier train d’abord.",
+    "titel": "Arrivées",
+    "plan": "heure prévue",
+    "hinweis": "Les montres de la chambre 5 avancent toutes de {n} minutes.",
+    "orte": ["Prague", "Vienne", "Paris", "Milan", "Bâle", "Bruxelles", "Copenhague", "Budapest", "Trieste", "Genève", "Marseille", "Varsovie"]
+   },
+   "plan": {
+    "ding": "un plan de ville et un carnet de courses",
+    "notiz": "Le monsieur de la chambre 6 conduisait un taxi et faisait d’étranges détours. Tracez chaque course sur le plan, de préférence chacune dans sa couleur.",
+    "nr": "Course",
+    "ein": "Départ, angle",
+    "strecke": "Trajet",
+    "aus": "Arrivée, angle",
+    "nord": "N",
+    "ecke": "{a} / {b}",
+    "wende": "(demi-tour : {a})",
+    "laengs": ["Rue de la Marine", "Allée des Tilleuls", "Rue de la Cloche", "Rue du Marché", "Rue de l’École", "Allée des Ormes", "Rue du Théâtre", "Rue de la Gare", "Rue des Jardins"],
+    "quer": ["Boulevard Nord", "Rue du Moulin", "Rue du Parc", "Rue de l’Église", "Grande Rue", "Rue du Phare", "Rue du Puits", "Rue du Pont", "Quai du Fleuve"]
+   },
+   "notizbuch": {
+    "ding": "un carnet",
+    "notiz": "La dame de la chambre 7 est arrivée sans bagages, mais avec ce carnet. Elle a fait des essais sur le cadenas et tendu l’oreille après chacun. Après le dernier, elle a entendu des pas.",
+    "zahl": "{n} chiffres,",
+    "alle": "tous différents.",
+    "nur": "mais seulement {k} différents.",
+    "eine": "et toujours le même.",
+    "ende": "Quelqu’un vient. Mais maintenant, j’ai le code.",
+    "wert": {"00": "aucun n’est bon", "10": "un est bon et bien placé", "01": "un est bon, mais mal placé", "20": "deux sont bons et bien placés", "02": "deux sont bons, les deux mal placés", "11": "deux sont bons, un seul bien placé", "03": "trois sont bons, tous mal placés", "12": "trois sont bons, un seul bien placé", "21": "trois sont bons, un seul mal placé"}
+   },
+   "raederwerk": {
+    "ding": "le dessin d’un engrenage",
+    "notiz": "L’inventeur de la chambre 8 n’a pas eu le temps de tourner la manivelle. Quels chiffres se trouveraient alors sous les flèches rouges ?",
+    "titel": "Serrure à chiffres avec engrenage",
+    "fig": "Fig. 1",
+    "jahr": "1929",
+    "zaehne": "{n} dents",
+    "kurbel": "Roue sans chiffres : {z} dents. La manivelle fait {n} tours complets dans le sens de la flèche."
+   }
+  }
+ },
+ "it": {
+  "slug": "enigmi-escape-room",
+  "fuss": "Enigmi per escape room da stampare",
+  "auf_tag": "Escape room in casa? Imposta il tuo numero e stampa enigmi che aprono proprio il tuo lucchetto:",
+  "verweis": {
+   "h": "E adesso creane una tua",
+   "p": "Hai un lucchetto a combinazione? Imposta il suo numero. Ricevi otto enigmi da stampare che aprono proprio quel lucchetto e, se vuoi, un’intera escape room da giocare in casa.",
+   "btn": "Enigmi per il mio lucchetto"
+  },
+  "title": "Enigmi per escape room da stampare, gratis e su misura",
+  "description": "Imposta il numero del tuo lucchetto e stampa otto enigmi per escape room che portano proprio a quel codice. Con un’escape room in casa completa, in PDF.",
+  "h1": "Enigmi per escape room che aprono il tuo lucchetto",
+  "lead": "Imposta il numero del tuo lucchetto a combinazione. Ricevi otto enigmi da stampare, e ognuno porta esattamente a quel numero.",
+  "btn": "Enigmi con questo numero",
+  "btn_bau": "Crea un’escape room intera",
+  "alt": "Di notte, alla reception di un vecchio albergo, c’è una cassa di legno scuro con finiture in ottone, chiusa con un lucchetto a combinazione. Accanto, un campanello da banco e la chiave di una camera.",
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "gratis, senza registrazione"],
+   ["Lucchetto", "qualsiasi lucchetto con 3, 4 o 5 cifre, o anche solo il telefono"],
+   ["Enigmi", "otto fogli, da facili a difficili"],
+   ["Durata", "da 30 a 90 minuti"],
+   ["Persone", "da 2 a 5, i gruppi più grandi in due squadre"],
+   ["Carta", "A4 o US Letter"],
+   ["Età", "i fogli facili da circa 8 anni, quelli difficili da circa 12"]
+  ],
+  "sl": {
+   "gruppe": "Lucchetto a combinazione",
+   "ring": "Rotella {n}",
+   "laenge": "Cifre",
+   "zufall": "Altro numero",
+   "hilfe": "Trascina le rotelle o digita le cifre",
+   "wink": "Gira le rotelle",
+   "ton_an": "Attiva l’audio",
+   "ton_aus": "Disattiva l’audio",
+   "ohne": "Per impostare il numero questa pagina ha bisogno di JavaScript. Senza, vedi tutti e otto gli enigmi con il numero di esempio 4729."
+  },
+  "br": {
+   "h": "Otto chiavi alla parete, otto enigmi",
+   "p": "Hotel Ottava, un martedì di novembre del 1929. Alle sei del mattino tutte le camere sono vuote, i letti rifatti, i conti pagati. In ogni camera resta soltanto un foglio. E alla reception c’è una cassa chiusa che nessuno ha ordinato.",
+   "nimm": "Prendi una chiave. Ogni foglio porta a {code}.",
+   "zimmer": "Camera {n}",
+   "reiter": "Camera {n}: {name}",
+   "stufen": ["facile", "medio", "difficile"],
+   "braucht": "Occorrente",
+   "schwer": "Difficoltà",
+   "tipp": "Indizio {n}",
+   "zeigen": "Mostra la soluzione",
+   "verbergen": "Nascondi la soluzione",
+   "gross": "Ingrandisci",
+   "zu": "Chiudi",
+   "druck": "Stampa questo foglio",
+   "neu": "Altro enigma, stesso numero",
+   "fertig": "Il PDF è pronto.",
+   "laeuft": "Disegno il foglio",
+   "alt": "Enigma della camera {n}: {name}"
+  },
+  "zi": [
+   {
+    "name": "Lo scaffale",
+    "kurz": "Scaffale",
+    "stufe": 1,
+    "was": "Sul comodino c’era una lista di letture senza nemmeno un titolo. C’è scritto soltanto «il secondo a sinistra del corvo». Trovate i libri e leggete nell’ordine i numeri sui dorsi.",
+    "braucht": "solo occhi buoni",
+    "tipp": ["Cercate prima l’immagine nominata nella frase. Si conta da lì: il libro subito accanto è il numero uno.", "Un libro è capovolto, e anche il suo numero. Nel 6 e nel 9 la linea è sempre in basso."]
+   },
+   {
+    "name": "Le impronte",
+    "kurz": "Impronte",
+    "stufe": 1,
+    "was": "Una scheda con dieci impronte digitali, ognuna con il suo numero. Sotto ci sono quelle rilevate sul lucchetto, una per ogni rotella. Quale dito ha girato quale rotella?",
+    "braucht": "una lente, se ne avete una",
+    "tipp": ["Confrontate prima il centro: una spirale, un’ansa o un arco come una piccola collina?", "Le impronte a volte sono inclinate, e le strisce chiare sono solo graffi del lucchetto. Il dito 10 vale zero."]
+   },
+   {
+    "name": "Le schede perforate",
+    "kurz": "Schede perforate",
+    "stufe": 2,
+    "was": "Due schede piene di trattini che da sole non dicono niente. Ritagliatele, mettetele una sopra l’altra e tenetele controluce. In alcuni punti diventa tutto buio, e quel buio forma il vostro numero.",
+    "braucht": "forbici e una lampada o una finestra",
+    "tipp": ["L’angolo tagliato va in alto a sinistra su tutte e due le schede, e i lati stampati sono rivolti verso di voi.", "Spostatele finché i bordi coincidono esattamente. Bastano due millimetri di differenza, e non si distingue più niente. Poi fate un passo indietro."]
+   },
+   {
+    "name": "Il giornale piegato",
+    "kurz": "Giornale",
+    "stufe": 2,
+    "was": "In prima pagina ci sono nove numeri della lotteria, e nessuno va bene. Solo se si piega il foglio nel modo giusto ne compare un decimo, che nessuno ha mai stampato.",
+    "braucht": "solo il foglio",
+    "tipp": ["Sul bordo ci sono quattro frecce nere, due a sinistra e due a destra. Quelle in alto vorrebbero incontrare quelle in basso.", "Piegate il foglio all’indietro all’altezza delle frecce in alto e portate giù la piega, finché coincide esattamente con le frecce in basso. Leggete il numero lungo il bordo."]
+   },
+   {
+    "name": "Gli orologi",
+    "kurz": "Orologi",
+    "stufe": 2,
+    "was": "Ogni orologio è stato fermato nel momento in cui un treno si arrestava. Il tabellone dice quando sarebbe dovuto arrivare. Dai ritardi nasce il vostro numero.",
+    "braucht": "matita e un foglietto",
+    "tipp": ["In fondo al tabellone c’è una frase scritta in piccolo. Senza quella non torna nemmeno una cifra.", "Per ogni orologio: l’ora segnata, meno i minuti di anticipo dell’orologio, meno l’ora prevista. Poi mettete i treni in ordine, dal primo all’ultimo."]
+   },
+   {
+    "name": "La pianta della città",
+    "kurz": "Pianta",
+    "stufe": 2,
+    "was": "L’ospite della camera 6 guidava un taxi e faceva i giri più strani. Tracciate le sue corse sulla pianta e capirete perché.",
+    "braucht": "qualche matita colorata",
+    "tipp": ["Cercate prima l’angolo dove il passeggero è salito: due nomi di strade, un incrocio.", "Tracciate ogni corsa con un colore diverso e non girate il foglio. La corsa 1 vale per la prima rotella."]
+   },
+   {
+    "name": "Il taccuino",
+    "kurz": "Taccuino",
+    "stufe": 3,
+    "was": "Ha provato un numero dopo l’altro sul lucchetto e ha annotato che cosa c’era di giusto. Quello esatto non c’è. Eppure si può trovare, senza mai tirare a indovinare.",
+    "braucht": "matita, un foglietto e un po’ di pazienza",
+    "tipp": ["Scrivete le cifre da 0 a 9 e cancellate quelle che non sono più possibili. Una riga senza nessuna cifra giusta vale oro.", "Poi prendete la riga in cui restano meno cifre e segnate, per ognuna, in quale posto può ancora stare."]
+   },
+   {
+    "name": "L’ingranaggio",
+    "kurz": "Ingra­naggio",
+    "stufe": 3,
+    "was": "Il disegno di una serratura con ruote dentate e una manovella. Nessuno ha fatto in tempo a girarla. Quali cifre finirebbero sotto le frecce rosse?",
+    "braucht": "matita, un foglietto e divisioni con il resto",
+    "tipp": ["Due ruote che si toccano girano in senso opposto. E su ogni ruota passa lo stesso numero di denti.", "Denti della ruota con la manovella per il numero di giri, diviso i denti di una ruota: il resto dice di quanto quella ruota gira ancora. Con 20 denti, due denti fanno una cifra."]
+   }
+  ],
+  "ba": {
+   "h": "Un’escape room completa, fai da te",
+   "p": "Di’ quanto deve durare e dove nascondi i fogli. Ricevi un fascicolo in PDF, con la storia, un piano per chi guida il gioco e le soluzioni. Ogni foglio ha il suo numero. Chi lo imposta sul telefono legge dove si trova il foglio successivo.",
+   "dauer": "Quanto deve durare?",
+   "dauer_a": [["30", "30 minuti"], ["45", "45 minuti"], ["60", "60 minuti"], ["90", "90 minuti"]],
+   "blaetter": "{n} fogli",
+   "art": "Quanto difficile?",
+   "art_a": [["leicht", "facile"], ["gemischt", "misto"], ["schwer", "difficile"]],
+   "ende": "Alla fine c’è",
+   "ende_a": [["schloss", "il mio lucchetto con il numero {code}"], ["handy", "un lucchetto sul telefono"]],
+   "stationen": "Che cosa si nasconde, e dove?",
+   "erst": "Camera {n}, {name}: sul tavolo fin dall’inizio, insieme alla lettera",
+   "liegt": "Camera {n}, {name}:",
+   "schluss": "Messaggio finale",
+   "schluss_probe": "Ce l’avete fatta! Il dolce è in frigo.",
+   "kiste": "La cassa con il tuo lucchetto è ben visibile nella stanza fin dall’inizio.",
+   "raeum": "Altri nascondigli",
+   "orte": [
+    "sotto il cuscino del divano",
+    "tra due libri di cucina",
+    "in una scarpa all’ingresso",
+    "dietro la tenda",
+    "sotto la fruttiera",
+    "sotto la seduta di una sedia",
+    "dietro le tazze",
+    "nella tasca di un cappotto",
+    "sotto il bordo del tappeto",
+    "nella pentola più grande",
+    "dietro il quadro più grande",
+    "nella scatola di un gioco",
+    "sotto lo zerbino",
+    "nella pila di giornali"
+   ],
+   "papier": "Carta",
+   "papier_a": [["a4", "A4"], ["letter", "US Letter"]],
+   "ton": "Sfondo",
+   "ton_a": [["weiss", "bianco, risparmia inchiostro"], ["farbe", "carta antica, come nelle immagini"]],
+   "knopf": "Scarica il fascicolo in PDF",
+   "laeuft": "Disegno la pagina {i} di {n}",
+   "fertig": "Fatto. Il fascicolo ha {n} pagine.",
+   "fehler": "Non è stato possibile creare il PDF. Riprova o usa un computer.",
+   "noch": "Scarica di nuovo",
+   "teilen": "Condividi",
+   "nach": "Mentre la stampante lavora: per la prossima serata c’è già un caso che vi aspetta, e l’atto I è gratis per tutto il gruppo.",
+   "nach_btn": "Vedi il caso per gruppi",
+   "datei": "Escape room Hotel Ottava",
+   "datei_blatt": "Enigma per escape room, camera {n}",
+   "hilfe": "Stampa solo fronte e con «Dimensioni effettive». In fondo a ogni pagina c’è scritto per chi è: per te, per il gruppo o per la cassa.",
+   "gleich": "Su questo dispositivo il fascicolo resta uguale, anche se lo ristampi più tardi. Gli enigmi cambiano solo quando lo chiedi tu.",
+   "neu": "Nuovi enigmi e nuovi numeri",
+   "inhalt_h": "Nel fascicolo",
+   "inhalt": [
+    "un piano per te, con tutti i numeri, i nascondigli e gli indizi",
+    "la lettera del portiere di notte, da leggere ad alta voce",
+    "{n} fogli di enigmi",
+    "l’ultima pagina del registro degli ospiti, per la cassa",
+    "tutte le soluzioni, da consultare"
+   ]
+  },
+  "ha": {
+   "h": "Nessun lucchetto in casa? Usa il telefono",
+   "p": "Scrivi ciò che può leggere solo chi conosce il numero. Ricevi un codice QR per i tuoi enigmi, per la caccia al tesoro o per la lavagna della classe. Il messaggio è cifrato dentro il codice stesso, da noi non viene salvato nulla.",
+   "text": "Che cosa c’è nella cassa?",
+   "text_probe": "Il tesoro è sotto la vecchia quercia.",
+   "zahl": "Si apre con il numero del lucchetto qui sopra: {code}",
+   "machen": "Crea il codice QR",
+   "kopieren": "Copia il link",
+   "kopiert": "Copiato",
+   "laden": "Scarica il codice QR",
+   "teilen": "Condividi",
+   "test": "Provalo subito",
+   "datei": "Lucchetto",
+   "qr": "Codice QR del lucchetto",
+   "lang": "Ancora {n} caratteri",
+   "leer": "Metti prima qualcosa nella cassa.",
+   "bild": "Ecco come appare sul telefono: una cassa di legno con un lucchetto a combinazione e, sotto, un pulsante per aprirla."
+  },
+  "ga": {
+   "zimmer": "Camera {n}",
+   "h": "Una cassa chiusa",
+   "h_auf": "La cassa è aperta",
+   "p_auf": "Tenete a mente il posto e andate a vedere.",
+   "p_ende": "Era l’ultimo lucchetto.",
+   "p0_auf": "Ottimo lavoro.",
+   "p": "Quale numero avete trovato sul foglio? Impostatelo.",
+   "p0": "Qui dentro c’è un messaggio per te. Con il numero giusto si apre.",
+   "ziehen": "Apri il lucchetto",
+   "falsch": [
+    "Il lucchetto non cede. Rifate i conti.",
+    "Non si muove niente. Le cifre sono nell’ordine giusto?",
+    "Ancora chiuso. Forse chi guida il gioco ha un indizio per voi."
+   ],
+   "auf": "Aperto!",
+   "naechstes": "Il prossimo foglio è",
+   "fertig": "Nella cassa c’è scritto:",
+   "selbst": "Crea la tua escape room",
+   "werbung": "Voglia di un caso vero e proprio? In Truth Files interrogate testimoni che vi rispondono, e il primo atto è gratis.",
+   "zum_fall": "Vedi il caso",
+   "kaputt": "Questo codice è incompleto. Scansionatelo di nuovo o chiedete a chi guida il gioco.",
+   "alt": "Questo dispositivo non riesce ad aprire il lucchetto. Usate un altro telefono o chiedete a chi guida il gioco."
+  },
+  "sc_h": "Escape room in casa: come farne una serata",
+  "sc": [
+   [
+    "Trovare una cassa e un lucchetto",
+    "Bastano uno scatolone e dello spago: fai passare il lucchetto nel nodo. Va bene anche uno zaino, se il lucchetto tiene insieme i due cursori della cerniera. I lucchetti da valigia hanno di solito tre cifre, quelli da bicicletta quattro o cinque."
+   ],
+   [
+    "Metterci qualcosa per cui valga la pena",
+    "Dolci, un buono regalo, i biglietti del concerto. Aggiungi l’ultima pagina del fascicolo. Rivela chi era atteso fin dall’inizio."
+   ],
+   [
+    "Stampare e nascondere",
+    "Calcola mezz’ora. Metti i fogli esattamente dove dice il piano e spunta ogni nascondiglio. Di un foglio dimenticato ci si accorge sempre a metà gioco."
+   ],
+   [
+    "Fare un giro di prova",
+    "Scansiona ogni codice con il telefono e imposta il numero scritto nel piano. Ci vogliono tre minuti, e ti accorgi subito se un nascondiglio è sbagliato."
+   ],
+   [
+    "Mettere dei confini",
+    "Di’ prima quali stanze fanno parte del gioco e che cosa non si tocca. Altrimenti dopo dieci minuti il tuo armadio è finito sul letto."
+   ],
+   [
+    "Abbassare le luci, leggere la lettera",
+    "Leggi lentamente la lettera del portiere di notte, poi metti una sveglia che ticchetta. La musica è bella, il ticchettio è meglio."
+   ],
+   [
+    "Tacere, e aiutare al momento giusto",
+    "Se per cinque minuti nessuno dice niente di nuovo, da’ un indizio. Nel tuo piano ce ne sono due per ogni foglio, e il secondo aiuta quasi sempre."
+   ],
+   [
+    "Far firmare tutti",
+    "Quando la cassa è aperta, tutti firmano il registro degli ospiti. Quella pagina è il ricordo della serata, meglio ancora con il tempo che avete impiegato."
+   ]
+  ],
+  "id_h": "Sedici idee di enigmi per escape room senza stampante",
+  "id_p": "Puoi mescolarle ai fogli o farne un gioco intero. Per ognuna ti diciamo come si arriva a una cifra.",
+  "id": [
+   [
+    "In cucina",
+    [["Inchiostro al limone", "Scrivi con succo di limone e un cotton fioc e lascia asciugare. Sotto il ferro caldo la scritta diventa marrone. Stirare tocca agli adulti.", "Scrivi le cifre belle grandi."], ["La chiave nel ghiaccio", "Congela una piccola chiave, o un biglietto avvolto nella pellicola. Chi la vuole dovrà farsi venire un’idea.", "Ottimo come pausa: il ghiaccio si prende il suo tempo."], ["La ricetta sbagliata", "Una ricetta di torta con qualche quantità impossibile: nove uova, quattro pizzichi di farina.", "Le quantità impossibili sono le cifre, dall’alto in basso."], ["Calamite sul frigo", "Calamite rosse, blu e gialle, sparse alla rinfusa. Accanto, un biglietto con tre macchie di colore.", "Bisogna contare quante ce ne sono di ogni colore."]]
+   ],
+   [
+    "In bagno",
+    [["Scritta sullo specchio", "Scrivi sullo specchio con una goccia di detersivo per i piatti sul dito e lascia asciugare. Appena scorre l’acqua calda, la scritta torna.", "Basta una cifra, altrimenti si indovina il resto."], ["Asciugamani sullo scaffale", "Asciugamani piegati in un ordine che salta all’occhio. Sul biglietto c’è scritto soltanto «blu, bianco, blu».", "Quale asciugamano è, contando dal basso?"], ["Il vaso troppo stretto", "Un barattolino leggero con un biglietto sta sul fondo di un vaso alto e stretto. Nessuna mano ci entra.", "Si versa dell’acqua, e la cifra sale a galla."], ["Rumori al telefono", "Un messaggio vocale con quattro rumori: spazzolino, doccia, asciugacapelli, maniglia della porta.", "Quante volte si sente ogni rumore?"]]
+   ],
+   [
+    "In salotto",
+    [["Codice nel libro", "Su un biglietto c’è scritto «112, 4, 3». Sono pagina, riga e parola, in un libro ben preciso.", "Cerca punti in cui compare un numero in lettere: tre, sette, uno."], ["Foto di famiglia", "Quattro foto di anni diversi, con una cifra sul retro di ognuna.", "Vanno messe nell’ordine giusto, la più vecchia per prima."], ["Scacchiera", "Quattro pezzi sulla scacchiera, nient’altro. Un biglietto indica l’ordine: re, torre, alfiere, pedone.", "Le righe sono numerate da 1 a 8."], ["Una parola sui tasti del telefono", "I tasti di un telefono portano delle lettere, ABC sta sul 2. Sul biglietto c’è una parola, e accanto il disegno di una cornetta.", "LUNA diventa 5862."]]
+   ],
+   [
+    "Ovunque",
+    [["La striscia sul cucchiaio di legno", "Avvolgi di sbieco una lunga striscia di carta attorno a un cucchiaio di legno, scrivici sopra per traverso e srotolala.", "Si legge solo se si trova il cucchiaio giusto."], ["Puzzle con il retro", "Componi un piccolo puzzle, giralo tra due assi, scrivi sul retro e smontalo di nuovo.", "Il numero è dietro, l’immagine è l’esca."], ["Pagina di calendario con mascherina", "Un pezzo di cartone con quattro fori, grande esattamente come una pagina di calendario.", "Nei fori restano quattro cifre."], ["Canzoni con numeri", "Quattro canzoni con un numero nel titolo, ma il titolo non lo dici: fai sentire solo l’inizio.", "Chi riconosce la canzone ha la cifra."]]
+   ]
+  ],
+  "ta_h": "Quanti enigmi per quanto tempo?",
+  "ta_p": "La nostra regola pratica per chi non lo fa ogni settimana. I gruppi esperti sono più veloci, i bambini ci mettono di più e vogliono cercare di più.",
+  "ta": [
+   ["", "30 minuti", "45 minuti", "60 minuti", "90 minuti"],
+   ["Fogli", "4", "5", "6", "8"],
+   ["Persone", "2 o 3", "da 2 a 4", "da 3 a 5", "4 o 5"],
+   ["Preparazione", "15 minuti", "20 minuti", "25 minuti", "35 minuti"]
+  ],
+  "le_h": "Per la scuola, le associazioni e i compleanni",
+  "le": [
+   "Puoi stampare e fotocopiare tutti i fogli per lezioni, compleanni, gruppi di ragazzi e associazioni, quante volte vuoi. Ti chiediamo di non venderli e di non offrirli tu per il download. Un link a questa pagina è sempre benvenuto.",
+   "In classe la camera 1 si presta alle indicazioni di posizione, la camera 5 al calcolo con le ore, la camera 6 alla lettura di una pianta e la camera 8 alla divisione con il resto. Le schede perforate della camera 3 sono un piccolo assaggio di crittografia: una scheda sola non rivela davvero niente.",
+   "Con una classe intera si gioca in gruppi di quattro o cinque. Ogni gruppo riceve il suo fascicolo con i suoi numeri, così copiare non serve. Per i bambini sotto i dieci anni scegli la versione facile e trova nascondigli più astuti."
+  ],
+  "we_h": "E se toccasse a te uscire?",
+  "we": [
+   [
+    "flucht",
+    "«Il campanello di notte»",
+    "Un’escape room gratis nel browser: una farmacia di notte, una porta che non si apre e qualcuno che suona lo stesso."
+   ],
+   [
+    "tisch",
+    "Un caso per tutto il gruppo",
+    "Ognuno riceve la propria cartella sul proprio dispositivo, e si indaga insieme. L’atto I è gratis per tutto il tavolo."
+   ],
+   ["fest", "Organizzare una murder party", "Inviti, segnaposti e un programma minuto per minuto, con i nomi dei tuoi ospiti, da stampare."]
+  ],
+  "faq_h": "Domande frequenti",
+  "faq": [
+   {
+    "q": "Gli enigmi per escape room costano qualcosa?",
+    "a": "No. Gli otto fogli, il fascicolo intero e il lucchetto per il telefono sono gratis. Non serve un account e non devi indicare un indirizzo e-mail."
+   },
+   {
+    "q": "Quali lucchetti vanno bene?",
+    "a": "Qualsiasi lucchetto a combinazione con tre, quattro o cinque cifre da 0 a 9: da valigia, da bicicletta, da armadietto, anche una piccola cassaforte con i tasti. I lucchetti con lettere o direzioni non vanno bene."
+   },
+   {
+    "q": "Come cambio il numero del mio lucchetto?",
+    "a": "Non serve. Lascialo com’è e imposta qui lo stesso numero. Sono gli enigmi ad adattarsi al tuo lucchetto."
+   },
+   {
+    "q": "Qualcuno vede il mio numero o i miei nascondigli?",
+    "a": "No. I fogli nascono nel tuo browser, e né il numero né i tuoi nascondigli ci vengono inviati. Nei codici QR il prossimo nascondiglio è cifrato. Lo legge solo chi imposta il numero giusto."
+   },
+   {
+    "q": "Funziona anche senza stampante?",
+    "a": "In parte. La maggior parte dei fogli si risolve sullo schermo, solo le schede perforate e il giornale hanno bisogno della carta. Più su trovi sedici idee che non richiedono una stampante."
+   },
+   {
+    "q": "Da che età si può giocare?",
+    "a": "I fogli facili sono alla portata dei bambini da circa otto anni, con un adulto vicino. Il taccuino e l’ingranaggio sono più adatti dai dodici in su. È la nostra stima, e tu conosci meglio il tuo gruppo. La storia è innocua, non c’è violenza."
+   },
+   {
+    "q": "E se il gruppo si blocca?",
+    "a": "Nel tuo piano ci sono due indizi per ogni foglio, e il secondo è molto chiaro. E nelle ultime pagine vedi ogni soluzione tracciata."
+   }
+  ],
+  "schluss_h": "La cassa è pronta. Qual è il numero del tuo lucchetto?",
+  "dr": {
+   "plan_h": "Solo per chi guida il gioco",
+   "plan_u": "Escape room Hotel Ottava, {min} minuti, {n} fogli",
+   "plan": [
+    "Metti da parte questa pagina, gli indizi e le soluzioni prima che qualcuno entri nella stanza.",
+    "La lettera e il primo foglio vanno sul tavolo, gli altri fogli nei loro nascondigli.",
+    "Nella cassa metti ciò che il gruppo deve trovare, insieme alla pagina del registro degli ospiti. Chiudila con il tuo lucchetto: {code}.",
+    "Leggi la lettera ad alta voce, annuncia {min} minuti, si parte.",
+    "Chi ha trovato un numero scansiona il codice sul foglio e imposta il numero sul telefono. Lì c’è scritto dove si continua.",
+    "Cinque minuti senza progressi? Allora leggi il primo indizio."
+   ],
+   "plan_handy": "La pagina del registro degli ospiti la tieni tu. Il gruppo la riceve quando si apre l’ultimo lucchetto sul telefono.",
+   "kopf": ["Tappa", "Foglio", "Numero", "Nascondiglio"],
+   "los": "Inizio alle",
+   "bis": "Il direttore arriva alle",
+   "tipps_h": "Indizi da leggere ad alta voce",
+   "tipps_u": "Uno alla volta, e il secondo solo dopo una pausa",
+   "tisch": "sul tavolo",
+   "letztes": "apre il lucchetto vero",
+   "letztes_handy": "apre l’ultimo messaggio",
+   "brief_ort": "Hotel Ottava, reception",
+   "brief_tag": "nella notte tra il 12 e il 13 novembre 1929",
+   "brief_an": "A chi è seduto qui adesso,",
+   "brief": [
+    "sono il portiere di notte. Ieri sera tutte e otto le camere erano occupate. Stamattina erano vuote. Nessuna valigia, nessun saluto, e ogni conto era pagato. In ogni camera restava soltanto un foglio. Li ho raccolti e ho annotato dove li ho trovati.",
+    "Da allora alla reception c’è una cassa. Non riesco ad aprire il lucchetto. Credo che debba farlo qualcun altro.",
+    "In ogni foglio si nasconde un numero. Trovatelo, e saprete dove si trova il foglio successivo. {wahl} Tra {min} minuti arriva il direttore. Per allora la cassa dev’essere aperta, altrimenti la farà portare via.",
+    "Ancora una cosa. Nel nostro registro ci sono nove ospiti. Ma abbiamo soltanto otto camere. Non chiedetemi niente, io qui faccio solo la notte."
+   ],
+   "brief_teil": "Ne ho scelti {n} per voi, il primo è già qui.",
+   "brief_alle": "Sono otto, il primo è già qui.",
+   "brief_von": "Il portiere di notte",
+   "regeln_h": "Regolamento",
+   "regeln": [
+    "Si cerca solo dove è permesso.",
+    "Non si forza niente, nemmeno il lucchetto.",
+    "Per ogni foglio ci sono al massimo due indizi.",
+    "Chi parla più forte non ha sempre ragione."
+   ],
+   "buch_h": "Registro degli ospiti",
+   "buch_kopf": ["Camera", "Ospite", "Partenza"],
+   "gaeste": [
+    "la libraia",
+    "il commissario, in vacanza",
+    "il signore dell’ufficio di statistica",
+    "la giornalista",
+    "l’orologiaia",
+    "il tassista",
+    "la signora senza bagagli",
+    "l’inventore"
+   ],
+   "weg": "prima dell’alba",
+   "neun": "atteso",
+   "neun_zeit": "oggi",
+   "ende": [
+    "Dunque avete contato: otto camere, nove ospiti. Il portiere pensa a un nostro errore. Non lo è.",
+    "Un’ottava ha otto note, poi la scala ricomincia da capo. La camera 9 è sempre là dove qualcuno sta aprendo questa cassa. Noi siamo solo andati avanti, per prepararvi i fogli.",
+    "Aspettavamo voi."
+   ],
+   "eintrag": "Registrati nella camera 9",
+   "zeit": "Ci abbiamo messo",
+   "datum": "Data",
+   "weiter": "Non avete ancora sonno? In Truth Files il prossimo caso è già sul tavolo, e l’atto I è gratis per tutto il gruppo.",
+   "loes_h": "Soluzioni, solo per chi guida il gioco",
+   "qr": "Numero trovato? Scansionate e impostatelo sul telefono",
+   "echt": "Questo numero apre il lucchetto vero",
+   "zahlwort": {"4": "quattro", "5": "cinque", "6": "sei", "8": "otto"},
+   "seite": "Pagina {i} di {n}",
+   "fuer_dich": "per chi guida il gioco",
+   "fuer_alle": "per il gruppo",
+   "fuer_kiste": "per la cassa"
+  },
+  "blatt": {
+   "haus": "Hotel Ottava",
+   "zettel": "Nota del portiere di notte",
+   "ort": "Trovato in",
+   "zimmer": "Camera {n}",
+   "ding": "Oggetto",
+   "loesung": "Numero per il lucchetto",
+   "fuss": "truthfiles.app",
+   "zahlwort": ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove"],
+   "buecherbrett": {
+    "ding": "un biglietto e uno scaffale",
+    "notiz": "La signora della camera 1 era una libraia. Sul comodino c’era una lista di letture. Ha letto i libri esattamente in quest’ordine.",
+    "vor": "Prima di dormire, uno dopo l’altro:",
+    "bilder": [["della chiave", "la chiave"], ["della luna", "la luna"], ["del corvo", "il corvo"], ["dell’ancora", "l’ancora"], ["della rosa", "la rosa"], ["dell’occhio", "l’occhio"], ["della corona", "la corona"], ["del pesce", "il pesce"], ["della candela", "la candela"], ["della stella", "la stella"]],
+    "arten": {"rechts": ["subito a destra {a}", "il secondo a destra {a}", "il terzo a destra {a}"], "links": ["subito a sinistra {a}", "il secondo a sinistra {a}", "il terzo a sinistra {a}"], "zwischen": "tra {a} e {b}", "mitte": "esattamente a metà tra {a} e {b}", "kopf": "quello capovolto", "hoch": "il più alto di tutti", "duenn": "il più sottile", "dick": "il più spesso", "neben": {"kopf": ["subito a sinistra di quello capovolto", "subito a destra di quello capovolto"], "hoch": ["subito a sinistra del più alto", "subito a destra del più alto"], "duenn": ["subito a sinistra del più sottile", "subito a destra del più sottile"], "dick": ["subito a sinistra del più spesso", "subito a destra del più spesso"]}}
+   },
+   "kartei": {
+    "ding": "una scheda di impronte e i rilievi",
+    "notiz": "Il signore della camera 2 era un commissario e lavorava perfino in vacanza. Ogni rotella del lucchetto è stata girata da un solo dito, dice. Il dito 10 vale zero.",
+    "titel": "Scheda delle impronte, nome ignoto",
+    "nr": "sopra la mano destra, sotto la sinistra",
+    "finger": ["Pollice", "Indice", "Medio", "Anulare", "Mignolo"],
+    "spuren": "Impronte sul lucchetto, da sinistra a destra",
+    "ring": "Rotella {n}"
+   },
+   "lochkarten": {
+    "ding": "due schede perforate",
+    "notiz": "Da sole non dicono niente. Il signore dell’ufficio di statistica le teneva sempre una esattamente sopra l’altra, e poi controluce.",
+    "a": "SCHEDA A",
+    "b": "SCHEDA B",
+    "schnitt": "Ritagliate le due schede. L’angolo tagliato va in alto a sinistra."
+   },
+   "falz": {
+    "ding": "il giornale della sera",
+    "notiz": "La giornalista della camera 4 piegava sempre il giornale in modo che una freccia toccasse l’altra. Poi leggeva il numero della lotteria che nessuno aveva stampato.",
+    "name": "La Lampada della Sera",
+    "datum": "Martedì 12 novembre 1929",
+    "ausgabe": "Edizione della sera",
+    "preis": "20 centesimi",
+    "schlagzeile": "Spariti tutti gli ospiti, la cassa resta",
+    "liste": "Lotteria: tutti i premi di oggi",
+    "gewinne": ["un ombrello", "un orologio da taschino", "due sedie", "una valigia", "una lampada da tavolo", "due chili di caffè", "un grammofono", "una bicicletta", "un viaggio al mare"],
+    "links": [["Otto camere, nove ospiti?", "All’Hotel Ottava il registro degli ospiti è un rompicapo. La casa ha otto camere. Gli ospiti registrati sono nove, e l’ultimo è ancora atteso. «Per stasera», dice il portiere di notte. Di più non sa."], ["Nessun furto", "Secondo la polizia, all’hotel non manca nulla. Anzi, c’è qualcosa in più: una cassa con un lucchetto che nessuno ha ordinato. È alla reception ed è pesante."], ["Smarrito", "Un guanto sinistro, grigio. Il destro aspetta alla reception."], ["Gli ombrelli", "all’Hotel Ottava vengono asciugati di notte e al mattino restituiti, quasi sempre, all’ospite giusto."]],
+    "rechts": [["Il racconto del portiere", "«Alle undici c’era luce in tutte le camere. Alle sei i letti erano rifatti e gli ospiti spariti. Avevano pagato tutti. In ogni camera restava soltanto un foglio.» Li ha raccolti e annotati."], ["Il tempo", "Nebbia fino a mezzogiorno. Chi non vede nulla guardi meglio, consiglia l’osservatorio."], ["Musica", "Lunedì è venuto all’hotel l’accordatore di pianoforti. Tutte e otto le note sono a posto, riferisce, manca solo la nona."], ["I lettori chiedono", "Che cosa si fa con un numero che non è scritto da nessuna parte? Si cerca dove qualcosa è doppio o a metà, risponde il nostro esperto di enigmi."]]
+   },
+   "uhren": {
+    "ding": "orologi da taschino e un orario",
+    "notiz": "L’orologiaia della camera 5 riceveva i suoi orologi in treno. Fermava ognuno appena il treno si arrestava. Conta quanti minuti di ritardo aveva. Il primo treno per primo.",
+    "titel": "Arrivi",
+    "plan": "come da orario",
+    "hinweis": "Gli orologi della camera 5 vanno tutti avanti di {n} minuti.",
+    "orte": ["Praga", "Vienna", "Parigi", "Milano", "Basilea", "Bruxelles", "Copenaghen", "Budapest", "Trieste", "Ginevra", "Marsiglia", "Varsavia"]
+   },
+   "plan": {
+    "ding": "una pianta della città e un libretto di corse",
+    "notiz": "Il signore della camera 6 guidava un taxi e faceva strani giri. Tracciate ogni corsa sulla pianta, meglio se ognuna con un colore diverso.",
+    "nr": "Corsa",
+    "ein": "Partenza, angolo",
+    "strecke": "Percorso",
+    "aus": "Arrivo, angolo",
+    "nord": "N",
+    "ecke": "{a} / {b}",
+    "wende": "(fino a {a}, poi indietro)",
+    "laengs": ["Via della Marina", "Viale dei Tigli", "Via della Campana", "Via del Mercato", "Via della Scuola", "Viale dei Pini", "Via del Teatro", "Via della Stazione", "Via dei Giardini"],
+    "quer": ["Viale Nord", "Via del Mulino", "Via del Parco", "Via del Duomo", "Corso Grande", "Via del Faro", "Via Fontana", "Via del Ponte", "Lungofiume"]
+   },
+   "notizbuch": {
+    "ding": "un taccuino",
+    "notiz": "La signora della camera 7 è arrivata senza bagagli, ma con questo taccuino. Ha fatto delle prove con il lucchetto e dopo ognuna è rimasta in ascolto. Dopo l’ultima ha sentito dei passi.",
+    "zahl": "{n} cifre,",
+    "alle": "tutte diverse.",
+    "nur": "ma solo {k} diverse.",
+    "eine": "e sempre la stessa.",
+    "ende": "Arriva qualcuno. Ma adesso ho il numero.",
+    "wert": {"00": "nessuna è giusta", "10": "una è giusta e al suo posto", "01": "una è giusta, ma fuori posto", "20": "due sono giuste e al loro posto", "02": "due sono giuste, tutte e due fuori posto", "11": "due sono giuste, solo una al suo posto", "03": "tre sono giuste, tutte fuori posto", "12": "tre sono giuste, solo una al suo posto", "21": "tre sono giuste, una è fuori posto"}
+   },
+   "raederwerk": {
+    "ding": "il disegno di un ingranaggio",
+    "notiz": "L’inventore della camera 8 non ha fatto in tempo a girare la manovella. Quali numeri si troverebbero allora sotto le frecce rosse?",
+    "titel": "Serratura a numeri con ingranaggi",
+    "fig": "Fig. 1",
+    "jahr": "1929",
+    "zaehne": "{n} denti",
+    "kurbel": "Ruota senza numeri: {z} denti. La manovella fa {n} giri completi nel senso della freccia."
+   }
+  }
+ },
+ "es": {
+  "slug": "acertijos-para-escape-room",
+  "fuss": "Acertijos de escape room para imprimir",
+  "auf_tag": "¿Escape room en casa? Pon tu número e imprime acertijos que abren justo tu candado:",
+  "verweis": {
+   "h": "Y ahora, crea el tuyo",
+   "p": "¿Tienes un candado de combinación? Pon su número. Recibes ocho acertijos para imprimir que abren justo ese candado y, si quieres, un escape room completo para jugar en casa.",
+   "btn": "Acertijos para mi candado"
+  },
+  "title": "Acertijos para escape room casero: gratis para imprimir",
+  "description": "Pon el número de tu candado e imprime ocho acertijos para escape room que llevan justo a ese código. Con un escape room casero completo en PDF, gratis.",
+  "h1": "Acertijos para escape room que abren tu propio candado",
+  "lead": "Pon el número de tu candado de combinación. Recibes ocho acertijos para imprimir, y cada uno termina justo en ese número.",
+  "btn": "Acertijos con este número",
+  "btn_bau": "Crear un escape room completo",
+  "alt": "De noche, en la recepción de un hotel antiguo, hay una caja de madera oscura con herrajes de latón, cerrada con un candado de combinación. Al lado, un timbre de mostrador y la llave de una habitación.",
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   ["Precio", "gratis, sin registro"],
+   ["Candado", "cualquier candado de 3, 4 o 5 cifras, o simplemente un teléfono"],
+   ["Acertijos", "ocho hojas, de fáciles a difíciles"],
+   ["Duración", "de 30 a 90 minutos"],
+   ["Personas", "de 2 a 5, los grupos más grandes en dos equipos"],
+   ["Papel", "A4 o carta (US Letter)"],
+   ["Edad", "las hojas fáciles desde unos 8 años, las difíciles desde unos 12"]
+  ],
+  "sl": {
+   "gruppe": "Candado de combinación",
+   "ring": "Rueda {n}",
+   "laenge": "Cifras",
+   "zufall": "Otro número",
+   "hilfe": "Arrastra las ruedas o escribe las cifras",
+   "wink": "Gira las ruedas",
+   "ton_an": "Activar el sonido",
+   "ton_aus": "Desactivar el sonido",
+   "ohne": "Para poner tu número, esta página necesita JavaScript. Sin él ves los ocho acertijos con el número de muestra 4729."
+  },
+  "br": {
+   "h": "Ocho llaves en el tablero, ocho acertijos",
+   "p": "Hotel Octava, un martes de noviembre de 1929. A las seis de la mañana todas las habitaciones están vacías, las camas hechas, las cuentas pagadas. En cada habitación queda solo una hoja de papel. Y en la recepción hay una caja cerrada que nadie ha pedido.",
+   "nimm": "Toma una llave. Cada hoja lleva a {code}.",
+   "zimmer": "Habitación {n}",
+   "reiter": "Habitación {n}: {name}",
+   "stufen": ["fácil", "medio", "difícil"],
+   "braucht": "Necesitas",
+   "schwer": "Dificultad",
+   "tipp": "Pista {n}",
+   "zeigen": "Ver la solución",
+   "verbergen": "Ocultar la solución",
+   "gross": "Ver más grande",
+   "zu": "Cerrar",
+   "druck": "Imprimir esta hoja",
+   "neu": "Otro acertijo, mismo número",
+   "fertig": "El PDF está listo.",
+   "laeuft": "Dibujando la hoja",
+   "alt": "Acertijo de la habitación {n}: {name}"
+  },
+  "zi": [
+   {
+    "name": "El estante",
+    "kurz": "Estante",
+    "stufe": 1,
+    "was": "En la mesita de noche había una lista de lecturas sin un solo título. Solo dice «el segundo a la izquierda del cuervo». Encuentra los libros y lee en orden los números de sus lomos.",
+    "braucht": "solo buena vista",
+    "tipp": ["Busca primero la imagen que nombra la frase. Desde ahí se cuenta: el libro de al lado es el número uno.", "Un libro está boca abajo, y su número también. En el 6 y el 9, la raya siempre va abajo."]
+   },
+   {
+    "name": "Las huellas",
+    "kurz": "Huellas",
+    "stufe": 1,
+    "was": "Una ficha con diez huellas dactilares, cada una con su número. Debajo están las que quedaron en el candado, una por cada rueda. ¿Qué dedo giró cada una?",
+    "braucht": "una lupa, si tienes",
+    "tipp": ["Compara primero el centro: ¿un remolino, un lazo o un arco como una pequeña colina?", "Las huellas a veces están inclinadas, y las rayas claras son solo arañazos del candado. El dedo 10 vale cero."]
+   },
+   {
+    "name": "Las tarjetas perforadas",
+    "kurz": "Tarjetas perforadas",
+    "stufe": 2,
+    "was": "Dos tarjetas llenas de rayas que por separado no significan nada. Recórtalas, ponlas una sobre otra y míralas a contraluz. En algunos puntos se vuelve todo negro, y esa oscuridad dibuja tu número.",
+    "braucht": "tijeras y una lámpara o una ventana",
+    "tipp": ["En las dos tarjetas, la esquina cortada va arriba a la izquierda, y las caras impresas miran hacia ti.", "Muévelas hasta que los bordes coincidan exactamente. Con dos milímetros de diferencia ya no se distingue nada. Después, da un paso atrás."]
+   },
+   {
+    "name": "El periódico doblado",
+    "kurz": "Periódico",
+    "stufe": 2,
+    "was": "En la portada hay nueve números de lotería, y ninguno sirve. Solo al doblar bien la hoja aparece otro más, que nadie imprimió jamás.",
+    "braucht": "solo la hoja",
+    "tipp": ["En el borde hay cuatro flechas negras, dos a la izquierda y dos a la derecha. Las de arriba quieren encontrarse con las de abajo.", "Dobla la hoja hacia atrás a la altura de las flechas de arriba y baja el doblez hasta que quede justo sobre las flechas de abajo. Lee el número en el borde."]
+   },
+   {
+    "name": "Los relojes",
+    "kurz": "Relojes",
+    "stufe": 2,
+    "was": "Cada reloj se paró en el momento en que un tren se detenía. El panel dice a qué hora tendría que haber llegado. De los retrasos sale tu número.",
+    "braucht": "lápiz y papel",
+    "tipp": ["Abajo del todo, en el panel, hay una frase en letra pequeña. Sin ella no sale bien ni una sola cifra.", "Para cada reloj: la hora que marca, menos lo que adelanta, menos la hora prevista. Luego ordena los trenes, el más temprano primero."]
+   },
+   {
+    "name": "El plano de la ciudad",
+    "kurz": "Plano",
+    "stufe": 2,
+    "was": "El huésped de la habitación 6 conducía un taxi y daba los rodeos más extraños. Dibuja sus viajes en el plano y verás por qué.",
+    "braucht": "unos lápices de colores",
+    "tipp": ["Busca primero la esquina donde subió el pasajero: dos nombres de calles, un cruce.", "Dibuja cada viaje de un color distinto y no gires la hoja. El viaje 1 corresponde a la primera rueda."]
+   },
+   {
+    "name": "La libreta",
+    "kurz": "Libreta",
+    "stufe": 3,
+    "was": "Probó en el candado un número tras otro y anotó lo que tenía de correcto. El bueno no está en la lista. Aun así se puede encontrar, sin adivinar ni una vez.",
+    "braucht": "lápiz, papel y algo de paciencia",
+    "tipp": ["Escribe las cifras del 0 al 9 y tacha las que ya no son posibles. Una línea sin ningún acierto vale oro.", "Después toma la línea donde quedan menos cifras y anota, para cada una, en qué lugar puede estar todavía."]
+   },
+   {
+    "name": "El engranaje",
+    "kurz": "Engra­naje",
+    "stufe": 3,
+    "was": "El dibujo de una cerradura con ruedas dentadas y una manivela. Nadie llegó a girarla. ¿Qué cifras quedarían bajo las flechas rojas?",
+    "braucht": "lápiz, papel y divisiones con resto",
+    "tipp": ["Dos ruedas que engranan giran en sentido contrario. Y por cada rueda pasa el mismo número de dientes.", "Dientes de la rueda con manivela por el número de vueltas, entre los dientes de una rueda: el resto dice cuánto gira todavía esa rueda. Con 20 dientes, dos dientes son una cifra."]
+   }
+  ],
+  "ba": {
+   "h": "Crea un escape room casero completo",
+   "p": "Di cuánto debe durar y dónde escondes las hojas. Recibes un cuadernillo en PDF, con la historia, un plan para quien dirige el juego y las soluciones. Cada hoja tiene su propio número. Al ponerlo en el teléfono se lee dónde está la siguiente hoja.",
+   "dauer": "¿Cuánto tiempo?",
+   "dauer_a": [["30", "30 minutos"], ["45", "45 minutos"], ["60", "60 minutos"], ["90", "90 minutos"]],
+   "blaetter": "{n} hojas",
+   "art": "¿Qué dificultad?",
+   "art_a": [["leicht", "fácil"], ["gemischt", "variada"], ["schwer", "difícil"]],
+   "ende": "Al final espera",
+   "ende_a": [["schloss", "mi propio candado con el número {code}"], ["handy", "un candado en el teléfono"]],
+   "stationen": "¿Qué se esconde dónde?",
+   "erst": "Habitación {n}, {name}: en la mesa desde el principio, junto con la carta",
+   "liegt": "Habitación {n}, {name}:",
+   "schluss": "Mensaje del final",
+   "schluss_probe": "¡Prueba superada! El postre está en el horno.",
+   "kiste": "La caja con tu candado está a la vista desde el principio.",
+   "raeum": "Otros escondites",
+   "orte": [
+    "debajo del cojín del sofá",
+    "entre dos libros de cocina",
+    "en un zapato de la entrada",
+    "detrás de la cortina",
+    "debajo del frutero",
+    "debajo de una silla",
+    "detrás de las tazas",
+    "en el bolsillo de un abrigo",
+    "bajo el borde de la alfombra",
+    "en la olla más grande",
+    "detrás del cuadro más grande",
+    "en la caja de un juego",
+    "debajo del felpudo",
+    "en la pila de periódicos"
+   ],
+   "papier": "Papel",
+   "papier_a": [["a4", "A4"], ["letter", "Carta (US Letter)"]],
+   "ton": "Fondo",
+   "ton_a": [["weiss", "blanco, ahorra tinta"], ["farbe", "papel antiguo, como en las imágenes"]],
+   "knopf": "Descargar en PDF",
+   "laeuft": "Dibujando la página {i} de {n}",
+   "fertig": "Listo. El cuadernillo tiene {n} páginas.",
+   "fehler": "No se pudo crear el PDF. Inténtalo de nuevo o prueba en otro dispositivo.",
+   "noch": "Descargar otra vez",
+   "teilen": "Compartir",
+   "nach": "Mientras trabaja la impresora: para la próxima noche ya hay un caso esperando, y el acto I es gratis para todo el grupo.",
+   "nach_btn": "Ver el caso para grupos",
+   "datei": "Escape room Hotel Octava",
+   "datei_blatt": "Acertijo de escape room, habitación {n}",
+   "hilfe": "Imprime por una sola cara y en «Tamaño real». Al pie de cada página se lee para quién es: para ti, para el grupo o para la caja.",
+   "gleich": "En este dispositivo el cuadernillo sigue igual, aunque lo imprimas otra vez más tarde. Los acertijos solo cambian cuando tú lo pides.",
+   "neu": "Nuevos acertijos y nuevos números",
+   "inhalt_h": "En el cuadernillo",
+   "inhalt": [
+    "un plan para ti, con todos los números, escondites y pistas",
+    "la carta del portero de noche, para leer en voz alta",
+    "{n} hojas con acertijos",
+    "la última página del libro de registro, para la caja",
+    "todas las soluciones, para consultar"
+   ]
+  },
+  "ha": {
+   "h": "¿No hay candado en casa? Usa el teléfono",
+   "p": "Escribe lo que solo debe leer quien conozca el número. Recibes un código QR para tus propios acertijos, para una búsqueda del tesoro o para la pizarra de clase. El mensaje va cifrado dentro del propio código, nosotros no guardamos nada.",
+   "text": "¿Qué hay en la caja?",
+   "text_probe": "El tesoro está bajo el viejo roble.",
+   "zahl": "Se abre con el número del candado de arriba: {code}",
+   "machen": "Crear código QR",
+   "kopieren": "Copiar enlace",
+   "kopiert": "Copiado",
+   "laden": "Descargar código QR",
+   "teilen": "Compartir",
+   "test": "Probarlo ahora",
+   "datei": "Candado",
+   "qr": "Código QR del candado",
+   "lang": "Quedan {n} caracteres",
+   "leer": "Primero pon algo en la caja.",
+   "bild": "Así se ve en el teléfono: una caja de madera con un candado de combinación y, debajo, un botón para abrirla."
+  },
+  "ga": {
+   "zimmer": "Habitación {n}",
+   "h": "Una caja cerrada",
+   "h_auf": "La caja está abierta",
+   "p_auf": "Recuerda el lugar y ve a mirar.",
+   "p_ende": "Era el último candado.",
+   "p0_auf": "Bien hecho.",
+   "p": "¿Qué número salió en la hoja? Ponlo aquí.",
+   "p0": "Aquí dentro hay un mensaje para ti. Se abre con el número correcto.",
+   "ziehen": "Abrir el candado",
+   "falsch": [
+    "El candado no cede. Repasa las cuentas.",
+    "No se mueve nada. ¿Están las cifras en el orden correcto?",
+    "Sigue cerrado. Quizá quien dirige el juego tenga una pista para ti."
+   ],
+   "auf": "¡Abierto!",
+   "naechstes": "La siguiente hoja está",
+   "fertig": "En la caja se lee:",
+   "selbst": "Crea tu propio escape room",
+   "werbung": "¿Con ganas de un caso de verdad? En Truth Files interrogas a testigos que te responden, y el primer acto es gratis.",
+   "zum_fall": "Ver el caso",
+   "kaputt": "Este código está incompleto. Escanéalo otra vez o pregunta a quien dirige el juego.",
+   "alt": "Este dispositivo no puede abrir el candado. Usa otro teléfono o pregunta a quien dirige el juego."
+  },
+  "sc_h": "Escape room en casa: cómo convertirlo en una gran noche",
+  "sc": [
+   [
+    "Buscar una caja y un candado",
+    "Basta una caja de cartón con una cuerda: pasa el candado por el nudo. También sirve una mochila, si el candado une los dos tiradores de la cremallera. Los candados de maleta suelen tener tres cifras, los de bicicleta cuatro o cinco."
+   ],
+   [
+    "Poner dentro algo que valga la pena",
+    "Dulces, un vale de regalo, las entradas del concierto. Añade la última página del cuadernillo. Revela a quién se esperaba desde el principio."
+   ],
+   [
+    "Imprimir y esconder",
+    "Calcula media hora. Deja las hojas exactamente donde dice el plan y marca cada escondite. De una hoja olvidada uno siempre se da cuenta en mitad del juego."
+   ],
+   [
+    "Hacer una prueba",
+    "Escanea cada código con tu teléfono y pon el número del plan. Son tres minutos, y verás enseguida si algún escondite está mal apuntado."
+   ],
+   ["Poner límites", "Di antes qué habitaciones forman parte del juego y qué no se toca. Si no, a los diez minutos tu armario estará sobre la cama."],
+   [
+    "Bajar la luz, leer la carta",
+    "Lee despacio la carta del portero de noche y pon después un despertador que haga tictac. La música está bien, el tictac es mejor."
+   ],
+   [
+    "Callar, y ayudar en el momento justo",
+    "Si en cinco minutos nadie dice nada nuevo, da una pista. En tu plan hay dos por hoja, y la segunda ayuda casi siempre."
+   ],
+   [
+    "Que firmen todos",
+    "Con la caja abierta, todo el grupo firma en el libro de registro. Esa página es el recuerdo de la noche, mejor aún con el tiempo que hizo falta."
+   ]
+  ],
+  "id_h": "Dieciséis ideas de pruebas para escape room sin impresora",
+  "id_p": "Puedes mezclarlas con las hojas o montar con ellas un juego entero. En cada una te decimos cómo se llega a una cifra.",
+  "id": [
+   [
+    "En la cocina",
+    [["Tinta de limón", "Escribe con jugo de limón y un bastoncillo de algodón, y deja secar. Con la plancha caliente, la escritura se vuelve marrón. Planchar es cosa de adultos.", "Escribe las cifras bien grandes."], ["La llave en el hielo", "Congela una llave pequeña, o una nota envuelta en plástico. Quien la quiera tendrá que inventarse algo.", "Perfecto como pausa: el hielo se toma su tiempo."], ["La receta equivocada", "Una receta de pastel con algunas cantidades imposibles: nueve huevos, cuatro pizcas de harina.", "Las cantidades imposibles son las cifras, de arriba abajo."], ["Imanes de colores", "Imanes rojos, azules y amarillos repartidos por la puerta del refrigerador. Al lado, una nota con tres manchas de color.", "Hay que contar cuántos hay de cada color."]]
+   ],
+   [
+    "En el baño",
+    [["Escrito en el espejo", "Escribe en el espejo con una gota de detergente para platos en el dedo y deja secar. En cuanto corra el agua caliente, vuelve a verse.", "Basta con una cifra, si no se adivina el resto."], ["Toallas en el estante", "Toallas dobladas en un orden llamativo. La nota solo dice «azul, blanco, azul».", "¿Qué toalla es, contando desde abajo?"], ["El jarrón demasiado estrecho", "Un botecito ligero con una nota está en el fondo de un jarrón alto y estrecho. No cabe ninguna mano.", "Se echa agua, y la cifra sube flotando."], ["Sonidos en el teléfono", "Un mensaje de voz con cuatro sonidos: cepillo de dientes, ducha, secador, picaporte.", "¿Cuántas veces se oye cada sonido?"]]
+   ],
+   [
+    "En la sala de estar",
+    [["Código en un libro", "En una nota se lee «112, 4, 3». Son la página, la línea y la palabra, en un libro concreto.", "Busca pasajes con un número en letras: tres, siete, uno."], ["Fotos de familia", "Cuatro fotos de años distintos, con una cifra en el reverso de cada una.", "Hay que ponerlas en orden, la más antigua primero."], ["Tablero de ajedrez", "Cuatro piezas en el tablero, nada más. Una nota da el orden: rey, torre, alfil, peón.", "Las filas están numeradas del 1 al 8."], ["Una palabra en el teclado del teléfono", "Las teclas de un teléfono llevan letras, ABC está en el 2. En la nota hay una palabra y, al lado, el dibujo de un teléfono.", "LUNA se convierte en 5862."]]
+   ],
+   [
+    "En cualquier parte",
+    [["La tira en la cuchara de madera", "Enrolla en diagonal una tira larga de papel alrededor de una cuchara de madera, escribe a lo largo y desenróllala.", "Solo se puede leer si se encuentra la cuchara adecuada."], ["Rompecabezas con reverso", "Arma un rompecabezas pequeño, dale la vuelta entre dos tablas, escribe por detrás y desármalo.", "El número está detrás, la imagen es el cebo."], ["Hoja de calendario con plantilla", "Un trozo de cartón con cuatro agujeros, del tamaño exacto de una hoja de calendario.", "En los agujeros quedan cuatro cifras."], ["Canciones con números", "Cuatro canciones con un número en el título, pero el título no lo dices: pon solo el principio.", "Quien reconoce la canción tiene la cifra."]]
+   ]
+  ],
+  "ta_h": "¿Cuántos acertijos para cuánto tiempo?",
+  "ta_p": "Nuestra regla práctica para quienes no hacen esto cada semana. Los grupos con práctica van más rápido, los niños tardan más y quieren buscar más.",
+  "ta": [
+   ["", "30 minutos", "45 minutos", "60 minutos", "90 minutos"],
+   ["Hojas", "4", "5", "6", "8"],
+   ["Personas", "2 o 3", "de 2 a 4", "de 3 a 5", "4 o 5"],
+   ["Preparación", "15 minutos", "20 minutos", "25 minutos", "35 minutos"]
+  ],
+  "le_h": "Para clase, asociaciones y cumpleaños",
+  "le": [
+   "Puedes imprimir y fotocopiar todas las hojas para clases, cumpleaños, grupos juveniles y asociaciones, tantas veces como quieras. Te pedimos que no las vendas ni las ofrezcas tú para descargar. Un enlace a esta página siempre es bienvenido.",
+   "En clase, la habitación 1 sirve para practicar la posición en el espacio, la habitación 5 para calcular con horas, la habitación 6 para leer un plano y la habitación 8 para la división con resto. Las tarjetas perforadas de la habitación 3 son una pequeña introducción al cifrado: una sola tarjeta no revela absolutamente nada.",
+   "Con una clase entera se juega en grupos de cuatro o cinco. Cada grupo recibe su propio cuadernillo con sus propios números, así que copiar no sirve. Para menores de diez años elige la versión fácil y busca escondites más ingeniosos."
+  ],
+  "we_h": "¿Y si te tocara salir a ti?",
+  "we": [
+   [
+    "flucht",
+    "«El timbre de noche»",
+    "Un escape room gratis en el navegador: una farmacia de noche, una puerta que no se abre y alguien que llama a pesar de todo."
+   ],
+   [
+    "tisch",
+    "Un caso para todo el grupo",
+    "Cada persona recibe su propia carpeta en su dispositivo, y se investiga en equipo. El acto I es gratis para toda la mesa."
+   ],
+   ["fest", "Organizar una murder party", "Invitaciones, tarjetas de mesa y un horario al minuto, con los nombres de tus invitados, para imprimir."]
+  ],
+  "faq_h": "Preguntas frecuentes",
+  "faq": [
+   {
+    "q": "¿Cuestan algo los acertijos para escape room?",
+    "a": "No. Las ocho hojas, el cuadernillo completo y el candado para el teléfono son gratis. No necesitas cuenta ni tienes que dar un correo electrónico."
+   },
+   {
+    "q": "¿Qué candados sirven?",
+    "a": "Cualquier candado de combinación con tres, cuatro o cinco cifras del 0 al 9: de maleta, de bicicleta, de gimnasio, e incluso una caja fuerte pequeña con teclas. Los candados con letras o direcciones no sirven, y tampoco los de disco redondo que llega hasta 39."
+   },
+   {
+    "q": "¿Cómo cambio el número de mi candado?",
+    "a": "No hace falta. Déjalo como está y pon aquí ese mismo número. Son los acertijos los que se adaptan a tu candado."
+   },
+   {
+    "q": "¿Alguien ve mi número o mis escondites?",
+    "a": "No. Las hojas se crean en tu navegador, y ni el número ni tus escondites se nos envían. En los códigos QR, el siguiente escondite va cifrado. Solo puede leerlo quien ponga el número correcto."
+   },
+   {
+    "q": "¿Funciona sin impresora?",
+    "a": "En parte. La mayoría de las hojas se resuelve en la pantalla, solo las tarjetas perforadas y el periódico necesitan papel. Más arriba tienes dieciséis ideas sin impresora."
+   },
+   {
+    "q": "¿Desde qué edad se puede jugar?",
+    "a": "Las hojas fáciles están al alcance de niños desde unos ocho años, con una persona adulta cerca. La libreta y el engranaje son más bien para doce años en adelante. Es nuestra estimación, y tú conoces mejor a tu grupo. La historia es inofensiva, no hay violencia."
+   },
+   {
+    "q": "¿Qué hago si el grupo se atasca?",
+    "a": "En tu plan hay dos pistas por hoja, y la segunda es muy clara. Y en las últimas páginas ves cada solución dibujada."
+   }
+  ],
+  "schluss_h": "La caja está lista. ¿Qué número tiene tu candado?",
+  "dr": {
+   "plan_h": "Solo para quien dirige el juego",
+   "plan_u": "Escape room Hotel Octava, {min} minutos, {n} hojas",
+   "plan": [
+    "Aparta esta página, las pistas y las soluciones antes de que alguien entre en la habitación.",
+    "La carta y la primera hoja van en la mesa, las demás hojas en sus escondites.",
+    "En la caja pon lo que el grupo debe encontrar, junto con la página del libro de registro. Ciérrala con tu candado: {code}.",
+    "Lee la carta en voz alta, anuncia {min} minutos y adelante.",
+    "Quien encuentre un número escanea el código de la hoja y pone el número en el teléfono. Ahí se lee cómo sigue.",
+    "¿Cinco minutos sin avanzar? Entonces lee la primera pista."
+   ],
+   "plan_handy": "La página del libro de registro te la quedas tú. El grupo la recibe cuando se abre el último candado en el teléfono.",
+   "kopf": ["Parada", "Hoja", "Número", "Escondite"],
+   "los": "Empezó a las",
+   "bis": "El director llega a las",
+   "tipps_h": "Pistas para leer en voz alta",
+   "tipps_u": "Solo una cada vez, y la segunda después de una pausa",
+   "tisch": "en la mesa",
+   "letztes": "abre el candado de verdad",
+   "letztes_handy": "abre el último mensaje",
+   "brief_ort": "Hotel Octava, recepción",
+   "brief_tag": "en la noche del 12 al 13 de noviembre de 1929",
+   "brief_an": "A quienes están ahora aquí:",
+   "brief": [
+    "Soy el portero de noche. Anoche las ocho habitaciones estaban ocupadas. Esta mañana estaban vacías. Ni una maleta, ni un adiós, y todas las cuentas estaban pagadas. En cada habitación quedaba solo una hoja de papel. Las he recogido y he anotado dónde encontré cada una.",
+    "Desde entonces hay una caja en la recepción. No consigo abrir el candado. Creo que eso le toca a otra persona.",
+    "En cada hoja se esconde un número. Encuéntrenlo y sabrán dónde está la siguiente hoja. {wahl} Dentro de {min} minutos llega el director. Para entonces la caja tiene que estar abierta, o hará que se la lleven.",
+    "Una cosa más. En nuestro libro de registro hay nueve huéspedes. Pero solo tenemos ocho habitaciones. No me pregunten, yo aquí solo hago la noche."
+   ],
+   "brief_teil": "He elegido {n} para ustedes, la primera ya está aquí.",
+   "brief_alle": "Son ocho, la primera ya está aquí.",
+   "brief_von": "El portero de noche",
+   "regeln_h": "Reglas de la casa",
+   "regeln": [
+    "Se busca solo donde está permitido.",
+    "No se fuerza nada, tampoco el candado.",
+    "Hay como máximo dos pistas por hoja.",
+    "Quien habla más fuerte no siempre tiene razón."
+   ],
+   "buch_h": "Libro de registro",
+   "buch_kopf": ["Habitación", "Huésped", "Salida"],
+   "gaeste": [
+    "la librera",
+    "el comisario, de vacaciones",
+    "el señor de la oficina de estadística",
+    "la reportera",
+    "la relojera",
+    "el taxista",
+    "la señora sin equipaje",
+    "el inventor"
+   ],
+   "weg": "antes del amanecer",
+   "neun": "por llegar",
+   "neun_zeit": "hoy",
+   "ende": [
+    "Entonces han contado: ocho habitaciones, nueve huéspedes. El portero cree que nos equivocamos al escribir. No fue así.",
+    "Una octava tiene ocho notas, y después la escala vuelve a empezar. La habitación 9 está siempre donde alguien abre esta caja. Nosotros solo nos adelantamos para dejarles preparadas las hojas.",
+    "Los esperábamos a ustedes."
+   ],
+   "eintrag": "Registro de la habitación 9",
+   "zeit": "Hemos tardado",
+   "datum": "Fecha",
+   "weiter": "¿Todavía sin sueño? En Truth Files el próximo caso ya está sobre la mesa, y el acto I es gratis para todo el grupo.",
+   "loes_h": "Soluciones, solo para quien dirige el juego",
+   "qr": "¿Tienes el número? Escanea y ponlo en el teléfono",
+   "echt": "Este número abre el candado de verdad",
+   "zahlwort": {"4": "cuatro", "5": "cinco", "6": "seis", "8": "ocho"},
+   "seite": "Página {i} de {n}",
+   "fuer_dich": "para quien dirige el juego",
+   "fuer_alle": "para el grupo",
+   "fuer_kiste": "para la caja"
+  },
+  "blatt": {
+   "haus": "Hotel Octava",
+   "zettel": "Nota del portero de noche",
+   "ort": "Lugar",
+   "zimmer": "Habitación {n}",
+   "ding": "Objeto",
+   "loesung": "Número del candado",
+   "fuss": "truthfiles.app",
+   "zahlwort": ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"],
+   "buecherbrett": {
+    "ding": "una nota y un estante",
+    "notiz": "La señora de la habitación 1 era librera. En su mesita de noche había una lista de lecturas. Leyó los libros exactamente en este orden.",
+    "vor": "Antes de dormir, uno tras otro:",
+    "bilder": [["de la llave", "la llave"], ["de la luna", "la luna"], ["del cuervo", "el cuervo"], ["del ancla", "el ancla"], ["de la rosa", "la rosa"], ["del ojo", "el ojo"], ["de la corona", "la corona"], ["del pez", "el pez"], ["de la vela", "la vela"], ["de la estrella", "la estrella"]],
+    "arten": {"rechts": ["justo a la derecha {a}", "el segundo a la derecha {a}", "el tercero a la derecha {a}"], "links": ["justo a la izquierda {a}", "el segundo a la izquierda {a}", "el tercero a la izquierda {a}"], "zwischen": "entre {a} y {b}", "mitte": "a medio camino entre {a} y {b}", "kopf": "el que está boca abajo", "hoch": "el más alto de todos", "duenn": "el más delgado", "dick": "el más grueso", "neben": {"kopf": ["justo a la izquierda del que está boca abajo", "justo a la derecha del que está boca abajo"], "hoch": ["justo a la izquierda del más alto", "justo a la derecha del más alto"], "duenn": ["justo a la izquierda del más delgado", "justo a la derecha del más delgado"], "dick": ["justo a la izquierda del más grueso", "justo a la derecha del más grueso"]}}
+   },
+   "kartei": {
+    "ding": "una ficha de huellas y varias muestras",
+    "notiz": "El señor de la habitación 2 era comisario y trabajaba hasta en vacaciones. Cada rueda del candado la giró un solo dedo, dice. El dedo 10 vale cero.",
+    "titel": "Ficha de huellas, nombre desconocido",
+    "nr": "arriba la mano derecha, abajo la izquierda",
+    "finger": ["Pulgar", "Índice", "Medio", "Anular", "Meñique"],
+    "spuren": "Huellas del candado, de izquierda a derecha",
+    "ring": "Rueda {n}"
+   },
+   "lochkarten": {
+    "ding": "dos tarjetas perforadas",
+    "notiz": "Por separado no dicen nada. El señor de la oficina de estadística siempre las ponía exactamente una sobre otra, y luego a contraluz.",
+    "a": "TARJETA A",
+    "b": "TARJETA B",
+    "schnitt": "Recorta las dos tarjetas. La esquina cortada va arriba a la izquierda."
+   },
+   "falz": {
+    "ding": "el periódico de la tarde",
+    "notiz": "La reportera de la habitación 4 siempre doblaba el periódico de modo que una flecha tocara la otra. Entonces leía el número de lotería que nadie había impreso.",
+    "name": "La Lámpara de la Tarde",
+    "datum": "Martes, 12 de noviembre de 1929",
+    "ausgabe": "Edición de la tarde",
+    "preis": "10 céntimos",
+    "schlagzeile": "Se van los huéspedes, la caja se queda",
+    "liste": "Lotería: todos los premios de hoy",
+    "gewinne": ["un paraguas", "un reloj de bolsillo", "dos sillas", "una maleta", "una lámpara de mesa", "dos kilos de café", "un gramófono", "una bicicleta", "un viaje al mar"],
+    "links": [["¿Ocho habitaciones, nueve huéspedes?", "En el Hotel Octava, el libro de registro tiene intrigado a todo el mundo. La casa tiene ocho habitaciones. Hay nueve huéspedes inscritos, y al último aún se le espera. «Para esta noche», dice el portero. No sabe más."], ["Nada robado", "Según la policía, en el hotel no falta nada. Incluso hay algo de más: una caja con un candado que nadie ha pedido. Está en la recepción y pesa mucho."], ["Perdido", "Un guante izquierdo, gris. El derecho espera en la recepción."], ["Los paraguas", "se secan por la noche en el Hotel Octava y por la mañana se devuelven, casi siempre, al huésped correcto."]],
+    "rechts": [["El portero cuenta", "«A las once había luz en todas las habitaciones. A las seis, las camas estaban hechas y los huéspedes se habían ido. Todos habían pagado. En cada habitación quedaba solo una hoja.» Él las recogió y las anotó."], ["El tiempo", "Niebla hasta el mediodía. Quien no vea nada, que mire mejor, aconseja el observatorio."], ["Música", "El afinador de pianos vino el lunes al hotel. Las ocho notas están bien, informa, solo falta la novena."], ["Preguntan los lectores", "¿Qué se hace con un número que no está escrito en ningún sitio? Se busca donde algo está doble o a medias, responde nuestro experto en acertijos."]]
+   },
+   "uhren": {
+    "ding": "relojes de bolsillo y un horario",
+    "notiz": "La relojera de la habitación 5 recibía sus relojes en tren. Paraba cada uno en cuanto el tren se detenía. Cuenta cuántos minutos de retraso llevaba. Primero, el primer tren.",
+    "titel": "Llegadas",
+    "plan": "hora prevista",
+    "hinweis": "Todos los relojes de la habitación 5 adelantan {n} minutos.",
+    "orte": ["Praga", "Viena", "París", "Milán", "Basilea", "Bruselas", "Copenhague", "Budapest", "Trieste", "Ginebra", "Marsella", "Varsovia"]
+   },
+   "plan": {
+    "ding": "un plano de la ciudad y un cuaderno",
+    "notiz": "El señor de la habitación 6 conducía un taxi y daba rodeos extraños. Dibuja cada viaje en el plano, mejor cada uno de un color.",
+    "nr": "Viaje",
+    "ein": "Subida, esquina",
+    "strecke": "Recorrido",
+    "aus": "Bajada, esquina",
+    "nord": "N",
+    "ecke": "{a} / {b}",
+    "wende": "(hasta {a}, y media vuelta)",
+    "laengs": ["Calle Marina", "Calle Tilos", "Calle Campana", "Calle Mercado", "Calle Escuela", "Calle Castaños", "Calle Teatro", "Calle Estación", "Calle Jardines"],
+    "quer": ["Ronda Norte", "Calle Molino", "Calle Parque", "Calle Iglesia", "Calle Mayor", "Calle Faroles", "Calle Pozo", "Calle Puente", "Paseo del Río"]
+   },
+   "notizbuch": {
+    "ding": "una libreta",
+    "notiz": "La señora de la habitación 7 llegó sin equipaje, pero con esta libreta. Hizo pruebas con el candado y se quedó escuchando después de cada una. Tras la última oyó pasos.",
+    "zahl": "{n} cifras,",
+    "alle": "todas distintas.",
+    "nur": "pero solo {k} distintas.",
+    "eine": "y siempre la misma.",
+    "ende": "Viene alguien. Pero ahora ya tengo el número.",
+    "wert": {"00": "ninguna es correcta", "10": "una es correcta y está en su sitio", "01": "una es correcta, pero fuera de sitio", "20": "dos son correctas y están en su sitio", "02": "dos son correctas, las dos fuera de sitio", "11": "dos son correctas, solo una en su sitio", "03": "tres son correctas, todas fuera de sitio", "12": "tres son correctas, solo una en su sitio", "21": "tres son correctas, una fuera de sitio"}
+   },
+   "raederwerk": {
+    "ding": "el dibujo de un engranaje",
+    "notiz": "El inventor de la habitación 8 no tuvo tiempo de girar la manivela. ¿Qué números quedarían entonces bajo las flechas rojas?",
+    "titel": "Cerradura de números con engranajes",
+    "fig": "Fig. 1",
+    "jahr": "1929",
+    "zaehne": "{n} dientes",
+    "kurbel": "Rueda sin números: {z} dientes. La manivela da {n} vueltas completas en el sentido de la flecha."
+   }
+  }
+ }
+}
