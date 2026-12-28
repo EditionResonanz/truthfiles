@@ -1,0 +1,2061 @@
+{
+ "id": "fest",
+ "bild": "lp/fest/{l}/titel",
+ "og": "lp/fest/{l}/og.jpg",
+ "rollen": {
+  "de": {
+   "1": [
+    ["Kommissar", "Leitet die Ermittlung, reicht die Anklage ein und entscheidet bei Gleichstand."],
+    ["Gerichtsarzt", "Untersucht Spuren und Todesursachen."],
+    ["Reporter", "Hört Gerüchte, kennt die Stadt und bekommt Nachrichten aus der Redaktion."],
+    ["Privatdetektiv", "Beschattet Personen und folgt Spuren, die andere übersehen."],
+    ["Vertrauter der Familie", "Kommt an private Papiere und an die Menschen hinter verschlossenen Türen."],
+    ["Schriftsachverständiger", "Liest Handschriften, Papier und Stempel. Darf alles untersuchen, was an der Tafel hängt."]
+   ],
+   "2": [
+    ["Fallleitung", "Du hältst die Verbindung zu Scotland Yard, sprichst mit Superintendent Briggs und leitest die Lagebesprechung. Bei Gleichstand entscheidest du."],
+    ["Polizeiarzt", "Du sprichst von Arzt zu Arzt, mit dem Hausherrn und später mit Kollegen. Was man untersuchen und messen kann, gehört zu dir."],
+    ["Reporter", "Du hörst dich um, wo geredet wird: in der Nachbarschaft, hinter der Bühne und im Büro der Praxis."],
+    ["Privatdetektiv", "Du gehst den Leuten nach, die im Haus ein und aus gingen, und prüfst, was sie erzählen."],
+    ["Vertraute der Vermissten", "Du kennst Stellas Freundinnen und ihre Sachen. Dir fällt auf, was fehlt und was nicht fehlen dürfte."],
+    ["Schrift und Funk", "Du liest Briefe, Stempel und Funksprüche. Du darfst auch alles untersuchen, was an der Tafel hängt."]
+   ],
+   "3": [
+    ["Die Wache", "Du sprichst mit Lieutenant Keough und dem Staatsanwalt, reichst die Anklage ein und entscheidest bei Gleichstand."],
+    ["Schule und Universität", "Du gehst allem nach, was mit der Greenwood School und den Studenten im Viertel zu tun hat."],
+    ["Presse und Nachbarschaft", "Du hörst, was auf der Straße und in der Redaktion geredet wird."],
+    ["Die Spur des Geldes", "Du fragst, wer zahlt, wer kauft und wer etwas davon hat."],
+    ["Die Häuser von Kenwood", "Dir öffnen sich die Türen im Viertel, vom Salon bis zum Dienstboteneingang."],
+    ["Spuren und Labor", "Du suchst Orte ab und liest Berichte. Du darfst auch alles untersuchen, was an der Tafel hängt."]
+   ],
+   "4": [
+    ["Die Wache", "Du sprichst mit Inspektor Castel und gehst den Spuren in Café und Bank nach."],
+    ["Valcreuse", "Du ermittelst auf dem Land, beim Schuster, in der Schule und am Haus am Weiher."],
+    ["Bahnhof und Zeitungen", "Du kennst Fahrpreise, Zeitungen und Anzeigen und gehst ihnen nach."],
+    ["Möbel und Papiere", "Du verfolgst, was aus den Möbeln und Papieren der Vermissten geworden ist."],
+    ["Oper und Cabaret", "Du siehst dich in der Rue Lepic um, sprichst mit Eugénie Vasseur, die ihre Tochter sucht, und hörst genau auf jede Melodie."],
+    ["Rue Lepic", "Du sprichst mit Mathilde und Lucien und liest Hortenses Briefe, auch die ohne Tinte."]
+   ],
+   "5": [
+    ["Gericht und Ämter", "Du sprichst mit Richter Bellei, liest seine Protokolle und gehst den amtlichen Papieren nach."],
+    ["Klinik und Tafelrunde", "Du sprichst mit Professor Valdori und Dr. Conti und siehst dich in der Klinik um."],
+    ["Straße und Läden", "Du sprichst mit Ginevra Malvolti, die alles fotografiert, und fragst in Läden und Werkstätten nach."],
+    ["Das Haus in der Via Galliera", "Du sprichst mit der Portiersfrau Argia und nimmst dir Türen, Fenster und Gepäck vor."],
+    ["Die Frauen und die Kinder", "Du sprichst mit Bruna, Livia und Nerina und siehst nach, was sie aufgehoben haben."],
+    ["Rathaus und Spielsalon", "Du sprichst mit Ruggero Valdori und Dr. Baruzzi und liest Kalender, Schuldscheine und Anordnungen."]
+   ],
+   "6": [
+    ["Die Totenhalle", "Du sprichst mit Captain Rourke und siehst dich am Barge Office und in der Totenhalle um."],
+    ["Die „Lantern“", "Du arbeitest mit Harriet Boone. Sie fragt nach Preisen, Mustern und Kleingedrucktem. Später kommt ein Mann mit einer Ente dazu. Und du besuchst Mabel Pell in den „Tombs“."],
+    ["Der „Comet“", "Du hast Jasper Vale, Pells Bude und die Titelseite. Glaub dem Papier nichts, was du nicht nachgerechnet hast."],
+    ["Avenue A", "Du sprichst mit dem Schneider Albin Rehm und siehst dich dort um, wo man sonst nur zur Anprobe kommt."],
+    ["Der Pier", "Du sitzt neben Johanna Lüders. Sie kennt Konrad, und sie liest Knoten wie andere Leute Briefe."],
+    ["9. Straße", "Du gehst in die Pension an der 9. Straße und in die Bäckerei. Dort reden alle gern über andere. Und in der Totenhalle sprichst du mit Josiah Marsh."]
+   ]
+  },
+  "en": {
+   "1": [
+    ["Inspector", "Leads the investigation, files the charge and breaks ties."],
+    ["Police surgeon", "Examines traces and causes of death."],
+    ["Reporter", "Hears rumors, knows the town and gets news from the editor."],
+    ["Private detective", "Shadows people and follows leads others miss."],
+    ["Family confidant", "Gets at private papers and the people behind closed doors."],
+    ["Handwriting expert", "Reads handwriting, paper and stamps. May examine anything on the board."]
+   ],
+   "2": [
+    ["Case lead", "You keep in touch with Scotland Yard, talk to Superintendent Briggs and chair the briefing. If a vote is tied, you decide."],
+    ["Police surgeon", "You talk doctor to doctor, to the master of the house and later to colleagues. Whatever can be examined and measured is yours."],
+    ["Reporter", "You ask around wherever people talk: in the neighborhood, backstage and in the office of the practice."],
+    ["Private detective", "You follow up the people who came and went in the house, and check what they tell you."],
+    ["Confidant of the missing woman", "You know Stella’s friends and her things. You notice what is missing and what should not be."],
+    ["Handwriting and wireless", "You read letters, postmarks and wireless messages. You may also examine anything pinned to the board."]
+   ],
+   "3": [
+    ["The Station House", "You talk to Lieutenant Keough and the state’s attorney, file the charge and break ties."],
+    ["School and University", "You follow up on everything to do with Greenwood School and the students in the neighborhood."],
+    ["Press and Neighborhood", "You hear what people say on the street and in the newsroom."],
+    ["The Money Trail", "You ask who pays, who buys and who stands to gain."],
+    ["The Houses of Kenwood", "Doors open for you in the neighborhood, from the parlor to the servants’ entrance."],
+    ["Traces and Lab", "You search places and read reports. You may also examine anything on the board."]
+   ],
+   "4": [
+    ["The Police", "You talk to Inspector Castel and follow the trail through the café and the bank."],
+    ["Valcreuse", "You investigate in the country: the cobbler, the school and the house by the pond."],
+    ["Station and Newspapers", "You know the fares, the papers and the personal ads, and you follow them up."],
+    ["Furniture and Paperwork", "You trace what became of the missing women’s furniture and papers."],
+    ["Opera and Cabaret", "You look around Rue Lepic, talk to Eugénie Vasseur, who is looking for her daughter, and listen closely to every tune."],
+    ["Rue Lepic", "You talk to Mathilde and Lucien and read Hortense’s letters, even the ones without ink."]
+   ],
+   "5": [
+    ["Court and Offices", "You talk to Judge Bellei, read his records and follow up the official papers."],
+    ["Clinic and Dinner Table", "You talk to Professor Valdori and Dr. Conti and look around the clinic."],
+    ["Street and Shops", "You talk to Ginevra Malvolti, who photographs everything, and ask around in shops and workshops."],
+    ["The House in Via Galliera", "You talk to Argia, the doorkeeper, and examine doors, windows and luggage."],
+    ["The Women and the Children", "You talk to Bruna, Livia and Nerina and look at the things they have kept."],
+    ["Town Hall and Gaming Room", "You talk to Ruggero Valdori and Dr. Baruzzi and read calendars, IOUs and orders."]
+   ],
+   "6": [
+    ["The Morgue", "You talk to Captain Rourke and take a look around the Barge Office and the morgue."],
+    ["The “Lantern”", "You work with Harriet Boone. She asks about prices, patterns and fine print. Later a man with a duck joins you. And you visit Mabel Pell in the Tombs."],
+    ["The “Comet”", "You have Jasper Vale, Pell’s booth and the front page. Don’t believe a word of the paper until you’ve done the math yourself."],
+    ["Avenue A", "You talk to the tailor, Albin Rehm, and take a look around where people normally only go for a fitting."],
+    ["The Pier", "You’re sitting with Johanna Lüders. She knows Konrad, and she reads knots the way other people read letters."],
+    ["9th Street", "You go to the boardinghouse on 9th Street and to the bakery. Everyone there likes talking about everyone else. And in the morgue you talk to Josiah Marsh."]
+   ]
+  },
+  "fr": {
+   "1": [
+    ["Commissaire", "Dirige l’enquête, dépose l’accusation et tranche en cas d’égalité."],
+    ["Médecin légiste", "Examine les traces et les causes du décès."],
+    ["Reporter", "Entend les rumeurs, connaît la ville et reçoit des nouvelles de la rédaction."],
+    ["Détective privé", "Prend des personnes en filature et suit les pistes que les autres négligent."],
+    ["Proche de la famille", "A accès aux papiers privés et aux gens derrière les portes closes."],
+    ["Expert en écriture", "Lit les écritures, le papier et les cachets. Peut examiner tout ce qui est épinglé au tableau."]
+   ],
+   "2": [
+    ["Direction de l’enquête", "Tu gardes le contact avec Scotland Yard, tu parles avec le superintendant Briggs et tu diriges la réunion. En cas d’égalité, c’est toi qui tranches."],
+    ["Médecin de la police", "Tu parles de médecin à médecin, avec le maître de maison, puis avec des confrères. Tout ce qui s’examine et se mesure te revient."],
+    ["Reporter", "Tu tends l’oreille là où l’on parle : dans le voisinage, en coulisses et au bureau du cabinet."],
+    ["Détective privé", "Tu t’intéresses à ceux qui allaient et venaient dans la maison, et tu vérifies ce qu’ils racontent."],
+    ["Proche de la disparue", "Tu connais les amies de Stella et ses affaires. Tu remarques ce qui manque, et ce qui ne devrait pas manquer."],
+    ["Écritures et télégraphie", "Tu lis les lettres, les cachets et les messages TSF. Tu peux aussi examiner tout ce qui est épinglé au tableau."]
+   ],
+   "3": [
+    ["Le poste de police", "Tu parles avec le lieutenant Keough et le procureur, tu déposes l’accusation et tu tranches en cas d’égalité."],
+    ["L’école et l’université", "Tu suis tout ce qui touche à la Greenwood School et aux étudiants du quartier."],
+    ["La presse et le voisinage", "Tu entends ce qui se dit dans la rue et à la rédaction."],
+    ["La piste de l’argent", "Tu demandes qui paie, qui achète et à qui cela profite."],
+    ["Les maisons de Kenwood", "Les portes du quartier s’ouvrent pour toi, du salon à l’entrée de service."],
+    ["Traces et laboratoire", "Tu fouilles les lieux et tu lis les rapports. Tu peux aussi examiner tout ce qui est épinglé au tableau."]
+   ],
+   "4": [
+    ["Le commissariat", "Tu parles à l’inspecteur Castel et tu suis la piste au café et à la banque."],
+    ["Valcreuse", "Tu enquêtes à la campagne : chez le cordonnier, à l’école et à la maison de l’étang."],
+    ["La gare et les journaux", "Tu connais les tarifs, les journaux et les annonces, et tu suis leur piste."],
+    ["Meubles et papiers", "Tu cherches ce que sont devenus les meubles et les papiers des disparues."],
+    ["L’Opéra et le cabaret", "Tu explores la rue Lepic, tu parles à Eugénie Vasseur, qui cherche sa fille, et tu écoutes chaque mélodie avec attention."],
+    ["Rue Lepic", "Tu parles à Mathilde et à Lucien et tu lis les lettres d’Hortense, même celles sans encre."]
+   ],
+   "5": [
+    ["Le tribunal et les bureaux", "Tu parles au juge Bellei, tu lis ses procès-verbaux et tu suis la piste des papiers officiels."],
+    ["La clinique et la grande table", "Tu parles au professeur Valdori et au docteur Conti, et tu explores la clinique."],
+    ["La rue et les boutiques", "Tu parles à Ginevra Malvolti, qui photographie tout, et tu te renseignes dans les boutiques et les ateliers."],
+    ["La maison de la Via Galliera", "Tu parles à Argia, la concierge, et tu examines les portes, les fenêtres et les bagages."],
+    ["Les femmes et les enfants", "Tu parles à Bruna, à Livia et à Nerina, et tu regardes ce qu’elles ont gardé."],
+    ["L’hôtel de ville et le tripot", "Tu parles à Ruggero Valdori et au docteur Baruzzi, et tu lis calendriers, reconnaissances de dette et arrêtés."]
+   ],
+   "6": [
+    ["La morgue", "Tu parles au capitaine Rourke et tu examines le Barge Office et la morgue."],
+    ["La « Lantern »", "Tu travailles avec Harriet Boone. Elle s’intéresse aux prix, aux motifs et aux petits caractères. Plus tard, un homme avec un canard se joint à vous. Et tu rends visite à Mabel Pell dans la prison des « Tombs »."],
+    ["Le « Comet »", "Tu as Jasper Vale, la baraque de Pell et la première page. Ne crois rien du papier sans avoir refait le calcul."],
+    ["Avenue A", "Tu parles avec le tailleur Albin Rehm et tu regardes autour de toi, là où l’on ne vient d’ordinaire que pour un essayage."],
+    ["Le quai", "Tu es aux côtés de Johanna Lüders. Elle connaît Konrad, et elle lit les nœuds comme d’autres lisent des lettres."],
+    ["9e Rue", "Tu vas à la pension de la 9e Rue et à la boulangerie. Là-bas, tout le monde aime parler des autres. Et à la morgue, tu parles à Josiah Marsh."]
+   ]
+  },
+  "it": {
+   "1": [
+    ["Commissario", "Guida l’indagine, presenta l’accusa e decide in caso di parità."],
+    ["Medico legale", "Esamina le tracce e le cause della morte."],
+    ["Reporter", "Sente le voci che girano, conosce la città e riceve notizie dalla redazione."],
+    ["Investigatore privato", "Pedina le persone e segue tracce che ad altri sfuggono."],
+    ["Confidente di famiglia", "Arriva alle carte private e alle persone dietro le porte chiuse."],
+    ["Perito calligrafo", "Legge scritture, carta e timbri. Può esaminare tutto ciò che è appuntato sul quadro."]
+   ],
+   "2": [
+    ["Guida del caso", "Tieni i contatti con Scotland Yard, parli con il sovrintendente Briggs e guidi la riunione. In caso di parità decidi tu."],
+    ["Medico legale", "Parli da medico a medico, con il padrone di casa e più avanti con i colleghi. Tutto ciò che si può esaminare e misurare tocca a te."],
+    ["Reporter", "Tendi l’orecchio dove si chiacchiera: tra i vicini, dietro le quinte e nell’ufficio dello studio medico."],
+    ["Investigazioni private", "Segui le persone che entravano e uscivano da quella casa e controlli quello che raccontano."],
+    ["Confidente della scomparsa", "Conosci le amiche di Stella e le sue cose. Noti quello che manca, e quello che non dovrebbe mancare."],
+    ["Scrittura e radio", "Leggi lettere, timbri e messaggi radio. Puoi anche esaminare tutto ciò che è appuntato sul quadro."]
+   ],
+   "3": [
+    ["La stazione di polizia", "Parli con il tenente Keough e con il procuratore, presenti l’accusa e decidi in caso di parità."],
+    ["Scuola e università", "Segui tutto ciò che riguarda la Greenwood School e gli studenti del quartiere."],
+    ["Stampa e vicinato", "Senti quello che si dice per strada e in redazione."],
+    ["La pista del denaro", "Chiedi chi paga, chi compra e chi ci guadagna."],
+    ["Le case di Kenwood", "A te si aprono le porte del quartiere, dal salotto all’ingresso di servizio."],
+    ["Tracce e laboratorio", "Perlustri i luoghi e leggi i rapporti. Puoi anche esaminare tutto ciò che è appuntato sul quadro."]
+   ],
+   "4": [
+    ["Il commissariato", "Parli con l’ispettore Castel e segui le tracce al caffè e in banca."],
+    ["Valcreuse", "Indaghi in campagna: dal calzolaio, a scuola e alla casa sullo stagno."],
+    ["Stazione e giornali", "Conosci tariffe, giornali e annunci, e ne segui le tracce."],
+    ["Mobili e carte", "Scopri che fine hanno fatto i mobili e le carte delle scomparse."],
+    ["Opéra e cabaret", "Ti guardi intorno in Rue Lepic, parli con Eugénie Vasseur, che cerca sua figlia, e ascolti con attenzione ogni melodia."],
+    ["Rue Lepic", "Parli con Mathilde e Lucien e leggi le lettere di Hortense, anche quelle senza inchiostro."]
+   ],
+   "5": [
+    ["Tribunale e uffici", "Parli con il giudice Bellei, leggi i suoi verbali e segui le carte ufficiali."],
+    ["Clinica e tavolata", "Parli con il professor Valdori e con il dottor Conti e ti guardi intorno in clinica."],
+    ["Strada e botteghe", "Parli con Ginevra Malvolti, che fotografa tutto, e chiedi in giro per negozi e laboratori."],
+    ["La casa di Via Galliera", "Parli con la portinaia Argia ed esamini porte, finestre e bagagli."],
+    ["Le donne e i bambini", "Parli con Bruna, Livia e Nerina e guardi che cosa hanno conservato."],
+    ["Municipio e bisca", "Parli con Ruggero Valdori e con il dottor Baruzzi e leggi calendari, cambiali e ordinanze."]
+   ],
+   "6": [
+    ["L’obitorio", "Parli con il capitano Rourke e dai un’occhiata al Barge Office e all’obitorio."],
+    ["La «Lantern»", "Lavori con Harriet Boone. Chiede di prezzi, motivi e scritte piccole. Più tardi si aggiunge un uomo con un’anatra. E vai a trovare Mabel Pell nella prigione delle «Tombs»."],
+    ["Il «Comet»", "Hai Jasper Vale, la baracca di Pell e la prima pagina. Non credere alla carta niente di cui non hai rifatto i conti."],
+    ["Avenue A", "Parli con il sarto Albin Rehm e ti guardi intorno dove di solito si viene solo per una prova."],
+    ["Il molo", "Sei accanto a Johanna Lüders. Conosce Konrad, e legge i nodi come altri leggono le lettere."],
+    ["9ª Strada", "Vai alla pensione sulla 9ª Strada e al forno. Lì a tutti piace parlare degli altri. E all’obitorio parli con Josiah Marsh."]
+   ]
+  },
+  "es": {
+   "1": [
+    ["Inspector", "Dirige la investigación, presenta la acusación y decide en caso de empate."],
+    ["Médico forense", "Examina huellas y causas de la muerte."],
+    ["Reportero", "Oye rumores, conoce la ciudad y recibe noticias de la redacción."],
+    ["Detective", "Sigue a la gente y va tras pistas que a otros se les escapan."],
+    ["Allegado de la familia", "Tiene acceso a papeles privados y a quienes viven tras puertas cerradas."],
+    ["Perito calígrafo", "Lee letras, papeles y sellos. Puede examinar todo lo que hay en el tablero."]
+   ],
+   "2": [
+    ["Dirección del caso", "Mantienes el contacto con Scotland Yard, hablas con el superintendente Briggs y diriges la reunión. En caso de empate, decides tú."],
+    ["Médico de la policía", "Hablas de médico a médico, con el dueño de la casa y más tarde con sus colegas. Todo lo que se puede examinar y medir es cosa tuya."],
+    ["Reportero", "Escuchas allí donde se habla: en el vecindario, entre bastidores y en la oficina de la consulta."],
+    ["Detective", "Sigues a quienes entraban y salían de la casa, y compruebas lo que cuentan."],
+    ["Del círculo de la desaparecida", "Conoces a las amigas de Stella y sus cosas. Notas lo que falta y lo que no debería faltar."],
+    ["Escritura y radio", "Lees cartas, sellos y radiogramas. También puedes examinar todo lo que hay en el tablero."]
+   ],
+   "3": [
+    ["La comisaría", "Hablas con el teniente Keough y con el fiscal, presentas la acusación y decides en caso de empate."],
+    ["La escuela y la universidad", "Sigues todo lo que tiene que ver con la Greenwood School y con los estudiantes del barrio."],
+    ["La prensa y el vecindario", "Te enteras de lo que se dice en la calle y en la redacción."],
+    ["La pista del dinero", "Preguntas quién paga, quién compra y a quién le conviene."],
+    ["Las casas de Kenwood", "A ti se te abren las puertas del barrio, desde el salón hasta la entrada de servicio."],
+    ["Huellas y laboratorio", "Registras lugares y lees informes. También puedes examinar todo lo que hay en el tablero."]
+   ],
+   "4": [
+    ["La comisaría", "Hablas con el inspector Castel y sigues las pistas del café y del banco."],
+    ["Valcreuse", "Investigas en el campo: en el taller del zapatero, en la escuela y en la casa del estanque."],
+    ["Estación y periódicos", "Conoces las tarifas, los periódicos y los anuncios, y les sigues la pista."],
+    ["Muebles y papeles", "Averiguas qué ha sido de los muebles y los papeles de las desaparecidas."],
+    ["Ópera y cabaret", "Registras la Rue Lepic, hablas con Eugénie Vasseur, que busca a su hija, y escuchas con atención cada melodía."],
+    ["Rue Lepic", "Hablas con Mathilde y Lucien y lees las cartas de Hortense, también las que no llevan tinta."]
+   ],
+   "5": [
+    ["Juzgado y oficinas", "Hablas con el juez Bellei, lees sus actas y sigues la pista de los papeles oficiales."],
+    ["La clínica y la gran mesa", "Hablas con el profesor Valdori y con el doctor Conti y registras la clínica."],
+    ["La calle y las tiendas", "Hablas con Ginevra Malvolti, que lo fotografía todo, y preguntas en tiendas y talleres."],
+    ["La casa de Via Galliera", "Hablas con Argia, la portera, y examinas puertas, ventanas y equipajes."],
+    ["Las mujeres y los niños", "Hablas con Bruna, Livia y Nerina y miras qué han guardado."],
+    ["El ayuntamiento y la sala de juego", "Hablas con Ruggero Valdori y con el doctor Baruzzi y lees calendarios, pagarés y órdenes."]
+   ],
+   "6": [
+    ["La morgue", "Hablas con el capitán Rourke y echas un vistazo en la Barge Office y en la morgue."],
+    ["La «Lantern»", "Trabajas con Harriet Boone. Ella pregunta por precios, motivos y letra pequeña. Más tarde se suma un hombre con un pato. Y visitas a Mabel Pell en la cárcel de las «Tombs»."],
+    ["El «Comet»", "Tienes a Jasper Vale, la barraca de Pell y la primera plana. No le creas al papel nada que no hayas vuelto a calcular."],
+    ["Avenida A", "Hablas con el sastre Albin Rehm y echas un vistazo donde normalmente solo se va a probarse ropa."],
+    ["El muelle", "Estás al lado de Johanna Lüders. Ella conoce a Konrad, y lee los nudos como otros leen cartas."],
+    ["Calle 9", "Vas a la pensión de la calle 9 y a la panadería. Allí a todos les gusta hablar de los demás. Y en la morgue hablas con Josiah Marsh."]
+   ]
+  }
+ },
+ "qr": {
+  "de": {
+   "1": "29:1fc46f7f,104fe441,174e085d,174e575d,1744e45d,105cef41,1fd5557f,64c00,12dcd5a0,49411c9,11628a5e,c3bd7a6,b429deb,d2f9780,115240df,1882bdca,13e149a2,8b599e9,10445003,2bd6a63,137a11f4,179917,1fc4d552,105ff51c,174869f0,1751925e,1749821d,104f1b62,1fd84932",
+   "2": "29:1fd71e7f,105b9541,1747865d,1752d95d,174b6a5d,10449e41,1fd5557f,1c3d00,16e35b4b,1d2c9ff1,ed60466,1b1a661,1147ec2c,13bce647,8e4cee7,1e8333f2,d5dc79a,b88e82e,14cca1c4,4b65ba4,e419ffc,1e171f,1fdc5b5a,105a851b,174b19f7,1751e399,175d0c25,104a955a,1fdd470a",
+   "3": "29:1fc86f7f,104ae441,1744085d,1746575d,1747e45d,1053ef41,1fd5557f,c4c00,12d1d5a0,43311c9,127d8a5e,1532d7a6,1d709deb,9b19780,144140df,393bdca,2c749a2,51e99e9,1144d003,5086a63,14e711f4,189917,1fc0d552,1054f51c,174169f0,1750125e,1745421d,10455b62,1fdd8932",
+   "4": "29:1fcd6f7f,1042e441,1745085d,1749575d,1746e45d,1050ef41,1fd5557f,54c00,12d0d5a0,f8211c9,3de8a5e,1302d7a6,9729deb,160e9780,7c640df,1597bdca,1b7e49a2,12a99e9,155a1003,60b2a63,165511f4,1d9917,1fc9d552,1054f51c,174c69f0,1752925e,1744821d,104e1b62,1fd28932",
+   "5": "29:1fd21e7f,10539541,1746865d,175dd95d,174a6a5d,10479e41,1fd5557f,153d00,16e25b4b,169d9ff1,1f750466,781a661,545ec2c,c03e647,1b63cee7,88733f2,14e4c79a,fbce82e,10d261c4,7b51ba4,cf39ffc,1b171f,1fd55b5a,105a851b,174619f7,17536399,175ccc25,1041d55a,1fd2470a",
+   "6": "29:1fdd1e7f,105b9541,174c865d,1752d95d,17466a5d,10439e41,1fd5557f,133d00,16ee5b4b,17869ff1,18620466,d17a661,185cec2c,158ce647,1a76cee7,162533f2,12fbc79a,b9de82e,1346e1c4,6a25ba4,96b9ffc,11171f,1fde5b5a,1053851b,174919f7,175f6399,175bcc25,1047d55a,1fd4c70a"
+  },
+  "en": {
+   "1": "29:1fd61e7f,105d9541,174c865d,1752d95d,174b6a5d,10439e41,1fd5557f,1f3d00,16ec5b4b,14a89ff1,4fa0466,190fa661,1bd8ec2c,f07e647,3c5dee7,1e2e13f2,12e4e79a,521e82e,134231c4,4bf1ba4,9d29ffc,1c171f,1fd55b5a,1057851b,174e19f7,175c6399,175d0c25,1043555a,1fd2870a",
+   "2": "29:1fc56f7f,1049e441,1745085d,174e575d,1744e45d,105bef41,1fd5557f,54c00,12d3d5a0,d1011c9,1b4e8a5e,1485d7a6,1dd9deb,11949780,1a7350df,182f9dca,c5869a2,61c99e9,17cac003,2b42a63,14e911f4,159917,1fcdd552,1052f51c,174d69f0,175c125e,1749821d,1046db62,1fd78932",
+   "3": "29:1fc66f7f,1044e441,1745085d,1749575d,174be45d,1050ef41,1fd5557f,94c00,12d2d5a0,cac11c9,1f468a5e,71ad7a6,af69deb,c859780,1e7550df,1d9c9dca,1b6169a2,f9699e9,155ec003,4166a63,16ec11f4,109917,1fc2d552,1050f51c,174b69f0,1751925e,1742421d,104a9b62,1fd4c932",
+   "4": "29:1fd9c57f,10531b41,175ea25d,1749a85d,17504e5d,104c1041,1fd5557f,fb300,13f97f97,18a2ee36,44f20f4,1e952859,145e3741,c85687f,758fa75,14276235,872c308,141d6616,1beaaaa9,18aad59c,1ef4bbfe,1a6718,1fd17f58,105f0b13,175cc3fa,175ceda1,174928b7,104e249d,1fd16398",
+   "5": "29:1fc06f7f,1041e441,1744085d,1741575d,1745e45d,1058ef41,1fd5557f,c4c00,12d2d5a0,6a111c9,aed8a5e,12b5d7a6,15df9deb,e2b9780,9f450df,e2b9dca,15e169a2,22899e9,13d40003,1b76a63,165b11f4,109917,1fc4d552,1052f51c,174069f0,175e925e,1748421d,104d9b62,1fd88932",
+   "6": "29:1fcf6f7f,1049e441,174e085d,174e575d,1749e45d,105cef41,1fd5557f,a4c00,12ded5a0,7ba11c9,dfa8a5e,1823d7a6,8c69deb,17a49780,8e150df,10899dca,13fe69a2,60999e9,10408003,a02a63,13c311f4,1a9917,1fcfd552,105bf51c,174f69f0,1752925e,174f421d,104b9b62,1fde0932"
+  },
+  "fr": {
+   "1": "29:1fc56f7f,104be441,1746085d,174b575d,1743e45d,1054ef41,1fd5557f,94c00,12dbd5a0,6a511c9,eca8a5e,11abd7a6,15e19deb,1d819780,155c50df,16ad8dca,fc659a2,da899e9,135d5003,4a94a63,10c311f4,1a9917,1fc9d552,1057f51c,174a69f0,1755925e,174b821d,104f9b62,1fddc932",
+   "2": "29:1fd61e7f,105f9541,174f865d,1757d95d,174c6a5d,104c9e41,1fd5557f,133d00,16e45b4b,1f1d9ff1,117e0466,1c21a661,fe4ec2c,312e647,ceadee7,10ac03f2,117ad79a,e95e82e,17d5a1c4,2a27ba4,df89ffc,13171f,1fd15b5a,1052851b,174919f7,1755e399,175f0c25,104a155a,1fd8c70a",
+   "3": "29:1fd51e7f,10529541,174f865d,1750d95d,17436a5d,10479e41,1fd5557f,1f3d00,16e55b4b,1ea19ff1,15760466,fbea661,4cfec2c,1e03e647,8ecdee7,151f03f2,643d79a,71fe82e,1541a1c4,4003ba4,ffd9ffc,16171f,1fde5b5a,1050851b,174f19f7,17586399,1754cc25,1046555a,1fdb870a",
+   "4": "29:1fcc6f7f,1046e441,174d085d,174c575d,1741e45d,1058ef41,1fd5557f,a4c00,12d7d5a0,db311c9,1c768a5e,e92d7a6,17d19deb,6a09780,3c850df,1bb88dca,75959a2,43799e9,16431003,1f0a63,15ec11f4,109917,1fc4d552,105cf51c,174e69f0,1756925e,1746821d,104e9b62,1fd70932",
+   "5": "29:1fcf6f7f,104be441,174d085d,174b575d,174ee45d,1053ef41,1fd5557f,64c00,12d6d5a0,c0f11c9,187e8a5e,1d0dd7a6,1cfa9deb,1bb19780,7ce50df,1e0b8dca,106059a2,dbd99e9,14d71003,6bd4a63,17e911f4,159917,1fcbd552,105ef51c,174869f0,175b125e,174d421d,1042db62,1fd44932",
+   "6": "29:1fdc1e7f,105f9541,1744865d,1757d95d,17416a5d,104b9e41,1fd5557f,1c3d00,16e95b4b,15b79ff1,7ca0466,1087a661,6ffec2c,522e647,1e78dee7,180a03f2,edcd79a,e80e82e,105fe1c4,b67ba4,ad29ffc,1c171f,1fd35b5a,105b851b,174b19f7,175b6399,1759cc25,1047555a,1fd1470a"
+  },
+  "it": {
+   "1": "29:1fd7c57f,10591b41,1752a25d,174ba85d,175f4e5d,10441041,1fd5557f,eb300,13ff7f97,b9dee36,1cf20f4,189d2859,8ea3741,1d1b687f,1df2fa75,17894235,194af308,1f346616,1dc4eaa9,1ca2859c,1a6d9bfe,1a6718,1fd97f58,105e0b13,1750c3fa,175f6da1,1742a8b7,1046649d,1fde2398",
+   "2": "29:1fc26f7f,104ee441,1742085d,174b575d,1749e45d,105fef41,1fd5557f,74c00,12d9d5a0,153911c9,c728a5e,db4d7a6,1f599deb,1b2b9780,164d50df,1694bdca,15ff59a2,4aa99e9,14fac003,20a3a63,155f31f4,1f9917,1fc8d552,1058f51c,174569f0,175c925e,174f021d,104f9b62,1fd20932",
+   "3": "29:1fc16f7f,1043e441,1742085d,174c575d,1746e45d,1054ef41,1fd5557f,b4c00,12d8d5a0,148511c9,87a8a5e,1e2bd7a6,14729deb,63a9780,124b50df,1327bdca,2c659a2,d2099e9,166ec003,4a87a63,175a31f4,1a9917,1fc7d552,105af51c,174369f0,1751125e,1744c21d,1043db62,1fd14932",
+   "4": "29:1fc46f7f,104be441,1743085d,1743575d,1747e45d,1057ef41,1fd5557f,24c00,12d9d5a0,1f3411c9,19d98a5e,181bd7a6,709deb,19859780,1cc50df,523bdca,1b7f59a2,91499e9,12700003,7ab3a63,15e831f4,1f9917,1fced552,105af51c,174e69f0,1753925e,1745021d,10489b62,1fde4932",
+   "5": "29:1fc76f7f,1046e441,1743085d,1744575d,1748e45d,105cef41,1fd5557f,e4c00,12d8d5a0,1e8811c9,1dd18a5e,b84d7a6,b5b9deb,4949780,5ca50df,90bdca,c4659a2,9e99e9,10e40003,1097a63,17ed31f4,1a9917,1fc1d552,1058f51c,174869f0,175e125e,174ec21d,1044db62,1fdd0932",
+   "6": "29:1fc86f7f,104ee441,1749085d,174b575d,1744e45d,1058ef41,1fd5557f,84c00,12d4d5a0,1f9311c9,1ac68a5e,112d7a6,16429deb,1d1b9780,4df50df,1e32bdca,a5959a2,4bf99e9,13708003,1e3a63,127531f4,109917,1fcad552,1051f51c,174769f0,1752125e,1749c21d,1042db62,1fdb8932"
+  },
+  "es": {
+   "1": "29:1fcf6f7f,104be441,174f085d,174f575d,1742e45d,105def41,1fd5557f,a4c00,12ddd5a0,c2a11c9,13ed8a5e,191dd7a6,11f59deb,18979780,11ca40df,b878dca,10c459a2,2a699e9,137d4003,5156a63,125511f4,189917,1fc8d552,105df51c,174469f0,175e125e,174d821d,10461b62,1fdb4932",
+   "2": "29:1fc06f7f,1043e441,1745085d,1740575d,174ee45d,1059ef41,1fd5557f,c4c00,12d1d5a0,d3111c9,14fa8a5e,138bd7a6,cec9deb,1189780,10df40df,15258dca,16db59a2,68799e9,10e9c003,4022a63,17cd11f4,129917,1fc3d552,1054f51c,174b69f0,1752125e,174a821d,10401b62,1fddc932",
+   "3": "29:1fdf1e7f,10529541,1746865d,1754d95d,17426a5d,104e9e41,1fd5557f,1c3d00,16e35b4b,142e9ff1,8510466,708a661,dbec2c,1b15e647,c7acee7,83503f2,1941d79a,811e82e,1561b1c4,5bc1ba4,d6b9ffc,14171f,1fdf5b5a,105a851b,174119f7,1753e399,1752cc25,104fd55a,1fdd070a",
+   "4": "29:1fda1e7f,105a9541,1747865d,175bd95d,17436a5d,104d9e41,1fd5557f,153d00,16e25b4b,1f9f9ff1,19f20466,138a661,14d9ec2c,4aae647,1ffdcee7,1e3103f2,f8d79a,c25e82e,117f71c4,6bf5ba4,fd99ffc,11171f,1fd65b5a,105a851b,174c19f7,17516399,17530c25,1044955a,1fd2070a",
+   "5": "29:1fc91e7f,104cf841,175a305d,175cd95d,1757075d,105b2841,1fd5557f,125000,17ceed7c,1e239ff1,b6169d0,98a10ba,1ff2ec2c,f208bf1,d6783c,1b8203f2,15aba2c,1e825ef5,13eb71c4,16867612,16f129f7,14171f,1fc2375c,10553310,175a19f7,17578e2f,17557afe,1048d55a,1fda2abc",
+   "6": "29:1fca6f7f,1043e441,174e085d,1740575d,1743e45d,105eef41,1fd5557f,34c00,12dcd5a0,79b11c9,24e8a5e,1f2dd7a6,5f79deb,7289780,24d40df,1d838dca,97d59a2,69299e9,17638003,6162a63,10e711f4,1d9917,1fc1d552,105df51c,174969f0,175c925e,174c421d,104d5b62,1fd44932"
+  }
+ },
+ "de": {
+  "slug": "krimiabend-planen",
+  "fuss": "Krimiabend planen mit Druckset",
+  "auf_tag": "Heute Abend mit Freunden? Plan den Krimiabend mit Einladungen zum Ausdrucken:",
+  "verweis": {
+   "h": "Oder alles auf Papier?",
+   "p": "Aus deiner Gästeliste werden Einladungen wie aus einem anderen Jahrhundert, dazu Platzkarten, Menükarten, Urkunden und ein Ablauf für den ganzen Abend. Kostenlos, zum Ausdrucken.",
+   "btn": "Krimiabend mit Druckset planen"
+  },
+  "title": "Krimiabend planen: Einladungen zum Ausdrucken | Truth Files",
+  "description": "Krimiabend zu Hause planen: Namen und Uhrzeit eintippen, fertig sind Zeitplan, Einladungen, Platzkarten und Menü zum Ausdrucken. Gratis, für 2 bis 12.",
+  "h1": "Krimiabend planen, mit Einladungen aus einer anderen Zeit",
+  "lead": "Tipp ein, wer kommt und wann es losgeht. Du bekommst einen Ablauf auf die Minute und ein Druckset mit den Namen deiner Gäste, vom Telegramm bis zur Urkunde. Durch den Fall führt die App. Darum kannst auch du mitermitteln.",
+  "btn": "Tisch für heute eröffnen",
+  "btn_plan": "Abend planen",
+  "faecher_alt": "Sechs gedruckte Einladungen auf einem dunklen Holztisch: Telegramm von 1907, Theaterzettel von 1910, Karte einer Flüsterkneipe von 1924, blaue Rohrpostkarte von 1919, Plakat von 1902 und Zeitungsseite von 1897",
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "Planer und Druckset gratis, ohne Anmeldung"],
+   ["Personen", "2 bis 12, ideal sind 4 bis 6"],
+   ["Dauer", "der Fall 1,5 bis 3 Stunden, mit drei Gängen rund viereinhalb"],
+   ["Im Druckset", "Einladungen, Platzkarten, Speisekarten, Verdachtszettel, Urkunden, Ablaufplan"],
+   ["Papier", "A4 oder US Letter"],
+   ["Fälle", "sechs, von 1897 bis 1924"],
+   ["Alter", "ab 16"]
+  ],
+  "pl": {
+   "h": "Wer kommt, und wann geht es los?",
+   "p": "Alles darunter passt sich deinen Angaben an. Sie bleiben auf deinem Gerät.",
+   "fall": "Welcher Fall soll auf den Tisch?",
+   "tag": "Tag",
+   "zeit": "Beginn",
+   "ort": "Ort",
+   "ort_probe": "Lindenstraße 8, 2. Stock",
+   "wirt": "Wer lädt ein?",
+   "wirt_probe": "Karla",
+   "gaeste": "Gäste",
+   "gaeste_hilfe": "Bis zu zwölf Namen, auch deinen eigenen, wenn du mitspielst.",
+   "neu": "Name",
+   "dazu": "Hinzufügen",
+   "weg": "{name} entfernen",
+   "voll": "Zwölf Leute passen an einen Tisch. Für mehr eröffnet ihr zwei Tische zum selben Fall.",
+   "einer": "Mindestens zwei Leute braucht ihr.",
+   "essen": "Dazu gibt es",
+   "essen_a": [["gaenge", "Drei Gänge"], ["buffet", "Buffet oder Snacks"], ["pur", "Nur den Fall"]],
+   "fuer": "Einladung für",
+   "vor": "Nächster Gast",
+   "zurueck": "Voriger Gast",
+   "losung": "Andere Losung",
+   "bild": "Einladung für {name}, {stil}",
+   "stile": {
+    "1": "Telegramm von 1907",
+    "2": "Theaterzettel von 1910",
+    "3": "Karte einer Flüsterkneipe von 1924",
+    "4": "Rohrpost aus Paris von 1919",
+    "5": "Plakat von 1902",
+    "6": "Zeitungsseite von 1897"
+   },
+   "probe": ["Emma", "Jonas", "Mia", "Felix", "Lena", "Theo"],
+   "zudruck": "Druckset ansehen",
+   "zulink": "Als Link verschicken",
+   "mappe": "Mappe: {mappe}",
+   "leeren": "Alles leeren",
+   "muster": "Noch mit Beispielnamen. Schreib deinen ersten Gast auf die Liste.",
+   "ohne": "Der Planer braucht JavaScript. Ohne ihn stehen hier der Ablauf für einen Beginn um 19:30 Uhr, die acht Schritte und sechs Abende zum Nachmachen."
+  },
+  "ab": {
+   "h": "Der Abend auf die Minute",
+   "p": "So könnte es laufen. Dauert das Essen länger, wartet der Fall auf euch.",
+   "ende": "Gegen {zeit} kennt ihr die Wahrheit. Oder ihr habt jemanden zu Unrecht angeklagt.",
+   "min": "{n} Min.",
+   "schieb": "Uhr drehen",
+   "zeit": "Uhr",
+   "s": {
+    "an": ["Ankommen", "Mäntel ab, Gläser voll. Alle suchen ihre Platzkarte. Auf der Rückseite steht, welche Mappe dazugehört."],
+    "eins": ["Vorspeise", "Noch redet niemand über Mord. Finde heraus, wer zum ersten Mal ermittelt und wer immer alles besser weiß."],
+    "tisch": ["Tisch eröffnen", "Du öffnest den Tisch an deinem Gerät und sagst den Code aus vier Buchstaben an. Alle treten bei und nehmen ihre Mappe."],
+    "akt1": ["Akt I", "Erst ermitteln alle für sich, dann legt ihr zusammen, was ihr habt. Dieser Akt ist für den ganzen Tisch gratis."],
+    "zettel": ["Erster Verdacht", "Verdachtszettel ausfüllen, falten, einsammeln. Kein Name wird laut gesagt."],
+    "zwei": ["Hauptgang", "Jetzt darf gestritten werden, nur nicht über das Essen."],
+    "pause": ["Pause", "Teller auffüllen, Fenster auf, einmal die Pinnwand ansehen."],
+    "akt2": ["Akt II", "Neue Zeugen, neue Widersprüche. Ab hier braucht ihr den Fall, einmal für alle."],
+    "drei": ["Nachtisch", "Die letzte ruhige Minute, um die eigene Theorie heimlich zu ändern."],
+    "akt3": ["Akt III und Anklage", "Alle füllen die Anklage geheim aus. Dann deckt ihr auf und einigt euch auf eine einzige."],
+    "ende": ["Auflösung", "Erst die Wahrheit, dann die Zettel: Lest die ersten Verdächtigungen vor und verteilt die Urkunden."]
+   }
+  },
+  "dr": {
+   "h": "Das Druckset mit euren Namen",
+   "p": "Jedes Stück sieht aus, als käme es aus dem Jahr eures Falls. Such dir aus, was du brauchst.",
+   "teile": {
+    "einladung": ["Einladungen", "eine je Gast, 12 mal 16,8 Zentimeter"],
+    "platz": ["Platzkarten", "vorn der Name, hinten die Mappe"],
+    "menue": ["Speisekarten", "Gänge und Akte im Wechsel"],
+    "verdacht": ["Verdachtszettel", "nach Akt I ausfüllen und verschließen"],
+    "urkunde": ["Urkunden", "vier Stück, für die Auflösung"],
+    "plan": ["Ablaufplan", "eine Seite für dich, mit allen Uhrzeiten"]
+   },
+   "essen_h": "Was steht auf der Speisekarte?",
+   "gang": ["Vorspeise", "Hauptgang", "Nachtisch"],
+   "buffet": "Vom Buffet",
+   "vorschlag": "Vorschlag passend zu {jahr}",
+   "papier": "Papier",
+   "papier_a": [["a4", "A4"], ["letter", "US Letter"]],
+   "ton": "Grund",
+   "ton_a": [["farbe", "Papier wie damals"], ["weiss", "Weiß, spart Tinte"]],
+   "knopf": "Druckset als PDF laden",
+   "seiten": "{n} Seiten",
+   "laeuft": "Zeichne Seite {i} von {n}",
+   "fertig": "Fertig. Das PDF hat {n} Seiten.",
+   "nichts": "Wähl mindestens ein Stück aus.",
+   "fehler": "Das PDF ist nicht zustande gekommen. Versuch es mit weniger Stücken oder an einem Rechner.",
+   "datei": "Krimiabend",
+   "hilfe": "Beim Drucken „Tatsächliche Größe“ wählen und an den dünnen Linien schneiden. Normales Papier genügt, mit 160 Gramm stehen die Platzkarten besser.",
+   "blatt": "Seite {i}: {was}",
+   "erst": "Auf den Karten stehen noch Beispielnamen. Trag zuerst mindestens zwei Gäste ein.",
+   "erst_wirt": "Es fehlt noch, wer einlädt.",
+   "erst_ort": "Es fehlt noch der Ort. „Bei mir“ genügt.",
+   "noch": "Noch einmal laden",
+   "teilen": "Teilen",
+   "schneiden": "An den dünnen Linien ausschneiden.",
+   "falten": "Ausschneiden und an der gestrichelten Linie falten."
+  },
+  "li": {
+   "h": "Einladung aufs Handy",
+   "p": "Für alle ohne Briefkasten in der Nähe: Jeder Gast bekommt einen eigenen Link zur eigenen Einladung. Die Angaben stehen im Link selbst, wir speichern nichts.",
+   "teilen": "Teilen",
+   "kopieren": "Link kopieren",
+   "kopiert": "Kopiert",
+   "ansehen": "Ansehen",
+   "text": "{name}, für dich ist etwas angekommen:",
+   "leer": "Sobald oben deine Gäste, dein Name und der Ort stehen, erscheinen hier die Links."
+  },
+  "ga": {
+   "von": "{gastgeber} hat dir etwas geschickt.",
+   "auf": "Umdrehen",
+   "zu": "Rückseite",
+   "dabei": "Ich komme",
+   "dabei_text": "Ich komme! {tag}, {zeit}. Und ich verdächtige jetzt schon alle.",
+   "kalender": "In den Kalender",
+   "kal_titel": "Krimiabend: {fall}",
+   "kal_text": "Bring ein geladenes Handy mit. Installieren musst du nichts.",
+   "worum": "Worum geht es in dem Fall?",
+   "selbst": "Selbst einen Abend planen",
+   "mit": "Bring ein geladenes Handy mit. Installieren musst du nichts, und Schauspielern muss auch niemand.",
+   "kaputt": "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.",
+   "rueck": "Für"
+  },
+  "sc_h": "Krimiabend zu Hause ausrichten: acht Schritte",
+  "sc": [
+   [
+    "Einen Fall aussuchen, den niemand kennt",
+    "Sechs stehen zur Wahl, jeder mit einer wahren Geschichte im Rücken. Für die erste Runde passt [[fall1|„Der Bräutigam von Silberberg“]]: überschaubar, atmosphärisch und mit 2,99 € am günstigsten. Wer Zeitungen, Hafenluft und schnelle Dialoge mag, nimmt [[fall6|„Das Extrablatt von Manhattan“]]."
+   ],
+   [
+    "Vier bis sechs Leute einladen",
+    "Dann hält jeder genau eine Mappe. Zu zweit oder zu dritt bekommt jeder mehrere, ab sieben teilt ihr euch zu zweit ein Gerät. Verschick die Einladungen etwa zwei Wochen vorher. Dann bleibt Zeit, einen alten Hut aufzutreiben."
+   ],
+   [
+    "Etwas kochen, das warten kann",
+    "Aufläufe, Eintöpfe und kalte Nachspeisen sind die besten Komplizen. Alles, was auf die Minute fertig sein muss, wird genau dann fertig, wenn der wichtigste Zeuge redet."
+   ],
+   [
+    "Das Jahrzehnt auf den Tisch holen",
+    "Eine Kulisse braucht niemand. Tischtuch, Kerzen und Musik aus dem richtigen Jahr genügen. Verkleiden darf sich, wer mag. Für den besten Auftritt gibt es eine Urkunde."
+   ],
+   [
+    "Am Vortag drucken und schneiden",
+    "Platzkarten falten, Speisekarten verteilen, Verdachtszettel und Stifte bereitlegen. Ein paar Umschläge oder etwas Siegellack machen aus den Zetteln eine kleine Zeremonie."
+   ],
+   [
+    "Den Ton prüfen",
+    "Die Zeugen sprechen. Ein Lautsprecher in der Tischmitte lohnt sich darum mehr als jede Dekoration. Leg außerdem zwei Ladekabel hin. Irgendein Handy hat immer nur noch elf Prozent."
+   ],
+   [
+    "Am Abend den Tisch eröffnen",
+    "Du öffnest [[tisch|den Tisch für die Gruppe]] und sagst den Code an. Ab da führt die App: Sie verteilt die Mappen, lässt die Zeugen reden und behält die Uhr im Fall im Blick. Du bist so ahnungslos wie alle anderen."
+   ],
+   [
+    "Mit den Zetteln aufhören",
+    "Nach der Auflösung lest ihr vor, wen jeder nach Akt I verdächtigt hat. Das ist fast immer lustiger als das Urteil selbst. Dann werden die Urkunden vergeben, gern mit Rede."
+   ]
+  ],
+  "ve_h": "Rollenspiel mit Mörder am Tisch oder alle gegen den Fall?",
+  "ve_p": "Klassische Krimisets verteilen Rollen, und jemand am Tisch war es. Hier sitzen die Ermittler am Tisch und die Verdächtigen in der Akte. Beides kann ein großartiger Abend sein, nur nicht für jede Runde.",
+  "ve": [
+   ["", "Klassisches Rollenspielset", "Ermitteln mit Truth Files"],
+   ["Was ihr tut", "eine Rolle spielen, lügen, verdächtigen", "Beweise prüfen, Zeugen verhören, kombinieren"],
+   ["Wie viele", "meist eine feste Zahl, jede Rolle muss besetzt sein", "2 bis 12, auch wenn jemand kurzfristig absagt"],
+   ["Spielleitung", "oft kennt eine Person die Lösung", "niemand, die App leitet und alle rätseln mit"],
+   ["Vorbereitung", "Rollen vorab verteilen, oft auch Kostüme", "keine, das Druckset ist ein Extra"],
+   ["Passt zu", "Leuten, die gern im Mittelpunkt stehen", "Leuten, die gern recht behalten"]
+  ],
+  "ep_h": "Sechs Abende, sechs Jahre",
+  "ep_p": "Essen, Musik und Garderobe zu jedem Fall. Alles davon gab es im jeweiligen Jahr wirklich.",
+  "ep": {
+   "1": [
+    "Sachsen, 1907",
+    "Kartoffelsuppe, Sauerbraten mit Rotkohl, danach Quarkkeulchen mit Apfelmus.",
+    "Walzer. „Gold und Silber“ schrieb Franz Lehár 1902 für einen Wiener Ball.",
+    "Stehkragen, Taschenuhr, hochgeschlossene Bluse. Schwarz geht immer."
+   ],
+   "2": [
+    "London, 1910",
+    "Gurkensandwiches, Pie mit Fleisch oder Pilzen, danach Trifle aus der großen Schüssel.",
+    "Gassenhauer aus den Varietés, etwa „I Do Like to Be Beside the Seaside“, seit 1909 auf Platte.",
+    "Hut mit Feder, Handschuhe, Melone. Je größer der Hut, desto besser das Alibi."
+   ],
+   "3": [
+    "Chicago, 1924",
+    "Caesar Salad, der im Juli 1924 in Tijuana erfunden worden sein soll, danach Steak oder Ofenkartoffeln. Ginger Ale in Teetassen, wie in mancher Flüsterkneipe.",
+    "Gershwins „Rhapsody in Blue“, uraufgeführt im Februar 1924.",
+    "Perlenkette, Topfhut, Hosenträger. Und immer eine Hand an der Hutkrempe."
+   ],
+   "4": [
+    "Paris, 1919",
+    "Zwiebelsuppe, Croque-Monsieur vom Blech, danach Mousse au Chocolat.",
+    "Akkordeon oder Chansons aus der Zeit kurz nach dem Krieg.",
+    "Dunkler Mantel, Schal, schmaler Hut. Der Regenschirm bleibt griffbereit."
+   ],
+   "5": [
+    "Bologna, 1902",
+    "Mortadella und Oliven, Tagliatelle al ragù, danach Reiskuchen oder Eis.",
+    "Enrico Caruso. Im April 1902 sang er in Mailand die Aufnahmen, die ihn berühmt machten.",
+    "Weißer Kragen, Weste, Fächer. Zwei Gläser auf dem Tisch wirken sofort verdächtig."
+   ],
+   "6": [
+    "New York, 1897",
+    "Waldorfsalat, 1896 im Hotel Waldorf zum ersten Mal serviert, Muschelsuppe oder Brezeln, danach Apfelkuchen.",
+    "Sousas Marsch „The Stars and Stripes Forever“, uraufgeführt im Mai 1897.",
+    "Schiebermütze, Notizblock, Bleistift hinter dem Ohr."
+   ]
+  },
+  "ep_w": ["Auf dem Tisch", "Im Ohr", "Am Leib"],
+  "ep_zu": "Zum Fall",
+  "ep_nimm": "Diesen Abend planen",
+  "pa_h": "Wenn etwas dazwischenkommt",
+  "pa": [
+   ["Jemand sagt kurzfristig ab", "Die sechs Mappen verteilen sich auf alle, die da sind. Nur eine Platzkarte bleibt übrig."],
+   ["Jemand kommt zu spät", "Bis zum Ende von Akt I steigt man noch mit dem eigenen Gerät ein. Danach setzt sich der Gast zu jemandem dazu."],
+   ["Ein Handy gibt auf", "Nach drei Minuten ohne Verbindung kann jemand anderes die Mappe übernehmen. Der Fall geht weiter."],
+   ["Der Braten braucht länger", "Kein Problem. Der Tisch bleibt offen, auch über Nacht. Erst nach sieben Tagen ohne Spielzug wird er abgeräumt."],
+   ["Jemand kennt den Fall schon", "Dann nehmt einen anderen. Es gibt sechs, und in jedem ist Akt I gratis."],
+   ["Ihr seid mehr als zwölf", "Eröffnet zwei Tische zum selben Fall und vergleicht am Ende die Anklagen. Das Druckset machst du einfach zweimal."]
+  ],
+  "faq_h": "Fragen vor dem Krimiabend",
+  "faq": [
+   {
+    "q": "Was kostet der Abend?",
+    "a": "Planer, Einladungen und Druckset sind gratis, ohne Anmeldung. Beim Spielen ist Akt I für den ganzen Tisch frei. Danach zahlt eine Person einmal für alle: 2,99 € für Fall 1, 4,99 € für jeden anderen Fall."
+   },
+   {
+    "q": "Wie lange dauert ein Krimiabend?",
+    "a": "Der Fall selbst braucht 1,5 bis 3 Stunden. Mit drei Gängen dazwischen seid ihr rund viereinhalb Stunden beschäftigt, mit Buffet gut drei."
+   },
+   {
+    "q": "Wie viele Gäste sind ideal?",
+    "a": "Vier bis sechs, dann hat jeder eine eigene Mappe. Es geht ab zwei und bis zwölf. Ab sieben teilt man sich zu zweit ein Gerät."
+   },
+   {"q": "Muss jemand den Abend leiten?", "a": "Nein. Die App führt durch den Fall und kennt als Einzige die Lösung. Wer einlädt, ermittelt mit."},
+   {
+    "q": "Müssen sich die Gäste verkleiden oder schauspielern?",
+    "a": "Nein. Ihr spielt Ermittler, also euch selbst mit Notizblock. Ein Hut schadet trotzdem nie."
+   },
+   {
+    "q": "Gibt es auch die Akten zum Ausdrucken?",
+    "a": "Ja, die Fallakten mit Mappen und Beweisblättern gehören zum gekauften Fall. Alles dazu steht auf der Seite [[druck|Krimispiel zum Ausdrucken]]."
+   },
+   {
+    "q": "Kann die ganze Runde auch online spielen?",
+    "a": "Ja. Startet einen Videoanruf, verschickt die Einladungen als Link und nennt den Code. Mehr dazu unter [[gruppe|Krimiabend mit Freunden]]."
+   },
+   {
+    "q": "Werden die Namen meiner Gäste gespeichert?",
+    "a": "Nur in deinem Browser, damit du später weitermachen kannst. An uns geht nichts davon. Auch im Einladungslink stehen die Angaben an einer Stelle, die der Browser nicht an unseren Server überträgt."
+   },
+   {"q": "Eignet sich das für Kinder oder einen Teenagergeburtstag?", "a": "Die Fälle sind für Leute ab 16. Für jüngere Gäste passen sie nicht."}
+  ],
+  "schluss_h": "Der Tisch ist gedeckt. Fehlt nur noch der Verdacht.",
+  "plan": {
+   "h": "Ablauf für {gastgeber}",
+   "fall": "Fall",
+   "vorher_h": "Vorher",
+   "vorher": [
+    ["2 Wochen", "Einladungen verschicken"],
+    ["3 Tage", "einkaufen, an Kerzen denken"],
+    ["1 Tag", "Set drucken, schneiden, falten"],
+    ["1 Stunde", "Geräte und Lautsprecher laden, Musik an"]
+   ],
+   "abend_h": "Der Abend",
+   "griff_h": "In Griffweite",
+   "griff": ["Verdachtszettel und Stifte", "ein Umschlag für die Zettel", "Urkunden, noch verdeckt", "Streichhölzer für die Kerzen"],
+   "code": "Unser Code",
+   "wlan": "WLAN",
+   "wer_h": "Mappen",
+   "qr": "Tisch eröffnen",
+   "qr_p": "Am Abend scannen, Fall wählen, Code ansagen.",
+   "seite": "truthfiles.app"
+  },
+  "ka": {
+   "zeichen": ["„", "“"],
+   "uhr": "Uhr",
+   "fuss1": "Zum Fall „{titel}“, zu spielen auf truthfiles.app",
+   "stil": {
+    "1": {"text": "{gast} = EIN BRÄUTIGAM IST TOT = SEINE MUTTER GLAUBT NICHT AN SCHICKSAL = KOMM {tagtele} {zeitlang} = {ort} = BRING HANDY UND VERSTAND = KEIN WORT ZU NIEMANDEM = {gastgeber}"},
+    "2": {"oben": "Besitz und Direktion: {gastgeber}", "stern": "Der Stern des Abends", "wo": "Eben noch auf der Bühne.", "fall": "Eine Frau, die jeder kannte, verschwindet, und monatelang wundert sich niemand.", "platz": "Platz", "mit": "Mitbringen: ein geladenes Handy und keinerlei Vertrauen.", "nummern": ["„Der lebende Lügendetektor“", "„Zwölf Fragen in einem Atemzug“", "„Hellsehen bei Kerzenlicht“", "„Das unfehlbare Bauchgefühl“", "„Verhör auf dem Drahtseil“", "„Die große Unschuldsmiene“", "„Drei Verdächtige auf einmal, ohne Netz“", "„Falsche Fährten, garantiert handgelegt“", "„Das Gedächtnis ohne Boden“", "„Kombinieren mit verbundenen Augen“", "„Das Echo der letzten Lüge“", "„Die Kunst, im richtigen Moment zu schweigen“"]},
+    "3": {"klopfen": "Dreimal klopfen. Losung:", "gibt": "Es gibt Ginger Ale, Gerüchte und mindestens eine falsche Fährte.", "gilt": "Diese Karte gilt für", "haus": "Haus {gastgeber}"},
+    "4": {"text": ["{gast},", "eine Schwester ist verschwunden, und ihr Verlobter hat kein Gesicht. Komm am {tagsatz} zu mir: {zeitlang}, {ort}.", "Bring dein Handy mit und einen klaren Kopf. Verbrenn diese Karte. Oder heb sie gut auf.", "{gastgeber}"], "haendig": "persönlich, von Hand zu Hand", "eilt": "Eilt sehr!", "fuss": "Zum Fall „{titel}“, zu spielen auf truthfiles.app"},
+    "5": {"unter": "Eine verschlossene Tür. Zwei Gläser. Zu viele Geständnisse.", "platz": "Bei {gastgeber} ist ein Platz reserviert für {gast}"},
+    "6": {"ohr1": "Heute mit Nachtisch", "ohr2": "Extra! Extra!", "nr": "Nr. 1897", "preis": "Ein Cent", "schlag": ["{gast} WEISS ZU VIEL", "{gast} SCHWEIGT NOCH", "WAS SAH {gast}?", "{gast} GLAUBT KEIN WORT", "ALLE FRAGEN {gast}", "{gast} IM KREUZVERHÖR"], "unter": "{gastgeber} bittet zu Tisch. Noch vor dem Nachtisch steht jemand unter Verdacht.", "bild": "Am Pier wartet der Stapel von morgen. Nur einer fehlt.", "bericht": "NEW YORK, 1897. Ein Toter, den die Zeitung schon kennt. Ein Ehemann, der nicht am Pier steht. Und eine Stadt, die lieber liest als nachfragt. Unsere Redaktion hat genug davon und setzt {gast} mit einigen hellen Köpfen an einen Tisch. Dort liegen die Akten offen, die Verdächtigen reden, und am Ende müssen sich alle festlegen. Das Essen ist echt. Der Fall ist es fast.", "stimmen": "Stimmen vom Tatort", "auch": "Ebenfalls am Tisch:", "anzeige": ["Verloren", "Ein Alibi, dunkelblau, kaum getragen. Finderlohn: ein Stück Kuchen."], "wann": "Wann", "wo": "Wo", "wer": "Wer lädt ein", "mit": "Mitbringen", "mitwas": "Hunger, Handy und Zweifel", "zitate": ["„Ich war den ganzen Abend am Buffet.“", "„Fragen Sie lieber die anderen.“", "„Mir ist nichts aufgefallen. Gar nichts.“", "„Ich hatte gleich so ein Gefühl.“", "„Das Alibi war schon da, als ich kam.“", "„Ich sage nur: der Regenschirm.“", "„Das habe ich in der Zeitung gelesen.“", "„Ich notiere mir das. Alles.“", "„So viel Zufall gibt es nicht.“", "„Ich war nie in der Nähe des Piers.“", "„Erst das Dessert, dann mein Anwalt.“", "„Schreiben Sie: kein Kommentar.“"]}
+   },
+   "losungen": [
+    "Tante Olga zahlt",
+    "Der Kanarienvogel singt",
+    "Zwei Zitronen, kein Zucker",
+    "Wir kommen wegen des Klaviers",
+    "Der Regen war es nicht",
+    "Grüße vom falschen Hut",
+    "Ich bin nur der Nachtisch",
+    "Die Katze weiß Bescheid"
+   ],
+   "set": {
+    "karte": {"1": "Dieser Platz ist besetzt mit", "2": "Heute persönlich an diesem Tisch", "3": "Eingelassen gegen Losung", "4": "en mains propres", "5": "Hier sitzt und schweigt", "6": "Extra! Eben eingetroffen:"},
+    "zeile6": "Kein Kommentar, aber Hunger",
+    "deine": "Deine Mappe",
+    "teilt": "Ihr teilt sie euch: du und {name}.",
+    "menue": "Speisekarte",
+    "bei": "Gekocht und verdächtigt wird bei {gastgeber}.",
+    "bei2": "Ein Abend bei {gastgeber}",
+    "verdacht": "Mein erster Verdacht",
+    "von": "aufgeschrieben von {gast}, gleich nach Akt I",
+    "saetze": ["Es war", "Das verrät mir:"],
+    "sicher": "So sicher bin ich:",
+    "stufen": ["nur so ein Gefühl", "ziemlich", "ich setze meinen Nachtisch"],
+    "falten": "Falten, verschließen, abgeben. Geöffnet wird erst nach dem Urteil.",
+    "verliehen": "Im Namen der ganzen Runde",
+    "name": "Name",
+    "urkunden": [["Beste Spürnase", "für den ersten Verdacht, der am Ende wirklich stimmte"], ["Kühnste Theorie", "für eine Erklärung, an die sonst niemand gedacht hätte, und zwar aus gutem Grund"], ["Schärfste Frage", "für die eine Frage, nach der es am Tisch still wurde"], ["Bester Auftritt", "für Hut, Haltung und ein Alibi aus einem anderen Jahrhundert"]],
+    "akte": ["Akt I: Die Mappen", "Akt II: Die Verhöre", "Akt III: Die Anklage"]
+   },
+   "menue": {
+    "1": ["Kartoffelsuppe mit Majoran", "Sauerbraten, Klöße, Rotkohl", "Quarkkeulchen mit Apfelmus"],
+    "2": ["Gurkensandwiches", "Pie mit Fleisch oder Pilzen", "Trifle aus der großen Schüssel"],
+    "3": ["Caesar Salad", "Steak und Ofenkartoffeln", "Schokoladenkuchen"],
+    "4": ["Zwiebelsuppe", "Croque-Monsieur vom Blech", "Mousse au Chocolat"],
+    "5": ["Mortadella und Oliven", "Tagliatelle al ragù", "Reiskuchen"],
+    "6": ["Waldorfsalat", "Muschelsuppe und Brezeln", "Apfelkuchen"]
+   }
+  }
+ },
+ "en": {
+  "slug": "how-to-host-a-murder-mystery-party",
+  "fuss": "Host a murder mystery party",
+  "auf_tag": "Friends coming over tonight? Plan a murder mystery party with printable invitations:",
+  "verweis": {
+   "h": "Want it all on paper?",
+   "p": "Your guest list turns into invitations from another century, along with place cards, menus, awards and a schedule for the whole party. Free and ready to print.",
+   "btn": "Plan a party with the printable kit"
+  },
+  "title": "How to Host a Murder Mystery Party: Free Printable Kit",
+  "description": "Plan a murder mystery party at home: type in names and a start time, get a schedule, invitations, place cards and menus to print. Free, for 2 to 12.",
+  "h1": "How to host a murder mystery party, with invitations from another century",
+  "lead": "Type in who’s coming and when it starts. You get a schedule down to the minute and a free printable kit with your guests’ names on it, from the telegram to the awards. The app runs the case, so you get to investigate too.",
+  "btn": "Open a table tonight",
+  "btn_plan": "Plan the party",
+  "faecher_alt": "Six printed invitations on a dark wooden table: a telegram from 1907, a music hall playbill from 1910, a speakeasy card from 1924, a blue pneumatic post card from 1919, a poster from 1902 and a newspaper page from 1897",
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "planner and printable kit are free, no sign-up"],
+   ["Players", "2 to 12, best with 4 to 6"],
+   ["Length", "1.5 to 3 hours for the case, about four and a half with a three-course dinner"],
+   ["In the kit", "invitations, place cards, menus, suspicion slips, awards and a host schedule"],
+   ["Paper", "US Letter or A4"],
+   ["Cases", "six, from 1897 to 1924"],
+   ["Age", "16 and up"]
+  ],
+  "pl": {
+   "h": "Who’s coming, and when does it start?",
+   "p": "Everything below adapts to what you type. It all stays on your device.",
+   "fall": "Which case goes on the table?",
+   "tag": "Day",
+   "zeit": "Start",
+   "ort": "Place",
+   "ort_probe": "8 Linden Street, 2nd floor",
+   "wirt": "Who’s hosting?",
+   "wirt_probe": "Carla",
+   "gaeste": "Guests",
+   "gaeste_hilfe": "Up to twelve names. Add your own if you’re playing.",
+   "neu": "Name",
+   "dazu": "Add a guest",
+   "weg": "Remove {name}",
+   "voll": "Twelve people fit at one table. For more, open two tables with the same case.",
+   "einer": "You need at least two people.",
+   "essen": "On the table",
+   "essen_a": [["gaenge", "Three courses"], ["buffet", "Buffet or snacks"], ["pur", "Just the case"]],
+   "fuer": "Invitation for",
+   "vor": "Next guest",
+   "zurueck": "Previous guest",
+   "losung": "Another password",
+   "bild": "Invitation for {name}, {stil}",
+   "stile": {
+    "1": "Telegram from 1907",
+    "2": "Playbill from 1910",
+    "3": "Speakeasy card from 1924",
+    "4": "Pneumatic post card, Paris 1919",
+    "5": "Poster from 1902",
+    "6": "Newspaper page from 1897"
+   },
+   "probe": ["Emma", "Jonah", "Mia", "Felix", "Lena", "Theo"],
+   "zudruck": "See the printable kit",
+   "zulink": "Send as a link",
+   "mappe": "Folder: {mappe}",
+   "leeren": "Clear everything",
+   "muster": "These are sample names. Put your first guest on the list.",
+   "ohne": "The planner needs JavaScript. Without it, you’ll find a schedule for a 7:30 PM start, the eight steps and six evenings to copy below."
+  },
+  "ab": {
+   "h": "Your party, minute by minute",
+   "p": "This is how it could go. If dinner runs long, the case will wait.",
+   "ende": "By about {zeit} you’ll know the truth. Or you’ll have accused the wrong person.",
+   "min": "{n} min",
+   "schieb": "Turn the clock",
+   "zeit": "",
+   "s": {
+    "an": ["Arrivals", "Coats off, glasses full. Everyone finds their place card. The back tells them which folder they’ll hold."],
+    "eins": ["First course", "Nobody mentions murder yet. Find out who has never done this before and who always knows better."],
+    "tisch": ["Open the table", "You open the table on your device and read out the four-letter code. Everyone joins and takes a folder."],
+    "akt1": ["Act I", "First everyone investigates alone, then you put together what you have. This act is free for the whole table."],
+    "zettel": ["First suspicion", "Fill in the slips, fold them, collect them. No names out loud."],
+    "zwei": ["Main course", "Arguing is allowed now, just not about the food."],
+    "pause": ["Break", "Refill the plates, open a window, take one good look at the pinboard."],
+    "akt2": ["Act II", "New witnesses, new contradictions. From here on you need the case, bought once for everyone."],
+    "drei": ["Dessert", "The last quiet minute to change your theory without anyone noticing."],
+    "akt3": ["Act III and the charge", "Everyone fills in the charge in secret. Then you show your cards and settle on one."],
+    "ende": ["The truth", "First the truth, then the slips: Read the first suspicions aloud and hand out the awards."]
+   }
+  },
+  "dr": {
+   "h": "Your printable kit, with everyone’s name on it",
+   "p": "Each piece looks like it came from the year of your case. Pick what you need.",
+   "teile": {
+    "einladung": ["Invitations", "one per guest, 4.7 by 6.6 inches"],
+    "platz": ["Place cards", "name on the front, folder on the back"],
+    "menue": ["Menus", "courses and acts in turn"],
+    "verdacht": ["Suspicion slips", "to fill in after Act I and seal"],
+    "urkunde": ["Awards", "four of them, for the finale"],
+    "plan": ["Host schedule", "one page for you with every time on it"]
+   },
+   "essen_h": "What’s on the menu?",
+   "gang": ["First course", "Main course", "Dessert"],
+   "buffet": "From the buffet",
+   "vorschlag": "Suggestions to match {jahr}",
+   "papier": "Paper",
+   "papier_a": [["letter", "US Letter"], ["a4", "A4"]],
+   "ton": "Background",
+   "ton_a": [["farbe", "Aged paper"], ["weiss", "White, saves ink"]],
+   "knopf": "Download the kit as a PDF",
+   "seiten": "{n} pages",
+   "laeuft": "Drawing page {i} of {n}",
+   "fertig": "Done. Your PDF has {n} pages.",
+   "nichts": "Pick at least one piece.",
+   "fehler": "The PDF didn’t come together. Try fewer pieces or use a computer.",
+   "datei": "Murder mystery party",
+   "hilfe": "Choose “Actual size” when you print and cut along the thin lines. Regular paper is fine, but place cards stand better on 65 lb cardstock.",
+   "blatt": "Page {i}: {was}",
+   "erst": "The cards still show sample names. Enter at least two guests first.",
+   "erst_wirt": "The host’s name is still missing.",
+   "erst_ort": "The place is still missing. “My place” will do.",
+   "noch": "Download again",
+   "teilen": "Share",
+   "schneiden": "Cut along the thin lines.",
+   "falten": "Cut out and fold along the dashed line."
+  },
+  "li": {
+   "h": "Invitations by text",
+   "p": "For anyone too far away for a hand-delivered card: Each guest gets a personal link to a personal invitation. The details are in the link itself. We don’t store anything.",
+   "teilen": "Share",
+   "kopieren": "Copy link",
+   "kopiert": "Copied",
+   "ansehen": "View",
+   "text": "{name}, something has arrived for you:",
+   "leer": "As soon as your guests, your name and the place are filled in above, the links show up here."
+  },
+  "ga": {
+   "von": "{gastgeber} sent you something.",
+   "auf": "Turn it over",
+   "zu": "Back",
+   "dabei": "I’m in",
+   "dabei_text": "I’m in! {tag}, {zeit}. And I already suspect everyone.",
+   "kalender": "Add to calendar",
+   "kal_titel": "Murder mystery party: {fall}",
+   "kal_text": "Bring a charged phone. There’s nothing to install.",
+   "worum": "What is the case about?",
+   "selbst": "Plan a party of your own",
+   "mit": "Bring a charged phone. There’s nothing to install, and nobody has to act.",
+   "kaputt": "This link is incomplete. Ask for it again.",
+   "rueck": "For"
+  },
+  "sc_h": "How to host a murder mystery party at home in eight steps",
+  "sc": [
+   [
+    "Pick a case nobody knows",
+    "There are six, each with a true story behind it. For a first party, go with [[fall1|“The Bridegroom of Silberberg”]]: manageable, atmospheric and the least expensive at €2.99. If you like newspapers, harbor air and fast dialogue, take [[fall6|“The Manhattan Extra.”]]"
+   ],
+   [
+    "Invite four to six people",
+    "Then everyone holds exactly one folder. With two or three, each of you gets several. From seven on, pairs share a device. Send the invitations about two weeks ahead. That leaves time to dig up an old hat."
+   ],
+   [
+    "Cook something that can wait",
+    "Casseroles, stews and cold desserts make the best accomplices. Anything that has to be ready on the minute will be ready exactly when the key witness starts talking."
+   ],
+   [
+    "Bring the decade to the table",
+    "You don’t need a stage set. A tablecloth, candles and music from the right year will do. Costumes are welcome, never required. There’s an award for the best entrance."
+   ],
+   [
+    "Print and cut the day before",
+    "Fold the place cards, hand around the menus, set out slips and pens. A few envelopes or some sealing wax turn the slips into a small ceremony."
+   ],
+   [
+    "Check the sound",
+    "The witnesses speak. A speaker in the middle of the table is worth more than any decoration. Put out two charging cables as well. Someone’s phone is always at eleven percent."
+   ],
+   [
+    "Open the table that night",
+    "You open [[tisch|the group table]] and read out the code. From there the app takes over: It hands out the folders, lets the witnesses talk and keeps an eye on the clock. You’re as clueless as everyone else."
+   ],
+   [
+    "Finish with the slips",
+    "Once the truth is out, read aloud who suspected whom after Act I. It’s almost always funnier than the verdict itself. Then hand out the awards, ideally with a speech."
+   ]
+  ],
+  "ve_h": "A killer at the table, or everyone against the case?",
+  "ve_p": "Classic murder mystery kits hand out characters, and one of your guests did it. Here the investigators sit at the table and the suspects are in the file. Both can make a great party, just not for every group.",
+  "ve": [
+   ["", "Classic role-play kit", "Investigating with Truth Files"],
+   ["What you do", "play a character, lie, accuse", "examine evidence, question witnesses, connect the dots"],
+   ["How many", "usually a fixed number, every role has to be filled", "2 to 12, even if someone cancels at the last minute"],
+   ["The host", "often knows the solution", "plays along, the app runs the case"],
+   ["Prep", "assign roles in advance, often costumes too", "none, the printable kit is an extra"],
+   ["Best for", "people who love the spotlight", "people who love being right"]
+  ],
+  "ep_h": "Six parties, six different years",
+  "ep_p": "Food, music and what to wear for each case. All of it really existed in that year.",
+  "ep": {
+   "1": [
+    "Saxony, 1907",
+    "Potato soup, sauerbraten with red cabbage, then little quark pancakes with applesauce.",
+    "Waltzes. Franz Lehár wrote “Gold and Silver” for a Viennese ball in 1902.",
+    "Stiff collar, pocket watch, high-necked blouse. Black always works."
+   ],
+   "2": [
+    "London, 1910",
+    "Cucumber sandwiches, a meat or mushroom pie, then trifle from a big glass bowl.",
+    "Music hall hits such as “I Do Like to Be Beside the Seaside,” on record since 1909.",
+    "A hat with a feather, gloves, a bowler. The bigger the hat, the better the alibi."
+   ],
+   "3": [
+    "Chicago, 1924",
+    "Caesar salad, said to have been invented in Tijuana in July 1924, then steak or baked potatoes. Ginger ale in teacups, as in some speakeasies.",
+    "Gershwin’s “Rhapsody in Blue,” first performed in February 1924.",
+    "Pearls, a cloche hat, suspenders. And always one hand on the brim."
+   ],
+   "4": [
+    "Paris, 1919",
+    "Onion soup, croque-monsieur from the oven, then chocolate mousse.",
+    "Accordion or chansons from just after the war.",
+    "Dark coat, scarf, slim hat. Keep the umbrella within reach."
+   ],
+   "5": [
+    "Bologna, 1902",
+    "Mortadella and olives, tagliatelle al ragù, then rice cake or gelato.",
+    "Enrico Caruso. In April 1902 he made the recordings in Milan that made him famous.",
+    "White collar, vest, fan. Two glasses on a table look suspicious right away."
+   ],
+   "6": [
+    "New York, 1897",
+    "Waldorf salad, first served at the Waldorf in 1896, clam chowder or pretzels, then apple pie.",
+    "Sousa’s march “The Stars and Stripes Forever,” first performed in May 1897.",
+    "Newsboy cap, notepad, a pencil behind the ear."
+   ]
+  },
+  "ep_w": ["On the table", "In the air", "What to wear"],
+  "ep_zu": "About the case",
+  "ep_nimm": "Plan this party",
+  "pa_h": "When something goes wrong",
+  "pa": [
+   ["Someone cancels at the last minute", "The six folders are shared among everyone who shows up. Only a place card is left over."],
+   ["Someone is late", "Until the end of Act I, latecomers can still join on their own device. After that they sit down next to someone."],
+   ["A phone dies", "After three minutes without a connection, someone else can take over the folder. The case goes on."],
+   ["The roast needs longer", "No problem. The table stays open, even overnight. It’s only cleared after seven days without a move."],
+   ["Someone already knows the case", "Then take another one. There are six, and Act I is free in every one."],
+   ["There are more than twelve of you", "Open two tables with the same case and compare the charges at the end. Just make the kit twice."]
+  ],
+  "faq_h": "Questions before the party",
+  "faq": [
+   {
+    "q": "How much does a murder mystery party cost?",
+    "a": "The planner, invitations and printable kit are free, no sign-up. When you play, Act I is free for the whole table. After that one person pays once for everyone: €2.99 for case 1, €4.99 for any other case."
+   },
+   {
+    "q": "How long does a murder mystery party take?",
+    "a": "The case itself takes 1.5 to 3 hours. With three courses in between, plan on about four and a half hours, or a good three with a buffet."
+   },
+   {
+    "q": "How many guests do I need?",
+    "a": "Four to six is ideal, because everyone gets a folder of their own. It works from two and up to twelve. From seven on, pairs share a device."
+   },
+   {
+    "q": "Does someone have to run the game?",
+    "a": "No. The app guides you through the case and is the only one who knows the solution. The host investigates along with everyone else."
+   },
+   {"q": "Do guests have to dress up or act?", "a": "No. You play investigators, so basically yourselves with a notepad. A hat never hurts, though."},
+   {
+    "q": "Can I print the case files too?",
+    "a": "Yes. The case files with folders and evidence sheets come with the case you buy. See [[druck|printable murder mystery game]]."
+   },
+   {
+    "q": "Can we play online?",
+    "a": "Yes. Start a video call, send the invitations as links and read out the code. More on that under [[gruppe|online murder mystery party]]."
+   },
+   {
+    "q": "Do you store my guests’ names?",
+    "a": "Only your browser does, so you can pick up where you left off. None of it reaches us. In the invitation link, too, the details sit in a part that browsers don’t send to our server."
+   },
+   {"q": "Is this suitable for kids or a teen birthday party?", "a": "The cases are for ages 16 and up. They aren’t a fit for younger guests."}
+  ],
+  "schluss_h": "The table is set. All that’s missing is a suspect.",
+  "plan": {
+   "h": "Schedule for {gastgeber}",
+   "fall": "Case",
+   "vorher_h": "Before",
+   "vorher": [
+    ["2 weeks", "send the invitations"],
+    ["3 days", "shop, think of candles"],
+    ["1 day", "print, cut and fold the kit"],
+    ["1 hour", "charge phones and speaker, music on"]
+   ],
+   "abend_h": "The party",
+   "griff_h": "Within reach",
+   "griff": ["suspicion slips and pens", "an envelope for the slips", "awards, still face down", "matches for the candles"],
+   "code": "Our code",
+   "wlan": "Wi-Fi",
+   "wer_h": "Folders",
+   "qr": "Open the table",
+   "qr_p": "Scan that night, choose the case, read out the code.",
+   "seite": "truthfiles.app"
+  },
+  "ka": {
+   "zeichen": ["“", "”"],
+   "uhr": "",
+   "fuss1": "For the case “{titel}” at truthfiles.app",
+   "stil": {
+    "1": {"text": "{gast} = A GROOM IS DEAD = HIS MOTHER DOES NOT BELIEVE IN FATE = COME {tagtele} {zeitlang} = {ort} = BRING PHONE AND WITS = NOT A WORD TO ANYONE = {gastgeber}"},
+    "2": {"oben": "Proprietor and manager: {gastgeber}", "stern": "Tonight’s star attraction", "wo": "Last seen on stage.", "fall": "A woman everybody knew disappears, and for months nobody wonders why.", "platz": "Seat", "mit": "Bring a charged phone and no trust whatsoever.", "nummern": ["“The Living Lie Detector”", "“Twelve Questions in One Breath”", "“Clairvoyance by Candlelight”", "“The Infallible Gut Feeling”", "“Interrogation on the High Wire”", "“The Great Innocent Face”", "“Three Suspects at Once, Without a Net”", "“False Leads, Laid by Hand”", "“The Bottomless Memory”", "“Deduction While Blindfolded”", "“The Echo of the Last Lie”", "“The Art of Keeping Quiet at the Right Moment”"]},
+    "3": {"klopfen": "Knock three times. Password:", "gibt": "There will be ginger ale, rumors and at least one false lead.", "gilt": "This card admits", "haus": "House of {gastgeber}"},
+    "4": {"text": ["{gast},", "a sister is missing, and her fiancé has no face. Come to my place on {tagsatz}: {zeitlang}, {ort}.", "Bring your phone and a clear head. Burn this card. Or keep it somewhere safe.", "{gastgeber}"], "haendig": "in person, from hand to hand", "eilt": "Urgent!", "fuss": "For the case “{titel}” at truthfiles.app"},
+    "5": {"unter": "A locked door. Two glasses. Too many confessions.", "platz": "A seat is reserved for {gast} at {gastgeber}’s"},
+    "6": {"ohr1": "Tonight with dessert", "ohr2": "Extra! Extra!", "nr": "No. 1897", "preis": "One cent", "schlag": ["{gast} KNOWS TOO MUCH", "{gast} STAYS SILENT", "WHAT DID {gast} SEE?", "{gast} BELIEVES NO ONE", "EVERYONE ASKS {gast}", "{gast} CROSS-EXAMINED"], "unter": "{gastgeber} asks everyone to the table. Before dessert, someone will be a suspect.", "bild": "Tomorrow’s papers wait on the pier. One man doesn’t show.", "bericht": "NEW YORK, 1897. A dead man the paper already knows. A husband who isn’t on the pier. And a city that would rather read than ask. Our editors have had enough and are seating {gast} at a table with a few bright minds. The files lie open, the suspects talk, and in the end everyone has to commit. The food is real. The case almost is.", "stimmen": "Voices from the scene", "auch": "Also at the table:", "anzeige": ["Lost", "One alibi, dark blue, hardly worn. Reward: a slice of cake."], "wann": "When", "wo": "Where", "wer": "Your host", "mit": "Bring", "mitwas": "appetite, phone and doubts", "zitate": ["“I was at the buffet all evening.”", "“Ask the others instead.”", "“I noticed nothing. Nothing at all.”", "“I had a feeling right away.”", "“The alibi was already there when I came.”", "“I’ll say just this: the umbrella.”", "“I read it in the paper.”", "“I’m writing this down. All of it.”", "“There’s no such thing as that much coincidence.”", "“I was never anywhere near the pier.”", "“Dessert first, then my lawyer.”", "“Put down: no comment.”"]}
+   },
+   "losungen": [
+    "Aunt Olga is paying",
+    "The canary is singing",
+    "Two lemons, no sugar",
+    "We’re here about the piano",
+    "It wasn’t the rain",
+    "Regards from the wrong hat",
+    "I’m only the dessert",
+    "The cat knows"
+   ],
+   "set": {
+    "karte": {"1": "This seat is taken by", "2": "Tonight in person at this table", "3": "Admitted by password", "4": "en mains propres", "5": "Sitting here, saying nothing", "6": "Extra! Just arrived:"},
+    "zeile6": "No comment, but hungry",
+    "deine": "Your folder",
+    "teilt": "You share it: you and {name}.",
+    "menue": "Menu",
+    "bei": "Cooking and suspecting by {gastgeber}.",
+    "bei2": "An evening at {gastgeber}’s",
+    "verdacht": "My first suspicion",
+    "von": "written down by {gast}, right after Act I",
+    "saetze": ["It was", "What gives it away:"],
+    "sicher": "How sure I am:",
+    "stufen": ["just a feeling", "fairly sure", "I’ll bet my dessert"],
+    "falten": "Fold, seal, hand in. Not to be opened until the verdict.",
+    "verliehen": "On behalf of everyone at the table",
+    "name": "Name",
+    "urkunden": [["Best Bloodhound", "for the first suspicion that turned out to be right"], ["Boldest Theory", "for an explanation nobody else would have thought of, and for good reason"], ["Sharpest Question", "for the one question that silenced the table"], ["Best Entrance", "for hat, bearing and an alibi from another century"]],
+    "akte": ["Act I: The Folders", "Act II: The Interviews", "Act III: The Charge"]
+   },
+   "menue": {
+    "1": ["Potato soup with marjoram", "Sauerbraten, dumplings, red cabbage", "Quark pancakes with applesauce"],
+    "2": ["Cucumber sandwiches", "Meat or mushroom pie", "Trifle from the big bowl"],
+    "3": ["Caesar salad", "Steak and baked potatoes", "Chocolate cake"],
+    "4": ["Onion soup", "Croque-monsieur from the oven", "Chocolate mousse"],
+    "5": ["Mortadella and olives", "Tagliatelle al ragù", "Rice cake"],
+    "6": ["Waldorf salad", "Clam chowder and pretzels", "Apple pie"]
+   }
+  }
+ },
+ "fr": {
+  "slug": "organiser-une-murder-party",
+  "fuss": "Organiser une murder party",
+  "auf_tag": "Des amis ce soir ? Préparez une murder party avec des invitations à imprimer :",
+  "verweis": {
+   "h": "Et si tout était sur papier ?",
+   "p": "Votre liste d’invités se transforme en invitations d’un autre siècle, avec marque-places, menus, diplômes et un programme pour toute la soirée. Gratuit et prêt à imprimer.",
+   "btn": "Préparer la soirée avec le kit à imprimer"
+  },
+  "title": "Organiser une murder party : kit gratuit à imprimer",
+  "description": "Organisez une murder party à la maison : tapez prénoms et heure, imprimez invitations, marque-places, menus et programme. Gratuit, de 2 à 12.",
+  "h1": "Organiser une murder party, avec des invitations d’un autre siècle",
+  "lead": "Indiquez qui vient et à quelle heure. Vous obtenez un programme à la minute près et un kit gratuit à imprimer, aux prénoms de vos invités, du télégramme au diplôme. L’application mène l’affaire. Vous pouvez donc enquêter avec tout le monde.",
+  "btn": "Ouvrir une table ce soir",
+  "btn_plan": "Préparer la soirée",
+  "faecher_alt": "Six invitations imprimées sur une table en bois sombre : télégramme de 1907, programme de music-hall de 1910, carte d’un bar clandestin de 1924, pneumatique bleu de 1919, affiche de 1902 et page de journal de 1897",
+  "fakten_h": "En bref",
+  "fakten": [
+   ["Prix", "outil et kit à imprimer gratuits, sans inscription"],
+   ["Participants", "de 2 à 12, l’idéal est de 4 à 6"],
+   ["Durée", "de 1 h 30 à 3 h pour l’affaire, environ 4 h 30 avec trois plats"],
+   ["Dans le kit", "invitations, marque-places, menus, bulletins de soupçon, diplômes et feuille de route"],
+   ["Papier", "A4 ou US Letter"],
+   ["Affaires", "six, de 1897 à 1924"],
+   ["Âge", "dès 16 ans"]
+  ],
+  "pl": {
+   "h": "Qui vient, et à quelle heure ?",
+   "p": "Tout ce qui suit s’adapte à ce que vous écrivez. Rien ne quitte votre appareil.",
+   "fall": "Quelle affaire mettre sur la table ?",
+   "tag": "Jour",
+   "zeit": "Début",
+   "ort": "Lieu",
+   "ort_probe": "8, rue des Tilleuls, 2e étage",
+   "wirt": "Qui invite ?",
+   "wirt_probe": "Carla",
+   "gaeste": "Invités",
+   "gaeste_hilfe": "Jusqu’à douze prénoms, le vôtre compris si vous jouez.",
+   "neu": "Prénom",
+   "dazu": "Ajouter",
+   "weg": "Retirer {name}",
+   "voll": "Une table accueille douze personnes. Au-delà, ouvrez deux tables avec la même affaire.",
+   "einer": "Il faut être au moins deux.",
+   "essen": "À table",
+   "essen_a": [["gaenge", "Trois plats"], ["buffet", "Buffet ou grignotage"], ["pur", "L’affaire seulement"]],
+   "fuer": "Invitation pour",
+   "vor": "Invitation suivante",
+   "zurueck": "Invitation précédente",
+   "losung": "Autre mot de passe",
+   "bild": "Invitation pour {name}, {stil}",
+   "stile": {
+    "1": "Télégramme de 1907",
+    "2": "Programme de music-hall de 1910",
+    "3": "Carte de bar clandestin de 1924",
+    "4": "Pneumatique, Paris 1919",
+    "5": "Affiche de 1902",
+    "6": "Page de journal de 1897"
+   },
+   "probe": ["Emma", "Jules", "Mia", "Félix", "Léna", "Théo"],
+   "zudruck": "Voir le kit à imprimer",
+   "zulink": "Envoyer par lien",
+   "mappe": "Dossier : {mappe}",
+   "leeren": "Tout effacer",
+   "muster": "Ce sont encore des prénoms d’exemple. Inscrivez une première personne sur la liste.",
+   "ohne": "L’outil a besoin de JavaScript. Sans lui, vous trouverez ici le programme pour un début à 19 h 30, les huit étapes et six soirées à reproduire."
+  },
+  "ab": {
+   "h": "La soirée, minute par minute",
+   "p": "Voici comment elle pourrait se dérouler. Si le repas se prolonge, l’affaire vous attend.",
+   "ende": "Vers {zeit}, vous connaîtrez la vérité. Ou vous aurez accusé quelqu’un à tort.",
+   "min": "{n} min",
+   "schieb": "Tourner les aiguilles",
+   "zeit": "",
+   "s": {
+    "an": ["Arrivée", "Les manteaux au vestiaire, les verres pleins. Tout le monde cherche son marque-place. Au dos figure le dossier qui va avec."],
+    "eins": ["Entrée", "Personne ne parle encore de meurtre. Repérez qui enquête pour la première fois et qui sait toujours tout mieux que les autres."],
+    "tisch": ["Ouvrir la table", "Vous ouvrez la table sur votre appareil et annoncez le code de quatre lettres. Tout le monde entre et prend son dossier."],
+    "akt1": ["Acte I", "D’abord, chacun enquête de son côté, puis vous réunissez ce que vous avez. Cet acte est gratuit pour toute la table."],
+    "zettel": ["Premier soupçon", "On remplit les bulletins, on les plie, on les ramasse. Aucun nom à voix haute."],
+    "zwei": ["Plat", "Maintenant, on a le droit de se disputer. Mais pas à propos de la cuisine."],
+    "pause": ["Pause", "On remplit les assiettes, on ouvre une fenêtre, on jette un bon coup d’œil au tableau."],
+    "akt2": ["Acte II", "Nouveaux témoins, nouvelles contradictions. À partir d’ici, il vous faut l’affaire, achetée une seule fois pour toute la table."],
+    "drei": ["Dessert", "La dernière minute de calme pour changer de théorie en toute discrétion."],
+    "akt3": ["Acte III et accusation", "Chacun remplit l’accusation en secret. Puis vous abattez vos cartes et vous mettez d’accord sur une seule."],
+    "ende": ["La vérité", "D’abord la vérité, ensuite les bulletins : lisez les premiers soupçons à voix haute et remettez les diplômes."]
+   }
+  },
+  "dr": {
+   "h": "Le kit à imprimer, avec tous vos prénoms",
+   "p": "Chaque pièce semble venir de l’année de votre affaire. Prenez ce qu’il vous faut.",
+   "teile": {
+    "einladung": ["Invitations", "une par personne, 12 sur 16,8 centimètres"],
+    "platz": ["Marque-places", "le prénom devant, le dossier derrière"],
+    "menue": ["Menus", "plats et actes en alternance"],
+    "verdacht": ["Bulletins de soupçon", "à remplir après l’acte I, puis à sceller"],
+    "urkunde": ["Diplômes", "quatre, pour le dénouement"],
+    "plan": ["Feuille de route", "une page pour vous, avec toutes les heures"]
+   },
+   "essen_h": "Que dit le menu ?",
+   "gang": ["Entrée", "Plat", "Dessert"],
+   "buffet": "Au buffet",
+   "vorschlag": "Suggestions dans l’esprit de {jahr}",
+   "papier": "Papier",
+   "papier_a": [["a4", "A4"], ["letter", "US Letter"]],
+   "ton": "Fond",
+   "ton_a": [["farbe", "Papier d’époque"], ["weiss", "Blanc, moins d’encre"]],
+   "knopf": "Télécharger le kit en PDF",
+   "seiten": "{n} pages",
+   "laeuft": "Page {i} sur {n} en cours",
+   "fertig": "Terminé. Votre PDF compte {n} pages.",
+   "nichts": "Choisissez au moins une pièce.",
+   "fehler": "Le PDF n’a pas abouti. Essayez avec moins de pièces ou sur un ordinateur.",
+   "datei": "Murder party",
+   "hilfe": "À l’impression, choisissez « Taille réelle » et découpez le long des traits fins. Le papier ordinaire suffit, mais les marque-places tiennent mieux en 160 grammes.",
+   "blatt": "Page {i} : {was}",
+   "erst": "Les cartes portent encore des prénoms d’exemple. Inscrivez d’abord au moins deux personnes.",
+   "erst_wirt": "Il manque encore le prénom de la personne qui invite.",
+   "erst_ort": "Il manque encore le lieu. « Chez moi » suffit.",
+   "noch": "Télécharger à nouveau",
+   "teilen": "Partager",
+   "schneiden": "Découper le long des traits fins.",
+   "falten": "Découper et plier sur les pointillés."
+  },
+  "li": {
+   "h": "L’invitation sur le téléphone",
+   "p": "Pour les amis trop loin pour une carte en main propre : chaque personne reçoit son propre lien vers sa propre invitation. Les informations sont dans le lien lui-même, nous n’enregistrons rien.",
+   "teilen": "Partager",
+   "kopieren": "Copier le lien",
+   "kopiert": "Copié",
+   "ansehen": "Voir",
+   "text": "{name}, un pli est arrivé pour toi :",
+   "leer": "Dès que vos invités, votre prénom et le lieu sont inscrits plus haut, les liens apparaissent ici."
+  },
+  "ga": {
+   "von": "{gastgeber} vous a envoyé quelque chose.",
+   "auf": "Retourner",
+   "zu": "Verso",
+   "dabei": "Je viens",
+   "dabei_text": "Je viens ! {tag}, {zeit}. Et je soupçonne déjà tout le monde.",
+   "kalender": "Ajouter à l’agenda",
+   "kal_titel": "Murder party : {fall}",
+   "kal_text": "Penser au téléphone chargé. Il n’y a rien à installer.",
+   "worum": "De quoi parle l’affaire ?",
+   "selbst": "Préparer sa propre soirée",
+   "mit": "Apportez un téléphone chargé. Il n’y a rien à installer, et personne n’a besoin de jouer la comédie.",
+   "kaputt": "Ce lien est incomplet. Demandez qu’on vous le renvoie.",
+   "rueck": "Pour"
+  },
+  "sc_h": "Organiser une murder party à la maison en huit étapes",
+  "sc": [
+   [
+    "Choisir une affaire que personne ne connaît",
+    "Il y en a six, chacune inspirée d’une histoire vraie. Pour une première fois, prenez [[fall1|« Le Fiancé de Silberberg »]] : une affaire à taille humaine, pleine d’atmosphère et la moins chère, à 2,99 €. Si vous aimez les journaux, l’air du port et les dialogues rapides, choisissez [[fall6|« L’Édition spéciale de Manhattan »]]."
+   ],
+   [
+    "Inviter quatre à six personnes",
+    "Chacun tient alors exactement un dossier. À deux ou trois, vous en avez plusieurs. À partir de sept, on partage un appareil à deux. Envoyez les invitations environ deux semaines avant. Cela laisse le temps de dénicher un vieux chapeau."
+   ],
+   [
+    "Cuisiner un plat qui sait attendre",
+    "Gratins, plats mijotés et desserts froids font les meilleurs complices. Tout ce qui doit être prêt à la minute le sera précisément quand le témoin clé se mettra à parler."
+   ],
+   [
+    "Mettre l’époque sur la table",
+    "Pas besoin de décor de théâtre. Une nappe, des bougies et de la musique de la bonne année suffisent. Se déguise qui veut. Un diplôme récompense la plus belle entrée."
+   ],
+   [
+    "Imprimer et découper la veille",
+    "Pliez les marque-places, répartissez les menus, préparez bulletins et stylos. Quelques enveloppes ou un peu de cire à cacheter transforment les bulletins en petite cérémonie."
+   ],
+   [
+    "Vérifier le son",
+    "Les témoins parlent. Une enceinte au milieu de la table vaut donc mieux que toute décoration. Prévoyez aussi deux chargeurs. Il y a toujours un téléphone à onze pour cent."
+   ],
+   [
+    "Ouvrir la table le soir venu",
+    "Vous ouvrez [[tisch|la table du groupe]] et annoncez le code. Ensuite, l’application prend le relais : elle distribue les dossiers, fait parler les témoins et garde l’œil sur l’heure. Vous n’en savez pas plus que les autres."
+   ],
+   [
+    "Finir avec les bulletins",
+    "Une fois la vérité connue, lisez à voix haute qui soupçonnait qui après l’acte I. C’est presque toujours plus drôle que le verdict. Remettez ensuite les diplômes, de préférence avec un discours."
+   ]
+  ],
+  "ve_h": "Un meurtrier à table, ou tous contre l’affaire ?",
+  "ve_p": "Les murder parties classiques distribuent des rôles, et l’un des convives est coupable. Ici, les enquêteurs sont à table et les suspects dans le dossier. Les deux peuvent donner une soirée formidable, mais pas pour tous les groupes.",
+  "ve": [
+   ["", "Murder party classique", "Enquêter avec Truth Files"],
+   ["Ce que vous faites", "jouer un rôle, mentir, accuser", "examiner les preuves, interroger les témoins, recouper"],
+   ["Combien", "souvent un nombre fixe, chaque rôle doit être pris", "de 2 à 12, même si quelqu’un annule au dernier moment"],
+   ["Qui mène le jeu", "souvent une personne qui connaît la solution", "personne, l’application mène l’affaire et tout le monde cherche"],
+   ["Préparation", "rôles à distribuer à l’avance, souvent des costumes", "aucune, le kit à imprimer est un plus"],
+   ["Idéal pour", "celles et ceux qui aiment être sous les projecteurs", "celles et ceux qui aiment avoir raison"]
+  ],
+  "ep_h": "Six soirées, six années",
+  "ep_p": "Plats, musique et tenues pour chaque affaire. Tout cela existait vraiment cette année-là.",
+  "ep": {
+   "1": [
+    "Saxe, 1907",
+    "Soupe de pommes de terre, Sauerbraten au chou rouge, puis petites galettes au fromage blanc et compote de pommes.",
+    "Des valses. Franz Lehár a écrit « L’Or et l’Argent » en 1902 pour un bal viennois.",
+    "Col dur, montre à gousset, chemisier montant. Le noir va toujours."
+   ],
+   "2": [
+    "Londres, 1910",
+    "Sandwichs au concombre, tourte à la viande ou aux champignons, puis un trifle dans un grand saladier.",
+    "Des airs de music-hall comme « I Do Like to Be Beside the Seaside », sur disque depuis 1909.",
+    "Chapeau à plume, gants, melon. Plus le chapeau est grand, meilleur est l’alibi."
+   ],
+   "3": [
+    "Chicago, 1924",
+    "Salade César, qui aurait été inventée à Tijuana en juillet 1924, puis steak ou pommes de terre au four. Du ginger ale dans des tasses à thé, comme dans certains bars clandestins.",
+    "« Rhapsody in Blue » de Gershwin, jouée pour la première fois en février 1924.",
+    "Collier de perles, chapeau cloche, bretelles. Et toujours une main sur le bord du chapeau."
+   ],
+   "4": [
+    "Paris, 1919",
+    "Soupe à l’oignon, croque-monsieur au four, puis mousse au chocolat.",
+    "De l’accordéon ou des chansons de l’immédiat après-guerre.",
+    "Manteau sombre, écharpe, chapeau étroit. Le parapluie reste à portée de main."
+   ],
+   "5": [
+    "Bologne, 1902",
+    "Mortadelle et olives, tagliatelles al ragù, puis gâteau de riz ou glace.",
+    "Enrico Caruso. En avril 1902, il a gravé à Milan les disques qui l’ont rendu célèbre.",
+    "Col blanc, gilet, éventail. Deux verres sur une table ont tout de suite l’air suspects."
+   ],
+   "6": [
+    "New York, 1897",
+    "Salade Waldorf, servie pour la première fois à l’hôtel Waldorf en 1896, soupe de palourdes ou bretzels, puis tarte aux pommes.",
+    "La marche « The Stars and Stripes Forever » de Sousa, jouée pour la première fois en mai 1897.",
+    "Casquette gavroche, carnet, crayon derrière l’oreille."
+   ]
+  },
+  "ep_w": ["Sur la table", "À l’oreille", "Sur soi"],
+  "ep_zu": "Voir l’affaire",
+  "ep_nimm": "Préparer cette soirée",
+  "pa_h": "Quand un imprévu s’invite",
+  "pa": [
+   ["Quelqu’un annule au dernier moment", "Les six dossiers se répartissent entre les personnes présentes. Il ne reste qu’un marque-place de trop."],
+   [
+    "Quelqu’un arrive en retard",
+    "Jusqu’à la fin de l’acte I, on peut encore entrer avec son propre appareil. Ensuite, on s’installe à côté de quelqu’un."
+   ],
+   ["Un téléphone rend l’âme", "Après trois minutes sans connexion, une autre personne peut reprendre le dossier. L’affaire continue."],
+   ["Le rôti n’est pas prêt", "Aucun souci. La table reste ouverte, même pendant la nuit. Elle n’est débarrassée qu’après sept jours sans activité."],
+   ["Quelqu’un connaît déjà l’affaire", "Prenez-en une autre. Il y en a six, et l’acte I est gratuit dans chacune."],
+   ["Vous êtes plus de douze", "Ouvrez deux tables avec la même affaire et comparez les accusations à la fin. Il suffit de faire le kit deux fois."]
+  ],
+  "faq_h": "Questions avant la soirée",
+  "faq": [
+   {
+    "q": "Combien coûte une murder party ?",
+    "a": "L’outil, les invitations et le kit à imprimer sont gratuits, sans inscription. Pour jouer, l’acte I est gratuit pour toute la table. Ensuite, une seule personne paie pour tout le monde : 2,99 € pour l’affaire 1, 4,99 € pour toute autre affaire."
+   },
+   {
+    "q": "Combien de temps dure une murder party ?",
+    "a": "L’affaire elle-même demande de 1 h 30 à 3 h. Avec trois plats entre les actes, comptez environ 4 h 30, ou un peu plus de 3 h avec un buffet."
+   },
+   {
+    "q": "Combien faut-il être ?",
+    "a": "L’idéal est de quatre à six, car chacun a alors son propre dossier. On peut jouer à partir de deux et jusqu’à douze. À partir de sept, on partage un appareil à deux."
+   },
+   {
+    "q": "Faut-il un maître du jeu ?",
+    "a": "Non. L’application mène l’affaire et elle est la seule à connaître la solution. La personne qui invite enquête avec les autres."
+   },
+   {
+    "q": "Faut-il se déguiser ou jouer la comédie ?",
+    "a": "Non. Vous jouez des enquêteurs, donc vous-mêmes avec un carnet. Cela dit, un chapeau ne fait jamais de mal."
+   },
+   {
+    "q": "Peut-on aussi imprimer le dossier de l’affaire ?",
+    "a": "Oui. Le dossier et ses feuilles de preuves font partie de l’affaire achetée. Tout est expliqué sur la page [[druck|jeu d’enquête à imprimer]]."
+   },
+   {
+    "q": "Peut-on jouer à distance ?",
+    "a": "Oui. Lancez un appel vidéo, envoyez les invitations par lien et donnez le code. Plus de détails sur la page [[gruppe|murder party en ligne]]."
+   },
+   {
+    "q": "Les prénoms de mes invités sont-ils enregistrés ?",
+    "a": "Uniquement dans votre navigateur, pour que vous puissiez reprendre plus tard. Rien ne nous parvient. Même dans le lien d’invitation, les informations se trouvent dans une partie que le navigateur ne transmet pas à notre serveur."
+   },
+   {
+    "q": "Est-ce adapté aux enfants ou à un anniversaire d’ados ?",
+    "a": "Les affaires s’adressent aux personnes de 16 ans et plus. Elles ne conviennent pas aux plus jeunes."
+   }
+  ],
+  "schluss_h": "La table est mise. Il ne manque plus qu’un suspect.",
+  "plan": {
+   "h": "Feuille de route pour {gastgeber}",
+   "fall": "Affaire",
+   "vorher_h": "Avant",
+   "vorher": [
+    ["2 semaines", "envoyer les invitations"],
+    ["3 jours", "faire les courses, penser aux bougies"],
+    ["1 jour", "imprimer, découper et plier le kit"],
+    ["1 heure", "charger téléphones et enceinte, lancer la musique"]
+   ],
+   "abend_h": "La soirée",
+   "griff_h": "À portée de main",
+   "griff": ["bulletins de soupçon et stylos", "une enveloppe pour les bulletins", "les diplômes, encore cachés", "des allumettes pour les bougies"],
+   "code": "Notre code",
+   "wlan": "Wi-Fi",
+   "wer_h": "Dossiers",
+   "qr": "Ouvrir la table",
+   "qr_p": "Le soir venu, scanner, choisir l’affaire, annoncer le code.",
+   "seite": "truthfiles.app"
+  },
+  "ka": {
+   "zeichen": ["« ", " »"],
+   "uhr": "",
+   "fuss1": "Pour l’affaire « {titel} », sur truthfiles.app",
+   "stil": {
+    "1": {"text": "{gast} = UN FIANCÉ EST MORT = SA MÈRE NE CROIT PAS AU DESTIN = VIENS {tagtele} {zeitlang} = {ort} = APPORTE TÉLÉPHONE ET SANG-FROID = PAS UN MOT À PERSONNE = {gastgeber}"},
+    "2": {"oben": "Direction : {gastgeber}", "stern": "La vedette de la soirée", "wo": "Hier encore sur scène.", "fall": "Une femme que tout le monde connaissait disparaît, et pendant des mois, personne ne s’en étonne.", "platz": "Place", "mit": "À apporter : un téléphone chargé et pas la moindre confiance.", "nummern": ["« Le détecteur de mensonges vivant »", "« Douze questions en un souffle »", "« Voyance à la bougie »", "« Le flair infaillible »", "« Interrogatoire sur la corde raide »", "« Le grand visage de l’innocence »", "« Trois suspects à la fois, sans filet »", "« Fausses pistes posées à la main »", "« La mémoire sans fond »", "« Déductions les yeux bandés »", "« L’écho du dernier mensonge »", "« L’art de se taire au bon moment »"]},
+    "3": {"klopfen": "Frapper trois fois. Mot de passe :", "gibt": "Il y aura du ginger ale, des rumeurs et au moins une fausse piste.", "gilt": "Carte valable pour", "haus": "Maison {gastgeber}"},
+    "4": {"text": ["{gast},", "une sœur a disparu, et son fiancé n’a pas de visage. Viens chez moi {tagsatz} : {zeitlang}, {ort}.", "Apporte ton téléphone et les idées claires. Brûle cette carte. Ou garde-la précieusement.", "{gastgeber}"], "haendig": "de la main à la main", "eilt": "Très urgent !", "fuss": "Pour l’affaire « {titel} », sur truthfiles.app"},
+    "5": {"unter": "Une porte fermée. Deux verres. Trop d’aveux.", "platz": "Une place est réservée pour {gast} chez {gastgeber}"},
+    "6": {"ohr1": "Ce soir avec dessert", "ohr2": "Édition spéciale !", "nr": "N° 1897", "preis": "Un cent", "schlag": ["{gast} EN SAIT TROP", "{gast} GARDE LE SILENCE", "QU’A VU {gast} ?", "{gast} NE CROIT PERSONNE", "TOUS INTERROGENT {gast}", "{gast} SUR LE GRIL"], "unter": "{gastgeber} invite tout le monde à table. Avant le dessert, quelqu’un sera suspect.", "bild": "Les journaux de demain attendent sur le quai. Un homme manque.", "bericht": "NEW YORK, 1897. Un mort que le journal connaît déjà. Un mari qui n’est pas sur le quai. Et une ville qui préfère lire que demander. Notre rédaction en a assez et réunit {gast} et quelques esprits vifs autour d’une table. Les dossiers sont ouverts, les suspects parlent et, à la fin, tout le monde doit trancher. Le repas est réel. L’affaire l’est presque.", "stimmen": "Paroles de témoins", "auch": "Aussi à table :", "anzeige": ["Perdu", "Un alibi bleu foncé, à peine porté. Récompense : une part de gâteau."], "wann": "Quand", "wo": "Où", "wer": "Qui invite", "mit": "Apporter", "mitwas": "appétit, téléphone et doutes", "zitate": ["« J’étais au buffet toute la soirée. »", "« Demandez plutôt aux autres. »", "« Je n’ai rien remarqué. Rien du tout. »", "« J’ai tout de suite eu un pressentiment. »", "« L’alibi était là avant moi. »", "« Je ne dirai qu’une chose : le parapluie. »", "« Je l’ai lu dans le journal. »", "« Je note tout. Absolument tout. »", "« Autant de hasard, cela n’existe pas. »", "« Je n’ai jamais approché du quai. »", "« D’abord le dessert, ensuite mon avocat. »", "« Écrivez : sans commentaire. »"]}
+   },
+   "losungen": [
+    "C’est tante Olga qui paie",
+    "Le canari chante",
+    "Deux citrons, sans sucre",
+    "Nous venons pour le piano",
+    "Ce n’était pas la pluie",
+    "Le mauvais chapeau vous salue",
+    "Je ne suis que le dessert",
+    "Le chat est au courant"
+   ],
+   "set": {
+    "karte": {"1": "Cette place est prise par", "2": "Ce soir en personne à cette table", "3": "Entrée sur mot de passe", "4": "en mains propres", "5": "Ici siège en silence", "6": "Dernière minute :"},
+    "zeile6": "Sans commentaire, mais avec appétit",
+    "deine": "Ton dossier",
+    "teilt": "Vous le partagez : toi et {name}.",
+    "menue": "Menu",
+    "bei": "On cuisine et on soupçonne chez {gastgeber}.",
+    "bei2": "Une soirée chez {gastgeber}",
+    "verdacht": "Mon premier soupçon",
+    "von": "noté par {gast}, juste après l’acte I",
+    "saetze": ["C’était", "Ce qui me le dit :"],
+    "sicher": "Ma certitude :",
+    "stufen": ["une simple intuition", "plutôt solide", "j’y mets mon dessert"],
+    "falten": "Plier, sceller, remettre. À n’ouvrir qu’après le verdict.",
+    "verliehen": "Au nom de toute la table",
+    "name": "Nom",
+    "urkunden": [["Meilleur flair", "pour le premier soupçon qui s’est révélé juste"], ["Théorie la plus folle", "pour une explication à laquelle personne d’autre n’aurait pensé, et pour cause"], ["La question qui tue", "pour la seule question qui a fait taire la table"], ["Plus belle entrée", "pour le chapeau, l’allure et un alibi d’un autre siècle"]],
+    "akte": ["Acte I : les dossiers", "Acte II : les interrogatoires", "Acte III : l’accusation"]
+   },
+   "menue": {
+    "1": ["Soupe de pommes de terre à la marjolaine", "Sauerbraten, quenelles, chou rouge", "Galettes au fromage blanc, compote"],
+    "2": ["Sandwichs au concombre", "Tourte à la viande ou aux champignons", "Trifle du grand saladier"],
+    "3": ["Salade César", "Steak et pommes de terre au four", "Gâteau au chocolat"],
+    "4": ["Soupe à l’oignon", "Croque-monsieur au four", "Mousse au chocolat"],
+    "5": ["Mortadelle et olives", "Tagliatelles al ragù", "Gâteau de riz"],
+    "6": ["Salade Waldorf", "Soupe de palourdes et bretzels", "Tarte aux pommes"]
+   }
+  }
+ },
+ "it": {
+  "slug": "organizzare-una-murder-party",
+  "fuss": "Organizzare una murder party",
+  "auf_tag": "Amici a cena stasera? Prepara una murder party con gli inviti da stampare:",
+  "verweis": {
+   "h": "O tutto su carta?",
+   "p": "La tua lista degli ospiti diventa una serie di inviti di un altro secolo, con segnaposto, menù, diplomi e un programma per tutta la serata. Gratis e pronto da stampare.",
+   "btn": "Organizza la serata con il kit da stampare"
+  },
+  "title": "Organizzare una murder party: kit gratis da stampare",
+  "description": "Organizza una murder party a casa: scrivi nomi e orario, stampa inviti, segnaposto, menù e scaletta della serata. Gratis, da 2 a 12 persone.",
+  "h1": "Organizzare una murder party, con inviti di un altro secolo",
+  "lead": "Scrivi chi viene e a che ora si comincia. Ottieni un programma minuto per minuto e un kit gratuito da stampare con i nomi dei tuoi ospiti, dal telegramma al diploma. Il caso lo guida l’app. Così puoi indagare anche tu.",
+  "btn": "Apri un tavolo stasera",
+  "btn_plan": "Organizza la serata",
+  "faecher_alt": "Sei inviti stampati su un tavolo di legno scuro: telegramma del 1907, programma di varietà del 1910, tessera di un locale clandestino del 1924, cartolina azzurra di posta pneumatica del 1919, manifesto del 1902 e pagina di giornale del 1897",
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "strumento e kit da stampare gratis, senza registrazione"],
+   ["Persone", "da 2 a 12, l’ideale è da 4 a 6"],
+   ["Durata", "da 1,5 a 3 ore per il caso, circa quattro e mezza con tre portate"],
+   ["Nel kit", "inviti, segnaposto, menù, schede del sospetto, diplomi e scaletta"],
+   ["Carta", "A4 o US Letter"],
+   ["Casi", "sei, dal 1897 al 1924"],
+   ["Età", "dai 16 anni"]
+  ],
+  "pl": {
+   "h": "Chi viene, e a che ora?",
+   "p": "Tutto quello che segue si adatta a ciò che scrivi. Resta sul tuo dispositivo.",
+   "fall": "Quale caso metti in tavola?",
+   "tag": "Giorno",
+   "zeit": "Inizio",
+   "ort": "Luogo",
+   "ort_probe": "Via dei Tigli 8, 2º piano",
+   "wirt": "Chi invita?",
+   "wirt_probe": "Carla",
+   "gaeste": "Ospiti",
+   "gaeste_hilfe": "Fino a dodici nomi, anche il tuo se giochi.",
+   "neu": "Nome",
+   "dazu": "Aggiungi",
+   "weg": "Togli {name}",
+   "voll": "A un tavolo c’è posto per dodici persone. Se siete di più, aprite due tavoli con lo stesso caso.",
+   "einer": "Dovete essere almeno in due.",
+   "essen": "In tavola",
+   "essen_a": [["gaenge", "Tre portate"], ["buffet", "Buffet o stuzzichini"], ["pur", "Solo il caso"]],
+   "fuer": "Invito per",
+   "vor": "Invito successivo",
+   "zurueck": "Invito precedente",
+   "losung": "Un’altra parola d’ordine",
+   "bild": "Invito per {name}, {stil}",
+   "stile": {
+    "1": "Telegramma del 1907",
+    "2": "Programma di varietà del 1910",
+    "3": "Tessera di un locale clandestino del 1924",
+    "4": "Posta pneumatica, Parigi 1919",
+    "5": "Manifesto del 1902",
+    "6": "Pagina di giornale del 1897"
+   },
+   "probe": ["Emma", "Luca", "Mia", "Marco", "Lena", "Teo"],
+   "zudruck": "Guarda il kit da stampare",
+   "zulink": "Invia come link",
+   "mappe": "Cartella: {mappe}",
+   "leeren": "Cancella tutto",
+   "muster": "Per ora ci sono nomi di esempio. Scrivi il primo nome della tua lista.",
+   "ohne": "Lo strumento ha bisogno di JavaScript. Senza, qui sotto trovi il programma per un inizio alle 19:30, gli otto passi e sei serate da copiare."
+  },
+  "ab": {
+   "h": "La serata, minuto per minuto",
+   "p": "Potrebbe andare così. Se la cena va per le lunghe, il caso aspetta.",
+   "ende": "Verso le {zeit} saprete la verità. Oppure avrete accusato la persona sbagliata.",
+   "min": "{n} min",
+   "schieb": "Gira le lancette",
+   "zeit": "",
+   "s": {
+    "an": ["Arrivo", "Cappotti all’ingresso, bicchieri pieni. Tutti cercano il proprio segnaposto. Sul retro c’è la cartella abbinata."],
+    "eins": ["Antipasto", "Di omicidio non parla ancora nessuno. Scopri chi indaga per la prima volta e chi la sa sempre più lunga degli altri."],
+    "tisch": ["Aprire il tavolo", "Apri il tavolo sul tuo dispositivo e leggi ad alta voce il codice di quattro lettere. Tutti entrano e prendono la loro cartella."],
+    "akt1": ["Atto I", "Prima ognuno indaga per conto suo, poi mettete insieme quello che avete. Questo atto è gratis per tutto il tavolo."],
+    "zettel": ["Primo sospetto", "Compilate le schede, piegatele, raccoglietele. Nessun nome ad alta voce."],
+    "zwei": ["Piatto principale", "Adesso si può litigare, ma non sulla cena."],
+    "pause": ["Pausa", "Riempite i piatti, aprite una finestra, date un’occhiata alla bacheca."],
+    "akt2": ["Atto II", "Nuovi testimoni, nuove contraddizioni. Da qui serve il caso, acquistato una volta sola per tutti."],
+    "drei": ["Dolce", "L’ultimo minuto tranquillo per cambiare teoria senza farsi notare."],
+    "akt3": ["Atto III e accusa", "Ognuno compila l’accusa in segreto. Poi scoprite le carte e vi accordate su una sola."],
+    "ende": ["La verità", "Prima la verità, poi le schede: leggete ad alta voce i primi sospetti e consegnate i diplomi."]
+   }
+  },
+  "dr": {
+   "h": "Il kit da stampare, con i vostri nomi",
+   "p": "Ogni pezzo sembra arrivare dall’anno del vostro caso. Scegli quello che ti serve.",
+   "teile": {
+    "einladung": ["Inviti", "uno a testa, 12 per 16,8 centimetri"],
+    "platz": ["Segnaposto", "davanti il nome, dietro la cartella"],
+    "menue": ["Menù", "portate e atti alternati"],
+    "verdacht": ["Schede del sospetto", "da compilare dopo l’Atto I e sigillare"],
+    "urkunde": ["Diplomi", "quattro, per il finale"],
+    "plan": ["Scaletta", "una pagina per te, con tutti gli orari"]
+   },
+   "essen_h": "Che cosa c’è nel menù?",
+   "gang": ["Antipasto", "Piatto principale", "Dolce"],
+   "buffet": "Dal buffet",
+   "vorschlag": "Idee in tema con il {jahr}",
+   "papier": "Carta",
+   "papier_a": [["a4", "A4"], ["letter", "US Letter"]],
+   "ton": "Sfondo",
+   "ton_a": [["farbe", "Carta d’epoca"], ["weiss", "Bianco, meno inchiostro"]],
+   "knopf": "Scarica il kit in PDF",
+   "seiten": "{n} pagine",
+   "laeuft": "Disegno la pagina {i} di {n}",
+   "fertig": "Fatto. Il tuo PDF ha {n} pagine.",
+   "nichts": "Scegli almeno un pezzo.",
+   "fehler": "Il PDF non è riuscito. Prova con meno pezzi o da un computer.",
+   "datei": "Murder party",
+   "hilfe": "Quando stampi scegli «Dimensioni effettive» e taglia lungo le linee sottili. La carta normale va bene, ma con 160 grammi i segnaposto stanno più dritti.",
+   "blatt": "Pagina {i}: {was}",
+   "erst": "Sulle carte ci sono ancora nomi di esempio. Inserisci prima almeno due persone.",
+   "erst_wirt": "Manca ancora il nome di chi invita.",
+   "erst_ort": "Manca ancora il luogo. Basta anche «Da me».",
+   "noch": "Scarica di nuovo",
+   "teilen": "Condividi",
+   "schneiden": "Ritagliare lungo le linee sottili.",
+   "falten": "Ritagliare e piegare lungo la linea tratteggiata."
+  },
+  "li": {
+   "h": "L’invito sul telefono",
+   "p": "Per chi abita troppo lontano per un invito consegnato a mano: ogni persona riceve il proprio link al proprio invito. I dati sono dentro il link stesso, noi non salviamo nulla.",
+   "teilen": "Condividi",
+   "kopieren": "Copia il link",
+   "kopiert": "Copiato",
+   "ansehen": "Guarda",
+   "text": "{name}, è arrivato qualcosa per te:",
+   "leer": "Appena qui sopra ci sono gli ospiti, il tuo nome e il luogo, qui compaiono i link."
+  },
+  "ga": {
+   "von": "{gastgeber} ti ha mandato qualcosa.",
+   "auf": "Gira",
+   "zu": "Retro",
+   "dabei": "Ci sono",
+   "dabei_text": "Ci sono! {tag}, {zeit}. E sospetto già di tutti.",
+   "kalender": "Aggiungi al calendario",
+   "kal_titel": "Murder party: {fall}",
+   "kal_text": "Porta un telefono carico. Non c’è nulla da installare.",
+   "worum": "Di che cosa parla il caso?",
+   "selbst": "Organizza una serata tua",
+   "mit": "Porta un telefono carico. Non c’è nulla da installare, e nessuno deve recitare.",
+   "kaputt": "Questo link è incompleto. Fattelo mandare di nuovo.",
+   "rueck": "Per"
+  },
+  "sc_h": "Come organizzare una murder party a casa in otto passi",
+  "sc": [
+   [
+    "Scegli un caso che nessuno conosce",
+    "Ce ne sono sei, ognuno con una storia vera alle spalle. Per la prima volta va bene [[fall1|«Lo sposo di Silberberg»]]: raccolto, pieno d’atmosfera e il più economico, a 2,99 €. Se ti piacciono i giornali, l’aria di porto e i dialoghi veloci, prendi [[fall6|«L’edizione straordinaria di Manhattan»]]."
+   ],
+   [
+    "Invita da quattro a sei persone",
+    "Così ognuno ha esattamente una cartella. In due o in tre ne avete più di una a testa, da sette in su si usa un dispositivo ogni due. Manda gli inviti circa due settimane prima. Così resta il tempo di scovare un vecchio cappello."
+   ],
+   [
+    "Cucina qualcosa che sa aspettare",
+    "Teglie al forno, stufati e dolci freddi sono i complici migliori. Tutto ciò che deve essere pronto al minuto sarà pronto proprio quando comincia a parlare il testimone più importante."
+   ],
+   [
+    "Porta l’epoca in tavola",
+    "Non serve una scenografia. Bastano una tovaglia, delle candele e la musica dell’anno giusto. Si traveste chi vuole. Per l’entrata migliore c’è un diploma."
+   ],
+   [
+    "Stampa e ritaglia il giorno prima",
+    "Piega i segnaposto, distribuisci i menù, prepara schede e penne. Qualche busta o un po’ di ceralacca trasformano le schede in una piccola cerimonia."
+   ],
+   [
+    "Controlla l’audio",
+    "I testimoni parlano. Una cassa in mezzo al tavolo vale quindi più di ogni decorazione. Prepara anche due caricabatterie. C’è sempre un telefono all’undici per cento."
+   ],
+   [
+    "La sera apri il tavolo",
+    "Apri [[tisch|il tavolo del gruppo]] e leggi il codice. Da lì in poi guida l’app: distribuisce le cartelle, fa parlare i testimoni e tiene d’occhio l’ora. Tu ne sai quanto gli altri."
+   ],
+   [
+    "Chiudi con le schede",
+    "Quando la verità è venuta fuori, leggete chi sospettava di chi dopo l’Atto I. È quasi sempre più divertente del verdetto. Poi si consegnano i diplomi, meglio se con un discorso."
+   ]
+  ],
+  "ve_h": "Un assassino a tavola, o tutti contro il caso?",
+  "ve_p": "Le murder party classiche distribuiscono i ruoli, e uno dei commensali è colpevole. Qui a tavola siedono gli investigatori e i sospettati stanno nel fascicolo. Possono essere due serate splendide, ma non per ogni gruppo.",
+  "ve": [
+   ["", "Murder party classica", "Indagare con Truth Files"],
+   ["Che cosa fate", "recitare una parte, mentire, accusare", "esaminare prove, interrogare testimoni, collegare gli indizi"],
+   ["In quanti", "di solito un numero fisso, ogni ruolo va coperto", "da 2 a 12, anche se qualcuno disdice all’ultimo"],
+   ["Chi conduce", "spesso una persona che conosce la soluzione", "nessuno, l’app guida il caso e tutti indagano"],
+   ["Preparazione", "ruoli da assegnare prima, spesso anche costumi", "nessuna, il kit da stampare è un extra"],
+   ["Adatto a", "chi ama stare al centro dell’attenzione", "chi ama avere ragione"]
+  ],
+  "ep_h": "Sei serate, sei anni diversi",
+  "ep_p": "Cibo, musica e abiti per ogni caso. Tutto questo esisteva davvero in quell’anno.",
+  "ep": {
+   "1": [
+    "Sassonia, 1907",
+    "Zuppa di patate, Sauerbraten con cavolo rosso, poi frittelle di quark con composta di mele.",
+    "Valzer. Franz Lehár scrisse «Oro e argento» nel 1902 per un ballo viennese.",
+    "Colletto rigido, orologio da taschino, camicetta accollata. Il nero va sempre bene."
+   ],
+   "2": [
+    "Londra, 1910",
+    "Tramezzini al cetriolo, pasticcio di carne o di funghi, poi trifle in una grande coppa.",
+    "Canzoni da music hall come «I Do Like to Be Beside the Seaside», su disco dal 1909.",
+    "Cappello con piuma, guanti, bombetta. Più grande è il cappello, migliore è l’alibi."
+   ],
+   "3": [
+    "Chicago, 1924",
+    "Caesar salad, che si dice inventata a Tijuana nel luglio 1924, poi bistecca o patate al forno. Ginger ale in tazze da tè, come in certi locali clandestini.",
+    "«Rhapsody in Blue» di Gershwin, eseguita per la prima volta nel febbraio 1924.",
+    "Perle, cloche, bretelle. E sempre una mano sulla tesa del cappello."
+   ],
+   "4": [
+    "Parigi, 1919",
+    "Zuppa di cipolle, croque-monsieur al forno, poi mousse al cioccolato.",
+    "Fisarmonica o canzoni francesi del primo dopoguerra.",
+    "Cappotto scuro, sciarpa, cappello stretto. L’ombrello resta a portata di mano."
+   ],
+   "5": [
+    "Bologna, 1902",
+    "Mortadella e olive, tagliatelle al ragù, poi torta di riso o gelato.",
+    "Enrico Caruso. Nell’aprile 1902 incise a Milano i dischi che lo resero famoso.",
+    "Colletto bianco, gilet, ventaglio. Due bicchieri su un tavolo sembrano subito sospetti."
+   ],
+   "6": [
+    "New York, 1897",
+    "Insalata Waldorf, servita per la prima volta all’hotel Waldorf nel 1896, zuppa di vongole o pretzel, poi torta di mele.",
+    "La marcia «The Stars and Stripes Forever» di Sousa, eseguita per la prima volta nel maggio 1897.",
+    "Coppola, taccuino, matita dietro l’orecchio."
+   ]
+  },
+  "ep_w": ["In tavola", "Da ascoltare", "Da indossare"],
+  "ep_zu": "Vai al caso",
+  "ep_nimm": "Organizza questa serata",
+  "pa_h": "Quando qualcosa va storto",
+  "pa": [
+   ["Qualcuno disdice all’ultimo", "Le sei cartelle si dividono tra chi c’è. Avanza solo un segnaposto."],
+   ["Qualcuno arriva tardi", "Fino alla fine dell’Atto I si può ancora entrare con il proprio dispositivo. Dopo ci si siede accanto a qualcuno."],
+   ["Un telefono si spegne", "Dopo tre minuti senza connessione un’altra persona può prendere la cartella. Il caso va avanti."],
+   ["L’arrosto non è pronto", "Nessun problema. Il tavolo resta aperto, anche di notte. Viene sparecchiato solo dopo sette giorni senza mosse."],
+   ["Qualcuno conosce già il caso", "Allora prendetene un altro. Ce ne sono sei, e in ognuno l’Atto I è gratis."],
+   ["Siete più di dodici", "Aprite due tavoli con lo stesso caso e alla fine confrontate le accuse. Basta fare il kit due volte."]
+  ],
+  "faq_h": "Domande prima della serata",
+  "faq": [
+   {
+    "q": "Quanto costa una murder party?",
+    "a": "Strumento, inviti e kit da stampare sono gratis, senza registrazione. Quando giocate, l’Atto I è gratis per tutto il tavolo. Poi una persona paga una volta sola per tutti: 2,99 € per il caso 1, 4,99 € per ogni altro caso."
+   },
+   {
+    "q": "Quanto dura una murder party?",
+    "a": "Il caso richiede da 1,5 a 3 ore. Con tre portate in mezzo calcolate circa quattro ore e mezza, con un buffet poco più di tre."
+   },
+   {
+    "q": "Quante persone servono?",
+    "a": "L’ideale è da quattro a sei, perché ognuno ha la propria cartella. Si gioca da due fino a dodici. Da sette in su si usa un dispositivo ogni due."
+   },
+   {
+    "q": "Serve qualcuno che conduca il gioco?",
+    "a": "No. L’app guida il caso ed è l’unica a conoscere la soluzione. Chi invita indaga insieme agli altri."
+   },
+   {
+    "q": "Bisogna travestirsi o recitare?",
+    "a": "No. Interpretate degli investigatori, cioè voi stessi con un taccuino. Un cappello però non guasta mai."
+   },
+   {
+    "q": "Si può stampare anche il fascicolo?",
+    "a": "Sì. Il fascicolo con cartelle e fogli delle prove fa parte del caso acquistato. Trovi tutto alla pagina [[druck|gioco investigativo da stampare]]."
+   },
+   {
+    "q": "Si può giocare anche online?",
+    "a": "Sì. Avvia una videochiamata, manda gli inviti come link e leggi il codice. Ne parliamo alla pagina [[gruppe|serata investigativa con gli amici]]."
+   },
+   {
+    "q": "I nomi dei miei ospiti vengono salvati?",
+    "a": "Solo nel tuo browser, così puoi riprendere più tardi. A noi non arriva nulla. Anche nel link dell’invito i dati stanno in una parte che il browser non trasmette al nostro server."
+   },
+   {"q": "È adatta ai bambini o a un compleanno di adolescenti?", "a": "I casi sono pensati dai 16 anni in su. Per i più giovani non sono adatti."}
+  ],
+  "schluss_h": "La tavola è apparecchiata. Manca solo il sospetto.",
+  "plan": {
+   "h": "Scaletta per {gastgeber}",
+   "fall": "Caso",
+   "vorher_h": "Prima",
+   "vorher": [
+    ["2 settimane", "mandare gli inviti"],
+    ["3 giorni", "fare la spesa, pensare alle candele"],
+    ["1 giorno", "stampare, ritagliare e piegare il kit"],
+    ["1 ora", "caricare telefoni e cassa, accendere la musica"]
+   ],
+   "abend_h": "La serata",
+   "griff_h": "A portata di mano",
+   "griff": ["schede del sospetto e penne", "una busta per le schede", "i diplomi, ancora coperti", "fiammiferi per le candele"],
+   "code": "Il nostro codice",
+   "wlan": "Wi-Fi",
+   "wer_h": "Cartelle",
+   "qr": "Aprire il tavolo",
+   "qr_p": "La sera inquadrare, scegliere il caso, leggere il codice.",
+   "seite": "truthfiles.app"
+  },
+  "ka": {
+   "zeichen": ["«", "»"],
+   "uhr": "",
+   "fuss1": "Per il caso «{titel}», su truthfiles.app",
+   "stil": {
+    "1": {"text": "{gast} = TROVATO MORTO UNO SPOSO = SUA MADRE NON CREDE AL DESTINO = VIENI {tagtele} {zeitlang} = {ort} = PORTA TELEFONO E SANGUE FREDDO = NON UNA PAROLA A NESSUNO = {gastgeber}"},
+    "2": {"oben": "Direzione: {gastgeber}", "stern": "La stella della serata", "wo": "Fino a ieri in scena.", "fall": "Una donna che tutti conoscevano scompare, e per mesi nessuno si fa domande.", "platz": "Posto", "mit": "Da portare: un telefono carico e nessuna fiducia.", "nummern": ["«La macchina della verità vivente»", "«Dodici domande in un solo fiato»", "«Chiaroveggenza a lume di candela»", "«Il fiuto infallibile»", "«Interrogatorio sul filo»", "«La grande faccia innocente»", "«Tre sospettati in una volta, senza rete»", "«False piste posate a mano»", "«La memoria senza fondo»", "«Deduzioni a occhi bendati»", "«L’eco dell’ultima bugia»", "«L’arte di tacere al momento giusto»"]},
+    "3": {"klopfen": "Bussare tre volte. Parola d’ordine:", "gibt": "Ci saranno ginger ale, pettegolezzi e almeno una falsa pista.", "gilt": "Tessera valida per", "haus": "Casa {gastgeber}"},
+    "4": {"text": ["{gast},", "una sorella è scomparsa, e il suo fidanzato non ha volto. Vieni da me {tagsatz}: {zeitlang}, {ort}.", "Porta il telefono e la mente lucida. Brucia questa cartolina. Oppure conservala bene.", "{gastgeber}"], "haendig": "a mano, di persona", "eilt": "Urgentissimo!", "fuss": "Per il caso «{titel}», su truthfiles.app"},
+    "5": {"unter": "Una porta chiusa. Due bicchieri. Troppe confessioni.", "platz": "Un posto è riservato a {gast} da {gastgeber}"},
+    "6": {"ohr1": "Stasera con dolce", "ohr2": "Edizione speciale!", "nr": "N. 1897", "preis": "Un cent", "schlag": ["{gast} SA TROPPO", "{gast} NON PARLA", "CHE COSA HA VISTO {gast}?", "{gast} NON SI FIDA", "TUTTI INTERROGANO {gast}", "{gast} SOTTO TORCHIO"], "unter": "{gastgeber} invita tutti a tavola. Prima del dolce ci sarà un sospettato.", "bild": "I giornali di domani aspettano al molo. Manca un uomo.", "bericht": "NEW YORK, 1897. Un morto che il giornale conosce già. Un marito che non è al molo. E una città che preferisce leggere invece di chiedere. La nostra redazione ne ha abbastanza e mette {gast} a tavola con alcune menti sveglie. I fascicoli sono aperti, i sospettati parlano e alla fine tutti devono decidersi. La cena è vera. Il caso, quasi.", "stimmen": "Voci dei testimoni", "auch": "Anche a tavola:", "anzeige": ["Smarrito", "Un alibi blu scuro, usato pochissimo. Ricompensa: una fetta di torta."], "wann": "Quando", "wo": "Dove", "wer": "Chi invita", "mit": "Da portare", "mitwas": "appetito, telefono e dubbi", "zitate": ["«Ero al buffet tutta la sera.»", "«Chiedete piuttosto agli altri.»", "«Non ho notato nulla. Proprio nulla.»", "«Ho avuto subito un presentimento.»", "«L’alibi era lì prima di me.»", "«Dico solo una cosa: l’ombrello.»", "«L’ho letto sul giornale.»", "«Me lo scrivo. Tutto quanto.»", "«Tante coincidenze non esistono.»", "«Al molo non ci ho mai messo piede.»", "«Prima il dolce, poi il mio avvocato.»", "«Scrivete pure: nessun commento.»"]}
+   },
+   "losungen": [
+    "Paga la zia Olga",
+    "Il canarino canta",
+    "Due limoni, niente zucchero",
+    "Siamo qui per il pianoforte",
+    "Non è stata la pioggia",
+    "Saluti dal cappello sbagliato",
+    "Io sono solo il dolce",
+    "Il gatto sa tutto"
+   ],
+   "set": {
+    "karte": {"1": "Questo posto è occupato da", "2": "Stasera in persona a questo tavolo", "3": "Ingresso con parola d’ordine", "4": "en mains propres", "5": "Qui siede e tace", "6": "Ultim’ora:"},
+    "zeile6": "Nessun commento, ma molta fame",
+    "deine": "La tua cartella",
+    "teilt": "La dividete: tu e {name}.",
+    "menue": "Menù",
+    "bei": "Si cucina e si sospetta da {gastgeber}.",
+    "bei2": "Una serata da {gastgeber}",
+    "verdacht": "Il mio primo sospetto",
+    "von": "scritto da {gast}, subito dopo l’Atto I",
+    "saetze": ["Dietro a tutto c’è", "Me lo dice questo:"],
+    "sicher": "La mia certezza:",
+    "stufen": ["solo una sensazione", "abbastanza solida", "ci scommetto il dolce"],
+    "falten": "Piegare, sigillare, consegnare. Si apre solo dopo il verdetto.",
+    "verliehen": "A nome di tutto il tavolo",
+    "name": "Nome",
+    "urkunden": [["Miglior fiuto", "per il primo sospetto che si è rivelato giusto"], ["Teoria più audace", "per una spiegazione a cui nessun altro avrebbe pensato, e a ragione"], ["Domanda più tagliente", "per l’unica domanda che ha zittito il tavolo"], ["Migliore entrata", "per il cappello, il portamento e un alibi di un altro secolo"]],
+    "akte": ["Atto I: le cartelle", "Atto II: gli interrogatori", "Atto III: l’accusa"]
+   },
+   "menue": {
+    "1": ["Zuppa di patate alla maggiorana", "Sauerbraten, canederli, cavolo rosso", "Frittelle di quark con composta di mele"],
+    "2": ["Tramezzini al cetriolo", "Pasticcio di carne o di funghi", "Trifle dalla grande coppa"],
+    "3": ["Caesar salad", "Bistecca e patate al forno", "Torta al cioccolato"],
+    "4": ["Zuppa di cipolle", "Croque-monsieur al forno", "Mousse al cioccolato"],
+    "5": ["Mortadella e olive", "Tagliatelle al ragù", "Torta di riso"],
+    "6": ["Insalata Waldorf", "Zuppa di vongole e pretzel", "Torta di mele"]
+   }
+  }
+ },
+ "es": {
+  "slug": "organizar-una-murder-party",
+  "fuss": "Organizar una murder party",
+  "auf_tag": "¿Vienen amigos esta noche? Prepara una murder party con invitaciones para imprimir:",
+  "verweis": {
+   "h": "¿O todo en papel?",
+   "p": "Tu lista de invitados se convierte en invitaciones de otro siglo, con tarjetas de sitio, menús, diplomas y un horario para toda la noche. Gratis y listo para imprimir.",
+   "btn": "Planea la noche con el kit para imprimir"
+  },
+  "title": "Cómo organizar una murder party: kit gratis para imprimir",
+  "description": "Organiza una murder party en casa: escribe nombres y hora, imprime invitaciones, tarjetas de sitio, menús y horario. Gratis, para 2 a 12 personas.",
+  "h1": "Cómo organizar una murder party, con invitaciones de otro siglo",
+  "lead": "Escribe quién viene y a qué hora empieza. Recibes un horario minuto a minuto y un kit gratis para imprimir con los nombres de tus invitados, del telegrama al diploma. El caso lo lleva la app. Así tú también puedes investigar.",
+  "btn": "Crea una mesa para hoy",
+  "btn_plan": "Planea la noche",
+  "faecher_alt": "Seis invitaciones impresas sobre una mesa de madera oscura: telegrama de 1907, programa de variedades de 1910, tarjeta de un bar clandestino de 1924, tarjeta azul de correo neumático de 1919, cartel de 1902 y página de periódico de 1897",
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   ["Precio", "planificador y kit para imprimir gratis, sin registro"],
+   ["Personas", "de 2 a 12, lo ideal es de 4 a 6"],
+   ["Duración", "de 1,5 a 3 horas el caso, unas cuatro y media con tres platos"],
+   ["En el kit", "invitaciones, tarjetas de sitio, menús, papeletas de sospecha, diplomas y guion de la noche"],
+   ["Papel", "A4 o carta (US Letter)"],
+   ["Casos", "seis, de 1897 a 1924"],
+   ["Edad", "a partir de 16 años"]
+  ],
+  "pl": {
+   "h": "¿Quién viene y a qué hora empieza?",
+   "p": "Todo lo de abajo se adapta a lo que escribas. Se queda en tu dispositivo.",
+   "fall": "¿Qué caso ponemos sobre la mesa?",
+   "tag": "Día",
+   "zeit": "Inicio",
+   "ort": "Lugar",
+   "ort_probe": "Calle de los Tilos 8, 2.º piso",
+   "wirt": "¿Quién invita?",
+   "wirt_probe": "Carla",
+   "gaeste": "Invitados",
+   "gaeste_hilfe": "Hasta doce nombres, también el tuyo si juegas.",
+   "neu": "Nombre",
+   "dazu": "Añadir",
+   "weg": "Quitar a {name}",
+   "voll": "En una mesa caben doce personas. Para más gente, basta con abrir dos mesas con el mismo caso.",
+   "einer": "Hacen falta al menos dos personas.",
+   "essen": "Para comer",
+   "essen_a": [["gaenge", "Tres platos"], ["buffet", "Bufé o algo de picar"], ["pur", "Solo el caso"]],
+   "fuer": "Invitación para",
+   "vor": "Invitación siguiente",
+   "zurueck": "Invitación anterior",
+   "losung": "Otra contraseña",
+   "bild": "Invitación para {name}, {stil}",
+   "stile": {
+    "1": "Telegrama de 1907",
+    "2": "Programa de variedades de 1910",
+    "3": "Tarjeta de un bar clandestino de 1924",
+    "4": "Correo neumático, París 1919",
+    "5": "Cartel de 1902",
+    "6": "Página de periódico de 1897"
+   },
+   "probe": ["Emma", "Mateo", "Mía", "Félix", "Lena", "Leo"],
+   "zudruck": "Ver el kit para imprimir",
+   "zulink": "Enviar como enlace",
+   "mappe": "Carpeta: {mappe}",
+   "leeren": "Borrar todo",
+   "muster": "Por ahora hay nombres de ejemplo. Escribe el primer nombre de tu lista.",
+   "ohne": "El planificador necesita JavaScript. Sin él, aquí abajo tienes el horario para empezar a las 19:30, los ocho pasos y seis noches para copiar."
+  },
+  "ab": {
+   "h": "La noche, minuto a minuto",
+   "p": "Podría ser así. Si la cena se alarga, el caso espera.",
+   "ende": "La hora de la verdad: {zeit}. O la de haber acusado a quien no era.",
+   "min": "{n} min",
+   "schieb": "Girar las manecillas",
+   "zeit": "",
+   "s": {
+    "an": ["Llegada", "Abrigos fuera, vasos llenos. Cada cual busca su tarjeta. Por detrás está la carpeta que le toca."],
+    "eins": ["Entrada", "Todavía nadie habla de asesinatos. Averigua quién investiga por primera vez y quién siempre lo sabe todo mejor."],
+    "tisch": ["Crear la mesa", "Creas la mesa en tu dispositivo y lees en voz alta el código de cuatro letras. Todo el mundo entra y toma su carpeta."],
+    "akt1": ["Acto I", "Primero cada cual investiga por su cuenta y luego se junta lo que hay. Este acto es gratis para toda la mesa."],
+    "zettel": ["Primera sospecha", "Se completan las papeletas, se doblan y se recogen. Ningún nombre en voz alta."],
+    "zwei": ["Plato principal", "Ahora está permitido discutir, pero no sobre la comida."],
+    "pause": ["Pausa", "Platos llenos, ventana abierta y un buen vistazo al tablero."],
+    "akt2": ["Acto II", "Nuevos testigos, nuevas contradicciones. A partir de aquí hace falta el caso, comprado una sola vez para toda la mesa."],
+    "drei": ["Postre", "El último minuto tranquilo para cambiar de teoría sin que nadie se entere."],
+    "akt3": ["Acto III y acusación", "Cada cual completa la acusación en secreto. Luego se enseñan las cartas y se acuerda una sola."],
+    "ende": ["La verdad", "Primero la verdad, después las papeletas: se leen en voz alta las primeras sospechas y se entregan los diplomas."]
+   }
+  },
+  "dr": {
+   "h": "Tu kit para imprimir, con todos los nombres",
+   "p": "Cada pieza parece llegar del año de tu caso. Elige lo que necesites.",
+   "teile": {
+    "einladung": ["Invitaciones", "una por persona, 12 por 16,8 centímetros"],
+    "platz": ["Tarjetas de sitio", "delante el nombre, detrás la carpeta"],
+    "menue": ["Menús", "platos y actos por turnos"],
+    "verdacht": ["Papeletas de sospecha", "para completar tras el Acto I y sellar"],
+    "urkunde": ["Diplomas", "cuatro, para el final"],
+    "plan": ["Guion de la noche", "una página para ti, con todas las horas"]
+   },
+   "essen_h": "¿Qué hay en el menú?",
+   "gang": ["Entrada", "Plato principal", "Postre"],
+   "buffet": "Del bufé",
+   "vorschlag": "Ideas al estilo de {jahr}",
+   "papier": "Papel",
+   "papier_a": [["a4", "A4"], ["letter", "Carta (US Letter)"]],
+   "ton": "Fondo",
+   "ton_a": [["farbe", "Papel de época"], ["weiss", "Blanco, ahorra tinta"]],
+   "knopf": "Descargar el kit en PDF",
+   "seiten": "{n} páginas",
+   "laeuft": "Dibujando la página {i} de {n}",
+   "fertig": "Listo. Tu PDF tiene {n} páginas.",
+   "nichts": "Elige al menos una pieza.",
+   "fehler": "El PDF no ha salido. Prueba con menos piezas o en un PC.",
+   "datei": "Murder party",
+   "hilfe": "Al imprimir elige «Tamaño real» y corta por las líneas finas. El papel normal sirve, pero con 160 gramos las tarjetas de sitio se sostienen mejor.",
+   "blatt": "Página {i}: {was}",
+   "erst": "En las tarjetas todavía hay nombres de ejemplo. Escribe primero al menos dos.",
+   "erst_wirt": "Falta el nombre de quien invita.",
+   "erst_ort": "Falta el lugar. Basta con «En mi casa».",
+   "noch": "Descargar otra vez",
+   "teilen": "Compartir",
+   "schneiden": "Cortar por las líneas finas.",
+   "falten": "Cortar y doblar por la línea de puntos."
+  },
+  "li": {
+   "h": "La invitación en el teléfono",
+   "p": "Para quien vive demasiado lejos para una entrega en mano: cada persona recibe su propio enlace a su propia invitación. Los datos van en el enlace mismo, no guardamos nada.",
+   "teilen": "Compartir",
+   "kopieren": "Copiar enlace",
+   "kopiert": "Copiado",
+   "ansehen": "Ver",
+   "text": "{name}, ha llegado algo para ti:",
+   "leer": "En cuanto arriba estén los invitados, tu nombre y el lugar, aquí aparecerán los enlaces."
+  },
+  "ga": {
+   "von": "{gastgeber} te ha enviado algo.",
+   "auf": "Dar la vuelta",
+   "zu": "Reverso",
+   "dabei": "Ahí estaré",
+   "dabei_text": "¡Ahí estaré! {tag}, {zeit}. Y ya sospecho de todo el mundo.",
+   "kalender": "Añadir al calendario",
+   "kal_titel": "Murder party: {fall}",
+   "kal_text": "Trae un teléfono cargado. No hay que instalar nada.",
+   "worum": "¿De qué trata el caso?",
+   "selbst": "Organiza tu propia noche",
+   "mit": "Trae un teléfono cargado. No hay que instalar nada, y nadie tiene que actuar.",
+   "kaputt": "Este enlace está incompleto. Pide que te lo envíen otra vez.",
+   "rueck": "Para"
+  },
+  "sc_h": "Cómo organizar una murder party en casa en ocho pasos",
+  "sc": [
+   [
+    "Elige un caso que nadie conozca",
+    "Hay seis, cada uno con una historia real detrás. Para la primera vez va bien [[fall1|«El novio de Silberberg»]]: abarcable, con mucha atmósfera y el más barato, 2,99 €. Si te gustan los periódicos, el aire de puerto y los diálogos rápidos, elige [[fall6|«La edición extra de Manhattan»]]."
+   ],
+   [
+    "Invita a entre cuatro y seis personas",
+    "Así cada cual lleva exactamente una carpeta. Con dos o tres personas tocan varias por cabeza, y a partir de siete se comparte un dispositivo entre dos. Envía las invitaciones unas dos semanas antes. Así queda tiempo para desempolvar un sombrero viejo."
+   ],
+   [
+    "Cocina algo que sepa esperar",
+    "Gratinados, guisos y postres fríos son los mejores cómplices. Todo lo que tiene que estar listo al minuto lo estará justo cuando empiece a hablar el testigo clave."
+   ],
+   [
+    "Lleva la época a la mesa",
+    "No hace falta decorado. Bastan un mantel, unas velas y música del año adecuado. Se disfraza quien quiere. Para la mejor entrada hay un diploma."
+   ],
+   [
+    "Imprime y recorta el día antes",
+    "Dobla las tarjetas de sitio, reparte los menús y prepara papeletas y bolígrafos. Unos sobres o un poco de lacre convierten las papeletas en una pequeña ceremonia."
+   ],
+   [
+    "Prueba el sonido",
+    "Los testigos hablan. Por eso un altavoz en medio de la mesa vale más que cualquier decoración. Deja a mano también dos cargadores. Siempre hay un teléfono al once por ciento."
+   ],
+   [
+    "Esa noche, crea la mesa",
+    "Creas [[tisch|la mesa del grupo]] y lees el código. Desde ahí lleva el caso la app: reparte las carpetas, hace hablar a los testigos y vigila el reloj. Sabes tan poco como el resto."
+   ],
+   [
+    "Termina con las papeletas",
+    "Cuando ya se sabe la verdad, se lee quién sospechaba de quién tras el Acto I. Casi siempre es más divertido que el veredicto. Después se entregan los diplomas, mejor con discurso."
+   ]
+  ],
+  "ve_h": "¿Alguien de la mesa es culpable, o todo el grupo contra el caso?",
+  "ve_p": "Las murder parties clásicas reparten papeles, y alguien de la mesa es culpable. Aquí quienes investigan están en la mesa y los sospechosos, en el expediente. Las dos pueden ser una gran noche, pero no para cualquier grupo.",
+  "ve": [
+   ["", "Murder party clásica", "Investigar con Truth Files"],
+   ["Qué se hace", "interpretar un papel, mentir, acusar", "examinar pruebas, interrogar testigos, atar cabos"],
+   ["Cuánta gente", "casi siempre un número fijo, hay que cubrir cada papel", "de 2 a 12, aunque alguien cancele a última hora"],
+   ["Quién dirige", "a menudo una persona que conoce la solución", "nadie, la app lleva el caso y todo el mundo investiga"],
+   ["Preparación", "repartir papeles antes, a menudo también disfraces", "ninguna, el kit para imprimir es un extra"],
+   ["Ideal para", "quienes disfrutan siendo el centro de atención", "quienes disfrutan teniendo razón"]
+  ],
+  "ep_h": "Seis noches, seis años distintos",
+  "ep_p": "Comida, música y ropa para cada caso. Todo existía de verdad aquel año.",
+  "ep": {
+   "1": [
+    "Sajonia, 1907",
+    "Sopa de lentejas, Sauerbraten con col morada y después tortitas de requesón con compota de manzana.",
+    "Valses. Franz Lehár escribió «Oro y plata» en 1902 para un baile en Viena.",
+    "Cuello duro, reloj de bolsillo, blusa cerrada hasta arriba. El negro nunca falla."
+   ],
+   "2": [
+    "Londres, 1910",
+    "Sándwiches de pepino, pastel de carne o de champiñones y después un trifle en una gran fuente.",
+    "Éxitos de music hall como «I Do Like to Be Beside the Seaside», en disco desde 1909.",
+    "Sombrero con pluma, guantes, bombín. Cuanto más grande el sombrero, mejor la coartada."
+   ],
+   "3": [
+    "Chicago, 1924",
+    "Ensalada César, que se dice inventada en Tijuana en julio de 1924, y después filete o macarrones con queso. Ginger ale en tazas de té, como en algunos bares clandestinos.",
+    "«Rhapsody in Blue», de Gershwin, estrenada en febrero de 1924.",
+    "Collar de perlas, sombrero cloché, tirantes. Y siempre una mano en el ala del sombrero."
+   ],
+   "4": [
+    "París, 1919",
+    "Sopa de cebolla, croque-monsieur al horno y después mousse de chocolate.",
+    "Acordeón o canciones francesas de la inmediata posguerra.",
+    "Abrigo oscuro, bufanda, sombrero estrecho. El paraguas, siempre a mano."
+   ],
+   "5": [
+    "Bolonia, 1902",
+    "Mortadela y aceitunas, tagliatelle al ragù y después tarta de arroz o helado.",
+    "Enrico Caruso. En abril de 1902 grabó en Milán los discos que lo hicieron famoso.",
+    "Cuello blanco, chaleco, abanico. Dos copas sobre una mesa resultan sospechosas enseguida."
+   ],
+   "6": [
+    "Nueva York, 1897",
+    "Ensalada Waldorf, servida por primera vez en el hotel Waldorf en 1896, sopa de almejas o pretzels y después tarta de manzana.",
+    "La marcha «The Stars and Stripes Forever», de Sousa, estrenada en mayo de 1897.",
+    "Gorra de repartidor de periódicos, libreta, lápiz detrás de la oreja."
+   ]
+  },
+  "ep_w": ["En la mesa", "Para escuchar", "Para vestir"],
+  "ep_zu": "Ver el caso",
+  "ep_nimm": "Planear esta noche",
+  "pa_h": "Cuando surge un imprevisto",
+  "pa": [
+   ["Alguien cancela a última hora", "Las seis carpetas se reparten entre quienes estén. Solo sobra una tarjeta de sitio."],
+   ["Alguien llega tarde", "Hasta el final del Acto I todavía se puede entrar con el propio dispositivo. Después toca sentarse al lado de alguien."],
+   ["Un teléfono se apaga", "Tras tres minutos sin conexión, otra persona puede hacerse cargo de la carpeta. El caso sigue."],
+   ["El asado tarda más", "No pasa nada. La mesa sigue abierta, incluso de un día para otro. Solo se recoge tras siete días sin actividad."],
+   ["Alguien ya conoce el caso", "Entonces, otro. Hay seis, y en todos el Acto I es gratis."],
+   ["Hay más de doce personas", "Se abren dos mesas con el mismo caso y al final se comparan las acusaciones. Basta con preparar el kit dos veces."]
+  ],
+  "faq_h": "Preguntas antes de la noche",
+  "faq": [
+   {
+    "q": "¿Cuánto cuesta una murder party?",
+    "a": "El planificador, las invitaciones y el kit para imprimir son gratis, sin registro. Al jugar, el Acto I es gratis para toda la mesa. Después una persona paga una sola vez por todo el grupo: 2,99 € por el caso 1, 4,99 € por cualquier otro caso."
+   },
+   {
+    "q": "¿Cuánto dura una murder party?",
+    "a": "El caso dura de 1,5 a 3 horas. Con tres platos de por medio, calcula unas cuatro horas y media, y con bufé algo más de tres."
+   },
+   {
+    "q": "¿Cuánta gente hace falta?",
+    "a": "Lo ideal es de cuatro a seis, porque cada persona tiene su propia carpeta. Se puede jugar desde dos y hasta doce. A partir de siete se comparte un dispositivo entre dos."
+   },
+   {
+    "q": "¿Tiene que dirigir alguien el juego?",
+    "a": "No. La app lleva el caso y es la única que conoce la solución. Quien invita investiga con el resto."
+   },
+   {"q": "¿Hay que disfrazarse o actuar?", "a": "No. El papel es el de detective, o sea, tú con una libreta. Aunque un sombrero nunca está de más."},
+   {
+    "q": "¿También se puede imprimir el expediente?",
+    "a": "Sí. El expediente con carpetas y hojas de pruebas va incluido en el caso comprado. Todo está explicado en [[druck|juego de misterio para imprimir]]."
+   },
+   {
+    "q": "¿Se puede jugar a distancia?",
+    "a": "Sí. Abre una videollamada, envía las invitaciones como enlace y di el código. Más detalles en [[gruppe|noche de misterio con amigos]]."
+   },
+   {
+    "q": "¿Se guardan los nombres de mis invitados?",
+    "a": "Solo en tu navegador, para que puedas seguir más tarde. A nosotros no nos llega nada. También en el enlace de la invitación los datos van en una parte que el navegador no transmite a nuestro servidor."
+   },
+   {"q": "¿Sirve para niños o para un cumpleaños de adolescentes?", "a": "Los casos son a partir de 16 años. Para edades menores no son adecuados."}
+  ],
+  "schluss_h": "La mesa está puesta. Solo falta la sospecha.",
+  "plan": {
+   "h": "Guion para {gastgeber}",
+   "fall": "Caso",
+   "vorher_h": "Antes",
+   "vorher": [
+    ["2 semanas", "enviar las invitaciones"],
+    ["3 días", "hacer la compra, pensar en las velas"],
+    ["1 día", "imprimir, recortar y doblar el kit"],
+    ["1 hora", "cargar teléfonos y altavoz, poner música"]
+   ],
+   "abend_h": "La noche",
+   "griff_h": "A mano",
+   "griff": ["papeletas de sospecha y bolígrafos", "un sobre para las papeletas", "los diplomas, todavía boca abajo", "un encendedor para las velas"],
+   "code": "Nuestro código",
+   "wlan": "Wi-Fi",
+   "wer_h": "Carpetas",
+   "qr": "Crear la mesa",
+   "qr_p": "Esa noche: escanear, elegir el caso, leer el código.",
+   "seite": "truthfiles.app"
+  },
+  "ka": {
+   "zeichen": ["«", "»"],
+   "uhr": "",
+   "fuss1": "Del caso «{titel}», en truthfiles.app",
+   "stil": {
+    "1": {"text": "{gast} = UN NOVIO HA MUERTO = SU MADRE NO CREE EN EL DESTINO = VEN {tagtele} {zeitlang} = {ort} = TRAE TELÉFONO Y SANGRE FRÍA = NI UNA PALABRA A NADIE = {gastgeber}"},
+    "2": {"oben": "Empresa y dirección: {gastgeber}", "stern": "La estrella de la noche", "wo": "Ayer mismo, en escena.", "fall": "Desaparece una mujer a la que todo el mundo conocía y, durante meses, a nadie le extraña.", "platz": "Asiento", "mit": "Traer: un teléfono cargado y ninguna confianza.", "nummern": ["«El detector de mentiras viviente»", "«Doce preguntas de un tirón»", "«Videncia a la luz de las velas»", "«La corazonada infalible»", "«Interrogatorio en la cuerda floja»", "«La gran cara de inocencia»", "«Tres sospechosos a la vez, sin red»", "«Pistas falsas puestas a mano»", "«La memoria sin fondo»", "«Deducción con los ojos vendados»", "«El eco de la última mentira»", "«El arte de callar en el momento justo»"]},
+    "3": {"klopfen": "Llamar tres veces. Contraseña:", "gibt": "Habrá ginger ale, rumores y al menos una pista falsa.", "gilt": "Tarjeta válida para", "haus": "Casa {gastgeber}"},
+    "4": {"text": ["{gast},", "ha desaparecido una hermana, y su prometido no tiene rostro. Ven a mi casa el {tagsatz}: {zeitlang}, {ort}.", "Trae el teléfono y la cabeza despejada. Quema esta tarjeta. O guárdala bien.", "{gastgeber}"], "haendig": "en persona, de mano en mano", "eilt": "¡Muy urgente!", "fuss": "Del caso «{titel}», en truthfiles.app"},
+    "5": {"unter": "Una puerta cerrada. Dos copas. Demasiadas confesiones.", "platz": "Sitio reservado para {gast} en casa de {gastgeber}"},
+    "6": {"ohr1": "Esta noche, con postre", "ohr2": "¡Edición extra!", "nr": "N.º 1897", "preis": "Un centavo", "schlag": ["{gast} SABE DEMASIADO", "{gast} GUARDA SILENCIO", "¿QUÉ VIO {gast}?", "{gast} NO SE FÍA DE NADIE", "TODOS PREGUNTAN A {gast}", "{gast} CONTRA LAS CUERDAS"], "unter": "{gastgeber} invita a sentarse a la mesa. Antes del postre, alguien estará bajo sospecha.", "bild": "Los periódicos de mañana esperan en el muelle. Falta un hombre.", "bericht": "NUEVA YORK, 1897. Un muerto que el periódico ya conoce. Un marido que no está en el muelle. Y una ciudad que prefiere leer a preguntar. Nuestra redacción ya tiene bastante y sienta a {gast} a la mesa con unas cuantas mentes despiertas. Los expedientes están abiertos, los sospechosos hablan y al final hay que decidirse. La cena es real. El caso casi lo es.", "stimmen": "Voces de testigos", "auch": "También a la mesa:", "anzeige": ["Perdida", "Una coartada azul oscuro, casi sin usar. Recompensa: un trozo de tarta."], "wann": "Cuándo", "wo": "Dónde", "wer": "Invita", "mit": "Traer", "mitwas": "hambre, teléfono y dudas", "zitate": ["«Estuve toda la noche en el bufé.»", "«Mejor pregunten a los demás.»", "«No noté nada. Nada de nada.»", "«Enseguida tuve una corazonada.»", "«La coartada ya estaba ahí cuando llegué.»", "«Solo digo una cosa: el paraguas.»", "«Lo leí en el periódico.»", "«Lo estoy apuntando. Todo.»", "«Tanta casualidad no existe.»", "«Nunca me acerqué al muelle.»", "«Primero el postre, luego mi abogado.»", "«Escriban: sin comentarios.»"]}
+   },
+   "losungen": [
+    "Paga la tía Olga",
+    "El canario canta",
+    "Dos limones, sin azúcar",
+    "Venimos por el piano",
+    "No fue la lluvia",
+    "Saludos del sombrero equivocado",
+    "Yo solo soy el postre",
+    "El gato lo sabe todo"
+   ],
+   "set": {
+    "karte": {"1": "Este sitio lo ocupa", "2": "Esta noche, en persona, en esta mesa", "3": "Entrada con contraseña", "4": "en mains propres", "5": "Aquí se sienta y calla", "6": "Última hora:"},
+    "zeile6": "Sin comentarios, pero con hambre",
+    "deine": "Tu carpeta",
+    "teilt": "A medias: tú y {name}.",
+    "menue": "Menú",
+    "bei": "Se cocina y se sospecha en casa de {gastgeber}.",
+    "bei2": "Una noche en casa de {gastgeber}",
+    "verdacht": "Mi primera sospecha",
+    "von": "escrita por {gast}, justo después del Acto I",
+    "saetze": ["Fue", "Lo que me lo dice:"],
+    "sicher": "Mi certeza:",
+    "stufen": ["solo una corazonada", "bastante firme", "me juego el postre"],
+    "falten": "Doblar, sellar, entregar. No se abre hasta el veredicto.",
+    "verliehen": "En nombre de toda la mesa",
+    "name": "Nombre",
+    "urkunden": [["Mejor olfato", "por la primera sospecha que resultó cierta"], ["Teoría más atrevida", "por una explicación que a nadie más se le habría ocurrido, y con razón"], ["Pregunta más afilada", "por la única pregunta que dejó la mesa en silencio"], ["Mejor entrada", "por el sombrero, el porte y una coartada de otro siglo"]],
+    "akte": ["Acto I: las carpetas", "Acto II: los interrogatorios", "Acto III: la acusación"]
+   },
+   "menue": {
+    "1": ["Sopa de lentejas", "Sauerbraten con col morada", "Tortitas de requesón con compota"],
+    "2": ["Sándwiches de pepino", "Pastel de carne o de champiñones", "Trifle de la gran fuente"],
+    "3": ["Ensalada César", "Filete o macarrones con queso", "Pastel de chocolate"],
+    "4": ["Sopa de cebolla", "Croque-monsieur al horno", "Mousse de chocolate"],
+    "5": ["Mortadela y aceitunas", "Tagliatelle al ragù", "Tarta de arroz"],
+    "6": ["Ensalada Waldorf", "Sopa de almejas y pretzels", "Tarta de manzana"]
+   }
+  }
+ }
+}
