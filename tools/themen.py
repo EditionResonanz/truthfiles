@@ -5,7 +5,7 @@ Gestaltung in lp/thema.css, Bedienung in lp/thema.js. Den Teil zwischen Kopf und
 eine eigene Funktion, damit jede Seite etwas Eigenes zum Anfassen hat.
 tools/build.py übergibt sich selbst (b) und bekommt Adressen, Fußzeilenlinks und Sitemap-Einträge zurück.
 """
-import glob, html, json, os, re, sys
+import base64, glob, html, json, os, re, sys
 import tag_orte, tag_titel
 import zeichnungen_brief as ZEICHNUNG   # Poststempel und Lösungsbilder der Seite Liebesrätsel
 
@@ -24,7 +24,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'plakat': 'plakat/plakat', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 2, 'einstein/einstein': 2, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -84,6 +84,9 @@ PLAKAT_BREIT = PLAKAT_QUER.replace(',', ' 60svh, ') + ' 60svh, 40svh'   # so bre
 PLAKAT_WAND = PLAKAT_QUER.replace(',', ' max(100vw, 178svh), ') + ' max(100vw, 178svh), max(100vw, 100svh)'
 
 
+REBUS_QUER = '(min-width:900px) and (min-aspect-ratio:5/4),(max-height:500px) and (min-aspect-ratio:3/2)'   # Bilderrätsel: ab hier liegt der Schmuckkasten rechts neben dem Text, sonst darunter
+
+
 class Themen:
     def __init__(self, b):
         self.b = b; self.L = b['LANGS']; self.D = []
@@ -113,6 +116,7 @@ class Themen:
         if d['id'] == 'fest': return f'<a class="btn big" href="#planen">{e(t["btn_plan"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn"])}</a>'
         if d['id'] == 'schloss': return f'<a class="btn big" href="#oben">{e(t["btn"])}</a> <a class="btn ghost" href="#bauen">{e(t["btn_bau"])}</a>'
         if d['id'] == 'plakat': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
+        if d['id'] == 'rebus': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
         if d['id'] == 'fern': return f'<a class="btn big" href="#akte">{e(t["btn"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'valentin': return f'<a class="btn big" href="#vorladung">{e(t["btn"])}</a> <a class="btn ghost" href="{self.los(l, LAND[l][0])}">{e(t["btn2"])}</a>'
@@ -460,7 +464,7 @@ class Themen:
     <h2 class="rv">{e(t["woche_h"])}</h2>
     <p class="lead rv">{e(t["woche_p"])}</p>
     <ol class="wochenplan">{woche}</ol>
-    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p><nav id="tagliste" aria-label="{e(u["letzte"])}"></nav><p class="lead">{e(zw["auf_tag"])} <a class="wueb" href="../{zw["slug"]}/">{e(zw["fuss"])}</a></p><p class="lead">{e(self.kurz("einstein", l, "auf_tag"))} <a class="wueb" href="../{self.weg("einstein", l)}">{e(self.kurz("einstein", l))}</a></p><p class="lead">{e(self.kurz("brief", l, "auf_tag"))} <a class="wueb" href="../{self.weg("brief", l)}">{e(self.kurz("brief", l))}</a></p><p class="lead">{e(self.kurz("logik", l, "auf_tag"))} <a class="wueb" href="../{self.weg("logik", l)}">{e(self.kurz("logik", l))}</a></p></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
+    <div class="kalender nurjs"><div><h2>{e(t["kal_h"])}</h2><p class="lead">{e(t["kal_p"])}</p><nav id="tagliste" aria-label="{e(u["letzte"])}"></nav><p class="lead">{e(zw["auf_tag"])} <a class="wueb" href="../{zw["slug"]}/">{e(zw["fuss"])}</a></p><p class="lead">{e(self.kurz("einstein", l, "auf_tag"))} <a class="wueb" href="../{self.weg("einstein", l)}">{e(self.kurz("einstein", l))}</a></p><p class="lead">{e(self.kurz("brief", l, "auf_tag"))} <a class="wueb" href="../{self.weg("brief", l)}">{e(self.kurz("brief", l))}</a></p><p class="lead">{e(self.kurz("logik", l, "auf_tag"))} <a class="wueb" href="../{self.weg("logik", l)}">{e(self.kurz("logik", l))}</a></p><p class="lead">{e(self.kurz("rebus", l, "auf_tag"))} <a class="wueb" href="../{self.weg("rebus", l)}">{e(self.kurz("rebus", l))}</a></p></div><div id="tagkal" role="group" aria-label="{e(u["kal"])}"></div></div>
   </div>
 </section>
 <section class="band paper tagbsp">
@@ -710,7 +714,7 @@ class Themen:
         groesse = p['gr'].format(n=len(re.findall(rb'/Type\s*/Page[^s]', roh)), m=mb if l == 'en' else mb.replace('.', ','))
         aus.append(f'<section class="band paper sdruck" id="druck"><div class="inner zwei"><div><h2 class="rv">{e(p["h"])}</h2><p class="lead rv">{e(p["p"])}</p><p class="tknopf rv"><a class="btn big" href="{R}{datei}" download>{e(p["btn"])}</a> <span>{e(groesse)}</span></p></div><a class="sseite rv" href="{R}{datei}" tabindex="-1" aria-hidden="true"><img src="{B}{l}/seite1.webp" alt="{e(p["alt"])}" width="620" height="{802 if l == "en" else 877}" loading="lazy"></a></div></section>')
         w = t['welt']; aus.append(f'<section class="band swelt"><div class="inner"><h2 class="rv">{e(w["h"])}</h2><p class="lead rv">{e(w["p"])}</p><div class="sgoetter">{absatz(w["t"])}</div><details class="sloes"><summary>{e(u["loes"])}</summary><div>{absatz(w["loes"])}<p class="swahr"><a href="{e(q[12])}" rel="noopener">{e(u["quelle"])}: {e(w["q"])}</a></p></div></details></div></section>')
-        m = t['mehr']; aus.append(f'<section class="band smehr"><div class="inner zwei"><a class="rv" href="../{self.weg("tag", l)}" tabindex="-1" aria-hidden="true"><img src="{R}lp/tag/titel.webp" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(m["h"])}</h2><p class="lead">{e(m["p"])}</p><p class="tknopf"><a class="btn" href="../{self.weg("tag", l)}">{e(m["tag"])}</a></p><p class="sauch"><a href="../{self.weg("logik", l)}">{e(self.kurz("logik", l))}</a> <a href="../{self.weg("einstein", l)}">{e(self.kurz("einstein", l))}</a> <a href="../{self.weg("brief", l)}">{e(self.kurz("brief", l))}</a> <a href="../{self.weg("raetsel", l)}">{e(m["kurz"])}</a> <a href="../{self.weg("flucht", l)}">{e(m["flucht"])}</a></p></div></div></section>')
+        m = t['mehr']; aus.append(f'<section class="band smehr"><div class="inner zwei"><a class="rv" href="../{self.weg("tag", l)}" tabindex="-1" aria-hidden="true"><img src="{R}lp/tag/titel.webp" alt="" width="1280" height="720" loading="lazy"></a><div class="rv"><h2>{e(m["h"])}</h2><p class="lead">{e(m["p"])}</p><p class="tknopf"><a class="btn" href="../{self.weg("tag", l)}">{e(m["tag"])}</a></p><p class="sauch"><a href="../{self.weg("rebus", l)}">{e(self.kurz("rebus", l))}</a> <a href="../{self.weg("logik", l)}">{e(self.kurz("logik", l))}</a> <a href="../{self.weg("einstein", l)}">{e(self.kurz("einstein", l))}</a> <a href="../{self.weg("brief", l)}">{e(self.kurz("brief", l))}</a> <a href="../{self.weg("raetsel", l)}">{e(m["kurz"])}</a> <a href="../{self.weg("flucht", l)}">{e(m["flucht"])}</a></p></div></div></section>')
         nimm = lambda i, *k: {s: r[i][s] for s in k if s in r[i]}
         daten = {'l': l, 'ui': {k: u[k] for k in ('zu', 'zu_g', 'zu_l', 'leer', 'richtig', 'schick_t', 'kopiert', 'stand')}, 'wort': t['wort'], 'ende': n, 'h': [x['h'] for x in r],
                  'r': {i + 1: nimm(i, *k) for i, k in {0: ('ok', 'nah', 'nein'), 1: ('grund', 'danach'), 2: ('ok', 'nah', 'nein', 'echo'), 3: ('grund',), 4: ('grund',), 5: ('ok', 'nah', 'nein', 'echo'), 6: ('raum', 'start', 'geht', 'keine', 'fest', 'ganz', 'grund'), 7: ('grund',), 8: ('ok', 'nah', 'nein', 'tinte'), 9: ('dreh', 'auf', 'liest', 'grund'), 10: ('grund', 'zeit'), 11: ('ok', 'nah', 'nein')}.items()}, 'loch': d['loch']}
@@ -1243,6 +1247,58 @@ class Themen:
         daten = {'l': l, 'v': STAND.get('plakat/druck.js', 1), 'ui': {**{k: v for k, v in u.items() if k not in ('ohnejs', 'tierfotos', 'felder')}, 'reihe': [k for k in ids if k != 'klein']}, 'L': t['l'], 'a': t['allg'], 'alias': t['alias'], 'wurf': t['wurf'], 'st': {s: kern(S[s]) for s in S}, 'jahr': {s: jahr(s) for s in S}, 'los': [t['btn'], u['foto_neu']], 'faelle': {s: [ort(n), b['txt'](l, n)['case_h']] for s, n in list(fall.items()) + [('west', LAND[l][0]), ('echt', LAND[l][0])]}}
         return '\n'.join(aus) + f'\n<script type="application/json" id="plakat-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
 
+    def rebus(self, t, l):
+        """Bilderrätsel eines Hoteldiebs (lp/rebus/): elf Karten im leeren Schmuckkasten, eine zwölfte mit der Frage nach der Handschrift, alle Karten mit Lösung, Regeln, eine Werkstatt für eigene Karten.
+        rebus.js zeichnet die Karten (karte.js) und prüft im Browser; ohne Skript stehen alle Karten als Bilder mit Lösung da. Wer die Karten schrieb, steht nur verschlüsselt in den Daten."""
+        B = f'{R}lp/rebus/'; st, fi, al, dr, rg, ma, ga, ge, zu, K = (t[k] for k in ('st', 'fi', 'al', 'dr', 're', 'ma', 'ga', 'ge', 'zu', 'karten')); T = self.b['T'][l]
+        karte = lambda x, alt, mehr=' loading="lazy"': f'<img src="{B}{l}/{x}.webp" alt="{e(alt)}" width="960" height="600"{mehr}>'; name = zu['datei']
+        satz = lambda x, n: ', '.join(f'{B}bild/{x}_{w}.webp {w}w' for w in n); feld = lambda id, h, probe, mx, k='': f'<label class="rb-feld{k}"><span>{e(h)}</span><input id="{id}" type="text" maxlength="{mx}" placeholder="{e(probe)}" autocomplete="off" autocorrect="off" spellcheck="false"></label>'
+        aus = [f"""<section class="rb-buehne" id="karten">
+  <div class="rb-szene"><div class="rb-rahmen"><picture><source media="{REBUS_QUER}" srcset="{satz("tisch", (1280, 1600, 1984))}" sizes="max(100vw, 178svh)"><img src="{B}bild/kasten_1144.webp" srcset="{satz("kasten", (760, 1144))}" sizes="100vw" alt="{e(t["alt"])}" width="1144" height="915" fetchpriority="high"></picture>
+    <div class="rb-ablage"><div class="rb-karte">{karte(f"{name}-1", K[0]["alt"], "")}</div></div></div></div>
+  <div class="rb-pult"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
+    <div class="rb-spiel nurjs"><p class="rb-wo"><b>{e(st["karte"].format(n=1))}</b> <span>{e(st["fehlt"].format(z=K[0]["z"], was=K[0]["was"]))}</span></p>
+      <form class="rb-wort" novalidate><label class="nurhoer" for="rb-ein">{e(st["feld"])}</label><div class="rb-felder" aria-hidden="true"></div><input id="rb-ein" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>
+      <p class="rb-meld" role="status"></p>
+      <div class="rb-post"><div class="rb-text rb-hand" aria-live="polite"><p>{e(st["brief"])}</p></div><p class="rb-fuss"><button type="button" class="rb-siegel">{e(st["siegel"])}</button><span class="rb-hand">{e(st["brief_von"])}</span></p></div>
+      <div class="rb-fertig" hidden><p class="rb-was"></p><p class="rb-gag"></p><p class="rb-knoepfe"><button type="button" class="btn big rb-weiter">{e(st["weiter"])}</button><button type="button" class="btn ghost rb-schick">{e(st["schicken"])}</button></p></div></div>
+    <noscript><p class="rb-ohne">{e(zu["ohne"])}</p></noscript></div>
+  <nav class="rb-reihe nurjs" aria-label="{e(st["reihe"])}"></nav>
+  <p class="rb-wege"><a href="#loesungen">{e(al["h"])}</a> <a href="#drucken">{e(dr["h"])}</a> <a href="#eigene">{e(ma["h"])}</a></p>
+</section>"""]
+
+        aus.append(f"""<section class="rb-zwoelf" id="zwoelf"><div class="inner"><div class="rb-zlinks"><h2>{e(fi["h"])}</h2><p class="lead rb-fp">{e(fi["p_zu"])}</p>
+  <p class="rb-frage nurjs"></p><p class="rb-fehlen nurjs"><span></span> <a class="blink" href="#karten">{e(fi["hin"])}</a></p>
+  <form class="rb-papier nurjs" action="#zwoelf"><label for="rb-pa">{e(fi["pap"])}</label><span><input id="rb-pa" name="frage" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40"><button class="btn">{e(fi["pap_btn"])}</button></span><p class="rb-fmeld" role="status"></p></form></div>
+  <div class="rb-etui"><img class="rb-ezu" src="{B}bild/zu_1100.webp" srcset="{B}bild/zu_720.webp 720w, {B}bild/zu_1100.webp 1100w" sizes="(max-width:859px) 100vw, 540px" alt="" width="1100" height="880" loading="lazy"></div>
+  <div class="rb-auf" hidden></div></div><div class="rb-ende" hidden></div></section>""")
+
+        liste = ''.join(f'<li id="karte{i}"><b class="rb-zahl" aria-hidden="true">{i}</b>{karte(f"{name}-{i}", k["alt"])}<details><summary>{e(al["loesung"])}<span class="nurhoer">, {e(st["karte"].format(n=i))}</span></summary><p><b>{e(k["l"])}</b> {e(k["w"])}</p></details></li>' for i, k in enumerate(K, 1))
+        aus.append(f"""<section class="band paper rb-alle rb-hell" id="loesungen"><div class="inner"><h2 class="rv">{e(al["h"])}</h2><p class="lead rv">{e(al["p"])}</p><ol class="rb-liste">{liste}<li class="rb-letzte"><a href="#zwoelf"><b aria-hidden="true">12</b><span>{e(st["schluss"])}</span></a></li></ol>
+  <div class="rb-druck" id="drucken"><div><h2 class="rv">{e(dr["h"])}</h2><p class="lead rv">{e(dr["p"])}</p><p class="tknopf"><a class="btn big" href="{B}{l}/{dr["datei"]}" download>{e(dr["btn"])}</a></p><p class="rb-klein">{e(dr["info"])}</p><p class="rb-klein">{e(dr["regel"])}</p></div>
+    <a class="rb-blaetter" href="{B}{l}/{dr["datei"]}" tabindex="-1" aria-hidden="true"><img src="{B}{l}/blaetter.webp" alt="{e(zu["blatt_alt"])}" width="1000" height="820" loading="lazy"></a></div></div></section>""")
+
+        regeln = ''.join(f'<details class="rb-regel"><summary><span class="rb-bild" data-r="{i}">{karte(f"regel-{i + 1}", k["alt"])}</span><h3>{e(k["h"])}</h3><p>{e(k["p"])}</p></summary><p class="rb-l">{e(k["l"])}</p></details>' for i, k in enumerate(rg['karten']))
+        aus.append(f"""<section class="band rb-regeln" id="regeln"><div class="inner"><h2 class="rv">{e(rg["h"])}</h2><p class="lead rv">{e(rg["p"])}</p><div class="rb-gitter">{regeln}</div></div></section>""")
+
+        bilder = ''.join(f'<button type="button" data-b="{k}"><img src="{B}bild/karte/{k}.webp" alt="" width="400" height="400" loading="lazy"><span>{e(n)}</span></button>' for k, n in ma['namen'].items())
+        aus.append(f"""<section class="rb-werkstatt" id="eigene"><div class="inner"><h2>{e(ma["h"])}</h2><p class="lead">{e(ma["p"])}</p>
+  <form class="rb-macher nurjs" novalidate autocomplete="off"><div class="rb-links"><div class="rb-worte">{feld("rb-w1", ma["wort"], ma["wort_probe"], 14)}{feld("rb-w2", ma["zwei"], zu["zwei_probe"], 14)}</div>
+      <fieldset><legend>{e(ma["art"])}</legend><div class="rb-muster"></div></fieldset>
+      <fieldset class="rb-aus"><legend>{e(ma["bilder"])}</legend><div class="rb-bilder">{bilder}</div><ol class="rb-teile"></ol><p><button type="button" class="rb-knapp rb-dazu">{e(ma["dazu"])}</button></p></fieldset></div>
+    <div class="rb-rechts"><div class="rb-probe" role="img" aria-label="{e(zu["vorschau"])}"></div>{feld("rb-l", ma["loesung"], ma["loesung_probe"], 40)}{feld("rb-g", ma["gruss"], ma["gruss_probe"], 90)}
+      <p class="rb-meld2" role="status"></p><p class="rb-knoepfe"><button type="button" class="btn big rb-teilen">{e(ma["teilen"])}</button><button type="button" class="btn rb-link">{e(ma["link"])}</button><button type="button" class="btn ghost rb-png">{e(ma["bild"])}</button></p><p><a class="rb-knapp rb-ansehen" href="#eigene">{e(ma["ansehen"])}</a></p></div></form>
+  <noscript><p class="rb-ohne">{e(zu["ohne"])}</p></noscript></div></section>""")
+
+        frueher = ''.join(f'<article class="rv"><h3>{e(h)}</h3><p>{e(p)}</p><p class="rb-klein"><a href="{e(u)}" rel="noopener">{e(q)}</a></p></article>' for h, p, q, u in ge['abs'])
+        n0 = LAND[l][0]; b = self.b; ziele = [('../' + self.weg(x, l), self.kachel(x, l), self.kurz(x, l)) for x in ('schwer', 'brief')] + [(f'../{b["slug"](l, n0)}/', f'{R}{b["COVER"][n0]}.webp', b['txt'](l, n0)['case_h'])]
+        weiter = ''.join(f'<li class="rv"><a href="{u}"><img src="{x}" alt="" width="1280" height="720" loading="lazy"><b>{e(n)}</b></a></li>' for u, x, n in ziele)
+        aus.append(f"""<section class="band paper rb-frueher rb-hell" id="geschichte"><div class="inner"><h2 class="rv">{e(ge["h"])}</h2><div>{frueher}</div></div></section>
+<section class="band rb-weiterlesen"><div class="inner"><h2 class="rv">{e(t["we_h"])}</h2><ul>{weiter}</ul></div></section>""")
+        geheim = base64.b64encode(json.dumps({**{k: v for k, v in fi.items() if k not in ('h', 'p_zu', 'hin', 'pap', 'pap_btn', 'pap_nein')}, 'los': [self.los(l, n0), T['fragen_knopf']], 'andere': f'../../{fi["ps_l"]}/{next(d for d in self.D if d["id"] == "rebus")[fi["ps_l"]]["slug"]}/'}, ensure_ascii=False).encode()).decode()
+        daten = {'l': l, 'frage': t['frage'], 'k': K, 'r': [k['k'] for k in rg['karten']], 'st': st, 'nr': t['pdf']['karte'], 'fi': {k: fi[k] for k in ('p_zu', 'fehlen', 'fehlt1', 'pap_nein')}, 'zwoelf': geheim, 'ga': ga, 'ma': ma, 'muster': zu['muster'], 'v': STAND.get('rebus/karte.js', 1)}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="rebus-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
+
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -1376,7 +1432,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'plakat': self.plakat, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'plakat': self.plakat, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -1428,6 +1484,10 @@ class Themen:
         if d['id'] == 'plakat':   # die Seite beginnt mit der Wand und dem fertigen Beispiel
             B = f'{R}lp/plakat/{l}/west'; out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S)
             out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{B}.webp" as="image" imagesrcset="{B}.webp 640w, {B}_gross.webp 1000w" imagesizes="{PLAKAT_BREIT}" fetchpriority="high">', out, count=1)
+        if d['id'] == 'rebus':   # die Seite beginnt mit der ersten Karte im Schmuckkasten
+            B = f'{R}lp/rebus/bild/'; hin = lambda x, n, k, s: f'<link rel="preload" href="{B}{x}_{n[0]}.webp" as="image" imagesrcset="{", ".join(f"{B}{x}_{w}.webp {w}w" for w in n)}" imagesizes="{s}" media="{k}" fetchpriority="high">'
+            hochkant = '(max-width:899.9px) and (min-height:500.1px),(max-aspect-ratio:124/100),(max-height:500px) and (max-aspect-ratio:299/200)'
+            out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin('kasten', (760, 1144), hochkant, '100vw') + '\n' + hin('tisch', (1280, 1600, 1984), REBUS_QUER, 'max(100vw, 178svh)'), out, count=1)
         if d['id'] == 'siegel':   # die Linkvorschau spricht die Person an, die den Brief bekommt
             for k, v in (('title', t['og_titel']), ('description', t['og_text'])): out = re.sub(rf'(<meta property="og:{k}" content=")[^"]*', lambda m: m[1] + e(v), out, count=1)
         if d['id'] in EIGENE:
