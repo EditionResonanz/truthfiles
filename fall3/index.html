@@ -780,6 +780,9 @@ html.big .pickgrid{--pc:2}
 .pwtx{white-space:pre-line;margin-top:4px}
 .pwm{display:grid;gap:10px;margin-top:14px}
 @media(min-width:351px) and (max-width:600px){.tabs button{padding:10px 4px 11px;font-size:14px}}
+@media(min-width:351px) and (max-width:380px){.tabs button{padding:10px 1px 11px;font-size:12.9px}}
+.tabs.re{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0003);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0003)}.tabs.li{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 34px),#0003);mask-image:linear-gradient(270deg,#000 calc(100% - 34px),#0003)}
+.leit ul small.lof{display:block;margin-top:2px;font:400 13px/1.4 Inter,sans-serif;color:inherit;opacity:.8;text-transform:none;letter-spacing:0}
 @media(min-width:700px){.pwpg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1000px){.pwpg{grid-template-columns:repeat(5,minmax(0,1fr))}#p-pin.on{max-width:none;margin:0}.pwm{grid-template-columns:repeat(3,auto);justify-content:start}}
 
@@ -2847,7 +2850,9 @@ function tabZurueck(){if(tabDa)return;tabDa=true;const t=S.tab;if(t&&t!=='akte'&
 
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if($('#chat').classList.contains('on'))closeChat();tab(b.dataset.p)});
 function tab(p){if(p!=='ort')ttZu();if(S.zbh===1)setTimeout(pzHint,900);voEnd('res');voEnd('guide');curTab=p;tabDa=true;if(S.started&&!S.solved&&S.tab!==p){S.tab=p;save()}document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='ind')$('#dotI').hidden=true;if(p==='per')$('#dotP').hidden=true;if(p==='ort')$('#dotO').hidden=true;renderCase();window.scrollTo(0,0);tabVis();if(p==='ind'){const i=$('#p-ind');if(i.querySelector('.evc.new')){i.classList.add('frisch');snd('paper');clearTimeout(tfWurf);tfWurf=setTimeout(()=>i.classList.remove('frisch'),1500)}}}
-function tabVis(){const t=$('#tabs'),b=t&&t.querySelector('button.on');if(!b||t.scrollWidth<=t.clientWidth)return;const l=b.offsetLeft-t.offsetLeft,r=l+b.offsetWidth;if(r>t.scrollLeft+t.clientWidth)t.scrollLeft=r-t.clientWidth+12;else if(l<t.scrollLeft)t.scrollLeft=Math.max(0,l-12)}
+function tabRand(){const t=$('#tabs'),r=t.scrollWidth-t.clientWidth-t.scrollLeft>5;t.classList.toggle('re',r);t.classList.toggle('li',!r&&t.scrollLeft>5)}
+$('#tabs').addEventListener('scroll',tabRand,{passive:true});
+function tabVis(){requestAnimationFrame(tabRand);const t=$('#tabs'),b=t&&t.querySelector('button.on');if(!b||t.scrollWidth<=t.clientWidth)return;const l=b.offsetLeft-t.offsetLeft,r=l+b.offsetWidth;if(r>t.scrollLeft+t.clientWidth)t.scrollLeft=r-t.clientWidth+12;else if(l<t.scrollLeft)t.scrollLeft=Math.max(0,l-12)}
 $('#kaufBar').onclick=()=>wdVor();
 {const a=document.querySelector('[data-all]');if(a)a.onclick=()=>{const own=/(^|\.)truthfiles\.app$/.test(location.hostname),u='/spiel.html?lang='+LANG;try{window.open(own?u:'https://truthfiles.app'+u,own?'_self':'_blank','noopener')}catch(e){}}}
 $('#backBtn').onclick=()=>{if($('#chat').classList.contains('on'))return closeChat();show('home')};
@@ -3091,7 +3096,7 @@ function renderCase(){klVor();
   clearTimeout(gvT);gvT=setTimeout(guideVo,700);
 }
 function leit(){const L=LEIT[S.act],dn=L.done(),left=ACT2MIN-S.found.length;
-  const prev=LEIT.slice(1,S.act).map((x,i)=>`<li>${ACTS[i+1].k}${LANG==='fr'?'\u00a0':''}: ${esc(x.q)}<b>${x.done()?esc(x.a):Lt('Noch offen')}</b></li>`).join('');
+  const prev=LEIT.slice(1,S.act).map((x,i)=>`<li>${ACTS[i+1].k}${LANG==='fr'?'\u00a0':''}: ${esc(x.q)}<b>${x.done()?esc(x.a):Lt('Noch offen')}</b>${x.done()?'':`<small class="lof">${esc(x.h())}</small>`}</li>`).join('');
   const tx=!dn?L.h():L.a+(S.act===1?(left>1?Lh` Sichere noch ${left} Indizien, dann geht es weiter.`:left>0?Lh` Sichere noch ${left} Indiz, dann geht es weiter.`:''):S.act===3?Lt(' Wenn du alles belegen kannst: Erhebe Anklage.'):'');
   return Lh`<div class="leit ${dn?'dn':''}"><small>Leitfrage · ${ACTS[S.act].k}</small><h3>${esc(L.q)}</h3><p>${esc(tx)}</p>${dn&&VK['leit.'+S.act+'.a']?Lh`<button class="tg vob" data-vo="leit.${S.act}.a">Anhören</button>`:''}${prev?`<ul>${prev}</ul>`:''}</div>`}
 function renderAkte(){
