@@ -20,7 +20,7 @@ OHNE_JS = {
     'it': 'Questo modulo richiede JavaScript. Puoi anche scrivere a post@truthfiles.app.',
     'es': 'Este formulario necesita JavaScript. También puedes escribir a post@truthfiles.app.'}
 # Die Seiten für Tester sprechen Französisch mit „vous“, das Kontaktformular mit „tu“: eigene Meldungen
-MELDUNG_FR = themen.fr_zeichen(dict(lang='Vos réponses sont trop longues (5 000 caractères au maximum).', links='Merci de ne pas mettre plus de trois liens.', wartet='Envoi en cours …',
+MELDUNG_FR = themen.fr_zeichen(dict(lang='Vos réponses sont trop longues (5 000 caractères au maximum).', links='Merci de ne pas mettre plus de trois liens.', wartet='Envoi en cours …',
     grenze='Vous venez d’envoyer plusieurs messages. Réessayez plus tard.', alt='La page est restée ouverte trop longtemps. Rechargez-la et envoyez à nouveau vos réponses.',
     stoerung='L’envoi a échoué. Réessayez dans un instant ou écrivez à post@truthfiles.app.'))
 
