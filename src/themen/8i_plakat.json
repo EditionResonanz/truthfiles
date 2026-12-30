@@ -1,0 +1,1987 @@
+{
+ "id": "plakat",
+ "bild": "lp/plakat/titel",
+ "og": "lp/plakat/{l}/og.jpg",
+ "de": {
+  "slug": "fahndungsplakat-erstellen",
+  "fuss": "Fahndungsplakat erstellen",
+  "title": "Fahndungsplakat erstellen: kostenlos, mit eigenem Foto",
+  "description": "Mach aus deinem Foto ein altes Wanted-Plakat, gestochen wie im Druck von 1881. 48 lustige Vergehen, leere Vorlagen, PDF in A4. Kostenlos, ohne Anmeldung.",
+  "h1": "Fahndungsplakat erstellen",
+  "lead": "Mach aus jedem Foto ein altes Fahndungsplakat. Dein Bild wird zum Holzstich, kommt in echte Plakatschrift und auf altes Papier, alles auf deinem eigenen Gerät. Kostenlos, ohne Anmeldung.",
+  "btn": "Foto auswählen",
+  "btn2": "Zum Fahndungsplakat",
+  "auf_fest": "Für jeden Gast ein eigener Steckbrief: Hier wird aus einem Foto ein Fahndungsplakat von 1881.",
+  "ui": {
+   "foto_h": "Das Foto",
+   "foto_neu": "Anderes Foto auswählen",
+   "foto_zieh": "Du kannst ein Bild auch auf das Plakat ziehen oder dort einfügen.",
+   "foto_leih": "Kein Foto zur Hand? Leih dir jemanden aus der Kartei:",
+   "foto_weg": "Mein Foto entfernen",
+   "foto_privat": "Das Foto bleibt auf deinem Gerät, nichts wird hochgeladen. Frag bitte vorher die Person, die darauf zu sehen ist.",
+   "foto_schieb": "Zieh das Bild auf dem Plakat an die richtige Stelle.",
+   "foto_zoom": "Näher oder weiter weg",
+   "foto_hell": "Dunkler oder heller",
+   "foto_fehler": "Diese Datei lässt sich nicht als Bild öffnen. Nimm bitte ein JPG oder PNG.",
+   "zeit_h": "Ort und Jahr",
+   "tat_h": "Das Vergehen",
+   "wuerfel": "Neues Vergehen würfeln",
+   "aus_liste": "oder eins aus der Liste nehmen",
+   "tippe": "Tippe auf eine Zeile im Plakat, um sie zu ändern.",
+   "mehr": "Alle Zeilen",
+   "zurueck": "Zurück zum Beispiel",
+   "felder": {
+    "name": "Name",
+    "alias": "Auch bekannt als",
+    "tat": "Vergehen",
+    "lohn": "Belohnung",
+    "kopf": "Überschrift",
+    "unter": "Zweite Zeile",
+    "blatt": "Name der Zeitung",
+    "gross": "Größe",
+    "haar": "Haare",
+    "schwach": "Schwäche",
+    "merk": "Besondere Kennzeichen",
+    "zuletzt": "Zuletzt gesehen",
+    "drahte": "Hinweise",
+    "wer": "Unterschrift",
+    "ort": "Ort und Datum",
+    "klein": "Kleingedrucktes",
+    "foto": "Foto"
+   },
+   "extra_h": "Alter, Stempel und Geheimbotschaft",
+   "alter": "Alter des Papiers",
+   "alter_a": "frisch aus der Presse",
+   "alter_b": "vom Dachboden",
+   "geheim": "Geheimbotschaft",
+   "geheim_p": "Sie steckt im Kleingedruckten: Einige Buchstaben sind kräftiger gedruckt. Der Reihe nach gelesen ergeben sie deine Botschaft.",
+   "geheim_ph": "z. B. Feier am Freitag um acht",
+   "geheim_x": "Diese Botschaft ist zu lang für das Kleingedruckte.",
+   "stempel": "Stempel",
+   "stempel_0": "keiner",
+   "stempel_l": ["Gefasst", "Freigelassen", "Akte geschlossen"],
+   "technik": "Bild",
+   "technik_l": [["", "wie damals üblich"], ["stich", "Holzstich"], ["raster", "Rasterdruck"], ["abzug", "eingeklebtes Foto"]],
+   "druck_h": "Drucken",
+   "papier": "Papier",
+   "papier_l": [["alt", "altes Papier"], ["weiss", "weiß, spart Tinte"]],
+   "letter": "US Letter",
+   "format": "Größe",
+   "teile": ["1 Blatt", "4 Blätter, {b} × {h} {e}", "9 Blätter, {b} × {h} {e}"],
+   "zoll": "Zoll",
+   "cm": "cm",
+   "pdf": "Als PDF speichern",
+   "bild": "Als Bild speichern",
+   "teilen": "Teilen",
+   "arbeitet": "Die Presse läuft, {p} Prozent",
+   "fertig": "Fertig. Drucke das PDF in Originalgröße, also mit 100 Prozent.",
+   "fertig_t": "Fertig. In Originalgröße drucken, an den Marken schneiden und die Blätter zusammenkleben.",
+   "fertig_b": "Fertig, das Bild ist gespeichert.",
+   "fehler": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+   "laedt": "Die Lettern werden gesetzt …",
+   "blatt_n": "Blatt {i} von {n}",
+   "datei": "fahndungsplakat",
+   "nagel": "An die Wand nageln",
+   "nagel_p": "Schlag in jede Ecke einen Nagel.",
+   "nagel_1": "Nagel in diese Ecke schlagen",
+   "nagel_ok": "Es hängt.",
+   "wand": "Wand als Bild speichern",
+   "ab": "Wieder abnehmen",
+   "ton_an": "Ton an",
+   "ton_aus": "Ton aus",
+   "plakat": "Fahndungsplakat: {name}. {tat}. {lohn}.",
+   "tiere": {
+    "tamarin": "ein Kaiserschnurrbarttamarin",
+    "eule": "eine Eule",
+    "sandkatze": "eine Sandkatze",
+    "ziege": "eine Ziege",
+    "praerie": "ein Präriehund",
+    "fischkatze": "eine Fischkatze",
+    "iltis": "ein Frettchen",
+    "opossum": "ein Opossum"
+   },
+   "zumdruck": "Zum Drucken",
+   "fertigk": "Fertig",
+   "danach": "Hinter Schloss und Riegel, wenigstens auf dem Papier. Ein wahrer Fall wartet noch auf dich, und der erste Akt ist kostenlos:",
+   "tierfotos": "Tierfotos: Smithsonian’s National Zoo and Conservation Biology Institute, gemeinfrei (CC0). Wände und Hammer: aus freien Fotos und Modellen von Poly Haven gerechnet (CC0).",
+   "ohnejs": "Zum Erstellen braucht die Seite JavaScript. Ohne JavaScript kannst du dir die Beispiele ansehen und die Geschichte des Steckbriefs lesen."
+  },
+  "taten": {
+   "h": "48 harmlose Vergehen für ein lustiges Fahndungsplakat",
+   "p": "Für Geburtstage, Klassenzimmer, Abschiede in den Ruhestand und sehr schuldige Haustiere. Tippe auf ein Vergehen, und es steht sofort auf deinem Plakat.",
+   "g": [
+    ["Geburtstag", [["Ist vierzig geworden und wollte es dem Kalender anhängen", "„Kerzenmeer“", "40 Kerzen Belohnung"], ["Hat die Kerzen auf einer fremden Torte ausgeblasen", "„Der lange Atem“", "50 Taler Belohnung"], ["Behauptet im fünften Jahr in Folge, neununddreißig zu sein", "„Die stehende Uhr“", "39 Taler Belohnung"], ["Hat die Geschenke vorher geöffnet und wieder zugeklebt", "„Klebefinger“", "1 Schleife Belohnung"], ["Hat „Bitte keine Geschenke“ gesagt und es ungefähr eine Minute lang so gemeint", "„Die kurze Minute“", "60 Taler Belohnung"], ["Hat das Eckstück vom Blechkuchen gegessen, danach die anderen drei Ecken", "„Vier Ecken“", "1 Stück Belohnung"], ["Kam eine Stunde zu spät zur eigenen Feier", "„Das akademische Viertel“", "100 Taler Belohnung"], ["Hat vor Zeugen getanzt", "„Flinke Sohle“", "500 Taler Belohnung"]]],
+    ["Kinder", [["Hat drei Erbsen unter dem Teller versteckt und geschworen, sie seien gegessen", "„Die Erbse“", "3 Erbsen Belohnung"], ["Hat elfmal „Sind wir bald da?“ gefragt, bevor das Auto aus der Einfahrt war", "„Rückbank“", "11 Taler Belohnung"], ["Hat eine Höhle aus Decken gebaut und von den Eltern Miete verlangt", "„Die Hausverwaltung“", "1 Keks Belohnung"], ["Hat die Katze gemalt. Und zwar auf die Katze", "„Blaue Pfote“", "5 Taler Belohnung"], ["Wurde zwei Stunden nach dem Lichtausmachen mit Taschenlampe und Buch erwischt", "„Nur noch ein Kapitel“", "1 Kapitel Belohnung"], ["Hat den Hund bezahlt, damit er den Brokkoli isst", "„Das Brokkoli-Kartell“", "2 Taler Belohnung"], ["Hat genau einen Baustein liegen lassen, und zwar dort, wo man barfuß hintritt", "„Die Baustelle“", "1.000 Taler Belohnung"], ["Hat in diesem Winter elf Handschuhe verloren, alles linke", "„Kalte Hand“", "1 Kakao Belohnung"]]],
+    ["Haustiere", [["Hat aus jedem Paar eine Socke gestohlen und verweigert die Aussage", "„Sockenschuss“", "14 Socken Belohnung"], ["Hat die Post, den Mond und eine Plastiktüte angebellt", "„Die Alarmanlage“", "1 Knochen Belohnung"], ["Hat um fünf Uhr früh das ganze Haus geweckt, um einen leeren Napf zu melden", "„Der Hahn“", "1 Nickerchen Belohnung"], ["Hat die Mitte des Bettes besetzt und verteidigt sie", "„Überbreite“", "100 Taler Belohnung"], ["Hat ein Glas vom Tisch geschoben und dabei allen in die Augen gesehen", "„Die Schwerkraft“", "500 Taler Belohnung"], ["Hat sich in etwas gewälzt, das auch das Labor nicht bestimmen konnte", "„Eau de Tümpel“", "1 Bad Belohnung"], ["Hat die Hausaufgaben gefressen. Diesmal stimmt es wirklich", "„Die beste Ausrede“", "Eine Eins als Belohnung"], ["Hat den Einbrecher begrüßt und ihm gezeigt, wo die Leckerli liegen", "„Das Empfangskomitee“", "20 Taler Belohnung"]]],
+    ["Schule", [["Hat an einem Montagmorgen einen unangekündigten Test austeilen lassen", "„Das Montagsgesicht“", "1 Tag ohne Hausaufgaben"], ["Hat Augen im Hinterkopf und benutzt sie auch", "„Der Rückspiegel“", "75 Taler Belohnung"], ["Besitzt elf Rotstifte und schreckt vor nichts zurück", "„Rotstift“", "1 Fleißbildchen Belohnung"], ["Hat gesagt: „Das kommt in der Arbeit dran.“ Kam es nicht", "„Der Bluff“", "100 Taler Belohnung"], ["Hat ein Buch neun Jahre zu spät zurückgebracht, Lesezeichen auf Seite 3", "„Letzte Mahnung“", "328 Taler Belohnung"], ["Hat die Hausaufgaben zu Hause vergessen, im Auto, bei Oma und im Bus", "„Das Alibi“", "1 Zusatzpunkt Belohnung"], ["Hat sich im September einen Bleistift geliehen. Er wurde nie wieder gesehen", "„HB“", "1 Bleistift Belohnung"], ["Hat während einer sehr ernsten Durchsage gelacht", "„Das Kichern“", "25 Taler Belohnung"]]],
+    ["Büro und Ruhestand", [["Hat im Bürokühlschrank das Mittagessen gegessen, auf dem ein Name stand", "„Kalte Platte“", "1 Butterbrot Belohnung"], ["Hat dreihundert Leuten auf einmal „Danke!“ geschrieben", "„Allen antworten“", "300 Taler Belohnung"], ["Hat eine Besprechung einberufen, die ein Zettel hätte sein können", "„Der Terminkalender“", "1 Stunde Belohnung"], ["Hat den Drucker verklemmt und ist pfeifend weggegangen", "„Papierstau“", "100 Taler Belohnung"], ["Hat den letzten Kaffee genommen und die leere Kanne zurückgestellt", "„Der letzte Tropfen“", "1 Kanne Kaffee Belohnung"], ["Ist nach fünfunddreißig Dienstjahren entwischt, zuletzt mit einer Angel gesehen", "„Das lange Wochenende“", "35 Jahre Belohnung"], ["Hat den guten Tacker mit in den Ruhestand genommen", "„Die Heftklammer“", "1 Tacker Belohnung"], ["Stellt die Heizung auf eine Stufe, die niemand kennt", "„Es zieht“", "21 Grad Belohnung"]]],
+    ["Hochzeit und Familie", [["Hat ein Herz gestohlen und gibt es nicht mehr her", "„Herzklopfen“", "1 Kuss Belohnung"], ["Hat den Brautstrauß mit unlauteren Mitteln gefangen", "„Der lange Arm“", "200 Taler Belohnung"], ["Hat vor 120 Zeugen Hochzeitstorte auf einer Nase verteilt", "„Buttercreme“", "1 Tanz Belohnung"], ["Hat beim Jawort geweint und die Blumen verantwortlich gemacht", "„Heuschnupfen“", "1 Taschentuch Belohnung"], ["Lässt niemanden ohne Nachschlag aus dem Haus", "„Nimm noch was“", "1 Dose Reste Belohnung"], ["Erzählt jedes Weihnachten denselben Witz. Alle lachen trotzdem, das macht es noch schlimmer", "„Wiederholungsgefahr“", "1 neuer Witz Belohnung"], ["Ist im Sessel eingeschlafen und bestreitet es mit geschlossenen Augen", "„Ich ruhe nur“", "40 Taler Belohnung"], ["Weiß alles über die Nachbarn und tauscht es gegen Kaffee", "„Buschfunk“", "2 Stück Zucker Belohnung"]]]
+   ]
+  },
+  "echt": {
+   "h": "Echte Steckbriefe sahen anders aus",
+   "p": "Das große WANTED, das Porträt in der Mitte, darunter „Tot oder lebendig“: So hängt das Plakat im Film. Daneben siehst du eins, wie es ein Sheriff 1881 bestellt hätte.",
+   "a": "So erzählt es der Film",
+   "b": "So wurde es 1881 gemacht",
+   "l": [
+    ["1865", "Am 20. April setzt das Kriegsministerium in Washington Belohnungen auf Lincolns Mörder aus. Auf jedes Blatt werden drei Fotografien von Hand geklebt.", "Fstoppers", "https://fstoppers.com/historical/first-american-wanted-poster-photographs-went-out-1865-and-one-three-faces-may-904210"],
+    ["1870 bis 1890", "Die meisten Belohnungen stehen auf Handzetteln und Postkarten, mit gedruckter Beschreibung und ohne Bild. Sie gehen mit der Post an Gesetzeshüter und hängen selten öffentlich aus.", "True West", "https://truewestmagazine.com/?p=41087"],
+    ["Tot oder lebendig", "Die Worte gaben niemandem das Recht zu töten. Sie standen vor allem auf Zetteln, die private Geldgeber bezahlt hatten.", "Today I Found Out", "https://www.todayifoundout.com/index.php/2019/05/could-you-really-legally-kill-someone-with-a-wanted-dead-or-alive-bounty/"],
+    ["Um 1900", "Gedruckte Fotografien werden üblich. Die Detektei Pinkerton verschickt Rundschreiben über die Bande „Wild Bunch“, eins davon 1907 auf Spanisch.", "Wild West History Association", "https://wildwesthistory.org/?p=1222"],
+    ["1919", "Die „Identification Order No. 1“ vom 15. Dezember zeigt einen entflohenen Soldaten auf einem abfotografierten Atelierporträt. Keine fünf Monate später ist er gefasst. Für das FBI ist das Blatt im Kern sein erster Steckbrief.", "FBI", "https://archives.fbi.gov/archives/news/stories/2006/december/firstio_121506"]
+   ]
+  },
+  "stile": {
+   "h": "Acht Arten, ein Fahndungsplakat zu drucken",
+   "p": "Jede Stadt hatte ihre eigene Schrift, ihr eigenes Papier und ihre eigenen Regeln. Such dir eine aus, und dein Plakat wechselt mit. An sechs dieser Orte wartet auch ein wahrer Fall auf dich.",
+   "btn": "Diesen Stil nehmen",
+   "fall": "Wahrer Fall: {t}",
+   "l": {
+    "west": ["Hollywood 1950", "Fette Schrift, Sterne, zwei zeigende Hände. So hat 1881 niemand gedruckt, und doch erkennt es jeder sofort.", []],
+    "echt": ["Arizona 1881", "Zuerst kommt die Belohnung, dann viel klein gesetzter Text. Höchstens ein Foto, von Hand eingeklebt.", []],
+    "newyork": ["New York 1897", "Die Titelseite einer Extraausgabe: oben Fraktur, darunter schreiende Überschriften und die ganze Geschichte in vier schmalen Spalten. Dein Name läuft durch den ganzen Artikel.", []],
+    "bologna": ["Bologna 1902", "Bodoni-Schrift, ein Rahmen aus Rauten, ein ovales Porträt. Im selben Jahr öffnet in Rom eine Schule für wissenschaftliche Polizeiarbeit.", [["Birkbeck", "https://www.bbk.ac.uk/deviance/biographies/ottolenghi.htm"]]],
+    "sachsen": ["Sachsen 1907", "Fraktur auf ziegelrotem Papier, alles in bester Ordnung. Ein echter Aushang von 1907 im Deutschen Bergbau-Museum Bochum misst 45 mal 29 Zentimeter und beginnt mit „500 Mark Belohnung!“.", [["museum-digital", "https://westfalen.museum-digital.de/object/31733"]]],
+    "london": ["London 1910", "Caslon-Schrift im schwarzen Rahmen, das Foto aus Rasterpunkten. 1881 hatte eine Londoner Zeitung als allererste die Zeichnung eines Gesuchten gedruckt.", [["History by the Yard", "https://historybytheyard.co.uk/percy_lefroy_mapleton.htm"]]],
+    "paris": ["Paris 1919", "Weißes Papier, denn ein Gesetz von 1881 behielt weiße Plakate den Behörden vor. In der Mitte eine Messkarte nach dem System von Alphonse Bertillon.", [["Gesetz vom 29. Juli 1881", "https://mjp.univ-perp.fr/france/1881presse.htm"], ["The Met", "https://www.metmuseum.org/art/collection/search/306630"]]],
+    "chicago": ["Chicago 1924", "Schreibmaschine, Karteifotos, fünf Fingerabdrücke. Die Abdrücke werden aus dem Namen berechnet, jeder Name hinterlässt seine eigenen.", []]
+   }
+  },
+  "leer": {
+   "h": "Leere Fahndungsplakate zum Ausdrucken",
+   "p": "Nur Linien und ein leerer Rahmen, zum Ausfüllen mit der Hand und zum Einkleben eines Fotos. Als PDF zum Drucken auf weißem Papier oder als JPG für Word und Google Docs. In A4 und US Letter.",
+   "alt": "Leeres Fahndungsplakat, {stil}",
+   "ideen_h": "Drei Ideen für den Unterricht",
+   "ideen": [
+    ["Wer ist das?", "Alle schreiben den Steckbrief einer Figur aus einem Buch, aber ohne den Namen. Die Klasse rät."],
+    ["Die andere Seite", "Georg Büchner wurde 1835 per Steckbrief gesucht: blond, gewölbte Stirn, kurzsichtig. Was warf man ihm vor, und wie hätten seine Freunde ihn beschrieben?"],
+    ["Die erste Woche", "Frag die Person am Nachbartisch aus und druck ihr harmlosestes Vergehen."]
+   ]
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "kostenlos, ohne Wasserzeichen, ohne Konto"],
+   ["Dein Foto", "bleibt auf deinem Gerät"],
+   ["Stile", "acht, von Arizona 1881 bis Hollywood 1950"],
+   ["Papier", "A4 und US Letter, bis zu neun Blätter"],
+   ["Dateien", "PDF, JPG"],
+   ["Vorlagen", "acht leere zum Ausfüllen mit der Hand"]
+  ],
+  "faq_h": "Fragen zum Fahndungsplakat",
+  "faq": [
+   {
+    "q": "Ist das wirklich kostenlos?",
+    "a": "Ja. Kein Konto, keine Probezeit, kein Wasserzeichen. Unten steht nur eine kleine Zeile, dass das Plakat ein Spaß ist und wo es gedruckt wurde."
+   },
+   {
+    "q": "Wird mein Foto hochgeladen?",
+    "a": "Nein. Der Holzstich entsteht in deinem Browser, auf deinem eigenen Gerät. Wir bekommen das Bild nie zu sehen."
+   },
+   {
+    "q": "Was schreibt man auf ein Fahndungsplakat?",
+    "a": "Eine Überschrift, den Namen, einen Decknamen, das Vergehen, eine Beschreibung, wo die Person zuletzt gesehen wurde, die Belohnung und wer sie zahlt. Wenn dir nichts einfällt, würfle oder nimm eins der 48 Vergehen von oben."
+   },
+   {
+    "q": "Welche Schrift gehört auf ein Wanted-Plakat?",
+    "a": "Alte Plakate wurden mit Holzlettern gesetzt: fette Schriften mit breiten Füßen, schmale ohne Füße und solche mit gespaltenen Enden. Die Drucker mischten so viele davon, bis jede Zeile die ganze Breite füllte. Genau so macht es auch diese Seite."
+   },
+   {
+    "q": "Wie drucke ich ein großes Fahndungsplakat?",
+    "a": "Wähle vier oder neun Blätter. Das PDF hat Schnittmarken: mit 100 Prozent drucken, die Ränder abschneiden und die Blätter zusammenkleben."
+   },
+   {
+    "q": "Kann ich die Vorlage in Word oder Google Docs benutzen?",
+    "a": "Ja. Speichere eine leere Vorlage als JPG, füge sie als Bild ein, lege sie hinter den Text und schreib darüber. Schneller geht es direkt auf dem Plakat oben auf dieser Seite, dort passen sich die Buchstaben der Zeile an."
+   },
+   {
+    "q": "Stand auf echten Steckbriefen „Tot oder lebendig“?",
+    "a": "Auf manchen schon, aber die Worte waren kein Freibrief zum Töten. Das berühmte Plakat mit dem großen Porträt kennen wir vor allem aus dem Film. In den 1880er-Jahren verschickte ein Sheriff meist einen Handzettel ohne Bild."
+   },
+   {
+    "q": "Darf ich die Plakate auf einer Feier oder im Unterricht verwenden?",
+    "a": "Ja, für alles Private und für die Schule. Stell damit bitte niemanden bloß und ahme keine amtliche Bekanntmachung der Polizei nach."
+   }
+  ],
+  "schluss_h": "Und jetzt ein echter Fall",
+  "l": {
+   "name": "Name",
+   "alias": "Alias",
+   "gross": "Größe",
+   "haar": "Haare",
+   "schwach": "Schwäche",
+   "merk": "Besondere Kennzeichen",
+   "zuletzt": "Zuletzt gesehen",
+   "akte": "Klassifikation",
+   "foto": "Foto oder Zeichnung",
+   "tat": "Vergehen",
+   "lohn": "Belohnung",
+   "wer": "Gezeichnet",
+   "ort": "Ort und Datum",
+   "drahte": "Hinweise an"
+  },
+  "allg": {
+   "druck": "Druckerei Truth Files · truthfiles.app · Nur ein Spaß, keine Bekanntmachung der Polizei",
+   "weiter": "(Fortsetzung auf Seite 3)",
+   "finger": ["Daumen", "Zeigef.", "Mittelf.", "Ringf.", "Kleinf."],
+   "klein": "Wer die gesuchte Person füttert, versteckt oder hinter den Ohren krault, macht sich mitschuldig und spült eine Woche lang ab. Quarkkuchen, Jazz und extra viel Käse locken sie bekanntlich an, Yoga vertreibt sie.",
+   "vorrat": [
+    "Halten Sie Abstand und Ihr Butterbrot fest.",
+    "Belohnungen werden freitags und passend ausgezahlt.",
+    "Die ruhigen Nachbarn haben schon zweimal abgestimmt.",
+    "Blinzeln Sie nicht zuerst."
+   ],
+   "inserat": [
+    "Wer war es wirklich?",
+    "Truth Files",
+    "Wahre Verbrechen aus alten Archiven. Verdächtige verhören, Beweise abwägen, anklagen. Akt I ist kostenlos.",
+    "truthfiles.app"
+   ],
+   "bericht": [
+    "NEW YORK, 28. Juni. Noch nie hat eine einzige Person so viele Beamte so lange mit so wenig beschäftigt. Seit dem frühen Morgen wird jede Straßenbahn, jede Fähre und jede Bäckerei der Stadt bewacht, und noch immer ist {name} auf freiem Fuß.",
+    "Die Zeugen sind sich nur in einem Punkt einig: Es ging sehr schnell. Eine Stimme aus der Pearl Street, die ungenannt bleiben will, weil die Familie mitliest, hörte um halb zehn ein Kichern. Ein zweiter Zeuge hörte ein Knuspern. Der Hund hat alles gehört, verweigert aber die Aussage.",
+    "„Wir haben hier schon viel gesehen“, sagt der Inspektor, der den Fall leitet, „aber noch nie solche Krümel.“ Eine ganze Spur davon wurde gesichert, vermessen und, zum Leid der Forschung, aufgegessen.",
+    "Die gesuchte Person gilt als charmant, und das macht die Sache nicht besser. Wer ihr einen Stuhl, einen Kaffee oder ein Ohr anbot, hat mindestens eine Stunde verloren. Man bittet die Leser, kein Gespräch anzufangen.",
+    "Mit einem Geständnis rechnet niemand. „Es gibt immer eine Erklärung“, seufzt jemand aus der Familie, „und das Schlimme ist, dass sie meistens gut klingt.“",
+    "Wer etwas weiß, möge sich sofort melden, leise und wenn möglich mit Kuchen. Gezahlt wird bar und in kleinen Münzen.",
+    "Spät in der Nacht brannte in der Küche noch Licht. Als die Beamten eintrafen, stand das Fenster offen, die Milch war fort, und auf dem Sims lag ein Zettel: „Zum Frühstück bin ich zurück.“"
+   ]
+  },
+  "alias": "alias {a}",
+  "wurf": {
+   "gross": [
+    "am Telefon größer",
+    "kommt an die Keksdose",
+    "hängt von den Schuhen ab",
+    "passt unter den Küchentisch",
+    "eins sechzig und sehr viel Meinung",
+    "wirkt mit Hunger größer"
+   ],
+   "haar": [
+    "schuld ist der Wind",
+    "einmal gekämmt, für dieses Bild",
+    "hatten schon bessere Montage",
+    "frisch gewaschen, trotzdem verdächtig",
+    "meistens unter einem Hut",
+    "machen, was sie wollen"
+   ],
+   "schwach": ["Gratisproben", "das letzte Stück", "geschmolzener Käse", "Komplimente", "„nur noch fünf Minuten“", "offene Keksdosen"],
+   "merk": [
+    "lacht, bevor der Witz zu Ende ist",
+    "summt bei schlechtem Gewissen",
+    "Krümel am Kragen",
+    "eine Socke auf links",
+    "kann nicht flüstern",
+    "zeigt mit der Gabel"
+   ],
+   "zuletzt": [
+    "vor dem offenen Kühlschrank",
+    "schlafend in einem fremden Sessel",
+    "an der Hintertür, mit Kuchen",
+    "unter dem Tisch beim Hund",
+    "summend am Tatort",
+    "auf dem Weg „nur kurz in einen Laden“"
+   ]
+  },
+  "st": {
+   "west": {
+    "kopf": "Wanted",
+    "unter": "Tot oder lebendig",
+    "name": "Zwirbel-Hank",
+    "alias": "alias „So ein Bart“",
+    "tat": "Wegen Tragens eines übergroßen Schnurrbarts ohne Genehmigung und wiederholten Eintauchens in fremde Suppen",
+    "gross": "23 Zentimeter",
+    "haar": "weiß, frisch gekämmt",
+    "schwach": "Spiegel und Mangos",
+    "merk": "Schnurrbart bis zu beiden Ellenbogen",
+    "zuletzt": "beim Barbier, ging ohne zu bezahlen",
+    "lohn": "500 Dollar Belohnung",
+    "wer": "Auf Befehl des Sheriffs von Dry Creek County"
+   },
+   "echt": {
+    "unter": "werden gezahlt für Festnahme und Übergabe von",
+    "name": "Lou „Nachtschicht“ Burroughs",
+    "alias": "auch bekannt als „Die Augen von Dry Creek“",
+    "tat": "Hat ehrliche Bürger die ganze Nacht angestarrt, bis sie Dinge gestanden, die sie nie getan hatten",
+    "gross": "23 Zentimeter, vor allem Augen",
+    "haar": "braun mit weißen Flecken",
+    "schwach": "Käfer",
+    "merk": "geht aufrecht, blinzelt nie",
+    "zuletzt": "auf einem Zaunpfahl zwei Meilen nördlich der Stadt, den Blick fest auf den Hilfssheriff gerichtet",
+    "lohn": "500 Dollar Belohnung",
+    "drahte": "Festnehmen, festhalten und mir auf meine Kosten telegrafieren. Nicht zurückstarren.",
+    "wer": "J. T. Maddock, Sheriff von Dry Creek County",
+    "ort": "Dry Creek, Arizona-Territorium, 3. Oktober 1881"
+   },
+   "newyork": {
+    "blatt": "Die Morgeneule",
+    "nummer": "XIV. Jahrgang. Nr. 5102.",
+    "extra": "EXTRABLATT!",
+    "preis": "Preis 1 Cent.",
+    "ort": "New York, Montag, 28. Juni 1897",
+    "kopf": "Wer kennt dieses Gesicht?",
+    "name": "Sal Aalglatt",
+    "unter": "{name} noch immer auf freiem Fuß",
+    "alias": "bekannt als „Die Flosse der Fulton Street“",
+    "tat": "Vierzig Pfund Heringe sind vom Fischmarkt in der Fulton Street verschwunden, nicht eine Gräte blieb zurück"
+   },
+   "bologna": {
+    "wer": "Das Amt für verschwundene Unterlagen",
+    "kopf": "Ricercato",
+    "name": "La Barbetta",
+    "alias": "alias „Der Reißwolf von Bologna“",
+    "tat": "Fraß das einzige Beweisstück, danach den Umschlag, danach die Quittung für den Umschlag",
+    "gross": "bis zum Gürtel des Richters",
+    "haar": "weiß, mit Bart",
+    "schwach": "frisches Pergament",
+    "merk": "kaut im Verhör weiter",
+    "lohn": "1.000 Lire Belohnung",
+    "drahte": "Der gesuchten Person bitte keine Dokumente vorlegen.",
+    "ort": "Bologna, 9. September 1902"
+   },
+   "sachsen": {
+    "kopf": "Steckbrief!",
+    "lohn": "500 Mark Belohnung",
+    "name": "Buddel-Benno",
+    "alias": "alias „Der Maulwurf von Silberberg“",
+    "tat": "Grub einen Tunnel zur Sparkasse und kam in der Kegelbahn heraus",
+    "gross": "aufrecht 36 Zentimeter",
+    "haar": "Sand, auch in den Ohren",
+    "schwach": "Erdnüsse",
+    "merk": "pfeift, wenn es eng wird",
+    "zuletzt": "im Blumenbeet des Bürgermeisters",
+    "drahte": "Hinweise nehmen jede Gendarmeriestation und der Kegelverein entgegen.",
+    "ort": "Silberberg, den 14. Oktober 1907",
+    "wer": "Amt für häuslichen Unfug"
+   },
+   "london": {
+    "kopf": "Public notice",
+    "lohn": "50 Pfund Belohnung",
+    "name": "Percival Pounce",
+    "alias": "besser bekannt als „Die Samtpfote von Mayfair“",
+    "tat": "Stieg durch vierzig Schlafzimmerfenster ein und stahl jedes Mal nur den warmen Platz im Bett",
+    "gross": "20 Zentimeter, auf Zehenspitzen",
+    "haar": "sandfarben, überall",
+    "schwach": "offene Fenster, geschlossene Türen",
+    "merk": "landet immer auf beiden Füßen, zweimal",
+    "zuletzt": "auf dem Dach einer Herzogin",
+    "drahte": "Hinweise an jeden Constable. Bitte vorher unter der Bettdecke nachsehen.",
+    "wer": "Die Kommission für verlorenen Schlaf",
+    "ort": "London, 21. November 1910"
+   },
+   "paris": {
+    "kopf": "Avis de recherche",
+    "lohn": "1.000 Francs Belohnung",
+    "name": "Monsieur Loup",
+    "alias": "genannt „Die Maske vom Montmartre“",
+    "tat": "Verließ den Maskenball mit elf Taschenuhren. Nicht eine davon ging richtig",
+    "gross": "ohne Absätze deutlich weniger",
+    "haar": "cremefarben, schwarze Handschuhe",
+    "schwach": "Eier, offene Handtaschen",
+    "merk": "die Maske geht nicht ab",
+    "zuletzt": "auf den Dächern vom Montmartre",
+    "drahte": "Fragen Sie die gesuchte Person nicht nach der Uhrzeit.",
+    "wer": "Amt für gestohlene Stunden",
+    "ort": "Paris, 12. April 1919"
+   },
+   "chicago": {
+    "kopf": "Wanted",
+    "nummer": "RUNDSCHREIBEN Nr. 47",
+    "ort": "Chicago, 6. Mai 1924",
+    "jahr": "1924",
+    "name": "Sleepy Eddie Quill",
+    "alias": "alias „Die Leiche“",
+    "tat": "Stellt sich bei jeder Verhaftung tot und verlässt das Leichenhaus dann durch die Hintertür. Bisher elfmal",
+    "gross": "76 Zentimeter",
+    "haar": "grau, ungekämmt",
+    "schwach": "Mülltonnen am Dienstag",
+    "merk": "fünfzig Zähne, alle zu sehen",
+    "zuletzt": "auf einer Bahre, lächelnd",
+    "lohn": "1.000 Dollar Belohnung",
+    "drahte": "Falls tot aufgefunden: zehn Minuten warten und noch einmal nachsehen.",
+    "wer": "Dezernat für verdächtige Nickerchen"
+   }
+  }
+ },
+ "en": {
+  "slug": "wanted-poster-maker",
+  "fuss": "Wanted poster maker",
+  "title": "Wanted Poster Maker: Free, With Your Own Photo",
+  "description": "Turn your photo into an old wanted poster, engraved like a print from 1881. 48 funny crimes, blank templates, PDF for US Letter and A4. Free, no sign-up.",
+  "h1": "Wanted poster maker",
+  "lead": "Turn any photo into an old wanted poster. Your picture is cut into a wood engraving, set in real poster type and printed on old paper, all on your own device. Free, no sign-up.",
+  "btn": "Choose a photo",
+  "btn2": "Go to the wanted poster maker",
+  "auf_fest": "A wanted poster for every guest: the wanted poster maker turns a photo into a print from 1881.",
+  "ui": {
+   "foto_h": "The photo",
+   "foto_neu": "Choose another photo",
+   "foto_zieh": "You can also drop or paste a picture onto the poster.",
+   "foto_leih": "No photo at hand? Borrow a suspect:",
+   "foto_weg": "Remove my photo",
+   "foto_privat": "The photo stays on your device, nothing is uploaded. Please ask the person in it first.",
+   "foto_schieb": "Drag the picture on the poster to move it.",
+   "foto_zoom": "Closer or farther",
+   "foto_hell": "Darker or lighter",
+   "foto_fehler": "This file can’t be opened as a picture. Please try a JPG or PNG.",
+   "zeit_h": "Place and year",
+   "tat_h": "The crime",
+   "wuerfel": "Roll a new crime",
+   "aus_liste": "or pick one from the list",
+   "tippe": "Tap any line on the poster to change it.",
+   "mehr": "All the lines",
+   "zurueck": "Back to the example",
+   "felder": {
+    "name": "Name",
+    "alias": "Also known as",
+    "tat": "Crime",
+    "lohn": "Reward",
+    "kopf": "Headline",
+    "unter": "Second line",
+    "blatt": "Name of the paper",
+    "gross": "Height",
+    "haar": "Hair",
+    "schwach": "Weakness",
+    "merk": "Special marks",
+    "zuletzt": "Last seen",
+    "drahte": "Where to report",
+    "wer": "Signed",
+    "ort": "Place and date",
+    "klein": "Small print",
+    "foto": "Photo"
+   },
+   "extra_h": "Age, stamp and secret message",
+   "alter": "Age of the paper",
+   "alter_a": "fresh off the press",
+   "alter_b": "found in an attic",
+   "geheim": "Secret message",
+   "geheim_p": "It hides in the small print: some letters are printed heavier. Read in order, they spell your message.",
+   "geheim_ph": "e.g. Party on Friday at eight",
+   "geheim_x": "That message is too long for the small print.",
+   "stempel": "Rubber stamp",
+   "stempel_0": "none",
+   "stempel_l": ["Captured", "Released", "Case closed"],
+   "technik": "Picture",
+   "technik_l": [["", "as usual that year"], ["stich", "wood engraving"], ["raster", "halftone dots"], ["abzug", "pasted photograph"]],
+   "druck_h": "Print it",
+   "papier": "Paper",
+   "papier_l": [["alt", "old paper"], ["weiss", "white, saves ink"]],
+   "letter": "US Letter",
+   "format": "Size",
+   "teile": ["1 sheet", "4 sheets, {b} × {h} {e}", "9 sheets, {b} × {h} {e}"],
+   "zoll": "in",
+   "cm": "cm",
+   "pdf": "Save as PDF",
+   "bild": "Save as picture",
+   "teilen": "Share",
+   "arbeitet": "The press is running, {p} percent",
+   "fertig": "Done. Print the PDF at 100 percent.",
+   "fertig_t": "Done. Print at 100 percent, trim along the marks and tape the sheets together.",
+   "fertig_b": "Done, the picture is saved.",
+   "fehler": "That did not work. Please try again.",
+   "laedt": "Setting the type …",
+   "blatt_n": "Sheet {i} of {n}",
+   "datei": "wanted-poster",
+   "nagel": "Nail it to the wall",
+   "nagel_p": "Hammer a nail into each corner.",
+   "nagel_1": "Nail in this corner",
+   "nagel_ok": "It hangs.",
+   "wand": "Save the wall as a picture",
+   "ab": "Take it down",
+   "ton_an": "Sound on",
+   "ton_aus": "Sound off",
+   "plakat": "Wanted poster: {name}. {tat}. {lohn}.",
+   "tiere": {
+    "tamarin": "an emperor tamarin with a mustache",
+    "eule": "an owl",
+    "sandkatze": "a sand cat",
+    "ziege": "a goat",
+    "praerie": "a prairie dog",
+    "fischkatze": "a fishing cat",
+    "iltis": "a ferret",
+    "opossum": "an opossum"
+   },
+   "zumdruck": "Print it",
+   "fertigk": "Done",
+   "danach": "Behind bars, at least on paper. A true case is still waiting for you, and the first act is free:",
+   "tierfotos": "Animal photos: Smithsonian’s National Zoo and Conservation Biology Institute, public domain (CC0). Walls and hammer: computed from free photos and models by Poly Haven (CC0).",
+   "ohnejs": "The poster maker needs JavaScript. Without it you can still look at the examples and read the history of the wanted poster."
+  },
+  "taten": {
+   "h": "48 harmless crimes for a funny wanted poster",
+   "p": "For birthdays, classrooms, retirement parties and very guilty pets. Tap a crime and it goes straight onto your poster.",
+   "g": [
+    ["Birthdays", [["Turned forty and tried to blame the calendar", "“The Candle Counter”", "40 candles reward"], ["Blew out the candles on somebody else’s cake", "“The Big Breath”", "$50 reward"], ["Claims to be thirty-nine for the fifth year in a row", "“The Stopped Clock”", "$39 reward"], ["Opened the presents early and taped them shut again", "“Sticky Fingers”", "One bow reward"], ["Said “no presents” and meant it for about a minute", "“The Short Minute”", "$60 reward"], ["Ate a corner piece, then the other three corner pieces", "“Four Corners”", "One slice reward"], ["Arrived an hour late to the party given in their honor", "“The Late Arrival”", "$100 reward"], ["Danced in front of witnesses", "“Twinkle Toes”", "$500 reward"]]],
+    ["Kids", [["Hid three peas under the plate and swore they had been eaten", "“The Pea Smuggler”", "3 peas reward"], ["Asked “Are we there yet?” eleven times before the end of the driveway", "“Back Seat”", "$11 reward"], ["Built a blanket fort and charged the parents rent", "“The Landlord”", "One cookie reward"], ["Drew the cat’s portrait. On the cat", "“Blue Paw”", "$5 reward"], ["Found awake two hours after lights-out with a flashlight and a book", "“The Night Reader”", "One chapter reward"], ["Paid the dog to eat the broccoli", "“The Broccoli Baron”", "$2 reward"], ["Left one toy brick on the floor, exactly where bare feet go", "“The Bricklayer”", "$1,000 reward"], ["Lost eleven mittens this winter, all of them left ones", "“Cold Hand”", "Hot cocoa reward"]]],
+    ["Pets", [["Stole one sock from every pair and refuses to discuss it", "“The Sock Collector”", "14 socks reward"], ["Barked at the mail, the moon and a plastic bag", "“The Alarm”", "One bone reward"], ["Woke the whole house at five to report an empty bowl", "“The Rooster”", "One nap reward"], ["Took the middle of the bed and defended it", "“King Size”", "$100 reward"], ["Pushed a glass off the table while looking straight at the witness", "“Gravity”", "$500 reward"], ["Rolled in something the laboratory has not been able to identify", "“Eau de Swamp”", "One bath reward"], ["Ate the homework. This time it is actually true", "“The Real Excuse”", "Grade A reward"], ["Greeted the burglar and showed the way to the treats", "“The Welcoming Committee”", "$20 reward"]]],
+    ["School", [["Gave a pop quiz on a Monday morning", "“Monday Menace”", "No homework reward"], ["Has eyes in the back of the head and uses them", "“The Rearview Mirror”", "$75 reward"], ["Owns eleven red pens and is not afraid to use them", "“The Red Pen”", "Gold star reward"], ["Said “This will be on the test.” It was not", "“The Bluff”", "$100 reward"], ["Returned a library book nine years late, bookmark on page 3", "“Overdue”", "$328 reward"], ["Left the homework at home, in the car, at Grandma’s and on the bus", "“The Alibi”", "Extra credit reward"], ["Borrowed a pencil in September. It has not been seen since", "“Number Two”", "1 pencil reward"], ["Laughed during a very serious announcement", "“The Giggler”", "$25 reward"]]],
+    ["Office and retirement", [["Ate the lunch in the office fridge that had a name on it", "“The Fridge Raider”", "One sandwich reward"], ["Wrote “Thanks!” to three hundred people at once", "“Reply All”", "$300 reward"], ["Called a meeting that could have been a note", "“The Calendar”", "One hour reward"], ["Jammed the printer and walked away whistling", "“Paper Jam”", "$100 reward"], ["Finished the coffee and put the empty pot back", "“The Last Drop”", "Fresh coffee reward"], ["Escaped after thirty-five years on the job, last seen with a fishing rod", "“The Long Weekend”", "35 years reward"], ["Took the good stapler into retirement", "“Staples”", "1 stapler reward"], ["Keeps the thermostat at a temperature known to no one", "“The Draft”", "68 degrees reward"]]],
+    ["Weddings and family", [["Stole a heart and refuses to give it back", "“The Heartbreaker”", "One kiss reward"], ["Caught the bouquet by unfair means", "“The Long Arm”", "$200 reward"], ["Put wedding cake on a nose in front of 120 witnesses", "“Buttercream”", "One dance reward"], ["Cried during the vows and blamed the flowers", "“Hay Fever”", "One tissue reward"], ["Lets nobody leave the house without a second helping", "“Second Helping”", "Leftovers reward"], ["Tells the same joke every Thanksgiving. People still laugh, which makes it worse", "“The Repeat Offender”", "1 new joke reward"], ["Fell asleep in the armchair and denied it with both eyes closed", "“Just Resting”", "$40 reward"], ["Knows everything about the neighbors and trades it for coffee", "“The Radio”", "Two sugars reward"]]]
+   ]
+  },
+  "echt": {
+   "h": "Real wanted posters looked different",
+   "p": "The big WANTED, the portrait in the middle, “Dead or alive” underneath: that is the poster from the movies. Next to it hangs one set the way a sheriff would have ordered it in 1881.",
+   "a": "As the movies tell it",
+   "b": "As it was done in 1881",
+   "l": [
+    ["1865", "On April 20 the War Department offers rewards for Lincoln’s assassins. Three photographs are pasted onto each sheet by hand.", "Fstoppers", "https://fstoppers.com/historical/first-american-wanted-poster-photographs-went-out-1865-and-one-three-faces-may-904210"],
+    ["1870 to 1890", "Most reward notices are handbills and postcards with a printed description and no picture. They are mailed to lawmen and rarely hang in public.", "True West", "https://truewestmagazine.com/?p=41087"],
+    ["Dead or alive", "The words gave nobody the right to kill. They stood mostly on notices paid for by private sponsors.", "Today I Found Out", "https://www.todayifoundout.com/index.php/2019/05/could-you-really-legally-kill-someone-with-a-wanted-dead-or-alive-bounty/"],
+    ["Around 1900", "Printed photographs become common. The Pinkerton agency sends out circulars about the Wild Bunch, one of them in Spanish in 1907.", "Wild West History Association", "https://wildwesthistory.org/?p=1222"],
+    ["1919", "Identification Order No. 1, dated December 15, shows an escaped soldier in a copied studio portrait. Less than five months later he is caught. The FBI calls it, in essence, its first wanted poster.", "FBI", "https://archives.fbi.gov/archives/news/stories/2006/december/firstio_121506"]
+   ]
+  },
+  "stile": {
+   "h": "Eight ways to print a wanted poster",
+   "p": "Every town had its own type, its own paper and its own rules. Pick one and your poster changes with it. In six of these places a true case is waiting for you as well.",
+   "btn": "Use this style",
+   "fall": "True case: {t}",
+   "l": {
+    "west": ["Hollywood 1950", "Fat type, stars, two pointing hands. Nobody printed it like this in 1881, and everybody knows it.", []],
+    "echt": ["Arizona 1881", "The reward comes first, then a lot of small type. At most, a photograph pasted on by hand.", []],
+    "newyork": ["New York 1897", "The front page of an extra edition: blackletter at the top, shouting headlines and the whole story in four narrow columns. Your name runs through the article.", []],
+    "bologna": ["Bologna 1902", "Bodoni type, a border of diamonds, an oval portrait. In the same year a school of scientific policing opens in Rome.", [["Birkbeck", "https://www.bbk.ac.uk/deviance/biographies/ottolenghi.htm"]]],
+    "sachsen": ["Saxony 1907", "Blackletter on brick-red paper, everything in good order. A real notice from 1907 at the German Mining Museum in Bochum measures about 18 by 11 inches and begins with “500 marks reward!”", [["museum-digital", "https://westfalen.museum-digital.de/object/31733"]]],
+    "london": ["London 1910", "Caslon type in a black border, the photograph made of halftone dots. In 1881 a London paper had printed the drawing of a wanted man, the first ever to do so.", [["History by the Yard", "https://historybytheyard.co.uk/percy_lefroy_mapleton.htm"]]],
+    "paris": ["Paris 1919", "White paper, because a law of 1881 kept white posters for the authorities. In the middle a measuring card after the system of Alphonse Bertillon.", [["Law of July 29, 1881", "https://mjp.univ-perp.fr/france/1881presse.htm"], ["The Met", "https://www.metmuseum.org/art/collection/search/306630"]]],
+    "chicago": ["Chicago 1924", "Typewriter, mug shots, five fingerprints. The prints are drawn from the name, so every name leaves its own.", []]
+   }
+  },
+  "leer": {
+   "h": "Blank wanted poster templates to print",
+   "p": "Only lines and an empty frame, to fill in by hand and paste a photo into. As a PDF to print on white paper, or as a JPG for Google Docs, Slides and Word. In US Letter and A4.",
+   "alt": "Blank wanted poster template, {stil}",
+   "ideen_h": "Three ideas for the classroom",
+   "ideen": [
+    ["Who is it?", "Everyone writes the poster of a character from a book, without the name. The class guesses."],
+    ["The other side", "Paul Revere, wanted by the British. What was the crime, and what was the reward?"],
+    ["The first week", "Interview the person at the next desk and print their most harmless crime."]
+   ]
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "free, no watermark, no account"],
+   ["Your photo", "stays on your device"],
+   ["Styles", "eight, from Arizona 1881 to Hollywood 1950"],
+   ["Paper", "US Letter and A4, up to nine sheets"],
+   ["Files", "PDF, JPG"],
+   ["Templates", "eight blank ones to fill in by hand"]
+  ],
+  "faq_h": "Questions about the poster maker",
+  "faq": [
+   {
+    "q": "Is the wanted poster maker really free?",
+    "a": "Yes. No account, no trial, no watermark. One small line at the bottom says that the poster is a joke and where it was printed."
+   },
+   {"q": "Is my photo uploaded?", "a": "No. The engraving is computed in your browser, on your own device. We never see the picture."},
+   {
+    "q": "What do you write on a wanted poster?",
+    "a": "A headline, the name, an alias, the crime, a description, where the person was last seen, the reward and who is offering it. If you have no idea, roll the dice or take one of the 48 crimes above."
+   },
+   {
+    "q": "What font is used on wanted posters?",
+    "a": "Old posters were set in wood type: fat slab serifs, narrow gothics and letters with split feet. Printers mixed as many typefaces as they needed until every line filled the width. This page does the same."
+   },
+   {
+    "q": "How do I print a big wanted poster?",
+    "a": "Choose four or nine sheets. The PDF comes with cutting marks: print it at 100 percent, trim the edges and tape the sheets together."
+   },
+   {
+    "q": "Can I use the template in Google Docs or Word?",
+    "a": "Yes. Save a blank template as a JPG, insert it as a picture, place it behind the text and type over it. It is quicker to type straight onto the poster at the top of this page, because the letters fit themselves to the line."
+   },
+   {
+    "q": "Did real wanted posters say “Dead or alive”?",
+    "a": "Some did, but the words were no license to kill. The famous poster with the big portrait comes mostly from the movies. In the 1880s a sheriff usually mailed out a handbill without a picture."
+   },
+   {
+    "q": "May I use the posters at a party or in class?",
+    "a": "Yes, for anything private and for school. Please don’t use them to expose real people or to imitate an official police notice."
+   }
+  ],
+  "schluss_h": "Now catch a real one",
+  "l": {
+   "name": "Name",
+   "alias": "Alias",
+   "gross": "Height",
+   "haar": "Hair",
+   "schwach": "Weakness",
+   "merk": "Special marks",
+   "zuletzt": "Last seen",
+   "akte": "Classification",
+   "foto": "Photo or drawing",
+   "tat": "Crime",
+   "lohn": "Reward",
+   "wer": "Signed",
+   "ort": "Place and date",
+   "drahte": "Report to"
+  },
+  "allg": {
+   "druck": "Truth Files Print · truthfiles.app · Just for fun, not a police notice",
+   "weiter": "(Continued on page 3)",
+   "finger": ["Thumb", "Index", "Middle", "Ring", "Little"],
+   "klein": "Any citizen who feeds, hides or scratches the said culprit behind the ears shall be deemed an accomplice and will wash the dishes for one week. Exact quotes, extra gravy and jazz are known to attract the suspect.",
+   "vorrat": [
+    "Keep your distance and your sandwiches.",
+    "Rewards are paid on Fridays, in exact change.",
+    "The quiet neighbors have already voted twice.",
+    "Do not blink first."
+   ],
+   "inserat": [
+    "Everybody is a detective",
+    "Truth Files",
+    "Real crimes from old archives. Question the suspects, weigh the evidence, accuse. Act I is free.",
+    "truthfiles.app"
+   ],
+   "bericht": [
+    "NEW YORK, June 28. Never before has a single suspect kept so many officers so busy for so little. Since early morning every streetcar, every ferry and every bakery in the city has been watched, and still {name} is at large.",
+    "Witnesses agree on one point only: it happened very fast. A resident of Pearl Street, who wishes to remain unnamed because the family might read this, heard a giggle at half past nine. A second witness heard a crunch. The dog heard everything but refuses to make a statement.",
+    "“We have seen many things in this office,” said the inspector in charge, “but never such crumbs.” A trail of them was secured, measured and, to the regret of science, eaten.",
+    "The culprit is described as charming, which makes the matter worse. All who offered a chair, a cup of coffee or an ear have lost at least an hour. The public is asked not to start a conversation.",
+    "Experts consider a confession unlikely. “There is always an explanation,” said a relative, “and the worst of it is that it usually sounds good.”",
+    "Anyone who can give information is requested to do so at once, quietly and, if possible, with cake. The reward is paid out in small change.",
+    "Late last night a light was seen in the pantry. When the officers arrived, the window stood open, the milk was gone and a note lay on the sill. It read: “Back at breakfast.”"
+   ]
+  },
+  "alias": "alias {a}",
+  "wurf": {
+   "gross": [
+    "taller on the telephone",
+    "reaches the cookie jar",
+    "depends on the shoes",
+    "fits under the kitchen table",
+    "five feet and a lot of attitude",
+    "looks bigger when hungry"
+   ],
+   "haar": [
+    "blames the wind",
+    "combed once, for this picture",
+    "has seen better Mondays",
+    "freshly washed, still suspicious",
+    "mostly under a hat",
+    "goes its own way"
+   ],
+   "schwach": ["free samples", "the last slice", "melted cheese", "compliments", "“just five more minutes”", "open cookie jars"],
+   "merk": ["laughs before the joke is over", "hums when guilty", "crumbs on the collar", "one sock inside out", "cannot whisper", "points with the fork"],
+   "zuletzt": [
+    "in front of the open refrigerator",
+    "asleep in somebody else’s chair",
+    "leaving by the back door, with cake",
+    "under the table with the dog",
+    "at the scene, humming",
+    "on the way to “just one store”"
+   ]
+  },
+  "st": {
+   "west": {
+    "kopf": "Wanted",
+    "unter": "Dead or alive",
+    "name": "Handlebar Hank",
+    "alias": "alias “The Whisker Kid”",
+    "tat": "For wearing a mustache of excessive size without a license and for dipping it in other people’s soup",
+    "gross": "9 inches",
+    "haar": "white, freshly combed",
+    "schwach": "mirrors and mangoes",
+    "merk": "mustache down to both elbows",
+    "zuletzt": "at the barber’s, left without paying",
+    "lohn": "$500 reward",
+    "wer": "By order of the Sheriff of Dry Creek County"
+   },
+   "echt": {
+    "unter": "will be paid for the arrest and delivery of",
+    "name": "Lou “Night Shift” Burroughs",
+    "alias": "also known as “The Eyes of Dry Creek”",
+    "tat": "Stared at honest citizens all night long until they confessed to things they had never done",
+    "gross": "9 inches, most of it eyes",
+    "haar": "brown with white spots",
+    "schwach": "beetles",
+    "merk": "walks upright, never blinks",
+    "zuletzt": "on a fence post two miles north of town, looking straight at the deputy",
+    "lohn": "$500 reward",
+    "drahte": "Arrest, hold and wire me at my expense. Do not look back.",
+    "wer": "J. T. Maddock, Sheriff of Dry Creek County",
+    "ort": "Dry Creek, Arizona Territory, October 3, 1881"
+   },
+   "newyork": {
+    "blatt": "The Morning Owl",
+    "nummer": "Vol. XIV. No. 5,102.",
+    "extra": "EXTRA! EXTRA!",
+    "preis": "Price One Cent.",
+    "ort": "New York, Monday, June 28, 1897",
+    "kopf": "Have you seen this face?",
+    "name": "Slippery Sal",
+    "unter": "{name} still at large",
+    "alias": "known as “The Fin of Fulton Street”",
+    "tat": "Forty pounds of herring gone from the Fulton Fish Market, and not one bone left behind"
+   },
+   "bologna": {
+    "wer": "By order of the Office for Vanished Paperwork",
+    "kopf": "Ricercato",
+    "name": "La Barbetta",
+    "alias": "alias “The Shredder of Bologna”",
+    "tat": "Ate the only copy of the evidence, then the envelope, then the receipt for the envelope",
+    "gross": "to the judge’s belt",
+    "haar": "white, with beard",
+    "schwach": "fresh parchment",
+    "merk": "chews while being questioned",
+    "lohn": "1,000 lire reward",
+    "drahte": "Do not present any documents to the suspect.",
+    "ort": "Bologna, September 9, 1902"
+   },
+   "sachsen": {
+    "kopf": "Steckbrief!",
+    "lohn": "500 marks reward",
+    "name": "Digger Benno",
+    "alias": "alias “The Mole of Silberberg”",
+    "tat": "Dug a tunnel to the savings bank and came up in the bowling alley",
+    "gross": "standing up, 14 inches",
+    "haar": "sand, also in the ears",
+    "schwach": "peanuts",
+    "merk": "whistles when nervous",
+    "zuletzt": "in the mayor’s flower bed",
+    "drahte": "Information is taken by any police station and by the bowling club.",
+    "ort": "Silberberg, October 14, 1907",
+    "wer": "Office of Domestic Mischief"
+   },
+   "london": {
+    "kopf": "Public notice",
+    "lohn": "£50 reward",
+    "name": "Percival Pounce",
+    "alias": "better known as “The Cat Burglar of Mayfair”",
+    "tat": "Entered forty bedrooms by the window and stole nothing but the warm spot in the bed",
+    "gross": "8 inches, on tiptoe",
+    "haar": "sand-colored, everywhere",
+    "schwach": "open windows, closed doors",
+    "merk": "always lands on both feet, twice",
+    "zuletzt": "on the roof of a duchess",
+    "drahte": "Information to any constable. Please check under the blanket first.",
+    "wer": "The Commissioner of Lost Sleep",
+    "ort": "London, November 21, 1910"
+   },
+   "paris": {
+    "kopf": "Avis de recherche",
+    "lohn": "1,000 francs reward",
+    "name": "Monsieur Loup",
+    "alias": "called “The Mask of Montmartre”",
+    "tat": "Left the masked ball with eleven pocket watches. Not one of them was right",
+    "gross": "without heels, a good deal less",
+    "haar": "cream, black gloves",
+    "schwach": "eggs, open handbags",
+    "merk": "the mask does not come off",
+    "zuletzt": "on the roofs of Montmartre",
+    "drahte": "Do not ask the suspect for the time.",
+    "wer": "Office of Stolen Hours",
+    "ort": "Paris, April 12, 1919"
+   },
+   "chicago": {
+    "kopf": "Wanted",
+    "nummer": "BULLETIN No. 47",
+    "ort": "Chicago, May 6, 1924",
+    "jahr": "1924",
+    "name": "Sleepy Eddie Quill",
+    "alias": "alias “The Corpse”",
+    "tat": "Plays dead at every arrest, then leaves the morgue through the back door. Eleven times so far",
+    "gross": "2 feet 6",
+    "haar": "gray, uncombed",
+    "schwach": "trash cans on Tuesdays",
+    "merk": "fifty teeth, all of them on show",
+    "zuletzt": "on a slab, smiling",
+    "lohn": "$1,000 reward",
+    "drahte": "If found dead, wait ten minutes and look again.",
+    "wer": "Bureau of Suspicious Naps"
+   }
+  }
+ },
+ "fr": {
+  "slug": "affiche-wanted",
+  "fuss": "Créer une affiche Wanted",
+  "title": "Affiche Wanted : créez la vôtre avec une photo, gratuit",
+  "description": "Transformez votre photo en vieille affiche Wanted, gravée comme en 1881. 48 méfaits drôles, modèles vierges, PDF en A4. Gratuit, sans inscription.",
+  "h1": "Affiche Wanted à personnaliser",
+  "lead": "Transformez n’importe quelle photo en avis de recherche d’autrefois. Votre image devient une gravure sur bois, le texte se compose en vrais caractères d’affiche et le tout s’imprime sur du papier ancien, sur votre propre appareil. Gratuit, sans inscription.",
+  "btn": "Choisir une photo",
+  "btn2": "Créer une affiche Wanted",
+  "auf_fest": "À chaque invité son avis de recherche : ici, une photo devient une affiche Wanted de 1881.",
+  "ui": {
+   "foto_h": "La photo",
+   "foto_neu": "Choisir une autre photo",
+   "foto_zieh": "Vous pouvez aussi glisser une image sur l’affiche ou l’y coller.",
+   "foto_leih": "Pas de photo sous la main ? Empruntez un suspect :",
+   "foto_weg": "Retirer ma photo",
+   "foto_privat": "La photo reste sur votre appareil, rien n’est envoyé. Demandez d’abord l’accord de la personne qu’on y voit.",
+   "foto_schieb": "Faites glisser l’image sur l’affiche pour la placer.",
+   "foto_zoom": "Plus près ou plus loin",
+   "foto_hell": "Plus sombre ou plus clair",
+   "foto_fehler": "Ce fichier ne s’ouvre pas comme image. Essayez un JPG ou un PNG.",
+   "zeit_h": "Lieu et année",
+   "tat_h": "Le méfait",
+   "wuerfel": "Tirer un méfait au sort",
+   "aus_liste": "ou en choisir un dans la liste",
+   "tippe": "Touchez une ligne de l’affiche pour la modifier.",
+   "mehr": "Toutes les lignes",
+   "zurueck": "Revenir à l’exemple",
+   "felder": {
+    "name": "Nom",
+    "alias": "Surnom",
+    "tat": "Méfait",
+    "lohn": "Récompense",
+    "kopf": "Titre",
+    "unter": "Deuxième ligne",
+    "blatt": "Nom du journal",
+    "gross": "Taille",
+    "haar": "Cheveux",
+    "schwach": "Point faible",
+    "merk": "Signes particuliers",
+    "zuletzt": "Dernière apparition",
+    "drahte": "Que faire",
+    "wer": "Signature",
+    "ort": "Lieu et date",
+    "klein": "Petits caractères",
+    "foto": "Photo"
+   },
+   "extra_h": "Âge, tampon et message secret",
+   "alter": "Âge du papier",
+   "alter_a": "tout juste sorti de la presse",
+   "alter_b": "retrouvé au grenier",
+   "geheim": "Message secret",
+   "geheim_p": "Il se cache dans les petits caractères : certaines lettres sont imprimées plus noires. Lues dans l’ordre, elles donnent votre message.",
+   "geheim_ph": "p. ex. Fête vendredi à huit heures",
+   "geheim_x": "Ce message est trop long pour les petits caractères.",
+   "stempel": "Tampon",
+   "stempel_0": "aucun",
+   "stempel_l": ["Sous les verrous", "En liberté", "Affaire classée"],
+   "technik": "Image",
+   "technik_l": [["", "comme à l’époque"], ["stich", "gravure sur bois"], ["raster", "trame d’imprimerie"], ["abzug", "photo collée"]],
+   "druck_h": "Imprimer",
+   "papier": "Papier",
+   "papier_l": [["alt", "papier ancien"], ["weiss", "blanc, économise l’encre"]],
+   "letter": "US Letter",
+   "format": "Taille",
+   "teile": ["1 feuille", "4 feuilles, {b} × {h} {e}", "9 feuilles, {b} × {h} {e}"],
+   "zoll": "pouces",
+   "cm": "cm",
+   "pdf": "Enregistrer en PDF",
+   "bild": "Enregistrer en image",
+   "teilen": "Partager",
+   "arbeitet": "La presse tourne : {p} %",
+   "fertig": "C’est prêt. Imprimez le PDF en taille réelle, à 100 %.",
+   "fertig_t": "C’est prêt. Imprimez en taille réelle, coupez le long des repères et assemblez les feuilles avec du ruban adhésif.",
+   "fertig_b": "C’est prêt, l’image est enregistrée.",
+   "fehler": "Cela n’a pas marché. Réessayez, s’il vous plaît.",
+   "laedt": "On compose les caractères…",
+   "blatt_n": "Feuille {i} sur {n}",
+   "datei": "affiche-wanted",
+   "nagel": "Clouer au mur",
+   "nagel_p": "Plantez un clou dans chaque coin.",
+   "nagel_1": "Planter un clou dans ce coin",
+   "nagel_ok": "Elle tient.",
+   "wand": "Enregistrer le mur en image",
+   "ab": "Décrocher",
+   "ton_an": "Activer le son",
+   "ton_aus": "Couper le son",
+   "plakat": "Affiche Wanted : {name}. {tat}. {lohn}.",
+   "tiere": {
+    "tamarin": "un tamarin empereur à moustache",
+    "eule": "une chouette",
+    "sandkatze": "un chat des sables",
+    "ziege": "une chèvre",
+    "praerie": "un chien de prairie",
+    "fischkatze": "un chat pêcheur",
+    "iltis": "un furet",
+    "opossum": "un opossum"
+   },
+   "zumdruck": "Imprimer",
+   "fertigk": "Terminé",
+   "danach": "Sous les verrous, du moins sur le papier. Une vraie affaire vous attend encore, et l’acte I est gratuit :",
+   "tierfotos": "Photos d’animaux : Smithsonian’s National Zoo and Conservation Biology Institute, domaine public (CC0). Murs et marteau : calculés à partir de photos et de modèles libres de Poly Haven (CC0).",
+   "ohnejs": "Pour créer une affiche, la page a besoin de JavaScript. Sans lui, vous pouvez regarder les exemples et lire l’histoire de l’avis de recherche."
+  },
+  "taten": {
+   "h": "48 méfaits sans gravité pour une affiche Wanted drôle",
+   "p": "Pour les anniversaires, les salles de classe, les pots de départ et les animaux très coupables. Touchez un méfait, il s’imprime aussitôt sur votre affiche.",
+   "g": [
+    ["Anniversaire", [["A eu quarante ans et rejette la faute sur le calendrier", "« Quarante bougies »", "40 bougies de récompense"], ["A soufflé les bougies sur le gâteau de quelqu’un d’autre", "« Le grand souffle »", "50 francs de récompense"], ["Prétend avoir trente-neuf ans pour la cinquième année de suite", "« La pendule arrêtée »", "39 francs de récompense"], ["A ouvert les cadeaux en avance, puis a recollé le papier", "« Doigts collants »", "1 ruban de récompense"], ["A dit « surtout pas de cadeau » et l’a pensé pendant une minute environ", "« La petite minute »", "60 francs de récompense"], ["A mangé la cerise sur le gâteau, puis le gâteau sous la cerise", "« La cerise »", "1 part de récompense"], ["A eu une heure de retard à sa propre fête", "« Le quart d’heure de politesse »", "100 francs de récompense"], ["A dansé devant témoins", "« Pied léger »", "500 francs de récompense"]]],
+    ["Enfants", [["A caché trois petits pois sous son assiette et juré les avoir mangés", "« Petit pois »", "3 petits pois de récompense"], ["A demandé onze fois « C’est encore loin ? » avant le bout de la rue", "« Banquette arrière »", "11 francs de récompense"], ["A construit une cabane en couvertures et réclamé un loyer aux parents", "« Le proprio »", "1 biscuit de récompense"], ["A fait le portrait du chat. Sur le chat", "« Patte bleue »", "5 francs de récompense"], ["Lisait encore à la lampe de poche deux heures après l’extinction des feux", "« Encore un chapitre »", "1 chapitre de récompense"], ["A payé le chien pour qu’il mange les brocolis", "« Le cartel du brocoli »", "2 francs de récompense"], ["A laissé traîner une seule petite brique, pile là où l’on marche pieds nus", "« Le maçon »", "1 000 francs de récompense"], ["A perdu onze gants cet hiver, tous de la main gauche", "« Main froide »", "1 chocolat chaud de récompense"]]],
+    ["Animaux", [["A volé une chaussette dans chaque paire et refuse de s’expliquer", "« Pied gauche »", "14 chaussettes de récompense"], ["A aboyé après le facteur, après la lune et après un sac en plastique", "« L’alarme »", "1 os de récompense"], ["A réveillé toute la maison à cinq heures pour signaler une gamelle vide", "« Le coq »", "1 sieste de récompense"], ["Occupe le milieu du lit et le défend", "« Deux places »", "100 francs de récompense"], ["A poussé un verre de la table en regardant le témoin droit dans les yeux", "« La gravité »", "500 francs de récompense"], ["A rapporté dans son pelage une chose que le laboratoire n’a toujours pas identifiée", "« Eau de Marécage »", "1 bain de récompense"], ["A mangé les devoirs. Cette fois, c’est vrai", "« La bonne excuse »", "20 sur 20 de récompense"], ["A accueilli le cambrioleur et lui a montré le placard à friandises", "« Le comité d’accueil »", "20 francs de récompense"]]],
+    ["École", [["A donné une interrogation surprise un lundi matin", "« La terreur du lundi »", "1 soir sans devoirs"], ["A des yeux derrière la tête et s’en sert", "« Le rétroviseur »", "75 francs de récompense"], ["Possède onze stylos rouges et ne recule devant rien", "« Stylo rouge »", "1 bon point de récompense"], ["A annoncé : « Ce sera au contrôle. » Ça n’y était pas", "« Le bluff »", "100 francs de récompense"], ["A rendu un livre avec neuf ans de retard, le marque-page à la page 3", "« Dernier rappel »", "328 francs de récompense"], ["A oublié ses devoirs à la maison, dans la voiture, chez mamie et dans le bus", "« L’alibi »", "1 point bonus de récompense"], ["A emprunté un crayon en septembre. On ne l’a jamais revu", "« HB »", "1 crayon de récompense"], ["A ri pendant une annonce très sérieuse", "« Le fou rire »", "25 francs de récompense"]]],
+    ["Bureau et retraite", [["A mangé, dans le frigo du bureau, le déjeuner qui portait un nom", "« Chaîne du froid »", "1 sandwich de récompense"], ["A écrit « Merci ! » à trois cents personnes d’un coup", "« Répondre à tous »", "300 francs de récompense"], ["A convoqué une réunion qui tenait sur un bout de papier", "« L’agenda »", "1 heure de récompense"], ["A bloqué l’imprimante, puis a filé en sifflotant", "« Bourrage papier »", "100 francs de récompense"], ["A bu le dernier café et reposé la cafetière vide", "« La dernière goutte »", "1 bon café de récompense"], ["A pris la fuite après trente-cinq ans de service, une canne à pêche à la main", "« Le long week-end »", "35 ans de récompense"], ["A emporté la bonne agrafeuse à la retraite", "« L’agrafe »", "1 agrafeuse de récompense"], ["Règle le chauffage sur une température que personne ne connaît", "« Courant d’air »", "19 degrés de récompense"]]],
+    ["Mariage et famille", [["A volé un cœur et refuse de le rendre", "« Le coup de foudre »", "1 baiser de récompense"], ["A attrapé le bouquet de la mariée par des moyens déloyaux", "« Le bras long »", "200 francs de récompense"], ["A mis de la pièce montée sur un nez devant 120 témoins", "« Nougatine »", "1 danse de récompense"], ["A pleuré au moment du oui et accusé les fleurs", "« Rhume des foins »", "1 mouchoir de récompense"], ["Ne laisse personne repartir sans une deuxième assiette", "« Encore un peu »", "1 boîte de restes en récompense"], ["Raconte la même blague à chaque réveillon. Tout le monde rit, ce qui aggrave son cas", "« La récidive »", "1 nouvelle blague de récompense"], ["Dort dans le fauteuil et le nie les yeux fermés", "« Je ne dors pas »", "40 francs de récompense"], ["Sait tout sur les voisins et l’échange contre un café", "« Radio Couloir »", "2 sucres de récompense"]]]
+   ]
+  },
+  "echt": {
+   "h": "Les vrais avis de recherche n’avaient pas cette allure",
+   "p": "Le grand WANTED, le portrait au milieu, « Mort ou vif » en dessous : c’est l’affiche du cinéma. À côté, en voici une telle qu’un shérif l’aurait commandée en 1881.",
+   "a": "Comme au cinéma",
+   "b": "Comme en 1881",
+   "l": [
+    ["1865", "Le 20 avril, le ministère de la Guerre à Washington promet des récompenses pour les assassins de Lincoln. Sur chaque feuille, trois photographies sont collées à la main.", "Fstoppers", "https://fstoppers.com/historical/first-american-wanted-poster-photographs-went-out-1865-and-one-three-faces-may-904210"],
+    ["1870 à 1890", "La plupart des récompenses sont annoncées sur des feuillets et des cartes postales, avec un signalement imprimé et sans image. On les envoie par la poste aux représentants de la loi, on les affiche rarement en public.", "True West", "https://truewestmagazine.com/?p=41087"],
+    ["Mort ou vif", "Ces mots ne donnaient à personne le droit de tuer. Ils figuraient surtout sur des avis payés par des particuliers.", "Today I Found Out", "https://www.todayifoundout.com/index.php/2019/05/could-you-really-legally-kill-someone-with-a-wanted-dead-or-alive-bounty/"],
+    ["Vers 1900", "Les photographies imprimées se répandent. L’agence Pinkerton envoie des circulaires sur la bande du « Wild Bunch », dont une en espagnol en 1907.", "Wild West History Association", "https://wildwesthistory.org/?p=1222"],
+    ["1919", "L’« Identification Order No. 1 » du 15 décembre montre un soldat évadé, d’après un portrait de studio. Moins de cinq mois plus tard, il est repris. Pour le FBI, c’est en substance son premier avis de recherche.", "FBI", "https://archives.fbi.gov/archives/news/stories/2006/december/firstio_121506"]
+   ]
+  },
+  "stile": {
+   "h": "Huit façons d’imprimer une affiche de recherche",
+   "p": "Chaque ville avait ses caractères, son papier et ses règles. Choisissez-en une et votre affiche change avec elle. Dans six de ces lieux, une vraie affaire vous attend aussi.",
+   "btn": "Prendre ce style",
+   "fall": "Affaire vraie : {t}",
+   "l": {
+    "west": ["Hollywood 1950", "Des lettres grasses, des étoiles, deux mains qui pointent. Personne n’imprimait ainsi en 1881, et pourtant tout le monde la reconnaît.", []],
+    "echt": ["Arizona 1881", "D’abord la récompense, puis beaucoup de petits caractères. Tout au plus une photographie, collée à la main.", []],
+    "newyork": ["New York 1897", "La une d’une édition spéciale : des lettres gothiques en haut, des titres qui crient et toute l’histoire en quatre colonnes étroites. Votre nom traverse l’article.", []],
+    "bologna": ["Bologne 1902", "Caractères Bodoni, cadre de losanges, portrait ovale. La même année, une école de police scientifique ouvre à Rome.", [["Birkbeck", "https://www.bbk.ac.uk/deviance/biographies/ottolenghi.htm"]]],
+    "sachsen": ["Saxe 1907", "Lettres gothiques sur papier rouge brique, tout est en ordre. Une véritable affiche de 1907, conservée au musée allemand de la Mine à Bochum, mesure 45 sur 29 centimètres et commence par « 500 marks de récompense ! »", [["museum-digital", "https://westfalen.museum-digital.de/object/31733"]]],
+    "london": ["Londres 1910", "Caractères Caslon dans un cadre noir, la photo en points de trame. En 1881, un journal de Londres avait publié, pour la toute première fois, le dessin d’un homme recherché.", [["History by the Yard", "https://historybytheyard.co.uk/percy_lefroy_mapleton.htm"]]],
+    "paris": ["Paris 1919", "Du papier blanc, car une loi de 1881 réservait les affiches blanches à l’autorité. Au milieu, une fiche de mensurations selon le système d’Alphonse Bertillon.", [["Loi du 29 juillet 1881", "https://mjp.univ-perp.fr/france/1881presse.htm"], ["The Met", "https://www.metmuseum.org/art/collection/search/306630"]]],
+    "chicago": ["Chicago 1924", "Machine à écrire, photos de face et de profil, cinq empreintes. Elles sont calculées d’après le nom : chaque nom laisse les siennes.", []]
+   }
+  },
+  "leer": {
+   "h": "Modèles d’avis de recherche vierges à imprimer",
+   "p": "Rien que des lignes et un cadre vide, à remplir à la main, avec une photo à coller. En PDF à imprimer sur papier blanc, ou en JPG pour Word et Google Docs. En A4 et au format US Letter.",
+   "alt": "Avis de recherche vierge, {stil}",
+   "ideen_h": "Trois idées pour la classe",
+   "ideen": [
+    ["Qui est-ce ?", "Chacun rédige l’avis de recherche d’un personnage de roman, sans écrire son nom. La classe devine."],
+    ["L’autre camp", "Jean Valjean, recherché par Javert : quel est le crime, et quelle est la récompense ? Puis le même avis, écrit par Cosette."],
+    ["La première semaine", "Interrogez la personne assise à côté de vous et imprimez son méfait le plus innocent."]
+   ]
+  },
+  "fakten_h": "En un coup d’œil",
+  "fakten": [
+   ["Prix", "gratuit, sans filigrane, sans compte"],
+   ["Votre photo", "reste sur votre appareil"],
+   ["Styles", "huit, de l’Arizona 1881 à Hollywood 1950"],
+   ["Papier", "A4 et US Letter, jusqu’à neuf feuilles"],
+   ["Fichiers", "PDF, JPG"],
+   ["Modèles", "huit vierges, à remplir à la main"]
+  ],
+  "faq_h": "Questions sur l’affiche Wanted",
+  "faq": [
+   {
+    "q": "Est-ce vraiment gratuit ?",
+    "a": "Oui. Pas de compte, pas de période d’essai, pas de filigrane. Une petite ligne en bas indique seulement que l’affiche est une plaisanterie et où elle a été imprimée."
+   },
+   {
+    "q": "Ma photo est-elle envoyée quelque part ?",
+    "a": "Non. La gravure se fait dans votre navigateur, sur votre propre appareil. Nous ne voyons jamais l’image."
+   },
+   {
+    "q": "Que faut-il écrire sur une affiche Wanted ?",
+    "a": "Un titre, le nom, un surnom, le méfait, un signalement, le lieu de la dernière apparition, la récompense et qui la verse. Si rien ne vous vient, lancez le dé ou prenez l’un des 48 méfaits ci-dessus."
+   },
+   {
+    "q": "Quelle police d’écriture pour une affiche Wanted ?",
+    "a": "Les vieilles affiches se composaient avec des caractères en bois : de grosses lettres à larges pieds, des lettres étroites sans pieds et des lettres aux pieds fendus. Les imprimeurs les mélangeaient jusqu’à ce que chaque ligne remplisse toute la largeur. Cette page fait exactement la même chose."
+   },
+   {
+    "q": "Comment imprimer une grande affiche Wanted ?",
+    "a": "Choisissez quatre ou neuf feuilles. Le PDF porte des repères de coupe : imprimez à 100 %, coupez les bords et assemblez les feuilles avec du ruban adhésif."
+   },
+   {
+    "q": "Peut-on utiliser le modèle dans Word ou Google Docs ?",
+    "a": "Oui. Enregistrez un modèle vierge en JPG, insérez-le comme image, placez-la derrière le texte et écrivez par-dessus. C’est plus rapide directement sur l’affiche, en haut de cette page : les lettres s’y ajustent à la ligne."
+   },
+   {
+    "q": "Les vrais avis disaient-ils « Mort ou vif » ?",
+    "a": "Certains, oui, mais ces mots n’étaient pas un permis de tuer. La célèbre affiche au grand portrait nous vient surtout du cinéma. Dans les années 1880, un shérif envoyait plutôt un feuillet sans image."
+   },
+   {
+    "q": "Puis-je utiliser les affiches pour une fête ou en classe ?",
+    "a": "Oui, pour tout usage privé et pour l’école. Merci de ne pas vous en servir pour humilier quelqu’un ni pour imiter un avis officiel de la police."
+   }
+  ],
+  "schluss_h": "Et maintenant, une vraie affaire",
+  "l": {
+   "name": "Nom",
+   "alias": "Surnom",
+   "gross": "Taille",
+   "haar": "Cheveux",
+   "schwach": "Point faible",
+   "merk": "Signes particuliers",
+   "zuletzt": "Dernière apparition",
+   "akte": "Classification",
+   "foto": "Photo ou dessin",
+   "tat": "Méfait",
+   "lohn": "Récompense",
+   "wer": "Signature",
+   "ort": "Lieu et date",
+   "drahte": "À signaler à"
+  },
+  "allg": {
+   "druck": "Imprimerie Truth Files · truthfiles.app · Pour rire, ceci n’est pas un avis de la police",
+   "weiter": "(Suite en page 3)",
+   "finger": ["Pouce", "Index", "Majeur", "Annulaire", "Auriculaire"],
+   "klein": "Quiconque nourrit, cache ou gratte derrière les oreilles la personne recherchée sera tenu pour complice et fera la vaisselle pendant une semaine. Le jazz, les crêpes aux pommes et le bon kouglof du week-end l’attirent à coup sûr. Le yoga la fait fuir.",
+   "vorrat": [
+    "Gardez vos distances, et votre sandwich.",
+    "Les récompenses sont versées le vendredi, en petite monnaie.",
+    "Les voisins tranquilles ont déjà voté deux fois.",
+    "Ne baissez pas les yeux en premier."
+   ],
+   "inserat": [
+    "Qui l’a vraiment fait ?",
+    "Truth Files",
+    "De vrais crimes tirés de vieilles archives. Interrogez, pesez les preuves, accusez. L’acte I est gratuit.",
+    "truthfiles.app"
+   ],
+   "bericht": [
+    "NEW YORK, le 28 juin. Jamais une seule personne n’avait occupé autant de policiers, si longtemps, pour si peu. Depuis l’aube, chaque tramway, chaque bac et chaque boulangerie de la ville sont surveillés, et {name} court toujours.",
+    "Les témoins ne s’accordent que sur un point : tout est allé très vite. Une voix de Pearl Street, qui tient à rester anonyme parce que la famille lit ce journal, a entendu un gloussement vers neuf heures et demie. Un second témoin a entendu un craquement. Le chien a tout entendu, mais refuse de témoigner.",
+    "« Nous en avons vu, des choses, dans ce bureau, dit l’inspecteur chargé de l’affaire, mais jamais de telles miettes. » Toute une piste en a été relevée, mesurée et, au grand regret de la science, mangée.",
+    "On dit la personne charmante, ce qui n’arrange rien. Tous ceux qui lui ont offert une chaise, un café ou une oreille y ont laissé au moins une heure. Le public est prié de ne pas engager la conversation.",
+    "Personne ne compte sur des aveux. « Il y a toujours une explication, soupire quelqu’un de la famille, et le pire, c’est qu’elle est presque toujours bonne. »",
+    "Quiconque sait quelque chose est prié de se manifester sans tarder, à voix basse et, si possible, avec un gâteau. La récompense est versée en petite monnaie.",
+    "Tard dans la nuit, une lumière brillait encore à l’office. Quand les agents sont arrivés, la fenêtre était ouverte, le lait avait disparu et un billet attendait sur le rebord : « De retour pour le petit déjeuner. »"
+   ]
+  },
+  "alias": "alias {a}",
+  "wurf": {
+   "gross": [
+    "gagne dix centimètres au téléphone",
+    "atteint la boîte à biscuits",
+    "dépend des chaussures",
+    "tient sous la table de la cuisine",
+    "un mètre soixante et beaucoup d’avis",
+    "augmente avec la faim"
+   ],
+   "haar": [
+    "c’est la faute du vent",
+    "peignés une fois, pour cette photo",
+    "ont connu de meilleurs lundis",
+    "propres, mais suspects quand même",
+    "le plus souvent sous un chapeau",
+    "n’en font qu’à leur tête"
+   ],
+   "schwach": ["les échantillons gratuits", "la dernière part", "le fromage fondu", "les compliments", "« encore cinq minutes »", "les boîtes à biscuits ouvertes"],
+   "merk": [
+    "rit avant la fin de la blague",
+    "fredonne quand ça sent le roussi",
+    "des miettes sur le col",
+    "une chaussette à l’envers",
+    "ne sait pas chuchoter",
+    "montre les gens avec sa fourchette"
+   ],
+   "zuletzt": [
+    "devant le frigo ouvert",
+    "dans un fauteuil, qui n’était pas le sien",
+    "à la porte de derrière, avec du gâteau",
+    "sous la table, avec le chien",
+    "sur les lieux, en fredonnant",
+    "en route pour « juste un magasin »"
+   ]
+  },
+  "st": {
+   "west": {
+    "kopf": "Wanted",
+    "unter": "Mort ou vif",
+    "name": "Hank la Moustache",
+    "alias": "alias « Les Grandes Bacchantes »",
+    "tat": "Pour port d’une moustache démesurée sans permis et trempage répété de celle-ci dans la soupe d’autrui",
+    "gross": "23 centimètres",
+    "haar": "blancs, fraîchement peignés",
+    "schwach": "les miroirs et les mangues",
+    "merk": "une moustache jusqu’aux coudes",
+    "zuletzt": "chez le barbier, sans payer",
+    "lohn": "500 $ de récompense",
+    "wer": "Par ordre du shérif du comté de Dry Creek"
+   },
+   "echt": {
+    "unter": "seront versés pour l’arrestation et la remise de",
+    "name": "Lou « Nuit blanche » Burroughs",
+    "alias": "alias « Les Yeux de Dry Creek »",
+    "tat": "A fixé d’honnêtes citoyens toute la nuit, jusqu’à leur faire avouer des choses qu’ils n’avaient jamais faites",
+    "gross": "23 centimètres, surtout les yeux",
+    "haar": "bruns à taches blanches",
+    "schwach": "les scarabées",
+    "merk": "marche debout, ne cligne jamais des yeux",
+    "zuletzt": "sur un piquet de clôture, deux milles au nord de la ville, le regard droit sur l’adjoint du shérif",
+    "lohn": "500 $ de récompense",
+    "drahte": "Arrêter, garder et me télégraphier à mes frais. Ne pas soutenir son regard.",
+    "wer": "J. T. Maddock, shérif du comté de Dry Creek",
+    "ort": "Dry Creek, territoire de l’Arizona, 3 octobre 1881"
+   },
+   "newyork": {
+    "blatt": "La Chouette du Matin",
+    "nummer": "14e année. N° 5102.",
+    "extra": "ÉDITION SPÉCIALE !",
+    "preis": "Prix : 1 cent.",
+    "ort": "New York, lundi 28 juin 1897",
+    "kopf": "Qui connaît ce visage ?",
+    "name": "Sal l’Anguille",
+    "unter": "{name} court toujours",
+    "alias": "alias « La Nageoire de Fulton Street »",
+    "tat": "Quarante livres de harengs ont disparu du marché aux poissons de Fulton Street, sans laisser une arête"
+   },
+   "bologna": {
+    "wer": "Bureau des papiers disparus",
+    "kopf": "Ricercato",
+    "name": "La Barbetta",
+    "alias": "alias « La Broyeuse de Bologne »",
+    "tat": "A mangé l’unique pièce à conviction, puis l’enveloppe, puis le reçu de l’enveloppe",
+    "gross": "à la ceinture du juge",
+    "haar": "blancs, avec barbe",
+    "schwach": "le parchemin frais",
+    "merk": "mâche pendant l’interrogatoire",
+    "lohn": "1 000 lires de récompense",
+    "drahte": "Ne présenter aucun document à la personne recherchée.",
+    "ort": "Bologne, le 9 septembre 1902"
+   },
+   "sachsen": {
+    "kopf": "Steckbrief!",
+    "lohn": "500 marks de récompense",
+    "name": "Benno la Pelle",
+    "alias": "alias « La Taupe de Silberberg »",
+    "tat": "A creusé un tunnel vers la Caisse d’épargne et débouché dans un jeu de quilles",
+    "gross": "debout, 36 centimètres",
+    "haar": "du sable, même dans les oreilles",
+    "schwach": "les cacahuètes",
+    "merk": "siffle quand ça se gâte",
+    "zuletzt": "dans les parterres du maire",
+    "drahte": "Tout renseignement est reçu à la gendarmerie et au club de quilles.",
+    "ort": "Silberberg, le 14 octobre 1907",
+    "wer": "Office des bêtises domestiques"
+   },
+   "london": {
+    "kopf": "Public notice",
+    "lohn": "50 livres de récompense",
+    "name": "Percival Pounce",
+    "alias": "alias « La Patte de velours de Mayfair »",
+    "tat": "A visité quarante chambres par la fenêtre et n’y a volé que la place chaude dans le lit",
+    "gross": "20 centimètres, sur la pointe des pieds",
+    "haar": "couleur sable, partout",
+    "schwach": "les fenêtres ouvertes, les portes fermées",
+    "merk": "retombe toujours sur ses pieds, tous les quatre",
+    "zuletzt": "sur le toit d’une duchesse",
+    "drahte": "Renseignements à tout constable. Prière de regarder d’abord sous la couverture.",
+    "wer": "Le Commissaire au sommeil perdu",
+    "ort": "Londres, le 21 novembre 1910"
+   },
+   "paris": {
+    "kopf": "Avis de recherche",
+    "lohn": "1 000 francs de récompense",
+    "name": "Monsieur Loup",
+    "alias": "alias « Le Masque de Montmartre »",
+    "tat": "A quitté le bal masqué avec onze montres de gousset. Pas une n’était à l’heure",
+    "gross": "sans les talons, nettement moins",
+    "haar": "crème, gants noirs",
+    "schwach": "les œufs, les sacs à main ouverts",
+    "merk": "le masque ne s’enlève pas",
+    "zuletzt": "sur les toits de Montmartre",
+    "drahte": "Ne lui demandez pas l’heure.",
+    "wer": "Bureau des heures volées",
+    "ort": "Paris, le 12 avril 1919"
+   },
+   "chicago": {
+    "kopf": "Wanted",
+    "nummer": "CIRCULAIRE N° 47",
+    "ort": "Chicago, 6 mai 1924",
+    "jahr": "1924",
+    "name": "Eddie Roupillon",
+    "alias": "alias « Le Macchabée »",
+    "tat": "Fait le mort à chaque arrestation, puis quitte la morgue par la porte de derrière. Déjà onze fois",
+    "gross": "76 centimètres",
+    "haar": "gris, en bataille",
+    "schwach": "les poubelles du mardi",
+    "merk": "cinquante dents, toutes visibles",
+    "zuletzt": "sur une civière, tout sourire",
+    "lohn": "1 000 $ de récompense",
+    "drahte": "En cas de décès, attendre dix minutes et regarder de nouveau.",
+    "wer": "Brigade des siestes suspectes"
+   }
+  }
+ },
+ "it": {
+  "slug": "cartello-wanted",
+  "fuss": "Creare un cartello wanted",
+  "title": "Cartello wanted con la tua foto: crealo gratis",
+  "description": "Trasforma la tua foto in un vecchio manifesto wanted, inciso come nel 1881. 48 reati buffi, modelli vuoti, PDF in A4. Gratis e senza registrazione.",
+  "h1": "Crea il tuo cartello wanted",
+  "lead": "Trasforma qualsiasi foto in un vecchio manifesto da ricercato. La tua immagine diventa una xilografia, il testo è composto con veri caratteri da manifesto e stampato su carta antica, tutto sul tuo dispositivo. Gratis, senza registrazione.",
+  "btn": "Scegli una foto",
+  "btn2": "Crea il tuo cartello wanted",
+  "auf_fest": "Un manifesto per ogni ospite: qui una foto diventa un cartello wanted del 1881.",
+  "ui": {
+   "foto_h": "La foto",
+   "foto_neu": "Scegli un’altra foto",
+   "foto_zieh": "Puoi anche trascinare o incollare un’immagine sul manifesto.",
+   "foto_leih": "Nessuna foto sottomano? Prendi in prestito qualcuno dallo schedario:",
+   "foto_weg": "Togli la mia foto",
+   "foto_privat": "La foto resta sul tuo dispositivo, non viene caricato nulla. Chiedi prima il permesso alla persona che si vede.",
+   "foto_schieb": "Trascina l’immagine sul manifesto per spostarla.",
+   "foto_zoom": "Più vicino o più lontano",
+   "foto_hell": "Più scuro o più chiaro",
+   "foto_fehler": "Questo file non si apre come immagine. Prova con un JPG o un PNG.",
+   "zeit_h": "Luogo e anno",
+   "tat_h": "Il reato",
+   "wuerfel": "Tira a sorte un reato",
+   "aus_liste": "oppure scegline uno dalla lista",
+   "tippe": "Tocca una riga del manifesto per cambiarla.",
+   "mehr": "Tutte le righe",
+   "zurueck": "Torna all’esempio",
+   "felder": {
+    "name": "Nome",
+    "alias": "Soprannome",
+    "tat": "Reato",
+    "lohn": "Ricompensa",
+    "kopf": "Titolo",
+    "unter": "Seconda riga",
+    "blatt": "Nome del giornale",
+    "gross": "Statura",
+    "haar": "Capelli",
+    "schwach": "Punto debole",
+    "merk": "Segni particolari",
+    "zuletzt": "Ultimo avvistamento",
+    "drahte": "Che cosa fare",
+    "wer": "Firma",
+    "ort": "Luogo e data",
+    "klein": "Caratteri piccoli",
+    "foto": "Foto"
+   },
+   "extra_h": "Età, timbro e messaggio segreto",
+   "alter": "Età della carta",
+   "alter_a": "appena stampata",
+   "alter_b": "trovata in soffitta",
+   "geheim": "Messaggio segreto",
+   "geheim_p": "Si nasconde nei caratteri piccoli: alcune lettere sono stampate più nere. Lette in ordine, danno il tuo messaggio.",
+   "geheim_ph": "ad es. Festa venerdì alle otto",
+   "geheim_x": "Questo messaggio è troppo lungo per i caratteri piccoli.",
+   "stempel": "Timbro",
+   "stempel_0": "nessuno",
+   "stempel_l": ["In gattabuia", "In libertà", "Caso chiuso"],
+   "technik": "Immagine",
+   "technik_l": [["", "come si usava allora"], ["stich", "xilografia"], ["raster", "retino tipografico"], ["abzug", "foto incollata"]],
+   "druck_h": "Stampa",
+   "papier": "Carta",
+   "papier_l": [["alt", "carta antica"], ["weiss", "bianca, risparmia inchiostro"]],
+   "letter": "US Letter",
+   "format": "Formato",
+   "teile": ["1 foglio", "4 fogli, {b} × {h} {e}", "9 fogli, {b} × {h} {e}"],
+   "zoll": "pollici",
+   "cm": "cm",
+   "pdf": "Salva come PDF",
+   "bild": "Salva come immagine",
+   "teilen": "Condividi",
+   "arbeitet": "La pressa è in funzione, {p}%",
+   "fertig": "Fatto. Stampa il PDF a grandezza reale, cioè al 100%.",
+   "fertig_t": "Fatto. Stampa al 100%, taglia lungo i segni e unisci i fogli con il nastro adesivo.",
+   "fertig_b": "Fatto, l’immagine è salvata.",
+   "fehler": "Non ha funzionato. Riprova, per favore.",
+   "laedt": "Si compongono i caratteri…",
+   "blatt_n": "Foglio {i} di {n}",
+   "datei": "cartello-wanted",
+   "nagel": "Inchioda alla parete",
+   "nagel_p": "Pianta un chiodo in ogni angolo.",
+   "nagel_1": "Pianta un chiodo in questo angolo",
+   "nagel_ok": "È appeso.",
+   "wand": "Salva la parete come immagine",
+   "ab": "Stacca",
+   "ton_an": "Attiva l’audio",
+   "ton_aus": "Disattiva l’audio",
+   "plakat": "Cartello wanted: {name}. {tat}. {lohn}.",
+   "tiere": {
+    "tamarin": "un tamarino imperatore con i baffi",
+    "eule": "una civetta",
+    "sandkatze": "un gatto delle sabbie",
+    "ziege": "una capra",
+    "praerie": "un cane della prateria",
+    "fischkatze": "un gatto pescatore",
+    "iltis": "un furetto",
+    "opossum": "un opossum"
+   },
+   "zumdruck": "Stampa",
+   "fertigk": "Fatto",
+   "danach": "Dietro le sbarre, almeno sulla carta. Un caso vero ti aspetta ancora, e l’atto I è gratis:",
+   "tierfotos": "Foto degli animali: Smithsonian’s National Zoo and Conservation Biology Institute, pubblico dominio (CC0). Pareti e martello: calcolati da foto e modelli liberi di Poly Haven (CC0).",
+   "ohnejs": "Per creare il manifesto la pagina ha bisogno di JavaScript. Senza, puoi comunque guardare gli esempi e leggere la storia dei manifesti dei ricercati."
+  },
+  "taten": {
+   "h": "48 reati innocui per un cartello wanted divertente",
+   "p": "Per compleanni, classi, feste di pensionamento e animali molto colpevoli. Tocca un reato e finisce subito sul tuo manifesto.",
+   "g": [
+    ["Compleanno", [["Ha compiuto quarant’anni e dà la colpa al calendario", "«Quaranta candeline»", "40 candeline di ricompensa"], ["Ha spento le candeline sulla torta di qualcun altro", "«Il gran soffio»", "50 lire di ricompensa"], ["Sostiene di avere trentanove anni per il quinto anno di fila", "«L’orologio fermo»", "39 lire di ricompensa"], ["Ha aperto i regali in anticipo e poi li ha rincartati", "«Dita appiccicose»", "1 fiocco di ricompensa"], ["Ha detto «niente regali» e ci ha creduto per un minuto circa", "«Il minuto breve»", "60 lire di ricompensa"], ["Ha mangiato la ciliegina sulla torta, poi la torta sotto la ciliegina", "«La ciliegina»", "1 fetta di ricompensa"], ["Ha fatto un’ora di ritardo alla propria festa", "«Il quarto d’ora accademico»", "100 lire di ricompensa"], ["Ha ballato davanti a testimoni", "«Piede leggero»", "500 lire di ricompensa"]]],
+    ["Bambini", [["Ha nascosto tre cavoletti sotto il piatto e ha giurato di averli mangiati", "«Operazione Bruxelles»", "3 cavoletti di ricompensa"], ["Ha chiesto undici volte «Siamo arrivati?» prima ancora di uscire dal garage", "«Sedile posteriore»", "11 lire di ricompensa"], ["Ha costruito una capanna di coperte e ha chiesto l’affitto ai genitori", "«Affittasi»", "1 biscotto di ricompensa"], ["Ha fatto il ritratto al gatto. Sul gatto", "«Zampa blu»", "5 lire di ricompensa"], ["Leggeva ancora con la torcia due ore dopo la buonanotte", "«Ancora un capitolo»", "1 capitolo di ricompensa"], ["Ha pagato il cane perché mangiasse i broccoli", "«Il cartello dei broccoli»", "2 lire di ricompensa"], ["Ha lasciato per terra un solo mattoncino, proprio dove si passa a piedi nudi", "«Lavori in corso»", "1.000 lire di ricompensa"], ["Ha perso undici guanti quest’inverno, tutti della mano sinistra", "«Mano fredda»", "1 cioccolata calda di ricompensa"]]],
+    ["Animali", [["Ha rubato un calzino da ogni paio e si rifiuta di dare spiegazioni", "«Il calzino spaiato»", "14 calzini di ricompensa"], ["Ha abbaiato al postino, alla luna e a un sacchetto di plastica", "«L’allarme»", "1 osso di ricompensa"], ["Ha svegliato tutta la casa alle cinque per denunciare una ciotola vuota", "«Il gallo»", "1 pisolino di ricompensa"], ["Ha occupato il centro del letto e lo difende", "«Una piazza e mezza»", "100 lire di ricompensa"], ["Ha spinto un bicchiere giù dal tavolo guardando il testimone negli occhi", "«La gravità»", "500 lire di ricompensa"], ["Ha portato a casa nel pelo qualcosa che il laboratorio non ha ancora identificato", "«Eau de Palude»", "1 bagno di ricompensa"], ["Ha mangiato i compiti. Stavolta è vero", "«La scusa migliore»", "Un dieci e lode di ricompensa"], ["Ha accolto il ladro e gli ha mostrato dove stanno i biscottini", "«Il comitato d’accoglienza»", "20 lire di ricompensa"]]],
+    ["Scuola", [["Ha fatto una verifica a sorpresa il lunedì mattina", "«Il terrore del lunedì»", "1 giorno senza compiti"], ["Ha gli occhi anche dietro la testa e li usa", "«Lo specchietto»", "75 lire di ricompensa"], ["Possiede undici penne rosse e non si ferma davanti a nulla", "«Penna rossa»", "1 stellina di ricompensa"], ["Ha detto: «Questo c’è nella verifica». Non c’era", "«Il bluff»", "100 lire di ricompensa"], ["Ha restituito un libro con nove anni di ritardo, il segnalibro a pagina 3", "«Ultimo avviso»", "328 lire di ricompensa"], ["Ha dimenticato i compiti a casa, in macchina, dalla nonna e sull’autobus", "«L’alibi»", "Mezzo voto di ricompensa"], ["Ha chiesto in prestito una matita a settembre. Non l’ha più vista nessuno", "«HB»", "1 matita di ricompensa"], ["Ha riso durante un annuncio molto serio", "«La ridarella»", "25 lire di ricompensa"]]],
+    ["Ufficio e pensione", [["Ha mangiato dal frigo dell’ufficio un pranzo con sopra scritto un altro nome", "«La catena del freddo»", "1 panino di ricompensa"], ["Ha scritto «Grazie!» a trecento persone in un colpo solo", "«Rispondi a tutti»", "300 lire di ricompensa"], ["Ha convocato una riunione che poteva essere un bigliettino", "«L’agenda»", "1 ora di ricompensa"], ["Ha inceppato la stampante e ha lasciato la scena fischiettando", "«Carta inceppata»", "100 lire di ricompensa"], ["Ha finito il caffè e ha rimesso a posto la caffettiera vuota", "«L’ultima goccia»", "1 caffè sospeso di ricompensa"], ["Dopo trentacinque anni di servizio ha preso il largo con una canna da pesca", "«Il fine settimana lungo»", "35 anni di ricompensa"], ["Ha portato con sé in pensione la spillatrice buona", "«Il punto metallico»", "1 spillatrice di ricompensa"], ["Tiene il riscaldamento a una temperatura che nessuno conosce", "«Lo spiffero»", "20 gradi di ricompensa"]]],
+    ["Matrimonio e famiglia", [["Ha rubato un cuore e si rifiuta di restituirlo", "«Rubacuori»", "1 bacio di ricompensa"], ["Ha preso al volo il bouquet con mezzi sleali", "«Il braccio lungo»", "200 lire di ricompensa"], ["Ha spalmato torta nuziale su un naso davanti a 120 testimoni", "«Panna montata»", "1 ballo di ricompensa"], ["Ha pianto al momento del sì e ha dato la colpa ai fiori", "«Raffreddore da fieno»", "1 fazzoletto di ricompensa"], ["Non lascia uscire nessuno senza il bis", "«Mangia, mangia»", "1 teglia di lasagne di ricompensa"], ["Racconta la stessa barzelletta ogni Natale. Ridono tutti, e questo peggiora le cose", "«La recidiva»", "1 barzelletta nuova di ricompensa"], ["Dorme in poltrona e lo nega a occhi chiusi", "«Riposo gli occhi»", "40 lire di ricompensa"], ["Sa tutto dei vicini e lo racconta in cambio di un caffè", "«Radio Cortile»", "2 zollette di ricompensa"]]]
+   ]
+  },
+  "echt": {
+   "h": "I veri manifesti dei ricercati erano diversi",
+   "p": "Il grande WANTED, il ritratto al centro, sotto «Vivo o morto»: così è il manifesto nei film. Accanto ne vedi uno come l’avrebbe ordinato uno sceriffo nel 1881.",
+   "a": "Come nei film",
+   "b": "Come nel 1881",
+   "l": [
+    ["1865", "Il 20 aprile il Dipartimento della Guerra a Washington promette ricompense per gli assassini di Lincoln. Su ogni foglio si incollano a mano tre fotografie.", "Fstoppers", "https://fstoppers.com/historical/first-american-wanted-poster-photographs-went-out-1865-and-one-three-faces-may-904210"],
+    ["Dal 1870 al 1890 circa", "Quasi tutte le ricompense sono annunciate su volantini e cartoline, con una descrizione stampata e senza immagine. Arrivano per posta ai tutori della legge e di rado vengono esposti in pubblico.", "True West", "https://truewestmagazine.com/?p=41087"],
+    ["Vivo o morto", "Queste parole non davano a nessuno il diritto di uccidere. Stavano soprattutto sugli avvisi pagati da privati.", "Today I Found Out", "https://www.todayifoundout.com/index.php/2019/05/could-you-really-legally-kill-someone-with-a-wanted-dead-or-alive-bounty/"],
+    ["Verso il 1900", "Le fotografie stampate diventano comuni. L’agenzia Pinkerton spedisce circolari sulla banda del «Wild Bunch», una anche in spagnolo nel 1907.", "Wild West History Association", "https://wildwesthistory.org/?p=1222"],
+    ["1919", "L’«Identification Order No. 1» del 15 dicembre mostra un soldato evaso, ripreso da un ritratto di studio. Meno di cinque mesi dopo lo catturano. Per l’FBI è, in sostanza, il suo primo manifesto di ricercato.", "FBI", "https://archives.fbi.gov/archives/news/stories/2006/december/firstio_121506"]
+   ]
+  },
+  "stile": {
+   "h": "Otto modi di stampare un manifesto da ricercato",
+   "p": "Ogni città aveva i suoi caratteri, la sua carta e le sue regole. Scegline una e il tuo manifesto cambia con lei. In sei di questi luoghi ti aspetta anche un caso vero.",
+   "btn": "Usa questo stile",
+   "fall": "Caso vero: {t}",
+   "l": {
+    "west": ["Hollywood 1950", "Caratteri grassi, stelle, due mani che indicano. Nel 1881 nessuno stampava così, eppure lo riconoscono tutti.", []],
+    "echt": ["Arizona 1881", "Prima viene la ricompensa, poi tanto testo piccolo. Al massimo una fotografia, incollata a mano.", []],
+    "newyork": ["New York 1897", "La prima pagina di un’edizione straordinaria: in alto i caratteri gotici, sotto titoli urlati e tutta la storia in quattro colonne strette. Il tuo nome attraversa l’articolo.", []],
+    "bologna": ["Bologna 1902", "Caratteri Bodoni, una cornice di rombi, un ritratto ovale. Nello stesso anno a Roma apre una scuola di polizia scientifica.", [["Birkbeck", "https://www.bbk.ac.uk/deviance/biographies/ottolenghi.htm"]]],
+    "sachsen": ["Sassonia 1907", "Caratteri gotici su carta rosso mattone, tutto in perfetto ordine. Un vero avviso del 1907, conservato al museo tedesco della miniera di Bochum, misura 45 per 29 centimetri e comincia con «500 marchi di ricompensa!».", [["museum-digital", "https://westfalen.museum-digital.de/object/31733"]]],
+    "london": ["Londra 1910", "Caratteri Caslon in una cornice nera, la foto fatta di punti. Nel 1881 un giornale di Londra aveva stampato, per la prima volta in assoluto, il disegno di un ricercato.", [["History by the Yard", "https://historybytheyard.co.uk/percy_lefroy_mapleton.htm"]]],
+    "paris": ["Parigi 1919", "Carta bianca, perché una legge del 1881 riservava i manifesti bianchi alle autorità. Al centro una scheda di misure secondo il sistema di Alphonse Bertillon.", [["Legge del 29 luglio 1881", "https://mjp.univ-perp.fr/france/1881presse.htm"], ["The Met", "https://www.metmuseum.org/art/collection/search/306630"]]],
+    "chicago": ["Chicago 1924", "Macchina da scrivere, foto segnaletiche, cinque impronte. Le impronte sono calcolate dal nome: ogni nome lascia le sue.", []]
+   }
+  },
+  "leer": {
+   "h": "Locandine wanted vuote da stampare",
+   "p": "Solo righe e una cornice vuota, da compilare a mano e con una foto da incollare. In PDF da stampare su carta bianca, oppure in JPG per Word e Google Docs. In A4 e US Letter.",
+   "alt": "Locandina wanted vuota, {stil}",
+   "ideen_h": "Tre idee per la classe",
+   "ideen": [
+    ["Chi è?", "Ognuno scrive il manifesto di un personaggio di un libro, senza mettere il nome. La classe indovina."],
+    ["L’altra parte", "Nel 1834 Giuseppe Garibaldi fu condannato a morte in contumacia come nemico della Patria e dello Stato. Che cosa gli rimproveravano, e come lo avrebbero descritto i suoi amici?"],
+    ["La prima settimana", "Intervista la persona del banco accanto e stampa il suo reato più innocuo."]
+   ]
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "gratis, senza filigrana, senza account"],
+   ["La tua foto", "resta sul tuo dispositivo"],
+   ["Stili", "otto, dall’Arizona del 1881 alla Hollywood del 1950"],
+   ["Carta", "A4 e US Letter, fino a nove fogli"],
+   ["File", "PDF, JPG"],
+   ["Modelli", "otto vuoti da compilare a mano"]
+  ],
+  "faq_h": "Domande sul cartello wanted",
+  "faq": [
+   {
+    "q": "È davvero gratis?",
+    "a": "Sì. Nessun account, nessun periodo di prova, nessuna filigrana. In fondo c’è solo una piccola riga che dice che il manifesto è uno scherzo e dove è stato stampato."
+   },
+   {
+    "q": "La mia foto viene caricata da qualche parte?",
+    "a": "No. L’incisione nasce nel tuo browser, sul tuo dispositivo. Noi l’immagine non la vediamo mai."
+   },
+   {
+    "q": "Che cosa si scrive su un cartello wanted?",
+    "a": "Un titolo, il nome, un soprannome, il reato, una descrizione, l’ultimo avvistamento, la ricompensa e chi la paga. Se non ti viene in mente nulla, tira il dado o prendi uno dei 48 reati qui sopra."
+   },
+   {
+    "q": "Che carattere si usa per un cartello wanted?",
+    "a": "I vecchi manifesti si componevano con caratteri di legno: grassi con i piedi larghi, stretti senza piedi e altri con le estremità divise in due. I tipografi ne mescolavano quanti ne servivano, finché ogni riga non riempiva tutta la larghezza. Questa pagina fa lo stesso."
+   },
+   {
+    "q": "Come stampo un cartello wanted grande?",
+    "a": "Scegli quattro o nove fogli. Il PDF ha i segni di taglio: stampa al 100%, rifila i bordi e unisci i fogli con il nastro adesivo."
+   },
+   {
+    "q": "Posso usare il modello in Word o in Google Docs?",
+    "a": "Sì. Salva una locandina vuota in JPG, inseriscila come immagine, mettila dietro il testo e scrivici sopra. Fai prima direttamente sul manifesto in cima a questa pagina: lì le lettere si adattano alla riga."
+   },
+   {
+    "q": "I veri manifesti dicevano «Vivo o morto»?",
+    "a": "Alcuni sì, ma quelle parole non erano una licenza di uccidere. Il famoso manifesto con il grande ritratto viene soprattutto dal cinema. Intorno al 1880 uno sceriffo spediva di solito un volantino senza immagine."
+   },
+   {
+    "q": "Posso usare i manifesti a una festa o in classe?",
+    "a": "Sì, per tutto ciò che è privato e per la scuola. Per favore non usarli per mettere alla berlina qualcuno né per imitare un avviso ufficiale della polizia."
+   }
+  ],
+  "schluss_h": "E adesso un caso vero",
+  "l": {
+   "name": "Nome",
+   "alias": "Soprannome",
+   "gross": "Statura",
+   "haar": "Capelli",
+   "schwach": "Punto debole",
+   "merk": "Segni particolari",
+   "zuletzt": "Ultimo avvistamento",
+   "akte": "Classificazione",
+   "foto": "Foto o disegno",
+   "tat": "Reato",
+   "lohn": "Ricompensa",
+   "wer": "Firma",
+   "ort": "Luogo e data",
+   "drahte": "Riferire a"
+  },
+  "allg": {
+   "druck": "Tipografia Truth Files · truthfiles.app · Solo per gioco, non è un avviso della polizia",
+   "weiter": "(Continua a pagina 3)",
+   "finger": ["Pollice", "Indice", "Medio", "Anulare", "Mignolo"],
+   "klein": "Chiunque nutra, nasconda o gratti dietro le orecchie la persona ricercata sarà ritenuto complice e laverà i piatti per una settimana buona. Jazz, krapfen allo yogurt e toast con extra formaggio la attirano di sicuro. Il walzer la mette in fuga.",
+   "vorrat": [
+    "Tenete le distanze e stretto il panino.",
+    "Le ricompense si pagano il venerdì, in spiccioli.",
+    "I vicini tranquilli hanno già votato due volte.",
+    "Non abbassate lo sguardo per primi."
+   ],
+   "inserat": ["Chi è stato davvero?", "Truth Files", "Veri delitti da vecchi archivi. Interroga, pesa le prove, accusa. L’atto I è gratis.", "truthfiles.app"],
+   "bericht": [
+    "NEW YORK, 28 giugno. Mai una sola persona aveva tenuto occupati così a lungo tanti agenti per così poco. Dall’alba ogni tram, ogni traghetto e ogni panetteria della città è sotto sorveglianza, e {name} è ancora in libertà.",
+    "I testimoni concordano su un punto solo: è successo tutto in un attimo. Una voce di Pearl Street, che vuole restare anonima perché la famiglia legge questo giornale, ha sentito una risatina verso le nove e mezza. Un secondo testimone ha sentito sgranocchiare. Il cane ha sentito tutto, ma si rifiuta di deporre.",
+    "«Qui ne abbiamo viste tante», dice l’ispettore incaricato del caso, «ma mai briciole simili». Un’intera pista è stata raccolta, misurata e, con dispiacere della scienza, mangiata. Il laboratorio chiede una seconda pista, possibilmente alle mandorle.",
+    "La persona ricercata passa per affascinante, e questo non aiuta. Chi le ha offerto una sedia, un caffè o un orecchio ha perso almeno un’ora. Si prega il pubblico di non attaccare discorso.",
+    "Su una confessione non conta nessuno. «C’è sempre una spiegazione», sospira qualcuno di famiglia, «e il brutto è che di solito suona bene». Quella di ieri comprendeva una nonna, un ombrello e un cavallo.",
+    "Chi sa qualcosa è pregato di farsi avanti subito, a bassa voce e, se possibile, con una torta. La ricompensa si paga in spiccioli. Chi non sa nulla può portare la torta lo stesso.",
+    "A notte fonda in dispensa c’era ancora luce. Quando sono arrivati gli agenti, la finestra era aperta, il latte sparito e sul davanzale c’era un biglietto: «Torno per colazione»."
+   ]
+  },
+  "alias": "alias {a}",
+  "wurf": {
+   "gross": [
+    "al telefono guadagna dieci centimetri",
+    "arriva al barattolo dei biscotti",
+    "dipende dalle scarpe",
+    "ci sta sotto il tavolo della cucina",
+    "un metro e sessanta e molte opinioni",
+    "cresce con la fame"
+   ],
+   "haar": [
+    "è colpa del vento",
+    "pettinati una volta, per questa foto",
+    "hanno visto lunedì migliori",
+    "puliti, ma sospetti lo stesso",
+    "quasi sempre sotto un cappello",
+    "fanno di testa loro"
+   ],
+   "schwach": ["gli assaggi gratis", "l’ultima fetta", "il formaggio filante", "i complimenti", "«altri cinque minuti»", "i barattoli di biscotti aperti"],
+   "merk": [
+    "ride prima della fine della barzelletta",
+    "canticchia se ha la coscienza sporca",
+    "briciole sul colletto",
+    "un calzino alla rovescia",
+    "non sa sussurrare",
+    "indica con la forchetta"
+   ],
+   "zuletzt": [
+    "davanti al frigo aperto",
+    "in una poltrona non sua, a occhi chiusi",
+    "alla porta sul retro, con la torta",
+    "sotto il tavolo, con il cane",
+    "sul luogo del delitto, canticchiando",
+    "in cammino verso «un negozio solo»"
+   ]
+  },
+  "st": {
+   "west": {
+    "kopf": "Wanted",
+    "unter": "Vivo o morto",
+    "name": "Hank il Baffo",
+    "alias": "alias «Il Manubrio»",
+    "tat": "Per aver portato baffi di misura eccessiva senza licenza e averli inzuppati più volte nella minestra altrui",
+    "gross": "23 centimetri",
+    "haar": "bianchi, appena pettinati",
+    "schwach": "specchi e manghi",
+    "merk": "baffi fino ai gomiti",
+    "zuletzt": "dal barbiere, senza pagare",
+    "lohn": "500 dollari di ricompensa",
+    "wer": "Per ordine dello sceriffo della contea di Dry Creek"
+   },
+   "echt": {
+    "unter": "saranno pagati per l’arresto e la consegna di",
+    "name": "Lou «Notte in bianco» Burroughs",
+    "alias": "alias «Gli Occhi di Dry Creek»",
+    "tat": "Ha fissato per tutta la notte onesti cittadini, finché non hanno confessato cose mai fatte",
+    "gross": "23 centimetri, soprattutto occhi",
+    "haar": "marroni a macchie bianche",
+    "schwach": "gli scarabei",
+    "merk": "cammina in piedi, non batte mai le palpebre",
+    "zuletzt": "su un palo dello steccato, due miglia a nord della città, con lo sguardo fisso sul vicesceriffo",
+    "lohn": "500 dollari di ricompensa",
+    "drahte": "Arrestare, trattenere e telegrafarmi a mie spese. Non ricambiare lo sguardo.",
+    "wer": "J. T. Maddock, sceriffo della contea di Dry Creek",
+    "ort": "Dry Creek, Territorio dell’Arizona, 3 ottobre 1881"
+   },
+   "newyork": {
+    "blatt": "La Civetta del Mattino",
+    "nummer": "Anno XIV. N. 5102.",
+    "extra": "EDIZIONE STRAORDINARIA!",
+    "preis": "Prezzo 1 cent.",
+    "ort": "New York, lunedì 28 giugno 1897",
+    "kopf": "Chi conosce questa faccia?",
+    "name": "Sal l’Anguilla",
+    "unter": "{name} è ancora in libertà",
+    "alias": "alias «La Pinna di Fulton Street»",
+    "tat": "Venti chili di aringhe sono spariti dal mercato del pesce di Fulton Street, senza lasciare una lisca"
+   },
+   "bologna": {
+    "wer": "Ufficio carte scomparse",
+    "kopf": "Ricercato",
+    "name": "La Barbetta",
+    "alias": "alias «Il Mangiacarte di Bologna»",
+    "tat": "Ha mangiato l’unica prova, poi la busta, poi la ricevuta della busta",
+    "gross": "alla cintura del giudice",
+    "haar": "bianchi, con barba",
+    "schwach": "la pergamena fresca",
+    "merk": "mastica durante l’interrogatorio",
+    "lohn": "1.000 lire di ricompensa",
+    "drahte": "Non mostrare documenti alla persona ricercata.",
+    "ort": "Bologna, 9 settembre 1902"
+   },
+   "sachsen": {
+    "kopf": "Steckbrief!",
+    "lohn": "500 marchi di ricompensa",
+    "name": "Benno Badile",
+    "alias": "alias «La Talpa di Silberberg»",
+    "tat": "Ha scavato un tunnel verso la Cassa di risparmio, sbucando nella sala dei birilli",
+    "gross": "in piedi, 36 centimetri",
+    "haar": "sabbia, anche nelle orecchie",
+    "schwach": "le arachidi",
+    "merk": "fischia quando si mette male",
+    "zuletzt": "nelle aiuole del sindaco",
+    "drahte": "Informazioni a ogni stazione di gendarmeria e al circolo dei birilli.",
+    "ort": "Silberberg, 14 ottobre 1907",
+    "wer": "Ufficio marachelle domestiche"
+   },
+   "london": {
+    "kopf": "Public notice",
+    "lohn": "50 sterline di ricompensa",
+    "name": "Percival Pounce",
+    "alias": "alias «Il Passo Felpato di Mayfair»",
+    "tat": "Ha visitato quaranta camere passando dalla finestra e ha rubato solo il posto caldo nel letto",
+    "gross": "20 centimetri, in punta di piedi",
+    "haar": "color sabbia, ovunque",
+    "schwach": "finestre aperte, porte chiuse",
+    "merk": "cade sempre in piedi, su tutti e quattro",
+    "zuletzt": "sul tetto di una duchessa",
+    "drahte": "Informazioni a qualsiasi constable. Si prega di guardare prima sotto le coperte.",
+    "wer": "Il Commissario del sonno perduto",
+    "ort": "Londra, 21 novembre 1910"
+   },
+   "paris": {
+    "kopf": "Avis de recherche",
+    "lohn": "1.000 franchi di ricompensa",
+    "name": "Monsieur Loup",
+    "alias": "alias «La Maschera di Montmartre»",
+    "tat": "Ha lasciato il ballo in maschera con undici orologi da taschino. Non uno segnava l’ora giusta",
+    "gross": "senza tacchi, molto meno",
+    "haar": "color crema, guanti neri",
+    "schwach": "uova, borsette aperte",
+    "merk": "la maschera non viene via",
+    "zuletzt": "sui tetti di Montmartre",
+    "drahte": "Alla persona ricercata non chiedete mai l’ora.",
+    "wer": "Ufficio delle ore rubate",
+    "ort": "Parigi, 12 aprile 1919"
+   },
+   "chicago": {
+    "kopf": "Wanted",
+    "nummer": "CIRCOLARE N. 47",
+    "ort": "Chicago, 6 maggio 1924",
+    "jahr": "1924",
+    "name": "Eddie Pisolino",
+    "alias": "alias «Il Cadavere»",
+    "tat": "Fa il morto a ogni arresto, poi lascia l’obitorio dalla porta sul retro. Finora undici volte",
+    "gross": "76 centimetri",
+    "haar": "grigi, spettinati",
+    "schwach": "i bidoni del martedì",
+    "merk": "cinquanta denti, tutti in mostra",
+    "zuletzt": "su una barella, sorridente",
+    "lohn": "1.000 dollari di ricompensa",
+    "drahte": "In caso di morte, aspettare dieci minuti e guardare di nuovo.",
+    "wer": "Squadra sonnellini sospetti"
+   }
+  }
+ },
+ "es": {
+  "slug": "cartel-de-se-busca",
+  "fuss": "Cartel de «Se busca»",
+  "title": "Cartel de Se busca con tu foto: créalo gratis",
+  "description": "Convierte tu foto en un viejo cartel de Se busca, grabado como en 1881. 48 delitos inofensivos, plantillas en blanco y PDF. Gratis y sin registro.",
+  "h1": "Cartel de «Se busca» con tu foto",
+  "lead": "Convierte cualquier foto en un viejo cartel de recompensa. Tu imagen se vuelve un grabado en madera, el texto se compone con auténticas letras de cartel y se imprime en papel antiguo, todo en tu dispositivo. Gratis y sin registro.",
+  "btn": "Elige una foto",
+  "btn2": "Crea tu cartel de «Se busca»",
+  "auf_fest": "Un cartel para cada invitado: aquí una foto se convierte en un cartel de recompensa de 1881.",
+  "ui": {
+   "foto_h": "La foto",
+   "foto_neu": "Elegir otra foto",
+   "foto_zieh": "También puedes arrastrar o pegar una imagen sobre el cartel.",
+   "foto_leih": "¿No tienes ninguna foto a mano? Toma prestado a alguien del archivo:",
+   "foto_weg": "Quitar mi foto",
+   "foto_privat": "La foto se queda en tu dispositivo, no se sube nada. Pide permiso antes a la persona que aparece.",
+   "foto_schieb": "Arrastra la imagen dentro del cartel para moverla.",
+   "foto_zoom": "Más cerca o más lejos",
+   "foto_hell": "Más oscuro o más claro",
+   "foto_fehler": "Este archivo no se puede abrir como imagen. Prueba con un JPG o un PNG.",
+   "zeit_h": "Lugar y año",
+   "tat_h": "El delito",
+   "wuerfel": "Sortear un delito",
+   "aus_liste": "o elige uno de la lista",
+   "tippe": "Toca una línea del cartel para cambiarla.",
+   "mehr": "Todas las líneas",
+   "zurueck": "Volver al ejemplo",
+   "felder": {
+    "name": "Nombre",
+    "alias": "Apodo",
+    "tat": "Delito",
+    "lohn": "Recompensa",
+    "kopf": "Título",
+    "unter": "Segunda línea",
+    "blatt": "Nombre del periódico",
+    "gross": "Estatura",
+    "haar": "Cabello",
+    "schwach": "Punto débil",
+    "merk": "Señas particulares",
+    "zuletzt": "Último avistamiento",
+    "drahte": "Qué hacer",
+    "wer": "Firma",
+    "ort": "Lugar y fecha",
+    "klein": "Letra pequeña",
+    "foto": "Foto"
+   },
+   "extra_h": "Antigüedad, sello y mensaje secreto",
+   "alter": "Antigüedad del papel",
+   "alter_a": "recién impreso",
+   "alter_b": "hallado en el desván",
+   "geheim": "Mensaje secreto",
+   "geheim_p": "Se esconde en la letra pequeña: algunas letras están impresas más negras. Leídas en orden, forman tu mensaje.",
+   "geheim_ph": "p. ej. Fiesta el viernes a las ocho",
+   "geheim_x": "Este mensaje es demasiado largo para la letra pequeña.",
+   "stempel": "Sello",
+   "stempel_0": "ninguno",
+   "stempel_l": ["Entre rejas", "En libertad", "Caso cerrado"],
+   "technik": "Imagen",
+   "technik_l": [["", "como se hacía entonces"], ["stich", "grabado en madera"], ["raster", "trama de puntos"], ["abzug", "foto pegada"]],
+   "druck_h": "Imprimir",
+   "papier": "Papel",
+   "papier_l": [["alt", "papel antiguo"], ["weiss", "blanco, ahorra tinta"]],
+   "letter": "Carta",
+   "format": "Formato",
+   "teile": ["1 hoja", "4 hojas, {b} × {h} {e}", "9 hojas, {b} × {h} {e}"],
+   "zoll": "pulgadas",
+   "cm": "cm",
+   "pdf": "Guardar como PDF",
+   "bild": "Guardar como imagen",
+   "teilen": "Compartir",
+   "arbeitet": "La prensa está en marcha, {p} %",
+   "fertig": "Listo. Imprime el PDF a tamaño real, es decir, al 100 %.",
+   "fertig_t": "Listo. Imprime al 100 %, corta por las marcas y une las hojas con cinta adhesiva.",
+   "fertig_b": "Listo, la imagen está guardada.",
+   "fehler": "No ha funcionado. Inténtalo otra vez, por favor.",
+   "laedt": "Se están componiendo las letras…",
+   "blatt_n": "Hoja {i} de {n}",
+   "datei": "cartel-se-busca",
+   "nagel": "Clavarlo en la pared",
+   "nagel_p": "Clava un clavo en cada esquina.",
+   "nagel_1": "Clava un clavo en esta esquina",
+   "nagel_ok": "Ya está colgado.",
+   "wand": "Guardar la pared como imagen",
+   "ab": "Descolgar",
+   "ton_an": "Activar el sonido",
+   "ton_aus": "Silenciar",
+   "plakat": "Cartel de «Se busca»: {name}. {tat}. {lohn}.",
+   "tiere": {
+    "tamarin": "un tamarino emperador con bigote",
+    "eule": "un búho",
+    "sandkatze": "un gato de las arenas",
+    "ziege": "una cabra",
+    "praerie": "un perrito de las praderas",
+    "fischkatze": "un gato pescador",
+    "iltis": "un turón",
+    "opossum": "una zarigüeya"
+   },
+   "zumdruck": "Imprimir",
+   "fertigk": "Listo",
+   "danach": "Entre rejas, al menos sobre el papel. Un caso real todavía te espera, y el acto I es gratis:",
+   "tierfotos": "Fotos de animales: Smithsonian’s National Zoo and Conservation Biology Institute, dominio público (CC0). Paredes y martillo: calculados a partir de fotos y modelos libres de Poly Haven (CC0).",
+   "ohnejs": "Para crear el cartel, la página necesita JavaScript. Sin él puedes ver los ejemplos y leer la historia de los carteles de recompensa."
+  },
+  "taten": {
+   "h": "48 delitos inofensivos para un cartel de «Se busca» divertido",
+   "p": "Para cumpleaños, clases, fiestas de jubilación y mascotas muy culpables. Toca un delito y aparecerá enseguida en tu cartel.",
+   "g": [
+    ["Cumpleaños", [["Cumplió cuarenta y le echa la culpa al calendario", "«Cuarenta velas»", "40 velas de recompensa"], ["Sopló las velas de un pastel ajeno", "«El gran soplido»", "50 dólares de recompensa"], ["Dice tener treinta y nueve años por quinto año consecutivo", "«El reloj parado»", "39 dólares de recompensa"], ["Abrió los regalos antes de tiempo y volvió a pegar el papel", "«Dedos pegajosos»", "1 lazo de recompensa"], ["Dijo «sin regalos» y se lo creyó durante un minuto", "«El minuto corto»", "60 dólares de recompensa"], ["Se comió la cereza del pastel y después el pastel de debajo de la cereza", "«La cereza»", "1 porción de recompensa"], ["Llegó una hora tarde a su propia fiesta", "«Voy en camino»", "100 dólares de recompensa"], ["Bailó delante de testigos", "«Pies ligeros»", "500 dólares de recompensa"]]],
+    ["Niños", [["Escondió tres coles de Bruselas debajo del plato y juró que se las había comido", "«Operación Bruselas»", "3 coles de recompensa"], ["Preguntó «¿Ya llegamos?» once veces antes de salir del garaje", "«Asiento trasero»", "11 dólares de recompensa"], ["Construyó un fuerte de mantas y les cobró alquiler a sus padres", "«Se alquila»", "1 galleta de recompensa"], ["Le hizo un retrato al gato. Encima del gato", "«Pata azul»", "5 dólares de recompensa"], ["Seguía leyendo con linterna dos horas después de las buenas noches", "«Un capítulo más»", "1 capítulo de recompensa"], ["Sobornó al perro para que se comiera el brócoli", "«Brócoli S. A.»", "2 dólares de recompensa"], ["Dejó una sola pieza de juguete en el suelo, justo donde se pisa sin zapatos", "«En obras»", "1000 dólares de recompensa"], ["Perdió once guantes este invierno, todos de la mano izquierda", "«Mano fría»", "1 chocolate caliente de recompensa"]]],
+    ["Mascotas", [["Robó un calcetín de cada par y se niega a hablar del asunto", "«El calcetín suelto»", "14 calcetines de recompensa"], ["Le ladró al cartero, a la luna y a una bolsa de plástico", "«La alarma»", "1 hueso de recompensa"], ["Despertó a toda la casa a las cinco para denunciar un plato vacío", "«El gallo»", "1 siesta de recompensa"], ["Ocupó el centro de la cama y lo defiende", "«El centro es mío»", "100 dólares de recompensa"], ["Tiró un vaso de la mesa mirando al testigo a los ojos", "«La gravedad»", "500 dólares de recompensa"], ["Se revolcó en algo que el laboratorio todavía no ha podido identificar", "«Eau de Pantano»", "1 baño de recompensa"], ["Se comió la tarea. Esta vez es verdad", "«La mejor excusa»", "Un diez de recompensa"], ["Recibió al ladrón y le enseñó dónde se guardan las galletas", "«El comité de bienvenida»", "20 dólares de recompensa"]]],
+    ["Escuela", [["Puso un examen sorpresa un lunes por la mañana", "«El terror de los lunes»", "1 día sin tarea"], ["Tiene ojos en la nuca y los usa", "«El retrovisor»", "75 dólares de recompensa"], ["Tiene once bolígrafos rojos y no le tiembla el pulso", "«Tinta roja»", "1 estrellita de recompensa"], ["Dijo: «Esto entra en el examen». No entró", "«Falsa alarma»", "100 dólares de recompensa"], ["Devolvió un libro con nueve años de retraso y solo iba por la página 3", "«Último aviso»", "328 dólares de recompensa"], ["Olvidó la tarea en casa, en el coche, con su abuela y en el autobús", "«La coartada»", "Medio punto de recompensa"], ["Pidió prestado un lápiz en septiembre. Nadie lo ha vuelto a ver", "«El número dos»", "1 lápiz de recompensa"], ["Se rio durante un anuncio muy serio", "«La risita»", "25 dólares de recompensa"]]],
+    ["Oficina y jubilación", [["Se comió del refrigerador de la oficina un almuerzo que llevaba otro nombre", "«La cadena de frío»", "1 sándwich de recompensa"], ["Escribió «¡Gracias!» a trescientas personas a la vez", "«Responder a todos»", "300 dólares de recompensa"], ["Convocó una reunión que podía haber sido una nota", "«La agenda»", "1 hora de recompensa"], ["Atascó la impresora y se fue silbando", "«Papel atascado»", "100 dólares de recompensa"], ["Se terminó el café y dejó la jarra vacía en su sitio", "«La última gota»", "1 café de recompensa"], ["Se fugó tras treinta y cinco años de servicio, con una caña de pescar", "«El fin de semana largo»", "35 años de recompensa"], ["Se llevó la grapadora buena a la jubilación", "«La grapa»", "1 grapadora de recompensa"], ["Mantiene la calefacción a una temperatura que nadie conoce", "«La corriente de aire»", "21 grados de recompensa"]]],
+    ["Bodas y familia", [["Robó un corazón y se niega a devolverlo", "«Robacorazones»", "1 beso de recompensa"], ["Atrapó el ramo con malas artes", "«El brazo largo»", "200 dólares de recompensa"], ["Puso pastel de boda en una nariz delante de 120 testigos", "«Merengue»", "1 baile de recompensa"], ["Lloró durante los votos y culpó a las flores", "«Alergia»", "1 pañuelo de recompensa"], ["No deja salir a nadie de casa sin repetir plato", "«Come, come»", "1 plato más de recompensa"], ["Cuenta el mismo chiste cada Nochebuena. La gente se ríe, y eso empeora las cosas", "«La reincidencia»", "1 chiste nuevo de recompensa"], ["Se durmió en el sillón y lo negó con los ojos cerrados", "«Solo descanso la vista»", "40 dólares de recompensa"], ["Lo sabe todo del vecindario y lo cuenta a cambio de café", "«Radio Patio»", "2 terrones de recompensa"]]]
+   ]
+  },
+  "echt": {
+   "h": "Los carteles de verdad eran distintos",
+   "p": "El gran WANTED, el retrato en el centro y debajo «Vivo o muerto»: así es el cartel en las películas. Al lado ves uno como lo habría encargado un sheriff en 1881.",
+   "a": "Como en el cine",
+   "b": "Como en 1881",
+   "l": [
+    ["1865", "El 20 de abril, el Departamento de Guerra en Washington ofrece recompensas por los asesinos de Lincoln. En cada hoja se pegan a mano tres fotografías.", "Fstoppers", "https://fstoppers.com/historical/first-american-wanted-poster-photographs-went-out-1865-and-one-three-faces-may-904210"],
+    ["De 1870 a 1890", "La mayoría de las recompensas se anuncian en hojas sueltas y tarjetas postales, con una descripción impresa y sin imagen. Llegan por correo a los agentes de la ley y rara vez se cuelgan en público.", "True West", "https://truewestmagazine.com/?p=41087"],
+    ["Vivo o muerto", "Estas palabras no daban a nadie el derecho a matar. Aparecían sobre todo en avisos pagados por particulares.", "Today I Found Out", "https://www.todayifoundout.com/index.php/2019/05/could-you-really-legally-kill-someone-with-a-wanted-dead-or-alive-bounty/"],
+    ["Hacia 1900", "Las fotografías impresas se vuelven habituales. La agencia Pinkerton envía circulares sobre la banda «Wild Bunch», una de ellas en español en 1907.", "Wild West History Association", "https://wildwesthistory.org/?p=1222"],
+    ["1919", "La «Identification Order No. 1», del 15 de diciembre, muestra a un soldado fugado en un retrato de estudio copiado. Menos de cinco meses después lo atrapan. El FBI la considera, en esencia, su primer cartel de «Se busca».", "FBI", "https://archives.fbi.gov/archives/news/stories/2006/december/firstio_121506"]
+   ]
+  },
+  "stile": {
+   "h": "Ocho maneras de imprimir un cartel de «Se busca»",
+   "p": "Cada ciudad tenía sus letras, su papel y sus reglas. Elige una y tu cartel cambiará con ella. En seis de estos lugares te espera además un caso real.",
+   "btn": "Usar este estilo",
+   "fall": "Caso real: {t}",
+   "l": {
+    "west": ["Hollywood 1950", "Letras gruesas, estrellas, dos manos que señalan. En 1881 nadie imprimía así y, sin embargo, todo el mundo lo reconoce.", []],
+    "echt": ["Arizona 1881", "Primero la recompensa, luego mucho texto pequeño. Como mucho, una fotografía pegada a mano.", []],
+    "newyork": ["Nueva York 1897", "La portada de una edición extra: arriba letras góticas, debajo titulares a gritos y toda la historia en cuatro columnas estrechas. Tu nombre aparece también en el artículo.", []],
+    "bologna": ["Bolonia 1902", "Letras Bodoni, un marco de rombos, un retrato ovalado. Ese mismo año abre en Roma una escuela de policía científica.", [["Birkbeck", "https://www.bbk.ac.uk/deviance/biographies/ottolenghi.htm"]]],
+    "sachsen": ["Sajonia 1907", "Letras góticas sobre papel rojo ladrillo, todo en perfecto orden. Un aviso auténtico de 1907, conservado en el museo alemán de la minería de Bochum, mide 45 por 29 centímetros y empieza con «¡500 marcos de recompensa!».", [["museum-digital", "https://westfalen.museum-digital.de/object/31733"]]],
+    "london": ["Londres 1910", "Letras Caslon en un marco negro, la foto hecha de puntos. En 1881, un periódico de Londres había impreso por primera vez el dibujo de una persona buscada.", [["History by the Yard", "https://historybytheyard.co.uk/percy_lefroy_mapleton.htm"]]],
+    "paris": ["París 1919", "Papel blanco, porque una ley de 1881 reservaba los carteles blancos a las autoridades. En el centro, una ficha de medidas según el sistema de Alphonse Bertillon.", [["Ley del 29 de julio de 1881", "https://mjp.univ-perp.fr/france/1881presse.htm"], ["The Met", "https://www.metmuseum.org/art/collection/search/306630"]]],
+    "chicago": ["Chicago 1924", "Máquina de escribir, fotos policiales, cinco huellas. Las huellas se calculan a partir del nombre: cada nombre deja las suyas.", []]
+   }
+  },
+  "leer": {
+   "h": "Plantillas de «Se busca» en blanco para imprimir",
+   "p": "Solo líneas y un marco vacío, para rellenar a mano y pegar una foto. En PDF para imprimir en papel blanco o en JPG para Word y Google Docs. En A4 y en tamaño carta.",
+   "alt": "Cartel de «Se busca» en blanco, {stil}",
+   "ideen_h": "Tres ideas para la clase",
+   "ideen": [
+    ["¿Quién es?", "Cada estudiante hace el cartel de un personaje de un libro, sin poner el nombre. La clase lo adivina."],
+    ["La otra versión", "La Santa Hermandad busca a don Quijote por liberar a los galeotes. En el capítulo 45, un cuadrillero compara la orden con su cara, palabra por palabra. ¿Cómo lo describiría Sancho?"],
+    ["La primera semana", "Entrevista a quien se sienta a tu lado e imprime su delito más inofensivo."]
+   ]
+  },
+  "fakten_h": "En breve",
+  "fakten": [
+   ["Precio", "gratis, sin marca de agua, sin cuenta"],
+   ["Tu foto", "se queda en tu dispositivo"],
+   ["Estilos", "ocho, de la Arizona de 1881 al Hollywood de 1950"],
+   ["Papel", "A4 y carta, hasta nueve hojas"],
+   ["Archivos", "PDF, JPG"],
+   ["Plantillas", "ocho en blanco para rellenar a mano"]
+  ],
+  "faq_h": "Preguntas sobre el cartel de «Se busca»",
+  "faq": [
+   {
+    "q": "¿De verdad es gratis?",
+    "a": "Sí. Sin cuenta, sin periodo de prueba, sin marca de agua. Al pie hay solo una línea pequeña que dice que el cartel es una broma y dónde se imprimió."
+   },
+   {"q": "¿Se sube mi foto a algún sitio?", "a": "No. El grabado se hace en tu navegador, en tu propio dispositivo. Nosotros nunca vemos la imagen."},
+   {
+    "q": "¿Qué se pone en un cartel de «Se busca»?",
+    "a": "Un título, el nombre, un apodo, el delito, una descripción, el último avistamiento, la recompensa y quién la paga. Si no se te ocurre nada, tira el dado o elige uno de los 48 delitos de arriba."
+   },
+   {
+    "q": "¿Qué letra se usa en los carteles de «Se busca»?",
+    "a": "Los carteles antiguos se componían con letras de madera: gruesas con pies anchos, estrechas sin pies y otras con las puntas partidas en dos. Los impresores mezclaban todas las que hicieran falta hasta que cada línea llenaba el ancho. Esta página hace lo mismo."
+   },
+   {
+    "q": "¿Cómo imprimo un cartel grande?",
+    "a": "Elige cuatro o nueve hojas. El PDF trae marcas de corte: imprime al 100 %, recorta los bordes y une las hojas con cinta adhesiva."
+   },
+   {
+    "q": "¿Puedo usar la plantilla en Word o en Google Docs?",
+    "a": "Sí. Guarda una plantilla en blanco como JPG, insértala como imagen, ponla detrás del texto y escribe encima. Es más rápido hacerlo directamente en el cartel, al principio de esta página: ahí las letras se ajustan a la línea."
+   },
+   {
+    "q": "¿Los carteles auténticos decían «Vivo o muerto»?",
+    "a": "Algunos sí, pero esas palabras no eran una licencia para matar. El famoso cartel con el retrato grande viene sobre todo del cine. Hacia 1880, un sheriff solía enviar una hoja sin imagen."
+   },
+   {
+    "q": "¿Puedo usar los carteles en una fiesta o en clase?",
+    "a": "Sí, para todo lo privado y para la escuela. Por favor, no los uses para humillar a nadie ni para imitar un aviso oficial de la policía."
+   }
+  ],
+  "schluss_h": "Y ahora, un caso real",
+  "l": {
+   "name": "Nombre",
+   "alias": "Apodo",
+   "gross": "Estatura",
+   "haar": "Cabello",
+   "schwach": "Punto débil",
+   "merk": "Señas particulares",
+   "zuletzt": "Último avistamiento",
+   "akte": "Clasificación",
+   "foto": "Foto o dibujo",
+   "tat": "Delito",
+   "lohn": "Recompensa",
+   "wer": "Firma",
+   "ort": "Lugar y fecha",
+   "drahte": "Avisar a"
+  },
+  "allg": {
+   "druck": "Imprenta Truth Files · truthfiles.app · Es solo un juego, no un aviso de la policía",
+   "weiter": "(Sigue en la página 3)",
+   "finger": ["Pulgar", "Índice", "Medio", "Anular", "Meñique"],
+   "klein": "Quien alimente, esconda o rasque detrás de las orejas a la persona buscada será cómplice y lavará los platos durante una semana entera. El jazz, los kiwis y el queso extra la atraen sin falta. Con un vals huye en el acto y deja el café sin pagar.",
+   "vorrat": [
+    "Guarden la distancia y el sándwich.",
+    "Las recompensas se pagan los viernes, en monedas.",
+    "El vecindario tranquilo ya ha votado dos veces.",
+    "Aguanten la mirada, si pueden."
+   ],
+   "inserat": [
+    "¿Quién fue de verdad?",
+    "Truth Files",
+    "Crímenes reales de viejos archivos. Interroga, sopesa las pruebas, acusa. El acto I es gratis.",
+    "truthfiles.app"
+   ],
+   "bericht": [
+    "NUEVA YORK, 28 de junio. Nunca una sola persona había tenido ocupados durante tanto tiempo a tantos agentes por tan poco. Desde el amanecer se vigilan todos los tranvías, todos los transbordadores y todas las panaderías de la ciudad, y {name} sigue en libertad.",
+    "Los testigos solo coinciden en una cosa: todo pasó muy deprisa. Una voz de Pearl Street, que no quiere dar su nombre porque su familia lee este periódico, oyó una risita hacia las nueve y media. Un segundo testigo oyó masticar. El perro lo oyó todo, pero se niega a declarar.",
+    "«En esta comisaría hemos visto de todo», dice el inspector a cargo, «pero nunca unas migas así». Se recogió una pista entera, se midió y, para disgusto de la ciencia, alguien se la comió.",
+    "Dicen que la persona buscada es encantadora, y eso no ayuda. Quien le ofreció una silla, un café o un oído perdió al menos una hora. Se ruega al público que no le dé conversación.",
+    "Nadie cuenta con una confesión. «Siempre hay una explicación», suspira alguien de la familia, «y lo malo es que casi siempre suena bien».",
+    "Quien sepa algo debe presentarse enseguida, en voz baja y, a ser posible, con un pastel. La recompensa se paga en monedas.",
+    "Bien entrada la noche seguía encendida una luz en la despensa. Cuando llegaron los agentes, la ventana estaba abierta, la leche había desaparecido y en el alféizar había una nota: «Vuelvo para el desayuno»."
+   ]
+  },
+  "alias": "alias {a}",
+  "wurf": {
+   "gross": [
+    "por teléfono gana diez centímetros",
+    "llega al tarro de las galletas",
+    "depende de los zapatos",
+    "cabe debajo de la mesa de la cocina",
+    "un metro sesenta y muchas opiniones",
+    "crece con el hambre"
+   ],
+   "haar": [
+    "culpa del viento",
+    "se peinó una vez, para esta foto",
+    "ha visto lunes mejores",
+    "limpio, pero sospechoso",
+    "casi siempre bajo un sombrero",
+    "tiene ideas propias"
+   ],
+   "schwach": ["las muestras gratis", "el último trozo", "el queso fundido", "los halagos", "«cinco minutos más»", "los tarros de galletas abiertos"],
+   "merk": [
+    "se ríe antes del final del chiste",
+    "tararea si tiene mala conciencia",
+    "migas en el cuello",
+    "un calcetín del revés",
+    "no sabe susurrar",
+    "señala con el tenedor"
+   ],
+   "zuletzt": [
+    "frente al refrigerador abierto",
+    "en un sillón ajeno, con los ojos cerrados",
+    "en la puerta de atrás, con el pastel",
+    "debajo de la mesa, con el perro",
+    "en el lugar de los hechos, tarareando",
+    "de camino a «una sola tienda»"
+   ]
+  },
+  "st": {
+   "west": {
+    "kopf": "Se busca",
+    "unter": "Vivo o muerto",
+    "name": "Hank el Bigotes",
+    "alias": "alias «El Manubrio»",
+    "tat": "Por llevar sin licencia un bigote de tamaño excesivo y mojarlo repetidamente en la sopa ajena",
+    "gross": "23 centímetros",
+    "haar": "blanco, recién peinado",
+    "schwach": "los espejos y los mangos",
+    "merk": "bigote hasta los codos",
+    "zuletzt": "en la barbería, sin pagar",
+    "lohn": "500 dólares de recompensa",
+    "wer": "Por orden del sheriff del condado de Dry Creek"
+   },
+   "echt": {
+    "unter": "se pagarán por la captura y entrega de",
+    "name": "Lou «Noche en Vela» Burroughs",
+    "alias": "alias «Los Ojos de Dry Creek»",
+    "tat": "Pasó la noche mirando fijamente a vecinos honrados, hasta que confesaron cosas que nunca habían hecho",
+    "gross": "23 centímetros, sobre todo ojos",
+    "haar": "marrón con manchas blancas",
+    "schwach": "los escarabajos",
+    "merk": "camina de pie, nunca parpadea",
+    "zuletzt": "en un poste de la cerca, dos millas al norte del pueblo, con la vista clavada en el ayudante del sheriff",
+    "lohn": "500 dólares de recompensa",
+    "drahte": "Arrestar, retener y avisarme por telégrafo a mi costa. No devolver la mirada.",
+    "wer": "J. T. Maddock, sheriff del condado de Dry Creek",
+    "ort": "Dry Creek, Territorio de Arizona, 3 de octubre de 1881"
+   },
+   "newyork": {
+    "blatt": "El Búho de la Mañana",
+    "nummer": "Año XIV. N.º 5102.",
+    "extra": "¡EDICIÓN EXTRA!",
+    "preis": "Precio: 1 centavo.",
+    "ort": "Nueva York, lunes 28 de junio de 1897",
+    "kopf": "¿Quién conoce esta cara?",
+    "name": "Sal la Anguila",
+    "unter": "{name} sigue en libertad",
+    "alias": "alias «La Aleta de Fulton Street»",
+    "tat": "Veinte kilos de arenques desaparecieron del mercado de pescado de Fulton Street sin dejar una espina"
+   },
+   "bologna": {
+    "wer": "Oficina de papeles desaparecidos",
+    "kopf": "Ricercato",
+    "name": "La Barbetta",
+    "alias": "alias «La Trituradora de Bolonia»",
+    "tat": "Se comió la única prueba, después el sobre y después el recibo del sobre",
+    "gross": "hasta el cinturón del juez",
+    "haar": "blanco, con barba",
+    "schwach": "el pergamino fresco",
+    "merk": "mastica durante el interrogatorio",
+    "lohn": "1000 liras de recompensa",
+    "drahte": "No mostrar documentos a la persona buscada.",
+    "ort": "Bolonia, 9 de septiembre de 1902"
+   },
+   "sachsen": {
+    "kopf": "Steckbrief!",
+    "lohn": "500 marcos de recompensa",
+    "name": "Benno Pala",
+    "alias": "alias «El Topo de Silberberg»",
+    "tat": "Cavó un túnel hacia la Caja de Ahorros y salió en medio de la bolera",
+    "gross": "de pie, 36 centímetros",
+    "haar": "color arena, también en las orejas",
+    "schwach": "las nueces",
+    "merk": "silba cuando hay peligro",
+    "zuletzt": "entre las flores del alcalde",
+    "drahte": "Información en cualquier puesto de gendarmería y en el club de bolos.",
+    "ort": "Silberberg, 14 de octubre de 1907",
+    "wer": "Oficina de fechorías domésticas"
+   },
+   "london": {
+    "kopf": "Public notice",
+    "lohn": "50 libras de recompensa",
+    "name": "Percival Pounce",
+    "alias": "alias «La Pata de Seda de Mayfair»",
+    "tat": "Entró por la ventana en cuarenta dormitorios y solo robó el sitio caliente de la cama",
+    "gross": "20 centímetros, de puntillas",
+    "haar": "color arena, por todas partes",
+    "schwach": "ventanas abiertas, puertas cerradas",
+    "merk": "siempre cae de pie, sobre las cuatro",
+    "zuletzt": "en el tejado de una duquesa",
+    "drahte": "Información a cualquier constable. Se ruega mirar antes debajo de la manta.",
+    "wer": "El Comisario del sueño perdido",
+    "ort": "Londres, 21 de noviembre de 1910"
+   },
+   "paris": {
+    "kopf": "Avis de recherche",
+    "lohn": "1000 francos de recompensa",
+    "name": "Monsieur Loup",
+    "alias": "alias «La Máscara de Montmartre»",
+    "tat": "Salió del baile de máscaras con once relojes de bolsillo. Ninguno daba la hora correcta",
+    "gross": "sin tacones, bastante menos",
+    "haar": "color crema, guantes negros",
+    "schwach": "huevos, bolsos abiertos",
+    "merk": "la máscara no se quita",
+    "zuletzt": "en los tejados de Montmartre",
+    "drahte": "A la persona buscada no le pregunten la hora.",
+    "wer": "Oficina de horas robadas",
+    "ort": "París, 12 de abril de 1919"
+   },
+   "chicago": {
+    "kopf": "Se busca",
+    "nummer": "CIRCULAR N.º 47",
+    "ort": "Chicago, 6 de mayo de 1924",
+    "jahr": "1924",
+    "name": "Eddie Siesta",
+    "alias": "alias «El Cadáver»",
+    "tat": "Se hace el muerto en cada arresto y luego sale de la morgue por la puerta de atrás. Ya van once veces",
+    "gross": "76 centímetros",
+    "haar": "gris, despeinado",
+    "schwach": "la basura de los martes",
+    "merk": "cincuenta dientes, todos a la vista",
+    "zuletzt": "en una camilla, sonriendo",
+    "lohn": "1000 dólares de recompensa",
+    "drahte": "En caso de muerte, esperar diez minutos y volver a mirar.",
+    "wer": "Brigada de siestas sospechosas"
+   }
+  }
+ }
+}
