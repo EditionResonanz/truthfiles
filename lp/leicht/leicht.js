@@ -15,7 +15,7 @@ const T = {
   es: { neu: 'nuevo', blatt: 'Hoja', kapitel: 'Capítulo', titel: 'Truth Files, a la portada' },
 }[L] || null, W = T || { neu: 'new', blatt: 'Sheet', kapitel: 'Chapter', titel: 'Truth Files, to the title page' };
 const setze = (e, o) => { if (e) for (const k in o) if (e.getAttribute(k) !== o[k]) e.setAttribute(k, o[k]); };
-const stand = () => { try { return JSON.parse(localStorage.getItem({ '/fall2/': 'truthfiles_fall2_v1', '/fall3/': 'truthfiles_fall3_v1', '/fall4/': 'truthfiles_fall4_v1', '/fall5/': 'truthfiles_fall5_v1', '/fall6/': 'truthfiles_fall6_v1' }[location.pathname.replace(/index\.html$/, '')] || 'kaltakte_fall1_v2')) || {}; } catch (e) { return {}; } };
+const stand = () => { try { return JSON.parse(localStorage.getItem({ '/fall2/': 'truthfiles_fall2_v1', '/fall3/': 'truthfiles_fall3_v1', '/fall4/': 'truthfiles_fall4_v1', '/fall5/': 'truthfiles_fall5_v1', '/fall6/': 'truthfiles_fall6_v1', '/fall0/': 'truthfiles_finale_v1' }[location.pathname.replace(/index\.html$/, '')] || 'kaltakte_fall1_v2')) || {}; } catch (e) { return {}; } };
 
 // Fenster, das oberste zuerst. zu: was Escape auslöst (nur Wege, die es per Fingertipp schon gibt).
 const F = [

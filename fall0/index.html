@@ -2442,7 +2442,8 @@ const tlKnown=()=>TL.map((e,i)=>e.c()?i:-1).filter(i=>i>=0);
 const LVL=[Lt('Unklar'),Lt('Verdächtig'),Lt('Hauptverdacht'),Lt('Entlastet')];
 
 let ai=null,curP=null,hist=[];
-(async()=>{try{if(window.tfVerhoer&&tfVerhoer.server){ai=tfVerhoer;if(curP){$('#inp').classList.remove('off');renderChips()}}else if(window.claude&&claude.use){ai=await claude.use('sample');if(ai&&curP){$('#inp').classList.remove('off');renderChips()}}}catch(e){ai=null}})();
+const FREI=false;   // Freies Verhör: erst einschalten, wenn der Server Rollenblätter für Fach null hat (30.12.2026: antwortet nur „eingabe“)
+(async()=>{if(!FREI)return;try{if(window.tfVerhoer&&tfVerhoer.server){ai=tfVerhoer;if(curP){$('#inp').classList.remove('off');renderChips()}}else if(window.claude&&claude.use){ai=await claude.use('sample');if(ai&&curP){$('#inp').classList.remove('off');renderChips()}}}catch(e){ai=null}})();
 
 /* =========== Stimmen (Fassung 6.1) ===========
    Jede vertonte Zeile liegt als audio/de/<Schlüssel>-<Teil>.mp3 oder (ab Fassung 7.2) in einer Sammeldatei, siehe VP. VK nennt je Schlüssel die Längen der Teile in Sekunden
@@ -3669,7 +3670,7 @@ function note(t){const c=curP;curP=null;addMsg('sys',t);curP=c}
 function openChat(k){voVor('p.'+k+'.open','p.'+k+'.');const p=P[k],lg=S.log[k]||[];curP=null;voP=k;voEnd('guide');
   $('#chImg').src=IMG(PCH(k));$('#chName').textContent=p.n;$('#chRole').textContent=p.r;assOpen=false;assUi(k);$('#msgs').innerHTML='';$('#msgs').dataset.rolle=$('#chRole').textContent;
   if(lg.length){lg.forEach(([w,t])=>addMsg(w,t));if(!zuP(k))addMsg('sys',Lt('Du setzt das Verhör fort.'));curP=k}else{curP=k;if(!zuP(k))voBub(lesNeu(addMsg('sys',p.open)))}
-  if(S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
+  if(FREI&&S.mode==='p'&&!ai)note(Lt('Das freie Verhör ist hier gerade nicht verfügbar. Du siehst deshalb Fragevorschläge.'));
   $('#inp').classList.toggle('off',!ai||zuP(k));renderChips();micUi();$('#chat').classList.add('on');chatTop();lebAn('chat',PLI(k));$('#msgs').scrollTop=1e9}
 /* 8.15: Das Verhör liegt unter dem Fallkopf, damit Menü, Uhr und Ton immer erreichbar bleiben. */
 function chatTop(){const c=$('#chat');if(!c)return;const h=$('#case').classList.contains('on')?$('#case .chead'):null;const t=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;c.style.setProperty('--chT',t+'px');c.classList.toggle('sub',t>0)}
