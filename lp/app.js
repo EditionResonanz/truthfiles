@@ -25,10 +25,13 @@ if (!neu){
   for (const x of F){ let S = null; try { S = JSON.parse(localStorage.getItem(x.k) || 'null'); } catch (e) {} if (!(S && (S.started || S.solved || S.weg))) S = weg[x.f] === 'tat' ? {act: 1} : null; if (S && x.t){ x.S = S; da.push(x); } }
 }
 const w = da.find(x => x.f === zuletzt) || da.find(x => !x.S.solved) || da[0];
+let twa = /[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '');
+try { twa = twa || sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
+const mitTwa = u => { if (!twa) return u; try { const z = new URL(u, location.href); z.searchParams.set('quelle', 'twa'); return z.pathname + z.search + z.hash; } catch (e) { return u; } };
 if (w){
   if (!w.S.solved && !w.S.started) w.u += '&los=1';   // angenommen, aber noch nicht begonnen: ohne Umweg über das Titelbild
   const R = ['', 'I', 'II', 'III'], bar = document.createElement('a'), b = document.createElement('b'), sp = document.createElement('span'), p = document.createElement('i');
-  bar.className = 'weiterbar'; bar.href = w.u;
+  bar.className = 'weiterbar'; bar.href = mitTwa(w.u);
   b.textContent = w.S.solved ? w.t : d.cont; sp.textContent = w.S.solved ? d.arch : w.t + ' · ' + d.akt + ' ' + (R[w.S.act] || 'I');
   p.setAttribute('aria-hidden', 'true'); p.textContent = '→';
   bar.append(b, sp, p);
@@ -39,7 +42,8 @@ if (w){
 try { if (/[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '')) { sessionStorage.setItem('tf_twa', '1'); localStorage.setItem('tf_twa', '1'); } } catch (e) {
   document.querySelectorAll('a[href*="quelle=app"]').forEach(a => { a.href = a.getAttribute('href').replace('quelle=app', 'quelle=twa'); }); d.play = (d.play || '').replace('quelle=app', 'quelle=twa');
 }
-document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = d.play + '&los=1'; });
+if (twa) d.play = (d.play || '').replace('quelle=app', 'quelle=twa');
+document.querySelectorAll('a[data-weiter]').forEach(a => { a.href = mitTwa(d.play + '&los=1'); });
 
 // ---------- Welche Akte? Der Fall aus dem eigenen Land steht groß oben ----------
 // Erkennung ohne Standortabfrage: Zeitzone des Geräts, dann Region der Sprache, sonst die Sprache.

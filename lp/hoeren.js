@@ -16,7 +16,8 @@ const teilWort = w => w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u).slice(
 let S = {};
 try { const x = JSON.parse(localStorage.getItem(LS)); if (x && typeof x === 'object') S = x; } catch (e) {}
 const stand = p => S[p.id];
-const merke = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+const speicherNot = (() => { let e = null; return ok => { if (ok) { if (e) e.hidden = true; return; } if (!e) { const T = {"de": "Dein Fortschritt ist gerade nur in diesem Fenster gespeichert. Lass die Seite offen, bis das Speichern wieder klappt.", "en": "Right now your progress is only kept in this window. Keep the page open until saving works again.", "fr": "Pour l’instant, ta progression n’est gardée que dans cette fenêtre. Laisse la page ouverte jusqu’à ce que l’enregistrement fonctionne à nouveau.", "it": "Per ora i tuoi progressi restano solo in questa finestra. Tieni aperta la pagina finché il salvataggio non torna a funzionare.", "es": "Ahora mismo tu progreso solo se guarda en esta ventana. Deja la página abierta hasta que se pueda volver a guardar."}; e = document.createElement('p'); e.setAttribute('role', 'status'); e.lang = T[document.documentElement.lang] ? document.documentElement.lang : 'en'; e.textContent = T[e.lang]; e.style.cssText = 'position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;margin:0 auto;max-width:560px;padding:12px 16px;border-radius:12px;background:#2a1414;color:#fbe9d0;border:1px solid #e8c27a;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0008'; document.body.append(e); } e.hidden = false; }; })();
+const merke = () => { try { localStorage.setItem(LS, JSON.stringify(S)); speicherNot(true); } catch (e) { speicherNot(false); } };
 
 const P = D.reihe.map(id => ({id, ...D.leute[id], a: document.getElementById(id), kopf: q(`.hleute [data-z="${id}"]`)}));
 P.forEach(p => { p.fig = q(`.hkarte[data-z="${p.id}"]`); q('.htisch').append(p.fig); });
@@ -29,14 +30,17 @@ let A = null, reiter = 0;   // aktueller Zeuge, offener Reiter
 const ton = new Audio(); ton.preload = 'none'; ton.preservesPitch = true;
 let bis = null, tempo = 1, geladen = '', lauf = 0;
 const pfad = p => `${R}lp/hoeren/${D.ton}/${p.id}.mp3`;
-function lade(p, u) { ton.src = u || pfad(p); geladen = p.id; ton.defaultPlaybackRate = ton.playbackRate = tempo; }
+let blobUrl = '', folge = 0;
+function lade(p, u) { const alt = blobUrl; blobUrl = u || ''; ton.src = u || pfad(p); geladen = p.id; ton.defaultPlaybackRate = ton.playbackRate = tempo; if (alt && alt !== u) URL.revokeObjectURL(alt); }
+const metadaten = () => new Promise((f, w) => { const ok = () => { weg(); f(); }, nein = () => { weg(); w(new Error('ton')); }, leer = () => { weg(); f(); }, weg = () => { ton.removeEventListener('loadedmetadata', ok); ton.removeEventListener('error', nein); ton.removeEventListener('emptied', leer); }; ton.addEventListener('loadedmetadata', ok); ton.addEventListener('error', nein); ton.addEventListener('emptied', leer); });
 /* Springen geht erst, wenn der Browser die Länge kennt. Kann der Server keine Teilstücke liefern, wird die ganze Datei geholt. */
 async function springe(p, t) {
-  if (ton.readyState < 1) await new Promise(f => ton.addEventListener('loadedmetadata', f, {once: true}));
-  if (geladen !== p.id) return;
+  const nr = ++folge, alt = () => nr !== folge || geladen !== p.id;
+  if (ton.readyState < 1) await metadaten();
+  if (alt()) return;
   if (t > .1 && !(ton.seekable.length && ton.seekable.end(ton.seekable.length - 1) > t)) {
-    const lief = !ton.paused; ton.pause(); const b = await (await fetch(pfad(p))).blob(); if (geladen !== p.id) return;
-    lade(p, URL.createObjectURL(b)); if (lief) ton.play().catch(panne); await new Promise(f => ton.addEventListener('loadedmetadata', f, {once: true}));
+    const lief = !ton.paused; ton.pause(); const a = await fetch(pfad(p)); if (!a.ok) throw new Error(a.status); const b = await a.blob(); if (alt()) return;
+    lade(p, URL.createObjectURL(b)); if (lief) ton.play().catch(panne); await metadaten(); if (alt()) return;
   }
   ton.currentTime = t;
 }
@@ -44,7 +48,6 @@ function spiele(von, ende) {
   const p = A, neu = geladen !== p.id; if (neu) lade(p);
   bis = ende == null ? null : ende; warnung(false); belebe();
   if (von != null && (neu ? von > .1 : true)) { ziel = von; springe(p, von).then(() => { ziel = null; }).catch(panne); }
-  if (!stand(p).g) { stand(p).g = 1; merke(); zaehl('gehört', p.id); }
   ton.play().catch(e => { if (e.name !== 'AbortError') panne(); });
 }
 let ziel = null;   // wohin gerade gesprungen wird, damit nichts zurückspringt
@@ -62,6 +65,7 @@ function zeige() {
   A.stuecke.forEach((s, i) => s.forEach(e => e.classList.toggle('jetzt', an && i === dran)));
   if (reiter === 2) { let k = -1; if (an) x.z.forEach((s, i) => { if (t >= s - .04) k = i; }); if (t > x.t + x.d + .3) k = -1; A.worte.forEach((w, i) => w.forEach((e, j) => e.classList.toggle('an', i === n && j === k))); }
 }
+ton.addEventListener('playing', () => { const p = A; if (!p || geladen !== p.id || stand(p).g) return; stand(p).g = 1; merke(); zaehl('gehört', p.id); });
 ton.addEventListener('play', () => { W.classList.add('spricht'); spielKnopf(); if (!lauf) takt(); });
 for (const e of ['pause', 'ended']) ton.addEventListener(e, () => { W.classList.remove('spricht'); spielKnopf(); zeige(); });
 ton.addEventListener('ended', () => { bis = null; ton.currentTime = 0; zeige(); });

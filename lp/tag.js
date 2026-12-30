@@ -17,7 +17,10 @@ const zaehl = (a, n) => { try { if (window._paq && /(^|\.)truthfiles\.app$/.test
 let mem = {};
 try { mem = JSON.parse(localStorage.getItem('tf_tag') || '{}') || {}; } catch (e) {}
 if (!mem.e || typeof mem.e !== 'object') mem.e = {};      // gelöste Tage: Datum -> [Anklagen, Hinweise, Sekunden]
-const sichere = () => { try { localStorage.setItem('tf_tag', JSON.stringify(mem)); } catch (e) {} };
+if (!mem.o || typeof mem.o !== 'object') mem.o = {};      // angefangene Tage: Datum -> Entwurf (je Tag einer, M11)
+if (mem.l && mem.l.w) { if (!mem.o[mem.l.w]) mem.o[mem.l.w] = mem.l; } delete mem.l;
+const speicherNot = (() => { let e = null; return ok => { if (ok) { if (e) e.hidden = true; return; } if (!e) { const T = {"de": "Dein Fortschritt ist gerade nur in diesem Fenster gespeichert. Lass die Seite offen, bis das Speichern wieder klappt.", "en": "Right now your progress is only kept in this window. Keep the page open until saving works again.", "fr": "Pour l’instant, ta progression n’est gardée que dans cette fenêtre. Laisse la page ouverte jusqu’à ce que l’enregistrement fonctionne à nouveau.", "it": "Per ora i tuoi progressi restano solo in questa finestra. Tieni aperta la pagina finché il salvataggio non torna a funzionare.", "es": "Ahora mismo tu progreso solo se guarda en esta ventana. Deja la página abierta hasta que se pueda volver a guardar."}; e = document.createElement('p'); e.setAttribute('role', 'status'); e.lang = T[document.documentElement.lang] ? document.documentElement.lang : 'en'; e.textContent = T[e.lang]; e.style.cssText = 'position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;margin:0 auto;max-width:560px;padding:12px 16px;border-radius:12px;background:#2a1414;color:#fbe9d0;border:1px solid #e8c27a;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0008'; document.body.append(e); } e.hidden = false; }; })();
+const sichere = () => { try { localStorage.setItem('tf_tag', JSON.stringify(mem)); speicherNot(true); } catch (e) { speicherNot(false); } };
 
 /* ---------- Kalender ---------- */
 const iso = d => `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
@@ -109,20 +112,24 @@ const blatt = q('.tagblatt', W), bild = q('.tagblatt img', W), ebene = q('.tagbl
 const alleBtn = q('.tagalle', W), tonBtn = q('.tagton', W), regeln = q('.tagregeln', W), LUFT = 8;   // LUFT: Abstand der Siegel in Planpunkten (der Plan ist 1200 x 900)
 const zeigTon = () => { tonBtn.replaceChildren(zeichen(mem.stumm ? 'speaker-slash' : 'speaker-high')); tonBtn.setAttribute('aria-label', mem.stumm ? U.ton_an : U.ton_aus); tonBtn.title = mem.stumm ? U.ton_an : U.ton_aus; };
 tonBtn.addEventListener('click', () => { mem.stumm = mem.stumm ? 0 : 1; sichere(); zeigTon(); klang('papier'); });
-alleBtn.addEventListener('click', () => { const voll = S.an.size === S.texte.flat().length; S.an = new Set(voll ? [] : S.texte.flatMap((x, p) => x.map((_, j) => p + '.' + j))); S.fokus = []; S.wahr = false; beginneUhr(); klang('papier'); zeig(); });
+alleBtn.addEventListener('click', () => { const voll = S.an.size === S.texte.flat().length; S.an = new Set(voll ? [] : S.texte.flatMap((x, p) => x.map((_, j) => p + '.' + j))); S.fokus = []; S.wahr = false; beginneUhr(); klang('papier'); merke(); zeig(); });
 
+let ladeNr = 0;
 async function lade(wahl, springe) {
-  const u = /^uebung-([1-7])$/.exec(wahl); let r, wt;
+  const nr = ++ladeNr, u = /^uebung-([1-7])$/.exec(wahl); let r, wt;
   W.classList.add('laedt');
   try {
     if (u) { r = (await hole('uebung'))[u[1]]; }
     else { const d = quelle(wahl); r = (await hole(d.slice(0, 7)))[d.slice(8)]; }
     if (!r) throw new Error('fehlt');
   } catch (e) {
+    if (nr !== ladeNr) return;
     const f = el('div', 'tagfehler'); f.append(el('p', '', U.fehler), knopf('btn', U.nochmal, () => lade(wahl, springe))); leute.replaceChildren(f); urteilE.replaceChildren(); W.classList.remove('laedt'); return;
   }
-  wt = r.o; const o = D.orte[wt], alt = mem.l && mem.l.w === wahl ? mem.l : null;
-  S = {wahl, u: !!u, r, o, L: r.l.map(i => o.l[i]), nr: u ? 0 : nummer(wahl) - ANFANG + 1, an: new Set(), t: r.t, fokus: [], rot: new Set(), verm: alt ? alt.m : r.l.map(() => 0), v: alt ? alt.v : 0, h: alt ? alt.h : 0, falsch: new Set(alt ? alt.f : []), sek: alt ? alt.s : 0, ab: 0, ok: !u && !!mem.e[wahl], wahr: false};
+  if (nr !== ladeNr) return;
+  if (S && !S.u && !S.ok && S.wahl !== wahl) merke();   // laufende Zeit des verlassenen Tages sichern
+  wt = r.o; const o = D.orte[wt], a0 = !u && mem.o[wahl], alt = a0 && a0.w === wahl ? a0 : null;
+  S = {wahl, u: !!u, r, o, L: r.l.map(i => o.l[i]), nr: u ? 0 : nummer(wahl) - ANFANG + 1, an: new Set(alt && Array.isArray(alt.a) ? alt.a.filter(k => typeof k === 'string') : []), t: alt && Number.isInteger(alt.t) && alt.t >= 0 && alt.t < o.uhr.length ? alt.t : r.t, begonnen: !!alt, fokus: [], rot: new Set(), verm: alt ? alt.m : r.l.map(() => 0), v: alt ? alt.v : 0, h: alt ? alt.h : 0, falsch: new Set(alt ? alt.f : []), sek: alt ? alt.s : 0, ab: 0, ok: !u && !!mem.e[wahl], wahr: false};
   S.texte = aussagen(); S.hinweise = hinweise();
   q('.tagdatum', W).textContent = u ? U.uebung : `${setze(U.nr, {n: S.nr})}, ${datum(wahl)}`;
   q('.tagort', W).textContent = u ? o.name : titel(wahl); q('.tagzufall', W).hidden = !!u;
@@ -164,12 +171,13 @@ function zeigVermerk(p) {
   const z = leute.children[p], v = q('.vermerk', z), n = S.verm[p]; v.replaceChildren(zeichen(vermerke[n])); v.className = 'vermerk v' + n;
   v.setAttribute('aria-label', setze(U.vermerk_l, {F: S.L[p]}) + DP + U.vermerk[n]); v.title = U.vermerk[n];
 }
-function beginneUhr() { if (!S.ab && !S.ok) S.ab = Date.now(); }
+function beginneUhr() { if (S.ok) return; if (!S.begonnen) { S.begonnen = true; zaehl('begonnen', S.u ? 'Übung' : S.o.id); } if (!S.ab) S.ab = Date.now(); }
 document.addEventListener('visibilitychange', () => { if (!S || S.ok) return; if (document.hidden) { if (S.ab) { S.sek += (Date.now() - S.ab) / 1000; S.ab = 0; S.halt = 1; merke(); } } else if (S.halt) { S.halt = 0; S.ab = Date.now(); } });
-const merke = () => { if (S.u || S.ok) return; mem.l = {w: S.wahl, v: S.v, h: S.h, f: [...S.falsch], m: S.verm, s: Math.round(S.sek + (S.ab ? (Date.now() - S.ab) / 1000 : 0))}; sichere(); };
+const merke = () => { if (S.u || S.ok) return; mem.o[S.wahl] = {w: S.wahl, v: S.v, h: S.h, f: [...S.falsch], m: S.verm, a: [...S.an], t: S.t, s: Math.round(S.sek + (S.ab ? (Date.now() - S.ab) / 1000 : 0))};
+  const k = Object.keys(mem.o).sort(); while (k.length > 30) delete mem.o[k.shift()]; sichere(); };
 
 function tippe(p, j) {
-  const k = p + '.' + j, s = S.r.s[p][j]; S.wahr = false; S.lauf = 0; if (!S.an.size && !S.ab) zaehl('begonnen', S.wahl.length > 8 ? S.o.id : 'Übung'); beginneUhr();
+  const k = p + '.' + j, s = S.r.s[p][j]; S.wahr = false; S.lauf = 0; beginneUhr();
   if (S.an.has(k)) { S.an.delete(k); S.fokus = []; }
   else { S.an.add(k); if ('wasz'.includes(s[0])) S.t = s[1]; else if (s[0] === 'b' && S.t !== s[1] && S.t !== s[1] + 1) S.t = s[1]; S.fokus = s[0] === 's' ? [p, s[2]] : s[0] === 'x' ? [p, s[1]] : [p]; S.getippt = (S.getippt || 0) + 1; if (S.getippt > 1) { tipp.hidden = true; mem.kennt = 1; } }
   klang('papier'); merke(); zeig();
@@ -262,7 +270,7 @@ function urteil(p, m) {
 }
 function geloest() {
   S.sek += S.ab ? (Date.now() - S.ab) / 1000 : 0; S.ab = 0; S.ok = true; mem.kennt = 1; tipp.hidden = true;
-  if (!S.u) { mem.e[S.wahl] = [S.v, S.h, Math.round(S.sek)]; delete mem.l; sichere(); zeigKal(); }
+  if (!S.u) { mem.e[S.wahl] = [S.v, S.h, Math.round(S.sek)]; delete mem.o[S.wahl]; sichere(); zeigKal(); }
   zaehl('gelöst', `${S.u ? 'Übung ' : ''}${S.o.id}, ${S.v}. Verdacht, ${S.h} Hinweise`); zeigErgebnis(true);
 }
 const ergebnis = ([v, h, s]) => setze(U.erg, {v: U.versuch[Math.min(v, 6)], z: s >= 3600 ? U.stunde : fuelle(U.minuten, {z: `${Math.floor(s / 60)}:${zwei(s % 60)}`, m: Math.floor(s / 60), s: s % 60}), h: h ? h > 1 ? fuelle(U.hilfe[2], {n: h}) : U.hilfe[1] : U.hilfe[0]});
@@ -294,7 +302,7 @@ async function teile(e, m) {
 }
 let ticker = 0;
 function laufzeit(c) {
-  clearInterval(ticker); const zeige = () => { const j = new Date(), n = new Date(j.getFullYear(), j.getMonth(), j.getDate() + 1), m = Math.max(1, Math.ceil((n - j) / 6e4)); c.textContent = setze(U.naechstes, {h: Math.floor(m / 60), m: m % 60}).replace(/(\d) /g, '$1\u00a0'); }; zeige(); ticker = setInterval(zeige, 2e4);
+  clearInterval(ticker); const zeige = () => { const j = new Date(), n = new Date(j.getFullYear(), j.getMonth(), j.getDate() + 1), m = Math.max(1, Math.ceil((n - j) / 6e4)); c.textContent = setze(U.naechstes, {h: Math.floor(m / 60), m: m % 60}).replace(/(\d) /g, '$1\u00a0'); }; zeige(); ticker = setInterval(() => { if (pruefeTag()) return; zeige(); }, 2e4);
 }
 
 /* ---------- Kalender ---------- */
@@ -334,7 +342,10 @@ function start() {
 addEventListener('hashchange', start);
 let breite = 0; new ResizeObserver(() => { if (S && Math.abs(blatt.clientWidth - breite) > 4) { breite = blatt.clientWidth; passe(); zeig(); } }).observe(blatt);
 // Um Mitternacht liegt ein neues Rätsel bereit: beim Zurückkommen auf die Seite nachladen, wenn das alte gelöst ist
-let geladen = heute(); document.addEventListener('visibilitychange', () => { if (!document.hidden && S && heute() !== geladen) { geladen = heute(); if (S.ok || (!S.an.size && !S.v)) start(); } });
+let geladen = heute();
+function pruefeTag() { const neu = heute(); if (!S || neu === geladen) return false; geladen = neu; const bearbeitet = S.an.size || S.v || S.h || S.verm.some(Boolean) || S.begonnen;
+  if (!location.hash && (S.ok || !bearbeitet)) { start(); return true; } return false; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pruefeTag(); });
 W.tagtest = {lade, setze, grund, stelle, titel, get S() { return S; }, hole};
 start();
 })();

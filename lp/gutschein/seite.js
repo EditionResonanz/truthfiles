@@ -70,11 +70,11 @@ function ausAdresse(){
 const merken = () => { const { code, datum, n, l, ...g } = A; if (g.text === null) delete g.text; try { localStorage.setItem(MERK, JSON.stringify(g)); } catch (e) {} };   // der Code wird nie gespeichert
 // Prüfung 27.12. (M15): Erst die Kasse bestätigt den Code und nennt die Zahl der Fälle (POST /paket, liest nur, löst nichts ein).
 // Ein unbekannter oder erstatteter Code bleibt ein Muster. Antwortet die Kasse nicht, gilt wie bisher die Form des Codes.
-const KASSE = 'https://truthfiles-kasse.truthfiles.workers.dev', geprueft = {};
+const KASSE = 'https://truthfiles-kasse.truthfiles.workers.dev', geprueft = {}, laeuft = {};
 const echt = () => !!A.code && A.code !== G.MUSTER && geprueft[A.code] !== false;
 const bild = () => ({ ...A, code: echt() ? A.code : '' });
 async function codePruefen(){
-  const c = A.code; if (!c || c === G.MUSTER || c in geprueft) return;
+  const c = A.code; if (!c || c === G.MUSTER || c in geprueft || laeuft[c]) return; laeuft[c] = 1;
   // Nie die Gerätenummer: eine Kennung nur für diese eine Abfrage (die Kasse verlangt eine, gebunden wird nichts).
   const id = 'gs' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 14);
   const ab = typeof AbortController === 'function' ? new AbortController() : null, uhr = ab && setTimeout(() => ab.abort(), 10000);
@@ -84,9 +84,10 @@ async function codePruefen(){
     if (r.ok && d && d.ok && (d.n === 3 || d.n === 5)) geprueft[c] = { n: d.n };
     else if (r.status === 404 || r.status === 410) geprueft[c] = false;
     else return;
-  } catch (e) { return; } finally { if (uhr) clearTimeout(uhr); }
+  } catch (e) { return; } finally { if (uhr) clearTimeout(uhr); delete laeuft[c]; }
   if (A.code !== c) return;
   if (geprueft[c]) A.n = geprueft[c].n;
+  if (geprueft[c] === false) $('codef').hidden = false;   // über den Link gekommen und unbekannt: Feld zeigen, damit man den Hinweis sieht und berichtigen kann
   codehilfe(); stand(T[A.l]); neu();
 }
 
@@ -116,7 +117,7 @@ function felder(){
   document.querySelectorAll('input[type=radio]').forEach(r => { r.checked = A[r.name] === r.value; }); $('code').value = A.code || roh; abhaengig(); codehilfe();
 }
 function abhaengig(){
-  $('eigenf').hidden = A.anlass !== 'eigen'; $('motf').hidden = A.v !== 'zeitung' && A.v !== 'noir'; $('falten').hidden = A.format !== 'karte'; $('fig2').hidden = A.format !== 'karte'; $('schau').classList.toggle('karte', A.format === 'karte'); $('codef').hidden = vonAussen;
+  $('eigenf').hidden = A.anlass !== 'eigen'; $('motf').hidden = A.v !== 'zeitung' && A.v !== 'noir'; $('falten').hidden = A.format !== 'karte'; $('fig2').hidden = A.format !== 'karte'; $('schau').classList.toggle('karte', A.format === 'karte'); $('codef').hidden = vonAussen && geprueft[A.code] !== false;
   const vor = (TFGTexte[A.l].a[A.anlass] || TFGTexte[A.l].a.einfach)[2]; if (A.text === null || document.activeElement !== $('text')) $('text').value = A.text === null ? vor : A.text; $('vorschlag').hidden = A.text === null || A.text === vor;
   const t = T[A.l]; $('u1').textContent = A.format === 'karte' ? t.aussen : t.ganz; $('u2').textContent = t.innen;
 }
