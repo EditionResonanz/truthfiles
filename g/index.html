@@ -450,6 +450,9 @@ let wahlFall = (() => {
   try { const u = new URL(document.referrer); if (u.host === location.host) { const x = u.pathname.match(/^\/(fall\d{1,2})\//); if (x) return x[1]; if (u.pathname === '/spiel.html') return 'fall1'; } } catch {}
   const g = LS.get('tf_gfall') || ''; return /^fall\d{1,2}$/.test(g) ? g : 'fall1';
 })();
+// Andere Antwort (ohne Aufnahme), solange die Erkenntnis LEIT.av.e fehlt
+const leitAv = n => { const q = F.LEIT[n]; return q.av && !(S.g.ded || []).includes(q.av.e) ? q.av.a : ''; };
+const leitTx = n => leitAv(n) ? esc(leitAv(n)) : `${esc(F.LEIT[n].a)} ${hoer('leit.' + n + '.a')}`;
 const aktFall = () => (S && S.fall) || wahlFall;
 // Gewünschte Sprache und Sprache der Seite: Auf der Startseite gilt der Wunsch, sobald ihn ein Fall kennt, im Raum die Sprachen des Falls (sonst Englisch).
 const SPRN = { de:'Deutsch', en:'English', fr:'Français', it:'Italiano', es:'Español' };
@@ -823,7 +826,11 @@ const istErk = x => !!(F && F.DED[x]);
 const mitAz = x => titel(x) + (F && F.AZ[x] ? ' · ' + F.AZ[x] : '');
 const RECHT = { de:['https://truthfiles.app/de/impressum/','Impressum','https://truthfiles.app/de/datenschutz/','Datenschutz','https://truthfiles.app/de/widerruf/','Vertrag widerrufen'], en:['https://truthfiles.app/en/legal-notice/','Legal notice','https://truthfiles.app/en/privacy/','Privacy','https://truthfiles.app/en/withdrawal/','Withdraw from contract here'], fr:['https://truthfiles.app/fr/mentions-legales/','Mentions légales','https://truthfiles.app/fr/confidentialite/','Confidentialité','https://truthfiles.app/fr/retractation/','Renoncer au contrat ici','https://truthfiles.app/fr/conditions-de-vente/','Conditions de vente'], it:['https://truthfiles.app/it/note-legali/','Note legali','https://truthfiles.app/it/privacy/','Privacy','https://truthfiles.app/it/recesso/','Recedi dal contratto qui','https://truthfiles.app/it/condizioni-di-vendita/','Condizioni di vendita'], es:['https://truthfiles.app/es/aviso-legal/','Aviso legal','https://truthfiles.app/es/privacidad/','Privacidad','https://truthfiles.app/es/desistimiento/','Desistir del contrato aquí','https://truthfiles.app/es/condiciones-de-compra/','Condiciones de compra'] };
 const recht = () => { const r = RECHT[L] || RECHT.en; return `<p style="text-align:center;margin-top:26px;font-size:13px"><a href="${r[0]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[1]}</a> · <a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[3]}</a> · <a href="${r[4]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[5]}</a>${r[6]?` · <a href="${r[6]}" target="_blank" rel="noopener" style="color:var(--mute)">${r[7]}</a>`:''}</p>`; };
-const titel = x => F ? (F.DED[x] || F.EV[x] || {}).t || x : x;
+// Ein Stück kann sich ändern: EV.nach = { m: Entscheidung | pz: Rätsel, t, txt, ton }. still = bis dahin ohne Aufnahme, weil sie schon mehr sagt
+const stueck = e => { const E = F.EV[e], n = E && E.nach; if (!n) return E;
+  const da = S && S.g && (n.m ? (S.g.merke || {})[n.m] : (S.g.pz || []).includes(n.pz));
+  return da ? { ...E, t: n.t || E.t, txt: n.txt || E.txt, ton: n.ton } : E.still ? { ...E, ton: null } : E; };
+const titel = x => F ? (F.DED[x] || stueck(x) || {}).t || x : x;
 let tonAn = LS.get('tf_ton') !== '0', tonEl = null, tonQ = [], tonEnde = 0, tonLauf = false;   // tonLauf: Es wird gesprochen oder gerade geladen
 window.tfArchivCtx = () => ({ lang: L, ton: () => tonAn, stimme: () => tonAn, still: tonStop });   // Claras Tafel (/lp/archiv/) hält sich an den Tonknopf der Gruppe und übertönt keine Aufnahme
 let melCtx = null, melZeit = [];   // laufende Melodie eines Tonrätsels
@@ -847,8 +854,9 @@ const kenntEv = k => !!(S && S.g && ((S.g.pool && k in S.g.pool) || (ICH && ICH.
 const dedAn = D => D.xs ? D.xs.map((x, i) => x[1].some(kenntEv) ? i : -1).filter(i => i >= 0) : [];
 // Stumme Randnotiz wie im Einzelspiel (dNote): erst wenn die spätere Spur da ist
 const dedNotiz = id => { if (v2()) return ''; const n = id === 'd_valetti' && kenntEv('paulgest') ? t.notizValetti : id === 'd_rosaalibi' && !S.g.ded.includes('d_rosa') ? t.notizRosa : ''; return n ? `<em class="dno">${esc(n)}</em>` : ''; };
-const dedText = id => { const D = F.DED[id], an = dedAn(D); return an.length ? an.map(i => D.xs[i][0]).join(' ') : D.x; };
-const dedTon = id => { const D = F.DED[id], b = 'ded.' + id; if (!D || !D.xs || !F.VP.k[b + '.t']) return [b]; const an = dedAn(D); return an.length ? [b + '.t', ...an.map(i => b + '.' + i).filter(k => F.VP.k[k])] : [b]; };
+const dedKurz = id => !!(F.DED[id].xk && S && S.g && (S.g.kurz || []).includes(id));   // der volle Text verriete noch zu viel: Kurztext ohne Ton
+const dedText = id => { if (dedKurz(id)) return F.DED[id].xk; const D = F.DED[id], an = dedAn(D); return an.length ? an.map(i => D.xs[i][0]).join(' ') : D.x; };
+const dedTon = id => { const D = F.DED[id], b = 'ded.' + id; if (D && dedKurz(id)) return []; if (!D || !D.xs || !F.VP.k[b + '.t']) return [b]; const an = dedAn(D); return an.length ? [b + '.t', ...an.map(i => b + '.' + i).filter(k => F.VP.k[k])] : [b]; };
 const tonKeys = k => typeof k === 'string' && k.startsWith('ded.') && F && F.DED[k.slice(4)] ? dedTon(k.slice(4)) : k;
 // Hörindiz: eigene Aufnahme (ganze Datei), dazu immer der Text zum Mitlesen
 function hoerSpiel(datei) { if (!hoerSpiel.a) hoerSpiel.a = new Audio(); const a = hoerSpiel.a, src = medien() + 'audio/' + L + '/' + datei + '.mp3', lief = !a.paused && a.src === src; tonStop(); if (lief) return; a.src = src; a.currentTime = 0; a.play().catch(() => {}); }
@@ -958,7 +966,7 @@ function abstimmungKarte(i) {
     const max = Math.max(1, ...a.ergebnis.zahlen);
     h += a.optionen.map((o, k) => `<div class="opt"><div class="reihe"><span>${a.ergebnis.sieg === k ? '<b class="stern">★ </b>' : ''}${esc(tx(o))}</span><span style="flex:none">${a.ergebnis.zahlen[k]}</span></div><div class="balken"><i style="width:${a.ergebnis.zahlen[k]/max*100}%"></i></div><div class="mut" style="font-size:12px">${Object.entries(a.stimmen).filter(([,w]) => w === k).map(([p]) => esc(name(p))).join(', ')}</div></div>`).join('');
     if (a.ergebnis.sieg === null) h += `<p class="mut">${t.gleich}</p>`;
-    if (a.zweck === 'leit1') h += !v2() && a.ergebnis.sieg === 1 ? `<p style="margin-top:8px">${esc(F.LEIT[1].a)} ${hoer('leit.1.a')}</p>` : `<p class="mut" style="margin-top:8px">${esc(g1('leitNein'))}</p>`;
+    if (a.zweck === 'leit1') h += !v2() && a.ergebnis.sieg === 1 ? `<p style="margin-top:8px">${leitTx(1)}</p>` : `<p class="mut" style="margin-top:8px">${esc(g1('leitNein'))}</p>`;
     h += `<div style="height:6px"></div><button class="ghost klein" data-a="abstzu">OK</button>`;
   }
   return h + '</div>';
@@ -1134,14 +1142,14 @@ function verhoerBlatt(k) {
 }
 const verbVon = id => { const P = F.P[(S.g.verbVon || {})[id]]; return P ? `<p class="fxv">${esc(t.verbVon(P.n))}</p>` : ''; };
 function evBlatt(e) {
-  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div>${verbVon(e)}${dedNotiz(e)}<p>${hoer('ded.' + e)}</p>`; }
-  const E = F.EV[e]; if (!E || !ICH.sicht.includes(e)) return `<p class="mut">–</p>`;
+  if (istErk(e)) { const D = F.DED[e]; return `<div class="tw">${t.neuErk.replace(/^.* /, '')}</div><h2 style="margin-top:4px">${esc(D.t)}</h2><div class="evtext">${esc(dedText(e))}</div>${verbVon(e)}${dedNotiz(e)}<p>${dedKurz(e) ? '' : hoer('ded.' + e)}</p>`; }
+  const E = stueck(e); if (!E || !ICH.sicht.includes(e)) return `<p class="mut">–</p>`;
   const bes = (S.g.pool || {})[e] || S.g.besitz[e] || meine().find(r => ICH.mappen[r].ev.includes(e));
   const mein = meine().some(r => ICH.mappen[r].ev.includes(e));
   let h = `<div class="tw">${esc(F.AZ[e] || '')}</div><h2 style="margin-top:4px">${esc(E.t)}</h2>`;
   if (E.img) h += `<img class="evbild" src="${bild(E.img)}" alt="">`;
   const zu = verdecktVon(e);   // verschlüsselte Wörter: erst nach dem Entziffern im Klartext und zum Anhören
-  h += `<div class="evtext">${esc(zu ? zu(E.txt) : E.txt)}</div><p>${zu ? '' : hoer('ev.' + e)}</p>`;
+  h += `<div class="evtext">${esc(zu ? zu(E.txt) : E.txt)}</div><p>${zu || E.ton === null ? '' : hoer(E.ton || 'ev.' + e)}</p>`;
   h += hoerTeil(e);
   h += `<p class="mut">${t.quelle}${dp()} ${esc(F.SRC[e] || '')}${bes ? ' · ' + t.gefundenVon + dp() + ' ' + [...new Set([rollenName(bes, 'm'), rollenName(bes, 'w')])].join(' / ') : ''}</p>`;
   const RZ = v2() && E.pz && F.RAETSEL[E.pz], exT = E.exa || (RZ && RZ.richtig) || '';
@@ -1243,7 +1251,7 @@ function wahlBlatt(b) {
 const leitQ = a => { const q = F.LEIT[a], g = S.g || {}; return q.v && !(g.pool || {})[q.v.e] && !(g.besitz || {})[q.v.e] ? q.v.q : q.q; };
 function aktBlatt(a) {
   const A = F.ACTS[a], B = F.AKTBLATT && F.AKTBLATT[a];
-  const antw = a > 1 ? `<div class="card"><div class="tw">${esc(F.LEIT[a-1].q)}</div><p style="margin-top:6px">${esc(F.LEIT[a-1].a)} ${hoer('leit.' + (a-1) + '.a')}</p></div>` : '';
+  const antw = a > 1 ? `<div class="card"><div class="tw">${esc(F.LEIT[a-1].q)}</div><p style="margin-top:6px">${leitTx(a - 1)}</p></div>` : '';
   const kopf = `<div class="tw">${esc(A.k)}</div><h1 style="margin:4px 0 10px">${esc(A.t)}</h1><img class="aktbild" src="${bild(A.img)}" alt="">`;
   // Sonderblatt zwischen den Akten (z. B. eine Flucht oder ein Haftbefehl) steht vor dem neuen Akt
   let h = B ? antw + `${B.img ? `<img class="aktbild" src="${bild(B.img)}" alt="">` : ''}<h2 style="margin-top:4px">${esc(B.t)}</h2><div class="evtext">${esc(B.x)}</div><p style="margin-bottom:22px">${hoer('aktblatt.' + a)}</p>` + kopf : kopf + antw;
@@ -1265,7 +1273,7 @@ function tafelSeite(i) {
   else h += `<p class="mut">${t.tafelH}</p>` + bew.slice().reverse().map(e => {
     const z = refs.find(x => x.ref === e), bes = (S.g.pool || {})[e] || S.g.besitz[e];
     const wer = z && z.von ? name(z.von) : '';
-    return `<button class="bew" data-a="ev" data-e="${e}"><span class="az">${esc(F.AZ[e] || '')}</span><b>${esc(F.EV[e].t)}</b><small>${bes ? rollenName(bes, (S.spieler.find(p => p.mappen.includes(bes)) || {}).anrede) : ''}${wer ? ' · ' + esc(wer) : ''}</small></button>`;
+    return `<button class="bew" data-a="ev" data-e="${e}"><span class="az">${esc(F.AZ[e] || '')}</span><b>${esc(titel(e))}</b><small>${bes ? rollenName(bes, (S.spieler.find(p => p.mappen.includes(bes)) || {}).anrede) : ''}${wer ? ' · ' + esc(wer) : ''}</small></button>`;
   }).join('');
   h += `<div class="unter">${t.notizen}</div><div class="card"><input id="pin" maxlength="280" placeholder="${t.heftenP}"><div style="height:8px"></div><button data-a="heften">${t.heften}</button></div>`;
   h += '<div>' + notizen.slice().reverse().map(z => {
@@ -1349,6 +1357,8 @@ function showZeilen(sh) {
     else {
       h += `<div class="sprech ich">${esc(F.FIN.erkl)}${esc(titel(v.e))}</div>`;
       if (v.res === 'hit') h += `<div class="sprech sie">${esc(v.rk && R.rk[v.e] ? R.rk[v.e] : R.r)}${hoer(v.rk && R.rk[v.e] ? 'show.' + v.r + '.r.' + v.e : 'show.' + v.r + '.r')}</div><div style="text-align:center"><span class="stempel">${v2() && F.FIN.treffer ? esc(F.FIN.treffer) : t.treffer}</span></div><div class="sprech sys">${esc(F.FIN['hit' + v.hl] || F.FIN.hit)}</div>`;
+      // Rückfrage: richtiger Beweis, falscher Augenblick. Kein Fehlgriff, die Runde bleibt offen
+      else if (v.res === 'frag') h += `${v2() && R.rk[v.e] ? `<div class="sprech sie">${esc(R.rk[v.e])}${hoer('show.' + v.r + '.r.' + v.e)}</div>` : ''}<div class="sprech sys">${esc((R.fr || {})[v.e] || '')}</div>`;
       else h += `<div class="sprech sie">${esc(fehlSatz(v)[0])}${hoer(fehlSatz(v)[1])}</div><div class="sprech sys">${esc(v2() ? F.FIN['miss' + Math.min(v.s, 3)] || F.FIN.miss1 : v.s >= 3 ? F.FIN.miss3 : v.s === 2 && F.FIN.miss1 ? F.FIN.miss1 : F.FIN.miss)}</div>`;
     }
   }
@@ -1683,7 +1693,7 @@ function bemerke(alt, neu, altIch) {
   if (neu.phase !== 'laeuft' || !neu.g) return;
   // Neuer Akt: Auftaktblatt, je Gerät nur einmal
   const key = 'tf_akt_' + neu.code, gesehen = +(SS.get(key) || LS.get(key) || 0);
-  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { LS.set(key, neu.akt); } catch {} oeffne(neu.g.zz && neu.akt === 1 ? { typ:'zzauf', zurueck:{ typ:'akt', akt:1 } } : { typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? ['leit.' + (neu.akt - 1) + '.a', 'aktblatt.' + neu.akt] : []).concat('act.' + neu.akt)), 400); }
+  if (neu.akt > gesehen && !['anklage','show','ende'].includes(neu.runde)) { try { LS.set(key, neu.akt); } catch {} oeffne(neu.g.zz && neu.akt === 1 ? { typ:'zzauf', zurueck:{ typ:'akt', akt:1 } } : { typ:'akt', akt:neu.akt }); if (navigator.vibrate) navigator.vibrate([80,60,80]); if (F) setTimeout(() => ton((neu.akt > 1 ? (leitAv(neu.akt - 1) ? [] : ['leit.' + (neu.akt - 1) + '.a']).concat('aktblatt.' + neu.akt) : []).concat('act.' + neu.akt)), 400); }
   // Neue Orte in meinen Mappen: kurz melden, weil sie oft durch den Fund eines anderen aufgehen
   if (alt && alt.g && v2() && altIch && ICH) { const orte = I => new Set(Object.values(I.mappen).flatMap(m => m.spots.map(s => (F.SPOTS[s.id] || {}).loc))); const vor = orte(altIch), da = [...orte(ICH)].filter(x => x && !vor.has(x)); if (da.length) toast(t.neuOrt + dp() + ' ' + da.map(x => F.LOCN[x] || x).join(', ')); }
   // Vorspann des Finales: auf jedem Gerät einmal, solange noch nichts vorgelegt ist
@@ -1700,6 +1710,7 @@ function bemerke(alt, neu, altIch) {
       const v = sh.verlauf[sh.verlauf.length - 1];
       if (v.res === 'hit') keys.push(v.rk ? 'show.' + v.r + '.r.' + v.e : 'show.' + v.r + '.r', v2() ? 'fin.hit' + v.hl : v.hl && F.VP.k['fin.hit.' + v.hl] ? 'fin.hit.' + v.hl : 'fin.hit');
       else if (v.res === 'pass') keys.push('fin.pass');
+      else if (v.res === 'frag') { const R = F.SHOW[v.r]; if (v2() && R.rk[v.e]) keys.push('show.' + v.r + '.r.' + v.e); }
       else keys.push(fehlSatz(v)[1], v2() ? 'fin.miss' + Math.min(v.s, 3) : v.s >= 3 ? 'fin.miss3' : v.s === 2 && F.VP.k['fin.miss.1'] ? 'fin.miss.1' : 'fin.miss');
     }
     if (neu.runde === 'show' && !vorspann && (!a || sh.round !== a.round) && sh.q != null) keys.push('show.' + sh.q + '.s');
