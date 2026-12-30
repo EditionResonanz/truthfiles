@@ -136,8 +136,9 @@ function link(el, lang){
   b.addEventListener('click', () => {
     if (lauf) return; lauf = true; b.disabled = true; p.textContent = L.wait;
     const fd = new FormData(); fd.append('a', a === 'ok' ? 'bestaetigen' : 'abmelden'); fd.append('t', tk);
-    fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit'})
-      .then(r => r.json().then(j => [r.status, j]))
+    const ab = typeof AbortController === 'function' ? new AbortController() : null, uhr = ab && setTimeout(() => ab.abort(), 20000);
+    fetch(API, {method: 'POST', body: fd, mode: 'cors', credentials: 'omit', ...(ab ? {signal: ab.signal} : {})})
+      .then(r => r.json().then(j => [r.status, j])).finally(() => clearTimeout(uhr))
       .then(([s, j]) => { if (s === 200 && j.r === 'ok') { b.remove(); show(a === 'ok' ? L.ok : L.ab); set(a === 'ok' ? 'an' : ''); }
         else { show(s === 404 || s === 400 ? L.bad : L.err); if (s !== 404 && s !== 400) { lauf = false; b.disabled = false; } else b.remove(); } })
       .catch(() => { show(L.err); lauf = false; b.disabled = false; });

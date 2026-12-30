@@ -27,7 +27,8 @@ const zaehl = (a, n) => { try { if (window._paq && /(^|\.)truthfiles\.app$/.test
 /* ---------- Spielstand ---------- */
 let S = frisch(); const MERK = 'tf_flucht';
 const lies = () => { try { const x = JSON.parse(localStorage.getItem(MERK) || 'null'); return x && x.v === 1 && x.ev && x.kraut && x.pack && x.tipps ? { ...frisch(), ...x } : null; } catch (e) { return null; } };
-const sichere = () => { try { localStorage.setItem(MERK, JSON.stringify(S)); } catch (e) {} };
+const speicherNot = (() => { let e = null; return ok => { if (ok) { if (e) e.hidden = true; return; } if (!e) { const T = {"de": "Dein Fortschritt ist gerade nur in diesem Fenster gespeichert. Lass die Seite offen, bis das Speichern wieder klappt.", "en": "Right now your progress is only kept in this window. Keep the page open until saving works again.", "fr": "Pour l’instant, ta progression n’est gardée que dans cette fenêtre. Laisse la page ouverte jusqu’à ce que l’enregistrement fonctionne à nouveau.", "it": "Per ora i tuoi progressi restano solo in questa finestra. Tieni aperta la pagina finché il salvataggio non torna a funzionare.", "es": "Ahora mismo tu progreso solo se guarda en esta ventana. Deja la página abierta hasta que se pueda volver a guardar."}; e = document.createElement('p'); e.setAttribute('role', 'status'); e.lang = T[document.documentElement.lang] ? document.documentElement.lang : 'en'; e.textContent = T[e.lang]; e.style.cssText = 'position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;margin:0 auto;max-width:560px;padding:12px 16px;border-radius:12px;background:#2a1414;color:#fbe9d0;border:1px solid #e8c27a;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0008'; document.body.append(e); } e.hidden = false; }; })();
+const sichere = () => { try { localStorage.setItem(MERK, JSON.stringify(S)); speicherNot(true); } catch (e) { speicherNot(false); } };
 
 /* ---------- Kann dieses Gerät den Raum zeigen? (wie tatort.js) ---------- */
 let kannEs = null, maxTex = 4096;
@@ -157,7 +158,7 @@ function tonwerk() { try { if (!ac) { const A = window.AudioContext || window.we
 async function starte(neu) {
   if (auf) return auf.fertig; tonwerk(); if (!X) await holeTexte(); if (auf) return auf.fertig;
   if (!kann()) { zaehl('kein 3D', LANG); return 'nicht'; }
-  const alt = lies(); S = neu || !alt || alt.ev.ende ? { ...frisch(), ...(alt ? { ton: alt.ton, druck: alt.druck, lehre: alt.lehre } : {}) } : alt; const fort = geloest(S) > 0 || S.ev.brief || S.ev.rezept; if (!fort) sichere(); zaehl(fort ? 'weitergespielt' : 'begonnen', LANG);
+  const alt = lies(), nurSchluss = !neu && !!alt && !!alt.ev.ende && !alt.gesehen; S = nurSchluss ? alt : neu || !alt || alt.ev.ende ? { ...frisch(), ...(alt ? { ton: alt.ton, druck: alt.druck, lehre: alt.lehre } : {}) } : alt; const fort = geloest(S) > 0 || S.ev.brief || S.ev.rezept; if (!fort) sichere(); if (!nurSchluss) zaehl(fort ? 'weitergespielt' : 'begonnen', LANG);
   const w = document.createElement('div'), html = document.documentElement, scroll = html.style.overflow, vorher = document.activeElement, z = { zu: false, raum: null }; z.fertig = new Promise((r) => { z.r = r; }); auf = z; w.id = 'tfFlucht'; w.tabIndex = 0; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', X.titel);
   const s = w.attachShadow({ mode: 'open' }); s.innerHTML = `<style>${CSS}</style>${HTML()}`; const $ = (q) => s.querySelector(q), h = $('#h'), daneben = [...document.body.children].filter((x) => !x.inert);
   document.body.append(w); html.style.overflow = 'hidden'; for (const x of daneben) x.inert = true; try { w.focus({ preventScroll: true }); } catch (e) {}
@@ -174,7 +175,7 @@ async function starte(neu) {
   z.ende = ende; $('#raus').onclick = () => { if (!(z.raum && z.raum.stufe())) ende('zu'); }; $('#ende').onscroll = (e) => { $('#raus').style.transform = `translateY(${-e.target.scrollTop}px)`; }; // sonst läge der Pfeil auf dem Text
 
   /* ---------- Kleine Helfer ---------- */
-  const ev = (n) => { if (S.ev[n]) return; S.ev[n] = 1; zeig(); sichere(); if (RATEN.includes(n)) schritt(n); }, schritt = (n) => zaehl('Rätsel gelöst', n), melde = (a, b) => { if (z.raum) z.raum.melde(a, b); };
+  const ev = (n) => { if (S.ev[n]) return; S.ev[n] = 1; if (n === 'uhr' && !S.ev.rueck) { S.ev.rueck = 1; zaehl('Rätsel gelöst', 'rueck über uhr'); } zeig(); sichere(); if (RATEN.includes(n)) schritt(n); }, schritt = (n) => zaehl('Rätsel gelöst', n), melde = (a, b) => { if (z.raum) z.raum.melde(a, b); };
   const uhrzeit = (m, sek) => { m = ((m % 1440) + 1440) % 1440; const st = m / 60 | 0; return X.zeit.replace('{h12}', st % 12 || 12).replace('{ap}', st < 12 ? 'am' : 'pm').replace('{h}', st).replace('{m}', zwei(m % 60)); }, jetzt = () => uhrzeit(23 * 60 + minuten(S)), zeiger = (m) => { const st = (m / 60 | 0) % 12 || 12; return X.zifferblatt[st === 1 ? 1 : 0].replace('{h}', st).replace('{m}', zwei(m % 60)); };
   const kosten = () => { S.straf++; S.fehl = (S.fehl || 0) + 1; sichere(); };
   const imSatz = (k) => LANG === 'de' ? X.kraut[k] : X.kraut[k][0].toLowerCase() + X.kraut[k].slice(1), umEins = (t) => t.replace(/a las 1:/, 'a la 1:').replace(/alle 1:/, 'all’1:');
@@ -306,10 +307,11 @@ async function starte(neu) {
     const teil = el('div', 'reihe'), melden = el('p', 'unterschrift'); melden.setAttribute('role', 'status'); const text = umEins(fuelle(E.teiltext, { z: zeit, t: n ? n === 1 ? E.tipps1 : fuelle(E.tippsn, { n }) : E.tipps0 })), url = location.origin + location.pathname;
     teil.append(knopf(E.teilen, async () => { zaehl('geteilt', LANG); try { if (navigator.share && !FEIN) { await navigator.share({ text, url }); return; } await navigator.clipboard.writeText(`${text} ${url}`); melden.textContent = E.kopiert; } catch (e) { if (e && e.name === 'AbortError') return; melden.textContent = `${text} ${url}`; } }, 'still'));
     const m = el('div', 'mehr'), r = el('div', 'reihe'), a = el('a', 'haupt', E.mehr), g = el('a', 'still', E.store), d = document.querySelector('[data-flucht]'); a.href = d.dataset.spiel; g.href = d.dataset.store; g.target = '_blank'; g.rel = 'noopener'; a.onclick = () => zaehl('zu Akt I', LANG); g.onclick = () => zaehl('zu Google Play', LANG); r.append(a, g); m.append(el('h3', '', E.mehr_h), el('p', '', E.mehr_p), r);
-    const l = el('p', 'leise'); l.append(knopf(E.nochmal, () => { ende('neu'); setTimeout(() => starte(true), 520); }, ''), knopf(E.raus, () => ende('zu'), '')); D.replaceChildren(unter(E.anhaenger), absatz(E.zettel), el('h2', '', umEins(fuelle(E.h, { z: zeit }))), b, teil, melden, m, l); $('#ende').classList.add('an'); h.classList.add('fertig'); if (z.tasten) teil.firstChild.focus({ preventScroll: true });
+    const l = el('p', 'leise'); l.append(knopf(E.nochmal, () => { ende('neu'); setTimeout(() => starte(true), 520); }, ''), knopf(E.raus, () => ende('zu'), '')); S.gesehen = 1; sichere(); D.replaceChildren(unter(E.anhaenger), absatz(E.zettel), el('h2', '', umEins(fuelle(E.h, { z: zeit }))), b, teil, melden, m, l); $('#ende').classList.add('an'); h.classList.add('fertig'); if (z.tasten) teil.firstChild.focus({ preventScroll: true });
   }
 
   /* ---------- Raum holen und bauen ---------- */
+  if (nurSchluss) { z.schluss = true; h.classList.add('schluss'); zeig(); schlussblatt(); return z.fertig; }
   zeig(); const balken = $('#balken i'); balken.style.transition = 'width 9s cubic-bezier(.1,.6,.3,1)'; requestAnimationFrame(() => requestAnimationFrame(() => { if (!balken.dataset.echt) balken.style.width = '10%'; }));
   const fortschritt = (x) => { if (z.zu || !balken.isConnected) return; balken.dataset.echt = '1'; balken.style.transition = ''; balken.style.width = Math.min(99, Math.round(10 + x * .9)) + '%'; };
   Promise.all([holeModul(), holeSchriften()]).then(([m]) => m.laden('nachtglocke', klein(), fortschritt).then((d) => { if (z.zu) return null; balken.style.width = '100%'; return m.bauen(s, o, d, ac, t); })).then((r) => { if (!r) return; z.raum = r; if (z.zu) { r.halt(); r.weg(); } })
@@ -321,7 +323,7 @@ async function starte(neu) {
 const KNOEPFE = [...document.querySelectorAll('[data-flucht]')], meldung = document.querySelector('[data-flucht-meldung]');
 /* Meldung immer unter dem Knopf, der gedrückt wurde */
 const sage = (b, text) => { if (!meldung) return; (b.closest('.tknopf') || b).after(meldung); meldung.textContent = text; meldung.hidden = false; };
-function knopfText() { const alt = lies(), an = alt && !alt.ev.ende && (geloest(alt) > 0 || alt.ev.brief || alt.ev.rezept); for (const b of KNOEPFE) if (b.dataset.weiter) b.textContent = an ? b.dataset.weiter : b.dataset.flucht; }
+function knopfText() { const alt = lies(), an = alt && (alt.ev.ende ? !alt.gesehen : geloest(alt) > 0 || alt.ev.brief || alt.ev.rezept); for (const b of KNOEPFE) if (b.dataset.weiter) b.textContent = an ? b.dataset.weiter : b.dataset.flucht; }
 for (const b of KNOEPFE) { b.addEventListener('click', () => { if (meldung) meldung.hidden = true; b.disabled = true; starte().then((r) => { if (r === 'nicht' || r === 'fehler') sage(b, r === 'nicht' ? X.los.nicht : X.los.fehler); }).catch(() => sage(b, meldung && meldung.dataset.netz)).finally(() => { b.disabled = false; }); setTimeout(() => { b.disabled = false; }, 1500); }); b.addEventListener('pointerenter', () => { holeTexte().catch(() => {}); if (kann()) holeModul().catch(() => {}); }, { once: true }); }
 knopfText();
 

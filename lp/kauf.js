@@ -194,10 +194,12 @@ let STORE = storeApp();
 const ort = (text, sp) => window.tfGeld && !STORE ? window.tfGeld.um(text, sp) : '';
 if (!window.tfGeld && !STORE){ const s = document.createElement('script'); s.src = '/lp/waehrung.js'; document.head.appendChild(s); }
 let dienst = null;
+// M2: Antwortet der Play-Dienst nicht, endet das Warten. Ein Kauf wird daraus nie abgeleitet, das Bezahlfenster selbst hat keine Frist.
+const frist = (p, ms) => { let uhr; return Promise.race([p, new Promise((_, nein) => { uhr = setTimeout(() => nein(new Error('zeitlimit')), ms); })]).finally(() => clearTimeout(uhr)); };
 async function play(){
   if (dienst) return dienst;
   if (!('getDigitalGoodsService' in window)) return null;
-  try { dienst = await window.getDigitalGoodsService(PLAY); } catch (e) { dienst = null; }
+  try { dienst = await frist(window.getDigitalGoodsService(PLAY), 10000); } catch (e) { dienst = null; }
   if (dienst){
     if (!STORE){ STORE = true; try { sessionStorage.setItem('tf_twa', '1'); } catch (e) {} }
     dienst = await playRahmen() || dienst;
@@ -215,7 +217,7 @@ function playRahmen(){
     const ende = d => { if (fertig) return; fertig = true; clearTimeout(uhr); if (!d){ f.remove(); rahmen = null; } ok(d || null); };
     const uhr = setTimeout(ende, 6000);
     f.hidden = true; f.title = 'Google Play'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
-    f.onload = async () => { try { ende(/^\/app\/play(\.html)?$/.test(f.contentWindow.location.pathname) && await f.contentWindow.getDigitalGoodsService(PLAY)); } catch (e) { ende(null); } };
+    f.onload = async () => { try { ende(/^\/app\/play(\.html)?$/.test(f.contentWindow.location.pathname) && await frist(f.contentWindow.getDigitalGoodsService(PLAY), 6000)); } catch (e) { ende(null); } };
     f.onerror = () => ende(null);
     f.src = '/app/play.html'; (document.body || document.documentElement).appendChild(f);
   });
@@ -224,17 +226,16 @@ function playRahmen(){
 async function playPreise(){
   const d = await play(); if (!d) return null;
   const geld = (wert, waehrung) => new Intl.NumberFormat(document.documentElement.lang || 'de', {style: 'currency', currency: waehrung}).format(wert);
-  const lies = async ids => { const det = await d.getDetails(ids); const m = {'#': {}};
-    det.forEach(x => { m[x.itemId] = geld(x.price.value, x.price.currency); m['#'][x.itemId] = {v: Number(x.price.value), c: x.price.currency}; });
-    return m; };
+  const m = {'#': {}};
+  const lies = async ids => { ids = ids.filter(k => !m[k]); if (!ids.length) return; const det = await frist(d.getDetails(ids), 15000); if (!Array.isArray(det)) return;
+    det.forEach(x => { try { if (!x || !x.itemId || !x.price) return; m[x.itemId] = geld(x.price.value, x.price.currency); m['#'][x.itemId] = {v: Number(x.price.value), c: x.price.currency}; } catch (e) {} }); };
   // Zuerst mit den Produkten des Zusatzes; kennt Google Play sie (noch) nicht, bleiben die vier Grundprodukte.
-  let m = null;
-  try { m = await lies(Object.keys(PRODUKTE).concat(Object.values(PLAY_STIMME))); } catch (e) {}
-  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE)); } catch (e) { m = null; } }
-  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall6')); } catch (e) { m = null; } }
-  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall5' && k !== 'fall6')); } catch (e) { m = null; } }
-  if (!m || !m[Object.keys(PRODUKTE)[0]]){ try { m = await lies(Object.keys(PRODUKTE).filter(k => k !== 'fall4' && k !== 'fall5' && k !== 'fall6')); } catch (e) { m = null; } }
-  if (m) playPr = m;
+  const alle = Object.keys(PRODUKTE), gruppen = [alle.concat(Object.values(PLAY_STIMME)), alle, alle.filter(k => k !== 'fall6'), alle.filter(k => k !== 'fall5' && k !== 'fall6'), alle.filter(k => k !== 'fall4' && k !== 'fall5' && k !== 'fall6')];
+  let still = false; const frag = async ids => { if (still) return; try { await lies(ids); } catch (e) { if (e && e.message === 'zeitlimit') still = true; } };   // antwortet Google Play gar nicht, nicht weiter warten
+  for (const ids of gruppen) await frag(ids);
+  for (const k of alle.concat(Object.values(PLAY_STIMME))) await frag([k]);   // was eine Sammelabfrage nicht lieferte, einzeln
+  if (Object.keys(m).length < 2) return null;
+  playPr = m;
   return m;
 }
 let playPr = null;   // zuletzt gelesene Preise aus Google Play (für die Knöpfe im Spiel und stimmePreis)
@@ -266,7 +267,7 @@ async function playWiederherstellen(){
   const d = await play(); if (!d) return 0;
   // Nur eine gültige, vollständige Liste zählt als Abgleich (M01). Fehlt die Funktion oder kommt keine Liste, bleibt alles, wie es ist.
   if (typeof d.listPurchases !== 'function') return 0;
-  const liste = await d.listPurchases();
+  const liste = await frist(d.listPurchases(), 15000);
   if (!Array.isArray(liste)) throw new Error('liste');
   let n = 0, sicher = true, pf = 0; const da = new Set(), daS = new Set();
   for (const p of liste){
@@ -558,7 +559,7 @@ async function webCode(email, code, frei){
 function mitFrist(url, opt, ms){
   if (typeof AbortController === 'undefined') return fetch(url, opt);
   const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), ms || 15000);
-  return fetch(url, {...(opt || {}), signal: ab.signal}).finally(() => clearTimeout(uhr));
+  return fetch(url, {...(opt || {}), signal: ab.signal}).catch(e => { clearTimeout(uhr); throw e; });   // läuft weiter bis zum Lesen des Inhalts; danach schadet der Abbruch nicht
 }
 async function geraetPruefen(sofort){
   const s0 = lesen();
