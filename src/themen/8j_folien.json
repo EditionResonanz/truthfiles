@@ -1,0 +1,1298 @@
+{
+ "id": "folien",
+ "bild": "lp/folien/{l}/titel",
+ "og": "lp/folien/{l}/og.jpg",
+ "de": {
+  "slug": "powerpoint-karaoke",
+  "fuss": "PowerPoint-Karaoke",
+  "title": "PowerPoint-Karaoke: 96 lustige Themen mit fertigen Folien",
+  "description": "PowerPoint-Karaoke im Browser: Die Seite lost ein Thema aus, zeigt Folien, die niemand kennt, und blättert selbst weiter. 96 lustige Themen, kostenlos.",
+  "h1": "PowerPoint-Karaoke: Du redest, niemand kennt die Folien",
+  "lead": "Namen eintippen, Lampe an, losreden. Das Thema bleibt bis dahin versiegelt, und auf jeder Folie brennt eine Lunte. Kostenlos, ohne Anmeldung.",
+  "btn": "Vorführung starten",
+  "start_alt": "Folie auf einer Leinwand: Die Vögel haben etwas vor. Ein Vortrag von Toni.",
+  "werk": {
+   "h": "Oder stell jemanden vor Gericht",
+   "p": "Name eintippen, Vergehen aussuchen, und der Fall steht: Beweise, Zeugen, Alibi und Abstimmung. Tipp auf eine Folie und ändere, was du willst. Darunter steht, wie du es ohne zu lachen vorträgst."
+  },
+  "themen": {
+   "h": "96 Themen für PowerPoint-Karaoke, sortiert nach Sofa",
+   "p": "Such dir ein Thema aus, und du bekommst einen kompletten Vortrag dazu, mit einem Diagramm, das niemand geprüft hat. Danach kannst du die Folien ändern, bis sie von den Leuten im Raum handeln."
+  },
+  "kara": {
+   "h": "So geht PowerPoint-Karaoke: fünf Regeln",
+   "p": "Eine Person steht auf und hält einen Vortrag. Die Folien sind für alle neu, auch für die Person, die gerade redet. Vorbereiten muss niemand etwas, und meistens sind es die lustigsten Minuten des Abends.",
+   "regeln": [
+    ["Niemand spickt", "Das Thema bleibt versiegelt, bis die Lampe angeht. Üben ist Schummeln."],
+    ["Die Lunte brennt", "Fünfzehn, zwanzig oder dreißig Sekunden pro Folie. Ist die Lunte abgebrannt, kommt die nächste, fertig oder nicht."],
+    ["Du bist vom Fach", "Sag nie, dass du keine Ahnung hast. Sag „wie man hier deutlich sieht“ und zeig auf irgendetwas."],
+    ["Jede Folie bekommt einen Satz", "Überspringen gilt nicht, Zurückblättern auch nicht. Was keinen Sinn ergibt, wird mit mehr Überzeugung erklärt."],
+    ["Der Raum entscheidet", "Am Ende stimmen alle ab: überzeugt oder nicht. Wer am besten schwindelt, sucht das nächste Lied aus."]
+   ],
+   "btn": "Karaoke-Runde einrichten"
+  },
+  "abend": {
+   "h": "Ein PowerPoint-Abend in sechs Schritten",
+   "l": [
+    ["Vier bis acht Leute einladen", "Fünf Minuten pro Vortrag und dazwischen ein bisschen Streit: Sechs Vorträge füllen zwei Stunden. Bei mehr als acht Leuten langweilt sich jemand."],
+    ["Allen dieselbe Regel geben", "Ein Thema, fünf Minuten, nichts vom Telefon ablesen. Schick die Liste mit den 96 Themen gleich mit, dann kann niemand sagen, dass keine Idee kam."],
+    ["Klären, was draußen bleibt", "Auf die Folien kommt nur, worüber auch die Person auf der Anklagebank lachen kann. Aussehen, Verflossene, Geld und Gesundheit bleiben draußen. Wenn du zögerst, streich es."],
+    ["Auf den großen Bildschirm bringen", "Schließ den Laptop mit einem HDMI-Kabel an den Fernseher an oder übertrag den Browser-Tab. Diese Seite läuft in jedem Browser im Vollbild, PowerPoint braucht also niemand."],
+    ["Die Reihenfolge aus einer Schüssel ziehen", "Wer während eines Vortrags zuerst lacht, ist als Nächstes dran. Das hält den Raum erstaunlich ernst."],
+    ["Am Ende abstimmen", "Bester Beweis, schwächstes Alibi, überzeugendster Unsinn. Wer gewinnt, sucht den nächsten Termin aus. Wer verliert, bringt die Eiswürfel mit."]
+   ],
+   "auch": "Auch für solche Abende gemacht:"
+  },
+  "alt": {
+   "h": "Folien im Wohnzimmer sind älter, als man denkt",
+   "p": "Das Gerät hat sich geändert. Die Tante, die in der dritten Reihe einschläft, ist geblieben.",
+   "zug": "Glasbilder durch die Laterne schieben",
+   "zug_p": "Zieh am Streifen und schieb das nächste Bild ins Licht, wie die Kinder im Jahr 1902.",
+   "l": [
+    ["Vor 1900", "Reisende Redner füllen Säle mit einer Laterna magica, bemalten Glasbildern und einem Zeigestock. Bis zu tausend Leute kommen, um Bilder anzusehen und sich sagen zu lassen, was sie bedeuten.", "British Academy", "https://www.thebritishacademy.ac.uk/publishing/review/5/through-glass-brightly-magic-lantern-history/"],
+    ["1902", "Der Spielzeughersteller Bing in Nürnberg verkauft eine Laterne für Kinder, sie heißt „Gnom“. Dazu gehören eine Öllampe und sechs Glasbilder, zusammen für eine halbe Mark. Ab jetzt ist das Wohnzimmer ein Vortragssaal.", "Bing-Katalog von 1902", "https://archive.org/stream/BingOptischeSpielwaaren1902Images/Bing_Optische_Spielwaaren_1902_djvu.txt"],
+    ["2006", "In Berlin holt die Zentrale Intelligenz Agentur Leute auf eine Bühne und lässt sie Folien vortragen, die sie noch nie gesehen haben. PowerPoint-Karaoke ist geboren.", "Whitepaper zu PowerPoint-Karaoke", "https://kapopo.de/wp-content/uploads/Whitepaper_PowerPoint-Karaoke.pdf"],
+    ["2012", "Drei Studierende der University of Waterloo in Kanada laden Freunde zu einem Abend namens „Drink, Talk & Learn“ ein. Alle bringen Folien mit über das, was ihnen gerade durch den Kopf geht.", "CNN, über CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"],
+    ["2020", "Niemand darf jemanden besuchen, also teilen Freunde den Bildschirm statt der Chips. Der PowerPoint-Abend zieht in die Videokonferenz um und bleibt.", "CNN, über CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"]
+   ]
+  },
+  "fakten_h": "Das bekommst du",
+  "fakten": [
+   ["Karaoke", "Ein Titel und sechs Folien pro Person, dazu die Lunte und am Ende eine Rangliste"],
+   ["Themen", "96 in acht Gruppen, jedes mit eigenen Folien"],
+   ["Prozesse", "Zwölf fertige Vergehen und eins, das du dir selbst ausdenkst"],
+   ["Dauer", "Karaoke rund drei Minuten pro Person, ein Prozess rund sechs"],
+   ["Du brauchst", "Einen Browser. Mit Fernseher oder Beamer wird es besser"],
+   ["Die Datei", ".pptx mit Notizen, für PowerPoint, Google Präsentationen und Keynote"],
+   ["Preis", "Kostenlos, ohne Anmeldung. Die letzte Folie wirbt für unser Spiel, du kannst sie löschen"]
+  ],
+  "faq_h": "Fragen zu PowerPoint-Karaoke",
+  "faq": [
+   {
+    "q": "Was ist PowerPoint-Karaoke?",
+    "a": "Du hältst einen Vortrag zu Folien, die du noch nie gesehen hast. Die Seite lost ein Thema aus, hält es versiegelt, bis du auf der Bühne stehst, und blättert von allein weiter, während eine Lunte abbrennt. Ein Titel und sechs Folien reichen völlig."
+   },
+   {
+    "q": "Welche Regeln gelten bei PowerPoint-Karaoke?",
+    "a": "Niemand sieht die Folien vorher. Zu jeder Folie muss etwas gesagt werden, übersprungen und zurückgeblättert wird nicht. Am Ende stimmt der Raum ab, ob der Vortrag überzeugt hat."
+   },
+   {
+    "q": "Welche Themen eignen sich für PowerPoint-Karaoke?",
+    "a": "Themen, über die man mit ernstem Gesicht Unsinn reden kann: warum der Mond überschätzt wird, ob ein Döner ein Sandwich ist, was die Taube gesehen hat. Hier stehen 96 davon, und zu jedem gibt es fertige Folien."
+   },
+   {
+    "q": "Wie lange dauert ein Vortrag?",
+    "a": "Beim Karaoke mit zwanzig Sekunden pro Folie gut zwei Minuten, dazu die Abstimmung. Ein Prozess dauert etwa sechs Minuten. Nach acht Minuten schaut auch der beste Witz auf die Uhr."
+   },
+   {
+    "q": "Brauche ich PowerPoint?",
+    "a": "Nein. Die Vorführung läuft direkt hier im Browser, im Vollbild, mit Ton und Notizen. Wenn du lieber eine Datei hast, lade die Folien herunter und öffne sie in PowerPoint, Google Präsentationen oder Keynote."
+   },
+   {
+    "q": "Wie öffne ich die Datei in Google Präsentationen?",
+    "a": "Öffne Google Präsentationen, geh auf Datei, dann auf Öffnen, dann auf Hochladen und wähl die heruntergeladene Datei aus. Dort lässt sich alles ändern. Die Animationen können etwas anders aussehen."
+   },
+   {
+    "q": "Wie kommen die Folien auf den Fernseher?",
+    "a": "Am sichersten mit einem HDMI-Kabel vom Laptop zum Fernseher. Ohne Kabel geht es mit der Übertragen-Funktion des Browsers oder der Bildschirmsynchronisierung am Telefon. Danach auf „Vorführung starten“ tippen."
+   },
+   {
+    "q": "Was ist ein PowerPoint-Abend?",
+    "a": "Freunde treffen sich, und alle halten einen kurzen Vortrag mit Folien über etwas völlig Unwichtiges. Je ernster, desto besser. Das geht im Wohnzimmer, auf dem Geburtstag und in der Videokonferenz. In den USA heißt so ein Abend PowerPoint night."
+   },
+   {
+    "q": "Was passiert mit Namen und Fotos?",
+    "a": "Sie bleiben auf deinem Gerät. Die Folien entstehen in deinem Browser, hochgeladen wird nichts. Wenn du den Link verschickst, stehen Namen und Texte im Link selbst, in dem Teil, der nie an einen Server geht."
+   },
+   {
+    "q": "Wie bleibt es freundlich?",
+    "a": "Klagt Leute für Kleinigkeiten an, auf die sie heimlich stolz sind: Pommes stibitzen, 41 Zimmerpflanzen, zu spät kommen und dabei einen Eiskaffee halten. Wenn die Person auf der Anklagebank am lautesten lacht, habt ihr alles richtig gemacht."
+   }
+  ],
+  "auf_fest": "Niemand will eine Rolle spielen? Dann stellt jemanden aus der Runde vor Gericht, mit fertigen Folien:",
+  "klein": "PowerPoint ist eine Marke von Microsoft. Diese Seite hat mit Microsoft nichts zu tun. Die Personen auf den Folien sind erfunden, bis du einen Namen eintippst. Bilder: gemalte Szenen, mit Hilfe einer KI erstellt.",
+  "schluss_h": "Der nächste Fall ist wirklich passiert",
+  "ui": {
+   "eigen_ph": "Verbrechen am Sofa",
+   "arten": {"fall": "Ein Prozess", "thema": "Ein Vortrag", "kara": "Karaoke"},
+   "arten_l": "Was führst du vor?",
+   "satz": "{name} kommt vor Gericht. Vorwurf: {tat}",
+   "satz_t": "{p} hält jetzt einen Vortrag: {thema}",
+   "satz_k": "Auf die Bühne kommen {leute}. Thema: {pool}. Zeit pro Folie: {takt}",
+   "name": "Name auf der Anklagebank",
+   "themaname": "Das Thema",
+   "dias": "Alle Folien",
+   "foto_l": "Foto der angeklagten Person. Durch Ziehen verschieben.",
+   "tat": "Das Vergehen",
+   "wurf": "Anderes Vergehen auslosen",
+   "eigen": "Dein eigenes Vergehen",
+   "leute": "Wer geht auf die Bühne? Namen mit Komma trennen",
+   "leute_ph": "Toni, Robin, Kim",
+   "takt": "Zeit pro Folie",
+   "sek": "{n} Sekunden",
+   "pool": "Themen",
+   "pool_l": ["alles Mögliche", "Freunde", "nichts Bestimmtes", "Krimi", "Liebe", "Familie", "Arbeit", "die Hauptperson", "Ranglisten"],
+   "los": "Vorführung starten",
+   "datei": "Als .pptx laden",
+   "bauen": "Die Datei wird gebaut …",
+   "gebaut": "Fertig. {name} liegt in deinen Downloads.",
+   "fehler": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+   "mehr": "Texte ändern, Foto einsetzen",
+   "mehr_k": "Nicht spicken: Du siehst die Folien erst, wenn alle sie sehen.",
+   "vor": "Nächste Folie",
+   "zurueck": "Vorige Folie",
+   "zahl": "Folie {i} von {n}",
+   "wer": "Die Beteiligten",
+   "p": "Vorgetragen von",
+   "a": "Erste Aussage",
+   "b": "Zweite Aussage",
+   "foto": "Foto für die Anklagebank",
+   "foto_neu": "Anderes Foto",
+   "foto_weg": "Entfernen",
+   "foto_nah": "Näher",
+   "foto_p": "Das Foto bleibt auf deinem Gerät. Es kommt in die Vorführung und in die Datei, nicht in den Link.",
+   "foto_fehl": "Diese Datei lässt sich nicht als Bild lesen.",
+   "alle12": "Alle 12 Themen",
+   "texte": "Auf dieser Folie",
+   "feld": "Text {n}",
+   "laenge": "Länge des Balkens „{t}“",
+   "raus": "Diese Folie weglassen",
+   "nichts": "Hier gibt es nichts zu tippen. Einfach genießen.",
+   "notiz": "So trägst du es vor",
+   "original": "Ursprünglicher Text",
+   "neu": "Neu anfangen",
+   "neu_frage": "Danach ist alles weg, was du eingetippt hast. Zum Bestätigen noch einmal tippen.",
+   "link": "An {N} schicken",
+   "link_t": "Link kopieren",
+   "kopiert": "Der Link liegt in der Zwischenablage. Namen und Texte stehen im Link selbst, bei uns wird nichts gespeichert.",
+   "link_text": "{N}, du bist vorgeladen.",
+   "spick": "Spickzettel drucken",
+   "thema": "Folien dazu",
+   "thema_da": "Die Folien zu „{t}“ sind fertig.",
+   "wuerfel": "Thema auslosen",
+   "noch": "Noch einmal auslosen",
+   "heute": "Dein Thema heute Abend",
+   "schau": "Vorführung",
+   "ende": "Vorführung beenden",
+   "notizen": "Notizen",
+   "ton": "Ton",
+   "ton_aus": "Ton aus",
+   "voll": "Vollbild",
+   "pause": "Pause",
+   "weiter": "Weiter",
+   "tipp": "Pfeiltasten, Leertaste, Tippen oder Wischen. N zeigt die Notizen, Esc beendet die Vorführung.",
+   "tipp_finger": "Tippen blättert weiter, Wischen nach rechts blättert zurück. Die drei Punkte holen die Bedienung.",
+   "dreh": "Folie quer drehen",
+   "danach": "Als Nächstes",
+   "hand": "Für jede gehobene Hand einmal auf die Karte tippen.",
+   "hand_weg": "Eine weniger",
+   "urteil": "Urteil verkünden",
+   "echt_los": "Akt I gratis spielen",
+   "lampe": "Lampe an",
+   "dran": "Als Nächstes auf der Bühne: {N}",
+   "wieder": "Noch eine Runde",
+   "kara_datei": "PowerPoint-Karaoke",
+   "post_h": "{N}, du bist vorgeladen",
+   "post_p": "Jemand hat Beweise gegen dich gesammelt, und es gibt Folien dazu. Setz dich lieber hin.",
+   "post_von": "{P} hat Beweise gegen dich gesammelt, und es gibt Folien dazu. Setz dich lieber hin.",
+   "post_los": "Akte öffnen",
+   "post_zurueck": "Jetzt {P} anklagen",
+   "post_neu": "Eigenen Fall bauen",
+   "post_t_h": "Einladung zu einem Vortrag",
+   "post_t_p": "Das Thema: „{T}“. Fragen bitte erst am Schluss.",
+   "post_kaputt": "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken oder bau deinen eigenen Fall.",
+   "ohnejs": "Zum Bauen der Folien braucht die Seite JavaScript. Die 96 Themen, die Regeln und die Tipps darunter gehen auch ohne."
+  },
+  "beispiel": {"N": "Toni", "P": "", "A": "Robin", "B": "Kim", "S": "Alex"},
+  "folge": ["kara", "fall", "thema"],
+  "taten": [
+   ["pommes", "Pommesdiebstahl"],
+   ["unterwegs", "„Bin schon unterwegs!“"],
+   ["sprach", "neun Minuten Sprachnachricht"],
+   ["ende", "das Ende verraten"],
+   ["gelesen", "gelesen, nicht geantwortet"],
+   ["decke", "Deckendiebstahl"],
+   ["leer", "leere Packung im Kühlschrank"],
+   ["regeln", "neue Regeln mitten im Spiel"],
+   ["schlaf", "beim Film eingeschlafen"],
+   ["pflanze", "Zimmerpflanze Nr. 41"],
+   ["mail", "Meeting statt Mail"],
+   ["singen", "falsch mitgesungen"],
+   ["eigen", "etwas anderes …"]
+  ],
+  "gruppen": [
+   [
+    "freunde",
+    "Themen für den Freundeskreis",
+    ["Wofür jeder von uns ins Gefängnis käme", "Unser Gruppenchat: eine Spurensicherung", "Wenn wir eine Bank ausrauben: Wer macht was?", "Welche Suppe ihr seid und warum Widerspruch zwecklos ist", "Das schlechteste Foto von jedem hier im Raum", "Wie ihr ans Telefon geht: eine Feldstudie", "Ausreden fürs Zuspätkommen, sortiert nach Mut", "Wer von uns eine Realityshow gewinnt, mit Quoten", "Eure Warnsignale, mit Beweisen", "Preise, die niemand wollte: die Verleihung", "Der Abend, über den wir nicht reden: eine Rekonstruktion", "Wer eine Woche ohne Telefon überlebt"]
+   ],
+   [
+    "lustig",
+    "Lustige Themen ohne jede Vorbereitung",
+    ["Die Vögel haben etwas vor", "Ist ein Döner ein Sandwich? Das Grundsatzurteil", "Dinge, die genau genommen Suppe sind", "Kartoffeln, sortiert nach Form", "Der beste Stuhl in dieser Wohnung", "Tiere, die sich gut im Büro machen würden", "Was die Taube gesehen hat", "Warum der Mond überschätzt wird", "Das geheime Leben der Fahrstuhlmusik", "Türen, an denen man zieht, obwohl „Drücken“ draufsteht", "Eine kurze Geschichte meiner schlimmsten Frisuren", "Was Wolken nach Feierabend machen"]
+   ],
+   [
+    "krimi",
+    "Krimi-Themen, bei denen niemandem etwas passiert",
+    ["Mein perfektes Alibi, Folie für Folie", "Der Fall des verschwundenen Nudelsalats", "Alle hier haben ein Motiv", "Der Gärtner war es nicht: eine Verteidigung", "Mein Suchverlauf, vor Gericht verlesen", "Verbrechen, die man im Bademantel begehen kann", "Warum mich niemand in den Zeugenstand rufen sollte", "Die Katze weiß etwas", "Wie man vor dem Fingerabdruck ermittelt hat", "Spuren, die meine Nachbarn hinterlassen", "Berühmte Ermittler, sortiert nach Mantel", "Wie ich es schon im ersten Akt gelöst hätte"]
+   ],
+   [
+    "paare",
+    "Themen für Paare",
+    ["Unser erstes Date, erzählt von beiden Seiten", "Was du im Schlaf sagst, mit Untertiteln", "Die Bettdecke: ein Grenzstreit", "Wo die ganzen Socken geblieben sind", "Jedes Mal, als du recht hattest (Kurzvortrag)", "Jedes Mal, als ich recht hatte (bringt Proviant mit)", "Die Spülmaschine: Warum mein System Gesetz ist", "Was du bestellst und was du von meinem Teller isst", "Unser nächster Urlaub: drei Vorschläge, einer richtig", "„Passt schon“: eine Studie über fünf Jahre", "Wie wir uns kennenlernten: die lange Fassung", "Warum wir einen Hund brauchen: das Schlussplädoyer"]
+   ],
+   [
+    "familie",
+    "Themen für den Familienabend",
+    ["Wer die Vase wirklich zerbrochen hat", "Wer aus der Verwandtschaft die Ermittlungen leiten würde", "Omas Rezept und die Zutat, über die sie schweigt", "Alle Familienurlaube, sortiert nach Schaden", "Papas Geschichten im Faktencheck", "Die Akte Heizung: Wer hat am Regler gedreht?", "Wer ist das Lieblingskind? Die Beweislage", "Unser Familienchat in Zahlen", "Die großen Brettspielskandale dieser Familie", "Was Mama noch zwei Stockwerke entfernt hört", "Unser Stammbaum, mit Verdächtigen", "Warum hier in Wahrheit der Hund das Sagen hat"]
+   ],
+   [
+    "arbeit",
+    "Themen für Büro und Teamabend",
+    ["Der Bürokühlschrank: ein ungelöster Fall", "Meetings, die eine Mail waren, Band eins", "„Mit freundlichen Grüßen“ und andere Drohungen", "Der Drucker lebt: meine Beweise", "Wie unsere Fachwörter für normale Menschen klingen", "Was die Kaffeebestellung über euch verrät", "Das geheime Leben des Besprechungsraums", "Eine Museumsführung durch das gemeinsame Laufwerk", "Beschäftigt aussehen für Fortgeschrittene", "Wo mein Locher geblieben ist", "Wenn unsere Firma eine Vorabendserie wäre", "Alle Ausreden, die ein Montag je gehört hat"]
+   ],
+   [
+    "fest",
+    "Themen für Geburtstag und Junggesellenabschied",
+    ["Die Hauptperson des Abends: ein Hintergrundbericht", "Wen du da heiratest: alles, was wir wissen", "Der Antrag, nachgestellt mit Strichmännchen", "Wie gut kennt die Braut die Braut?", "Outfits im Wandel der Zeit: ein Nachruf", "Was du sagst, wenn du glaubst, dass niemand filmt", "Die größten Vergehen des Geburtstagskinds", "Prognosen für die nächsten zehn Jahre, mit Strafen", "Was wir alle in diese Freundschaft einbringen, als Balken", "Die Rede, die ich nicht halten darf", "Deine Hobbys, sortiert nach dem Tag, an dem du aufgabst", "Wer von uns wirklich am besten tanzt"]
+   ],
+   [
+    "rangliste",
+    "Ranglisten und Streitfragen",
+    ["Die beste Beilage aus Kartoffeln: ein K.-o.-Turnier", "Der größte Snack aller Zeiten", "Brotaufstriche, sortiert nach Würde", "Die vier Jahreszeiten, mit Beleidigungen", "Im Schlafanzug zum Bäcker: Pro und Contra", "Welcher Filmbösewicht eigentlich recht hatte", "Fenster oder Gang: der Prozess", "Hausarbeit: Welche ist der Schurke?", "Brettspiele, sortiert nach zerstörten Freundschaften", "Die schlimmsten Lieder für einen Aufzug, der feststeckt", "Der beste Wochentag ist nicht der, den ihr denkt", "Die zehn besten Gerüche, keine Diskussion"]
+   ]
+  ]
+ },
+ "en": {
+  "slug": "powerpoint-night-ideas",
+  "fuss": "PowerPoint night ideas",
+  "title": "PowerPoint Night Ideas: 96 Funny Topics, Slides Included",
+  "description": "96 funny PowerPoint night ideas for friends, couples, family and work. Or put a friend on trial: type a name, pick a crime and the slides are done. Free.",
+  "h1": "PowerPoint Night Ideas: Put Your Best Friend on Trial",
+  "lead": "Type a name and pick a crime. The slides are done before the pizza is: evidence, witnesses, an alibi and a vote. Free, no sign-up.",
+  "btn": "Start the show",
+  "start_alt": "Slide on a screen: The People vs. Sam. Grand Theft, French Fries.",
+  "werk": {"h": "The Case, Slide by Slide", "p": "Tap a slide and change whatever you like. The note next to it tells you how to say it with a straight face."},
+  "themen": {
+   "h": "96 PowerPoint Night Ideas, Sorted by Who’s on the Couch",
+   "p": "Pick a topic and you get a complete talk about it, with a chart nobody has checked. Then change the slides until they are about the people in the room."
+  },
+  "kara": {
+   "h": "PowerPoint Karaoke: You See the Slides When We Do",
+   "p": "One person stands up and talks. The slides are new to everybody, including the person talking. It takes no preparation at all and it is the funniest five minutes of the night.",
+   "regeln": [
+    ["Nobody peeks", "The topic stays sealed until the lamp goes on. Practicing is cheating."],
+    ["The fuse is burning", "Fifteen, twenty or thirty seconds per slide. When the fuse is gone, the next slide comes, finished or not."],
+    ["You are the expert", "Never say you have no idea. Say “as you can clearly see” and point at something."],
+    ["Every slide gets a sentence", "No skipping and no going back. A slide that makes no sense gets explained with more confidence."],
+    ["The room decides", "At the end everybody votes: convinced or not. The best liar picks the next song."]
+   ],
+   "btn": "Set up a karaoke round"
+  },
+  "abend": {
+   "h": "How to Host a PowerPoint Night in Six Steps",
+   "l": [
+    ["Invite four to eight people", "With five minutes per talk and some arguing in between, six talks fill two hours. More than eight and somebody gets bored."],
+    ["Give everybody the same rule", "One topic, five minutes, no reading from a phone. Send the list of 96 topics along so that nobody can say they had no idea."],
+    ["Agree on what stays out", "Everything on the slides has to be something the accused can laugh at, too. Looks, exes, money and health stay out of it. If you hesitate, cut it."],
+    ["Get it on the big screen", "Connect a laptop to the TV with an HDMI cable, or cast the browser tab. This page runs full screen in any browser, so nobody needs PowerPoint."],
+    ["Draw the order from a bowl", "Whoever laughs first during a talk goes next. That keeps the room surprisingly serious."],
+    ["Take a vote at the end", "Best evidence, worst alibi, most convincing nonsense. The winner picks the date of the next one and the loser brings the ice."]
+   ],
+   "auch": "Also made for evenings like this:"
+  },
+  "alt": {
+   "h": "People Have Been Showing Slides in Living Rooms for a Long Time",
+   "p": "The machine has changed. The aunt who falls asleep in the third row has not.",
+   "zug": "Push the glass slides through the lantern",
+   "zug_p": "Drag the strip and push the next picture into the light, as children did in 1902.",
+   "l": [
+    ["Late 1800s", "Traveling lecturers fill halls with a magic lantern, painted glass slides and a pointing stick. Audiences of up to a thousand people come to look at pictures and be told what they mean.", "British Academy", "https://www.thebritishacademy.ac.uk/publishing/review/5/through-glass-brightly-magic-lantern-history/"],
+    ["1902", "The toy maker Bing in Nuremberg sells a lantern for children, called the Gnome. It comes with an oil lamp and six glass pictures and costs half a mark. From now on the living room is a lecture hall.", "Bing catalog, 1902", "https://archive.org/stream/BingOptischeSpielwaaren1902Images/Bing_Optische_Spielwaaren_1902_djvu.txt"],
+    ["2006", "In Berlin, the Zentrale Intelligenz Agentur puts people on a stage and makes them present slides they have never seen. PowerPoint karaoke is born.", "White paper on PowerPoint karaoke", "https://kapopo.de/wp-content/uploads/Whitepaper_PowerPoint-Karaoke.pdf"],
+    ["2012", "Three students at the University of Waterloo in Canada invite friends to an evening called Drink, Talk & Learn. Everybody brings slides about whatever is on their mind.", "CNN, via CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"],
+    ["2020", "Nobody is allowed to visit anybody, so friends share their screens instead of their snacks. PowerPoint night moves to video calls, and stays.", "CNN, via CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"]
+   ]
+  },
+  "fakten_h": "What You Get",
+  "fakten": [
+   ["Trials", "Twelve crimes ready to go, plus one you make up yourself"],
+   ["Topics", "96 in eight groups, each with its own set of slides"],
+   ["Length", "Five to eight minutes per talk"],
+   ["You need", "A browser. A TV or a projector makes it better"],
+   ["The file", ".pptx with speaker notes, for PowerPoint, Google Slides and Keynote"],
+   ["Price", "Free, no sign-up. The last slide is an ad for our game. Delete it if you like"]
+  ],
+  "faq_h": "Questions About PowerPoint Night",
+  "faq": [
+   {
+    "q": "What is a PowerPoint night?",
+    "a": "Friends get together and everybody gives a short talk with slides about something that does not matter at all. The more serious the delivery, the better. You can run it in a living room, at a birthday party or on a video call."
+   },
+   {
+    "q": "What are good funny topics for a PowerPoint night?",
+    "a": "The best ones are about people in the room or about something everybody has an opinion on: who would survive a week without a phone, which soup each friend is, whether a hot dog is a sandwich. There are 96 of them on this page, and each one comes with slides."
+   },
+   {
+    "q": "How long should a presentation be?",
+    "a": "Five minutes. The trial on this page takes about six if you do it properly, including the pause for the jury. After eight minutes even the best joke starts looking at its watch."
+   },
+   {
+    "q": "Do I need PowerPoint?",
+    "a": "No. The show runs right here in your browser, full screen, with sound and notes. If you prefer a file, you can download the slides and open them in PowerPoint, Google Slides or Keynote."
+   },
+   {
+    "q": "How do I open the file in Google Slides?",
+    "a": "Open Google Slides, choose File, then Open, then Upload, and pick the downloaded file. You can edit everything there. The animations may look a little different."
+   },
+   {
+    "q": "What is PowerPoint karaoke?",
+    "a": "You give a talk about slides you have never seen before. The page draws a topic, keeps it sealed until you are on stage and moves on by itself while a fuse burns down. A title and six slides are plenty."
+   },
+   {
+    "q": "How do I get the slides onto the TV?",
+    "a": "The safest way is an HDMI cable from the laptop to the TV. Without a cable, use the cast button of your browser or screen mirroring on your phone, then press “Start the show.”"
+   },
+   {
+    "q": "What happens to the names and photos?",
+    "a": "They stay on your device. The slides are put together in your browser and nothing gets uploaded. If you send the link, the names and your text are inside the link itself, in the part that is never sent to a server."
+   },
+   {
+    "q": "How do we keep it from getting mean?",
+    "a": "Accuse people of small things they are secretly proud of: stealing fries, 41 houseplants, being late with an iced coffee. If the accused is the one who laughs the loudest, you did it right."
+   }
+  ],
+  "auf_fest": "Nobody wants to play a part? Put one of the guests on trial instead, with slides that are already done:",
+  "klein": "PowerPoint is a trademark of Microsoft. This page is not connected to Microsoft. The people on the slides are made up until you type in a name. Pictures: painted scenes made with the help of an AI.",
+  "schluss_h": "The Next Case Really Happened",
+  "ui": {
+   "eigen_ph": "Crimes Against the Couch",
+   "arten": {"fall": "A trial", "thema": "A talk", "kara": "Karaoke"},
+   "arten_l": "What are you showing?",
+   "satz": "Put {name} on trial for {tat}.",
+   "satz_t": "{p} will now explain {thema}",
+   "satz_k": "{leute} will talk about {pool} for {takt} per slide.",
+   "name": "Name of the accused",
+   "themaname": "The topic",
+   "dias": "All slides",
+   "foto_l": "Photo of the accused. Drag to move it.",
+   "tat": "The crime",
+   "wurf": "Pick another crime",
+   "eigen": "Your own crime",
+   "leute": "Who goes on stage? Separate the names with commas",
+   "leute_ph": "Sam, Jordan, Riley",
+   "takt": "Time per slide",
+   "sek": "{n} seconds",
+   "pool": "Topics",
+   "pool_l": ["anything", "friends", "nothing in particular", "true crime", "love", "family", "work", "the guest of honor", "rankings"],
+   "los": "Start the show",
+   "datei": "Download .pptx",
+   "bauen": "Building the file …",
+   "gebaut": "Done. {name} is in your downloads.",
+   "fehler": "That didn’t work. Please try again.",
+   "mehr": "Change the text, add a photo",
+   "mehr_k": "No peeking: You see the slides when everyone else does.",
+   "vor": "Next slide",
+   "zurueck": "Previous slide",
+   "zahl": "Slide {i} of {n}",
+   "wer": "The people",
+   "p": "Presented by",
+   "a": "First witness",
+   "b": "Second witness",
+   "foto": "Add a photo of the accused",
+   "foto_neu": "Different photo",
+   "foto_weg": "Remove",
+   "foto_nah": "Closer",
+   "foto_p": "The photo stays on your device. It goes into the slides you show and the file you download, not into the link.",
+   "foto_fehl": "That file can’t be read as a picture.",
+   "alle12": "All 12 topics",
+   "texte": "On this slide",
+   "feld": "Text {n}",
+   "laenge": "Length of the bar “{t}”",
+   "raus": "Leave this slide out",
+   "nichts": "Nothing to type here. Just enjoy it.",
+   "notiz": "How to say it",
+   "original": "Original text",
+   "neu": "Start over",
+   "neu_frage": "Everything you typed is gone after this. Tap once more to confirm.",
+   "link": "Send it to {N}",
+   "link_t": "Copy the link",
+   "kopiert": "The link is on your clipboard. The names and your text are part of the link itself, nothing is stored with us.",
+   "link_text": "{N}, you have been served.",
+   "spick": "Print the notes",
+   "thema": "Make slides",
+   "thema_da": "The slides for “{t}” are ready.",
+   "wuerfel": "Draw a topic for me",
+   "noch": "Draw again",
+   "heute": "Your topic tonight",
+   "schau": "Presentation",
+   "ende": "End the show",
+   "notizen": "Notes",
+   "ton": "Sound",
+   "ton_aus": "Sound off",
+   "voll": "Full screen",
+   "pause": "Pause",
+   "weiter": "Go on",
+   "tipp": "Arrow keys, space bar, tap or swipe. N shows the notes, Esc ends the show.",
+   "tipp_finger": "Tap to go on, swipe right to go back. The three dots bring up the controls.",
+   "dreh": "Turn the slide sideways",
+   "danach": "Up next",
+   "hand": "Tap a card for every raised hand.",
+   "hand_weg": "One less",
+   "urteil": "Announce the verdict",
+   "echt_los": "Play Act I for free",
+   "lampe": "Lamp on",
+   "dran": "Next on stage: {N}",
+   "wieder": "One more round",
+   "kara_datei": "PowerPoint Karaoke",
+   "post_h": "{N}, You Have Been Served",
+   "post_p": "Somebody has built a case against you, and there are slides. Sit down for this.",
+   "post_von": "{P} has built a case against you, and there are slides. Sit down for this.",
+   "post_los": "Open the case",
+   "post_zurueck": "Build a case against {P}",
+   "post_neu": "Build your own case",
+   "post_t_h": "You Are Invited to a Talk",
+   "post_t_p": "The topic: “{T}.” Please hold your questions.",
+   "post_kaputt": "This link is incomplete. Ask for it once more, or build your own case.",
+   "ohnejs": "The slide maker needs JavaScript. The 96 topics, the rules and the tips below work without it."
+  },
+  "beispiel": {"N": "Sam", "P": "", "A": "Jordan", "B": "Riley", "S": "Alex"},
+  "folge": ["fall", "thema", "kara"],
+  "taten": [
+   ["pommes", "stealing fries"],
+   ["unterwegs", "lying about being on the way"],
+   ["sprach", "sending a nine-minute voice message"],
+   ["ende", "giving away the ending"],
+   ["gelesen", "leaving the group chat on read"],
+   ["decke", "hogging the blanket"],
+   ["leer", "putting the empty carton back"],
+   ["regeln", "inventing rules at game night"],
+   ["schlaf", "sleeping through the movie"],
+   ["pflanze", "bringing home houseplant No. 41"],
+   ["mail", "calling a meeting that was an email"],
+   ["singen", "singing the wrong lyrics"],
+   ["eigen", "something else …"]
+  ],
+  "gruppen": [
+   [
+    "freunde",
+    "PowerPoint night ideas for friends",
+    ["What Each of Us Would Go to Jail For", "Our Group Chat: A Crime Scene Analysis", "If We Robbed a Bank: Who Does What", "Which Soup Each of You Is, and Why You Can’t Argue", "The Worst Photo of Every Person in This Room", "How Each of You Answers the Phone: A Field Study", "Excuses for Being Late, Ranked by Courage", "Who Would Win Our Reality Show, With Odds", "Everybody’s Red Flags, With Evidence", "Superlatives Nobody Asked For", "The Night We Don’t Talk About: A Reconstruction", "Who Would Last a Week Without a Phone"]
+   ],
+   [
+    "lustig",
+    "Funny topics that need no preparation",
+    ["Birds Are Up to Something", "Is a Hot Dog a Sandwich? The Final Ruling", "Things That Are Technically Soup", "Potatoes, Ranked by Shape", "The Best Chair in This Apartment", "Animals That Would Be Good at Office Work", "What the Pigeon Saw", "Why the Moon Is Overrated", "The Secret Life of Elevator Music", "Doors You Pull That Should Be Pushed", "A Brief History of My Worst Haircuts", "What Clouds Do After Work"]
+   ],
+   [
+    "krimi",
+    "True crime ideas (nobody gets hurt)",
+    ["My Perfect Alibi, Slide by Slide", "The Case of the Missing Leftovers", "Everyone Here Has a Motive", "The Butler Didn’t Do It: A Defense", "What My Search History Would Sound Like in Court", "Crimes You Could Commit in a Bathrobe", "Why I Would Be a Terrible Witness", "The Cat Knows Something", "How Detectives Worked Before Fingerprints", "Clues My Neighbors Leave Behind", "Fictional Detectives, Ranked by Coat", "How I Would Have Solved It in Act One"]
+   ],
+   [
+    "paare",
+    "Ideas for couples and date night",
+    ["Our First Date, as Told by Both Sides", "Things You Say in Your Sleep, With Subtitles", "The Blanket: A Territorial Dispute", "Where All the Socks Went", "Every Time You Were Right (A Short Talk)", "Every Time I Was Right (Bring Snacks)", "The Dishwasher: Why My Way Is the Law", "What You Order vs. What You Eat Off My Plate", "Our Next Vacation: Three Options, One Correct", "A Five-Year Study of the Word “Fine”", "How We Met: The Director’s Cut", "Why We Need a Dog: Closing Arguments"]
+   ],
+   [
+    "familie",
+    "Ideas for family night",
+    ["Who Really Broke the Vase", "Which Cousin Would Be the Detective", "Grandma’s Recipe and the Ingredient She Won’t Discuss", "Every Family Vacation, Ranked", "Dad’s Stories, Fact-Checked", "The Thermostat Files", "Who Is the Favorite Child? The Evidence", "The Family Group Chat in Numbers", "The Great Board Game Scandals of This Family", "Things Mom Can Hear From Two Floors Away", "Our Family Tree, With Suspects", "Why the Dog Is in Charge"]
+   ],
+   [
+    "arbeit",
+    "Ideas for work and team events",
+    ["The Office Fridge: An Unsolved Case", "This Meeting Could Have Been an Email, Volume One", "Email Sign-Offs, Ranked by Threat Level", "The Printer Is Alive: My Evidence", "What Our Jargon Sounds Like to Normal People", "Coffee Orders and What They Reveal", "The Secret Life of the Conference Room", "A Museum Tour of the Shared Drive", "How to Look Busy: Advanced Techniques", "Where My Stapler Went", "If Our Company Were a Soap Opera", "Every Excuse Ever Heard on a Monday"]
+   ],
+   [
+    "fest",
+    "Ideas for birthdays, girls’ night and bachelorettes",
+    ["The Guest of Honor: A Background Check", "The One You’re Marrying: Everything We Know", "The Proposal, Reconstructed With Stick Figures", "How Well Does the Bride Know the Bride?", "Outfits Through the Years: A Memorial", "What You Say When You Think Nobody Is Recording", "The Birthday Kid’s Greatest Crimes", "Predictions for the Next Ten Years, With Penalties", "What Each of Us Brings to This Friendship, in Charts", "The Toast They Won’t Let Me Give", "Your Hobbies, in the Order You Gave Them Up", "The Best Dancer in This Group Is Not Who You Think"]
+   ],
+   [
+    "rangliste",
+    "Rankings and debates",
+    ["The Best Potato Dish: A Knockout Tournament", "The Greatest Snack of All Time", "Breakfast Foods in Order of Dignity", "The Four Seasons, Ranked, With Insults", "Pajamas in Public: For and Against", "Which Movie Villain Had a Point", "Window Seat or Aisle Seat: The Trial", "Household Chores: Which One Is the Villain", "Board Games, Ranked by Friendships Ended", "The Worst Songs to Be Stuck in an Elevator With", "The Best Day of the Week Isn’t the One You Think", "Top Ten Smells, No Discussion"]
+   ]
+  ]
+ },
+ "fr": {
+  "slug": "soiree-powerpoint",
+  "fuss": "Soirée PowerPoint",
+  "title": "Soirée PowerPoint : 96 idées drôles, diapos incluses",
+  "description": "Soirée PowerPoint entre amis : tapez un prénom, choisissez un délit et les diapos sont prêtes. 96 sujets drôles et un karaoké PowerPoint. Gratuit.",
+  "h1": "Soirée PowerPoint : faites le procès de vos amis",
+  "lead": "Tapez un prénom, choisissez un délit. Les diapos sont prêtes avant la pizza : preuves, témoins, alibi et vote du jury. Gratuit, sans inscription.",
+  "btn": "Lancer la présentation",
+  "start_alt": "Diapo sur un écran : Le peuple contre Camille. Vol de frites : 38 chefs d’accusation.",
+  "werk": {"h": "L’affaire, diapo par diapo", "p": "Touchez une diapo et changez ce que vous voulez. La note en dessous vous dit comment le lire sans rire."},
+  "themen": {
+   "h": "96 idées pour une soirée PowerPoint, classées par canapé",
+   "p": "Choisissez un sujet et vous obtenez un exposé complet, avec un graphique que personne n’a vérifié. Changez ensuite les diapos jusqu’à ce qu’elles parlent des gens dans la pièce."
+  },
+  "kara": {
+   "h": "Karaoké PowerPoint : vous découvrez les diapos avec nous",
+   "p": "Une personne se lève et fait un exposé. Les diapos sont nouvelles pour tout le monde, y compris pour la personne qui parle. Il n’y a rien à préparer, et ce sont les cinq minutes les plus drôles de la soirée.",
+   "regeln": [
+    ["Personne ne triche", "Le sujet reste sous scellés tant que la lampe est éteinte. Répéter, c’est tricher."],
+    ["La mèche brûle", "Quinze, vingt ou trente secondes par diapo. Quand la mèche est finie, la suivante arrive, que vous ayez fini ou non."],
+    ["C’est vous, l’expert", "Ne dites jamais que vous n’y connaissez rien. Dites « comme on le voit clairement ici » et montrez quelque chose du doigt."],
+    ["Une phrase par diapo", "On ne saute rien et on ne revient pas en arrière. Une diapo qui n’a aucun sens s’explique avec davantage d’aplomb."],
+    ["La salle décide", "À la fin, tout le monde vote : on y croit ou non. La personne qui ment le mieux choisit la chanson suivante."]
+   ],
+   "btn": "Préparer une manche de karaoké"
+  },
+  "abend": {
+   "h": "Organiser une soirée PowerPoint en six étapes",
+   "l": [
+    ["Invitez quatre à huit personnes", "Avec cinq minutes par exposé et quelques disputes entre les deux, six exposés remplissent deux heures. Au-delà de huit, quelqu’un s’ennuie."],
+    ["Donnez la même règle à tout le monde", "Un sujet, cinq minutes, on ne lit pas sur son téléphone. Envoyez la liste des 96 sujets avec l’invitation : personne ne pourra dire qu’il manquait d’idées."],
+    ["Décidez de ce qui reste dehors", "Sur les diapos, il n’y a que des choses dont la personne accusée peut rire aussi. Le physique, les ex, l’argent et la santé restent dehors. Si vous hésitez, coupez."],
+    ["Passez sur le grand écran", "Reliez l’ordinateur à la télé avec un câble HDMI, ou diffusez l’onglet du navigateur. Cette page marche en plein écran dans n’importe quel navigateur : personne n’a besoin de PowerPoint."],
+    ["Tirez l’ordre dans un saladier", "La première personne qui rit pendant un exposé passe ensuite. La salle reste étonnamment sérieuse."],
+    ["Votez à la fin", "Meilleure preuve, pire alibi, absurdité la plus convaincante. Qui gagne choisit la prochaine date, qui perd apporte les glaçons."]
+   ],
+   "auch": "Pour d’autres soirées du même genre :"
+  },
+  "alt": {
+   "h": "Au salon, on projette des images depuis longtemps",
+   "p": "L’appareil a changé. La tante qui s’endort au troisième rang, non.",
+   "zug": "Faire glisser les plaques de verre dans la lanterne",
+   "zug_p": "Tirez la bande et poussez l’image suivante dans la lumière, comme les enfants en 1902.",
+   "l": [
+    ["Avant 1900", "Des conférenciers ambulants remplissent les salles avec une lanterne magique, des plaques de verre peintes et une baguette. Jusqu’à mille personnes viennent regarder des images et se faire dire ce qu’elles signifient.", "British Academy", "https://www.thebritishacademy.ac.uk/publishing/review/5/through-glass-brightly-magic-lantern-history/"],
+    ["1902", "À Nuremberg, le fabricant de jouets Bing vend une lanterne pour enfants appelée « Gnom ». Elle est livrée avec une lampe à pétrole et six plaques de verre, pour un demi-mark. Désormais, le salon est une salle de conférence.", "Catalogue Bing de 1902", "https://archive.org/stream/BingOptischeSpielwaaren1902Images/Bing_Optische_Spielwaaren_1902_djvu.txt"],
+    ["2006", "À Berlin, la Zentrale Intelligenz Agentur fait monter des gens sur scène et leur fait présenter des diapos qu’ils n’ont jamais vues. Le karaoké PowerPoint est né.", "Livre blanc sur le karaoké PowerPoint, en allemand", "https://kapopo.de/wp-content/uploads/Whitepaper_PowerPoint-Karaoke.pdf"],
+    ["2012", "Au Canada, trois étudiants de l’université de Waterloo invitent des amis à une soirée appelée « Drink, Talk & Learn ». Chacun apporte des diapos sur ce qui lui trotte dans la tête.", "CNN, via CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"],
+    ["2020", "Plus personne n’a le droit de rendre visite à personne, alors les amis partagent leur écran au lieu de leurs chips. La soirée PowerPoint passe en visioconférence, et elle y reste.", "CNN, via CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"]
+   ]
+  },
+  "fakten_h": "Ce que vous obtenez",
+  "fakten": [
+   ["Procès", "Douze délits prêts à l’emploi, plus un que vous inventez"],
+   ["Sujets", "96 en huit groupes, chacun avec ses propres diapos"],
+   ["Durée", "Cinq à huit minutes par exposé"],
+   ["Il vous faut", "Un navigateur. Avec une télé ou un vidéoprojecteur, c’est encore mieux"],
+   ["Le fichier", ".pptx avec des notes, pour PowerPoint, Google Slides et Keynote"],
+   ["Prix", "Gratuit, sans inscription. La dernière diapo est une publicité pour notre jeu, vous pouvez la supprimer"]
+  ],
+  "faq_h": "Questions sur la soirée PowerPoint",
+  "faq": [
+   {
+    "q": "Qu’est-ce qu’une soirée PowerPoint ?",
+    "a": "Des amis se retrouvent et chacun fait un petit exposé, avec des diapos, sur quelque chose qui n’a aucune importance. Plus le ton est sérieux, mieux c’est. Ça marche dans un salon, à un anniversaire ou en visio."
+   },
+   {
+    "q": "Quels sont les bons sujets pour une soirée PowerPoint ?",
+    "a": "Ceux qui parlent des gens dans la pièce ou sur lesquels tout le monde a un avis : qui tiendrait une semaine sans téléphone, quelle soupe est chacun de vous, pain au chocolat ou chocolatine. Il y en a 96 sur cette page, et chacun vient avec ses diapos."
+   },
+   {
+    "q": "Combien de temps doit durer un exposé ?",
+    "a": "Cinq minutes. Le procès de cette page en prend environ six si vous le faites bien, avec la pause pour le jury. Au bout de huit minutes, même la meilleure blague regarde sa montre."
+   },
+   {
+    "q": "Est-ce qu’il faut PowerPoint ?",
+    "a": "Non. La présentation se lance ici, dans votre navigateur, en plein écran, avec le son et les notes. Si vous préférez un fichier, téléchargez les diapos et ouvrez-les dans PowerPoint, Google Slides ou Keynote."
+   },
+   {
+    "q": "Comment ouvrir le fichier dans Google Slides ?",
+    "a": "Ouvrez Google Slides, choisissez Fichier, puis Ouvrir, puis Importer, et sélectionnez le fichier téléchargé. Tout y est modifiable. Les animations peuvent être un peu différentes."
+   },
+   {
+    "q": "Qu’est-ce que le karaoké PowerPoint ?",
+    "a": "Vous faites un exposé sur des diapos que vous n’avez jamais vues. La page tire un sujet au sort, le garde sous scellés jusqu’à votre passage et avance toute seule pendant qu’une mèche brûle. Un titre et six diapos suffisent largement."
+   },
+   {
+    "q": "Comment afficher les diapos sur la télé ?",
+    "a": "Le plus sûr est un câble HDMI entre l’ordinateur et la télé. Sans câble, utilisez la fonction « Caster » du navigateur ou la recopie d’écran du téléphone, puis touchez « Lancer la présentation »."
+   },
+   {
+    "q": "Que deviennent les noms et les photos ?",
+    "a": "Ils restent sur votre appareil. Les diapos sont assemblées dans votre navigateur et rien n’est envoyé. Si vous partagez le lien, les noms et vos textes sont dans le lien lui-même, dans la partie qui n’est jamais transmise à un serveur."
+   },
+   {
+    "q": "Comment éviter que ça devienne méchant ?",
+    "a": "Accusez les gens de petites choses dont ils sont secrètement fiers : des frites volées, 41 plantes vertes, un retard avec un café glacé à la main. Si la personne accusée est celle qui rit le plus fort, vous avez réussi."
+   }
+  ],
+  "auf_fest": "Personne ne veut jouer un rôle ? Faites plutôt le procès d’un invité, avec des diapos déjà prêtes :",
+  "klein": "PowerPoint est une marque de Microsoft. Cette page n’a aucun lien avec Microsoft. Les personnes sur les diapos sont inventées tant que vous n’avez pas tapé de nom. Images : scènes peintes, créées avec l’aide d’une IA.",
+  "schluss_h": "La prochaine affaire a vraiment eu lieu",
+  "ui": {
+   "eigen_ph": "Crimes contre le canapé",
+   "arten": {"fall": "Un procès", "thema": "Un exposé", "kara": "Karaoké"},
+   "arten_l": "Que présentez-vous ?",
+   "satz": "{name} passe au tribunal pour {tat}.",
+   "satz_t": "{p} présente : {thema}",
+   "satz_k": "Montent sur scène {leute}. Sujets : {pool}. Temps par diapo : {takt}.",
+   "name": "Nom sur le banc des accusés",
+   "themaname": "Le sujet",
+   "dias": "Toutes les diapos",
+   "foto_l": "Photo pour le banc des accusés. Faites-la glisser pour la déplacer.",
+   "tat": "Le délit",
+   "wurf": "Tirer un autre délit",
+   "eigen": "Votre propre délit",
+   "leute": "Qui monte sur scène ? Séparez les noms par des virgules",
+   "leute_ph": "Camille, Charlie, Dominique",
+   "takt": "Temps par diapo",
+   "sek": "{n} secondes",
+   "pool": "Sujets",
+   "pool_l": [
+    "tout et n’importe quoi",
+    "les amis",
+    "rien de précis",
+    "le crime",
+    "l’amour",
+    "la famille",
+    "le travail",
+    "la star de la soirée",
+    "les classements"
+   ],
+   "los": "Lancer la présentation",
+   "datei": "Télécharger en .pptx",
+   "bauen": "Création du fichier…",
+   "gebaut": "C’est prêt. {name} est dans vos téléchargements.",
+   "fehler": "Ça n’a pas marché. Merci de réessayer.",
+   "mehr": "Changer le texte, ajouter une photo",
+   "mehr_k": "On ne triche pas : vous verrez les diapos en même temps que tout le monde.",
+   "vor": "Diapo suivante",
+   "zurueck": "Diapo précédente",
+   "zahl": "Diapo {i} sur {n}",
+   "wer": "Les personnes",
+   "p": "Présenté par",
+   "a": "Premier témoin",
+   "b": "Second témoin",
+   "foto": "Ajouter une photo",
+   "foto_neu": "Autre photo",
+   "foto_weg": "Retirer",
+   "foto_nah": "Zoom",
+   "foto_p": "La photo reste sur votre appareil. Elle va dans la présentation et dans le fichier, pas dans le lien.",
+   "foto_fehl": "Impossible de lire ce fichier comme une image.",
+   "alle12": "Les 12 sujets",
+   "texte": "Sur cette diapo",
+   "feld": "Texte {n}",
+   "laenge": "Longueur de la barre « {t} »",
+   "raus": "Ne pas montrer cette diapo",
+   "nichts": "Rien à écrire ici. Profitez.",
+   "notiz": "Comment le dire",
+   "original": "Texte d’origine",
+   "neu": "Tout recommencer",
+   "neu_frage": "Tout ce que vous avez écrit sera effacé. Touchez encore une fois pour confirmer.",
+   "link": "Envoyer à {N}",
+   "link_t": "Copier le lien",
+   "kopiert": "Le lien est dans votre presse-papiers. Les noms et vos textes se trouvent dans le lien lui-même, nous n’enregistrons rien.",
+   "link_text": "Convocation au tribunal pour {N}.",
+   "spick": "Imprimer l’antisèche",
+   "thema": "Faire les diapos",
+   "thema_da": "Les diapos pour « {t} » sont prêtes.",
+   "wuerfel": "Tirer un sujet au sort",
+   "noch": "Tirer encore",
+   "heute": "Votre sujet de ce soir",
+   "schau": "Présentation",
+   "ende": "Fermer la présentation",
+   "notizen": "Notes",
+   "ton": "Son",
+   "ton_aus": "Son coupé",
+   "voll": "Plein écran",
+   "pause": "Pause",
+   "weiter": "Reprendre",
+   "tipp": "Flèches, barre d’espace, toucher ou glisser. N affiche les notes, Échap ferme la présentation.",
+   "tipp_finger": "Touchez pour avancer, glissez vers la droite pour revenir. Les trois points affichent les commandes.",
+   "dreh": "Tourner la diapo",
+   "danach": "Ensuite",
+   "hand": "Touchez une carte pour chaque main levée.",
+   "hand_weg": "Une de moins",
+   "urteil": "Rendre le verdict",
+   "echt_los": "Jouer l’acte I gratuitement",
+   "lampe": "Allumer la lampe",
+   "dran": "Prochain passage : {N}",
+   "wieder": "Encore une manche",
+   "kara_datei": "Karaoké PowerPoint",
+   "post_h": "{N}, vous avez une convocation",
+   "post_p": "Quelqu’un a monté un dossier contre vous, et il y a des diapos. Mieux vaut vous asseoir.",
+   "post_von": "{P} a monté un dossier contre vous, et il y a des diapos. Mieux vaut vous asseoir.",
+   "post_los": "Ouvrir le dossier",
+   "post_zurueck": "Monter un dossier contre {P}",
+   "post_neu": "Monter votre propre dossier",
+   "post_t_h": "Invitation à un exposé",
+   "post_t_p": "Le sujet : « {T} ». Merci de garder vos questions pour la fin.",
+   "post_kaputt": "Ce lien est incomplet. Demandez-le encore une fois ou montez votre propre dossier.",
+   "ohnejs": "Pour créer les diapos, la page a besoin de JavaScript. Les 96 sujets, les règles et les conseils ci-dessous fonctionnent sans."
+  },
+  "beispiel": {"N": "Camille", "P": "", "A": "Charlie", "B": "Dominique", "S": "Alex"},
+  "folge": ["fall", "thema", "kara"],
+  "taten": [
+   ["pommes", "vol de frites"],
+   ["unterwegs", "un faux « J’arrive ! »"],
+   ["sprach", "un vocal de neuf minutes"],
+   ["ende", "divulgâchage"],
+   ["gelesen", "un « vu » sans réponse"],
+   ["decke", "vol de couette"],
+   ["leer", "une brique vide au frigo"],
+   ["regeln", "règles inventées en pleine partie"],
+   ["schlaf", "sommeil pendant le film"],
+   ["pflanze", "une 41e plante verte"],
+   ["mail", "réunion au lieu d’un mail"],
+   ["singen", "paroles inventées à tue-tête"],
+   ["eigen", "autre chose…"]
+  ],
+  "gruppen": [
+   [
+    "freunde",
+    "Idées de sujets entre amis",
+    ["Ce qui enverrait chacun de nous en prison", "Notre groupe de discussion : analyse de la scène de crime", "Si on braquait une banque : qui fait quoi", "Quelle soupe vous êtes, et inutile de protester", "La pire photo de chaque personne ici présente", "Votre façon de répondre au téléphone : étude de terrain", "Les excuses de retard, classées par culot", "Qui de nous gagnerait une téléréalité, avec les cotes", "Vos signaux d’alarme, preuves à l’appui", "Les trophées que personne n’a demandés", "La soirée dont on ne parle pas : reconstitution", "Qui tiendrait une semaine sans téléphone"]
+   ],
+   [
+    "lustig",
+    "Sujets drôles, sans aucune préparation",
+    ["Les oiseaux préparent quelque chose", "Pain au chocolat ou chocolatine : le jugement définitif", "Ces choses qui sont techniquement de la soupe", "Les pommes de terre, classées par forme", "La meilleure chaise de cet appartement", "Ces animaux qui seraient doués au bureau", "Ce que le pigeon a vu", "Pourquoi la Lune est surcotée", "La vie secrète de la musique d’ascenseur", "Ces portes qu’on tire alors qu’il faut pousser", "Brève histoire de mes pires coupes de cheveux", "Ce que font les nuages après le travail"]
+   ],
+   [
+    "krimi",
+    "Sujets policiers, sans aucun blessé",
+    ["Mon alibi parfait, diapo par diapo", "L’affaire du gratin disparu", "Tout le monde ici a un mobile", "Ce n’était pas le majordome : plaidoirie", "Mon historique de recherche, lu au tribunal", "Ces crimes qu’on peut commettre en peignoir", "Pourquoi il ne faut jamais m’appeler à la barre", "Le chat sait quelque chose", "Comment on enquêtait avant les empreintes digitales", "Les indices que mes voisins laissent traîner", "Les grands détectives, classés par manteau", "Comment j’aurais tout résolu dès le premier acte"]
+   ],
+   [
+    "paare",
+    "Sujets pour les couples",
+    ["Notre premier rendez-vous, raconté par les deux camps", "Ce que tu dis en dormant, avec sous-titres", "La couette : un conflit de frontière", "Où sont passées toutes les chaussettes", "Toutes les fois où tu avais raison (exposé court)", "Toutes les fois où j’avais raison (prévoir un repas)", "Le lave-vaisselle : pourquoi ma méthode fait loi", "Ce que tu commandes et ce que tu manges dans mon assiette", "Nos prochaines vacances : trois options, une seule bonne", "« Non mais ça va » : une étude sur cinq ans", "Notre rencontre : la version longue", "Pourquoi il nous faut un chien : plaidoirie finale"]
+   ],
+   [
+    "familie",
+    "Sujets pour une soirée en famille",
+    ["Qui a vraiment cassé le vase", "Qui, dans la famille, mènerait l’enquête", "La recette de mamie et l’ingrédient qu’elle refuse d’avouer", "Toutes nos vacances en famille, classées par dégâts", "Les histoires de papa : on a vérifié", "Le dossier chauffage : qui a touché au thermostat ?", "Qui est l’enfant préféré ? Les preuves", "Le groupe de la famille en chiffres", "Les grands scandales de nos jeux de société", "Ce que maman entend à deux étages de distance", "Notre arbre généalogique, avec suspects", "Pourquoi c’est le chien qui commande"]
+   ],
+   [
+    "arbeit",
+    "Sujets pour le bureau et les soirées d’équipe",
+    ["Le frigo du bureau : une affaire non résolue", "Ces réunions qui tenaient dans un mail, tome un", "« Cordialement » et autres menaces", "L’imprimante est vivante : mes preuves", "Notre jargon, vu par des gens normaux", "Ce que votre café dit de vous", "La vie secrète de la salle de réunion", "Visite guidée du disque partagé, ne touchez à rien", "Avoir l’air occupé : niveau avancé", "Où est passée mon agrafeuse", "Si notre boîte était un feuilleton", "Toutes les excuses entendues un lundi"]
+   ],
+   [
+    "fest",
+    "Sujets pour un anniversaire, un EVJF ou un EVG",
+    ["La star de la soirée : enquête de moralité", "La personne que tu épouses : tout ce qu’on sait", "La demande en mariage, reconstituée en bonshommes bâtons", "La mariée connaît-elle bien la mariée ?", "Tes tenues à travers les âges : hommage", "Ce que tu dis quand tu crois que personne ne filme", "Les grands méfaits de la personne qui souffle les bougies", "Les dix prochaines années : prédictions et pénalités", "Ce que chacun apporte à cette amitié, en graphiques", "Le discours qu’on m’interdit de prononcer", "Tes passions, dans l’ordre où tu les as abandonnées", "Qui danse vraiment le mieux dans ce groupe"]
+   ],
+   [
+    "rangliste",
+    "Classements et grands débats",
+    ["Le meilleur plat de pommes de terre : tournoi à élimination", "Le meilleur truc à grignoter de tous les temps", "Les fromages, classés par caractère", "Les quatre saisons, avec insultes", "Aller à la boulangerie en pyjama : pour et contre", "Quel méchant de cinéma avait raison", "Hublot ou couloir : le procès", "Les tâches ménagères : laquelle est la méchante", "Les jeux de société, classés par amitiés brisées", "Les pires chansons pour un ascenseur en panne", "Le meilleur jour de la semaine n’est pas celui que vous croyez", "Les dix meilleures odeurs, sans discussion"]
+   ]
+  ]
+ },
+ "it": {
+  "slug": "serata-powerpoint",
+  "fuss": "Serata PowerPoint",
+  "title": "Serata PowerPoint: 96 idee divertenti con le slide",
+  "description": "Serata PowerPoint tra amici: scrivi un nome, scegli un reato e le slide sono pronte. 96 temi divertenti e karaoke PowerPoint. Gratis, senza registrazione.",
+  "h1": "Serata PowerPoint: porta i tuoi amici in tribunale",
+  "lead": "Scrivi un nome, scegli un reato. Le slide sono pronte prima della pizza: prove, testimoni, alibi e voto della giuria. Gratis e senza registrazione.",
+  "btn": "Avvia la presentazione",
+  "start_alt": "Slide su uno schermo: Il popolo contro Andrea. Furto di patatine: 38 capi d’accusa.",
+  "werk": {"h": "Il caso, slide per slide", "p": "Tocca una slide e cambia quello che vuoi. La nota sotto ti dice come leggerla senza ridere."},
+  "themen": {
+   "h": "96 idee per una serata PowerPoint, in ordine di divano",
+   "p": "Scegli un tema e avrai una presentazione completa, con un grafico che nessuno ha controllato. Poi cambia le slide finché non parlano delle persone nella stanza."
+  },
+  "kara": {
+   "h": "Karaoke PowerPoint: le slide le scopri insieme a noi",
+   "p": "Una persona si alza e fa una presentazione. Le slide sono nuove per tutti, anche per chi parla. Non serve preparare niente, e sono i cinque minuti più divertenti della serata.",
+   "regeln": [
+    ["Niente sbirciate", "Il tema resta sigillato finché la lampada è spenta. Fare le prove è barare."],
+    ["La miccia brucia", "Quindici, venti o trenta secondi per slide. Quando la miccia finisce arriva la prossima, che tu abbia finito o no."],
+    ["Sei tu a saperne di più", "Non dire mai che non ne sai niente. Di’ «come si vede chiaramente qui» e indica qualcosa."],
+    ["Una frase per slide", "Non si salta niente e non si torna indietro. Una slide che non ha senso va spiegata con più convinzione."],
+    ["Decide la sala", "Alla fine votano tutti: ci crediamo o no. Chi mente meglio sceglie la prossima canzone."]
+   ],
+   "btn": "Prepara un giro di karaoke"
+  },
+  "abend": {
+   "h": "Organizzare una serata PowerPoint in sei passi",
+   "l": [
+    ["Invita da quattro a otto persone", "Con cinque minuti a testa e qualche litigio in mezzo, sei presentazioni riempiono due ore. Oltre le otto, qualcuno si annoia."],
+    ["Dai a tutti la stessa regola", "Un tema, cinque minuti, non si legge dal telefono. Manda la lista dei 96 temi insieme all’invito: così nessuno potrà dire che gli mancavano le idee."],
+    ["Decidi che cosa resta fuori", "Nelle slide ci va solo quello di cui può ridere anche chi è sotto accusa. Aspetto fisico, ex, soldi e salute restano fuori. Nel dubbio, taglia."],
+    ["Passa allo schermo grande", "Collega il computer alla TV con un cavo HDMI o trasmetti la scheda del browser. Questa pagina va a schermo intero in qualsiasi browser: PowerPoint non serve a nessuno."],
+    ["Estrai l’ordine da un’insalatiera", "La prima persona che ride durante una presentazione parla dopo. La sala resta sorprendentemente seria."],
+    ["Alla fine si vota", "Prova migliore, alibi peggiore, sciocchezza più convincente. Chi vince sceglie la prossima data, chi perde porta il ghiaccio."]
+   ],
+   "auch": "Per altre serate dello stesso tipo:"
+  },
+  "alt": {
+   "h": "In salotto si proiettano immagini da un pezzo",
+   "p": "È cambiato l’apparecchio. La zia che si addormenta in terza fila, no.",
+   "zug": "Far scorrere le lastre di vetro nella lanterna",
+   "zug_p": "Tira la striscia e porta l’immagine successiva nella luce, come i bambini nel 1902.",
+   "l": [
+    ["Prima del 1900", "Conferenzieri ambulanti riempiono le sale con una lanterna magica, lastre di vetro dipinte e una bacchetta. Fino a mille persone vengono a guardare immagini e a farsi dire che cosa significano.", "British Academy", "https://www.thebritishacademy.ac.uk/publishing/review/5/through-glass-brightly-magic-lantern-history/"],
+    ["1902", "A Norimberga il fabbricante di giocattoli Bing vende una lanterna per bambini chiamata «Gnom». Arriva con una lampada a petrolio e sei lastre di vetro, per mezzo marco. Da quel momento il salotto è una sala conferenze.", "Catalogo Bing del 1902", "https://archive.org/stream/BingOptischeSpielwaaren1902Images/Bing_Optische_Spielwaaren_1902_djvu.txt"],
+    ["2006", "A Berlino la Zentrale Intelligenz Agentur fa salire la gente sul palco a presentare slide che non ha mai visto. È nato il karaoke PowerPoint.", "Libro bianco sul karaoke PowerPoint, in tedesco", "https://kapopo.de/wp-content/uploads/Whitepaper_PowerPoint-Karaoke.pdf"],
+    ["2012", "In Canada tre studenti dell’Università di Waterloo invitano gli amici a una serata chiamata «Drink, Talk & Learn». Ognuno porta delle slide su quello che gli frulla in testa.", "CNN, via CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"],
+    ["2020", "Nessuno può più andare a trovare nessuno, e così gli amici condividono lo schermo invece delle patatine. La serata PowerPoint passa in videochiamata, e ci resta.", "CNN, via CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"]
+   ]
+  },
+  "fakten_h": "Che cosa ottieni",
+  "fakten": [
+   ["Processi", "Dodici reati pronti, più uno che inventi tu"],
+   ["Temi", "96 in otto gruppi, ognuno con le sue slide"],
+   ["Durata", "Da cinque a otto minuti a presentazione"],
+   ["Ti serve", "Un browser. Con una TV o un proiettore è ancora meglio"],
+   ["Il file", ".pptx con le note, per PowerPoint, Presentazioni Google e Keynote"],
+   ["Prezzo", "Gratis, senza registrazione. L’ultima slide è pubblicità per il nostro gioco, puoi toglierla"]
+  ],
+  "faq_h": "Domande sulla serata PowerPoint",
+  "faq": [
+   {
+    "q": "Che cos’è una serata PowerPoint?",
+    "a": "Un gruppo di amici si ritrova e ognuno fa una piccola presentazione, con le slide, su qualcosa che non ha nessuna importanza. Più il tono è serio, meglio è. Funziona in salotto, a un compleanno o in videochiamata."
+   },
+   {
+    "q": "Quali sono i temi giusti per una serata PowerPoint?",
+    "a": "Quelli che parlano delle persone nella stanza o su cui tutti hanno un’opinione: chi resisterebbe una settimana senza telefono, che zuppa è ognuno di voi, arancino o arancina. In questa pagina ce ne sono 96, e ognuno ha già le sue slide."
+   },
+   {
+    "q": "Quanto deve durare una presentazione?",
+    "a": "Cinque minuti. Il processo di questa pagina ne dura circa sei, se lo fai bene e con la pausa per la giuria. Dopo otto minuti anche la battuta migliore guarda l’orologio."
+   },
+   {
+    "q": "Serve PowerPoint?",
+    "a": "No. La presentazione parte qui, nel browser, a schermo intero, con audio e note. Se preferisci un file, scarica le slide e aprile in PowerPoint, Presentazioni Google o Keynote."
+   },
+   {
+    "q": "Come apro il file in Presentazioni Google?",
+    "a": "Apri Presentazioni Google, scegli File, poi Apri, poi Carica, e seleziona il file scaricato. Si può modificare tutto. Le animazioni possono essere un po’ diverse."
+   },
+   {
+    "q": "Che cos’è il karaoke PowerPoint?",
+    "a": "Si fa una presentazione con slide mai viste prima. La pagina estrae un tema a caso, lo tiene sigillato fino al tuo turno e va avanti da sola mentre brucia una miccia. Un titolo e sei slide bastano e avanzano."
+   },
+   {
+    "q": "Come mostro le slide sulla TV?",
+    "a": "Il modo più sicuro è un cavo HDMI tra computer e TV. Senza cavo, usa la funzione «Trasmetti» del browser o duplica lo schermo del telefono, poi tocca «Avvia la presentazione»."
+   },
+   {
+    "q": "Che fine fanno i nomi e le foto?",
+    "a": "Restano sul tuo dispositivo. Le slide si compongono nel browser e non viene caricato niente. Se condividi il link, i nomi e i tuoi testi stanno nel link stesso, nella parte che non viene mai inviata a un server."
+   },
+   {
+    "q": "Come si evita di essere cattivi?",
+    "a": "Accusa le persone di piccole cose di cui in segreto vanno fiere: patatine rubate, 41 piante, un ritardo con il caffè freddo in mano. Se chi è sotto accusa ride più forte di tutti, hai fatto centro."
+   }
+  ],
+  "auf_fest": "Nessuno ha voglia di recitare una parte? Allora metti sotto processo qualcuno degli invitati, con le slide già pronte:",
+  "klein": "PowerPoint è un marchio di Microsoft. Questa pagina non ha alcun legame con Microsoft. Le persone nelle slide sono inventate, finché non scrivi un nome. Immagini: scene dipinte, create con l’aiuto di un’IA.",
+  "schluss_h": "Il prossimo caso è successo davvero",
+  "ui": {
+   "eigen_ph": "Reati contro il divano",
+   "arten": {"fall": "Un processo", "thema": "Un discorso", "kara": "Karaoke"},
+   "arten_l": "Che cosa presenti?",
+   "satz": "{name} va a processo per {tat}.",
+   "satz_t": "{p} presenta: {thema}",
+   "satz_k": "Sul palco {leute}. Temi: {pool}. Tempo per slide: {takt}.",
+   "name": "Nome sul banco degli imputati",
+   "themaname": "Il tema",
+   "dias": "Tutte le slide",
+   "foto_l": "Foto per il banco degli imputati. Trascinala per spostarla.",
+   "tat": "Il reato",
+   "wurf": "Estrai un altro reato",
+   "eigen": "Un reato tutto tuo",
+   "leute": "Chi sale sul palco? Separa i nomi con una virgola",
+   "leute_ph": "Andrea, Celeste, Fede",
+   "takt": "Tempo per slide",
+   "sek": "{n} secondi",
+   "pool": "Temi",
+   "pool_l": ["di tutto un po’", "gli amici", "niente di serio", "il crimine", "l’amore", "la famiglia", "il lavoro", "chi festeggia", "le classifiche"],
+   "los": "Avvia la presentazione",
+   "datei": "Scarica come .pptx",
+   "bauen": "Creo il file…",
+   "gebaut": "Fatto. {name} è tra i tuoi download.",
+   "fehler": "Non ha funzionato. Riprova.",
+   "mehr": "Cambia il testo, aggiungi una foto",
+   "mehr_k": "Non si sbircia: le slide le vedrai insieme a tutti gli altri.",
+   "vor": "Slide successiva",
+   "zurueck": "Slide precedente",
+   "zahl": "Slide {i} di {n}",
+   "wer": "Le persone",
+   "p": "Presenta",
+   "a": "Primo testimone",
+   "b": "Secondo testimone",
+   "foto": "Aggiungi una foto",
+   "foto_neu": "Un’altra foto",
+   "foto_weg": "Togli",
+   "foto_nah": "Zoom",
+   "foto_p": "La foto resta sul tuo dispositivo. Entra nella presentazione e nel file, non nel link.",
+   "foto_fehl": "Impossibile leggere questo file come immagine.",
+   "alle12": "Tutti i 12 temi",
+   "texte": "In questa slide",
+   "feld": "Testo {n}",
+   "laenge": "Lunghezza della barra «{t}»",
+   "raus": "Non mostrare questa slide",
+   "nichts": "Qui non c’è niente da scrivere. Goditela.",
+   "notiz": "Come dirlo",
+   "original": "Testo originale",
+   "neu": "Ricomincia da capo",
+   "neu_frage": "Tutto quello che hai scritto verrà cancellato. Tocca ancora una volta per confermare.",
+   "link": "Convoca {N}",
+   "link_t": "Copia il link",
+   "kopiert": "Il link è negli appunti. I nomi e i tuoi testi stanno nel link stesso, noi non salviamo niente.",
+   "link_text": "Convocazione in tribunale per {N}.",
+   "spick": "Stampa il bigliettino",
+   "thema": "Crea le slide",
+   "thema_da": "Le slide per «{t}» sono pronte.",
+   "wuerfel": "Estrai un tema",
+   "noch": "Estrai di nuovo",
+   "heute": "Il tuo tema di stasera",
+   "schau": "Presentazione",
+   "ende": "Chiudi la presentazione",
+   "notizen": "Note",
+   "ton": "Audio",
+   "ton_aus": "Audio disattivato",
+   "voll": "Schermo intero",
+   "pause": "Pausa",
+   "weiter": "Riprendi",
+   "tipp": "Frecce, barra spaziatrice, tocco o trascinamento. N mostra le note, Esc chiude la presentazione.",
+   "tipp_finger": "Tocca per andare avanti, trascina verso destra per tornare indietro. I tre puntini mostrano i comandi.",
+   "dreh": "Gira la slide",
+   "danach": "Poi",
+   "hand": "Tocca una carta per ogni mano alzata.",
+   "hand_weg": "Una in meno",
+   "urteil": "Emetti il verdetto",
+   "echt_los": "Gioca gratis all’atto I",
+   "lampe": "Accendi la lampada",
+   "dran": "Prossimo turno: {N}",
+   "wieder": "Un altro giro",
+   "kara_datei": "Karaoke PowerPoint",
+   "post_h": "{N}, hai ricevuto una convocazione",
+   "post_p": "Qualcuno ha aperto un fascicolo contro di te, e ci sono le slide. Meglio sedersi.",
+   "post_von": "{P} ha aperto un fascicolo contro di te, e ci sono le slide. Meglio sedersi.",
+   "post_los": "Apri il fascicolo",
+   "post_zurueck": "Apri un fascicolo contro {P}",
+   "post_neu": "Apri un fascicolo tutto tuo",
+   "post_t_h": "Invito a una presentazione",
+   "post_t_p": "Il tema: «{T}». Le domande alla fine, per favore.",
+   "post_kaputt": "Questo link è incompleto. Fattelo mandare di nuovo o apri un fascicolo tutto tuo.",
+   "ohnejs": "Per creare le slide la pagina ha bisogno di JavaScript. I 96 temi, le regole e i consigli qui sotto funzionano anche senza."
+  },
+  "beispiel": {"N": "Andrea", "P": "", "A": "Celeste", "B": "Fede", "S": "Alex"},
+  "folge": ["fall", "thema", "kara"],
+  "taten": [
+   ["pommes", "furto di patatine"],
+   ["unterwegs", "un falso «Sto arrivando!»"],
+   ["sprach", "un vocale di nove minuti"],
+   ["ende", "spoiler"],
+   ["gelesen", "un «visualizzato» senza risposta"],
+   ["decke", "furto di piumone"],
+   ["leer", "un cartone vuoto in frigo"],
+   ["regeln", "regole inventate a metà partita"],
+   ["schlaf", "una dormita durante il film"],
+   ["pflanze", "una quarantunesima pianta"],
+   ["mail", "una riunione al posto di una mail"],
+   ["singen", "parole inventate a squarciagola"],
+   ["eigen", "altro…"]
+  ],
+  "gruppen": [
+   [
+    "freunde",
+    "Idee per presentazioni tra amici",
+    ["Per cosa finirebbe in prigione ognuno di noi", "Il nostro gruppo: analisi della scena del crimine", "Se rapinassimo una banca: chi fa che cosa", "Che zuppa sei, e non si accettano ricorsi", "La foto peggiore di ognuno dei presenti", "Come rispondete al telefono: studio sul campo", "Le scuse per i ritardi, in ordine di faccia tosta", "Chi di noi vincerebbe un reality, con le quote", "I vostri segnali d’allarme, prove alla mano", "Premi che nessuno ha chiesto", "La serata di cui non si parla: ricostruzione", "Chi resisterebbe una settimana senza telefono"]
+   ],
+   [
+    "lustig",
+    "Argomenti divertenti, senza preparazione",
+    ["Gli uccelli stanno tramando qualcosa", "Arancino o arancina: la sentenza definitiva", "Cose che tecnicamente sono zuppa", "Le patate, classificate per forma", "La sedia migliore di questa casa", "Animali che sarebbero bravissimi in ufficio", "Che cosa ha visto il piccione", "Perché la Luna è sopravvalutata", "La vita segreta della musica da ascensore", "Porte che tutti spingono e che vanno tirate", "Breve storia dei miei peggiori tagli di capelli", "Che cosa fanno le nuvole dopo il lavoro"]
+   ],
+   [
+    "krimi",
+    "Argomenti da giallo, senza feriti",
+    ["Il mio alibi perfetto, slide per slide", "Il caso della lasagna scomparsa", "Qui hanno tutti un movente", "Non è stato il maggiordomo: arringa", "La mia cronologia di ricerca, letta in tribunale", "Reati che si possono commettere in accappatoio", "Perché non dovreste mai chiamarmi a testimoniare", "Il gatto sa qualcosa", "Come si indagava prima delle impronte digitali", "Gli indizi che lasciano in giro i miei vicini", "I grandi detective, classificati per cappotto", "Come avrei risolto tutto già nel primo atto"]
+   ],
+   [
+    "paare",
+    "Argomenti per le coppie",
+    ["Il nostro primo appuntamento, raccontato dalle due parti", "Quello che dici nel sonno, con i sottotitoli", "Il piumone: un conflitto di confine", "Dove sono finiti tutti i calzini", "Tutte le volte che avevi ragione (presentazione breve)", "Tutte le volte che avevo ragione io (portate la cena)", "La lavastoviglie: perché fa fede il mio metodo", "Quello che ordini e quello che mangi dal mio piatto", "Le prossime vacanze: tre opzioni, una sola giusta", "«No no, tutto bene»: uno studio di cinque anni", "Come ci siamo conosciuti: la versione lunga", "Perché ci serve un cane: arringa finale"]
+   ],
+   [
+    "familie",
+    "Argomenti per una serata in famiglia",
+    ["Chi ha rotto davvero il vaso", "Chi in famiglia guiderebbe le indagini", "Il ragù della nonna e l’ingrediente che non confessa", "Tutte le vacanze di famiglia, in ordine di danni", "Le storie di papà: abbiamo verificato", "Il caso del termostato: chi l’ha toccato?", "Chi è il cocco di casa? Le prove", "Il gruppo di famiglia in cifre", "I grandi scandali dei nostri giochi da tavolo", "Quello che la mamma sente a due piani di distanza", "Il nostro albero genealogico, con i sospettati", "Perché qui comanda il cane"]
+   ],
+   [
+    "arbeit",
+    "Argomenti per l’ufficio e le serate tra colleghi",
+    ["Il frigo dell’ufficio: un caso irrisolto", "Riunioni che potevano essere una mail, volume uno", "«Cordiali saluti» e altre minacce", "La stampante è viva: le mie prove", "Il nostro gergo, visto dalle persone normali", "Che cosa dice di te il tuo caffè", "La vita segreta della sala riunioni", "Visita guidata alla cartella condivisa, non toccate niente", "Sembrare impegnati: corso avanzato", "Dov’è finita la mia spillatrice", "Se il nostro ufficio fosse una telenovela", "Tutte le scuse sentite di lunedì"]
+   ],
+   [
+    "fest",
+    "Argomenti per un compleanno o un addio al nubilato o celibato",
+    ["Chi festeggia oggi: indagine sulla condotta", "La persona che stai per sposare: tutto quello che sappiamo", "La proposta di matrimonio, ricostruita con gli omini stilizzati", "Quanto si conosce davvero la sposa?", "I tuoi look negli anni: un omaggio", "Quello che dici quando credi che nessuno stia filmando", "I grandi misfatti di chi spegne le candeline", "I prossimi dieci anni: previsioni e penali", "Che cosa porta ognuno in questa amicizia, in grafici", "Il discorso che mi hanno vietato di fare", "Le tue passioni, nell’ordine in cui le hai mollate", "Chi balla davvero meglio in questo gruppo"]
+   ],
+   [
+    "rangliste",
+    "Classifiche e grandi dibattiti",
+    ["Il piatto di patate migliore: torneo a eliminazione", "L’ananas sulla pizza: ultimo grado di giudizio", "I formaggi, classificati per carattere", "Le quattro stagioni, con insulti", "Andare al bar in pigiama: pro e contro", "Quale cattivo del cinema aveva ragione", "Finestrino o corridoio: il processo", "Le faccende di casa: qual è la cattiva", "I giochi da tavolo, per amicizie distrutte", "Le canzoni peggiori per un ascensore bloccato", "Il giorno migliore della settimana non è quello che credi", "I dieci odori migliori, senza discussioni"]
+   ]
+  ]
+ },
+ "es": {
+  "slug": "noche-de-powerpoint",
+  "fuss": "Noche de PowerPoint",
+  "title": "Noche de PowerPoint: 96 temas divertidos para exponer",
+  "description": "Noche de PowerPoint con amigos: escribe un nombre, elige un delito y las diapositivas están listas. 96 temas divertidos y karaoke PowerPoint. Gratis.",
+  "h1": "Noche de PowerPoint: lleva a tus amigos a juicio",
+  "lead": "Escribe un nombre, elige un delito. Las diapositivas están listas antes que la pizza: pruebas, testigos, coartada y voto del jurado. Gratis y sin registro.",
+  "btn": "Empezar la presentación",
+  "start_alt": "Diapositiva en una pantalla: El pueblo contra Cris. Robo de patatas fritas: 38 cargos.",
+  "werk": {"h": "El caso, diapositiva a diapositiva", "p": "Toca una diapositiva y cambia lo que quieras. La nota de abajo te dice cómo leerla sin reírte."},
+  "themen": {
+   "h": "96 ideas para una noche de PowerPoint, ordenadas por sofá",
+   "p": "Elige un tema y tendrás una charla completa, con un gráfico que nadie ha comprobado. Luego cambia las diapositivas hasta que hablen de la gente que hay en la sala."
+  },
+  "kara": {
+   "h": "Karaoke PowerPoint: tú ves las diapositivas a la vez que nosotros",
+   "p": "Una persona se levanta y da una charla. Las diapositivas son nuevas para todo el mundo, también para quien habla. No hay que preparar nada, y son los cinco minutos más divertidos de la noche.",
+   "regeln": [
+    ["Nadie mira antes", "El tema sigue sellado hasta que se encienda la lámpara. Ensayar es hacer trampa."],
+    ["La mecha se quema", "Quince, veinte o treinta segundos por diapositiva. Cuando se acaba la mecha, llega la siguiente, hayas terminado o no."],
+    ["Aquí mandas tú", "Nunca digas que no tienes ni idea. Di «como se ve claramente aquí» y señala algo."],
+    ["Una frase por diapositiva", "No se salta nada y no se vuelve atrás. Una diapositiva que no tiene sentido se explica con más seguridad."],
+    ["Decide la sala", "Al final vota todo el mundo: nos lo creemos o no. Quien mejor miente elige la siguiente canción."]
+   ],
+   "btn": "Preparar una ronda de karaoke"
+  },
+  "abend": {
+   "h": "Organizar una noche de PowerPoint en seis pasos",
+   "l": [
+    ["Invita a entre cuatro y ocho personas", "Con cinco minutos por charla y alguna discusión en medio, seis charlas llenan dos horas. A partir de ocho personas, alguien se aburre."],
+    ["Dales a todos la misma regla", "Un tema, cinco minutos, no se lee del teléfono. Manda la lista de los 96 temas con la invitación: así nadie podrá decir que no se le ocurría nada."],
+    ["Decide qué se queda fuera", "En las diapositivas solo va aquello de lo que también se puede reír la persona acusada. El físico, los ex, el dinero y la salud se quedan fuera. Si dudas, quítalo."],
+    ["Pásalo a la pantalla grande", "Conecta el ordenador a la tele con un cable HDMI o envía la pestaña del navegador. Esta página se ve a pantalla completa en cualquier navegador: nadie necesita PowerPoint."],
+    ["Saca el orden de una ensaladera", "La primera persona que se ría durante una charla sale después. La sala se mantiene sorprendentemente seria."],
+    ["Votad al final", "Mejor prueba, peor coartada, disparate más convincente. Quien gana elige la próxima fecha, quien pierde trae el hielo."]
+   ],
+   "auch": "Para otras noches de este tipo:"
+  },
+  "alt": {
+   "h": "En el salón se proyectan imágenes desde hace mucho",
+   "p": "El aparato ha cambiado. La tía que se duerme en la tercera fila, no.",
+   "zug": "Pasar las placas de cristal por la linterna",
+   "zug_p": "Tira de la tira y lleva la siguiente imagen a la luz, como los niños en 1902.",
+   "l": [
+    ["Antes de 1900", "Conferenciantes ambulantes llenan salas con una linterna mágica, placas de cristal pintadas y un puntero. Acuden hasta mil personas para ver imágenes y para que alguien les diga qué significan.", "British Academy", "https://www.thebritishacademy.ac.uk/publishing/review/5/through-glass-brightly-magic-lantern-history/"],
+    ["1902", "En Núremberg, el fabricante de juguetes Bing vende una linterna para niños llamada «Gnom». Viene con una lámpara de petróleo y seis placas de cristal, por medio marco. Desde entonces, el salón es una sala de conferencias.", "Catálogo de Bing de 1902", "https://archive.org/stream/BingOptischeSpielwaaren1902Images/Bing_Optische_Spielwaaren_1902_djvu.txt"],
+    ["2006", "En Berlín, la Zentrale Intelligenz Agentur sube a gente a un escenario para presentar diapositivas que no ha visto nunca. Nace el karaoke PowerPoint.", "Libro blanco sobre el karaoke PowerPoint, en alemán", "https://kapopo.de/wp-content/uploads/Whitepaper_PowerPoint-Karaoke.pdf"],
+    ["2012", "En Canadá, tres estudiantes de la Universidad de Waterloo invitan a sus amigos a una noche llamada «Drink, Talk & Learn». Cada cual lleva diapositivas sobre lo que le ronda por la cabeza.", "CNN, vía CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"],
+    ["2020", "Ya nadie puede visitar a nadie, así que los amigos comparten la pantalla en vez de las patatas. La noche de PowerPoint se pasa a la videollamada, y ahí se queda.", "CNN, vía CTV News", "https://www.ctvnews.ca/lifestyle/powerpoint-parties-are-still-bringing-friends-together-one-hyper-specific-subject-at-a-time-1.6821696"]
+   ]
+  },
+  "fakten_h": "Lo que consigues",
+  "fakten": [
+   ["Juicios", "Doce delitos listos para usar, más uno que inventas tú"],
+   ["Temas", "96 en ocho grupos, cada uno con sus propias diapositivas"],
+   ["Duración", "De cinco a ocho minutos por charla"],
+   ["Necesitas", "Un navegador. Con una tele o un proyector, mejor todavía"],
+   ["El archivo", ".pptx con notas, para PowerPoint, Presentaciones de Google y Keynote"],
+   ["Precio", "Gratis, sin registro. La última diapositiva es publicidad de nuestro juego, puedes quitarla"]
+  ],
+  "faq_h": "Preguntas sobre la noche de PowerPoint",
+  "faq": [
+   {
+    "q": "¿Qué es una noche de PowerPoint?",
+    "a": "Un grupo de amigos se junta y cada cual da una pequeña charla, con diapositivas, sobre algo que no tiene ninguna importancia. Cuanto más serio el tono, mejor. Funciona en un salón, en un cumpleaños o por videollamada."
+   },
+   {
+    "q": "¿Qué temas van bien para una noche de PowerPoint?",
+    "a": "Los que hablan de la gente que hay en la sala o sobre los que todo el mundo opina: quién aguantaría una semana sin teléfono, qué sopa eres, la tortilla con o sin cebolla. En esta página hay 96, y cada uno viene con sus diapositivas."
+   },
+   {
+    "q": "¿Cuánto debe durar una charla?",
+    "a": "Cinco minutos. El juicio de esta página dura unos seis si lo haces bien, con la pausa para el jurado. A los ocho minutos, hasta el mejor chiste mira el reloj."
+   },
+   {
+    "q": "¿Hace falta PowerPoint?",
+    "a": "No. La presentación empieza aquí, en tu navegador, a pantalla completa, con sonido y notas. Si prefieres un archivo, descarga las diapositivas y ábrelas en PowerPoint, Presentaciones de Google o Keynote."
+   },
+   {
+    "q": "¿Cómo abro el archivo en Presentaciones de Google?",
+    "a": "Abre Presentaciones de Google, elige Archivo, luego Abrir, luego Subir, y selecciona el archivo descargado. Se puede editar todo. Las animaciones pueden ser un poco distintas."
+   },
+   {
+    "q": "¿Qué es el karaoke PowerPoint?",
+    "a": "Das una charla con diapositivas que no has visto nunca. La página saca un tema al azar, lo mantiene sellado hasta tu turno y avanza sola mientras se quema una mecha. Con un título y seis diapositivas basta y sobra."
+   },
+   {
+    "q": "¿Cómo pongo las diapositivas en la tele?",
+    "a": "Lo más seguro es un cable HDMI entre el ordenador y la tele. Sin cable, usa la función «Enviar» del navegador o duplica la pantalla del teléfono, y luego toca «Empezar la presentación»."
+   },
+   {
+    "q": "¿Qué pasa con los nombres y las fotos?",
+    "a": "Se quedan en tu dispositivo. Las diapositivas se montan en tu navegador y no se sube nada. Si compartes el enlace, los nombres y tus textos van dentro del propio enlace, en la parte que nunca se envía a ningún servidor."
+   },
+   {
+    "q": "¿Cómo evitar que haga daño?",
+    "a": "Acusa a la gente de cosas pequeñas de las que en secreto presume: patatas robadas, 41 plantas, llegar tarde con un café con hielo en la mano. Si quien más se ríe es la persona acusada, lo has hecho bien."
+   }
+  ],
+  "auf_fest": "¿Nadie quiere interpretar un papel? Pues sienta en el banquillo a alguien del grupo, con las diapositivas ya hechas:",
+  "klein": "PowerPoint es una marca de Microsoft. Esta página no tiene ninguna relación con Microsoft. Las personas de las diapositivas son inventadas mientras no escribas un nombre. Imágenes: escenas pintadas, creadas con ayuda de una IA.",
+  "schluss_h": "El próximo caso ocurrió de verdad",
+  "ui": {
+   "eigen_ph": "Delitos contra el sofá",
+   "arten": {"fall": "Un juicio", "thema": "Una charla", "kara": "Karaoke"},
+   "arten_l": "¿Qué vas a presentar?",
+   "satz": "{name} va a juicio por {tat}.",
+   "satz_t": "{p} presenta: {thema}",
+   "satz_k": "Salen a escena {leute}. Temas: {pool}. Tiempo por diapositiva: {takt}.",
+   "name": "Nombre en el banquillo",
+   "themaname": "El tema",
+   "dias": "Todas las diapositivas",
+   "foto_l": "Foto para el banquillo. Arrástrala para moverla.",
+   "tat": "El delito",
+   "wurf": "Sacar otro delito",
+   "eigen": "Un delito de tu cosecha",
+   "leute": "¿Quién sale a escena? Separa los nombres con comas",
+   "leute_ph": "Cris, Noa, Álex",
+   "takt": "Tiempo por diapositiva",
+   "sek": "{n} segundos",
+   "pool": "Temas",
+   "pool_l": [
+    "un poco de todo",
+    "los amigos",
+    "nada en concreto",
+    "el crimen",
+    "el amor",
+    "la familia",
+    "el trabajo",
+    "la estrella de la noche",
+    "las clasificaciones"
+   ],
+   "los": "Empezar la presentación",
+   "datei": "Descargar en .pptx",
+   "bauen": "Creando el archivo…",
+   "gebaut": "Listo. {name} está en tus descargas.",
+   "fehler": "No ha funcionado. Inténtalo otra vez.",
+   "mehr": "Cambiar el texto, añadir una foto",
+   "mehr_k": "No se vale mirar: verás las diapositivas a la vez que los demás.",
+   "vor": "Diapositiva siguiente",
+   "zurueck": "Diapositiva anterior",
+   "zahl": "Diapositiva {i} de {n}",
+   "wer": "Las personas",
+   "p": "Presenta",
+   "a": "Primer testigo",
+   "b": "Segundo testigo",
+   "foto": "Añadir una foto",
+   "foto_neu": "Otra foto",
+   "foto_weg": "Quitar",
+   "foto_nah": "Zoom",
+   "foto_p": "La foto se queda en tu dispositivo. Entra en la presentación y en el archivo, no en el enlace.",
+   "foto_fehl": "No se ha podido leer este archivo como imagen.",
+   "alle12": "Los 12 temas",
+   "texte": "En esta diapositiva",
+   "feld": "Texto {n}",
+   "laenge": "Longitud de la barra «{t}»",
+   "raus": "No mostrar esta diapositiva",
+   "nichts": "Aquí no hay nada que escribir. Disfrútala.",
+   "notiz": "Cómo decirlo",
+   "original": "Texto original",
+   "neu": "Empezar de nuevo",
+   "neu_frage": "Se borrará todo lo que has escrito. Toca otra vez para confirmar.",
+   "link": "Enviar a {N}",
+   "link_t": "Copiar el enlace",
+   "kopiert": "El enlace está en tu portapapeles. Los nombres y tus textos van dentro del propio enlace, nosotros no guardamos nada.",
+   "link_text": "Citación judicial para {N}.",
+   "spick": "Imprimir la chuleta",
+   "thema": "Hacer las diapositivas",
+   "thema_da": "Las diapositivas de «{t}» están listas.",
+   "wuerfel": "Sacar un tema al azar",
+   "noch": "Sacar otro",
+   "heute": "Tu tema de esta noche",
+   "schau": "Presentación",
+   "ende": "Cerrar la presentación",
+   "notizen": "Notas",
+   "ton": "Sonido",
+   "ton_aus": "Sonido apagado",
+   "voll": "Pantalla completa",
+   "pause": "Pausa",
+   "weiter": "Seguir",
+   "tipp": "Flechas, barra espaciadora, tocar o deslizar. N muestra las notas, Esc cierra la presentación.",
+   "tipp_finger": "Toca para avanzar, desliza hacia la derecha para volver. Los tres puntos muestran los controles.",
+   "dreh": "Girar la diapositiva",
+   "danach": "Después",
+   "hand": "Toca una tarjeta por cada mano levantada.",
+   "hand_weg": "Una menos",
+   "urteil": "Dictar sentencia",
+   "echt_los": "Jugar gratis al acto I",
+   "lampe": "Encender la lámpara",
+   "dran": "Siguiente turno: {N}",
+   "wieder": "Otra ronda",
+   "kara_datei": "Karaoke PowerPoint",
+   "post_h": "{N}, tienes una citación",
+   "post_p": "Alguien ha montado un caso contra ti, y hay diapositivas. Mejor que te sientes.",
+   "post_von": "{P} ha montado un caso contra ti, y hay diapositivas. Mejor que te sientes.",
+   "post_los": "Abrir el expediente",
+   "post_zurueck": "Montar un caso contra {P}",
+   "post_neu": "Montar tu propio caso",
+   "post_t_h": "Invitación a una charla",
+   "post_t_p": "El tema: «{T}». Las preguntas, al final, por favor.",
+   "post_kaputt": "Este enlace está incompleto. Pide que te lo manden otra vez o monta tu propio caso.",
+   "ohnejs": "Para hacer las diapositivas, la página necesita JavaScript. Los 96 temas, las reglas y los consejos de abajo funcionan sin él."
+  },
+  "beispiel": {"N": "Cris", "P": "", "A": "Noa", "B": "Álex", "S": "Leo"},
+  "folge": ["fall", "thema", "kara"],
+  "taten": [
+   ["pommes", "robo de patatas fritas"],
+   ["unterwegs", "un «¡Voy de camino!» falso"],
+   ["sprach", "un audio de nueve minutos"],
+   ["ende", "destripar el final"],
+   ["gelesen", "dejar en visto"],
+   ["decke", "robo de edredón"],
+   ["leer", "un cartón vacío en la nevera"],
+   ["regeln", "inventar reglas a media partida"],
+   ["schlaf", "una siesta en plena película"],
+   ["pflanze", "la planta número 41"],
+   ["mail", "una reunión en vez de un correo"],
+   ["singen", "cantar con la letra inventada"],
+   ["eigen", "otra cosa…"]
+  ],
+  "gruppen": [
+   [
+    "freunde",
+    "Ideas para presentar entre amigos",
+    ["Por qué acabaría en la cárcel cada persona de esta sala", "Nuestro grupo de chat: análisis de la escena del crimen", "Si atracáramos un banco: quién hace qué", "Qué sopa eres, y no se admiten recursos", "La peor foto de cada persona aquí presente", "Cómo contestáis al teléfono: estudio de campo", "Las excusas para llegar tarde, de menos a más cara dura", "Quién ganaría un concurso de telerrealidad, con las apuestas", "Vuestras señales de alarma, con pruebas", "Premios que nadie ha pedido", "La noche de la que no se habla: reconstrucción", "Quién aguantaría una semana sin teléfono"]
+   ],
+   [
+    "lustig",
+    "Temas divertidos para exponer, sin preparar nada",
+    ["Los pájaros traman algo", "La tortilla, con o sin cebolla: sentencia definitiva", "Cosas que técnicamente son sopa", "Las patatas, clasificadas por forma", "La mejor silla de este piso", "Animales que serían buenísimos en una oficina", "Lo que vio la paloma", "Por qué la Luna está sobrevalorada", "La vida secreta de la música de ascensor", "Puertas que todo el mundo empuja y hay que tirar", "Breve historia de mis peores cortes de pelo", "Qué hacen las nubes después del trabajo"]
+   ],
+   [
+    "krimi",
+    "Temas de crimen, sin heridos",
+    ["Mi coartada perfecta, diapositiva a diapositiva", "El caso de las croquetas desaparecidas", "Aquí todo el mundo tiene un móvil", "No fue el mayordomo: alegato final", "Mi historial de búsqueda, leído en el juzgado", "Delitos que se pueden cometer en albornoz", "Por qué nunca deberíais llamarme a declarar", "El gato sabe algo", "Cómo se investigaba antes de las huellas dactilares", "Las pistas que van dejando mis vecinos", "Los grandes detectives, clasificados por abrigo", "Cómo lo habría resuelto yo en el primer acto"]
+   ],
+   [
+    "paare",
+    "Temas para parejas",
+    ["Nuestra primera cita, contada por las dos partes", "Lo que dices en sueños, con subtítulos", "El edredón: un conflicto fronterizo", "Dónde están todos los calcetines", "Todas las veces que tenías razón (charla breve)", "Todas las veces que tenía razón yo (traed cena)", "El lavavajillas: por qué mi método es el oficial", "Lo que pides y lo que comes de mi plato", "Las próximas vacaciones: tres opciones, una buena", "«No, si no pasa nada»: un estudio de cinco años", "Cómo nos conocimos: la versión larga", "Por qué necesitamos un perro: alegato final"]
+   ],
+   [
+    "familie",
+    "Temas para una noche en familia",
+    ["Quién rompió de verdad el jarrón", "Quién de la familia llevaría la investigación", "La receta de la abuela y el ingrediente que no confiesa", "Todas las vacaciones en familia, ordenadas por daños", "Las historias de papá: las hemos comprobado", "El caso de la calefacción: ¿quién ha tocado el termostato?", "Quién es el ojito derecho de mamá: las pruebas", "El grupo de la familia en cifras", "Los grandes escándalos de nuestros juegos de mesa", "Lo que mamá oye a dos pisos de distancia", "Nuestro árbol genealógico, con sospechosos", "Por qué aquí manda el perro"]
+   ],
+   [
+    "arbeit",
+    "Temas para la oficina y las noches de equipo",
+    ["La nevera de la oficina: un caso sin resolver", "Reuniones que cabían en un correo, volumen uno", "«Un saludo» y otras amenazas", "La impresora está viva: mis pruebas", "Nuestra jerga, vista por gente normal", "Lo que tu café dice de ti", "La vida secreta de la sala de reuniones", "Visita guiada a la carpeta compartida, no toquéis nada", "Parecer ocupado: nivel avanzado", "Dónde está mi grapadora", "Si nuestra oficina fuera una telenovela", "Todas las excusas que se oyen un lunes"]
+   ],
+   [
+    "fest",
+    "Temas para un cumpleaños o una despedida",
+    ["La estrella de la noche: informe de conducta", "La persona con la que te casas: todo lo que sabemos", "La pedida de mano, reconstruida con monigotes", "¿Cuánto se conoce la novia a sí misma?", "Tus modelitos a lo largo de los años: homenaje", "Lo que dices cuando crees que nadie graba", "Las grandes fechorías de quien sopla las velas", "Los próximos diez años: pronósticos y multas", "Lo que aporta cada cual a esta amistad, en gráficos", "El discurso que me han prohibido dar", "Tus aficiones, en el orden en que las dejaste", "Quién baila mejor de verdad en este grupo"]
+   ],
+   [
+    "rangliste",
+    "Clasificaciones y grandes debates",
+    ["El mejor plato de patatas: eliminatoria directa", "La mejor tapa de todos los tiempos", "Los quesos, clasificados por carácter", "Las cuatro estaciones, con insultos", "Bajar a por el pan en pijama: a favor y en contra", "Qué villano del cine tenía razón", "Ventanilla o pasillo: el juicio", "Las tareas de casa: cuál es la mala", "Los juegos de mesa, por amistades rotas", "Las peores canciones para un ascensor averiado", "El mejor día de la semana no es el que crees", "Los diez mejores olores, sin discusión"]
+   ]
+  ]
+ }
+}
