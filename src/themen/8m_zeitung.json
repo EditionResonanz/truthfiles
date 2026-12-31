@@ -1,0 +1,1802 @@
+{
+ "id": "zeitung",
+ "bild": "lp/zeitung/titel",
+ "og": "lp/zeitung/{l}/og.jpg",
+ "de": {
+  "slug": "zeitung-erstellen",
+  "fuss": "Eigene Zeitung drucken",
+  "auf_fest": "Neben jedem Teller liegt die Zeitung von damals, und der Name in der Schlagzeile kommt dem Gast bekannt vor:",
+  "auf_plakat": "Eine ganze Titelseite gestalten",
+  "title": "Zeitung selbst gestalten: Dein Name auf der Titelseite",
+  "description": "Name eintippen, und eine alte Presse druckt deine Titelseite, mit eigenem Foto, als PDF, Bild oder Film. Dazu eine Zeitungsvorlage für Word. Kostenlos.",
+  "h1": "Zeitung selbst gestalten, mit deinem Namen in der Schlagzeile",
+  "lead": "Tipp einen Namen ein, lass die Presse anlaufen, und die Titelseite kommt aus dem Dunkel herangewirbelt. Elf Geschichten liegen druckfertig bereit, jede Zeile kannst du umschreiben.",
+  "btn": "Druck starten",
+  "kopf": {
+   "label": "Wer soll in die Schlagzeile?",
+   "ph": "Vorname",
+   "los": "Druck starten",
+   "klein": "Kostenlos und ohne Konto. Namen und Fotos werden nicht hochgeladen.",
+   "weiter": "oder gleich in die Setzerei",
+   "vorlage": "oder zur Vorlage für Word und Google Docs",
+   "alt": "Gemälde einer alten Rotationspresse im Lampenlicht. Auf der Papierbahn läuft eine Titelseite mit der Schlagzeile „Dein Name steht auf“."
+  },
+  "post": {
+   "h": "Extrablatt! {name} steht auf der Titelseite",
+   "p": "Jemand hat diese Zeitung für dich drucken lassen. Die Presse wartet nur noch auf dein Zeichen.",
+   "los": "Zeig her",
+   "neu": "Eine Zeitung zurückschicken",
+   "kaputt": "Diesem Link sind unterwegs ein paar Buchstaben verloren gegangen. Lass ihn dir bitte noch einmal schicken. Bis dahin kannst du deine eigene Zeitung drucken."
+  },
+  "werk": {
+   "h": "Die Setzerei",
+   "p": "Tippe eine Zeile auf der Zeitung an und schreib sie um. Alles andere steht auf dem Auftragszettel.",
+   "ohnejs": "Die Presse braucht JavaScript. Ohne kannst du die Beispiele ansehen und die leeren Vorlagen drucken.",
+   "zettel": "Auftragszettel",
+   "anlass": "Was ist passiert?",
+   "name": "Name",
+   "name2": "Zweiter Name",
+   "geb": "Geburtsdatum",
+   "zeit": "Wann?",
+   "ort": "Wo?",
+   "kopf": "Schlagzeile",
+   "eigen": "selbst schreiben",
+   "bild": "Bild",
+   "foto": "Eigenes Foto nehmen",
+   "foto_neu": "Anderes Foto nehmen",
+   "foto_weg": "Eigenes Foto entfernen",
+   "leih": "oder ein Gesicht aus dem Zoo ausleihen",
+   "tiere": {
+    "bett": "Kleiner Panda",
+    "geburtstag": "Riesenschildkröte",
+    "hochzeit": "Zwei Pferde",
+    "baby": "Stachelschwein",
+    "bestanden": "Seelöwe",
+    "ruhestand": "Faultier",
+    "umzug": "Meerschweinchen",
+    "coup": "Drei Mangusten",
+    "geloest": "Erdmännchen",
+    "abend": "Rabe",
+    "eigen": "Alpaka"
+   },
+   "foto_p": "Zieh das Bild auf der Zeitung zurecht. Es bleibt auf deinem Gerät.",
+   "nah": "Näher oder weiter weg",
+   "hell": "Dunkler oder heller",
+   "stil": "Welche Zeitung?",
+   "gesperrt": "verschlossen",
+   "gesperrt_p": "Die Nachtausgabe bekommt, wer den Fall der leeren Kaffeekasse löst.",
+   "zum_fall": "Zum Fall",
+   "mehr": "Datum, Stadt und Name der Zeitung",
+   "datum": "Datum der Zeitung",
+   "stadt": "Stadt",
+   "blatt": "Name der Zeitung",
+   "motto": "Spruch daneben",
+   "klein": "Kleingedrucktes und Geheimbotschaft",
+   "k_fall": "der kleine Fall der Redaktion",
+   "k_eigen": "meine eigene Geheimbotschaft",
+   "k_aus": "nichts versteckt",
+   "botschaft": "Deine Botschaft",
+   "botschaft_ph": "z. B. Schau unter das Sofa",
+   "botschaft_p": "Einzelne Buchstaben der Seite werden kräftiger gedruckt. Der Reihe nach gelesen ergeben sie deine Botschaft.",
+   "mischen": "Andere Meldungen einsetzen",
+   "anz": "Anzeige",
+   "a_wir": "Ermittler gesucht",
+   "a_eigen": "eigene",
+   "a_keine": "keine",
+   "zeilen": "Alle Zeilen einzeln",
+   "zurueck": "Alles zurück auf den ersten Text",
+   "aus": "Drucken, verschicken, filmen",
+   "papier": "Papier",
+   "letter": "US Letter",
+   "a4": "A4",
+   "alt": "vergilbt",
+   "weiss": "weiß",
+   "film": "Film drehen",
+   "pdf": "Als PDF speichern",
+   "jpg": "Als Bild speichern",
+   "link": "Als Link verschicken",
+   "teilen": "Bild teilen",
+   "presse": "Presse noch einmal anwerfen",
+   "gross": "In voller Größe ansehen"
+  },
+  "ui": {
+   "ruf": ["Extrablatt!", "Extrablatt!"],
+   "tipp": "Zeile antippen und umschreiben",
+   "laedt": "Die Lettern werden gesetzt …",
+   "arbeitet": "Wird gedruckt, {p} Prozent",
+   "fehler": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+   "original": "Erster Text",
+   "fertig": "Fertig",
+   "vorige": "Vorige Zeile",
+   "naechste": "Nächste Zeile",
+   "f": {
+    "blatt": "Name der Zeitung",
+    "ohr": "Spruch",
+    "wetter": "Wetter",
+    "nummer": "Nummer der Ausgabe",
+    "datum": "Datumszeile",
+    "preis": "Preis",
+    "beilage": "Zeile unter dem Namen",
+    "kicker": "Dachzeile",
+    "kopf1": "Schlagzeile, erste Zeile",
+    "kopf2": "Schlagzeile, zweite Zeile",
+    "unter": "Unterzeile",
+    "bildtext": "Bildunterschrift",
+    "von": "Wer berichtet",
+    "text": "Der Artikel",
+    "m": "Meldung",
+    "fakten": "Die Fakten",
+    "anzeige": "Anzeige",
+    "foto": "Bild",
+    "klein": "Kleingedrucktes"
+   },
+   "h": {
+    "kicker": "Eine kurze Zeile, die neugierig macht.",
+    "unter": "Ein oder zwei Sätze, die alles zusammenfassen.",
+    "text": "Eine neue Zeile beginnt einen neuen Absatz.",
+    "m": "Erste Zeile: Überschrift. Danach der Text.",
+    "fakten": "Erste Zeile: Überschrift. Danach der Text.",
+    "anzeige": "Vier Zeilen: Kopfzeile, großes Wort, Text, Adresse.",
+    "blatt": "Namen echter Zeitungen druckt die Presse hier nicht."
+   },
+   "echt": "So heißt eine echte Zeitung. Bitte denk dir einen eigenen Namen aus.",
+   "fehlt": "Für diese Botschaft fehlen auf der Seite die Buchstaben {b}. Nimm andere Wörter oder schreib die Buchstaben irgendwo in den Artikel.",
+   "zueng": "Die Botschaft ist zu lang für diese Seite.",
+   "gelesen": "Die Titelseite: {k}",
+   "foto_fehler": "Diese Datei lässt sich nicht als Bild öffnen. Bitte nimm ein JPG oder PNG.",
+   "foto_schieb": "Bild verschieben",
+   "pdf_ok": "Fertig. Bitte das PDF mit 100 Prozent drucken.",
+   "jpg_ok": "Fertig, das Bild ist gespeichert.",
+   "link_ok": "Der Link ist kopiert. Du kannst ihn in jede Nachricht einfügen.",
+   "link_foto": "Der Link ist kopiert. Dein Foto ist nicht darin, dort steht das ausgeliehene Bild. Soll das Foto mit, verschick den Film oder das Bild.",
+   "link_text": "Extrablatt! {name} steht auf der Titelseite:",
+   "film_an": "Kamera läuft, acht Sekunden",
+   "film_ok": "Der Film ist fertig.",
+   "film_weg": "Film speichern",
+   "film_teilen": "Film teilen",
+   "film_nein": "Dieser Browser kann keine Filme aufnehmen. Bild und PDF gehen.",
+   "datei": "titelseite",
+   "zu": "Schließen",
+   "aendern": "Seite ändern",
+   "nochmal": "Noch einmal",
+   "fertig_h": "Druckfrisch",
+   "ton_an": "Ton an",
+   "ton_aus": "Ton aus",
+   "vorsicht": "Frische Farbe",
+   "frei": "Jetzt offen: die Nachtausgabe",
+   "danach": "Die Anzeige auf der Seite ist übrigens echt: Wahre Fälle warten, der erste Akt ist gratis."
+  },
+  "stile": {"extra": ["Extrablatt", "1925"], "blatt": ["Morgenblatt", "1912"], "bild": ["Sonntagsblatt", "1899"], "nacht": ["Nachtausgabe", "1929"]},
+  "gal": {
+   "h": "Titelseiten für jeden Anlass",
+   "p": "Jede ist fertig geschrieben. Namen einsetzen, drucken, fertig. Oder die Seite behalten und umschreiben, was sich ein wenig anders zugetragen hat.",
+   "knopf": "Diese Seite nehmen",
+   "l": {
+    "geburtstag": ["Geburtstagszeitung", "Mit dem Geburtsdatum weiß die Zeitung den Wochentag, den Mond jener Nacht und die Zahl der Tage seither."],
+    "hochzeit": ["Hochzeitszeitung", "Zwei Verdächtige, ein Geständnis, Dutzende Zeugen in Festkleidung. Als Titelblatt für die ganze Hochzeitszeitung oder für jeden Platz am Tisch."],
+    "baby": ["Zeitung zur Geburt", "Unser Nachtreporter über die erste Rede des neuen Familienoberhaupts. Geht als Karte an die Verwandtschaft."],
+    "bestanden": ["Abitur, Abschluss, Führerschein", "Für alles, was wochenlanges Lernen und mindestens eine Kerze gekostet hat. Passt auch vorn auf die Abizeitung."],
+    "ruhestand": ["Zeitung zum Ruhestand", "Der Wecker ist entlassen. Für die Abschiedsfeier und den Rahmen im Flur."],
+    "umzug": ["Neue Wohnung", "41 Kisten, ein Sofa und die Nachbarschaft hinter den Gardinen. Taugt auch als Einladung zur Einweihung."],
+    "coup": ["Der große Kekscoup", "Die Titelseite für Kinder, Geschwister und alle, die Krümel am Pullover haben."],
+    "geloest": ["Fall gelöst", "Für alle, die beim Spieleabend, im Escape-Room oder bei der Schnitzeljagd gewonnen haben."],
+    "abend": ["Einladung zum Krimiabend", "Tag, Ort und Kleidung stehen im Text. Alibis werden am Eingang geprüft."],
+    "eigen": ["Zeitungsartikel-Vorlage", "Eine Seite, die sich selbst erklärt: was in die Schlagzeile gehört, was in den Vorspann und was in den letzten Satz. Für die Schule und für eigene Nachrichten."]
+   }
+  },
+  "fall": {
+   "h": "Wer hat die Kaffeekasse geleert?",
+   "p": "Zwei kleine Meldungen auf deiner Titelseite berichten von einem Diebstahl in dieser Redaktion. Die Antwort stehe auf der Seite, verspricht die Zeitung, und sie hält ihr Wort.",
+   "aus": "Aus der Titelseite geschnitten",
+   "frage": "Vier hatten einen Schlüssel. Wen beschuldigst du?",
+   "knopf": "Du warst es",
+   "leute": [
+    ["Chefredaktion", "Ich habe den ganzen Tag in meinem Büro gesessen und gebrüllt. Fragen Sie herum, das haben alle gehört.", "Die Chefredaktion hat die Kaffeemaschine noch nie gefunden. Eine Suchmannschaft wird zusammengestellt."],
+    ["Schriftsatz", "Ich? Ich hatte beide Hände voll Lettern. Lesen Sie die Zeitung, da steht alles drin.", ""],
+    ["Korrektorat", "Ich habe ein fehlendes Komma gesucht. Außerdem trinke ich Tee.", "In der Schublade dampft noch die Kanne, und das Komma ist auch wieder da. Unschuldig."],
+    ["Wetterredaktion", "Es hat geregnet. Oder auch nicht. Ich war auf dem Dach und habe nachgesehen.", "Zwölf Tauben bestätigen: Die Wetterredaktion stand den ganzen Tag auf dem Dach und wartete auf die Sonne. Unschuldig."]
+   ],
+   "tipps_h": "Bitte einen Tipp",
+   "tipps": [
+    "Lies die beiden Meldungen langsam, Buchstabe für Buchstabe. Manche sehen anders aus als ihre Nachbarn.",
+    "Die kräftigeren Buchstaben stammen aus dem falschen Setzkasten. Schreib sie der Reihe nach auf, über beide Meldungen hinweg.",
+    "Jetzt hast du ein Geständnis aus zwei Wörtern. Es beginnt mit „ich“. Überleg, wer die Buchstaben in eine Zeitung setzt."
+   ],
+   "ja_h": "Fall gelöst",
+   "ja": "Die falschen Buchstaben ergeben „Ich wars“, und in diesem Haus nimmt nur einer Buchstaben aus dem Kasten: der Schriftsatz. Er hat gedruckt gestanden, im Kleingedruckten, wo sonst niemand hinschaut. Du hast hingeschaut. Der Kaffee geht ab jetzt auf den Schriftsatz.",
+   "lohn": "Deine Belohnung ist die Nachtausgabe: helle Schrift auf nachtblauem Papier, und dein Bild steht als Mond über den Dächern.",
+   "lohn_k": "Nachtausgabe drucken",
+   "stempel_ja": "Schuldig",
+   "stempel_nein": "Unschuldig"
+  },
+  "zeile": {
+   "h": "Lustige Schlagzeilen und wie man sie schreibt",
+   "p": "Fünf Kniffe aus der Zeit, als jeder Buchstabe von Hand aus dem Kasten kam. Mit Bleistift steht da, was hereinkam, in großen Lettern, was in Druck ging.",
+   "knopf": "Auf meine Seite",
+   "l": [
+    ["Es passiert gerade eben", "Schlagzeilen stehen in der Gegenwart, auch wenn die Nachricht von gestern ist.", "Oma hat das Schachturnier gewonnen", ["Oma siegt", "beim Schach"]],
+    ["Kleine Wörter bleiben zu Hause", "Kein „der“, kein „ein“, kein „wurde“. Was man sich dazudenken kann, kostet nur Platz.", "Die Katze wurde auf dem Dach der Schule gefunden", ["Katze entdeckt", "auf Schuldach"]],
+    ["Das Verb macht die Arbeit", "Ringt, schwört, bestreitet, verblüfft: Ein starkes Verb schlägt drei Adjektive.", "Papa hatte Schwierigkeiten mit einem Regal", ["Papa ringt", "mit dem Regal"]],
+    ["Zähl etwas", "Eine Zahl klingt nach Recherche. Stimmen sollte sie natürlich auch.", "Beim Frühstück wurden viele Pfannkuchen gegessen", ["23 Pfannkuchen", "Junge, 9, satt"]],
+    ["Lass eine Tür offen", "Die beste Schlagzeile verrät fast alles. Für den Rest kauft man die Zeitung.", "Der Schlüssel lag die ganze Zeit im Kühlschrank", ["Schlüssel da,", "Kühlschrank schweigt"]]
+   ]
+  },
+  "teile": {
+   "h": "Aufbau einer Zeitung: die Titelseite",
+   "p": "Tippe eine Zahl oder ein Wort an. So heißen die Teile in deutschen Redaktionen.",
+   "l": [
+    ["blatt", "Zeitungskopf", "Der Name der Zeitung in ihrer eigenen Schrift, dazu Datum und Preis. Daran erkennt man sie am Kiosk von Weitem."],
+    ["ohr", "Ohren", "Die zwei kleinen Kästen links und rechts vom Namen: ein Spruch, das Wetter, ein Versprechen für Seite fünf."],
+    ["datum", "Datumszeile", "Nummer der Ausgabe, Ort, Datum und Preis. Sie sagt, zu welchem Tag die Zeitung gehört."],
+    ["kicker", "Dachzeile", "Eine kleine Zeile über der Schlagzeile. Sie macht neugierig oder sagt, worum es geht."],
+    ["kopf1", "Schlagzeile", "Die größte Zeile der Seite. Sie gehört zum Aufmacher, dem wichtigsten Artikel des Tages."],
+    ["unter", "Unterzeile", "Ein oder zwei Sätze unter der Schlagzeile, die die Nachricht zusammenfassen."],
+    ["foto", "Titelbild", "Das stärkste Bild des Tages, meist zum Aufmacher."],
+    ["bildtext", "Bildunterschrift", "Sagt, wer oder was zu sehen ist. In Redaktionen kurz BU genannt."],
+    ["von", "Autorenzeile", "Wer den Artikel geschrieben hat."],
+    ["text", "Vorspann", "Der erste Absatz, auch Lead genannt. Er beantwortet die W-⁠Fragen: wer, was, wann, wo, wie und warum."],
+    ["meldung", "Meldung", "Eine kleine Nachricht in wenigen Zeilen, meist nur eine Spalte breit."],
+    ["anzeige", "Anzeige", "Bezahlter Platz, darum steht sie in einem eigenen Kasten."]
+   ],
+   "art_h": "Einen Zeitungsartikel schreiben",
+   "art_p": "Das Wichtigste kommt zuerst. Wurde der Platz knapp, kürzte man von unten, also stand am Ende, was niemand vermisst hätte.",
+   "art": [
+    ["Alles im ersten Satz", "Wer hat was getan, wann, wo, wie und warum. Wer danach aufhört zu lesen, kennt die Nachricht trotzdem."],
+    ["Eine Zeugin, ein Zeuge", "Ein Satz von jemandem, der dabei war, wörtlich und mit Namen."],
+    ["Dann die Einzelheiten", "Vom Wichtigen zum Netten. Ein Gedanke je Absatz."],
+    ["Halt dich selbst heraus", "Berichte, was du gesehen und gehört hast. Was du davon hältst, gehört in den Kommentar."],
+    ["Die Schlagzeile zuletzt", "Erst dann weißt du, wovon der Artikel handelt."]
+   ],
+   "art_k": "Den Artikel öffnen, der sich selbst erklärt",
+   "schere": {
+    "h": "Nimm die Schere der Redaktion",
+    "p": "Kürze den Artikel von hinten, Absatz für Absatz. Er wird kürzer und bleibt trotzdem ein Artikel.",
+    "mehr": "Absatz abschneiden",
+    "neu": "Alles wieder ankleben",
+    "rest": ["Der ganze Artikel.", "Das Lächeln ist weg. Danach fragt niemand.", "Die Einzelheiten sind weg. Immer noch ein vollständiger Artikel.", "Die Zeugin ist weg. Schade, aber es geht.", "Nur der Vorspann ist übrig, und du weißt trotzdem, was passiert ist. Genau so soll es sein."]
+   },
+   "vor_h": "Leere Zeitungsvorlagen zum Ausdrucken",
+   "vor_p": "Drei Blätter als PDF, für den Unterricht, den Küchentisch oder einen verregneten Sonntag. Ohne Anmeldung, kopieren erwünscht.",
+   "vor": [
+    ["leer", "Leere Titelseite", "Zeitungskopf, Linien für die Schlagzeile, ein Rahmen fürs Bild und linierte Spalten zum Hineinschreiben."],
+    ["plan", "Artikelplaner", "Die sechs W-⁠Fragen, ein Zitat, eine Schlagzeile und Platz für den ersten Entwurf."],
+    ["teile", "Arbeitsblatt: Aufbau der Titelseite", "Zwölf Zahlen, zwölf Zeilen zum Ausfüllen. Die Lösung steht auf dem zweiten Blatt."]
+   ],
+   "letter": "US Letter",
+   "a4": "A4",
+   "datei": {"leer": "leere-titelseite", "plan": "artikelplaner", "teile": "arbeitsblatt-titelseite"}
+  },
+  "papier": {
+   "h": "Papier alt aussehen lassen",
+   "l": [
+    ["Das richtige Papier nehmen", "Nimm cremefarbenes oder graues Naturpapier und stell den Auftragszettel auf „weiß“. Dann überlässt der Drucker die Farbe dem Papier."],
+    ["Falten wie am Kiosk", "Einmal quer in der Mitte, einmal längs. Fahr mit dem Daumennagel über die Kanten und klapp die Seite wieder auf."],
+    ["In Tee baden", "Koch starken schwarzen Tee, lass ihn abkühlen und streich ihn auf. Laserdrucken macht das nichts aus. Tintenstrahl kann verlaufen, darum erst das leere Blatt färben und bedrucken, wenn es trocken und glatt ist."],
+    ["Vor die Tür legen", "Eine Nacht auf der Treppe, unter einem Stein, und die Zeitung hat selbst etwas zu erzählen."]
+   ]
+  },
+  "gesch": {
+   "h": "Extrablatt! Extrablatt!",
+   "alt": "Gemälde: Zwei Zeitungsjungen mit Schiebermützen, von hinten gesehen, halten in einer Straße in New York um 1897 ihre Blätter hoch. Vor ihnen Pferdewagen und die Hochbahn.",
+   "p": [
+    "Ein Extrablatt war eine Ausgabe außer der Reihe, weil die Nachricht nicht bis zum Morgen warten konnte. Am 16. Oktober 1906 druckte das Cöpenicker Dampfboot eines über einen Hauptmann, der am selben Tag mit einem Trupp Soldaten das Rathaus besetzt und die Stadtkasse mitgenommen hatte. In Wahrheit war er ein mittelloser Schuster.",
+    "In New York verkauften Kinder die Zeitungen auf der Straße. Die Sun stellte 1833 den ersten Zeitungsjungen ein, Bernard Flaherty war zehn Jahre alt. Im Juli 1899 streikten sie, und die Auflage von Joseph Pulitzers World fiel um fast zwei Drittel. Nach zwei Wochen willigten die Zeitungen ein, unverkaufte Blätter zurückzunehmen.",
+    "Eile macht Fehler berühmt. Am 3. November 1948 meldete die Chicago Daily Tribune auf rund 150.000 Titelseiten „Dewey Defeats Truman“, Dewey schlägt Truman. Gewonnen hatte Harry S. Truman.",
+    "Dann übernahm das Radio, und die Extrablätter wurden selten. Die wirbelnde Zeitung blieb dem Kino erhalten, als kürzester Weg zu sagen, dass die ganze Stadt davon spricht."
+   ],
+   "fall_h": "Eines dieser Extrablätter ist ein Fall",
+   "fall": "New York 1897. Ein Toter im East River, und am selben Abend steht sein Name in der Zeitung. Nur du fragst noch einmal nach.",
+   "fall_k": "Das Extrablatt von Manhattan spielen"
+  },
+  "quellen": "Tierfotos: Smithsonian’s National Zoo and Conservation Biology Institute, gemeinfrei (CC0). Druckpresse und Zeitungsjungen: gemalte Bilder, mit Hilfe einer KI erstellt. Schriften: freie Lizenzen, aufgeführt in der",
+  "quellen_k": "Schriftenliste",
+  "word": {
+   "h": "Zeitungsvorlage für Word und Google Docs",
+   "p": "Zwei Seiten zum Überschreiben: Zeitungskopf, Schlagzeile, zwei Bilder, drei Spalten, Kleinanzeigen. Alles ist echter Text, du änderst jedes Wort, jede Schrift und jede Größe.",
+   "l": [
+    ["In Word", "Öffne die Datei und klick auf „Bearbeitung aktivieren“. Die Schriften stecken schon darin."],
+    ["In Google Docs", "Zieh die Datei in dein Google Drive und klick sie doppelt an. Erscheint erst eine Vorschau, nimm „Mit Google Docs öffnen“. Dieselben Schriften gibt es dort auch."],
+    ["Für Hochzeits-, Geburtstags- und Abizeitung", "Kopier die zweite Seite, so oft du sie brauchst. Auf einen gefalteten Bogen passen vier Seiten."]
+   ],
+   "k": "Vorlage laden, A4",
+   "k2": "US Letter",
+   "klein": "Word-Datei (.docx), kostenlos, ohne Anmeldung",
+   "alt": "Zwei Seiten der Zeitungsvorlage: vorn die Titelseite mit großer Schlagzeile und Foto, dahinter die Innenseite mit Kleinanzeigen und Tagesplan",
+   "tippen": ["Wir heiraten", "Oma wird achtzig", "Abi bestanden"],
+   "datei": "zeitung-vorlage-word-google-docs",
+   "lage": {"t": "DEINE SCHLAGZEILE", "o": 19.55, "u": 27.83, "g": 15.59, "h": 1273}
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "kostenlos, kein Wasserzeichen quer über der Seite, kein Konto"],
+   ["Dein Foto", "bleibt auf deinem Gerät"],
+   ["Zeitungen", "drei, von 1899 bis 1925, dazu eine vierte für alle, die gut hinsehen"],
+   ["Geschichten", "elf, jede Zeile lässt sich ändern"],
+   ["Dateien", "PDF, JPG, Film mit Ton, dazu die Vorlage für Word und Google Docs"],
+   ["Papier", "A4 und US Letter"]
+  ],
+  "faq_h": "Fragen zur eigenen Zeitung",
+  "faq": [
+   {
+    "q": "Ist das wirklich kostenlos?",
+    "a": "Ja. Du brauchst kein Konto und musst keine Mailadresse angeben. Unten auf der Seite steht eine kleine Zeile, dass sie zum Spaß auf truthfiles.app gedruckt wurde."
+   },
+   {
+    "q": "Wie mache ich eine Geburtstagszeitung?",
+    "a": "Wähl auf dem Auftragszettel „Geburtstag“ und trag das Geburtsdatum ein. Die Seite kennt dann das Alter, den Wochentag der Geburt, den Mond jener Nacht und die Zahl der Tage seither. Echte Zeitungen von damals findest du in Archiven: Das Deutsche Zeitungsportal zeigt Ausgaben von 1671 bis 1950 kostenlos und ohne Anmeldung. Für spätere Jahrgänge frag bei der Zeitung selbst oder in einer Bibliothek nach."
+   },
+   {
+    "q": "Taugt die Seite als Titelblatt für eine Hochzeitszeitung oder Abizeitung?",
+    "a": "Ja. Lade die Titelseite als PDF herunter und leg sie vor die übrigen Seiten. Für die Seiten danach helfen die leeren Vorlagen und die Artikelvorlage."
+   },
+   {
+    "q": "Wie kommt die wirbelnde Zeitung in mein Video?",
+    "a": "Tipp auf „Film drehen“. Die Presse läuft, die Seite dreht sich aus dem Dunkel und landet vor der Kamera. Der Film dauert rund acht Sekunden, hat Ton und steht hochkant, passt also in Storys und Nachrichten."
+   },
+   {
+    "q": "Kann ich die Vorlage in Word oder Google Docs bearbeiten?",
+    "a": "Ja, dafür gibt es eine eigene Datei: zwei Seiten mit echtem Text, in A4 oder US Letter. Was aus der Setzerei kommt, sind dagegen fertige Seiten, die du als PDF, Bild oder Film speicherst."
+   },
+   {
+    "q": "Wie groß kann ich drucken?",
+    "a": "Das PDF füllt ein Blatt A4 oder US Letter, scharf mit 300 Punkten je Zoll. Für ein größeres Blatt gib das PDF in einen Copyshop, A3 kommt gut heraus."
+   },
+   {
+    "q": "Darf ich die Vorlagen im Unterricht verwenden?",
+    "a": "Ja, so oft du magst. Die leere Titelseite und der Artikelplaner sind für die Handschrift gemacht, das Arbeitsblatt zum Aufbau der Titelseite hat eine Lösung dabei."
+   },
+   {
+    "q": "Wie verstecke ich eine Geheimbotschaft in der Zeitung?",
+    "a": "Öffne auf dem Auftragszettel „Kleingedrucktes und Geheimbotschaft“ und tipp sie ein. Die Presse setzt dann einzelne Buchstaben kräftiger, verteilt über den ganzen Artikel. Wer sie der Reihe nach liest, hat die Botschaft. Das gibt einen schönen Hinweis für Escape-Room oder Schnitzeljagd."
+   },
+   {
+    "q": "Kann jemand die Seite für eine echte Zeitung halten?",
+    "a": "Sie ist so gemacht, dass das nicht passiert. Die Zeitung trägt einen erfundenen Namen, Namen echter Zeitungen nimmt die Presse nicht an, und in der letzten Zeile steht, dass es keine ist. Druck bitte nur Geschichten, über die alle lachen können, die darin vorkommen."
+   }
+  ],
+  "schluss_h": "Die nächste Schlagzeile könnte dein Fall sein"
+ },
+ "en": {
+  "slug": "newspaper-maker",
+  "fuss": "Newspaper maker",
+  "auf_fest": "By every plate lies a newspaper from way back, and the name in the headline looks oddly familiar:",
+  "auf_plakat": "Make a full front page",
+  "title": "Newspaper Template Maker: Your Name on the Front Page",
+  "description": "Type a name and an old press prints your front page, with your photo, as a PDF or a spinning newspaper video. Plus a free template for Google Docs and Word.",
+  "h1": "Make your own newspaper with your name in the headline",
+  "lead": "Type a name, start the press, and the front page comes spinning out of the dark. Eleven stories are ready to print, and you can rewrite every line.",
+  "btn": "Start the presses",
+  "kopf": {
+   "label": "Who makes the headline?",
+   "ph": "First name",
+   "los": "Start the presses",
+   "klein": "Free and without an account. Your names and photos are not uploaded.",
+   "weiter": "or go straight to the composing room",
+   "vorlage": "or get the Google Docs and Word template",
+   "alt": "Painting of an old rotary press by lamplight. On the paper web runs a front page with the headline “Your Name gets out of bed”."
+  },
+  "post": {
+   "h": "Extra! Extra! {name} is on the front page",
+   "p": "Someone had this newspaper printed for you. The press is waiting for your signal.",
+   "los": "Let me see it",
+   "neu": "Print one back",
+   "kaputt": "This link has lost a few letters on the way. Please ask for it again. Until then, print your own."
+  },
+  "werk": {
+   "h": "The composing room",
+   "p": "Tap any line on the page to rewrite it. Everything else is on the order slip.",
+   "ohnejs": "The press needs JavaScript. Without it you can still look at the examples and print the blank templates.",
+   "zettel": "Order slip",
+   "anlass": "What happened?",
+   "name": "Name",
+   "name2": "Second name",
+   "geb": "Date of birth",
+   "zeit": "When?",
+   "ort": "Where?",
+   "kopf": "Headline",
+   "eigen": "write my own",
+   "bild": "Picture",
+   "foto": "Use my photo",
+   "foto_neu": "Choose another photo",
+   "foto_weg": "Remove my photo",
+   "leih": "or borrow a face from the zoo",
+   "tiere": {
+    "bett": "Red panda",
+    "geburtstag": "Giant tortoise",
+    "hochzeit": "Two horses",
+    "baby": "Porcupine",
+    "bestanden": "Sea lion",
+    "ruhestand": "Sloth",
+    "umzug": "Guinea pig",
+    "coup": "Three mongooses",
+    "geloest": "Meerkat",
+    "abend": "Raven",
+    "eigen": "Alpaca"
+   },
+   "foto_p": "Drag the picture on the page to move it. It stays on your device.",
+   "nah": "Closer or farther",
+   "hell": "Darker or lighter",
+   "stil": "Which paper?",
+   "gesperrt": "locked",
+   "gesperrt_p": "The Midnight Edition goes to whoever solves the case of the empty coffee fund.",
+   "zum_fall": "To the case",
+   "mehr": "Date, city and names of the paper",
+   "datum": "Date of the paper",
+   "stadt": "City",
+   "blatt": "Name of the paper",
+   "motto": "Motto beside it",
+   "klein": "Small print and secret messages",
+   "k_fall": "the paper’s own little case",
+   "k_eigen": "my own secret message",
+   "k_aus": "nothing hidden",
+   "botschaft": "Your message",
+   "botschaft_ph": "e.g. Look under the sofa",
+   "botschaft_p": "Single letters on the page will be printed in a heavier type. Read in order, they spell your message.",
+   "mischen": "Swap the short items",
+   "anz": "Advertisement",
+   "a_wir": "for detectives",
+   "a_eigen": "my own",
+   "a_keine": "none",
+   "zeilen": "All lines, one by one",
+   "zurueck": "Everything back to the original text",
+   "aus": "Print it, send it, film it",
+   "papier": "Paper",
+   "letter": "US Letter",
+   "a4": "A4",
+   "alt": "yellowed",
+   "weiss": "white",
+   "film": "Make the film",
+   "pdf": "Save as PDF",
+   "jpg": "Save as picture",
+   "link": "Send a link",
+   "teilen": "Share the picture",
+   "presse": "Start the presses again",
+   "gross": "See it full size"
+  },
+  "ui": {
+   "ruf": ["Extra! Extra!"],
+   "tipp": "Tap a line to rewrite it",
+   "laedt": "Setting the type …",
+   "arbeitet": "Printing, {p} percent",
+   "fehler": "That did not work. Please try again.",
+   "original": "Original text",
+   "fertig": "Done",
+   "vorige": "Previous line",
+   "naechste": "Next line",
+   "f": {
+    "blatt": "Name of the paper",
+    "ohr": "Motto",
+    "wetter": "Weather",
+    "nummer": "Issue number",
+    "datum": "Date line",
+    "preis": "Price",
+    "beilage": "Line below the name",
+    "kicker": "Kicker",
+    "kopf1": "Headline, first line",
+    "kopf2": "Headline, second line",
+    "unter": "Deck",
+    "bildtext": "Caption",
+    "von": "Byline",
+    "text": "The story",
+    "m": "Short item",
+    "fakten": "The facts",
+    "anzeige": "Advertisement",
+    "foto": "Picture",
+    "klein": "Small print"
+   },
+   "h": {
+    "kicker": "One short line that makes people curious.",
+    "unter": "One or two sentences that sum up the news.",
+    "text": "A new line starts a new paragraph.",
+    "m": "First line: heading. After that: the text.",
+    "fakten": "First line: heading. After that: the text.",
+    "anzeige": "Four lines: top line, big word, text, address.",
+    "blatt": "Names of real newspapers are not printed here."
+   },
+   "echt": "That is the name of a real newspaper. Please make one up.",
+   "fehlt": "For this message the page is missing these letters: {b}. Try other words or write them into the story.",
+   "zueng": "The message is too long for this page.",
+   "gelesen": "The front page: {k}",
+   "foto_fehler": "This file can’t be opened as a picture. Please try a JPG or PNG.",
+   "foto_schieb": "Move the picture",
+   "pdf_ok": "Done. Print the PDF at 100 percent.",
+   "jpg_ok": "Done, the picture is saved.",
+   "link_ok": "The link is copied. Paste it into any message.",
+   "link_foto": "The link is copied. Your photo is not in it, the borrowed picture takes its place. To send the photo, use the film or the picture.",
+   "link_text": "Extra! Extra! {name} is on the front page:",
+   "film_an": "The camera is rolling, eight seconds",
+   "film_ok": "The film is ready.",
+   "film_weg": "Save the film",
+   "film_teilen": "Share the film",
+   "film_nein": "This browser can’t record films. The picture and the PDF work.",
+   "datei": "front-page",
+   "zu": "Close",
+   "aendern": "Change the page",
+   "nochmal": "Once more",
+   "fertig_h": "Hot off the press",
+   "ton_an": "Sound on",
+   "ton_aus": "Sound off",
+   "vorsicht": "Fresh ink",
+   "frei": "Now unlocked: the Midnight Edition",
+   "danach": "By the way: this ad is real. True cases are waiting, and the first act is free."
+  },
+  "stile": {"extra": ["Extra", "1925"], "blatt": ["Morning paper", "1912"], "bild": ["Sunday paper", "1899"], "nacht": ["Midnight Edition", "1929"]},
+  "gal": {
+   "h": "Front pages for every occasion",
+   "p": "Each one is fully written. Put in a name, print, done. Or keep the page and change the parts that did not happen quite like that.",
+   "knopf": "Take this page",
+   "l": {
+    "geburtstag": ["Birthday newspaper", "Enter the date of birth and the paper reports the weekday, the moon of that night and the number of days lived so far."],
+    "hochzeit": ["Wedding newspaper", "Two suspects, one confession, dozens of witnesses in their best clothes. For the tables, the bulletin board or the breakfast after."],
+    "baby": ["Birth announcement", "Our night correspondent on the first speech of a new head of the family. Goes to the relatives as a card."],
+    "bestanden": ["Graduation and exams", "For diplomas, driver’s licenses and everything else that took weeks of studying and one candle."],
+    "ruhestand": ["Retirement newspaper", "The alarm clock has been dismissed. For the farewell party and the frame in the hallway."],
+    "umzug": ["New home", "Forty-one boxes, one sofa and the neighbors behind the curtains. Works as a housewarming invitation too."],
+    "coup": ["The great cookie heist", "The front page for kids, brothers, sisters and anyone who has crumbs on the sweater."],
+    "geloest": ["Case solved", "For the winner of the game night, the escape room or the scavenger hunt."],
+    "abend": ["Mystery night invitation", "Date, place and dress code are in the text. Alibis will be checked at the door."],
+    "eigen": ["Newspaper article template", "A page that explains itself: what belongs in the headline, the lead and the last sentence. For school and for your own news."]
+   }
+  },
+  "fall": {
+   "h": "Who emptied the coffee fund?",
+   "p": "Two short items on your front page report a theft from this very newsroom. The paper promises that the answer is on the page, and the paper keeps its promises.",
+   "aus": "Clipped from the front page",
+   "frage": "Four had a key. Whom do you accuse?",
+   "knopf": "It was you",
+   "leute": [
+    ["Editor in chief", "I spent the whole day in my office, shouting. Ask around, everybody heard me.", "The chief has never found the coffee machine. A search party is being put together."],
+    ["Typesetter", "Me? I had both hands full of type. Read the paper, it’s all in there.", ""],
+    ["Proofreader", "I was looking for a missing comma. And I drink tea.", "A teapot is still steaming in the drawer, and the comma has turned up. Innocent."],
+    ["Weather desk", "It rained. Or it didn’t. I was on the roof to find out.", "Twelve pigeons confirm it: the weather desk was on the roof all day, waiting for the sun. Innocent."]
+   ],
+   "tipps_h": "A hint, please",
+   "tipps": [
+    "Read the two items slowly, letter by letter. Some letters do not look like their neighbors.",
+    "The heavier letters come from the wrong case. Write them down in order, across both items.",
+    "Now you have a confession in three words. It says “me”. Ask yourself who puts the letters into a newspaper."
+   ],
+   "ja_h": "Case closed",
+   "ja": "The wrong letters spell “It was me”, and only one person in this house picks letters out of a case. The typesetter confessed in print, in the small print, where nobody ever looks. You looked. The coffee is on the typesetter from now on.",
+   "lohn": "Your reward is the Midnight Edition: pale ink on night blue paper, with your picture as the moon above the rooftops.",
+   "lohn_k": "Print the Midnight Edition",
+   "stempel_ja": "Guilty",
+   "stempel_nein": "Innocent"
+  },
+  "zeile": {
+   "h": "Funny newspaper headlines, and how to write your own",
+   "p": "Five tricks from the days when every letter had to be picked out of a case by hand. The pencil line shows what came in, the big type what went to press.",
+   "knopf": "Put it on my page",
+   "l": [
+    ["It is happening right now", "Headlines stand in the present tense, even when the news is from yesterday.", "Grandma won the chess tournament", ["Grandma", "wins at chess"]],
+    ["Small words stay home", "No “the”, no “a”, no “was”. Whatever the reader can add costs space.", "The cat was found on the roof of the school", ["Cat found", "on school roof"]],
+    ["Verbs do the work", "Battles, vows, denies, baffles: one strong verb beats three adjectives.", "Dad had some problems with a shelf", ["Dad battles", "the shelf"]],
+    ["Count something", "A number sounds like research. It should be true, of course.", "Lots of pancakes were eaten at breakfast", ["Boy, 9, eats", "23 pancakes"]],
+    ["Leave one door open", "The best headline tells almost everything. The rest is why people buy the paper.", "The key was in the fridge the whole time", ["Key found,", "fridge is silent"]]
+   ]
+  },
+  "teile": {
+   "h": "Parts of a newspaper front page",
+   "p": "Tap a number or a word. These are the terms used in American newsrooms.",
+   "l": [
+    ["blatt", "Nameplate", "The name of the paper in its own lettering, also called the flag. Many people say masthead. In a newsroom that is the box with the names of the staff."],
+    ["ohr", "Ears", "The two little boxes left and right of the nameplate: a motto, the weather, a promise for page five."],
+    ["datum", "Date line", "Issue number, place, date and price. It tells you which day the paper belongs to."],
+    ["kicker", "Kicker", "A small line above the headline, also called an eyebrow. It makes people curious."],
+    ["kopf1", "Headline", "The largest line on the page. If it runs across all columns, it is a banner."],
+    ["unter", "Deck", "One or two sentences below the headline that sum up the news."],
+    ["foto", "Photo", "The strongest picture of the day, usually with the main story."],
+    ["bildtext", "Caption", "Says who or what is in the picture. Newspaper people also call it a cutline."],
+    ["von", "Byline", "Who wrote the story."],
+    ["text", "Lead", "The first paragraph answers who, what, when, where, why and how. If the story goes on inside, a jump line names the page."],
+    ["meldung", "Brief", "A small news item in a few lines."],
+    ["anzeige", "Advertisement", "Paid for, and therefore set in a box."]
+   ],
+   "art_h": "How to write a newspaper article",
+   "art_p": "The most important thing comes first. An editor who ran out of space cut from the bottom, so the last lines had to be the ones nobody would miss.",
+   "art": [
+    ["Tell it all in the first sentence", "Who did what, when, where, why and how. Whoever stops reading there still knows the news."],
+    ["Bring a witness", "One quote from somebody who was there, word for word, with the name."],
+    ["Then the details", "From important to nice to know. One thought to a paragraph."],
+    ["Keep yourself out of it", "Report what you saw and heard. What you think of it belongs on the opinion page."],
+    ["Write the headline last", "By then you know what the story is about."]
+   ],
+   "art_k": "Open the article that explains itself",
+   "schere": {
+    "h": "Take the editor’s scissors",
+    "p": "Cut the story from the bottom, one paragraph at a time. It gets shorter and still makes sense.",
+    "mehr": "Cut a paragraph",
+    "neu": "Paste it back together",
+    "rest": ["The whole story.", "The smile is gone. Nobody will ask for it.", "The details are gone. Still a complete story.", "The witness is gone. A pity, but it holds.", "Only the lead is left, and you still know what happened. That is how it should be."]
+   },
+   "vor_h": "Blank newspaper templates to print",
+   "vor_p": "Three sheets as PDFs, for the classroom, the kitchen table or a rainy Sunday. No sign-⁠up, copy them as often as you like.",
+   "vor": [
+    ["leer", "Blank front page", "Nameplate, headline lines, a frame for the picture and ruled columns to write in by hand."],
+    ["plan", "News article planner", "The six questions, a quote, a headline and room for the first draft."],
+    ["teile", "Parts of a newspaper, worksheet", "Twelve numbers, twelve lines to fill in. The answer key is on the second sheet."]
+   ],
+   "letter": "US Letter",
+   "a4": "A4",
+   "datei": {"leer": "blank-newspaper-template", "plan": "newspaper-article-planner", "teile": "parts-of-a-newspaper-worksheet"}
+  },
+  "papier": {
+   "h": "How to make a newspaper look old",
+   "l": [
+    ["Choose the right paper", "Take cream or gray uncoated paper and set the order slip to “white”. Then the printer leaves the color to the paper."],
+    ["Fold it like a newsstand copy", "Once across the middle, once lengthwise. Rub the folds with your thumbnail and open the page again."],
+    ["Bathe it in tea", "Brew strong black tea, let it cool and brush it on. Laser prints don’t mind. Inkjet pages may run, so tint the empty sheet first and print on it when it is dry and flat."],
+    ["Leave it on a step", "One night on the doorstep under a stone, and the paper has a story of its own."]
+   ]
+  },
+  "gesch": {
+   "h": "Extra, extra, read all about it",
+   "alt": "Painting: two newsboys in flat caps, seen from behind, hold their papers up in a New York street in the 1890s. In front of them horse carts and the elevated railroad.",
+   "p": [
+    "An extra was a special issue printed outside the regular schedule, because the news could not wait for the morning. In the United States, newsboys sold it on the street from the middle of the 19th century on, with the cry that is still known today.",
+    "The New York Sun hired its first newsboy in 1833. Bernard Flaherty was ten years old. In July 1899 the newsboys of New York went on strike, and the press run of Joseph Pulitzer’s World fell by nearly two-thirds. After two weeks the papers agreed to buy back the copies nobody had wanted.",
+    "Haste made some headlines famous. On November 3, 1948 the Chicago Daily Tribune announced “Dewey Defeats Truman” on about 150,000 copies. Harry S. Truman had won.",
+    "Radio took over in the early 1930s and most extras disappeared. The spinning newspaper stayed in the movies, as the shortest way to say that the whole city is talking about it."
+   ],
+   "fall_h": "One of these extras is a case",
+   "fall": "New York, 1897. A dead man in the East River, and that same evening his name is in the paper. You are the only one still asking questions.",
+   "fall_k": "Play The Manhattan Extra"
+  },
+  "quellen": "Animal photos: Smithsonian’s National Zoo and Conservation Biology Institute, public domain (CC0). Printing press and newsboys: painted pictures, made with the help of AI. Fonts: open licenses, listed in the",
+  "quellen_k": "font list",
+  "word": {
+   "h": "Newspaper template for Google Docs and Word",
+   "p": "Two pages to type over: nameplate, headline, two pictures, three columns, classified ads. It is all real text, so you can change every word, the typeface and the size.",
+   "l": [
+    ["In Google Docs", "Drag the file into your Google Drive and double-click it. If a preview opens first, choose “Open with Google Docs”. The same typefaces are waiting there."],
+    ["In Word", "Open the file and click “Enable Editing”. The typefaces travel inside the file."],
+    ["For a wedding, a retirement or the school paper", "Copy page two as often as you need it. A folded sheet of paper holds four pages."]
+   ],
+   "k": "Get the template, US Letter",
+   "k2": "A4",
+   "klein": "Word file (.docx), free, no sign-⁠up",
+   "alt": "Two pages of the newspaper template: the front page with a big headline and a photo, behind it the inside page with classified ads and a schedule",
+   "tippen": ["We got married", "Grandma turns 80", "Class of 2027"],
+   "datei": "newspaper-template-google-docs-word",
+   "lage": {"t": "YOUR HEADLINE", "o": 18.51, "u": 27.69, "g": 15.81, "h": 1165}
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "free, no watermark across the page, no account"],
+   ["Your photo", "stays on your device"],
+   ["Papers", "three, from 1899 to 1925, and a fourth for good detectives"],
+   ["Stories", "eleven, every line can be changed"],
+   ["Files", "PDF, JPG, film with sound, plus the template for Google Docs and Word"],
+   ["Paper", "US Letter and A4"]
+  ],
+  "faq_h": "Questions about the newspaper maker",
+  "faq": [
+   {
+    "q": "Is the newspaper maker really free?",
+    "a": "Yes. You don’t need an account and you don’t have to leave an email address. One small line at the bottom of the page says that it was printed for fun at truthfiles.app."
+   },
+   {
+    "q": "How do I make a spinning newspaper video?",
+    "a": "Type a name and tap “Make the film”. The press runs, the page spins out of the dark and lands in front of the camera. The film is about eight seconds long, has sound and stands upright, so it fits stories and messages."
+   },
+   {
+    "q": "How do I make a birthday newspaper?",
+    "a": "Choose “Birthday” on the order slip and enter the date of birth. The page then knows the age, the weekday of the birth, the moon of that night and the number of days since. For the real news from that day, look in an archive. The Library of Congress shows millions of American newspaper pages from before 1964 online, free of charge. For later years, ask the paper itself or your public library."
+   },
+   {
+    "q": "Can I use it for a wedding newspaper or a school newspaper?",
+    "a": "Yes. Save the front page as a PDF and put it on top of your own pages. The blank templates and the article template help with the pages that follow."
+   },
+   {
+    "q": "Can I use the newspaper template in Google Docs or Word?",
+    "a": "Yes, there is a file of its own for that: two pages of real text, in US Letter or A4. What comes out of the composing room is a finished page, which you save as a PDF, a picture or a film."
+   },
+   {
+    "q": "How big can I print it?",
+    "a": "The PDF fills one sheet, US Letter or A4, sharp at 300 dots per inch. For a larger poster, hand the PDF to a copy shop. Tabloid (11 × 17 inches) comes out well."
+   },
+   {
+    "q": "May I use it in class?",
+    "a": "Yes, as often as you like. The blank front page and the article planner are made for handwriting, and the worksheet about the parts of a newspaper comes with an answer key."
+   },
+   {
+    "q": "How do I hide a secret message in the newspaper?",
+    "a": "Open “Small print and secret messages” on the order slip and type it in. The press then sets single letters in a heavier type, spread over the story. Whoever reads them in order gets the message. It makes a good clue for an escape room or a scavenger hunt."
+   },
+   {
+    "q": "Could someone take the page for a real newspaper?",
+    "a": "It is made so that this doesn’t happen. The paper has an invented name, names of real newspapers are refused, and the last line says that it is not one. Please print only stories that everybody in them can laugh about."
+   }
+  ],
+  "schluss_h": "The next headline could be about your case"
+ },
+ "fr": {
+  "slug": "une-de-journal",
+  "fuss": "Une de journal personnalisée",
+  "auf_fest": "À côté de chaque assiette, un journal d’époque. Et le nom qui s’étale à la une dit quelque chose à l’invité :",
+  "auf_plakat": "Créer toute la une du journal",
+  "title": "Une de journal personnalisée : votre nom en gros titre",
+  "description": "Tapez un nom et une vieille presse imprime votre une de journal, avec photo, en PDF, image ou vidéo. Et un modèle de journal pour Word. Gratuit.",
+  "h1": "Créez votre une de journal, avec votre nom en gros titre",
+  "lead": "Tapez un nom, lancez la presse, et la une surgit de la nuit en tourbillonnant. Onze histoires sont prêtes à imprimer, et chaque ligne peut être réécrite.",
+  "btn": "Lancer la presse",
+  "kopf": {
+   "label": "Qui fait la une ?",
+   "ph": "Prénom",
+   "los": "Lancer la presse",
+   "klein": "Gratuit et sans compte. Les noms et les photos ne sont pas envoyés sur Internet.",
+   "weiter": "ou passer directement à l’atelier",
+   "vorlage": "ou prendre le modèle Word et Google Docs",
+   "alt": "Peinture d’une vieille rotative à la lueur d’une lampe. Sur la bande de papier défile une première page avec le titre « Votre nom sort enfin du lit »."
+  },
+  "post": {
+   "h": "Édition spéciale ! {name} fait la une",
+   "p": "Quelqu’un a fait imprimer ce journal pour vous. La presse n’attend plus que votre signal.",
+   "los": "Montrez-⁠moi ça",
+   "neu": "Renvoyer un journal",
+   "kaputt": "Ce lien a perdu quelques lettres en route. Demandez qu’on vous le renvoie. En attendant, imprimez votre propre journal."
+  },
+  "werk": {
+   "h": "L’atelier de composition",
+   "p": "Touchez une ligne du journal pour la réécrire. Tout le reste se trouve sur le bon de commande.",
+   "ohnejs": "La presse a besoin de JavaScript. Sans lui, vous pouvez toujours regarder les exemples et imprimer les modèles vierges.",
+   "zettel": "Bon de commande",
+   "anlass": "Que s’est-⁠il passé ?",
+   "name": "Nom",
+   "name2": "L’autre nom",
+   "geb": "Date de naissance",
+   "zeit": "Quand ?",
+   "ort": "Où ?",
+   "kopf": "Gros titre",
+   "eigen": "écrire le mien",
+   "bild": "Image",
+   "foto": "Utiliser ma photo",
+   "foto_neu": "Choisir une autre photo",
+   "foto_weg": "Retirer ma photo",
+   "leih": "ou emprunter une tête au zoo",
+   "tiere": {
+    "bett": "Panda roux",
+    "geburtstag": "Tortue géante",
+    "hochzeit": "Deux chevaux",
+    "baby": "Porc-épic",
+    "bestanden": "Otarie",
+    "ruhestand": "Paresseux",
+    "umzug": "Cochon d’Inde",
+    "coup": "Trois mangoustes",
+    "geloest": "Suricate",
+    "abend": "Corbeau",
+    "eigen": "Alpaga"
+   },
+   "foto_p": "Faites glisser l’image sur le journal pour la cadrer. Elle reste sur votre appareil.",
+   "nah": "Plus près ou plus loin",
+   "hell": "Plus sombre ou plus clair",
+   "stil": "Quel journal ?",
+   "gesperrt": "sous clé",
+   "gesperrt_p": "L’édition de minuit revient à qui résout l’affaire de la caisse du café.",
+   "zum_fall": "Voir l’affaire",
+   "mehr": "Date, ville et nom du journal",
+   "datum": "Date du journal",
+   "stadt": "Ville",
+   "blatt": "Nom du journal",
+   "motto": "Devise à côté",
+   "klein": "Petits caractères et message secret",
+   "k_fall": "la petite affaire de la rédaction",
+   "k_eigen": "mon propre message secret",
+   "k_aus": "rien de caché",
+   "botschaft": "Votre message",
+   "botschaft_ph": "p. ex. Regarde sous le canapé",
+   "botschaft_p": "Certaines lettres de la page seront imprimées en plus gras. Lues dans l’ordre, elles forment votre message.",
+   "mischen": "Changer les brèves",
+   "anz": "Publicité",
+   "a_wir": "pour enquêteurs",
+   "a_eigen": "la mienne",
+   "a_keine": "aucune",
+   "zeilen": "Toutes les lignes, une par une",
+   "zurueck": "Revenir partout au texte de départ",
+   "aus": "Imprimer, envoyer, filmer",
+   "papier": "Papier",
+   "letter": "US Letter",
+   "a4": "A4",
+   "alt": "jauni",
+   "weiss": "blanc",
+   "film": "Tourner le film",
+   "pdf": "Enregistrer en PDF",
+   "jpg": "Enregistrer l’image",
+   "link": "Envoyer un lien",
+   "teilen": "Partager l’image",
+   "presse": "Relancer la presse",
+   "gross": "Voir en grand"
+  },
+  "ui": {
+   "ruf": ["Édition", "spéciale !"],
+   "tipp": "Touchez une ligne pour la réécrire",
+   "laedt": "On compose le texte…",
+   "arbeitet": "Impression en cours, {p} pour cent",
+   "fehler": "Cela n’a pas marché. Veuillez réessayer.",
+   "original": "Texte de départ",
+   "fertig": "Terminé",
+   "vorige": "Ligne précédente",
+   "naechste": "Ligne suivante",
+   "f": {
+    "blatt": "Nom du journal",
+    "ohr": "Devise",
+    "wetter": "Météo",
+    "nummer": "Numéro",
+    "datum": "Ligne de la date",
+    "preis": "Prix",
+    "beilage": "Ligne sous le nom",
+    "kicker": "Surtitre",
+    "kopf1": "Gros titre, première ligne",
+    "kopf2": "Gros titre, seconde ligne",
+    "unter": "Chapeau",
+    "bildtext": "Légende",
+    "von": "Signature",
+    "text": "L’article",
+    "m": "Brève",
+    "fakten": "Les faits",
+    "anzeige": "Publicité",
+    "foto": "Image",
+    "klein": "Petits caractères"
+   },
+   "h": {
+    "kicker": "Une ligne courte qui éveille la curiosité.",
+    "unter": "Une ou deux phrases qui résument la nouvelle.",
+    "text": "Un retour à la ligne ouvre un nouveau paragraphe.",
+    "m": "Première ligne : le titre. Ensuite : le texte.",
+    "fakten": "Première ligne : le titre. Ensuite : le texte.",
+    "anzeige": "Quatre lignes : ligne du haut, grand mot, texte, adresse.",
+    "blatt": "Les noms de vrais journaux ne sont pas imprimés ici."
+   },
+   "echt": "C’est le nom d’un vrai journal. Inventez-⁠en un, s’il vous plaît.",
+   "fehlt": "Pour ce message, il manque sur la page les lettres {b}. Essayez d’autres mots ou glissez ces lettres dans l’article.",
+   "zueng": "Le message est trop long pour cette page.",
+   "gelesen": "La une : {k}",
+   "foto_fehler": "Ce fichier ne s’ouvre pas comme une image. Essayez un JPG ou un PNG.",
+   "foto_schieb": "Déplacer l’image",
+   "pdf_ok": "C’est fait. Imprimez le PDF à 100 pour cent.",
+   "jpg_ok": "C’est fait, l’image est enregistrée.",
+   "link_ok": "Le lien est copié. Collez-⁠le dans le message de votre choix.",
+   "link_foto": "Le lien est copié. Votre photo n’y est pas, l’image empruntée prend sa place. Pour envoyer la photo, choisissez le film ou l’image.",
+   "link_text": "Édition spéciale ! {name} fait la une :",
+   "film_an": "Ça tourne, huit secondes",
+   "film_ok": "Le film est prêt.",
+   "film_weg": "Enregistrer le film",
+   "film_teilen": "Partager le film",
+   "film_nein": "Ce navigateur ne sait pas enregistrer de film. L’image et le PDF fonctionnent.",
+   "datei": "une-de-journal",
+   "zu": "Fermer",
+   "aendern": "Modifier la page",
+   "nochmal": "Encore une fois",
+   "fertig_h": "Tout frais imprimé",
+   "ton_an": "Activer le son",
+   "ton_aus": "Couper le son",
+   "vorsicht": "Encre fraîche",
+   "frei": "Désormais ouverte : l’édition de minuit",
+   "danach": "Au fait, la publicité de cette page dit vrai : de vraies affaires vous attendent, et le premier acte est gratuit."
+  },
+  "stile": {
+   "extra": ["Édition spéciale", "1925"],
+   "blatt": ["Édition du matin", "1912"],
+   "bild": ["Édition du dimanche", "1899"],
+   "nacht": ["Édition de minuit", "1929"]
+  },
+  "gal": {
+   "h": "Des unes de journal pour toutes les occasions",
+   "p": "Chacune est entièrement écrite. Mettez un nom, imprimez, c’est fait. Ou gardez la page et changez ce qui ne s’est pas passé tout à fait ainsi.",
+   "knopf": "Prendre cette page",
+   "l": {
+    "geburtstag": ["Gazette d’anniversaire", "Entrez la date de naissance : le journal donne le jour de la semaine, la lune de cette nuit-⁠là et le nombre de jours vécus depuis."],
+    "hochzeit": ["Gazette de mariage", "Deux suspects, un aveu, des dizaines de témoins en habits de fête. Pour les tables, l’entrée de la salle ou le brunch du lendemain."],
+    "baby": ["Faire-part de naissance", "Notre correspondant de nuit raconte le premier discours de la nouvelle direction familiale. S’envoie en carte à toute la parenté."],
+    "bestanden": ["Bac, diplôme, permis", "Pour tout ce qui a demandé des semaines de révisions et au moins une bougie."],
+    "ruhestand": ["Départ à la retraite", "Le réveil est congédié. Pour le pot de départ et le cadre dans l’entrée."],
+    "umzug": ["Nouveau logement", "Quarante et un cartons, un canapé et les voisins derrière leurs rideaux. Sert aussi d’invitation à la crémaillère."],
+    "coup": ["Le grand casse des biscuits", "La une pour les enfants, les frères, les sœurs et tous ceux qui ont des miettes sur le pull."],
+    "geloest": ["Affaire résolue", "Pour qui a gagné la soirée jeux, l’escape game ou la chasse au trésor."],
+    "abend": ["Invitation à une soirée enquête", "La date, le lieu et la tenue sont dans le texte. Les alibis seront vérifiés à l’entrée."],
+    "eigen": ["Modèle d’article de journal", "Une page qui s’explique toute seule : ce qui va dans le titre, dans l’attaque et dans la dernière phrase. Pour l’école et pour vos propres nouvelles."]
+   }
+  },
+  "fall": {
+   "h": "Qui a vidé la caisse du café ?",
+   "p": "Deux brèves de votre une signalent un vol dans cette rédaction même. Le journal promet que la réponse est sur la page, et le journal tient ses promesses.",
+   "aus": "Découpé dans la une",
+   "frage": "Quatre services avaient la clé. Qui accusez-⁠vous ?",
+   "knopf": "C’était vous",
+   "leute": [
+    ["Rédaction en chef", "J’ai passé la journée à crier dans mon bureau. Demandez autour de vous, personne n’a pu l’ignorer.", "La rédaction en chef n’a jamais trouvé la machine à café. Une équipe de recherche est en cours de formation."],
+    ["Composition", "Moi ? J’avais des caractères plein les deux mains. Lisez le journal, tout y est.", ""],
+    ["Correction", "Je cherchais une virgule perdue. Et puis, je bois du thé.", "Une théière fume encore dans le tiroir, et la virgule a été retrouvée. Innocent."],
+    ["Service météo", "Il a plu. Ou pas. J’étais sur le toit pour vérifier.", "Douze pigeons le confirment : le service météo a passé la journée sur le toit à attendre le soleil. Innocent."]
+   ],
+   "tipps_h": "Un indice, s’il vous plaît",
+   "tipps": [
+    "Lisez les deux brèves lentement, lettre par lettre. Certaines lettres ne ressemblent pas à leurs voisines.",
+    "Les lettres plus grasses viennent de la mauvaise casse. Notez-⁠les dans l’ordre, d’une brève à l’autre.",
+    "Vous tenez maintenant un aveu en deux mots. Il finit par « moi ». Demandez-⁠vous qui met les lettres dans un journal."
+   ],
+   "ja_h": "Affaire résolue",
+   "ja": "Les lettres égarées forment « C’était moi », et dans cette maison, un seul service prend des lettres dans la casse : la composition. L’aveu était imprimé, dans les petits caractères, là où personne ne regarde jamais. Vous, vous avez regardé. Désormais, c’est la composition qui paie le café.",
+   "lohn": "Votre récompense est l’édition de minuit : encre claire sur papier bleu nuit, et votre image fait la lune au-dessus des toits.",
+   "lohn_k": "Imprimer l’édition de minuit",
+   "stempel_ja": "Coupable",
+   "stempel_nein": "Innocent"
+  },
+  "zeile": {
+   "h": "Des titres de journal drôles, et comment les écrire",
+   "p": "Cinq astuces du temps où chaque lettre se prenait à la main dans la casse. Au crayon, ce qui arrivait à la rédaction. En gros caractères, ce qui partait à l’impression.",
+   "knopf": "Mettre sur ma page",
+   "l": [
+    ["Cela se passe maintenant", "Les titres sont au présent, même quand la nouvelle date d’hier.", "Mamie a gagné le tournoi d’échecs", ["Mamie gagne", "aux échecs"]],
+    ["Les petits mots restent à la maison", "Pas de « le », pas de « un », pas de « a été ». Ce que l’on devine tout seul ne fait que prendre de la place.", "Le chat a été retrouvé sur le toit de l’école", ["Chat retrouvé", "sur le toit de l’école"]],
+    ["Le verbe fait le travail", "Affronte, jure, dément, stupéfie : un verbe fort vaut mieux que trois adjectifs.", "Papa a eu quelques soucis avec une étagère", ["Papa affronte", "l’étagère"]],
+    ["Comptez quelque chose", "Un chiffre sonne comme une enquête. Il doit être vrai, bien sûr.", "Beaucoup de crêpes ont été mangées au petit-déjeuner", ["À 9 ans, il avale", "23 crêpes"]],
+    ["Laissez une porte ouverte", "Le meilleur titre dit presque tout. Pour le reste, on achète le journal.", "La clé était dans le frigo depuis le début", ["Clé retrouvée,", "le frigo se tait"]]
+   ]
+  },
+  "teile": {
+   "h": "Les parties de la une d’un journal",
+   "p": "Touchez un chiffre ou un mot. Ce sont les termes des rédactions et des manuels scolaires.",
+   "l": [
+    ["blatt", "Manchette", "Le haut de la page, avec le nom du journal dans son propre lettrage. Certains appellent aussi manchette le plus gros titre du jour."],
+    ["ohr", "Oreilles", "Les deux petits cadres à gauche et à droite du nom : une devise, la météo, une promesse pour la page cinq."],
+    ["datum", "Date et prix", "Numéro, lieu, date et prix. Cette ligne dit à quel jour appartient le journal."],
+    ["kicker", "Surtitre", "Une petite ligne au-dessus du titre. Elle situe le sujet ou éveille la curiosité."],
+    ["kopf1", "Gros titre", "La plus grande ligne de la page. Elle occupe la tribune, la meilleure place, juste sous la manchette."],
+    ["unter", "Chapeau", "Une ou deux phrases sous le titre qui résument la nouvelle. Dans les rédactions, on écrit aussi « chapô »."],
+    ["foto", "Photo", "L’image la plus forte du jour, presque toujours avec le sujet principal."],
+    ["bildtext", "Légende", "Dit qui ou ce que l’on voit sur l’image."],
+    ["von", "Signature", "Le nom de la personne qui a écrit l’article."],
+    ["text", "Attaque", "Le début de l’article. Il répond aux questions qui, quoi, quand, où, pourquoi et comment."],
+    ["meldung", "Brève", "Une petite nouvelle en quelques lignes."],
+    ["anzeige", "Publicité", "Un espace payé, donc placé dans un cadre."]
+   ],
+   "art_h": "Comment écrire un article de journal",
+   "art_p": "Le plus important vient en premier. Quand la place manquait, on coupait par la fin : les dernières lignes devaient être celles qui ne manqueraient à personne.",
+   "art": [
+    ["Tout dire dès la première phrase", "Qui a fait quoi, quand, où, pourquoi et comment. Même si l’on arrête de lire là, on connaît la nouvelle."],
+    ["Faire parler un témoin", "Une phrase de quelqu’un qui était là, mot pour mot, avec son nom."],
+    ["Puis les détails", "Du plus important au plus anecdotique. Une idée par paragraphe."],
+    ["Rester en dehors", "Racontez ce que vous avez vu et entendu. Ce que vous en pensez a sa place dans l’éditorial."],
+    ["Le titre en dernier", "À ce moment-⁠là, vous savez de quoi parle l’article."]
+   ],
+   "art_k": "Ouvrir l’article qui s’explique tout seul",
+   "schere": {
+    "h": "Prenez les ciseaux de la rédaction",
+    "p": "Coupez l’article par la fin, un paragraphe après l’autre. Il raccourcit et tient toujours debout.",
+    "mehr": "Couper un paragraphe",
+    "neu": "Tout recoller",
+    "rest": ["L’article entier.", "Le sourire est parti. Personne ne le réclamera.", "Les détails sont partis. L’article reste complet.", "Le témoin est parti. Dommage, mais cela tient.", "Il ne reste que l’attaque, et vous savez quand même ce qui s’est passé. C’est exactement le but."]
+   },
+   "vor_h": "Modèles de journal vierges à imprimer",
+   "vor_p": "Trois feuilles en PDF, pour la classe, la table de la cuisine ou un dimanche de pluie. Sans inscription, à photocopier sans compter.",
+   "vor": [
+    ["leer", "Une de journal vierge", "La manchette, des lignes pour le gros titre, un cadre pour l’image et des colonnes lignées à remplir à la main."],
+    ["plan", "Préparer un article", "Les six questions, une citation, un titre et de la place pour le premier jet."],
+    ["teile", "Fiche : la une d’un journal", "Douze numéros, douze lignes à remplir. Le corrigé se trouve sur la deuxième feuille."]
+   ],
+   "letter": "US Letter",
+   "a4": "A4",
+   "datei": {"leer": "une-de-journal-vierge", "plan": "fiche-article-de-journal", "teile": "fiche-une-de-journal"}
+  },
+  "papier": {
+   "h": "Comment vieillir du papier",
+   "l": [
+    ["Choisir le bon papier", "Prenez un papier crème ou gris, non couché, et réglez le bon de commande sur « blanc ». L’imprimante laisse alors la couleur au papier."],
+    ["Plier comme au kiosque", "Une fois au milieu, une fois dans la longueur. Passez l’ongle du pouce sur les plis, puis rouvrez la page."],
+    ["Un bain de thé", "Préparez un thé noir bien fort, laissez-⁠le refroidir et passez-⁠le au pinceau. Les impressions laser ne craignent rien. Le jet d’encre peut couler : teintez d’abord la feuille vierge et imprimez quand elle est sèche et bien plate."],
+    ["Une nuit sur le seuil", "Laissez la page dehors sous une pierre jusqu’au matin, et le journal aura lui aussi quelque chose à raconter."]
+   ]
+  },
+  "gesch": {
+   "h": "Édition spéciale ! Demandez le journal !",
+   "alt": "Peinture : deux petits crieurs de journaux en casquette, vus de dos, brandissent leurs feuilles dans une rue de New York vers 1897. Devant eux, des voitures à cheval et le métro aérien.",
+   "p": [
+    "Une édition spéciale paraît hors des heures habituelles, parce que la nouvelle ne peut pas attendre le matin. Mais le journal du jour, lui aussi, s’achetait souvent à la pièce : Le Petit Journal, fondé en 1863 par Moïse Polydore Millaud, coûtait cinq centimes et se vendait en boutique ou par colportage. En 1869, il tirait à 400 000 exemplaires, en 1890 à un million, grâce aux rotatives d’Hippolyte Marinoni.",
+    "À New York, ce sont des enfants qui criaient les titres. The Sun engagea le premier en 1833 : Bernard Flaherty avait dix ans. En juillet 1899, ils se mirent en grève, et le tirage du World de Joseph Pulitzer chuta de près des deux tiers. Au bout de deux semaines, les journaux acceptèrent de reprendre les invendus.",
+    "La hâte a rendu certains titres célèbres. Le 3 novembre 1948, le Chicago Daily Tribune annonça sur quelque 150 000 exemplaires « Dewey Defeats Truman », Dewey bat Truman. C’est Harry S. Truman qui avait gagné.",
+    "Puis la radio a pris le relais. À Paris, Ali Akbar, arrivé en 1973, est le dernier à crier encore les titres dans la rue. Il est depuis janvier 2026 chevalier de l’ordre national du Mérite. Le journal qui tourbillonne, lui, est resté au cinéma : c’est la façon la plus courte de dire que toute la ville en parle."
+   ],
+   "fall_h": "L’une de ces éditions spéciales est une affaire",
+   "fall": "New York, 1897. Un mort dans l’East River, et le soir même, son nom est dans le journal. Il ne reste que vous pour poser des questions.",
+   "fall_k": "Jouer à L’Édition spéciale de Manhattan"
+  },
+  "quellen": "Photos d’animaux : Smithsonian’s National Zoo and Conservation Biology Institute, domaine public (CC0). Presse et crieurs de journaux : images peintes, réalisées à l’aide d’une IA. Polices : licences libres, indiquées dans la",
+  "quellen_k": "liste des polices",
+  "word": {
+   "h": "Modèle de journal pour Word et Google Docs",
+   "p": "Deux pages à réécrire : la manchette, le gros titre, deux images, trois colonnes, des petites annonces. C’est du vrai texte : chaque mot, chaque police et chaque taille se modifient.",
+   "l": [
+    ["Dans Word", "Ouvrez le fichier et cliquez sur « Activer la modification ». Les polices sont déjà dedans."],
+    ["Dans Google Docs", "Glissez le fichier dans votre Google Drive et double-cliquez dessus. Si un aperçu s’affiche d’abord, choisissez « Ouvrir avec Google Docs ». Vous y retrouvez les mêmes polices."],
+    ["Pour un mariage, un départ à la retraite ou le journal de l’école", "Copiez la deuxième page autant de fois qu’il le faut. Une feuille pliée en contient quatre."]
+   ],
+   "k": "Télécharger le modèle, A4",
+   "k2": "US Letter",
+   "klein": "Fichier Word (.docx), gratuit, sans inscription",
+   "alt": "Deux pages du modèle de journal : devant, la une avec un gros titre et une photo ; derrière, la page intérieure avec les petites annonces et le programme de la journée",
+   "tippen": ["Nous disons oui", "Mamie a 80 ans", "Vive la retraite"],
+   "datei": "modele-journal-word-google-docs",
+   "lage": {"t": "VOTRE GROS TITRE", "o": 19.16, "u": 27.79, "g": 16.25, "h": 1273}
+  },
+  "fakten_h": "En bref",
+  "fakten": [
+   ["Prix", "gratuit, sans filigrane en travers de la page, sans compte"],
+   ["Votre photo", "reste sur votre appareil"],
+   ["Journaux", "trois, de 1899 à 1925, et un quatrième pour qui sait enquêter"],
+   ["Histoires", "onze, chaque ligne peut être changée"],
+   ["Fichiers", "PDF, JPG, film avec le son, et le modèle pour Word et Google Docs"],
+   ["Papier", "A4 et US Letter"]
+  ],
+  "faq_h": "Questions sur la une de journal",
+  "faq": [
+   {
+    "q": "Est-⁠ce vraiment gratuit ?",
+    "a": "Oui. Il n’y a pas de compte à créer ni d’adresse e-⁠mail à laisser. Une petite ligne en bas de la page indique qu’elle a été imprimée pour rire sur truthfiles.app."
+   },
+   {
+    "q": "Comment créer un journal de naissance ?",
+    "a": "Choisissez « Anniversaire » sur le bon de commande et entrez la date de naissance. La page connaît alors l’âge, le jour de la semaine, la lune de cette nuit-⁠là et le nombre de jours écoulés depuis. Pour les vraies nouvelles de ce jour, cherchez dans les archives : Gallica, la bibliothèque numérique de la BnF, donne accès gratuitement à près de 10 000 titres de presse. Pour les années récentes, adressez-⁠vous au journal lui-⁠même ou à une bibliothèque."
+   },
+   {
+    "q": "Peut-⁠on faire une gazette de mariage ou d’anniversaire ?",
+    "a": "Oui. Enregistrez la une en PDF et placez-⁠la devant vos propres pages. Les modèles vierges et le modèle d’article aident pour la suite de la gazette."
+   },
+   {
+    "q": "Comment faire une vidéo avec un journal qui tourne ?",
+    "a": "Tapez un nom et touchez « Tourner le film ». La presse se met en marche, la page surgit de la nuit en tournant et s’arrête devant la caméra. Le film dure environ huit secondes, il a du son et il est vertical, prêt pour les stories et les messages."
+   },
+   {
+    "q": "Peut-⁠on modifier le modèle dans Word ou Google Docs ?",
+    "a": "Oui, un fichier est prévu pour cela : deux pages de vrai texte, en A4 ou US Letter. Ce qui sort de l’atelier, en revanche, est une page finie, à enregistrer en PDF, en image ou en film."
+   },
+   {
+    "q": "Jusqu’à quelle taille peut-⁠on imprimer ?",
+    "a": "Le PDF remplit une feuille A4 ou US Letter, nette à 300 points par pouce. Pour plus grand, confiez-⁠le à un magasin de reprographie. En A3, le résultat est très bon."
+   },
+   {
+    "q": "Puis-⁠je utiliser les modèles en classe ?",
+    "a": "Oui, autant que vous voulez. La une vierge et la fiche de préparation sont faites pour l’écriture à la main, et la fiche sur la une d’un journal est livrée avec son corrigé."
+   },
+   {
+    "q": "Que veulent dire tribune, ventre, cheval et rez-de-chaussée ?",
+    "a": "Ce sont les emplacements de la une. La tribune se trouve sous la manchette et porte l’information du jour. La sous-tribune met en valeur des articles développés à l’intérieur. Le ventre est le milieu de la page, le rez-de-chaussée ou pied de page en est le bas. Le cheval occupe la partie droite du rez-de-chaussée, souvent avec un article qui continue dans les pages intérieures. D’un manuel à l’autre, les définitions varient un peu."
+   },
+   {
+    "q": "Comment cacher un message secret dans le journal ?",
+    "a": "Ouvrez « Petits caractères et message secret » sur le bon de commande et tapez votre message. La presse compose alors certaines lettres en plus gras, réparties dans tout l’article. Lues dans l’ordre, elles donnent le message. Voilà un bel indice pour un escape game ou une chasse au trésor."
+   },
+   {
+    "q": "Peut-⁠on prendre cette page pour un vrai journal ?",
+    "a": "Tout est fait pour que cela n’arrive pas. Le journal porte un nom inventé, la presse refuse les noms de vrais journaux, et la dernière ligne précise que ce n’en est pas un. N’imprimez que des histoires qui font rire tout le monde, à commencer par les personnes dont on parle."
+   }
+  ],
+  "schluss_h": "Le prochain gros titre pourrait être votre affaire"
+ },
+ "it": {
+  "slug": "prima-pagina-giornale",
+  "fuss": "Prima pagina di giornale personalizzata",
+  "auf_fest": "Accanto a ogni piatto, un giornale d’epoca. E il nome nel titolo suona stranamente familiare:",
+  "auf_plakat": "Crea l’intera prima pagina",
+  "title": "Prima pagina di giornale personalizzata con il tuo nome",
+  "description": "Scrivi un nome e una vecchia rotativa stampa la tua prima pagina di giornale, con foto, in PDF, immagine o video. Più un modello per Word. Gratis.",
+  "h1": "Crea la tua prima pagina di giornale, con il tuo nome nel titolo",
+  "lead": "Scrivi un nome, avvia la rotativa e la prima pagina esce vorticando dal buio della notte. Undici storie sono pronte da stampare, e ogni riga si può riscrivere.",
+  "btn": "Avvia la rotativa",
+  "kopf": {
+   "label": "Chi va in prima pagina?",
+   "ph": "Nome",
+   "los": "Avvia la rotativa",
+   "klein": "Gratis e senza account. Nomi e foto non vengono inviati su Internet.",
+   "weiter": "o passa subito in sala di composizione",
+   "vorlage": "o prendi il modello Word e Google Docs",
+   "alt": "Dipinto di una vecchia rotativa alla luce di una lampada. Sul nastro di carta scorre una prima pagina con il titolo «Il tuo nome si alza dal letto»."
+  },
+  "post": {
+   "h": "Edizione straordinaria! {name} in prima pagina",
+   "p": "Qualcuno ha fatto stampare questo giornale per te. La rotativa aspetta solo il tuo segnale.",
+   "los": "Fammi vedere",
+   "neu": "Rispondi con un giornale",
+   "kaputt": "Questo link ha perso qualche lettera per strada. Chiedi di rimandartelo. Nel frattempo stampa il tuo giornale."
+  },
+  "werk": {
+   "h": "La sala di composizione",
+   "p": "Tocca una riga del giornale per riscriverla. Tutto il resto è sull’ordine di stampa.",
+   "ohnejs": "La rotativa ha bisogno di JavaScript. Senza, puoi comunque guardare gli esempi e stampare i modelli vuoti.",
+   "zettel": "Ordine di stampa",
+   "anlass": "Che cosa è successo?",
+   "name": "Nome",
+   "name2": "L’altro nome",
+   "geb": "Data di nascita",
+   "zeit": "Quando?",
+   "ort": "Dove?",
+   "kopf": "Titolo",
+   "eigen": "scrivo il mio",
+   "bild": "Immagine",
+   "foto": "Usa la mia foto",
+   "foto_neu": "Scegli un’altra foto",
+   "foto_weg": "Togli la mia foto",
+   "leih": "o prendi in prestito un muso dallo zoo",
+   "tiere": {
+    "bett": "Panda rosso",
+    "geburtstag": "Tartaruga gigante",
+    "hochzeit": "Due cavalli",
+    "baby": "Istrice",
+    "bestanden": "Otaria",
+    "ruhestand": "Bradipo",
+    "umzug": "Porcellino d’India",
+    "coup": "Tre manguste",
+    "geloest": "Suricato",
+    "abend": "Corvo",
+    "eigen": "Alpaca"
+   },
+   "foto_p": "Trascina l’immagine sul giornale per spostarla. Resta sul tuo dispositivo.",
+   "nah": "Più vicino o più lontano",
+   "hell": "Più scuro o più chiaro",
+   "stil": "Quale giornale?",
+   "gesperrt": "sotto chiave",
+   "gesperrt_p": "L’edizione di mezzanotte va a chi risolve il caso della cassa del caffè.",
+   "zum_fall": "Vai al caso",
+   "mehr": "Data, città e nome del giornale",
+   "datum": "Data del giornale",
+   "stadt": "Città",
+   "blatt": "Nome del giornale",
+   "motto": "Motto accanto",
+   "klein": "Caratteri piccoli e messaggio segreto",
+   "k_fall": "il piccolo caso della redazione",
+   "k_eigen": "un mio messaggio segreto",
+   "k_aus": "niente di nascosto",
+   "botschaft": "Il tuo messaggio",
+   "botschaft_ph": "es. Guarda sotto il divano",
+   "botschaft_p": "Alcune lettere della pagina saranno stampate più marcate. Lette in ordine, formano il tuo messaggio.",
+   "mischen": "Cambia le notizie brevi",
+   "anz": "Pubblicità",
+   "a_wir": "per detective",
+   "a_eigen": "la mia",
+   "a_keine": "nessuna",
+   "zeilen": "Tutte le righe, una per una",
+   "zurueck": "Torna ovunque al testo iniziale",
+   "aus": "Stampa, spedisci, gira il film",
+   "papier": "Carta",
+   "letter": "US Letter",
+   "a4": "A4",
+   "alt": "ingiallita",
+   "weiss": "bianca",
+   "film": "Gira il film",
+   "pdf": "Salva come PDF",
+   "jpg": "Salva come immagine",
+   "link": "Invia un link",
+   "teilen": "Condividi l’immagine",
+   "presse": "Riavvia la rotativa",
+   "gross": "Vedi in grande"
+  },
+  "ui": {
+   "ruf": ["Edizione", "straordinaria!"],
+   "tipp": "Tocca una riga per riscriverla",
+   "laedt": "Le lettere vanno al loro posto…",
+   "arbeitet": "Stampa in corso, {p} per cento",
+   "fehler": "Non ha funzionato. Riprova, per favore.",
+   "original": "Testo iniziale",
+   "fertig": "Fatto",
+   "vorige": "Riga precedente",
+   "naechste": "Riga successiva",
+   "f": {
+    "blatt": "Nome del giornale",
+    "ohr": "Motto",
+    "wetter": "Meteo",
+    "nummer": "Numero",
+    "datum": "Riga della data",
+    "preis": "Prezzo",
+    "beilage": "Riga sotto il nome",
+    "kicker": "Occhiello",
+    "kopf1": "Titolo, prima riga",
+    "kopf2": "Titolo, seconda riga",
+    "unter": "Sommario",
+    "bildtext": "Didascalia",
+    "von": "Firma",
+    "text": "L’articolo",
+    "m": "Notizia breve",
+    "fakten": "I fatti",
+    "anzeige": "Pubblicità",
+    "foto": "Immagine",
+    "klein": "Caratteri piccoli"
+   },
+   "h": {
+    "kicker": "Una riga breve che incuriosisce.",
+    "unter": "Una o due frasi che riassumono la notizia.",
+    "text": "Andando a capo si apre un nuovo paragrafo.",
+    "m": "Prima riga: il titolo. Poi: il testo.",
+    "fakten": "Prima riga: il titolo. Poi: il testo.",
+    "anzeige": "Quattro righe: riga in alto, parola grande, testo, indirizzo.",
+    "blatt": "Qui non si stampano nomi di giornali veri."
+   },
+   "echt": "Questo è il nome di un giornale vero. Inventane uno, per favore.",
+   "fehlt": "Per questo messaggio nella pagina mancano le lettere {b}. Prova con altre parole o infila quelle lettere nell’articolo.",
+   "zueng": "Il messaggio è troppo lungo per questa pagina.",
+   "gelesen": "La prima pagina: {k}",
+   "foto_fehler": "Questo file non si apre come immagine. Prova con un JPG o un PNG.",
+   "foto_schieb": "Sposta l’immagine",
+   "pdf_ok": "Fatto. Stampa il PDF al 100 per cento.",
+   "jpg_ok": "Fatto, l’immagine è salvata.",
+   "link_ok": "Link copiato. Incollalo nel messaggio che vuoi.",
+   "link_foto": "Link copiato. La tua foto non c’è, al suo posto va l’immagine in prestito. Per inviare la foto scegli il film o l’immagine.",
+   "link_text": "Edizione straordinaria! {name} in prima pagina:",
+   "film_an": "Si gira, otto secondi",
+   "film_ok": "Il film è pronto.",
+   "film_weg": "Salva il film",
+   "film_teilen": "Condividi il film",
+   "film_nein": "Questo browser non sa registrare film. L’immagine e il PDF funzionano.",
+   "datei": "prima-pagina",
+   "zu": "Chiudi",
+   "aendern": "Modifica la pagina",
+   "nochmal": "Ancora una volta",
+   "fertig_h": "Fresco di stampa",
+   "ton_an": "Attiva l’audio",
+   "ton_aus": "Disattiva l’audio",
+   "vorsicht": "Inchiostro fresco",
+   "frei": "Ora è tua: l’edizione di mezzanotte",
+   "danach": "A proposito, la pubblicità su questa pagina dice il vero: ti aspettano casi veri, e il primo atto è gratis."
+  },
+  "stile": {
+   "extra": ["Edizione straordinaria", "1925"],
+   "blatt": ["Edizione del mattino", "1912"],
+   "bild": ["Edizione della domenica", "1899"],
+   "nacht": ["Edizione di mezzanotte", "1929"]
+  },
+  "gal": {
+   "h": "Prime pagine per ogni occasione",
+   "p": "Ognuna è già scritta dall’inizio alla fine. Metti un nome, stampa, fatto. Oppure tieni la pagina e cambia quello che non è andato proprio così.",
+   "knopf": "Prendi questa pagina",
+   "l": {
+    "geburtstag": ["Giornale di compleanno", "Metti la data di nascita e il giornale sa il giorno della settimana, la luna di quella notte e quanti giorni sono passati da allora."],
+    "hochzeit": ["Giornale di matrimonio", "Due sospettati, una confessione, decine di testimoni vestiti a festa. Per i tavoli, per l’ingresso o come copertina del giornalino degli sposi."],
+    "baby": ["Annuncio di nascita", "La nostra redazione di notte sul primo discorso della nuova guida della famiglia. Si manda come cartolina a tutti i parenti."],
+    "bestanden": ["Laurea, maturità, patente", "Per tutto quello che è costato settimane di studio e almeno una candela. Sta bene anche accanto al papiro di laurea."],
+    "ruhestand": ["Giornale per la pensione", "La sveglia è licenziata. Per la festa di addio e per la cornice in corridoio."],
+    "umzug": ["Casa nuova", "Quarantuno scatoloni, un divano e i vicini dietro le tende. Vale anche come invito all’inaugurazione."],
+    "coup": ["Il colpo dei biscotti", "La prima pagina per bambini, fratelli, sorelle e chiunque abbia briciole sul maglione."],
+    "geloest": ["Caso risolto", "Per chi ha vinto la serata giochi, l’escape room o la caccia al tesoro."],
+    "abend": ["Invito a una serata in giallo", "Data, luogo e abbigliamento sono nel testo. Gli alibi si controllano all’ingresso."],
+    "eigen": ["Modello di articolo di giornale", "Una pagina che si spiega da sola: che cosa va nel titolo, nell’attacco e nell’ultima frase. Per la scuola e per le notizie di casa tua."]
+   }
+  },
+  "fall": {
+   "h": "Chi ha svuotato la cassa del caffè?",
+   "p": "Due notizie brevi sulla tua prima pagina parlano di un furto proprio in questa redazione. Il giornale promette che la risposta è nella pagina, e il giornale mantiene le promesse.",
+   "aus": "Ritagliato dalla prima pagina",
+   "frage": "Quattro uffici avevano la chiave. Chi accusi?",
+   "knopf": "Siete stati voi",
+   "leute": [
+    ["Direzione", "Ho passato la giornata a urlare nel mio ufficio. Chieda in giro, hanno sentito tutti.", "La direzione non ha mai trovato la macchina del caffè. Si sta formando una squadra di ricerca."],
+    ["Composizione", "Io? Avevo le mani piene di caratteri. Legga il giornale, c’è scritto tutto.", ""],
+    ["Correzione di bozze", "Cercavo una virgola smarrita. E poi bevo solo tè.", "Nel cassetto fuma ancora la teiera, e la virgola è stata ritrovata. Innocente."],
+    ["Servizio meteo", "Ha piovuto. O forse no. Ero sul tetto a controllare.", "Dodici piccioni confermano: il servizio meteo ha passato tutto il giorno sul tetto ad aspettare il sole. Innocente."]
+   ],
+   "tipps_h": "Un indizio, per favore",
+   "tipps": [
+    "Leggi le due notizie brevi con calma, lettera per lettera. Alcune non somigliano alle loro vicine.",
+    "Le lettere più marcate vengono dalla cassa sbagliata. Scrivile in ordine, da una notizia all’altra.",
+    "Ora hai una confessione di tre parole. L’ultima è «io». Pensa a chi mette le lettere in un giornale."
+   ],
+   "ja_h": "Caso risolto",
+   "ja": "Le lettere fuori posto formano «Sono stato io», e in questa casa un solo ufficio prende le lettere dalla cassa: la composizione. La confessione era stampata, nei caratteri piccoli, dove di solito non guarda nessuno. Tu hai guardato. Da oggi il caffè lo offre la composizione.",
+   "lohn": "La tua ricompensa è l’edizione di mezzanotte: inchiostro chiaro su carta blu notte, e la tua immagine fa da luna sopra i tetti.",
+   "lohn_k": "Stampa l’edizione di mezzanotte",
+   "stempel_ja": "Colpevole",
+   "stempel_nein": "Innocente"
+  },
+  "zeile": {
+   "h": "Titoli di giornale divertenti, e come scriverli",
+   "p": "Cinque trucchi di quando ogni lettera si prendeva a mano dalla cassa. A matita, quello che arrivava in redazione. A caratteri grandi, quello che andava in stampa.",
+   "knopf": "Metti sulla mia pagina",
+   "l": [
+    ["Succede adesso", "I titoli sono al presente, anche quando la notizia è di ieri.", "La nonna ha vinto il torneo di scacchi", ["Nonna vince", "a scacchi"]],
+    ["Le parole piccole restano a casa", "Niente «il», niente «una», niente «è stato». Quello che si capisce da solo ruba spazio.", "Il gatto è stato ritrovato sul tetto della scuola", ["Gatto ritrovato", "sul tetto della scuola"]],
+    ["Il verbo fa il lavoro", "Sfida, giura, smentisce, sbalordisce: un verbo forte vale più di tre aggettivi.", "Papà ha avuto qualche difficoltà con uno scaffale", ["Papà sfida", "lo scaffale"]],
+    ["Conta qualcosa", "Un numero sa di inchiesta. Naturalmente deve essere vero.", "A colazione sono state mangiate molte frittelle", ["A 9 anni divora", "23 frittelle"]],
+    ["Lascia una porta aperta", "Il titolo migliore dice quasi tutto. Per il resto si compra il giornale.", "La chiave era in frigorifero fin dall’inizio", ["Chiave ritrovata,", "il frigo tace"]]
+   ]
+  },
+  "teile": {
+   "h": "Le parti della prima pagina di un giornale",
+   "p": "Tocca un numero o una parola. Sono i termini usati nelle redazioni e nei libri di scuola.",
+   "l": [
+    ["blatt", "Testata", "Il nome del giornale, con un carattere tutto suo. In edicola lo si riconosce da lontano."],
+    ["ohr", "Manchette", "I due riquadri ai lati della testata: un motto, il meteo, quasi sempre una pubblicità."],
+    ["datum", "Data e prezzo", "Numero, luogo, data e prezzo. Questa riga dice a quale giorno appartiene il giornale."],
+    ["kicker", "Occhiello", "Una riga piccola sopra il titolo. Introduce l’argomento o incuriosisce."],
+    ["kopf1", "Titolo", "La riga più grande della pagina. Sta in apertura, il posto della notizia più importante."],
+    ["unter", "Sommario", "Una o due frasi sotto il titolo che riassumono la notizia."],
+    ["foto", "Foto", "L’immagine più forte della giornata, quasi sempre legata all’apertura."],
+    ["bildtext", "Didascalia", "Dice chi o che cosa si vede nell’immagine."],
+    ["von", "Firma", "Il nome di chi ha scritto l’articolo."],
+    ["text", "Attacco", "L’inizio dell’articolo. Dice chi, che cosa, quando, dove e perché: sono le cinque W."],
+    ["meldung", "Notizia breve", "Una piccola notizia in poche righe."],
+    ["anzeige", "Pubblicità", "Uno spazio a pagamento, perciò sta dentro un riquadro."]
+   ],
+   "art_h": "Come scrivere un articolo di giornale",
+   "art_p": "La cosa più importante viene per prima. Quando mancava lo spazio si tagliava dal fondo, e così in fondo stava quello che nessuno avrebbe rimpianto.",
+   "art": [
+    ["Tutto nella prima frase", "Chi ha fatto che cosa, quando, dove, perché e come. Anche chi smette di leggere lì conosce la notizia."],
+    ["Fai parlare un testimone", "Una frase di qualcuno che c’era, parola per parola, con il suo nome."],
+    ["Poi i dettagli", "Dal più importante al più curioso. Un’idea per paragrafo."],
+    ["Tu resta fuori", "Racconta quello che hai visto e sentito. Quello che ne pensi va nell’editoriale."],
+    ["Il titolo per ultimo", "Solo allora sai di che cosa parla l’articolo."]
+   ],
+   "art_k": "Apri l’articolo che si spiega da solo",
+   "schere": {
+    "h": "Prendi le forbici della redazione",
+    "p": "Taglia l’articolo dal fondo, un paragrafo alla volta. Diventa più corto e sta ancora in piedi.",
+    "mehr": "Taglia un paragrafo",
+    "neu": "Rincolla tutto",
+    "rest": ["L’articolo intero.", "Il sorriso è sparito. Nessuno lo reclamerà.", "I dettagli sono spariti. L’articolo è ancora completo.", "La testimone è sparita. Peccato, ma regge.", "Resta solo l’attacco, e sai comunque che cosa è successo. È proprio questo lo scopo."]
+   },
+   "vor_h": "Modelli di giornale vuoti da stampare",
+   "vor_p": "Tre fogli in PDF, per la classe, per il giornalino scolastico o per una domenica di pioggia. Senza registrazione, fotocopie benvenute.",
+   "vor": [
+    ["leer", "Prima pagina vuota", "La testata, le righe per il titolo, un riquadro per l’immagine e colonne a righe da riempire a mano."],
+    ["plan", "Scheda per preparare un articolo", "Le sei domande, una citazione, un titolo e spazio per la prima stesura."],
+    ["teile", "Scheda: la prima pagina di un giornale", "Dodici numeri, dodici righe da completare. Le soluzioni sono sul secondo foglio."]
+   ],
+   "letter": "US Letter",
+   "a4": "A4",
+   "datei": {"leer": "prima-pagina-vuota", "plan": "scheda-articolo-di-giornale", "teile": "scheda-prima-pagina"}
+  },
+  "papier": {
+   "h": "Come invecchiare la carta",
+   "l": [
+    ["Scegli la carta giusta", "Prendi carta color crema o grigia, non patinata, e imposta l’ordine di stampa su «bianca». Così la stampante lascia il colore alla carta."],
+    ["Piegala come in edicola", "Una volta a metà, una volta per il lungo. Passa l’unghia del pollice sulle pieghe e riapri la pagina."],
+    ["Un bagno nel tè", "Prepara un tè nero molto forte, lascialo raffreddare e stendilo con un pennello. Le stampe laser non temono nulla. Il getto d’inchiostro può sbavare: tingi prima il foglio vuoto e stampa quando è asciutto e ben piano."],
+    ["Una notte sulla soglia", "Lascia la pagina fuori sotto un sasso fino al mattino, e anche il giornale avrà qualcosa da raccontare."]
+   ]
+  },
+  "gesch": {
+   "h": "Edizione straordinaria!",
+   "alt": "Dipinto: due piccoli strilloni con il berretto, visti di spalle, alzano i loro giornali in una strada di New York intorno al 1897. Davanti a loro carrozze a cavalli e la ferrovia sopraelevata.",
+   "p": [
+    "Un’edizione straordinaria esce fuori dal solito orario, perché la notizia non può aspettare il mattino. Per strada la annunciava lo strillone, leggendo i titoli a gran voce. Chi voleva anche vedere i fatti, dall’8 gennaio 1899 comprava per dieci centesimi La Domenica del Corriere: in copertina Achille Beltrame dipingeva l’avvenimento della settimana, e lo fece per più di quarant’anni.",
+    "A New York i giornali li vendevano i bambini. Il Sun assunse il primo strillone nel 1833: Bernard Flaherty aveva dieci anni. Nel luglio 1899 scioperarono, e la tiratura del World di Joseph Pulitzer crollò di quasi due terzi. Dopo due settimane i giornali accettarono di riprendersi le copie invendute.",
+    "La fretta ha reso celebri certi titoli. Il 3 novembre 1948 il Chicago Daily Tribune annunciò su circa 150.000 copie «Dewey Defeats Truman», Dewey batte Truman. Aveva vinto Harry S. Truman.",
+    "Poi arrivò la radio, e le edizioni straordinarie diventarono rare. Il giornale che vortica è rimasto al cinema: è il modo più breve per dire che ne parla tutta la città."
+   ],
+   "fall_h": "Una di queste edizioni straordinarie è un caso",
+   "fall": "New York, 1897. Un morto nell’East River, e la sera stessa il suo nome è sul giornale. A fare ancora domande ci sei soltanto tu.",
+   "fall_k": "Gioca a L’edizione straordinaria di Manhattan"
+  },
+  "quellen": "Foto degli animali: Smithsonian’s National Zoo and Conservation Biology Institute, pubblico dominio (CC0). Rotativa e strilloni: immagini dipinte, realizzate con l’aiuto di un’IA. Caratteri: licenze libere, indicate nella",
+  "quellen_k": "lista dei caratteri",
+  "word": {
+   "h": "Modello di giornale per Word e Google Docs",
+   "p": "Due pagine su cui scrivere: testata, titolo, due immagini, tre colonne, piccoli annunci. È testo vero: puoi cambiare ogni parola, il carattere e la dimensione.",
+   "l": [
+    ["In Word", "Apri il file e fai clic su «Abilita modifica». I caratteri sono già dentro."],
+    ["In Google Docs", "Trascina il file nel tuo Google Drive e fai doppio clic. Se prima compare un’anteprima, scegli «Apri con Documenti Google». Lì trovi gli stessi caratteri."],
+    ["Per un matrimonio, una laurea o il giornalino scolastico", "Copia la seconda pagina tutte le volte che ti serve. Un foglio piegato ne contiene quattro."]
+   ],
+   "k": "Scarica il modello, A4",
+   "k2": "US Letter",
+   "klein": "File Word (.docx), gratis, senza registrazione",
+   "alt": "Due pagine del modello di giornale: davanti la prima pagina con un grande titolo e una foto, dietro la pagina interna con i piccoli annunci e il programma della giornata",
+   "tippen": ["Ci sposiamo", "Nonna ne fa 80", "Evviva la pensione"],
+   "datei": "modello-giornale-word-google-docs",
+   "lage": {"t": "IL TUO TITOLO", "o": 19.98, "u": 29.15, "g": 17.28, "h": 1273}
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "gratis, senza filigrana sulla pagina, senza account"],
+   ["La tua foto", "resta sul tuo dispositivo"],
+   ["Giornali", "tre, dal 1899 al 1925, più un quarto per chi sa indagare"],
+   ["Storie", "undici, ogni riga si può cambiare"],
+   ["File", "PDF, JPG, film con audio, più il modello per Word e Google Docs"],
+   ["Carta", "A4 e US Letter"]
+  ],
+  "faq_h": "Domande sulla prima pagina",
+  "faq": [
+   {
+    "q": "È davvero gratis?",
+    "a": "Sì. Non c’è nessun account da creare e nessun indirizzo e-⁠mail da lasciare. Una piccola riga in fondo alla pagina dice che è stata stampata per gioco su truthfiles.app."
+   },
+   {
+    "q": "Come faccio ad avere il giornale del giorno di nascita?",
+    "a": "Qui ne crei uno tuo: scegli «Compleanno» sull’ordine di stampa e metti la data di nascita. La pagina sa l’età, il giorno della settimana, la luna di quella notte e quanti giorni sono passati da allora. Per le notizie vere di quel giorno cerca negli archivi: quello storico della Stampa è gratuito e va dal 1867 al 2006, quello dell’Unità dal 1946 al 2014. Per le altre date chiedi al giornale o a una biblioteca."
+   },
+   {
+    "q": "Va bene per un giornale di matrimonio o di compleanno?",
+    "a": "Sì. Salva la prima pagina come PDF e mettila davanti alle tue pagine. I modelli vuoti e il modello di articolo aiutano per tutto il resto."
+   },
+   {
+    "q": "Come si fa un video con il giornale che gira?",
+    "a": "Scrivi un nome e tocca «Gira il film». La rotativa parte, la pagina esce dalla notte girando su sé stessa e si ferma davanti alla cinepresa. Il film dura circa otto secondi, ha l’audio ed è verticale, pronto per storie e messaggi."
+   },
+   {
+    "q": "Posso modificare il modello in Word o Google Docs?",
+    "a": "Sì, c’è un file apposta: due pagine di testo vero, in A4 o US Letter. Dalla sala di composizione escono invece pagine finite, da salvare come PDF, immagine o film."
+   },
+   {
+    "q": "Quanto grande posso stamparla?",
+    "a": "Il PDF riempie un foglio A4 o US Letter, nitido a 300 punti per pollice. Per formati più grandi portalo in copisteria. In A3 viene molto bene."
+   },
+   {
+    "q": "Posso usare i modelli in classe?",
+    "a": "Sì, quanto vuoi. La prima pagina vuota e la scheda dell’articolo sono fatte per scrivere a mano, vanno bene anche per il giornalino scolastico, e la scheda sulla prima pagina ha le soluzioni."
+   },
+   {
+    "q": "Che cosa sono apertura, spalla, taglio basso e civetta?",
+    "a": "Sono i posti della prima pagina. L’apertura sta in alto ed è per la notizia più importante. A sinistra c’è spesso l’articolo di fondo, il commento del direttore o di una firma autorevole. La spalla è l’articolo in alto a destra. Il taglio medio e il taglio basso stanno più giù e portano notizie minori o di costume. La civetta è un titoletto che rimanda a un articolo all’interno, e si chiama così anche la locandina fuori dall’edicola."
+   },
+   {
+    "q": "Come nascondo un messaggio segreto nel giornale?",
+    "a": "Apri «Caratteri piccoli e messaggio segreto» sull’ordine di stampa e scrivi il messaggio. La rotativa stampa alcune lettere più marcate, sparse per tutto l’articolo. Lette in ordine, danno il messaggio. È un bell’indizio per una caccia al tesoro o un’escape room."
+   },
+   {
+    "q": "Qualcuno può scambiarlo per un giornale vero?",
+    "a": "È fatto apposta perché non succeda. Il giornale ha un nome inventato, la rotativa rifiuta i nomi dei giornali veri e l’ultima riga dice che non è un vero giornale. Stampa solo storie che fanno ridere tutti, a cominciare da chi ne è protagonista."
+   }
+  ],
+  "schluss_h": "Il prossimo titolo potrebbe essere il tuo caso"
+ },
+ "es": {
+  "slug": "portada-de-periodico",
+  "fuss": "Portada de periódico personalizada",
+  "auf_fest": "Junto a cada plato, un periódico de época. Y el nombre del titular le resulta muy familiar a quien se sienta ahí:",
+  "auf_plakat": "Crear la portada entera",
+  "title": "Portada de periódico personalizada con tu nombre",
+  "description": "Escribe un nombre y una vieja rotativa imprime tu portada de periódico, con foto, en PDF, imagen o video. Más una plantilla para Word y Google Docs. Gratis.",
+  "h1": "Crea tu portada de periódico, con tu nombre en el titular",
+  "lead": "Escribe un nombre, arranca la rotativa y la portada sale girando de la oscuridad. Once historias están listas para imprimir, y cada línea se puede reescribir.",
+  "btn": "Arrancar la rotativa",
+  "kopf": {
+   "label": "¿Quién sale en portada?",
+   "ph": "Nombre",
+   "los": "Arrancar la rotativa",
+   "klein": "Gratis y sin registro. Los nombres y las fotos no se envían a internet.",
+   "weiter": "o pasar directo al taller de composición",
+   "vorlage": "o a la plantilla para Word y Google Docs",
+   "alt": "Pintura de una vieja rotativa a la luz de una lámpara. Por la banda de papel corre una portada con el titular «Tu nombre se levanta de la cama»."
+  },
+  "post": {
+   "h": "¡Extra, extra! {name} sale en portada",
+   "p": "Alguien mandó imprimir este periódico para ti. La rotativa solo espera tu señal.",
+   "los": "Quiero verlo",
+   "neu": "Responder con otro periódico",
+   "kaputt": "Este enlace perdió algunas letras por el camino. Pide que te lo envíen de nuevo. Mientras tanto, imprime tu propio periódico."
+  },
+  "werk": {
+   "h": "El taller de composición",
+   "p": "Toca una línea del periódico para reescribirla. Todo lo demás está en la hoja de pedido.",
+   "ohnejs": "La rotativa necesita JavaScript. Sin él puedes ver los ejemplos e imprimir las plantillas en blanco.",
+   "zettel": "Hoja de pedido",
+   "anlass": "¿Qué pasó?",
+   "name": "Nombre",
+   "name2": "El otro nombre",
+   "geb": "Fecha de nacimiento",
+   "zeit": "¿Cuándo?",
+   "ort": "¿Dónde?",
+   "kopf": "Titular",
+   "eigen": "escribir el mío",
+   "bild": "Imagen",
+   "foto": "Usar mi foto",
+   "foto_neu": "Elegir otra foto",
+   "foto_weg": "Quitar mi foto",
+   "leih": "o pedirle prestada una cara al zoológico",
+   "tiere": {
+    "bett": "Panda rojo",
+    "geburtstag": "Tortuga gigante",
+    "hochzeit": "Dos caballos",
+    "baby": "Puercoespín",
+    "bestanden": "León marino",
+    "ruhestand": "Perezoso",
+    "umzug": "Conejillo de Indias",
+    "coup": "Tres mangostas",
+    "geloest": "Suricata",
+    "abend": "Cuervo",
+    "eigen": "Alpaca"
+   },
+   "foto_p": "Arrastra la imagen sobre el periódico para moverla. Se queda en tu dispositivo.",
+   "nah": "Más cerca o más lejos",
+   "hell": "Más oscuro o más claro",
+   "stil": "¿Qué periódico?",
+   "gesperrt": "bajo llave",
+   "gesperrt_p": "La edición de medianoche es para quien resuelva el caso de la caja del café.",
+   "zum_fall": "Ir al caso",
+   "mehr": "Fecha, ciudad y nombre del periódico",
+   "datum": "Fecha del periódico",
+   "stadt": "Ciudad",
+   "blatt": "Nombre del periódico",
+   "motto": "Lema al lado",
+   "klein": "Letra pequeña y mensaje secreto",
+   "k_fall": "el pequeño caso de la redacción",
+   "k_eigen": "mi propio mensaje secreto",
+   "k_aus": "nada escondido",
+   "botschaft": "Tu mensaje",
+   "botschaft_ph": "p. ej. Mira debajo del sofá",
+   "botschaft_p": "Algunas letras de la página saldrán más negras. Leídas en orden, forman tu mensaje.",
+   "mischen": "Cambiar las breves",
+   "anz": "Anuncio",
+   "a_wir": "para detectives",
+   "a_eigen": "el mío",
+   "a_keine": "ninguno",
+   "zeilen": "Todas las líneas, una por una",
+   "zurueck": "Volver en todo al texto original",
+   "aus": "Imprimir, enviar, filmar",
+   "papier": "Papel",
+   "letter": "Carta",
+   "a4": "A4",
+   "alt": "amarillento",
+   "weiss": "blanco",
+   "film": "Rodar la película",
+   "pdf": "Guardar como PDF",
+   "jpg": "Guardar como imagen",
+   "link": "Enviar un enlace",
+   "teilen": "Compartir la imagen",
+   "presse": "Arrancar otra vez la rotativa",
+   "gross": "Ver en grande"
+  },
+  "ui": {
+   "ruf": ["¡Extra!", "¡Extra!"],
+   "tipp": "Toca una línea para reescribirla",
+   "laedt": "Se están componiendo las letras…",
+   "arbeitet": "Imprimiendo, {p} por ciento",
+   "fehler": "No funcionó. Inténtalo otra vez, por favor.",
+   "original": "Texto original",
+   "fertig": "Listo",
+   "vorige": "Línea anterior",
+   "naechste": "Línea siguiente",
+   "f": {
+    "blatt": "Nombre del periódico",
+    "ohr": "Lema",
+    "wetter": "El tiempo",
+    "nummer": "Número",
+    "datum": "Línea de la fecha",
+    "preis": "Precio",
+    "beilage": "Línea bajo el nombre",
+    "kicker": "Antetítulo",
+    "kopf1": "Titular, primera línea",
+    "kopf2": "Titular, segunda línea",
+    "unter": "Subtítulo",
+    "bildtext": "Pie de foto",
+    "von": "Firma",
+    "text": "La noticia",
+    "m": "Breve",
+    "fakten": "Los hechos",
+    "anzeige": "Anuncio",
+    "foto": "Imagen",
+    "klein": "Letra pequeña"
+   },
+   "h": {
+    "kicker": "Una línea corta que despierta la curiosidad.",
+    "unter": "Una o dos frases que resumen la noticia.",
+    "text": "Un salto de línea abre un párrafo nuevo.",
+    "m": "Primera línea: el título. Después: el texto.",
+    "fakten": "Primera línea: el título. Después: el texto.",
+    "anzeige": "Cuatro líneas: línea de arriba, palabra grande, texto, dirección.",
+    "blatt": "Aquí no se imprimen nombres de periódicos reales."
+   },
+   "echt": "Ese es el nombre de un periódico real. Inventa uno, por favor.",
+   "fehlt": "Para este mensaje faltan en la página las letras {b}. Prueba con otras palabras o mete esas letras en la noticia.",
+   "zueng": "El mensaje es demasiado largo para esta página.",
+   "gelesen": "La portada: {k}",
+   "foto_fehler": "Este archivo no se puede abrir como imagen. Prueba con un JPG o un PNG.",
+   "foto_schieb": "Mover la imagen",
+   "pdf_ok": "Listo. Imprime el PDF al 100 por ciento.",
+   "jpg_ok": "Listo, la imagen está guardada.",
+   "link_ok": "Enlace copiado. Pégalo en el mensaje que quieras.",
+   "link_foto": "Enlace copiado. Tu foto no va incluida, la imagen prestada ocupa su lugar. Para enviar la foto, elige la película o la imagen.",
+   "link_text": "¡Extra, extra! {name} sale en portada:",
+   "film_an": "Cámara, acción: ocho segundos",
+   "film_ok": "La película está lista.",
+   "film_weg": "Guardar la película",
+   "film_teilen": "Compartir la película",
+   "film_nein": "Este navegador no puede grabar películas. La imagen y el PDF sí funcionan.",
+   "datei": "portada-de-periodico",
+   "zu": "Cerrar",
+   "aendern": "Cambiar la página",
+   "nochmal": "Otra vez",
+   "fertig_h": "Recién impreso",
+   "ton_an": "Activar el sonido",
+   "ton_aus": "Silenciar",
+   "vorsicht": "Tinta fresca",
+   "frei": "Ya es tuya: la edición de medianoche",
+   "danach": "Por cierto, el anuncio de esta página dice la verdad: te esperan casos reales, y el primer acto es gratis."
+  },
+  "stile": {
+   "extra": ["Edición extra", "1925"],
+   "blatt": ["Edición de la mañana", "1912"],
+   "bild": ["Edición del domingo", "1899"],
+   "nacht": ["Edición de medianoche", "1929"]
+  },
+  "gal": {
+   "h": "Portadas para cada ocasión",
+   "p": "Cada una está escrita de principio a fin. Pon un nombre, imprime y listo. O quédate con la página y cambia lo que no pasó exactamente así.",
+   "knopf": "Usar esta portada",
+   "l": {
+    "geburtstag": ["Periódico de cumpleaños", "Pon la fecha de nacimiento y el periódico sabrá el día de la semana, la luna de aquella noche y cuántos días han pasado desde entonces."],
+    "hochzeit": ["Periódico de boda", "Dos sospechosos, una confesión, decenas de testigos vestidos de fiesta. Para las mesas, la entrada del salón o el desayuno del día siguiente."],
+    "baby": ["Anuncio de nacimiento", "Nuestra redacción de noche cuenta el primer discurso de la nueva dirección de la familia. Se envía como tarjeta a todos los parientes."],
+    "bestanden": ["Graduación y exámenes", "Para el diploma, la licencia de conducir y todo lo que costó semanas de estudio y por lo menos una vela."],
+    "ruhestand": ["Periódico de jubilación", "El despertador queda despedido. Para la fiesta de despedida y el marco del pasillo."],
+    "umzug": ["Casa nueva", "Cuarenta y una cajas, un sofá y los vecinos detrás de las cortinas. También sirve como invitación a la inauguración."],
+    "coup": ["El golpe de las galletas", "La portada para niños, hermanos, hermanas y cualquiera que tenga migas en el suéter."],
+    "geloest": ["Caso resuelto", "Para quien ganó la noche de juegos, la sala de escape o la búsqueda del tesoro."],
+    "abend": ["Invitación a una noche de misterio", "La fecha, el lugar y la vestimenta están en el texto. Las coartadas se revisan en la puerta."],
+    "eigen": ["Plantilla de noticia", "Una página que se explica sola: qué va en el titular, en la entrada y en la última frase. Para la escuela y para tus propias noticias."]
+   }
+  },
+  "fall": {
+   "h": "¿Quién vació la caja del café?",
+   "p": "Dos breves de tu portada hablan de un robo en esta misma redacción. El periódico promete que la respuesta está en la página, y el periódico cumple lo que promete.",
+   "aus": "Recortado de la portada",
+   "frage": "Cuatro oficinas tenían la llave. ¿A quién acusas?",
+   "knopf": "Fue usted",
+   "leute": [
+    ["Dirección", "Pasé todo el día gritando en mi oficina. Pregunte por ahí, me oyó todo el mundo.", "La dirección nunca ha encontrado la cafetera. Se está formando un equipo de búsqueda."],
+    ["Composición", "¿Yo? Tenía las dos manos llenas de letras. Lea el periódico, ahí está todo.", ""],
+    ["Corrección", "Buscaba una coma perdida. Además, yo solo tomo té.", "En el cajón todavía humea la tetera, y la coma ya apareció. Inocente."],
+    ["Servicio del tiempo", "Llovió. O no. Subí a la azotea para comprobarlo.", "Doce palomas lo confirman: el servicio del tiempo pasó todo el día en la azotea esperando el sol. Inocente."]
+   ],
+   "tipps_h": "Una pista, por favor",
+   "tipps": [
+    "Lee las dos breves despacio, letra por letra. Algunas no se parecen a sus vecinas.",
+    "Las letras más negras salieron de la caja equivocada. Anótalas en orden, de una breve a la otra.",
+    "Ahora tienes una confesión de dos palabras. La última es «yo». Piensa en quién pone las letras en un periódico."
+   ],
+   "ja_h": "Caso resuelto",
+   "ja": "Las letras fuera de sitio forman «Fui yo», y en esta casa una sola oficina saca letras de la caja: la composición. La confesión estaba impresa, en la letra pequeña, donde nunca mira nadie. Tú miraste. Desde hoy, el café lo paga la composición.",
+   "lohn": "Tu recompensa es la edición de medianoche: tinta clara sobre papel azul noche, y tu imagen hace de luna sobre los tejados.",
+   "lohn_k": "Imprimir la edición de medianoche",
+   "stempel_ja": "Culpable",
+   "stempel_nein": "Inocente"
+  },
+  "zeile": {
+   "h": "Titulares de periódico divertidos, y cómo escribirlos",
+   "p": "Cinco trucos de cuando cada letra se sacaba a mano de la caja. A lápiz, lo que llegaba a la redacción. En letras grandes, lo que se imprimía.",
+   "knopf": "Ponerlo en mi página",
+   "l": [
+    ["Está pasando ahora", "Los titulares van en presente, aunque la noticia sea de ayer.", "La abuela ganó el torneo de ajedrez", ["Abuela gana", "al ajedrez"]],
+    ["Las palabras pequeñas se quedan en casa", "Ni «el», ni «una», ni «fue». Lo que se entiende solo no hace más que ocupar espacio.", "El gato fue encontrado en el tejado de la escuela", ["Gato hallado", "en tejado escolar"]],
+    ["El verbo hace el trabajo", "Lucha, jura, desmiente, desconcierta: un verbo fuerte vale más que tres adjetivos.", "Papá tuvo algunos problemas con un estante", ["Papá lucha", "contra el estante"]],
+    ["Cuenta algo", "Una cifra suena a investigación. Claro que también tiene que ser cierta.", "En el desayuno se comieron muchos churros", ["A los 9 años devora", "23 churros"]],
+    ["Deja una puerta abierta", "El mejor titular cuenta casi todo. Por el resto se compra el periódico.", "La llave estuvo todo el tiempo en el congelador", ["Aparece la llave,", "el congelador calla"]]
+   ]
+  },
+  "teile": {
+   "h": "Partes de un periódico: la portada",
+   "p": "Toca un número o una palabra. Así se llaman las partes en las redacciones y en los libros de texto.",
+   "l": [
+    ["blatt", "Cabecera", "El nombre del periódico, con su propia letra. Por ella se reconoce en el quiosco desde lejos."],
+    ["ohr", "Orejas", "Los dos recuadros a izquierda y derecha de la cabecera: un lema, el tiempo, una promesa para la página cinco."],
+    ["datum", "Fechario", "Número, lugar, fecha y precio. Esta línea dice a qué día pertenece el periódico."],
+    ["kicker", "Antetítulo", "Una línea pequeña encima del titular. Sitúa el tema o despierta la curiosidad."],
+    ["kopf1", "Titular", "La línea más grande de la página. Anuncia la noticia principal del día."],
+    ["unter", "Subtítulo", "Una o dos frases debajo del titular que resumen la noticia."],
+    ["foto", "Foto", "La imagen más fuerte del día, casi siempre junto a la noticia principal."],
+    ["bildtext", "Pie de foto", "Dice quién o qué se ve en la imagen."],
+    ["von", "Firma", "El nombre de quien escribió la noticia."],
+    ["text", "Entrada", "El primer párrafo. Responde a las preguntas qué, quién, cuándo, dónde, por qué y cómo."],
+    ["meldung", "Breve", "Una noticia pequeña, de pocas líneas."],
+    ["anzeige", "Anuncio", "Espacio pagado, por eso va dentro de un recuadro."]
+   ],
+   "art_h": "Partes de la noticia: cómo escribirla",
+   "art_p": "Lo más importante va primero. Cuando faltaba espacio se cortaba por el final, y por eso al final iba lo que nadie extrañaría.",
+   "art": [
+    ["Todo en la primera frase", "Quién hizo qué, cuándo, dónde, por qué y cómo. Quien deje de leer ahí ya conoce la noticia."],
+    ["Que hable un testigo", "Una frase de alguien que estuvo allí, palabra por palabra y con su nombre."],
+    ["Después, los detalles", "De lo más importante a lo más curioso. Una idea por párrafo."],
+    ["Tú te quedas fuera", "Cuenta lo que viste y oíste. Lo que opinas va en el editorial."],
+    ["El titular, al final", "Solo entonces sabes de qué trata la noticia."]
+   ],
+   "art_k": "Abrir la noticia que se explica sola",
+   "schere": {
+    "h": "Toma las tijeras de la redacción",
+    "p": "Recorta la noticia desde el final, párrafo por párrafo. Se acorta y sigue en pie.",
+    "mehr": "Cortar un párrafo",
+    "neu": "Pegar todo otra vez",
+    "rest": ["La noticia entera.", "La sonrisa ya no está. Nadie la reclamará.", "Los detalles ya no están. La noticia sigue completa.", "La testigo ya no está. Una pena, pero funciona.", "Solo queda la entrada, y aun así sabes qué pasó. De eso se trata."]
+   },
+   "vor_h": "Hojas de periódico en blanco para imprimir",
+   "vor_p": "Tres hojas en PDF, para la clase, el periódico escolar o un domingo de lluvia. Sin registro y con permiso para fotocopiar.",
+   "vor": [
+    ["leer", "Portada en blanco", "La cabecera, líneas para el titular, un marco para la imagen y columnas con renglones para escribir a mano."],
+    ["plan", "Ficha para planear una noticia", "Las seis preguntas, una cita, un titular y espacio para el primer borrador."],
+    ["teile", "Ficha: las partes de un periódico", "Doce números, doce renglones para completar. Las respuestas están en la segunda hoja."]
+   ],
+   "letter": "Carta",
+   "a4": "A4",
+   "datei": {"leer": "hoja-de-periodico-en-blanco", "plan": "ficha-para-escribir-una-noticia", "teile": "ficha-partes-de-un-periodico"}
+  },
+  "papier": {
+   "h": "Cómo envejecer papel",
+   "l": [
+    ["Elige el papel", "Usa papel crema o gris, sin brillo, y pon la hoja de pedido en «blanco». Así la impresora le deja el color al papel."],
+    ["Dóblalo como en el quiosco", "Una vez por la mitad y otra a lo largo. Pasa la uña del pulgar por los dobleces y vuelve a abrir la página."],
+    ["Un baño de té", "Prepara un té negro muy fuerte, deja que se enfríe y aplícalo con un pincel. A las impresiones láser no les pasa nada. La tinta de inyección puede correrse: tiñe primero la hoja en blanco e imprime cuando esté seca y bien lisa."],
+    ["Una noche en la puerta", "Deja la página fuera, debajo de una piedra, hasta la mañana, y el periódico también tendrá algo que contar."]
+   ]
+  },
+  "gesch": {
+   "h": "¡Extra, extra!",
+   "alt": "Pintura: dos pequeños vendedores de periódicos con gorra, vistos de espaldas, levantan sus ejemplares en una calle de Nueva York hacia 1897. Delante de ellos, coches de caballos y el tren elevado.",
+   "p": [
+    "Una edición extra salía fuera del horario habitual, porque la noticia no podía esperar a la mañana. Quienes la gritaban por la calle tienen un nombre en cada país. En México son los voceadores. En Argentina son los canillitas, por una obra que Florencio Sánchez estrenó en Rosario en 1902: el niño que vende periódicos lleva pantalones cortos y las canillas al aire. En Buenos Aires se vendían diarios en las esquinas desde 1868, cuando La República copió la idea de Nueva York.",
+    "Allí, The Sun contrató al primer niño en 1833: Bernard Flaherty tenía diez años. En julio de 1899 los niños se declararon en huelga, y la tirada del World de Joseph Pulitzer cayó casi dos tercios. A las dos semanas, los periódicos aceptaron recomprar los ejemplares sin vender.",
+    "La prisa hizo famosos algunos titulares. El 3 de noviembre de 1948, el Chicago Daily Tribune anunció en unos 150 000 ejemplares «Dewey Defeats Truman», Dewey derrota a Truman. Había ganado Harry S. Truman.",
+    "Después llegó la radio, y las ediciones extra se volvieron raras. El periódico que gira se quedó en el cine: es la manera más corta de decir que toda la ciudad habla de eso."
+   ],
+   "fall_h": "Una de esas ediciones extra es un caso",
+   "fall": "Nueva York, 1897. Un muerto en el East River, y esa misma noche su nombre sale en el periódico. Solo quedas tú para seguir preguntando.",
+   "fall_k": "Jugar a La edición extra de Manhattan"
+  },
+  "quellen": "Fotos de animales: Smithsonian’s National Zoo and Conservation Biology Institute, dominio público (CC0). Rotativa y vendedores de periódicos: imágenes pintadas, hechas con ayuda de una IA. Tipos de letra: licencias libres, indicadas en la",
+  "quellen_k": "lista de tipos de letra",
+  "word": {
+   "h": "Plantilla de periódico para Word y Google Docs",
+   "p": "Dos páginas para escribir encima: cabecera, titular, dos imágenes, tres columnas y anuncios clasificados. Es texto de verdad: puedes cambiar cada palabra, la fuente y el tamaño.",
+   "l": [
+    ["En Word", "Abre el archivo y haz clic en «Habilitar edición». Las fuentes ya van dentro."],
+    ["En Google Docs", "Arrastra el archivo a tu Google Drive y haz doble clic. Si primero aparece una vista previa, elige «Abrir con Documentos de Google». Allí están las mismas fuentes."],
+    ["Para una boda, una jubilación o el periódico escolar", "Copia la segunda página las veces que haga falta. En una hoja doblada entran cuatro."]
+   ],
+   "k": "Descargar la plantilla, Carta",
+   "k2": "A4",
+   "klein": "Archivo de Word (.docx), gratis, sin registro",
+   "alt": "Dos páginas de la plantilla de periódico: delante la portada con un gran titular y una foto, detrás la página interior con anuncios clasificados y el programa del día",
+   "tippen": ["Nos casamos", "La abuela cumple 80", "Adiós, oficina"],
+   "datei": "plantilla-periodico-word-google-docs",
+   "lage": {"t": "TU TITULAR", "o": 19.26, "u": 27.15, "g": 13.6, "h": 1165}
+  },
+  "fakten_h": "En resumen",
+  "fakten": [
+   ["Precio", "gratis, sin marca de agua sobre la página, sin registro"],
+   ["Tu foto", "se queda en tu dispositivo"],
+   ["Periódicos", "tres, de 1899 a 1925, y un cuarto para quien sepa investigar"],
+   ["Historias", "once, y cada línea se puede cambiar"],
+   ["Archivos", "PDF, JPG, película con sonido y la plantilla para Word y Google Docs"],
+   ["Papel", "Carta y A4"]
+  ],
+  "faq_h": "Preguntas sobre la portada de periódico",
+  "faq": [
+   {
+    "q": "¿De verdad es gratis?",
+    "a": "Sí. No hay que crear una cuenta ni dejar un correo. Una línea pequeña al pie de la página dice que se imprimió por diversión en truthfiles.app."
+   },
+   {
+    "q": "¿Cómo consigo el periódico del día en que nací?",
+    "a": "Aquí haces el tuyo: elige «Cumpleaños» en la hoja de pedido y pon la fecha de nacimiento. La página sabe la edad, el día de la semana, la luna de aquella noche y cuántos días han pasado desde entonces. Para las noticias reales de ese día, busca en la Hemeroteca Digital de la Biblioteca Nacional de España, donde la prensa libre de derechos se consulta sin restricciones, o en la Hemeroteca Nacional Digital de México. Para fechas recientes, pregunta al propio periódico o en una biblioteca."
+   },
+   {
+    "q": "¿Sirve para un periódico de boda o de cumpleaños?",
+    "a": "Sí. Guarda la portada como PDF y ponla delante de tus propias páginas. Las hojas en blanco y la plantilla de noticia ayudan con el resto."
+   },
+   {
+    "q": "¿Cómo hago un video con un periódico girando?",
+    "a": "Escribe un nombre y toca «Rodar la película». La rotativa arranca, la página sale girando de la noche y se detiene ante la cámara. La película dura unos ocho segundos, tiene sonido y es vertical, lista para historias y mensajes."
+   },
+   {
+    "q": "¿Puedo editar la plantilla en Word o Google Docs?",
+    "a": "Sí, para eso hay un archivo aparte: dos páginas de texto de verdad, en Carta o A4. Lo que sale del taller son páginas terminadas, que guardas como PDF, imagen o película."
+   },
+   {
+    "q": "¿A qué tamaño puedo imprimirla?",
+    "a": "El PDF llena una hoja A4 o Carta, con la nitidez de 300 puntos por pulgada. Para algo más grande, llévalo a un centro de copiado. En A3 o doble carta queda muy bien."
+   },
+   {
+    "q": "¿Sirve para la escuela, un periódico escolar o un periódico mural?",
+    "a": "Sí, y puedes fotocopiar todo lo que quieras. La portada en blanco y la ficha de la noticia están hechas para escribir a mano, y la ficha de las partes trae las respuestas. Un periódico mural suele llevar título, editorial, noticias, efemérides, avisos y algo de entretenimiento: imprime cada parte en su propia hoja y pon la noticia principal donde todos la vean."
+   },
+   {
+    "q": "¿Cómo se llaman las partes en México, Argentina y España?",
+    "a": "Una misma línea tiene varios nombres. En México, el titular también es la cabeza, la frase corta que lo introduce es el balazo y el resumen es el sumario. En Argentina, el antetítulo se llama volanta, y el subtítulo, copete o bajada. El primer párrafo es la entrada, y en España también la entradilla. La página entera es la portada o la primera plana."
+   },
+   {
+    "q": "¿Cómo escondo un mensaje secreto en el periódico?",
+    "a": "Abre «Letra pequeña y mensaje secreto» en la hoja de pedido y escribe el mensaje. La rotativa imprime algunas letras más negras, repartidas por toda la noticia. Leídas en orden, dan el mensaje. Es una buena pista para una búsqueda del tesoro o una sala de escape."
+   },
+   {
+    "q": "¿Alguien puede confundirlo con un periódico real?",
+    "a": "Está hecho para que eso no pase. El periódico lleva un nombre inventado, la rotativa rechaza los nombres de periódicos reales y la última línea dice que no es un periódico real. Imprime solo historias que hagan reír a todo el mundo, empezando por quien sale en ellas."
+   }
+  ],
+  "schluss_h": "El próximo titular podría ser tu caso"
+ }
+}

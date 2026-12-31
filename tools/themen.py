@@ -24,7 +24,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'folien': 'folien/folien', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 2, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -80,6 +80,7 @@ def fest_uhr(l, m, lang=False):
 SCHLOSS_QUER = '(min-width:900px) and (min-aspect-ratio:5/4),(max-height:500px) and (min-aspect-ratio:3/2)'   # Escape-Room-Rätsel: ab hier steht die Kiste rechts neben dem Text, sonst darunter
 
 
+ZEITUNG_QUER = '(min-width:900px) and (min-aspect-ratio:1/1),(max-height:500px) and (min-aspect-ratio:3/2)'   # Eigene Zeitung: ab hier steht der Text links neben der Presse, sonst darunter
 PLAKAT_QUER = '(min-width:900px) and (min-aspect-ratio:1/1),(max-height:500px) and (min-aspect-ratio:3/2)'   # Fahndungsplakat: ab hier hängt das Plakat links neben dem Zettel, sonst darüber
 PLAKAT_BREIT = PLAKAT_QUER.replace(',', ' 60svh, ') + ' 60svh, 40svh'   # so breit ist das Plakat an der Wand
 PLAKAT_WAND = PLAKAT_QUER.replace(',', ' max(100vw, 178svh), ') + ' max(100vw, 178svh), max(100vw, 100svh)'
@@ -125,6 +126,7 @@ class Themen:
         if d['id'] == 'gruppe': return f'<a class="btn big" href="{self.gruppe(l)}">{e(t["btn"])}</a> <a class="btn ghost nurjs" href="#planen">{e(t["plan"]["knopf"])}</a> <a class="btn ghost" href="{self.los(l)}">{e(t["btn2"])}</a>'
         if d['id'] == 'fest': return f'<a class="btn big" href="#planen">{e(t["btn_plan"])}</a> <a class="btn ghost" href="{self.gruppe(l)}">{e(t["btn"])}</a>'
         if d['id'] == 'schloss': return f'<a class="btn big" href="#oben">{e(t["btn"])}</a> <a class="btn ghost" href="#bauen">{e(t["btn_bau"])}</a>'
+        if d['id'] == 'zeitung': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'plakat': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'rebus': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'folien': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
@@ -1019,6 +1021,7 @@ class Themen:
         aus.append(f"""<section class="fe-druck" id="druckset"><div class="fe-weit"><h2>{e(dr["h"])}</h2><p class="lead">{e(dr["p"])}</p>
   <ul class="fe-stuecke">{stueck}</ul>
   <p class="lead fe-plakat">{e(self.kurz("plakat", l, "auf_fest"))} <a class="wueb" href="../{self.weg("plakat", l)}">{e(self.kurz("plakat", l))}</a></p>
+  <p class="lead fe-plakat">{e(self.kurz("zeitung", l, "auf_fest"))} <a class="wueb" href="../{self.weg("zeitung", l)}">{e(self.kurz("zeitung", l))}</a></p>
   <p class="lead fe-plakat">{e(self.kurz("folien", l, "auf_fest"))} <a class="wueb" href="../{self.weg("folien", l)}">{e(self.kurz("folien", l))}</a></p>
   <form class="fe-zettel nurjs" id="fe-druckform" novalidate autocomplete="off">
     <fieldset class="fe-speise"><legend>{e(dr["essen_h"])}</legend><div></div><p class="fe-vorschlag"></p></fieldset>
@@ -1249,6 +1252,7 @@ class Themen:
         def karte(s):
             h, p, q = sti['l'][s]; quellen = ' '.join(f'<a{" class=" + chr(34) + "fp-kz" + chr(34) if len(n) < 16 else ""} href="{e(x)}" rel="noopener">{e(n)}</a>' for n, x in q)
             f = f'<a class="fp-fall" href="{ort(fall[s])}">{e(sti["fall"].format(t=b["txt"](l, fall[s])["case_h"]))}</a>' if s in fall else ''
+            if s == 'newyork': f += f'<a class="fp-fall" href="../{self.weg("zeitung", l)}">{e(self.kurz("zeitung", l, "auf_plakat"))}</a>'
             return f'<li class="rv" id="stil-{s}">{blatt(s, kurzplakat(s))}<div><h3>{e(h)}</h3><p>{e(p)} {quellen}</p><p class="fp-wege"><button type="button" class="fp-nimm nurjs" data-stil="{s}">{e(sti["btn"])}</button>{f}</p></div></li>'
         aus.append(f"""<section class="band fp-stile" id="stile"><div class="inner"><h2 class="rv">{e(sti["h"])}</h2><p class="lead rv">{e(sti["p"])}</p><ul class="fp-waende">{"".join(karte(s) for s in S)}</ul></div></section>""")
 
@@ -1447,6 +1451,103 @@ class Themen:
   <a class="jg-akte rv" href="../{b["slug"](l, n)}/"><img src="{R}{b["COVER"][n]}.webp" alt="" width="800" height="450" loading="lazy"><b>{e(b["txt"](l, n)["case_h"])}</b></a></div></section>""")
         return '\n'.join(aus) + f'\n<script src="{B}{l}/texte.js?v={STAND.get("jagd/texte.js", 1)}" data-werk="{STAND.get("jagd/werk.js", 1)}" data-druck="{STAND.get("jagd/druck.js", 1)}" id="jg-texte"></script>'
 
+    def zeitung(self, t, l):
+        """Eigene Zeitung (lp/zeitung/): Name eintippen, die gemalte Rotationspresse läuft an, die Titelseite dreht sich aus dem Dunkel. Darunter die Setzerei (jede Zeile lässt sich ändern), zehn Beispiele, der kleine Fall im Kleingedruckten, Schlagzeilen, Aufbau einer Titelseite, Vorlagen, altes Papier und die Geschichte des Extrablatts.
+        zeitung.js bedient die Seite, druck.js (Setzerei und Druckmaschine) läuft als Worker und lädt erst, wenn jemand etwas tut. Ohne Skript bleiben die fertig gedruckten Beispiele stehen."""
+        B = f'{R}lp/zeitung/'; b = self.b; k, w, u, sti, gal, fall, zl, te, pa, ge, wd = (t[x] for x in ('kopf', 'werk', 'ui', 'stile', 'gal', 'fall', 'zeile', 'teile', 'papier', 'gesch', 'word')); US = l == 'en'; hoch = 1294 if US else 1414
+        ort = lambda n: f'../{b["slug"](l, n)}/'
+        lies = lambda n: json.load(open(os.path.join(b['ROOT'], 'lp', 'zeitung', l, n), encoding='utf-8')); S, O = lies('satz.json'), lies('stellen.json'); S = fr_zeichen(S) if l == 'fr' else S; G = {g['id']: g for g in S['geschichten']}
+        bild = lambda n, alt, b_, h_, mehr=' loading="lazy"': f'<img src="{B}{l}/{n}.webp" alt="{e(alt)}" width="{b_}" height="{h_}"{mehr}>'; seite = lambda x: round(x * hoch / 1000)
+        voll = lambda x: x.replace('{name2}', S['name2']).replace('{name}', S['name']); gelesen = lambda g: u['gelesen'].format(k=voll(' '.join(G[g]['koepfe'][0][:2])))
+        def feld(i, name, art='text', mehr='', wenn=''): return f'<p class="zg-feld"{f" data-wenn={wenn} hidden" if wenn else ""}><label for="zg-{i}">{e(name)}</label><input id="zg-{i}" type="{art}"{mehr}></p>'
+        wahl = lambda name, paare, da: ''.join(f'<label class="zg-wahl"><input type="radio" name="zg-{name}" value="{e(x)}"{" checked" if x == da else ""}><span>{e(y)}</span></label>' for x, y in paare)
+        gruppe = lambda i, name, inhalt: f'<div class="zg-feld" role="radiogroup" aria-labelledby="zg-{i}"><span id="zg-{i}">{e(name)}</span><div class="zg-reihe">{inhalt}</div></div>'
+
+        # Kopf: das Gemälde der Presse, darin die bedruckte Papierbahn (Multiplizieren), davor Überschrift und Namensfeld
+        aus = [f"""<section class="zg-kopf" id="presse">
+  <div class="zg-presse"><div class="zg-lauf"><img class="zg-bild" src="{B}bild/presse.webp" alt="{e(k["alt"])}" width="1600" height="900" fetchpriority="high"><div class="zg-bahn">{bild("bahn", "", 690, 968, "")}</div><i class="zg-licht"></i><i class="zg-licht"></i><i class="zg-licht"></i></div></div>
+  <div class="zg-vorn"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
+    <form class="zg-wer nurjs" action="#setzerei" novalidate autocomplete="off"><label for="zg-n0">{e(k["label"])}</label><div class="zg-los"><input id="zg-n0" type="text" maxlength="40" placeholder="{e(k["ph"])}" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button type="submit" class="btn big">{e(k["los"])}</button></div>
+      <p class="zg-kl">{e(k["klein"])}</p></form>
+    <noscript><p class="zg-ohne">{e(w["ohnejs"])}</p></noscript>
+    <p class="zg-weiter"><a class="nurjs" href="#setzerei">{e(k["weiter"])}</a> <a href="#google-docs">{e(k["vorlage"])}</a></p></div>
+</section>"""]
+
+        # Setzerei: das gedruckte Blatt unter der Tischlampe, daneben der Auftragszettel
+        stile = ''.join(f'<label class="zg-stil"{" data-zu" if s == "nacht" else ""}><input type="radio" name="zg-s" value="{s}"{" checked" if s == "extra" else ""}>{bild("stil_" + s, "", 220, seite(220))}<span><b>{e(n)}</b> {e(j)}</span></label>' for s, (n, j) in sti.items())
+        leih = ''.join(f'<button type="button" data-leih="{g}" style="background-position:{i * 10}% 0" aria-label="{e(n)}" title="{e(n)}"></button>' for i, (g, n) in enumerate(w['tiere'].items()))
+        koepfe = ''.join(f'<label class="zg-kopfw"><input type="radio" name="zg-v" value="{i}"{" checked" if not i else ""}><span><b>{e(voll(x[0]))}</b> {e(x[1])}</span></label>' for i, x in enumerate(G['bett']['koepfe']))
+        worte = ' autocapitalize="words" spellcheck="false"'
+        aus.append(f"""<section class="zg-werk" id="setzerei">
+  <div class="zg-wkopf"><h2>{e(w["h"])}</h2><p class="lead">{e(w["p"])}</p><noscript><p class="zg-ohne">{e(w["ohnejs"])}</p></noscript></div>
+  <div class="zg-buehne"><picture class="zg-tisch"><source media="(max-aspect-ratio:1/1)" srcset="{R}fall6/img/tisch_h.webp"><img src="{R}fall6/img/tisch_g.webp" alt="" width="1920" height="1080" loading="lazy"></picture>
+    <div class="zg-platz"><div class="zg-blatt" style="--h:{hoch}">{bild("seite", gelesen("bett"), 800, seite(800), ' class="zg-druck" loading="lazy"')}</div></div></div>
+  <form class="zg-zettel nurjs" action="#setzerei" novalidate autocomplete="off"><p class="zg-zkopf">{e(w["zettel"])}</p><input class="zg-datei" type="file" accept="image/*" hidden>
+    <div class="zg-teil"><p class="zg-feld"><label for="zg-g">{e(w["anlass"])}</label><select id="zg-g">{"".join(f'<option value="{g}">{e(x["titel"])}</option>' for g, x in G.items())}</select></p>
+      {feld("name", w["name"], mehr=f' maxlength="40" placeholder="{e(S["name"])}"{worte}')}{feld("name2", w["name2"], mehr=f' maxlength="40" placeholder="{e(S["name2"])}"{worte}', wenn="name2")}{feld("geb", w["geb"], "date", ' min="1900-01-01"', "geb")}{feld("zeit", w["zeit"], mehr=f' maxlength="50" placeholder="{e(S["wann"])}"', wenn="wann")}{feld("ort", w["ort"], mehr=f' maxlength="60" placeholder="{e(S["wo"])}"', wenn="wann")}</div>
+    <fieldset class="zg-teil"><legend>{e(w["kopf"])}</legend><div class="zg-koepfe">{koepfe}</div><p><button type="button" class="zg-text zg-eigen">{e(w["eigen"])}</button></p></fieldset>
+    <fieldset class="zg-teil zg-foto"><legend>{e(w["bild"])}</legend><p class="zg-zeile"><button type="button" class="zg-knopf" data-foto>{e(w["foto"])}</button><button type="button" class="zg-text zg-weg" hidden>{e(w["foto_weg"])}</button></p>
+      <div class="zg-regler" hidden><p class="zg-kl">{e(w["foto_p"])}</p><p class="zg-feld"><label for="zg-nah">{e(w["nah"])}</label><input id="zg-nah" type="range" min="0" max="100" value="0"></p><p class="zg-feld"><label for="zg-hell">{e(w["hell"])}</label><input id="zg-hell" type="range" min="-10" max="10" value="0"></p></div>
+      <p class="zg-kl">{e(w["leih"])}</p><div class="zg-leih">{leih}</div><p class="zg-meld zg-fotomeld" role="status"></p></fieldset>
+    <fieldset class="zg-teil"><legend>{e(w["stil"])}</legend><div class="zg-stilfach"><div class="zg-stile">{stile}</div></div><p class="zg-kl zg-gesperrt" hidden>{e(w["gesperrt_p"])} <a href="#fall">{e(w["zum_fall"])}</a></p></fieldset>
+    <details class="zg-teil"><summary>{e(w["mehr"])}</summary>{feld("datum", w["datum"], "date", ' min="1800-01-01"')}{feld("stadt", w["stadt"], mehr=' maxlength="30"')}{feld("blatt", w["blatt"], mehr=f' maxlength="34" placeholder="{e(S["blatt"])}"')}<p class="zg-meld zg-blattmeld" role="status"></p>{feld("ohr", w["motto"], mehr=f' maxlength="70" placeholder="{e(S["ohr"])}"')}</details>
+    <details class="zg-teil zg-geheim"><summary>{e(w["klein"])}</summary><div class="zg-reihe" role="radiogroup" aria-label="{e(w["klein"])}">{wahl("k", (("", w["k_fall"]), ("e", w["k_eigen"]), ("a", w["k_aus"])), "")}</div>
+      <div class="zg-bot" hidden>{feld("bot", w["botschaft"], mehr=f' maxlength="60" placeholder="{e(w["botschaft_ph"])}"')}<p class="zg-kl">{e(w["botschaft_p"])}</p><p class="zg-meld zg-botmeld" role="status"></p></div>
+      <p><button type="button" class="zg-text zg-mischen">{e(w["mischen"])}</button></p>{gruppe("an", w["anz"], wahl("a", (("", w["a_wir"]), ("e", w["a_eigen"]), ("k", w["a_keine"])), ""))}</details>
+    <details class="zg-teil zg-alle"><summary>{e(w["zeilen"])}</summary><ul></ul><p><button type="button" class="zg-text zg-leeren" hidden>{e(w["zurueck"])}</button></p></details>
+    <fieldset class="zg-teil zg-ausgabe" id="drucken"><legend>{e(w["aus"])}</legend>{gruppe("pa", w["papier"], wahl("blattart", (("letter", w["letter"]), ("a4", w["a4"])), "letter" if US else "a4"))}<div class="zg-reihe" role="radiogroup" aria-labelledby="zg-pa">{wahl("grund", (("alt", w["alt"]), ("weiss", w["weiss"])), "alt")}</div>
+      <p class="zg-knoepfe"><button type="button" class="btn big" data-tu="pdf">{e(w["pdf"])}</button><button type="button" class="zg-knopf" data-tu="film">{e(w["film"])}</button><button type="button" class="zg-knopf" data-tu="jpg">{e(w["jpg"])}</button><button type="button" class="zg-knopf" data-tu="link">{e(w["link"])}</button><button type="button" class="zg-knopf" data-tu="teilen" hidden>{e(w["teilen"])}</button></p>
+      <p class="zg-meld zg-aus" role="status"></p><p class="zg-zeile"><button type="button" class="zg-text" data-tu="presse">{e(w["presse"])}</button><button type="button" class="zg-text" data-tu="gross">{e(w["gross"])}</button></p></fieldset>
+  </form>
+</section>"""
+                   )
+
+        # Beispiele: zehn fertige Titelseiten
+        muster = ''.join(f'<li>{bild(g, gelesen(g), 520, seite(520))}<div><h3>{e(h)}</h3><p>{e(p)}</p><button type="button" class="zg-nimm nurjs" data-nimm="{g}" aria-label="{e(gal["knopf"])}: {e(h)}">{e(gal["knopf"])}</button></div></li>' for g, (h, p) in gal['l'].items())
+        aus.append(f"""<section class="band zg-gal" id="beispiele"><div class="inner"><h2 class="rv">{e(gal["h"])}</h2><p class="lead rv">{e(gal["p"])}</p><ul class="zg-muster">{muster}</ul></div></section>""")
+
+        # Der kleine Fall im Kleingedruckten
+        koepfe4 = ('chef', 'setzer', 'korrektur', 'wetter'); H1, H2 = O['fall']
+        leute = ''.join(f'<li data-i="{i}"><img src="{B}bild/kopf_{koepfe4[i]}.webp" alt="" width="360" height="360" loading="lazy"><div><h3>{e(x[0])}</h3><p>{e(x[1])}</p><p class="zg-antwort" role="status"></p><button type="button" class="zg-knopf nurjs">{e(fall["knopf"])}</button></div></li>' for i, x in enumerate(fall['leute']))
+        aus.append(f"""<section class="band paper zg-fall" id="fall"><div class="inner"><div class="zg-akte"><div><h2 class="rv">{e(fall["h"])}</h2><p class="lead rv">{e(fall["p"])}</p></div>
+  <figure class="zg-schnipsel">{bild("fall_1", " ".join(S["fall"][0]), 640, H1)}{bild("fall_2", " ".join(S["fall"][1]), 640, H2)}<figcaption>{e(fall["aus"])}</figcaption></figure></div>
+  <h3 class="zg-frage">{e(fall["frage"])}</h3><ul class="zg-leute">{leute}</ul>
+  <div class="zg-tipps nurjs"><button type="button" class="zg-text">{e(fall["tipps_h"])}</button><ol aria-live="polite"></ol></div>
+  <div class="zg-geloest" hidden tabindex="-1"><div>{bild("stil_nacht", "", 220, seite(220))}</div><div><h3>{e(fall["ja_h"])}</h3><p></p><p></p><button type="button" class="btn big">{e(fall["lohn_k"])}</button></div></div></div></section>""")
+
+        # Schlagzeilen: der Bleistift darüber, darunter der Satz
+        fahnen = ''.join(f'<li class="rv"><div class="zg-regel"><h3>{e(h)}</h3><p>{e(p)}</p></div><div class="zg-fahne"><p class="zg-blei"><s>{e(x)}</s></p><p class="zg-satz"><b>{e(y[0])}</b> <span>{e(y[1])}</span></p></div><button type="button" class="zg-nimm nurjs" data-kopf="{i}" aria-label="{e(zl["knopf"])}: {e(y[0])} {e(y[1])}">{e(zl["knopf"])}</button></li>' for i, (h, p, x, y) in enumerate(zl['l']))
+        aus.append(f"""<section class="band zg-zeile_" id="schlagzeilen"><div class="inner"><h2 class="rv">{e(zl["h"])}</h2><p class="lead rv">{e(zl["p"])}</p><ol class="zg-fahnen">{fahnen}</ol></div></section>""")
+
+        # Aufbau einer Titelseite, Artikel schreiben, leere Vorlagen
+        def stelle(i):   # Lage eines Teils im Schaubild, in Prozent
+            F = [f for f in O['felder'] if f['id'] == i or i == 'meldung' and re.fullmatch(r'm\d+', f['id'])]; F = [f for f in F if f['id'] == F[0]['id']][:2 if i == 'meldung' else 1] + [f for f in O['felder'] if i == 'kopf1' and f['id'] == 'kopf2']; x, y = min(f['x'] for f in F), min(f['y'] for f in F); r, s = max(f['x'] + f['b'] for f in F), max(f['y'] + f['h'] for f in F)
+            return [round(v, 2) for v in (x / 10, y / O['H'] * 100, (r - x) / 10, (s - y) / O['H'] * 100)]
+        orte = [stelle(i) for i, _, _ in te['l']]; p_ = lambda v: f'{v:g}%'
+        def punkt(i, o):   # Nummer im Papierrand oder im freien Raum daneben, damit sie keine Schrift verdeckt
+            x, y, r, s = o[0] * 10, o[1] / 100 * O['H'], (o[0] + o[2]) * 10, (o[1] + o[3]) / 100 * O['H']; m = (y + s) / 2; k1 = [f for f in O['felder'] if f['id'] == 'kopf1'][0]
+            a, b_ = {'blatt': (500, y - 14), 'ohr': (x - 4, y - 2), 'datum': (x - 40, m), 'kicker': (25, m), 'kopf1': (25, k1['y'] + k1['h'] / 2), 'unter': (x - 34, m), 'foto': (x - 6, y + 34), 'bildtext': (x - 36, m), 'von': (25, m), 'text': (25, y + 64), 'meldung': (975, y + 22), 'anzeige': (975, m)}[i]
+            return round(a / 10, 2), round(b_ / O['H'] * 100, 2)
+        nummern = ''.join(f'<button type="button" style="left:{p_(q[0])};top:{p_(q[1])}" data-t="{i}" aria-label="{i + 1}, {e(te["l"][i][1])}">{i + 1}</button>' for i, q in enumerate(punkt(te['l'][i][0], o) for i, o in enumerate(orte))); namen = ''.join(f'<li id="t{i}" data-t="{i}"><h3><i aria-hidden="true">{i}</i> {e(n)}</h3><p>{e(p)}</p></li>' for i, (_, n, p) in enumerate(te['l'], 1))
+        sch = te['schere']; absatz = ''.join(f'<p>{e(x.replace("{kurz} ", ""))}</p>' for x in G['eigen']['text']); art = ''.join(f'<li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in te['art'])
+        docx = lambda f: f'{B}{l}/{wd["datei"]}-{f}.docx'; f1, f2 = ('letter', 'a4') if l in ('en', 'es') else ('a4', 'letter')
+        datei = lambda i, f: f'{B}{l}/{te["datei"][i]}-{f}.pdf'; vor = ''.join(f'<li><a href="{datei(i, "letter" if US else "a4")}" tabindex="-1" aria-hidden="true">{bild("v_" + i, "", 420, seite(420))}</a><div><h3>{e(h)}</h3><p>{e(p)}</p><p class="zg-pdfs">' + ' '.join(f'<a href="{datei(i, f)}" download aria-label="{e(h)}, PDF, {e(te[f])}">PDF, {e(te[f])}</a>' for f in (('letter', 'a4') if US else ('a4', 'letter'))) + '</p></div></li>' for i, h, p in te['vor'])
+        aus.append(f"""<section class="band paper zg-teile" id="aufbau"><div class="inner"><h2 class="rv">{e(te["h"])}</h2><p class="lead rv">{e(te["p"])}</p>
+  <div class="zg-schema"><div class="zg-plan"><div class="zg-planrahmen"><div class="zg-planbild" style="--hh:{hoch}">{bild("teile", gelesen("eigen"), 940, seite(940))}<span class="zg-schatten"><i class="zg-kegel" hidden></i></span>{nummern}</div><i class="zg-deck" role="button" aria-hidden="true"></i></div></div><ol class="zg-namen">{namen}</ol></div></div></section>
+<section class="band zg-artikel" id="artikel"><div class="inner"><h2 class="rv">{e(te["art_h"])}</h2><p class="lead rv">{e(te["art_p"])}</p><div class="zg-schreib"><div><ol class="zg-schritte">{art}</ol><p class="nurjs"><button type="button" class="zg-nimm" data-nimm="eigen">{e(te["art_k"])}</button></p></div>
+  <div class="zg-schere"><div class="zg-spalte"><p class="zg-spkopf"><b>{e(G["eigen"]["koepfe"][0][0])}</b> {e(G["eigen"]["koepfe"][0][1])}</p><div class="zg-absaetze">{absatz}</div></div>
+    <div class="zg-schnitt nurjs"><h3>{e(sch["h"])}</h3><p class="zg-rest" role="status">{e(sch["p"])}</p><p class="zg-zeile"><button type="button" class="zg-knopf zg-kurz">{e(sch["mehr"])}</button><button type="button" class="zg-text zg-kleb" hidden>{e(sch["neu"])}</button></p></div></div></div></div></section>
+<section class="band paper zg-word" id="google-docs"><div class="inner"><div class="zg-dkopf"><h2 class="rv">{e(wd["h"])}</h2><p class="lead rv">{e(wd["p"])}</p></div>
+  <div class="zg-bogen" style="--o:{wd["lage"]["o"]}%;--u:{round(100 - wd["lage"]["u"], 2)}%;--g:{wd["lage"]["g"]}">{bild("word2", "", 900, wd["lage"]["h"])}<div>{bild("word1", wd["alt"], 900, wd["lage"]["h"])}<p class="zg-tippen" aria-hidden="true" hidden><span>{e(wd["lage"]["t"])}</span></p></div></div>
+  <div class="zg-wrest"><ol class="zg-wie">{"".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in wd["l"])}</ol><p class="zg-laden"><a class="btn big" href="{docx(f1)}" download>{e(wd["k"])}</a> <a class="zg-auch" href="{docx(f2)}" download>{e(wd["k2"])}</a></p><p class="zg-klein">{e(wd["klein"])}</p></div></div></section>
+<section class="band paper zg-vorlagen" id="vorlagen"><div class="inner"><h2 class="rv">{e(te["vor_h"])}</h2><p class="lead rv">{e(te["vor_p"])}</p><ul class="zg-leer">{vor}</ul></div></section>""")
+
+        # Papier altern lassen, Geschichte des Extrablatts
+        aus.append(f"""<section class="band zg-alt" id="altes-papier"><div class="inner"><div class="zg-altbild">{bild("alt", "", 640, seite(640))}</div><div><h2 class="rv">{e(pa["h"])}</h2><ol class="zg-tee">{"".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in pa["l"])}</ol></div></div></section>
+<section class="zg-gesch" id="geschichte"><img src="{R}fall6/img/zeitungsjungen.webp" alt="{e(ge["alt"])}" width="1280" height="720" loading="lazy"><div class="zg-gtext"><h2>{e(ge["h"])}</h2><div class="zg-spalten">{"".join(f"<p>{e(x)}</p>" for x in ge["p"])}</div><div class="zg-faelle"><h3>{e(ge["fall_h"])}</h3><p>{e(ge["fall"])}</p><a class="btn ghost" href="{ort(6)}">{e(ge["fall_k"])}</a></div><p class="zg-quellen">{e(t["quellen"])} <a href="{B}lizenz/SCHRIFTEN.txt">{e(t["quellen_k"])}</a>.</p></div></section>""")
+        n_ = LAND[l][0]; daten = {'l': l, 'v': STAND.get('zeitung/druck.js', 1), 'ui': u, 'stile': sti, 'alle': w['name'], 'tiere': w['tiere'], 'los': [w['foto'], w['foto_neu']], 'teilen': w['teilen'], 'tippen': wd['tippen'], 'post': t['post'], 'los0': k['los'],
+                                  'werk': {x: w[x] for x in ('film', 'pdf', 'jpg', 'link', 'teilen')}, 'gal': {g: x[0] for g, x in gal['l'].items()}, 'fall': {'a': [x[2] for x in fall['leute']], 'tipps': fall['tipps'], 'ja': fall['ja'], 'lohn': fall['lohn'], 'st': [fall['stempel_ja'], fall['stempel_nein']]}, 'kopf': [y for _, _, _, y in zl['l']], 'rest': sch['rest'], 'orte': orte, 'case': [ort(n_), b['txt'](l, n_)['case_h']]}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="zeitung-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -1580,7 +1681,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'plakat': self.plakat, 'folien': self.folien, 'jagd': self.jagd, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'plakat': self.plakat, 'zeitung': self.zeitung, 'folien': self.folien, 'jagd': self.jagd, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -1629,6 +1730,9 @@ class Themen:
             B = f'{R}lp/schloss/bild/'; hin = lambda x, n, k, s: f'<link rel="preload" href="{B}{x}_{n[0]}.webp" as="image" imagesrcset="{", ".join(f"{B}{x}_{w}.webp {w}w" for w in n)}" imagesizes="{s}" media="{k}" fetchpriority="high">'
             hochkant = '(max-width:899.9px) and (min-height:500.1px),(max-aspect-ratio:124/100),(max-height:500px) and (max-aspect-ratio:299/200)'
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin('kiste', (760, 1144), hochkant, 'max(100vw, 42svh)') + '\n' + hin('empfang', (1280, 1920, 2560), SCHLOSS_QUER, '100vw'), out, count=1)
+        if d['id'] == 'zeitung':   # die Seite beginnt mit der laufenden Presse
+            B = f'{R}lp/zeitung/'; out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S)
+            out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{B}bild/presse.webp" as="image" fetchpriority="high">', out, count=1)
         if d['id'] == 'plakat':   # die Seite beginnt mit der Wand und dem fertigen Beispiel
             B = f'{R}lp/plakat/{l}/west'; out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S)
             out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{B}.webp" as="image" imagesrcset="{B}.webp 640w, {B}_gross.webp 1000w" imagesizes="{PLAKAT_BREIT}" fetchpriority="high">', out, count=1)
