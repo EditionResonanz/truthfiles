@@ -25,7 +25,7 @@ STIMMEN = [
 
 # Seiten mit eigenem Werkzeug
 EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
-STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 2, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
+STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 3, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
@@ -33,8 +33,9 @@ STAND.update({'valentin': 3, 'fern': 3, 'fern.js': 2})   # Bildverweise auf die 
 STAND.update({'tag': 3, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
 STAND.update({'jagd/jagd': 2, 'jagd/werk.js': 2, 'jagd/druck.js': 2, 'jagd/texte.js': 2})   # Schatzsuche: zweite Route mit demselben Ziel, doppelte Verstecke
 STAND.update({'flucht/flucht': 2, 'flucht/flucht.js': 2})   # Nachtglocke: Tipps für alles, was herumliegt, und ein Weg ohne 3D
+STAND.update({'logik/logik.js': 2, 'einstein/einstein.js': 2, 'rebus/rebus.js': 2})   # Madame Vesper: Bilanz mit Auflösung; Einstein: Kopf und Zusatzfrage je Rätsel; Bilderrätsel: Ersatzschreibweise
 STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die rechte Spalte dem Sprachschild Platz
-STAND.update({'logik/logik': 2, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
+STAND.update({'logik/logik': 3, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
 MUSEUM = {'A': (90, 90, 340, 240), 'B': (430, 90, 340, 240), 'C': (770, 90, 340, 240), 'D': (90, 330, 255, 240), 'H': (345, 330, 510, 240), 'E': (855, 330, 255, 240), 'F': (90, 570, 340, 240), 'P': (430, 570, 340, 240), 'G': (770, 570, 340, 240)}
 MUSEUMSTUEREN = (('AB', 430, 182, 90, 80), ('AH', 359, 330, 0, -80), ('AD', 189, 330, 0, 80), ('BH', 572, 330, 0, -80), ('CH', 840, 330, 180, 80), ('CE', 1010, 330, 180, -80), ('DH', 345, 478, 270, -80), ('EH', 855, 422, 90, -80), ('FH', 359, 570, 0, 80), ('HP', 572, 570, 0, 80), ('GH', 840, 570, 180, -80), ('FP', 430, 662, 90, 80), ('GP', 770, 662, 90, -80))
@@ -789,7 +790,7 @@ class Themen:
         bilder = {'schwer': 'lp/schwer/hafen_g', 'tag': 'lp/tag/titel', 'flucht': 'lp/flucht/seite/tuer_q'}; x = t['mehr']
         aus.append(f'<section class="band"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><ul class="emehr">' + ''.join(f'<li class="rv"><a href="../{self.weg(k, l)}"><img src="{R}{bilder[k]}.webp" alt="" width="1280" height="720" loading="lazy"><h3>{e(h)}</h3><p>{e(p)}</p></a></li>' for k, h, p in x['l']) + '</ul></div></section>')
         daten = {'l': l, 'ui': {k: v for k, v in u.items() if k not in ('alt', 'stufen', 'tu')}, 'dinge': n, 'namen': t['reihen'], 'btn': t['btn'], 'los': self.los(l, LAND[l][0]), 'fenster': d['fenster'], 'bogen': d['bogen'], 'glas': d['glas'],
-                 'stufen': {s: {**{k: x[k] for k in ('n', 'namen', 'reihen', 'frage', 'falsch', 'hinweise', 'loesung', 'kette')}, **{k: t['stufen'][s][k] for k in ('h', 'f', 'ende', 'schild') if k in t['stufen'][s]}, 'gruende': {k.split('.')[1]: v for k, v in t['gruende'].items() if k.startswith(s + '.')}, 'luege': t['luege'] if x['falsch'] else 0} for s, x in S.items()}}
+                 'stufen': {s: {**{k: x[k] for k in ('n', 'namen', 'reihen', 'frage', 'falsch', 'hinweise', 'loesung', 'kette')}, **{k: t['stufen'][s][k] for k in ('h', 'f', 'ende', 'schild') if k in t['stufen'][s]}, 'kopf': t['kopf'].get(s, [t['h1'], t['lead']]), 'zusatz': t['zusatz'].get(s, 0), 'gruende': {k.split('.')[1]: v for k, v in t['gruende'].items() if k.startswith(s + '.')}, 'luege': t['luege'] if x['falsch'] else 0} for s, x in S.items()}}
         return '\n'.join(aus) + f'\n<script type="application/json" id="einstein-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
 
     def brief(self, t, l):
