@@ -28,14 +28,14 @@
      "b": "Weinhändler",
      "w": "Steigt mit dem linken Arm in der Schlinge ein. Seine zwei Koffer trägt ein Gepäckträger.",
      "p": "Unterschreibt mit rechts. Links kann er nichts halten, der Bahnarzt hat den Bruch gesehen.",
-     "f": "Der Arm ist wirklich gebrochen. Wien und Paris sagen dasselbe."
+     "f": "Die Schlinge ist erklärt: Der Bahnarzt hat den Bruch gesehen. Mit rechts könnte er zugreifen, aber keine seiner Angaben wird von der anderen Akte widerlegt. Bei wem passen Wien und Paris nicht zusammen?"
     },
     {
      "n": "Madame Fournel",
      "b": "Hutmacherin",
      "w": "Bringt drei Hutschachteln mit. Die rote darf niemand anfassen.",
      "p": "Hat nur noch zwei Hutschachteln. In der roten war ein Brauthut, den sie in Salzburg am Bahnsteig übergab. Die Braut bestätigt das per Telegramm.",
-     "f": "Eine Schachtel fehlt, das stimmt. Aber sie blieb in Salzburg, und danach trug Mila den Ring noch."
+     "f": "Die fehlende Schachtel ist erklärt: Sie blieb in Salzburg, und danach trug Mila den Ring noch. Auch hier passen Wien und Paris zusammen. Bei wem nicht?"
     },
     {
      "n": "Josef Hruby",
@@ -48,18 +48,20 @@
      "n": "Leon Brandt",
      "b": "Fotograf",
      "w": "Gibt am Bahnhof seine einzige Kamera zur Reparatur, Schein Nr. 112. Steigt nur mit der leeren Kameratasche ein.",
-     "p": "Bittet, seine Kameratasche nicht zu öffnen. Darin liege ein Foto von der Fahrt, und Licht würde es zerstören."
+     "p": "Ruft: „Bitte nicht öffnen! In der Tasche liegt eine Platte, die habe ich heute Morgen hier im Zug mit meiner eigenen Kamera belichtet. Licht würde sie zerstören.“"
     }
    ],
    "taeter": 3,
-   "frage": "Wer hat den Ring?",
+   "frage": "Wessen Gepäck würdet ihr zuerst kontrollieren?",
+    "verdacht": "Den Verdacht habt ihr zusammen begründet: Seine eigene Kamera war gar nicht im Zug. Ob der Ring in der Tasche liegt, zeigt erst ein Blick hinein.",
+    "auf": "Tasche im Beisein des Schaffners öffnen",
    "frage_p": "Erst antippen, wenn ihr euch einig seid.",
    "ja": "Ihr habt ihn.",
    "ja_vor": "Hier ist deine Hälfte der Lösung. Lest sie euch vor, Wien zuerst.",
    "ja_w": "„Brandts einzige Kamera steht in Wien beim Mechaniker …“",
-   "ja_p": "„… also kann er unterwegs nichts fotografiert haben. In der Tasche lag kein Foto, sondern der Ring.“",
+   "ja_p": "„… also hat er die Platte nicht im Zug mit seiner eigenen Kamera belichtet. In der Tasche liegt keine Platte. Im Futter steckt der Ring.“",
    "loes_h": "Auflösung",
-   "loes": "Leon Brandt hat den Ring. Seine einzige Kamera steht in Wien beim Mechaniker, also kann er unterwegs nichts fotografiert haben. In der Tasche lag kein Foto, sondern der Ring. Am Abend des 14. Februar trug Mila Orlan ihn wieder.",
+   "loes": "Zuerst wird die Tasche von Leon Brandt kontrolliert. Seine einzige Kamera steht in Wien beim Mechaniker, also kann er im Zug keine Platte mit ihr belichtet haben. In der Tasche liegt auch keine. Dafür steckt im Futter der Ring. Am Abend des 14. Februar trug Mila Orlan ihn wieder.",
    "schick_h": "Jetzt fehlt noch die andere Hälfte",
    "schick_p": "Schick sie dorthin, wo du gerade nicht bist.",
    "sprache": "Dort liest man",
@@ -179,14 +181,14 @@
      "b": "wine merchant",
      "w": "Boards with his left arm in a sling. A porter carries his two suitcases.",
      "p": "Signs with his right hand. His left can’t hold a thing; the railway doctor has seen the break.",
-     "f": "The arm really is broken. Vienna and Paris agree."
+     "f": "The sling is explained: the railway doctor has seen the break. He could still reach for things with his right hand, but nothing he says is contradicted by the other file. Whose story doesn’t match between Vienna and Paris?"
     },
     {
      "n": "Madame Fournel",
      "b": "milliner",
      "w": "Brings three hatboxes. Nobody is allowed to touch the red one.",
      "p": "Has only two hatboxes left. The red one held a bridal hat, which she handed over on the platform in Salzburg. The bride confirms it by telegram.",
-     "f": "One box is missing, true. But it stayed in Salzburg, and after that Mila was still wearing the ring."
+     "f": "The missing box is explained: it stayed in Salzburg, and after that Mila was still wearing the ring. Here, too, Vienna and Paris match. Whose story doesn’t?"
     },
     {
      "n": "Josef Hruby",
@@ -199,18 +201,20 @@
      "n": "Leon Brandt",
      "b": "photographer",
      "w": "Hands in his only camera for repair at the station, ticket no. 112. Boards with nothing but the empty camera bag.",
-     "p": "Asks us not to open his camera bag. There is a photograph from the journey inside, he says, and light would ruin it."
+     "p": "Calls out: “Please don’t open it! There’s a plate in that bag. I exposed it this morning, right here on the train, with my own camera. Light would ruin it.”"
     }
    ],
    "taeter": 3,
-   "frage": "Who has the ring?",
+   "frage": "Whose luggage would you check first?",
+    "verdacht": "You two have good grounds for suspicion: his own camera was never on the train. Whether the ring is in the bag, only a look inside will tell.",
+    "auf": "Open the bag in front of the attendant",
    "frage_p": "Tap a name only once you both agree.",
    "ja": "You got him.",
    "ja_vor": "Here is your half of the answer. Read them to each other, Vienna first.",
    "ja_w": "“Brandt’s only camera is at the repair shop in Vienna …”",
-   "ja_p": "“… so he can’t have taken a photograph on the way. There was no picture in that bag. There was the ring.”",
+   "ja_p": "“… so he didn’t expose a plate on the train with his own camera. There is no plate in the bag. The ring is tucked into the lining.”",
    "loes_h": "Solution",
-   "loes": "Leon Brandt has the ring. His only camera is at the repair shop in Vienna, so he can’t have taken a photograph on the way. There was no picture in that bag, there was the ring. By the evening of February 14, Mila Orlan was wearing it again.",
+   "loes": "Leon Brandt’s bag gets checked first. His only camera is at the repair shop in Vienna, so he can’t have exposed a plate with it on the train. And there is no plate in the bag. The ring is tucked into the lining. By the evening of February 14, Mila Orlan was wearing it again.",
    "schick_h": "Now the other half is missing",
    "schick_p": "Send it to the place where you are not.",
    "sprache": "Over there, they read",
@@ -330,14 +334,14 @@
      "b": "négociant en vins",
      "w": "Monte à bord le bras gauche en écharpe. Un porteur se charge de ses deux valises.",
      "p": "Signe de la main droite. De la gauche, il ne peut rien tenir : le médecin des chemins de fer a vu la fracture.",
-     "f": "Le bras est vraiment cassé. Vienne et Paris disent la même chose."
+     "f": "L’écharpe s’explique : le médecin des chemins de fer a vu la fracture. De la main droite, il pourrait saisir quelque chose, mais rien dans l’autre dossier ne contredit ce qu’il dit. Chez qui Vienne et Paris ne concordent-ils pas ?"
     },
     {
      "n": "Madame Fournel",
      "b": "modiste",
      "w": "Apporte trois cartons à chapeaux. Personne n’a le droit de toucher au rouge.",
      "p": "N’a plus que deux cartons à chapeaux. Le rouge contenait un chapeau de mariée, remis sur le quai à Salzbourg. La mariée le confirme par télégramme.",
-     "f": "Il manque un carton, c’est vrai. Mais il est resté à Salzbourg, et ensuite Mila portait encore la bague."
+     "f": "Le carton manquant s’explique : il est resté à Salzbourg, et ensuite Mila portait encore la bague. Ici aussi, Vienne et Paris concordent. Chez qui n’est-ce pas le cas ?"
     },
     {
      "n": "Josef Hruby",
@@ -350,18 +354,20 @@
      "n": "Leon Brandt",
      "b": "photographe",
      "w": "Dépose son unique appareil photo en réparation à la gare, reçu n° 112. Ne monte qu’avec le sac vide de l’appareil.",
-     "p": "Demande qu’on n’ouvre pas son sac d’appareil photo. Il contiendrait une photo prise pendant le voyage, et la lumière la détruirait."
+     "p": "S’écrie : « N’ouvrez pas, je vous en prie ! Il y a une plaque dans ce sac. Je l’ai exposée ce matin, ici, dans le train, avec mon propre appareil. La lumière la détruirait. »"
     }
    ],
    "taeter": 3,
-   "frage": "Qui a la bague ?",
+   "frage": "Quel bagage contrôleriez-vous en premier ?",
+    "verdacht": "À deux, vous avez trouvé un motif solide : son propre appareil n’était pas dans le train. Mais seul un coup d’œil dans le sac dira si la bague s’y trouve.",
+    "auf": "Ouvrir le sac devant le conducteur",
    "frage_p": "Ne touchez un nom que lorsque vous êtes d’accord.",
    "ja": "Vous l’avez démasqué.",
    "ja_vor": "Voici votre moitié de la réponse. Lisez-les à voix haute, Vienne d’abord.",
    "ja_w": "« L’unique appareil de Brandt est chez le réparateur, à Vienne… »",
-   "ja_p": "« … il n’a donc rien pu photographier en route. Dans le sac, il n’y avait pas de photo, mais la bague. »",
+   "ja_p": "« … il n’a donc pas exposé de plaque dans le train avec son propre appareil. Dans le sac, aucune plaque. La bague est glissée dans la doublure. »",
    "loes_h": "Solution",
-   "loes": "C’est Leon Brandt qui a la bague. Son unique appareil est chez le réparateur, à Vienne : il n’a donc rien pu photographier en route. Dans le sac, il n’y avait pas de photo, mais la bague. Au soir du 14 février, Mila Orlan la portait de nouveau.",
+   "loes": "On contrôle d’abord le sac de Leon Brandt. Son unique appareil est chez le réparateur, à Vienne : il n’a donc pas pu exposer de plaque avec lui dans le train. D’ailleurs, il n’y a aucune plaque dans le sac. La bague, elle, est glissée dans la doublure. Au soir du 14 février, Mila Orlan la portait de nouveau.",
    "schick_h": "Il manque encore l’autre moitié",
    "schick_p": "Envoyez-la là où vous n’êtes pas.",
    "sprache": "Là-bas, on lit en",
@@ -481,14 +487,14 @@
      "b": "commerciante di vini",
      "w": "Sale con il braccio sinistro al collo. Le sue due valigie le porta un facchino.",
      "p": "Firma con la destra. Con la sinistra non riesce a tenere nulla: il medico delle ferrovie ha visto la frattura.",
-     "f": "Il braccio è rotto davvero. Vienna e Parigi dicono la stessa cosa."
+     "f": "Il braccio al collo è spiegato: il medico delle ferrovie ha visto la frattura. Con la destra potrebbe afferrare qualcosa, ma niente di ciò che dice è smentito dall’altro fascicolo. Per chi Vienna e Parigi non coincidono?"
     },
     {
      "n": "Madame Fournel",
      "b": "modista",
      "w": "Porta con sé tre cappelliere. Quella rossa non la può toccare nessuno.",
      "p": "Ha solo due cappelliere. In quella rossa c’era un cappello da sposa, consegnato sul binario a Salisburgo. La sposa lo conferma per telegramma.",
-     "f": "Una cappelliera manca, è vero. Ma è rimasta a Salisburgo, e dopo Mila portava ancora l’anello."
+     "f": "La cappelliera che manca è spiegata: è rimasta a Salisburgo, e dopo Mila portava ancora l’anello. Anche qui Vienna e Parigi coincidono. Per chi no?"
     },
     {
      "n": "Josef Hruby",
@@ -501,18 +507,20 @@
      "n": "Leon Brandt",
      "b": "fotografo",
      "w": "In stazione lascia in riparazione la sua unica macchina fotografica, ricevuta n. 112. Sale solo con la borsa vuota della macchina.",
-     "p": "Chiede di non aprire la borsa della macchina fotografica. Dentro, dice, c’è una foto scattata in viaggio, e la luce la rovinerebbe."
+     "p": "Esclama: «Non aprite, per favore! Nella borsa c’è una lastra. L’ho esposta stamattina, qui sul treno, con la mia macchina fotografica. La luce la rovinerebbe.»"
     }
    ],
    "taeter": 3,
-   "frage": "Chi ha l’anello?",
+   "frage": "Quale bagaglio controllereste per primo?",
+    "verdacht": "Insieme avete trovato un buon motivo di sospetto: la sua macchina fotografica non era affatto sul treno. Se l’anello è nella borsa, lo dirà solo uno sguardo all’interno.",
+    "auf": "Aprire la borsa davanti al conduttore",
    "frage_p": "Toccate un nome solo quando siete d’accordo.",
    "ja": "L’avete preso.",
    "ja_vor": "Ecco la tua metà della risposta. Leggetevele, prima Vienna.",
    "ja_w": "«L’unica macchina fotografica di Brandt è dal riparatore, a Vienna…»",
-   "ja_p": "«… quindi in viaggio non può aver fotografato nulla. Nella borsa non c’era una foto, c’era l’anello.»",
+   "ja_p": "«… quindi non ha esposto una lastra sul treno con la sua macchina. Nella borsa non c’è nessuna lastra. Nella fodera è nascosto l’anello.»",
    "loes_h": "Soluzione",
-   "loes": "L’anello ce l’ha Leon Brandt. La sua unica macchina fotografica è dal riparatore, a Vienna, quindi in viaggio non può aver fotografato nulla. Nella borsa non c’era una foto, c’era l’anello. La sera del 14 febbraio Mila Orlan lo portava di nuovo.",
+   "loes": "Si controlla per prima la borsa di Leon Brandt. La sua unica macchina fotografica è dal riparatore, a Vienna, quindi sul treno non può aver esposto una lastra con quella. E nella borsa non ce n’è nessuna. Nella fodera, invece, è nascosto l’anello. La sera del 14 febbraio Mila Orlan lo portava di nuovo.",
    "schick_h": "Ora manca l’altra metà",
    "schick_p": "Mandala là dove tu non sei.",
    "sprache": "Là si legge in",
@@ -632,14 +640,14 @@
      "b": "comerciante de vinos",
      "w": "Sube con el brazo izquierdo en cabestrillo. Un mozo le lleva las dos maletas.",
      "p": "Firma con la derecha. Con la izquierda no puede sostener nada: el médico del ferrocarril ha visto la fractura.",
-     "f": "El brazo está roto de verdad. Viena y París dicen lo mismo."
+     "f": "El cabestrillo tiene explicación: el médico del ferrocarril ha visto la fractura. Con la derecha podría coger algo, pero nada de lo que dice queda desmentido por el otro expediente. ¿En quién no encajan Viena y París?"
     },
     {
      "n": "Madame Fournel",
      "b": "modista de sombreros",
      "w": "Trae tres sombrereras. Nadie puede tocar la roja.",
      "p": "Solo le quedan dos sombrereras. En la roja iba un sombrero de novia que entregó en el andén de Salzburgo. La novia lo confirma por telegrama.",
-     "f": "Falta una sombrerera, es cierto. Pero se quedó en Salzburgo, y después Mila todavía llevaba el anillo."
+     "f": "La sombrerera que falta tiene explicación: se quedó en Salzburgo, y después Mila todavía llevaba el anillo. También aquí encajan Viena y París. ¿En quién no?"
     },
     {
      "n": "Josef Hruby",
@@ -652,18 +660,20 @@
      "n": "Leon Brandt",
      "b": "fotógrafo",
      "w": "Deja a reparar en la estación su única cámara, resguardo n.º 112. Sube solo con la bolsa vacía de la cámara.",
-     "p": "Pide que no se abra la bolsa de su cámara. Dentro, dice, hay una foto tomada en el viaje, y la luz la echaría a perder."
+     "p": "Exclama: «¡No la abran, por favor! En la bolsa hay una placa. La expuse esta mañana, aquí en el tren, con mi propia cámara. La luz la echaría a perder»."
     }
    ],
    "taeter": 3,
-   "frage": "¿Quién tiene el anillo?",
+   "frage": "¿Qué equipaje habría que revisar primero?",
+    "verdacht": "La sospecha tiene fundamento, y ha hecho falta juntar las dos mitades: su propia cámara nunca estuvo en el tren. Pero solo mirando dentro de la bolsa se sabrá si el anillo está ahí.",
+    "auf": "Abrir la bolsa delante del encargado",
    "frage_p": "Toca un nombre solo cuando haya acuerdo.",
    "ja": "Caso resuelto.",
    "ja_vor": "Aquí está tu mitad de la respuesta. Hay que leerlas en voz alta, primero Viena.",
    "ja_w": "«La única cámara de Brandt está en el taller, en Viena…»",
-   "ja_p": "«… así que no pudo fotografiar nada por el camino. En la bolsa no había una foto, estaba el anillo».",
+   "ja_p": "«… así que no expuso ninguna placa en el tren con su propia cámara. En la bolsa no hay ninguna placa. En el forro está el anillo».",
    "loes_h": "Solución",
-   "loes": "El anillo lo tiene Leon Brandt. Su única cámara está en el taller, en Viena, así que no pudo fotografiar nada por el camino. En la bolsa no había una foto, estaba el anillo. La noche del 14 de febrero, Mila Orlan volvía a llevarlo.",
+   "loes": "Primero se revisa la bolsa de Leon Brandt. Su única cámara está en el taller, en Viena, así que no pudo exponer con ella ninguna placa en el tren. Y en la bolsa no hay ninguna. Lo que hay, metido en el forro, es el anillo. La noche del 14 de febrero, Mila Orlan volvía a llevarlo.",
    "schick_h": "Ahora falta la otra mitad",
    "schick_p": "Envíala adonde tú no estás.",
    "sprache": "Allí se lee en",

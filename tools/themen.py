@@ -29,7 +29,7 @@ STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 2
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
-STAND.update({'valentin': 3, 'fern': 2})   # Bildverweise auf die Briefseiten
+STAND.update({'valentin': 3, 'fern': 3, 'fern.js': 2})   # Bildverweise auf die Briefseiten
 STAND.update({'tag': 3, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
 STAND.update({'jagd/jagd': 2, 'jagd/werk.js': 2, 'jagd/druck.js': 2, 'jagd/texte.js': 2})   # Schatzsuche: zweite Route mit demselben Ziel, doppelte Verstecke
 STAND.update({'flucht/flucht': 2, 'flucht/flucht.js': 2})   # Nachtglocke: Tipps für alles, was herumliegt, und ein Weg ohne 3D
@@ -305,7 +305,7 @@ class Themen:
             return (f'<article class="zh z{h}"><header><h3>{e(r[h + "_h"])}</h3><p>{e(r[h + "_d"])}</p></header>'
                     f'<button class="btn nurjs" type="button" data-nimm="{h}">{e(r[h + "_btn"])}</button><dl>{zeilen}</dl></article>')
         namen = ''.join(f'<button type="button">{e(x["n"])}<span>{e(x["b"])}</span></button>' for x in r['leute'])
-        daten = json.dumps({'t': r['taeter'], 'f': [x.get('f', '') for x in r['leute']], 'ja_w': r['ja_w'], 'ja_p': r['ja_p'], 'ganz': r['loes'], 'kopiert': r['kopiert'],
+        daten = json.dumps({'t': r['taeter'], 'f': [x.get('f', '') for x in r['leute']], 'verdacht': r['verdacht'], 'ja_w': r['ja_w'], 'ja_p': r['ja_p'], 'ganz': r['loes'], 'kopiert': r['kopiert'],
                             'l': {x: {'u': self.url(d, x), 'w': d[x]['r']['brief_w'], 'p': d[x]['r']['brief_p']} for x in self.L}}, ensure_ascii=False).replace('<', '\\u003c')
         reihe = [l] + [x for x in self.L if x != l]
         opt = ''.join(f'<option value="{x}">{e(T[x]["name"])}</option>' for x in reihe)
@@ -334,7 +334,7 @@ class Themen:
       <div class="zfrage">
         <h3>{e(r["frage"])}</h3><p>{e(r["frage_p"])}</p>
         <div class="znamen nurjs">{namen}</div>
-        <p class="zant nurjs" role="status"></p>
+        <p class="zant nurjs" role="status"></p><p class="zauf nurjs" hidden><button type="button" class="btn big">{e(r["auf"])}</button></p>
         <div class="zloes" hidden><p class="zja">{e(r["ja"])}</p><p class="zvor">{e(r["ja_vor"])}</p><p class="zsatz"></p><details><summary>{e(r["loes_h"])}</summary><p>{e(r["loes"])}</p></details></div>
         <noscript><details><summary>{e(r["loes_h"])}</summary><p>{e(r["loes"])}</p></details></noscript>
       </div>

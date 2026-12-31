@@ -34,11 +34,15 @@ namen.forEach((b, i) => b.addEventListener('click', () => {
   const ant = q('.zant');
   if (i !== D.t) { b.disabled = true; ant.textContent = D.f[i]; return; }
   namen.forEach(x => { x.disabled = true; }); b.classList.add('hat');
-  const allein = h === 'b', L = q('.zloes');
+  ant.textContent = D.verdacht; const auf = q('.zauf'); auf.hidden = false; auf.firstElementChild.focus({preventScroll: true}); zaehl('Verdacht');
+}));
+/* Erst der begründete Verdacht, dann der Blick in die Tasche */
+q('.zauf button').addEventListener('click', () => {
+  const ant = q('.zant'), allein = h === 'b', L = q('.zloes'); q('.zauf').hidden = true;
   L.querySelector('.zvor').hidden = allein; L.querySelector('.zsatz').textContent = allein ? D.ganz : D['ja_' + h];
   L.querySelector('details').hidden = allein; ant.hidden = true; L.hidden = false; q('.zdanach').hidden = false;
-  A.classList.add('geloest'); A.dataset.h = 'b'; zaehl('gelöst');
-}));
+  A.classList.add('geloest'); A.dataset.h = 'b'; zaehl('gelöst'); L.tabIndex = -1; L.focus({preventScroll: true});
+});
 q('.zdanach a').addEventListener('click', () => zaehl('ganzer Fall'));
 
 const start = () => { const z = Object.keys(ANKER).find(k => ANKER[k] === location.hash); if (!z || h) return; nimm(z, true); zaehl('Hälfte bekommen'); requestAnimationFrame(() => document.getElementById('akte').scrollIntoView()); };
