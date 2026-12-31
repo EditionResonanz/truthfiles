@@ -450,3 +450,4 @@ body.hasweiter .faufgabe{margin-top:36px}
   body:has(.langbar) .htitle .kicker,body:has(.langbar) .faufgabe{display:none}
 }
 @media (max-height:520px) and (min-aspect-ratio:1/1) and (max-width:700px){.htitle .acts a{font-size:13.5px;padding:12px 14px}}
+@media (max-width:350px){.spuren li:nth-child(n){grid-template-columns:31% minmax(0,1fr);column-gap:12px}.spuren li:nth-child(n)::before{left:16.5%}.spuren p{font-size:15px}}

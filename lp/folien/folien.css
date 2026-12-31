@@ -387,3 +387,4 @@ body:has(.langbar) .fo-kopf{padding-top:calc(80px + var(--sprachschild,62px))}
   .fo-spickfuss{margin-top:16pt!important;font-size:10pt;color:#555}
 }
 @page{margin:16mm}
+@media (max-width:559px){.t-folien .zeit li{grid-template-columns:minmax(0,1fr);gap:4px}}   /* Jahreszahl über den Text, sonst bleibt ihm kaum Platz */

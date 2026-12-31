@@ -387,3 +387,5 @@ footer .fusslinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22p
   .gpan .htitle .acts{display:grid;grid-template-columns:minmax(0,max-content);gap:8px;margin-top:16px}
   .gpan .htitle .acts .btn{padding-top:12px;padding-bottom:12px;text-align:center}
 }
+@media (max-width:350px){.face small{letter-spacing:-.055em}}
+.btn.gplay{text-wrap:balance}   /* „Google Play“ bleibt zusammen */

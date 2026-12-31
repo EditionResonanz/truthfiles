@@ -420,35 +420,37 @@
       "in der Pforte"
      ],
      "A": [
-      "Münz\u00adkabinett",
+      "Münzkabinett",
       "im Münzkabinett"
      ],
      "B": [
-      "Karten\u00adzimmer",
+      "Kartenzimmer",
       "im Kartenzimmer"
      ],
      "C": [
-      "Porzellan\u00adzimmer",
-      "im Porzellanzimmer"
+      "Porzellanzimmer",
+      "im Porzellanzimmer",
+      "Porzellan"
      ],
      "D": [
-      "Biblio\u00adthek",
+      "Bibliothek",
       "in der Bibliothek"
      ],
      "E": [
-      "Waffen\u00adkammer",
-      "in der Waffenkammer"
+      "Waffenkammer",
+      "in der Waffenkammer",
+      "Waffen"
      ],
      "F": [
-      "Garde\u00adrobe",
+      "Garderobe",
       "in der Garderobe"
      ],
      "G": [
-      "Mumien\u00adsaal",
+      "Mumiensaal",
       "im Mumiensaal"
      ],
      "H": [
-      "Ritter\u00adsaal",
+      "Rittersaal",
       "im Rittersaal"
      ]
     },
@@ -1250,7 +1252,7 @@
     "tu": "Walk the round yourself: tap the next room.",
     "raum": {
      "P": [
-      "Gate\u00adhouse",
+      "Gatehouse",
       "in the gatehouse"
      ],
      "A": [
@@ -1274,7 +1276,7 @@
       "in the armory"
      ],
      "F": [
-      "Cloak\u00adroom",
+      "Cloakroom",
       "in the cloakroom"
      ],
      "G": [
@@ -2092,19 +2094,20 @@
       "dans la salle des cartes"
      ],
      "C": [
-      "Salle des porce\u00adlaines",
+      "Salle des porcelaines",
       "dans la salle des porcelaines"
      ],
      "D": [
-      "Biblio\u00adthèque",
-      "dans la bibliothèque"
+      "Bibliothèque",
+      "dans la bibliothèque",
+      "Biblio"
      ],
      "E": [
-      "Armu\u00adrerie",
+      "Armurerie",
       "dans l’armurerie"
      ],
      "F": [
-      "Vesti\u00adaire",
+      "Vestiaire",
       "dans le vestiaire"
      ],
      "G": [
@@ -2112,7 +2115,7 @@
       "dans la salle des momies"
      ],
      "H": [
-      "Salle des cheva\u00adliers",
+      "Salle des chevaliers",
       "dans la salle des chevaliers"
      ]
     },
@@ -2920,7 +2923,7 @@
     "tu": "Fai la ronda tu: tocca la prossima stanza.",
     "raum": {
      "P": [
-      "Porti\u00adneria",
+      "Portineria",
       "in portineria"
      ],
      "A": [
@@ -2932,11 +2935,11 @@
       "nella sala delle mappe"
      ],
      "C": [
-      "Sala delle porcel\u00adlane",
+      "Sala delle porcellane",
       "nella sala delle porcellane"
      ],
      "D": [
-      "Biblio\u00adteca",
+      "Biblioteca",
       "in biblioteca"
      ],
      "E": [
@@ -2944,7 +2947,7 @@
       "nell’armeria"
      ],
      "F": [
-      "Guarda\u00adroba",
+      "Guardaroba",
       "nel guardaroba"
      ],
      "G": [
@@ -3777,11 +3780,11 @@
       "en la sala de los mapas"
      ],
      "C": [
-      "Sala de las porce\u00adlanas",
+      "Sala de las porcelanas",
       "en la sala de las porcelanas"
      ],
      "D": [
-      "Biblio\u00adteca",
+      "Biblioteca",
       "en la biblioteca"
      ],
      "E": [
@@ -3789,7 +3792,7 @@
       "en la armería"
      ],
      "F": [
-      "Guarda\u00adrropa",
+      "Guardarropa",
       "en el guardarropa"
      ],
      "G": [
@@ -3797,7 +3800,7 @@
       "en la sala de las momias"
      ],
      "H": [
-      "Salón de los caba\u00adlleros",
+      "Salón de los caballeros",
       "en el salón de los caballeros"
      ]
     },

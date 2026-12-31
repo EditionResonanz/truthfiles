@@ -314,3 +314,4 @@ body:has(.langbar) .tagtisch{padding-top:calc(92px + var(--sprachschild,62px))}
 }
 @media (prefers-reduced-motion:reduce){.marke,.wochenplan img{transition:none}}
 .nadel{fill:#a3171a;stroke:#6b0d0f;stroke-width:2;filter:drop-shadow(0 4px 3px rgba(20,8,2,.45))}
+@media (max-width:350px){.wochenplan a{grid-template-columns:96px minmax(0,1fr);column-gap:14px}}

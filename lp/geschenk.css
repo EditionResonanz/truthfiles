@@ -57,3 +57,4 @@
   .gkopf .inner{grid-template-columns:minmax(0,1fr);gap:40px}.gstapel{width:min(66vw,330px)}body:has(.langbar) .gkopf{padding-top:154px}.gname{max-width:none}}
 @media (max-width:560px){.ganl ul,.gleute{grid-template-columns:minmax(0,1fr)}.gvorl{gap:26px 16px}.gvorl p{font-size:15px}.gpakete li{padding:20px 18px;gap:12px 18px}}
 @media (prefers-reduced-motion:reduce){.gbild{transition:none}}
+@media (max-width:350px){.gvorl h3{font-size:17.5px}}

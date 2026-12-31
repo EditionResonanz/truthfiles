@@ -219,7 +219,8 @@ body:has(.langbar) .sstart{padding-top:calc(96px + var(--sprachschild,62px))}
 .splan{container-type:inline-size;position:relative;aspect-ratio:4/3;box-shadow:0 24px 54px rgba(0,0,0,.66);background:#efe3cc;transform:rotate(-.4deg)}
 .splan>img,.splan>svg{position:absolute;inset:0;width:100%;height:100%}
 .szimmer{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 1cqw;border:0;background:none;color:#241708;font:400 clamp(11px,2.150cqw,17px)/1.12 var(--type);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.szimmer span{max-width:100%;text-wrap:balance;padding:.2em .3em 0;text-shadow:0 0 5px #f1e7d1,0 0 5px #f1e7d1,0 0 10px #f1e7d1,0 0 14px #f1e7d1;overflow-wrap:break-word}
+.szimmer span{max-width:100%;text-wrap:balance;padding:.2em .3em 0;text-shadow:0 0 5px #f1e7d1,0 0 5px #f1e7d1,0 0 10px #f1e7d1,0 0 14px #f1e7d1;overflow-wrap:normal}
+@media (max-width:480px){.szimmer{padding:0}.szimmer span{padding:.2em .22em 0;letter-spacing:-.05em}.szimmer span[data-kurz]{font-size:0}.szimmer span[data-kurz]::after{content:attr(data-kurz);font-size:11px}}   /* lange Raumnamen am Handy kurz statt getrennt */
 .zA{padding:3cqw 1cqw 0 2cqw}.zB{padding-bottom:1.500cqw}.zC{padding:0 4cqw 2cqw 4.600cqw}.zD{padding:2cqw 2cqw 0 0}.zE{padding:1cqw 0 0 3.600cqw}.zF{padding:1.200cqw 0 0 .400cqw}.zG{padding:0 1cqw}.zH{align-items:flex-start;padding-top:5.400cqw}.zP{padding:0 0 3cqw 4cqw}
 @container (max-width:379px){.zC{padding:0 3cqw 2cqw 3cqw}}
 @container (min-width:560px){.zA{padding:2.200cqw 8cqw 0 3.400cqw}.zD{padding:6.200cqw 1.800cqw 0 1cqw}.zG{padding:0 3.400cqw 0 6cqw}}   /* lange Raumnamen in zwei Zeilen statt über Wand und Tür */

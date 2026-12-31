@@ -301,5 +301,5 @@ body:has(.langbar) .fe-gast{padding-top:calc(96px + var(--sprachschild,62px))}
 .fe-mehr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px}
 
 @media (max-width:480px){.fe-stuecke label{gap:2px 8px}.fe-stuecke input{width:20px;height:20px}.fe-stuecke b{font-size:17px}}
-@media (max-width:350px){.fe-stuecke b{font-size:16px}.fe-blatt,.fe-zettel{padding-left:16px;padding-right:16px}.fe-paar{grid-template-columns:minmax(0,1fr)}.fe-liste li{grid-template-columns:70px minmax(0,1fr);gap:4px 12px}}
+@media (max-width:350px){.fe-stuecke{gap:30px 14px}.fe-stuecke label{gap:2px 6px}.fe-stuecke input{width:18px;height:18px}.fe-stuecke b{font-size:14px}.fe-blatt,.fe-zettel{padding-left:16px;padding-right:16px}.fe-paar{grid-template-columns:minmax(0,1fr)}.fe-liste li{grid-template-columns:70px minmax(0,1fr);gap:4px 12px}}
 @media (prefers-reduced-motion:reduce){.fe-std,.fe-min,.fe-hinten,.fe-vorn,.fe-fall img,.fe-stueck{transition:none}}

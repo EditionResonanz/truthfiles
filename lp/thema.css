@@ -168,3 +168,4 @@
 }
 @media (max-width:360px){.ptisch{grid-template-columns:minmax(0,1fr)}.stimme{grid-template-columns:minmax(0,1fr)}.stimme .hoer{width:130px}}
 .thema footer .back{position:static;display:inline;background:none;padding:0;box-shadow:none;font-size:14px;transform:none}
+@media (max-width:350px){.pakete h3{font-size:17.5px}}
