@@ -33,7 +33,7 @@ STAND.update({'valentin': 3, 'fern': 3, 'fern.js': 2})   # Bildverweise auf die 
 STAND.update({'tag': 3, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
 STAND.update({'jagd/jagd': 2, 'jagd/werk.js': 2, 'jagd/druck.js': 2, 'jagd/texte.js': 2})   # Schatzsuche: zweite Route mit demselben Ziel, doppelte Verstecke
 STAND.update({'flucht/flucht': 2, 'flucht/flucht.js': 2})   # Nachtglocke: Tipps für alles, was herumliegt, und ein Weg ohne 3D
-STAND.update({'logik/logik.js': 2, 'einstein/einstein.js': 2, 'rebus/rebus.js': 2})   # Madame Vesper: Bilanz mit Auflösung; Einstein: Kopf und Zusatzfrage je Rätsel; Bilderrätsel: Ersatzschreibweise
+STAND.update({'sofort': 2, 'sofort.js': 2, 'logik/logik.js': 2, 'einstein/einstein.js': 2, 'rebus/rebus.js': 2})   # Madame Vesper: Bilanz mit Auflösung; Einstein: Kopf und Zusatzfrage je Rätsel; Bilderrätsel: Ersatzschreibweise
 STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die rechte Spalte dem Sprachschild Platz
 STAND.update({'logik/logik': 3, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)

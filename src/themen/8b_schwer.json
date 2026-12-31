@@ -195,7 +195,7 @@
      "Die Kiste mit der roten Marke und die Kiste mit Tabak. Nur Rot und Tabak an derselben Kiste widerlegen den Satz. In der Kiste mit der roten Marke könnte Tabak sein, unter dem Tabak könnte Rot kleben. Also musst du beide umdrehen.",
      "Der Tee hilft dir nicht, denn unter ihm darf jede Farbe kleben. Und über Blau hat der Zöllner nichts gesagt."
     ],
-    "danach": "Unter dem Tabak klebt Rot. Der Zöllner hat gelogen.",
+    "danach": "Unter dem Tabak klebt Rot. Die Behauptung des Zöllners ist widerlegt.",
     "wahr": "Der Psychologe Peter Wason stellte 1966 eine Aufgabe derselben Bauart, mit Karten statt Kisten. Nicht einmal jeder Zehnte fand die Lösung.",
     "q": "Wason selection task, Wikipedia"
    },
@@ -301,7 +301,7 @@
     "h": "Drei Spuren im Schnee",
     "t": [
      "In der Nacht hat es geschneit. Am Morgen gehen drei Leute zum Brunnen im Hof und wieder fort: die Wirtin kommt aus dem Haus, der Briefträger durchs Tor, der Kutscher aus dem Stall. Um den Brunnen ist der Schnee zertrampelt. Nur an drei Stellen kreuzen sich ihre Spuren, und dort sieht man, wer auf wen getreten ist.",
-     "Der Briefträger trat in die Spur der Wirtin, der Kutscher in die des Briefträgers, die Wirtin in die des Kutschers. Jeder ging also nach einem anderen. Das ist nur möglich, weil jemand am Brunnen gewartet hat, bis die beiden anderen wieder fort waren."
+     "Der Briefträger trat in die Spur der Wirtin, der Kutscher in die des Briefträgers, die Wirtin in die des Kutschers. Jeder ging also nach einem anderen. Auf den Wegen gingen alle gleich schnell und ohne Pause, nur am Brunnen konnte jemand warten. Und jemand hat dort gewartet, bis die beiden anderen wieder fort waren."
     ],
     "f": "Wer?",
     "wahl": [
@@ -1029,7 +1029,7 @@
      "The crate with the red label and the crate marked Tobacco. Only red and tobacco on the same crate would prove him wrong. The crate with the red label might hold tobacco, and the tobacco might have a red label. So you have to turn both.",
      "The tea doesn’t help you, because its label may be any color. And he said nothing about blue."
     ],
-    "danach": "The label under the tobacco is red. The officer lied.",
+    "danach": "The label under the tobacco is red. That proves the officer wrong.",
     "wahr": "In 1966 the psychologist Peter Wason set a puzzle of the same kind, with cards instead of crates. Not even one person in ten found the answer.",
     "q": "Wason selection task, Wikipedia"
    },
@@ -1136,7 +1136,7 @@
     "h": "Three trails in the snow",
     "t": [
      "It snowed in the night. In the morning three people walk to the well in the yard and away again: the innkeeper comes out of the house, the postman through the gate, the coachman from the stable. Around the well the snow is all trampled. Their trails cross in just three places, and there you can see who stepped on whose tracks.",
-     "The postman stepped on the innkeeper’s tracks, the coachman on the postman’s, the innkeeper on the coachman’s. So each of them walked after one of the others. That is possible only because somebody waited at the well until the other two had left again."
+     "The postman stepped on the innkeeper’s tracks, the coachman on the postman’s, the innkeeper on the coachman’s. So each of them walked after one of the others. On the paths everyone walked at the same speed without stopping; the only place to wait was the well. And somebody did wait there until the other two had left again."
     ],
     "f": "Who?",
     "wahl": [
@@ -1862,7 +1862,7 @@
      "La caisse à l’étiquette rouge et la caisse marquée Tabac. Seuls du rouge et du tabac sur la même caisse contredisent la phrase. La caisse à l’étiquette rouge pourrait contenir du tabac, et sous le tabac pourrait se trouver du rouge. Il faut donc retourner les deux.",
      "Le thé ne vous aide pas, car son étiquette peut être de n’importe quelle couleur. Et du bleu, le douanier n’a rien dit."
     ],
-    "danach": "Sous le tabac, l’étiquette est rouge. Le douanier a menti.",
+    "danach": "Sous le tabac, l’étiquette est rouge. L’affirmation du douanier est réfutée.",
     "wahr": "En 1966, le psychologue Peter Wason a posé un problème du même genre, avec des cartes au lieu de caisses. Moins d’une personne sur dix a trouvé la réponse.",
     "q": "Wason selection task, Wikipédia"
    },
@@ -1966,7 +1966,7 @@
     "h": "Trois pistes dans la neige",
     "t": [
      "Il a neigé cette nuit. Au matin, trois personnes vont au puits de la cour et en repartent : l’aubergiste sort de la maison, le facteur entre par le portail, le cocher vient de l’écurie. Autour du puits, la neige est toute piétinée. Leurs pistes ne se croisent qu’à trois endroits, et là, on voit qui a marché sur les pas de qui.",
-     "Le facteur a marché sur les pas de l’aubergiste, le cocher sur ceux du facteur, l’aubergiste sur ceux du cocher. Chacun est donc passé après un autre. Ce n’est possible que parce que quelqu’un a attendu au puits que les deux autres soient repartis."
+     "Le facteur a marché sur les pas de l’aubergiste, le cocher sur ceux du facteur, l’aubergiste sur ceux du cocher. Chacun est donc passé après un autre. En chemin, tous marchaient à la même allure et sans s’arrêter, on ne pouvait attendre qu’au puits. Et quelqu’un y a attendu que les deux autres soient repartis."
     ],
     "f": "Qui ?",
     "wahl": [
@@ -2701,7 +2701,7 @@
      "La cassa con l’etichetta rossa e la cassa con la scritta Tabacco. Solo rosso e tabacco sulla stessa cassa smentiscono la frase. Nella cassa con l’etichetta rossa potrebbe esserci tabacco, e sotto il tabacco potrebbe esserci un’etichetta rossa. Quindi devi girarle tutte e due.",
      "Il tè non ti aiuta, perché la sua etichetta può avere qualsiasi colore. E del blu il doganiere non ha detto niente."
     ],
-    "danach": "Sotto il tabacco c’è un’etichetta rossa. Il doganiere ha mentito.",
+    "danach": "Sotto il tabacco c’è un’etichetta rossa. L’affermazione del doganiere è smentita.",
     "wahr": "Nel 1966 lo psicologo Peter Wason propose un problema dello stesso tipo, con carte al posto delle casse. Nemmeno una persona su dieci trovò la soluzione.",
     "q": "Wason selection task, Wikipedia"
    },
@@ -2807,7 +2807,7 @@
     "h": "Tre tracce nella neve",
     "t": [
      "Stanotte ha nevicato. Al mattino tre persone vanno al pozzo del cortile e poi se ne vanno: l’ostessa esce di casa, il postino entra dal cancello, il cocchiere arriva dalla stalla. Intorno al pozzo la neve è tutta calpestata. Le loro tracce si incrociano solo in tre punti, e lì si vede chi ha calpestato le orme di chi.",
-     "Il postino ha calpestato le orme dell’ostessa, il cocchiere quelle del postino, l’ostessa quelle del cocchiere. Ognuno è quindi passato dopo un altro. È possibile solo perché qualcuno ha aspettato al pozzo finché gli altri due non se ne sono andati."
+     "Il postino ha calpestato le orme dell’ostessa, il cocchiere quelle del postino, l’ostessa quelle del cocchiere. Ognuno è quindi passato dopo un altro. Lungo il cammino tutti andavano alla stessa velocità e senza fermarsi, solo al pozzo si poteva aspettare. E qualcuno ha aspettato lì finché gli altri due non se ne sono andati."
     ],
     "f": "Chi?",
     "wahl": [
@@ -3542,7 +3542,7 @@
      "La caja de la etiqueta roja y la caja del letrero Tabaco. Solo rojo y tabaco en la misma caja desmienten la frase. En la caja de la etiqueta roja podría haber tabaco, y debajo del tabaco podría haber una etiqueta roja. Por eso tienes que girar las dos.",
      "El té no te ayuda, porque su etiqueta puede ser de cualquier color. Y del azul el aduanero no ha dicho nada."
     ],
-    "danach": "Debajo del tabaco hay una etiqueta roja. El aduanero ha mentido.",
+    "danach": "Debajo del tabaco hay una etiqueta roja. La afirmación del aduanero queda desmentida.",
     "wahr": "En 1966 el psicólogo Peter Wason planteó un problema del mismo tipo, con cartas en lugar de cajas. Ni siquiera una de cada diez personas encontró la respuesta.",
     "q": "Wason selection task, Wikipedia"
    },
@@ -3651,7 +3651,7 @@
     "h": "Tres rastros en la nieve",
     "t": [
      "Esta noche ha nevado. Por la mañana, tres personas van al pozo del patio y se marchan otra vez: la posadera sale de la casa, el cartero entra por el portón, el cochero viene del establo. Alrededor del pozo la nieve está toda pisoteada. Sus rastros solo se cruzan en tres puntos, y ahí se ve quién pisó las huellas de quién.",
-     "El cartero pisó las huellas de la posadera, el cochero las del cartero, la posadera las del cochero. Así que cada uno pasó después de otro. Eso solo es posible porque alguien esperó junto al pozo hasta que los otros dos se marcharon."
+     "El cartero pisó las huellas de la posadera, el cochero las del cartero, la posadera las del cochero. Así que cada uno pasó después de otro. Por el camino todos iban al mismo paso y sin pararse; solo se podía esperar junto al pozo. Y alguien esperó allí hasta que los otros dos se marcharon."
     ],
     "f": "¿Quién?",
     "wahl": [

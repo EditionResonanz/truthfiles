@@ -107,7 +107,7 @@
     "mit einem Hinweis",
     "mit {n} Hinweisen"
    ],
-   "serie": "{n} Tage in Folge gelöst.",
+   "serie": "{n} aufeinanderfolgende Tagesrätsel gelöst.",
    "abend": "Den wahren Abend ansehen",
    "teilen": "Ergebnis teilen",
    "kopiert": "Kopiert. Du kannst es jetzt einfügen.",
@@ -394,7 +394,7 @@
     "with one hint",
     "with {n} hints"
    ],
-   "serie": "{n} days solved in a row.",
+   "serie": "{n} consecutive riddles of the day solved.",
    "abend": "Watch what really happened",
    "teilen": "Share your result",
    "kopiert": "Copied. You can paste it now.",
@@ -680,7 +680,7 @@
     "avec un indice",
     "avec {n} indices"
    ],
-   "serie": "{n} jours résolus d’affilée.",
+   "serie": "{n} énigmes du jour consécutives résolues.",
    "abend": "Revoir ce qui s’est vraiment passé",
    "teilen": "Partager le résultat",
    "kopiert": "Copié. Vous pouvez le coller.",
@@ -966,7 +966,7 @@
     "con un indizio",
     "con {n} indizi"
    ],
-   "serie": "{n} giorni risolti di fila.",
+   "serie": "{n} enigmi del giorno consecutivi risolti.",
    "abend": "Rivedi che cosa è successo davvero",
    "teilen": "Condividi il risultato",
    "kopiert": "Copiato. Ora puoi incollarlo.",
@@ -1252,7 +1252,7 @@
     "con una pista",
     "con {n} pistas"
    ],
-   "serie": "{n} días seguidos resueltos.",
+   "serie": "{n} acertijos del día consecutivos resueltos.",
    "abend": "Ver lo que pasó de verdad",
    "teilen": "Compartir el resultado",
    "kopiert": "Copiado. Ya puedes pegarlo.",

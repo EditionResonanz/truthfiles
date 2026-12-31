@@ -20,7 +20,7 @@
    "Der Sammler",
    "21:00 Rundgang, alles in Ordnung.\n21:30 Rahmen leer.",
    "Abendzug",
-   "Sie sagt, sie saß ab 21 Uhr im Zug.\nAbfahrt war erst 21:40!",
+   "Sie sagt, sie saß ab 21 Uhr im Zug.\nRangierbuch: Wagen bis 21:32 verschlossen!",
    "Bot zweimal Geld für das Bild. Saß in der Oper, Loge 4."
   ],
   "faeden": [
@@ -170,7 +170,7 @@
    "The collector",
    "9:00 pm round, all in order.\n9:30 pm frame empty.",
    "Evening train",
-   "Says she was on the train from 9 pm.\nIt left at 9:40!",
+   "Says she was on the train from 9 pm.\nYard log: cars locked until 9:32!",
    "Offered money for it twice. Was at the opera, box 4."
   ],
   "faeden": [
@@ -320,7 +320,7 @@
    "Le collectionneur",
    "21 h 00 : ronde, rien à signaler.\n21 h 30 : cadre vide.",
    "Train du soir",
-   "Dit être dans le train dès 21 h.\nDépart à 21 h 40 !",
+   "Dit être dans le train dès 21 h.\nRegistre : wagons fermés jusqu’à 21 h 32 !",
    "A voulu l’acheter deux fois. Était à l’opéra, loge 4."
   ],
   "faeden": [
@@ -470,7 +470,7 @@
    "Il collezionista",
    "21:00 giro, tutto a posto.\n21:30 cornice vuota.",
    "Treno della sera",
-   "Dice che dalle 21 era in treno.\nÈ partito alle 21:40!",
+   "Dice che dalle 21 era in treno.\nRegistro: carrozze chiuse fino alle 21:32!",
    "Ha offerto soldi due volte. Era all’opera, palco 4."
   ],
   "faeden": [
@@ -620,7 +620,7 @@
    "El coleccionista",
    "21:00 ronda, todo en orden.\n21:30 marco vacío.",
    "Tren de la noche",
-   "Dice que desde las 21 iba en el tren.\n¡Salió a las 21:40!",
+   "Dice que desde las 21 iba en el tren.\nRegistro: ¡vagones cerrados hasta las 21:32!",
    "Ofreció dinero dos veces. Estaba en la ópera, palco 4."
   ],
   "faeden": [

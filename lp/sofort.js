@@ -17,7 +17,7 @@ fragen.forEach((f, n) => { const b = f.querySelector('button'), a = f.querySelec
     if (V.querySelector('.vfigur').getBoundingClientRect().top < -40 && innerWidth <= 820) V.querySelector('.vfigur').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     if (gefragt.size >= 3){ U.hidden = false; merkliste(); } }); });
 an.addEventListener('click', spiele);
-function merkliste(){ for (const n of gefragt){ if (liste.querySelector(`[data-n="${n}"]`)) continue; const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.n = n; b.textContent = V.dataset.anf.replace('*', fragen[n].querySelector('p').textContent.split(/(?<=[.!?…]) /)[0]);
+function merkliste(){ for (const n of gefragt){ if (liste.querySelector(`[data-n="${n}"]`)) continue; const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.n = n; const fr = document.createElement('small'); fr.textContent = fragen[n].querySelector('button').textContent; b.append(fr, V.dataset.anf.replace('*', fragen[n].querySelector('p').textContent.split(/(?<=[.!?…]) /)[0]));
     b.addEventListener('click', () => { liste.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); dann.hidden = false; }); li.append(b); liste.append(li); } }
 const jetzt = () => nr < 0 || !ton.src ? null : { k: `p.dobbs.q.${nr}-0`, t: ton.currentTime, l: !ton.paused && ton.readyState > 2, r: 1 };
 const leb = () => { try { window.tfLebend.an({ ort: 'seite', img: bild, bild: 'dobbs', lang: l, jetzt }); } catch (e) {} };
