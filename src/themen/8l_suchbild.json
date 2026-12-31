@@ -1,0 +1,974 @@
+{
+ "id": "suchbild",
+ "bild": "lp/suchbild/titel",
+ "og": "lp/suchbild/og.jpg",
+ "stellen": {
+  "kuppel": {
+   "basis": 1,
+   "u": [
+    ["kerze", [[1116, 560, 76, 130]], [[1116, 560, 76, 130]], 0],
+    ["himmel", [[690, 0, 218, 392]], [[690, 0, 218, 392]], 0],
+    ["handschuhe", [[238, 730, 164, 128]], [[238, 730, 164, 128]], 0],
+    ["laterne", [[552, 748, 116, 212]], [[552, 748, 116, 212]], 0],
+    ["muetze", [[1444, 464, 142, 200]], [[1444, 464, 142, 200]], 0],
+    ["lupe", [[1256, 758, 212, 86]], [[1256, 758, 212, 86]], 0],
+    ["schnur", [[1084, 580, 30, 86]], [[1084, 580, 30, 86]], 0]
+   ]
+  },
+  "teestube": {
+   "basis": 2,
+   "u": [
+    ["kuchen", [[596, 602, 186, 116], [640, 718, 250, 86]], [[596, 602, 290, 200]], 0],
+    ["katze", [[1008, 846, 256, 150]], [[1008, 846, 256, 150]], 0],
+    ["holz", [[52, 838, 142, 116]], [[52, 838, 142, 116]], 0],
+    ["becher", [[878, 398, 104, 86]], [[878, 398, 104, 86]], 0],
+    ["schuhe", [[136, 1028, 262, 148]], [[136, 1028, 262, 148]], 0],
+    ["barometer", [[380, 396, 76, 70]], [[380, 396, 76, 70]], 0],
+    ["schach", [[900, 678, 230, 106]], [[900, 678, 230, 106]], 0]
+   ]
+  },
+  "rechenstube": {
+   "basis": 2,
+   "u": [
+    ["schal", [[314, 690, 286, 400], [600, 1000, 150, 180], [314, 1090, 286, 90]], [[322, 690, 428, 490]], 0],
+    ["tafel", [[642, 288, 334, 66]], [[642, 288, 334, 66]], 0],
+    ["maschine", [[590, 510, 198, 142]], [[590, 510, 198, 142]], 0],
+    ["lampe", [[862, 430, 164, 92], [944, 530, 62, 60]], [[862, 430, 164, 92]], 0],
+    ["globus", [[1266, 648, 182, 126]], [[1266, 648, 182, 126]], 0],
+    ["korb", [[998, 830, 198, 108], [934, 1013, 142, 108]], [[934, 826, 266, 296]], 0],
+    ["buecher", [[1444, 510, 156, 68]], [[1444, 510, 156, 68]], 0]
+   ]
+  },
+  "archiv": {
+   "basis": 2,
+   "u": [
+    ["siegel", [[50, 950, 482, 250]], [[50, 950, 482, 250]], 0],
+    ["platte", [[680, 764, 312, 80], [680, 844, 261, 56]], [[680, 764, 312, 80]], 0],
+    ["flasche", [[1028, 722, 94, 122]], [[1028, 722, 94, 122]], 0],
+    ["lupe", [[104, 692, 138, 54]], [[104, 692, 138, 54]], 0],
+    ["lade", [[596, 610, 232, 154], [596, 764, 84, 14]], [[596, 610, 232, 154]], 0],
+    ["brille", [[942, 844, 180, 84], [1215, 866, 180, 120]], [[942, 844, 180, 84], [1215, 866, 180, 120]], [930, 736, 480, 360]],
+    ["schluessel", [[1378, 272, 68, 142]], [[1378, 272, 68, 142]], 0]
+   ]
+  },
+  "diele": {
+   "basis": 1,
+   "u": [
+    ["blume", [[1222, 518, 56, 82], [1172, 704, 90, 60]], [[1222, 518, 56, 82], [1172, 704, 90, 60]], [1045, 506, 360, 270]],
+    ["stiefel", [[218, 890, 260, 254], [478, 904, 32, 240]], [[218, 890, 260, 254]], 0],
+    ["hut", [[80, 186, 376, 300]], [[80, 186, 376, 300]], 0],
+    ["schirm", [[394, 582, 84, 196]], [[394, 582, 84, 196]], 0],
+    ["bild", [[1098, 288, 232, 230], [1098, 518, 124, 82], [1278, 518, 50, 82]], [[1098, 288, 232, 230]], 0],
+    ["teppich", [[570, 936, 236, 142]], [[570, 936, 236, 142]], 0],
+    ["glocke", [[478, 412, 112, 492], [1008, 410, 90, 190], [1008, 600, 98, 308]], [[478, 412, 112, 492], [1008, 410, 98, 498]], [462, 412, 664, 498]]
+   ]
+  }
+ },
+ "aussen": {"paar": ["aussen_1", "aussen_2"], "stelle": [74, 100, 396, 960], "schiel": ["schiel_1", "schiel_2"]},
+ "de": {
+  "slug": "suchbilder-fuer-erwachsene",
+  "fuss": "Suchbilder für Erwachsene",
+  "auf_tag": "Lieber mit den Augen? Fünf Suchbilder aus einer Sternwarte, je sieben Unterschiede und eine Nacht, in der etwas nicht stimmt:",
+  "title": "Suchbilder für Erwachsene: Finde die 7 Unterschiede",
+  "description": "Fünf schwere Suchbilder mit Lösung, kostenlos online oder zum Ausdrucken als PDF. Zusammen ergeben sie einen Kriminalfall aus dem Jahr 1930.",
+  "h1": "Suchbilder für Erwachsene: Der gestohlene Planet",
+  "lead": "Eine Sternwarte in den Alpen, März 1930. Von jedem Raum gibt es zwei Aufnahmen, dazwischen liegt eine Nacht. Finde die sieben Unterschiede.",
+  "spiel": {
+   "abend": "Abend, 13. März",
+   "morgen": "Morgen, 14. März",
+   "blink": "Blinken",
+   "blink_p": "Blinkgerät: Drei Sekunden lang wechseln beide Aufnahmen hin und her. Dreimal je Raum.",
+   "rat": "Hinweis",
+   "lupe": "Lupe",
+   "minus": "Kleiner",
+   "plus": "Größer",
+   "ton": "Ton",
+   "von": "von 7",
+   "raeume": "Räume der Sternwarte",
+   "urteil": "Auflösung",
+   "maus": "Klick auf jeden Unterschied, egal in welcher Aufnahme. Die Lupe zeigt in beiden dieselbe Stelle.",
+   "finger": "Tipp auf jeden Unterschied, egal in welcher Aufnahme. Halte den Finger still, dann kommt die Lupe. Mit zwei Fingern wird alles größer.",
+   "buch": "Notizbuch",
+   "buch_leer": "Noch leer. Was du findest, steht gleich hier, mit beiden Ausschnitten nebeneinander.",
+   "ohne": "Zum Anstreichen braucht die Seite JavaScript. Vergleichen kannst du auch so, alle Unterschiede stehen weiter unten.",
+   "fadenkreuz": "Aufnahme. Pfeiltasten bewegen das Fadenkreuz, Eingabe streicht an, B blinkt, H gibt einen Hinweis.",
+   "neu": "Von vorn anfangen"
+  },
+  "brief": {
+   "h": "Der Brief, der bei den Bildern lag",
+   "ort": "Sternwarte Nebelspitz, 14. März 1930",
+   "anrede": "Sehr geehrte Herren von der Versicherung,",
+   "p": [
+    "gestern Nachmittag kam das Telegramm: Flagstaff in Arizona hat einen neuen Planeten gefunden. Wir hatten ihn zuerst! Der Beweis, eine Glasplatte vom Januar, lag gestern Abend noch auf dem Leuchttisch im Archiv. Heute Morgen war sie fort.",
+    "Ich fotografiere jeden Raum selbst, jeden Abend und jeden Morgen, immer vom selben Fleck, und beschrifte jede Aufnahme eigenhändig. So steht es in Ihrem Vertrag. Die Aufnahmen dieser Nacht liegen bei.",
+    "Im Haus waren der Nachtwächter, die Köchin, der Archivar, die Haushälterin und Fräulein Moll, unsere Rechnerin. Sie will die ganze Nacht nur gestrickt haben. Ich bitte Sie!"
+   ],
+   "ab": "Hochachtungsvoll",
+   "name": "Dr. Alois Rettenbach, Direktor",
+   "dazu": "Du prüfst den Fall für die Versicherung. Fang mit den Unterschieden an, sieben in jedem Raum. Danach frag dich, was in dieser Nacht passiert ist."
+  },
+  "tricks": {
+   "h": "Unterschiede schneller finden: drei Tricks",
+   "l": [
+    ["Schielen", "Halte zwei gleich große Bilder nebeneinander und schiele, bis aus zweien drei werden. Im mittleren flimmert, was nicht zusammenpasst. In einer Studie von 2021 fanden die Testpersonen die Unterschiede so in etwa der halben Zeit, mit gut einem Drittel weniger Fehlern. Helle und dunkle Flecken flimmern am stärksten, fehlende Dinge kaum.", "Studie in PLoS ONE, 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8291752/"],
+    ["In Streifen suchen", "Das Auge springt von selbst zu Lampen, Tieren und zur Mitte. Such darum auch dort, wo nichts los ist: am Boden, an der Decke, am Rand. Teil das Bild in drei Streifen und geh jeden einmal von links nach rechts ab.", "", ""],
+    ["Blinken statt vergleichen", "Wechseln zwei Bilder ohne Pause an derselben Stelle, springt jeder Unterschied ins Auge. Schiebt man einen kurzen grauen Moment dazwischen, übersieht man selbst große Veränderungen. In der Psychologie heißt das Veränderungsblindheit.", "Rensink, O’Regan und Clark, 1996", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ],
+   "streifen_alt": "Dasselbe Bild, in drei Streifen geteilt",
+   "schiel_alt": "Zwei kleine Bilder der Sternwarte im Schnee mit drei Unterschieden, zum Schielen",
+   "schiel_p": "Drei Unterschiede. Schiel die beiden Punkte übereinander.",
+   "demo_alt": "Die Sternwarte im Schnee, zwei Fassungen im Wechsel",
+   "mit": "Mit Pause",
+   "ohne": "Ohne Pause",
+   "demo_p": "Ein großes Stück dieses Bildes verändert sich ständig. Siehst du es?",
+   "demo_zeig": "Zeig es mir"
+  },
+  "druck": {
+   "h": "Suchbilder zum Ausdrucken",
+   "p": "Alle fünf Bildpaare als PDF, dazu der Brief des Direktors und eine Seite für deinen Verdacht. Die Lösungen liegen ganz hinten. Kostenlos für den Küchentisch, den Unterricht und das Seniorenheim.",
+   "knopf": "PDF herunterladen",
+   "papier": "Papier",
+   "a4": "A4",
+   "letter": "US Letter",
+   "klein": "Neun Seiten. Das PDF entsteht in deinem Browser, nichts wird hochgeladen.",
+   "alt": "Gedruckte Suchbilder auf einem Tisch, daneben ein roter Stift"
+  },
+  "planet": {
+   "h": "1930: Das berühmteste Suchbild der Welt",
+   "p": [
+    "Am 18. Februar 1930 sitzt Clyde Tombaugh in Flagstaff, Arizona, an einem Blinkkomparator von Carl Zeiss. In dem Gerät liegen zwei Glasplatten mit denselben Sternen, aufgenommen im Abstand von sechs Tagen. Ein Hebel zeigt abwechselnd die eine und die andere. Sterne bleiben stehen. Was sich bewegt hat, springt.",
+    "Tombaugh ist 24, hat nicht studiert und auf diese Weise schon rund anderthalb Millionen Sterne geprüft. Gegen vier Uhr nachmittags springt ein Punkt um drei Millimeter. So wird Pluto gefunden."
+   ],
+   "auf_h": "Jetzt du",
+   "auf": "Das sind die echten Sterne an der Stelle, am 23. und am 29. Januar 1930. Schieb das Okular über die Platte. Ein Punkt springt.",
+   "q": [
+    ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["The Planetary Society", "https://www.planetary.org/articles/pluto-discovery-4"],
+    ["DLR", "https://www.dlr.de/de/bilder/2020/03/amerikanische-planetenentdeckung-mit-deutscher-technik"]
+   ],
+   "frau_h": "Die Frau, die Computer hieß",
+   "frau": "Die Rechnungen für die Suche hatte lange vorher Elizabeth Williams gemacht, von Hand. Sie hatte 1903 am MIT mit Auszeichnung abgeschlossen, und ihr Beruf hieß damals Computer. Als sie 1922 einen Kollegen heiratete, mussten beide gehen. Die Witwe des Gründers fand ein Ehepaar in der Sternwarte unpassend.",
+   "frau_q": ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/women-in-astronomy/elizabeth-langdon-williams"]
+  },
+  "alt": {
+   "h": "Woher die Suchbilder kommen",
+   "l": [
+    ["1904", "Carl Pulfrich baut bei Zeiss in Jena den Blinkkomparator. Zwei Aufnahmen, ein Okular, ein Hebel: Das erste Suchbild ist ein Messgerät.", "Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"],
+    ["1930", "Mit so einem Gerät findet Clyde Tombaugh in Arizona den Pluto.", "Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["Nach 1946", "In der Programmzeitschrift Hörzu heißt das Spiel „Original und Fälschung“: ein berühmtes Gemälde und daneben die Kopie mit den Fehlern. Viele Zeitschriften machen es nach.", "Horizont", "https://www.horizont.net/medien/nachrichten/programmzeitschrift-75-jahre-hoerzu---von-der-radio-aera-ins-streaming-zeitalter-196520"],
+    ["1996", "Drei Forscher zeigen, warum das Spiel so schwer ist: Ohne Aufmerksamkeit für genau diese Stelle sieht man selbst große Veränderungen nicht.", "Rensink, O’Regan und Clark", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ]
+  },
+  "loesung": {
+   "h": "Lösung: alle 35 Unterschiede",
+   "p": "Ein Tipp auf den Raum klappt die Lösung auf. Die Auflösung des Falls steht ganz unten.",
+   "abend": "Abend",
+   "morgen": "Morgen",
+   "fall": "Die Auflösung des Falls",
+   "fall_p": [
+    "Mit den richtigen Zetteln erzählen die Aufnahmen eine andere Nacht. Am Abend lag keine Platte auf dem Leuchttisch, und die letzte Kiste war noch versiegelt. Am Morgen war das Siegel gebrochen, und eine Platte lag da.",
+    "Darauf angesprochen, gibt der Direktor den Rest zu. Als das Telegramm kam, hatte er keinen Planeten. Also hat er sich in der Nacht eine Platte gemacht, mit einem Punkt zu viel, und am Morgen die Zettel vertauscht. So wurde aus der Fälschung ein Diebstahl.",
+    "Eine gefälschte Platte kann man prüfen. Eine gestohlene nicht.",
+    "Josefa Molls Schal ist in dieser Nacht fast einen Meter länger geworden. Ein besseres Alibi hat niemand im Haus.",
+    "Wer sich am Himmel auskennt, hätte es schon in der Kuppel sehen können: Der Orion im Spalt gehört im März an den Abend, der Skorpion in die Stunden vor Sonnenaufgang."
+   ]
+  },
+  "ende": {
+   "h": "Ein echter Fall hat mehr als sieben Unterschiede",
+   "p": "Truth Files erzählt historische Kriminalfälle, in denen solche Kleinigkeiten zählen: ein Stempel, ein Fahrschein, ein Satz zu viel. Der erste Akt jedes Falls ist kostenlos und ohne Anmeldung."
+  },
+  "fakten_h": "Auf einen Blick",
+  "fakten": [
+   ["Preis", "kostenlos, ohne Anmeldung"],
+   ["Bilder", "fünf Paare, je sieben Unterschiede"],
+   ["Schwierigkeit", "mittel bis schwer"],
+   ["Hilfen", "Lupe, Blinkgerät und Hinweise"],
+   ["Dauer", "rund 20 Minuten für alle fünf Räume"],
+   ["Zum Ausdrucken", "PDF in A4 oder Letter, mit Lösungen"]
+  ],
+  "faq_h": "Häufige Fragen",
+  "faq": [
+   {"q": "Sind die Suchbilder wirklich kostenlos?", "a": "Ja, online und als PDF. Es gibt keine Anmeldung und keine Werbung zwischen den Bildern."},
+   {
+    "q": "Wie schwer sind sie?",
+    "a": "Sie sind für Erwachsene gemacht. Zwei oder drei Unterschiede je Bild sieht man schnell, die übrigen brauchen Geduld. Wer hängen bleibt, schaltet das Blinkgerät ein oder holt sich einen Hinweis. Bis zum Schluss kommt also jeder."
+   },
+   {
+    "q": "Kann ich die Suchbilder ausdrucken?",
+    "a": "Ja, als PDF mit neun Seiten in A4 oder US Letter. Auf jeder Seite stehen zwei Bilder übereinander, die Lösungen kommen ganz hinten. Für Unterricht, Verein und Seniorenheim darfst du sie kopieren, so oft du magst."
+   },
+   {
+    "q": "Was mache ich, wenn ich einen Unterschied nicht finde?",
+    "a": "Drück auf „Blinken“. Beide Aufnahmen wechseln drei Sekunden lang hin und her, und was nicht passt, springt. Danach zeigt dir „Hinweis“ die Gegend und beim zweiten Mal die Stelle."
+   },
+   {
+    "q": "Machen Suchbilder schlauer?",
+    "a": "Man wird besser darin, Suchbilder zu lösen. Dass solche Spiele auch sonst klüger machen oder vor Vergesslichkeit schützen, ist nicht gut belegt, das haben über 70 Forscherinnen und Forscher 2014 gemeinsam festgehalten. Eine ruhige halbe Stunde sind sie trotzdem."
+   },
+   {
+    "q": "Ist die Geschichte wahr?",
+    "a": "Die Sternwarte Nebelspitz, ihre Leute und der Diebstahl sind erfunden. Wahr sind Pluto, das Blinkgerät und die Sterne: Sie stehen auf der Platte dort, wo sie im Januar 1930 standen."
+   }
+  ],
+  "schluss_h": "Gute Augen. Und jetzt ein ganzer Fall?",
+  "klein": "Alle Bilder sind gemalt, mit Hilfe einer KI. Die Sterne stammen aus dem Katalog Gaia DR3 (ESA/Gaia/DPAC), zurückgerechnet auf 1930, die Bahn des Pluto aus der Rechnung DE421 (NASA/JPL).",
+  "raeume": [
+   [
+    "kuppel",
+    "Kuppel",
+    "Gemalter Raum unter der Kuppel einer Sternwarte: ein Fernrohr auf schwarzer Säule, eine Trittleiter, ein Schreibtisch mit Kerze und Buch, im Spalt der Nachthimmel",
+    [["kerze", "Kerze", "ein Stummel", "fast ganz"], ["himmel", "Himmel im Spalt", "Sterne", "andere Sterne"], ["handschuhe", "Handschuhe", "nicht da", "auf der Leiter"], ["laterne", "Rote Laterne", "aus", "brennt"], ["muetze", "Pelzmütze", "nicht da", "am Haken"], ["lupe", "Lupe", "auf dem Buch", "neben dem Buch"], ["schnur", "Glockenschnur", "lang", "kurz"]]
+   ],
+   [
+    "teestube",
+    "Teestube",
+    "Gemalte Stube mit Ofen, rundem Tisch, Gugelhupf, Schachbrett, Öllampe und einem Fenster, in dem Schnee liegt",
+    [["kuchen", "Gugelhupf", "angeschnitten", "ganz"], ["katze", "Katze", "schläft auf dem Stuhl", "nicht da"], ["holz", "Oberstes Holzscheit", "Rinde oben", "helle Seite oben"], ["becher", "Brauner Becher", "am Haken", "nicht da"], ["schuhe", "Hausschuhe", "vor dem Ofen", "nicht da"], ["barometer", "Barometer", "Zeiger nach rechts", "Zeiger nach links"], ["schach", "Schachbrett", "Dame weit hinten", "Dame weiter vorn"]]
+   ],
+   [
+    "rechenstube",
+    "Rechenstube",
+    "Gemaltes Arbeitszimmer mit Tafel, Rechenmaschine, Globus und einem Sessel, über dem Strickzeug hängt",
+    [["schal", "Strickschal", "reicht bis zum Boden", "ist kurz"], ["tafel", "Tafel", "Planet links auf der Bahn", "Planet rechts auf der Bahn"], ["maschine", "Rechenmaschine", "Kurbel unten", "Kurbel oben"], ["lampe", "Schreibtischlampe", "Schirm gerade", "Schirm schief"], ["globus", "Himmelsglobus", "zeigt den Löwen", "zeigt den Bären"], ["korb", "Papierkorb", "voll", "leer"], ["buecher", "Rotes Buch", "liegt auf dem Bücherbrett", "nicht da"]]
+   ],
+   [
+    "archiv",
+    "Plattenarchiv",
+    "Gemaltes Archiv mit Regalen voller Glasplatten, einem Leuchttisch, einer Leiter und einer versiegelten Kiste",
+    [["siegel", "Siegel an der Kiste", "aufgebrochen", "heil"], ["platte", "Glasplatte", "auf dem Leuchttisch", "nicht da"], ["flasche", "Glas neben der Flasche", "da", "nicht da"], ["lupe", "Lupe", "im linken Regal", "nicht da"], ["lade", "Schublade", "offen", "zu"], ["brille", "Brille", "auf dem Buch", "auf dem Leuchttisch"], ["schluessel", "Schlüsselbrett", "vier Schlüssel", "drei Schlüssel"]]
+   ],
+   [
+    "diele",
+    "Diele",
+    "Gemalte Diele mit Garderobe, Stiefeln, einem Tischchen mit einer Tulpe, Teppich und Haustür",
+    [["blume", "Tulpe", "zwei Blütenblätter liegen auf dem Tisch", "alle Blütenblätter sind dran"], ["stiefel", "Stiefel", "voller Schnee", "trocken"], ["hut", "Hut", "am linken Haken", "am rechten Haken"], ["schirm", "Regenschirm", "im Ständer", "nicht da"], ["bild", "Bild an der Wand", "hängt schief", "hängt gerade"], ["teppich", "Teppich", "Ecke umgeschlagen", "liegt glatt"], ["glocke", "Klingelzug", "links der Tür", "rechts der Tür"]]
+   ]
+  ]
+ },
+ "en": {
+  "slug": "spot-the-difference",
+  "fuss": "Spot the difference for adults",
+  "auf_tag": "Rather use your eyes? Five rooms of an observatory, seven differences in each and a night in which something is not right:",
+  "title": "Spot the Difference for Adults: 5 Hard Picture Puzzles",
+  "description": "Five hard spot the difference puzzles with answers, free online or as a printable PDF. Together they tell a crime story from 1930.",
+  "h1": "Spot the Difference for Adults: The Stolen Planet",
+  "lead": "An observatory in the Alps, March 1930. There are two photographs of every room, with one night in between. Find the seven differences.",
+  "spiel": {
+   "abend": "Evening, March 13",
+   "morgen": "Morning, March 14",
+   "blink": "Blink",
+   "blink_p": "Blinker: for three seconds the two photographs swap back and forth. Three times per room.",
+   "rat": "Hint",
+   "lupe": "Magnifier",
+   "minus": "Smaller",
+   "plus": "Larger",
+   "ton": "Sound",
+   "von": "of 7",
+   "raeume": "Rooms of the observatory",
+   "urteil": "Solution",
+   "maus": "Click every difference, in either photograph. The magnifier shows the same spot in both.",
+   "finger": "Tap every difference, in either photograph. Hold your finger still and the magnifier appears. Two fingers make everything larger.",
+   "buch": "Notebook",
+   "buch_leer": "Still empty. Whatever you find goes in here, with both details side by side.",
+   "ohne": "To mark the differences, this page needs JavaScript. You can still compare the pictures, and every difference is listed further down.",
+   "fadenkreuz": "Photograph. Arrow keys move the crosshair, Enter marks the spot, B blinks, H gives a hint.",
+   "neu": "Start over"
+  },
+  "brief": {
+   "h": "The letter that came with the pictures",
+   "ort": "Nebelspitz Observatory, March 14, 1930",
+   "anrede": "Gentlemen of the insurance company:",
+   "p": [
+    "Yesterday afternoon the telegram came: Flagstaff, Arizona, has found a new planet. We had it first! The proof, a glass plate from January, was still on the light table in the archive last night. This morning it was gone.",
+    "I photograph every room myself, every evening and every morning, always from the same spot, and I label each picture in my own hand. Your policy requires it. The pictures from that night are enclosed.",
+    "In the house were the night watchman, the cook, the archivist, the housekeeper and Miss Moll, our computer. She claims she did nothing all night but knit. I ask you!"
+   ],
+   "ab": "Respectfully yours,",
+   "name": "Dr. Alois Rettenbach, Director",
+   "dazu": "You are checking the case for the insurance company. Start with the differences, seven in every room. Then ask yourself what happened that night."
+  },
+  "tricks": {
+   "h": "How to find the differences faster: three tricks",
+   "l": [
+    ["Cross your eyes", "Put two pictures of the same size side by side and cross your eyes until two become three. In the middle one, anything that does not match shimmers. In a 2021 study, people found the differences this way in about half the time, with over a third fewer errors. Light and dark spots shimmer the most, missing objects hardly at all.", "Study in PLoS ONE, 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8291752/"],
+    ["Search in strips", "The eye jumps to lamps, animals and the center all by itself. So look where nothing is going on, too: the floor, the ceiling, the edges. Divide the picture into three strips and go along each one once, from left to right.", "", ""],
+    ["Blink instead of comparing", "When two pictures swap in the same place without a pause, every difference jumps out at you. Slip a short gray moment in between and people miss even big changes. Psychologists call it change blindness.", "Rensink, O’Regan and Clark, 1996", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ],
+   "streifen_alt": "The same picture, divided into three strips",
+   "schiel_alt": "Two small pictures of the observatory in the snow with three differences, for crossing your eyes",
+   "schiel_p": "Three differences. Cross your eyes until the two dots meet.",
+   "demo_alt": "The observatory in the snow, two versions taking turns",
+   "mit": "With a pause",
+   "ohne": "Without a pause",
+   "demo_p": "A large piece of this picture keeps changing. Do you see it?",
+   "demo_zeig": "Show me"
+  },
+  "druck": {
+   "h": "Free printable spot the difference puzzles",
+   "p": "All five picture pairs as a PDF, with the director’s letter and a page for your suspicions. The answers are at the very end. Free for the kitchen table, the classroom and the senior center.",
+   "knopf": "Download the PDF",
+   "papier": "Paper",
+   "a4": "A4",
+   "letter": "US Letter",
+   "klein": "Nine pages. The PDF is made in your browser, nothing is uploaded.",
+   "alt": "Printed spot the difference puzzles on a table with a red pencil beside them"
+  },
+  "planet": {
+   "h": "1930: The most famous spot the difference puzzle in the world",
+   "p": [
+    "On February 18, 1930, Clyde Tombaugh is sitting in Flagstaff, Arizona, at a blink comparator made by Carl Zeiss. In it are two glass plates of the same stars, taken six days apart. A lever shows one, then the other. Stars stay put. Anything that has moved jumps.",
+    "Tombaugh is 24, has never been to college and has already checked about one and a half million stars this way. Around four in the afternoon, a dot jumps by an eighth of an inch. That is how Pluto is found."
+   ],
+   "auf_h": "Your turn",
+   "auf": "These are the real stars at that spot, on January 23 and January 29, 1930. Slide the eyepiece across the plate. One dot jumps.",
+   "q": [
+    ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["The Planetary Society", "https://www.planetary.org/articles/pluto-discovery-4"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"]
+   ],
+   "frau_h": "The woman whose job title was computer",
+   "frau": "The math for the search had been done long before by Elizabeth Williams, by hand. She had graduated from MIT with honors in 1903, and her job title was computer. When she married a colleague in 1922, both of them had to go. The founder’s widow found a married couple at the observatory inappropriate.",
+   "frau_q": ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/women-in-astronomy/elizabeth-langdon-williams"]
+  },
+  "alt": {
+   "h": "The history of spot the difference",
+   "l": [
+    ["1904", "Carl Pulfrich builds the blink comparator at Zeiss in Jena, Germany. Two photographs, one eyepiece, one lever: the first spot the difference puzzle is a measuring instrument.", "Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"],
+    ["1930", "With one of these instruments, Clyde Tombaugh finds Pluto in Arizona.", "Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["About 1965", "American newspapers start printing Hocus-⁠Focus: two small panels, six differences. At last count it was running in more than 300 papers.", "Wikipedia", "https://en.wikipedia.org/wiki/Henry_Boltinoff"],
+    ["1996", "Three researchers show why the game is so hard: unless you pay attention to that exact spot, you miss even big changes.", "Rensink, O’Regan and Clark", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ]
+  },
+  "loesung": {
+   "h": "Answers: all 35 differences",
+   "p": "Tap a room to open its answers. The solution to the case is at the very bottom.",
+   "abend": "Evening",
+   "morgen": "Morning",
+   "fall": "The solution to the case",
+   "fall_p": [
+    "With the right labels, the pictures tell of a different night. In the evening there was no plate on the light table, and the last crate was still sealed. In the morning the seal was broken, and a plate lay there.",
+    "Confronted with that, the director admits the rest. When the telegram came, he had no planet. So that night he made himself a plate, with one dot too many, and in the morning he swapped the labels. That turned a forgery into a theft.",
+    "A forged plate can be examined. A stolen one cannot.",
+    "Josefa Moll’s scarf grew by almost three feet that night. Nobody in the house has a better alibi.",
+    "Anyone who knows the sky could have seen it back in the dome: in March, the Orion in the slit belongs to the evening, and Scorpius to the hours before sunrise."
+   ]
+  },
+  "ende": {
+   "h": "A real case has more than seven differences",
+   "p": "Truth Files tells historical crime stories in which small things like these matter: a stamp, a train ticket, one sentence too many. Act I of every case is free, with no sign-⁠up."
+  },
+  "fakten_h": "At a glance",
+  "fakten": [
+   ["Price", "free, no sign-⁠up"],
+   ["Pictures", "five pairs, seven differences each"],
+   ["Difficulty", "medium to hard"],
+   ["Help", "magnifier, blinker and hints"],
+   ["Time", "about 20 minutes for all five rooms"],
+   ["To print", "PDF in US Letter or A4, with answers"]
+  ],
+  "faq_h": "Common questions",
+  "faq": [
+   {
+    "q": "Are these spot the difference puzzles really free?",
+    "a": "Yes, online and as a PDF. There is no sign-⁠up and no advertising between the pictures."
+   },
+   {
+    "q": "How hard are they?",
+    "a": "They are made for adults. Two or three differences in each picture are easy to see, the rest take patience. If you get stuck, switch on the blinker or take a hint. That way everybody makes it to the end."
+   },
+   {
+    "q": "Can I print them?",
+    "a": "Yes, as a nine-⁠page PDF in US Letter or A4. Each page has two pictures, one above the other, and the answers come at the very end. For classes, clubs and senior centers, copy them as often as you like."
+   },
+   {
+    "q": "What do I do if I can’t find a difference?",
+    "a": "Press “Blink.” The two photographs swap back and forth for three seconds, and whatever does not match jumps. After that, “Hint” shows you the area and, the second time, the exact spot."
+   },
+   {
+    "q": "Do spot the difference puzzles make you smarter?",
+    "a": "You get better at spot the difference. There is no good evidence that games like this make people smarter in general or protect them from memory loss, as more than 70 researchers stated together in 2014. They are still a quiet half hour."
+   },
+   {
+    "q": "Is the story true?",
+    "a": "Nebelspitz Observatory, its people and the theft are made up. Pluto, the blink comparator and the stars are real: on the plate, each one is where it was in January 1930."
+   }
+  ],
+  "schluss_h": "Good eyes. How about a whole case?",
+  "klein": "All the pictures are painted, with the help of AI. The stars come from the Gaia DR3 catalog (ESA/Gaia/DPAC), calculated back to 1930, the path of Pluto from the DE421 ephemeris (NASA/JPL).",
+  "raeume": [
+   [
+    "kuppel",
+    "Dome",
+    "Painted room under the dome of an observatory: a telescope on a black pillar, a stepladder, a desk with a candle and a book, the night sky in the slit",
+    [["kerze", "Candle", "a stub", "almost whole"], ["himmel", "Sky in the slit", "stars", "different stars"], ["handschuhe", "Gloves", "not there", "on the ladder"], ["laterne", "Red lantern", "out", "burning"], ["muetze", "Fur hat", "not there", "on the hook"], ["lupe", "Magnifying glass", "on the book", "beside the book"], ["schnur", "Bell cord", "long", "short"]]
+   ],
+   [
+    "teestube",
+    "Tea room",
+    "Painted parlor with a stove, a round table, a ring cake, a chessboard, an oil lamp and a window with snow on it",
+    [["kuchen", "Ring cake", "already cut", "whole"], ["katze", "Cat", "asleep on the chair", "not there"], ["holz", "Top log", "bark side up", "split side up"], ["becher", "Brown mug", "on its hook", "not there"], ["schuhe", "Slippers", "in front of the stove", "not there"], ["barometer", "Barometer", "needle to the right", "needle to the left"], ["schach", "Chessboard", "queen at the back", "queen farther forward"]]
+   ],
+   [
+    "rechenstube",
+    "Computing room",
+    "Painted study with a blackboard, a calculating machine, a globe and an armchair with knitting draped over it",
+    [["schal", "Knitted scarf", "reaches the floor", "is short"], ["tafel", "Blackboard", "planet on the left of the orbit", "planet on the right of the orbit"], ["maschine", "Calculating machine", "crank down", "crank up"], ["lampe", "Desk lamp", "shade straight", "shade crooked"], ["globus", "Celestial globe", "shows the lion", "shows the bear"], ["korb", "Wastebasket", "full", "empty"], ["buecher", "Red book", "lying on the bookshelf", "not there"]]
+   ],
+   [
+    "archiv",
+    "Plate archive",
+    "Painted archive with shelves full of glass plates, a light table, a ladder and a sealed crate",
+    [["siegel", "Seal on the crate", "broken", "intact"], ["platte", "Glass plate", "on the light table", "not there"], ["flasche", "Glass beside the bottle", "there", "not there"], ["lupe", "Magnifying glass", "on the left-⁠hand shelf", "not there"], ["lade", "Drawer", "open", "shut"], ["brille", "Eyeglasses", "on the book", "on the light table"], ["schluessel", "Key rack", "four keys", "three keys"]]
+   ],
+   [
+    "diele",
+    "Front hall",
+    "Painted front hall with a coat rack, boots, a small table with a tulip on it, a rug and the front door",
+    [["blume", "Tulip", "two petals on the table", "all petals in place"], ["stiefel", "Boots", "covered in snow", "dry"], ["hut", "Hat", "on the left hook", "on the right hook"], ["schirm", "Umbrella", "in the stand", "not there"], ["bild", "Picture on the wall", "crooked", "straight"], ["teppich", "Rug", "corner folded over", "lying flat"], ["glocke", "Bell pull", "left of the door", "right of the door"]]
+   ]
+  ]
+ },
+ "fr": {
+  "slug": "jeu-des-7-differences",
+  "fuss": "Jeu des 7 différences pour adultes",
+  "auf_tag": "Plutôt un jeu pour les yeux ? Cinq pièces d’un observatoire, sept différences dans chacune et une nuit où quelque chose ne va pas :",
+  "title": "Jeu des 7 différences pour adultes : 5 images difficiles",
+  "description": "Cinq jeux des 7 différences difficiles avec solution, gratuits en ligne ou à imprimer en PDF. Ensemble, ils racontent une enquête de 1930.",
+  "h1": "Jeu des 7 différences pour adultes : la planète volée",
+  "lead": "Un observatoire dans les Alpes, mars 1930. De chaque pièce, il existe deux photos, et une nuit les sépare. Trouvez les sept différences.",
+  "spiel": {
+   "abend": "Soir, 13 mars",
+   "morgen": "Matin, 14 mars",
+   "blink": "Clignoter",
+   "blink_p": "Clignotement : pendant trois secondes, les deux photos alternent. Trois fois par pièce.",
+   "rat": "Indice",
+   "lupe": "Loupe",
+   "minus": "Plus petit",
+   "plus": "Plus grand",
+   "ton": "Son",
+   "von": "sur 7",
+   "raeume": "Pièces de l’observatoire",
+   "urteil": "Solution",
+   "maus": "Cliquez sur chaque différence, dans l’une ou l’autre photo. La loupe montre le même endroit dans les deux.",
+   "finger": "Touchez chaque différence, dans l’une ou l’autre photo. Gardez le doigt immobile et la loupe apparaît. Avec deux doigts, tout s’agrandit.",
+   "buch": "Carnet",
+   "buch_leer": "Encore vide. Ce que vous trouvez s’inscrit ici, avec les deux détails côte à côte.",
+   "ohne": "Pour marquer les différences, la page a besoin de JavaScript. Vous pouvez quand même comparer les images, toutes les différences figurent plus bas.",
+   "fadenkreuz": "Photo. Les flèches déplacent le viseur, Entrée marque l’endroit, B fait clignoter, H donne un indice.",
+   "neu": "Tout recommencer"
+  },
+  "brief": {
+   "h": "La lettre jointe aux photos",
+   "ort": "Observatoire du Nebelspitz, le 14 mars 1930",
+   "anrede": "Messieurs de la compagnie d’assurances,",
+   "p": [
+    "Hier après-⁠midi, le télégramme est arrivé : Flagstaff, en Arizona, a trouvé une nouvelle planète. Nous l’avions avant eux ! La preuve, une plaque de verre de janvier, se trouvait encore hier soir sur la table lumineuse des archives. Ce matin, elle avait disparu.",
+    "Je photographie moi-⁠même chaque pièce, chaque soir et chaque matin, toujours du même endroit, et j’étiquette chaque photo de ma main. Votre contrat l’exige. Vous trouverez ci-⁠joint les photos de cette nuit-⁠là.",
+    "Dans la maison se trouvaient le veilleur de nuit, la cuisinière, l’archiviste, la gouvernante et mademoiselle Moll, notre calculatrice. Elle prétend n’avoir fait que tricoter toute la nuit. Je vous demande un peu !"
+   ],
+   "ab": "Recevez, Messieurs, mes salutations distinguées.",
+   "name": "Dr Alois Rettenbach, directeur",
+   "dazu": "Vous examinez l’affaire pour l’assurance. Commencez par les différences, sept dans chaque pièce. Demandez-⁠vous ensuite ce qui s’est passé cette nuit-⁠là."
+  },
+  "tricks": {
+   "h": "Trouver les différences plus vite : trois astuces",
+   "l": [
+    ["Loucher", "Placez deux images de même taille côte à côte et louchez jusqu’à ce que deux deviennent trois. Dans celle du milieu, ce qui ne correspond pas scintille. Dans une étude de 2021, les participants ont trouvé ainsi les différences en deux fois moins de temps environ, avec plus d’un tiers d’erreurs en moins. Les taches claires et sombres scintillent le plus, les objets manquants presque pas.", "Étude dans PLoS ONE, 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8291752/"],
+    ["Chercher par bandes", "L’œil file tout seul vers les lampes, les animaux et le centre. Cherchez donc aussi là où il ne se passe rien : au sol, au plafond, sur les bords. Divisez l’image en trois bandes et parcourez chacune une fois, de gauche à droite.", "", ""],
+    ["Clignoter au lieu de comparer", "Quand deux images alternent au même endroit sans pause, chaque différence saute aux yeux. Glissez un bref instant gris entre les deux, et même les grands changements passent inaperçus. En psychologie, cela s’appelle la cécité au changement.", "Rensink, O’Regan et Clark, 1996", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ],
+   "streifen_alt": "La même image, divisée en trois bandes",
+   "schiel_alt": "Deux petites images de l’observatoire sous la neige avec trois différences, à regarder en louchant",
+   "schiel_p": "Trois différences. Louchez jusqu’à superposer les deux points.",
+   "demo_alt": "L’observatoire sous la neige, deux versions en alternance",
+   "mit": "Avec pause",
+   "ohne": "Sans pause",
+   "demo_p": "Un grand morceau de cette image change sans arrêt. Le voyez-⁠vous ?",
+   "demo_zeig": "Montrez-⁠moi"
+  },
+  "druck": {
+   "h": "Jeux des 7 différences à imprimer",
+   "p": "Les cinq paires d’images en PDF, avec la lettre du directeur et une page pour vos soupçons. Les solutions sont tout à la fin. Gratuit pour la table de la cuisine, la classe et la maison de retraite.",
+   "knopf": "Télécharger le PDF",
+   "papier": "Papier",
+   "a4": "A4",
+   "letter": "US Letter",
+   "klein": "Neuf pages. Le PDF est créé dans votre navigateur, rien n’est envoyé.",
+   "alt": "Jeux des différences imprimés sur une table, à côté un crayon rouge"
+  },
+  "planet": {
+   "h": "1930 : le jeu des différences le plus célèbre du monde",
+   "p": [
+    "Le 18 février 1930, à Flagstaff, en Arizona, Clyde Tombaugh est assis devant un comparateur à clignotement de Carl Zeiss. Dans l’appareil, deux plaques de verre montrent les mêmes étoiles, photographiées à six jours d’intervalle. Un levier fait voir tantôt l’une, tantôt l’autre. Les étoiles restent en place. Ce qui a bougé saute.",
+    "Tombaugh a 24 ans, il n’a pas fait d’études et il a déjà vérifié ainsi environ un million et demi d’étoiles. Vers quatre heures de l’après-⁠midi, un point saute de trois millimètres. C’est ainsi qu’on trouve Pluton."
+   ],
+   "auf_h": "À vous",
+   "auf": "Voici les vraies étoiles à cet endroit, le 23 et le 29 janvier 1930. Déplacez l’oculaire sur la plaque. Un point saute.",
+   "q": [
+    ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["The Planetary Society", "https://www.planetary.org/articles/pluto-discovery-4"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"]
+   ],
+   "frau_h": "Quand la calculatrice était une femme",
+   "frau": "Les calculs pour cette recherche, Elizabeth Williams les avait faits longtemps avant, à la main. Diplômée du MIT avec mention en 1903, elle exerçait un métier qu’on appelait computer en anglais et calculatrice en français. Quand elle a épousé un collègue en 1922, ils ont dû partir tous les deux. La veuve du fondateur trouvait un couple marié déplacé dans un observatoire.",
+   "frau_q": ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/women-in-astronomy/elizabeth-langdon-williams"]
+  },
+  "alt": {
+   "h": "D’où vient le jeu des 7 différences",
+   "l": [
+    ["1904", "Carl Pulfrich construit le comparateur à clignotement chez Zeiss, à Iéna. Deux clichés, un oculaire, un levier : le premier jeu des différences est un instrument de mesure.", "Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"],
+    ["1930", "Avec un appareil de ce genre, Clyde Tombaugh trouve Pluton en Arizona.", "Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["1959", "Henry Blanc commence dans France-⁠Soir « Le Jeu des 7 erreurs ». Il y paraîtra pendant plus de trente ans, et beaucoup disent encore « erreurs » plutôt que « différences ».", "Lambiek", "https://www.lambiek.net/artists/b/blanc-henry.htm"],
+    ["1996", "Trois chercheurs montrent pourquoi le jeu est si difficile : si l’on ne fait pas attention à cet endroit précis, même les grands changements échappent au regard.", "Rensink, O’Regan et Clark", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ]
+  },
+  "loesung": {
+   "h": "Solution : les 35 différences",
+   "p": "Touchez une pièce pour ouvrir sa solution. La clé de l’affaire se trouve tout en bas.",
+   "abend": "Soir",
+   "morgen": "Matin",
+   "fall": "La clé de l’affaire",
+   "fall_p": [
+    "Avec les bonnes étiquettes, les photos racontent une autre nuit. Le soir, il n’y avait aucune plaque sur la table lumineuse, et la dernière caisse était encore scellée. Au matin, le sceau était brisé, et une plaque se trouvait là.",
+    "Mis devant les faits, le directeur avoue le reste. À l’arrivée du télégramme, il n’avait pas de planète. Pendant la nuit, il s’est donc fabriqué une plaque, avec un point de trop, et au matin il a échangé les étiquettes. C’est ainsi que le faux est devenu un vol.",
+    "Une plaque falsifiée, on peut l’examiner. Une plaque volée, non.",
+    "L’écharpe de Josefa Moll a grandi de presque un mètre cette nuit-⁠là. Personne dans la maison n’a de meilleur alibi.",
+    "Qui connaît le ciel aurait pu le voir dès la coupole : en mars, Orion apparaît le soir et le Scorpion dans les heures qui précèdent l’aube."
+   ]
+  },
+  "ende": {
+   "h": "Une vraie affaire a plus de sept différences",
+   "p": "Truth Files raconte des affaires criminelles historiques où ces petits détails comptent : un cachet, un billet de train, une phrase de trop. L’acte I de chaque affaire est gratuit et sans inscription."
+  },
+  "fakten_h": "En bref",
+  "fakten": [
+   ["Prix", "gratuit, sans inscription"],
+   ["Images", "cinq paires, sept différences chacune"],
+   ["Difficulté", "moyenne à difficile"],
+   ["Aides", "loupe, clignotement et indices"],
+   ["Durée", "environ 20 minutes pour les cinq pièces"],
+   ["À imprimer", "PDF en A4 ou US Letter, avec solutions"]
+  ],
+  "faq_h": "Questions fréquentes",
+  "faq": [
+   {
+    "q": "Ces jeux des différences sont-⁠ils vraiment gratuits ?",
+    "a": "Oui, en ligne et en PDF. Il n’y a ni inscription ni publicité entre les images."
+   },
+   {
+    "q": "Sont-⁠ils difficiles ?",
+    "a": "Ils sont faits pour les adultes. Dans chaque image, deux ou trois différences se voient vite, les autres demandent de la patience. En cas de blocage, lancez le clignotement ou demandez un indice. Tout le monde arrive ainsi au bout."
+   },
+   {
+    "q": "Puis-⁠je imprimer le jeu des 7 différences ?",
+    "a": "Oui, sous forme de PDF de neuf pages, en A4 ou US Letter. Chaque page montre deux images l’une au-⁠dessus de l’autre, les solutions viennent tout à la fin. Pour la classe, l’association ou la maison de retraite, copiez-⁠les autant que vous voulez."
+   },
+   {
+    "q": "Que faire si je ne trouve pas une différence ?",
+    "a": "Appuyez sur « Clignoter ». Les deux photos alternent pendant trois secondes, et ce qui ne correspond pas saute. Ensuite, « Indice » vous montre la zone et, la deuxième fois, l’endroit exact."
+   },
+   {
+    "q": "Le jeu des différences rend-⁠il plus intelligent ?",
+    "a": "On devient meilleur au jeu des différences. Rien ne prouve vraiment que de tels jeux rendent plus intelligent en général ou protègent la mémoire : plus de 70 scientifiques l’ont écrit ensemble en 2014. Cela reste une demi-⁠heure de calme."
+   },
+   {
+    "q": "L’histoire est-⁠elle vraie ?",
+    "a": "L’observatoire du Nebelspitz, ses habitants et le vol sont inventés. Pluton, le comparateur et les étoiles sont vrais : sur la plaque, chacune se trouve là où elle était en janvier 1930."
+   }
+  ],
+  "schluss_h": "Vous avez l’œil. Et maintenant, une enquête entière ?",
+  "klein": "Toutes les images sont peintes, avec l’aide d’une IA. Les étoiles viennent du catalogue Gaia DR3 (ESA/Gaia/DPAC), ramenées à 1930 par le calcul, et la trajectoire de Pluton du calcul DE421 (NASA/JPL).",
+  "raeume": [
+   [
+    "kuppel",
+    "Coupole",
+    "Pièce peinte sous la coupole d’un observatoire : un télescope sur un pilier noir, un escabeau, un bureau avec une bougie et un livre, le ciel nocturne dans l’ouverture",
+    [["kerze", "Bougie", "presque finie", "presque entière"], ["himmel", "Ciel dans l’ouverture", "des étoiles", "d’autres étoiles"], ["handschuhe", "Gants", "absents", "sur l’escabeau"], ["laterne", "Lanterne rouge", "éteinte", "allumée"], ["muetze", "Toque de fourrure", "absente", "au crochet"], ["lupe", "Loupe", "sur le livre", "à côté du livre"], ["schnur", "Cordon de la cloche", "long", "court"]]
+   ],
+   [
+    "teestube",
+    "Petit salon",
+    "Salon peint avec un poêle, une table ronde, un kouglof, un échiquier, une lampe à huile et une fenêtre bordée de neige",
+    [["kuchen", "Kouglof", "entamé", "entier"], ["katze", "Chat", "endormi sur la chaise", "absent"], ["holz", "Bûche du dessus", "écorce en haut", "face claire en haut"], ["becher", "Tasse brune", "au crochet", "absente"], ["schuhe", "Pantoufles", "devant le poêle", "absentes"], ["barometer", "Baromètre", "aiguille à droite", "aiguille à gauche"], ["schach", "Échiquier", "dame tout au fond", "dame plus en avant"]]
+   ],
+   [
+    "rechenstube",
+    "Salle de calcul",
+    "Bureau peint avec un tableau noir, une machine à calculer, un globe et un fauteuil où pend un tricot",
+    [["schal", "Écharpe tricotée", "descend jusqu’au sol", "est courte"], ["tafel", "Tableau noir", "planète à gauche de l’orbite", "planète à droite de l’orbite"], ["maschine", "Machine à calculer", "manivelle en bas", "manivelle en haut"], ["lampe", "Lampe de bureau", "abat-⁠jour droit", "abat-⁠jour de travers"], ["globus", "Globe céleste", "montre le lion", "montre l’ours"], ["korb", "Corbeille à papier", "pleine", "vide"], ["buecher", "Livre rouge", "couché sur l’étagère", "absent"]]
+   ],
+   [
+    "archiv",
+    "Archives des plaques",
+    "Archives peintes avec des rayonnages remplis de plaques de verre, une table lumineuse, une échelle et une caisse scellée",
+    [["siegel", "Sceau de la caisse", "brisé", "intact"], ["platte", "Plaque de verre", "sur la table lumineuse", "absente"], ["flasche", "Verre près de la bouteille", "présent", "absent"], ["lupe", "Loupe", "sur l’étagère de gauche", "absente"], ["lade", "Tiroir", "ouvert", "fermé"], ["brille", "Lunettes", "sur le livre", "sur la table lumineuse"], ["schluessel", "Tableau à clés", "quatre clés", "trois clés"]]
+   ],
+   [
+    "diele",
+    "Vestibule",
+    "Vestibule peint avec un portemanteau, des bottes, une petite table avec une tulipe, un tapis et la porte d’entrée",
+    [["blume", "Tulipe", "deux pétales sur la table", "tous les pétales en place"], ["stiefel", "Bottes", "pleines de neige", "sèches"], ["hut", "Chapeau", "au crochet de gauche", "au crochet de droite"], ["schirm", "Parapluie", "dans le porte-⁠parapluies", "absent"], ["bild", "Tableau au mur", "de travers", "droit"], ["teppich", "Tapis", "coin replié", "bien à plat"], ["glocke", "Cordon de sonnette", "à gauche de la porte", "à droite de la porte"]]
+   ]
+  ]
+ },
+ "it": {
+  "slug": "trova-le-differenze",
+  "fuss": "Trova le differenze per adulti",
+  "auf_tag": "Meglio usare gli occhi? Cinque stanze di un osservatorio, sette differenze in ognuna e una notte in cui qualcosa non torna:",
+  "title": "Trova le differenze per adulti: 5 immagini difficili",
+  "description": "Cinque giochi «trova le differenze» difficili con soluzione, gratis online o da stampare in PDF. Insieme raccontano un caso del 1930.",
+  "h1": "Trova le differenze per adulti: il pianeta rubato",
+  "lead": "Un osservatorio sulle Alpi, marzo 1930. Di ogni stanza ci sono due foto e in mezzo c’è una notte. Trova le sette differenze.",
+  "spiel": {
+   "abend": "Sera, 13 marzo",
+   "morgen": "Mattina, 14 marzo",
+   "blink": "Lampeggia",
+   "blink_p": "Lampeggio: per tre secondi le due foto si alternano. Tre volte per stanza.",
+   "rat": "Aiuto",
+   "lupe": "Lente",
+   "minus": "Più piccolo",
+   "plus": "Più grande",
+   "ton": "Audio",
+   "von": "di 7",
+   "raeume": "Stanze dell’osservatorio",
+   "urteil": "Soluzione",
+   "maus": "Clicca su ogni differenza, in una foto o nell’altra. La lente mostra lo stesso punto in tutte e due.",
+   "finger": "Tocca ogni differenza, in una foto o nell’altra. Tieni fermo il dito e compare la lente. Con due dita si ingrandisce tutto.",
+   "buch": "Taccuino",
+   "buch_leer": "Ancora vuoto. Quello che trovi finisce qui, con i due dettagli affiancati.",
+   "ohne": "Per segnare le differenze la pagina ha bisogno di JavaScript. Puoi comunque confrontare le immagini, tutte le differenze sono elencate più sotto.",
+   "fadenkreuz": "Foto. Le frecce spostano il mirino, Invio segna il punto, B fa lampeggiare, H dà un aiuto.",
+   "neu": "Ricomincia da capo"
+  },
+  "brief": {
+   "h": "La lettera allegata alle foto",
+   "ort": "Osservatorio Nebelspitz, 14 marzo 1930",
+   "anrede": "Egregi signori dell’assicurazione,",
+   "p": [
+    "ieri pomeriggio è arrivato il telegramma: Flagstaff, in Arizona, ha trovato un nuovo pianeta. Noi l’avevamo prima di loro! La prova, una lastra di vetro di gennaio, ieri sera era ancora sul tavolo luminoso dell’archivio. Stamattina era sparita.",
+    "Fotografo io stesso ogni stanza, ogni sera e ogni mattina, sempre dallo stesso punto, e scrivo di mio pugno il cartellino di ogni foto. Lo prevede il vostro contratto. Allego le foto di quella notte.",
+    "In casa c’erano il guardiano notturno, la cuoca, l’archivista, la governante e la signorina Moll, la nostra calcolatrice. Sostiene di aver lavorato a maglia tutta la notte e nient’altro. Ma vi pare!"
+   ],
+   "ab": "Con la massima stima",
+   "name": "Dott. Alois Rettenbach, direttore",
+   "dazu": "Tu esamini il caso per l’assicurazione. Comincia dalle differenze, sette in ogni stanza. Poi chiediti che cosa è successo quella notte."
+  },
+  "tricks": {
+   "h": "Trovare le differenze più in fretta: tre trucchi",
+   "l": [
+    ["Incrocia gli occhi", "Metti affiancate due immagini della stessa grandezza e incrocia gli occhi finché da due diventano tre. In quella al centro, ciò che non combacia luccica. In uno studio del 2021 i partecipanti hanno trovato così le differenze in circa metà del tempo e con oltre un terzo di errori in meno. Le macchie chiare e scure luccicano di più, gli oggetti mancanti quasi per niente.", "Studio su PLoS ONE, 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8291752/"],
+    ["Cerca a strisce", "L’occhio salta da solo verso le lampade, gli animali e il centro. Cerca quindi anche dove non succede niente: sul pavimento, sul soffitto, lungo i bordi. Dividi l’immagine in tre strisce e percorri ognuna una volta, da sinistra a destra.", "", ""],
+    ["Lampeggiare invece di confrontare", "Se due immagini si alternano nello stesso punto senza pausa, ogni differenza salta all’occhio. Infila in mezzo un breve istante grigio e sfuggono anche i grandi cambiamenti. In psicologia si chiama cecità al cambiamento.", "Rensink, O’Regan e Clark, 1996", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ],
+   "streifen_alt": "La stessa immagine, divisa in tre strisce",
+   "schiel_alt": "Due piccole immagini dell’osservatorio nella neve con tre differenze, da guardare incrociando gli occhi",
+   "schiel_p": "Tre differenze. Incrocia gli occhi finché i due punti si sovrappongono.",
+   "demo_alt": "L’osservatorio nella neve, due versioni che si alternano",
+   "mit": "Con pausa",
+   "ohne": "Senza pausa",
+   "demo_p": "Un grande pezzo di questa immagine cambia di continuo. Lo vedi?",
+   "demo_zeig": "Fammelo vedere"
+  },
+  "druck": {
+   "h": "Trova le differenze da stampare",
+   "p": "Tutte e cinque le coppie di immagini in PDF, con la lettera del direttore e una pagina per i tuoi sospetti. Le soluzioni sono in fondo. Gratis per il tavolo di cucina, la scuola e la casa di riposo.",
+   "knopf": "Scarica il PDF",
+   "papier": "Carta",
+   "a4": "A4",
+   "letter": "US Letter",
+   "klein": "Nove pagine. Il PDF nasce nel tuo browser, niente viene caricato.",
+   "alt": "Giochi delle differenze stampati su un tavolo, accanto una matita rossa"
+  },
+  "planet": {
+   "h": "1930: il gioco delle differenze più famoso del mondo",
+   "p": [
+    "Il 18 febbraio 1930, a Flagstaff in Arizona, Clyde Tombaugh è seduto davanti a un comparatore a lampeggio di Carl Zeiss. Dentro ci sono due lastre di vetro con le stesse stelle, fotografate a sei giorni di distanza. Una leva mostra ora l’una, ora l’altra. Le stelle restano ferme. Quello che si è mosso salta.",
+    "Tombaugh ha 24 anni, non ha fatto l’università e in questo modo ha già controllato circa un milione e mezzo di stelle. Verso le quattro del pomeriggio un puntino salta di tre millimetri. È così che si trova Plutone."
+   ],
+   "auf_h": "Tocca a te",
+   "auf": "Queste sono le vere stelle in quel punto, il 23 e il 29 gennaio 1930. Sposta l’oculare sulla lastra. Un puntino salta.",
+   "q": [
+    ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["The Planetary Society", "https://www.planetary.org/articles/pluto-discovery-4"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"]
+   ],
+   "frau_h": "Quando la calcolatrice era una donna",
+   "frau": "I calcoli per la ricerca li aveva fatti molto tempo prima Elizabeth Williams, a mano. Laureata con lode al MIT nel 1903, faceva un mestiere che in inglese si chiamava computer e in italiano calcolatrice. Quando nel 1922 sposò un collega, dovettero andarsene tutti e due. La vedova del fondatore trovava fuori luogo una coppia sposata nell’osservatorio.",
+   "frau_q": ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/women-in-astronomy/elizabeth-langdon-williams"]
+  },
+  "alt": {
+   "h": "Da dove viene il gioco delle differenze",
+   "l": [
+    ["1904", "Carl Pulfrich costruisce alla Zeiss di Jena il comparatore a lampeggio. Due lastre, un oculare, una leva: il primo gioco delle differenze è uno strumento di misura.", "Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"],
+    ["1930", "Con uno strumento così Clyde Tombaugh trova Plutone in Arizona.", "Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["1932", "Esce il primo numero della Settimana Enigmistica. Nelle sue pagine il gioco si chiama «Aguzzate la vista»: due vignette quasi uguali.", "Wikipedia", "https://en.wikipedia.org/wiki/La_Settimana_Enigmistica"],
+    ["1996", "Tre ricercatori mostrano perché il gioco è così difficile: se non si presta attenzione proprio a quel punto, sfuggono anche i grandi cambiamenti.", "Rensink, O’Regan e Clark", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ]
+  },
+  "loesung": {
+   "h": "Soluzione: tutte le 35 differenze",
+   "p": "Tocca una stanza per aprire la soluzione. La chiave del caso è in fondo.",
+   "abend": "Sera",
+   "morgen": "Mattina",
+   "fall": "La chiave del caso",
+   "fall_p": [
+    "Con i cartellini giusti, le foto raccontano un’altra notte. La sera sul tavolo luminoso non c’era nessuna lastra, e l’ultima cassa era ancora sigillata. La mattina il sigillo era rotto, e lì c’era una lastra.",
+    "Messo davanti ai fatti, il direttore ammette il resto. Quando arrivò il telegramma, non aveva nessun pianeta. Così durante la notte si fabbricò una lastra, con un puntino di troppo, e la mattina scambiò i cartellini. E il falso diventò un furto.",
+    "Una lastra falsa si può esaminare. Una rubata no.",
+    "Quella notte la sciarpa di Josefa Moll si è allungata di quasi un metro. In casa nessuno ha un alibi migliore.",
+    "Chi conosce il cielo avrebbe potuto accorgersene già nella cupola: a marzo Orione si vede di sera, lo Scorpione nelle ore prima dell’alba."
+   ]
+  },
+  "ende": {
+   "h": "Un caso vero ha più di sette differenze",
+   "p": "Truth Files racconta casi criminali storici in cui contano proprio questi dettagli: un timbro, un biglietto del treno, una frase di troppo. L’atto I di ogni caso è gratis e senza registrazione."
+  },
+  "fakten_h": "In breve",
+  "fakten": [
+   ["Prezzo", "gratis, senza registrazione"],
+   ["Immagini", "cinque coppie, sette differenze ciascuna"],
+   ["Difficoltà", "da media ad alta"],
+   ["Aiuti", "lente, lampeggio e suggerimenti"],
+   ["Durata", "circa 20 minuti per tutte e cinque le stanze"],
+   ["Da stampare", "PDF in A4 o US Letter, con soluzioni"]
+  ],
+  "faq_h": "Domande frequenti",
+  "faq": [
+   {"q": "Questi giochi delle differenze sono davvero gratis?", "a": "Sì, online e in PDF. Non c’è registrazione e non c’è pubblicità tra le immagini."},
+   {
+    "q": "Quanto sono difficili?",
+    "a": "Sono fatti per adulti. Due o tre differenze per immagine si vedono subito, le altre richiedono pazienza. Se ti blocchi, fai lampeggiare le foto o chiedi un aiuto. Così si arriva sempre alla fine."
+   },
+   {
+    "q": "Posso stamparli?",
+    "a": "Sì, come PDF di nove pagine in A4 o US Letter. Ogni pagina ha due immagini, una sopra l’altra, e le soluzioni sono in fondo. Per scuole, associazioni e case di riposo puoi fotocopiarli quanto vuoi."
+   },
+   {
+    "q": "Che cosa faccio se non trovo una differenza?",
+    "a": "Premi «Lampeggia». Le due foto si alternano per tre secondi, e quello che non combacia salta. Poi «Aiuto» ti mostra la zona e, la seconda volta, il punto esatto."
+   },
+   {
+    "q": "Trovare le differenze rende più intelligenti?",
+    "a": "Si diventa più bravi a trovare le differenze. Che giochi così rendano più intelligenti in generale o proteggano la memoria non è ben dimostrato: più di 70 studiosi lo hanno scritto insieme nel 2014. Restano comunque una mezz’ora tranquilla."
+   },
+   {
+    "q": "La storia è vera?",
+    "a": "L’osservatorio Nebelspitz, le sue persone e il furto sono inventati. Sono veri Plutone, il comparatore e le stelle: sulla lastra ognuna è dove si trovava nel gennaio 1930."
+   }
+  ],
+  "schluss_h": "Hai occhio. E adesso un caso intero?",
+  "klein": "Tutte le immagini sono dipinte, con l’aiuto di un’IA. Le stelle vengono dal catalogo Gaia DR3 (ESA/Gaia/DPAC), riportate al 1930 con il calcolo, l’orbita di Plutone dal calcolo DE421 (NASA/JPL).",
+  "raeume": [
+   [
+    "kuppel",
+    "Cupola",
+    "Stanza dipinta sotto la cupola di un osservatorio: un telescopio su un pilastro nero, una scaletta, una scrivania con una candela e un libro, nell’apertura il cielo notturno",
+    [["kerze", "Candela", "un mozzicone", "quasi intera"], ["himmel", "Cielo nell’apertura", "stelle", "altre stelle"], ["handschuhe", "Guanti", "non ci sono", "sulla scaletta"], ["laterne", "Lanterna rossa", "spenta", "accesa"], ["muetze", "Colbacco", "non c’è", "sul gancio"], ["lupe", "Lente", "sul libro", "accanto al libro"], ["schnur", "Corda della campana", "lunga", "corta"]]
+   ],
+   [
+    "teestube",
+    "Sala da tè",
+    "Salotto dipinto con una stufa, un tavolo rotondo, un ciambellone, una scacchiera, una lampada a olio e una finestra con la neve",
+    [["kuchen", "Ciambellone", "già tagliato", "intero"], ["katze", "Gatto", "dorme sulla sedia", "non c’è"], ["holz", "Ciocco in cima", "corteccia in alto", "lato chiaro in alto"], ["becher", "Tazza marrone", "sul gancio", "non c’è"], ["schuhe", "Pantofole", "davanti alla stufa", "non ci sono"], ["barometer", "Barometro", "lancetta a destra", "lancetta a sinistra"], ["schach", "Scacchiera", "regina in fondo", "regina più avanti"]]
+   ],
+   [
+    "rechenstube",
+    "Sala di calcolo",
+    "Studio dipinto con una lavagna, una macchina calcolatrice, un globo e una poltrona da cui pende un lavoro a maglia",
+    [["schal", "Sciarpa a maglia", "arriva fino a terra", "è corta"], ["tafel", "Lavagna", "pianeta a sinistra sull’orbita", "pianeta a destra sull’orbita"], ["maschine", "Macchina calcolatrice", "manovella in basso", "manovella in alto"], ["lampe", "Lampada da tavolo", "paralume dritto", "paralume storto"], ["globus", "Globo celeste", "mostra il leone", "mostra l’orso"], ["korb", "Cestino", "pieno", "vuoto"], ["buecher", "Libro rosso", "sdraiato sulla mensola", "non c’è"]]
+   ],
+   [
+    "archiv",
+    "Archivio delle lastre",
+    "Archivio dipinto con scaffali pieni di lastre di vetro, un tavolo luminoso, una scala e una cassa sigillata",
+    [["siegel", "Sigillo della cassa", "rotto", "intatto"], ["platte", "Lastra di vetro", "sul tavolo luminoso", "non c’è"], ["flasche", "Bicchiere accanto alla bottiglia", "c’è", "non c’è"], ["lupe", "Lente", "sullo scaffale di sinistra", "non c’è"], ["lade", "Cassetto", "aperto", "chiuso"], ["brille", "Occhiali", "sul libro", "sul tavolo luminoso"], ["schluessel", "Portachiavi", "quattro chiavi", "tre chiavi"]]
+   ],
+   [
+    "diele",
+    "Ingresso",
+    "Ingresso dipinto con un attaccapanni, degli stivali, un tavolino con un tulipano, un tappeto e la porta di casa",
+    [["blume", "Tulipano", "due petali sul tavolino", "tutti i petali al loro posto"], ["stiefel", "Stivali", "pieni di neve", "asciutti"], ["hut", "Cappello", "sul gancio di sinistra", "sul gancio di destra"], ["schirm", "Ombrello", "nel portaombrelli", "non c’è"], ["bild", "Quadro alla parete", "storto", "dritto"], ["teppich", "Tappeto", "angolo ripiegato", "ben steso"], ["glocke", "Tirante del campanello", "a sinistra della porta", "a destra della porta"]]
+   ]
+  ]
+ },
+ "es": {
+  "slug": "encuentra-las-diferencias",
+  "fuss": "Encuentra las diferencias para adultos",
+  "auf_tag": "¿Prefieres usar los ojos? Cinco salas de un observatorio, siete diferencias en cada una y una noche en la que algo no encaja:",
+  "title": "Encuentra las diferencias para adultos: 5 imágenes difíciles",
+  "description": "Cinco juegos de encontrar las diferencias, difíciles y con solución, gratis en línea o en PDF para imprimir. Juntos cuentan un caso de 1930.",
+  "h1": "Encuentra las diferencias para adultos: el planeta robado",
+  "lead": "Un observatorio en los Alpes, marzo de 1930. De cada sala hay dos fotos y, entre ellas, una noche. Encuentra las siete diferencias.",
+  "spiel": {
+   "abend": "Anochecer, 13 de marzo",
+   "morgen": "Mañana, 14 de marzo",
+   "blink": "Parpadear",
+   "blink_p": "Parpadeo: durante tres segundos se alternan las dos fotos. Tres veces por sala.",
+   "rat": "Pista",
+   "lupe": "Lupa",
+   "minus": "Más pequeño",
+   "plus": "Más grande",
+   "ton": "Sonido",
+   "von": "de 7",
+   "raeume": "Salas del observatorio",
+   "urteil": "Solución",
+   "maus": "Haz clic en cada diferencia, en una foto o en la otra. La lupa muestra el mismo lugar en las dos.",
+   "finger": "Toca cada diferencia, en una foto o en la otra. Mantén el dedo quieto y aparece la lupa. Con dos dedos se agranda todo.",
+   "buch": "Cuaderno",
+   "buch_leer": "Todavía vacío. Lo que encuentres se anota aquí, con los dos detalles uno al lado del otro.",
+   "ohne": "Para marcar las diferencias, la página necesita JavaScript. Aun así puedes comparar las imágenes, todas las diferencias están más abajo.",
+   "fadenkreuz": "Foto. Las flechas mueven la mira, Intro marca el lugar, B hace parpadear, H da una pista.",
+   "neu": "Empezar de nuevo"
+  },
+  "brief": {
+   "h": "La carta que venía con las fotos",
+   "ort": "Observatorio Nebelspitz, 14 de marzo de 1930",
+   "anrede": "Señores de la compañía de seguros:",
+   "p": [
+    "Ayer por la tarde llegó el telegrama: Flagstaff, en Arizona, ha encontrado un nuevo planeta. ¡Nosotros lo teníamos antes! La prueba, una placa de vidrio de enero, seguía anoche en la mesa de luz del archivo. Esta mañana había desaparecido.",
+    "Yo mismo fotografío cada sala, cada anochecer y cada mañana, siempre desde el mismo punto, y escribo de mi puño y letra la etiqueta de cada foto. Así lo exige su contrato. Adjunto las fotos de esa noche.",
+    "En la casa estaban el vigilante nocturno, la cocinera, el archivero, el ama de llaves y la señorita Moll, nuestra calculadora. Dice que no hizo más que tejer toda la noche. ¡Habrase visto!"
+   ],
+   "ab": "Atentamente,",
+   "name": "Dr. Alois Rettenbach, director",
+   "dazu": "Tú revisas el caso para la aseguradora. Empieza por las diferencias, siete en cada sala. Después pregúntate qué pasó esa noche."
+  },
+  "tricks": {
+   "h": "Cómo encontrar las diferencias más rápido: tres trucos",
+   "l": [
+    ["Cruza los ojos", "Pon dos imágenes del mismo tamaño una al lado de la otra y cruza los ojos hasta que de dos salgan tres. En la del medio centellea lo que no coincide. En un estudio de 2021, los participantes encontraron así las diferencias en cerca de la mitad del tiempo y con más de un tercio menos de errores. Las manchas claras y oscuras son las que más centellean, los objetos que faltan casi nada.", "Estudio en PLoS ONE, 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8291752/"],
+    ["Busca por franjas", "El ojo salta solo a las lámparas, a los animales y al centro. Por eso busca también donde no pasa nada: en el suelo, en el techo, en los bordes. Divide la imagen en tres franjas y recorre cada una una sola vez, de izquierda a derecha.", "", ""],
+    ["Parpadear en vez de comparar", "Cuando dos imágenes se alternan en el mismo lugar sin pausa, cada diferencia salta a la vista. Si en medio se cuela un breve instante gris, se escapan hasta los cambios grandes. En psicología se llama ceguera al cambio.", "Rensink, O’Regan y Clark, 1996", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ],
+   "streifen_alt": "La misma imagen, dividida en tres franjas",
+   "schiel_alt": "Dos imágenes pequeñas del observatorio en la nieve con tres diferencias, para mirarlas cruzando los ojos",
+   "schiel_p": "Tres diferencias. Cruza los ojos hasta que se junten los dos puntos.",
+   "demo_alt": "El observatorio en la nieve, dos versiones que se alternan",
+   "mit": "Con pausa",
+   "ohne": "Sin pausa",
+   "demo_p": "Un trozo grande de esta imagen cambia todo el tiempo. ¿Lo ves?",
+   "demo_zeig": "Muéstramelo"
+  },
+  "druck": {
+   "h": "Juegos de las diferencias para imprimir",
+   "p": "Las cinco parejas de imágenes en PDF, con la carta del director y una página para tus sospechas. Las soluciones están al final del todo. Gratis para la mesa de la cocina, la clase y la residencia de mayores.",
+   "knopf": "Descargar el PDF",
+   "papier": "Papel",
+   "a4": "A4",
+   "letter": "Carta",
+   "klein": "Nueve páginas. El PDF se crea en tu navegador, no se sube nada.",
+   "alt": "Juegos de las diferencias impresos sobre una mesa, al lado un lápiz rojo"
+  },
+  "planet": {
+   "h": "1930: el juego de las diferencias más famoso del mundo",
+   "p": [
+    "El 18 de febrero de 1930, en Flagstaff, Arizona, Clyde Tombaugh está sentado ante un comparador de parpadeo de Carl Zeiss. Dentro hay dos placas de vidrio con las mismas estrellas, fotografiadas con seis días de diferencia. Una palanca muestra una y luego la otra. Las estrellas no se mueven. Lo que se ha movido salta.",
+    "Tombaugh tiene 24 años, no ha ido a la universidad y ya ha revisado así cerca de un millón y medio de estrellas. Hacia las cuatro de la tarde, un punto salta tres milímetros. Así se encuentra Plutón."
+   ],
+   "auf_h": "Ahora tú",
+   "auf": "Estas son las estrellas reales de ese lugar, el 23 y el 29 de enero de 1930. Desliza el ocular sobre la placa. Un punto salta.",
+   "q": [
+    ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["The Planetary Society", "https://www.planetary.org/articles/pluto-discovery-4"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"]
+   ],
+   "frau_h": "Cuando la calculadora era una mujer",
+   "frau": "Los cálculos para la búsqueda los había hecho mucho antes Elizabeth Williams, a mano. Se había graduado con honores en el MIT en 1903, y su oficio se llamaba computer en inglés y calculadora en español. Cuando en 1922 se casó con un colega, los dos tuvieron que irse. A la viuda del fundador le parecía inapropiado un matrimonio en el observatorio.",
+   "frau_q": ["Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/women-in-astronomy/elizabeth-langdon-williams"]
+  },
+  "alt": {
+   "h": "De dónde viene el juego de las diferencias",
+   "l": [
+    ["1904", "Carl Pulfrich construye en Zeiss, en Jena, el comparador de parpadeo. Dos placas, un ocular, una palanca: el primer juego de las diferencias es un instrumento de medida.", "Wikipedia", "https://en.wikipedia.org/wiki/Blink_comparator"],
+    ["1930", "Con un aparato así, Clyde Tombaugh encuentra Plutón en Arizona.", "Lowell Observatory", "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-discovery"],
+    ["1966", "El francés Jean Laplace empieza a dibujar «Los ocho errores» para los periódicos: dos escenas y ocho diferencias. Llegó a hacer casi veinte mil. En España salían en La Voz de Galicia, La Vanguardia y Heraldo de Aragón.", "Neuróptica, Universidad de Zaragoza", "https://papiro.unizar.es/ojs/index.php/neuroptica/article/view/4324"],
+    ["1996", "Tres investigadores muestran por qué el juego es tan difícil: si no prestas atención justo a ese lugar, se te escapan hasta los cambios grandes.", "Rensink, O’Regan y Clark", "https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html"]
+   ]
+  },
+  "loesung": {
+   "h": "Solución: las 35 diferencias",
+   "p": "Toca una sala para abrir su solución. La clave del caso está al final del todo.",
+   "abend": "Anochecer",
+   "morgen": "Mañana",
+   "fall": "La clave del caso",
+   "fall_p": [
+    "Con las etiquetas correctas, las fotos cuentan otra noche. Al anochecer no había ninguna placa en la mesa de luz, y la última caja seguía sellada. Por la mañana el sello estaba roto, y sobre la mesa había una placa.",
+    "Ante las pruebas, el director confiesa el resto. Cuando llegó el telegrama, no tenía ningún planeta. Por eso esa noche se fabricó una placa, con un punto de más, y por la mañana cambió las etiquetas. Así la falsificación se convirtió en un robo.",
+    "Una placa falsa se puede examinar. Una robada, no.",
+    "Esa noche, la bufanda de Josefa Moll creció casi un metro. Nadie en la casa tiene mejor coartada.",
+    "Quien conoce el cielo podía haberlo visto ya en la cúpula: en marzo, Orión se ve al anochecer y Escorpio en las horas antes del amanecer."
+   ]
+  },
+  "ende": {
+   "h": "Un caso real tiene más de siete diferencias",
+   "p": "Truth Files cuenta casos criminales históricos en los que importan justo estos detalles: un sello, un billete de tren, una frase de más. El acto I de cada caso es gratis y sin registro."
+  },
+  "fakten_h": "De un vistazo",
+  "fakten": [
+   ["Precio", "gratis, sin registro"],
+   ["Imágenes", "cinco parejas, siete diferencias en cada una"],
+   ["Dificultad", "de media a alta"],
+   ["Ayudas", "lupa, parpadeo y pistas"],
+   ["Duración", "unos 20 minutos para las cinco salas"],
+   ["Para imprimir", "PDF en A4 o carta, con soluciones"]
+  ],
+  "faq_h": "Preguntas frecuentes",
+  "faq": [
+   {"q": "¿De verdad son gratis estos juegos de las diferencias?", "a": "Sí, en línea y en PDF. No hay registro ni publicidad entre las imágenes."},
+   {
+    "q": "¿Son muy difíciles?",
+    "a": "Están hechos para adultos. En cada imagen, dos o tres diferencias se ven enseguida, las demás piden paciencia. Si te atascas, usa el parpadeo o pide una pista. Así todo el mundo llega al final."
+   },
+   {
+    "q": "¿Puedo imprimirlos?",
+    "a": "Sí, en un PDF de nueve páginas, en A4 o en tamaño carta. Cada página tiene dos imágenes, una encima de la otra, y las soluciones van al final del todo. Para la clase, la asociación o la residencia de mayores, cópialos cuantas veces quieras."
+   },
+   {
+    "q": "¿Qué hago si no encuentro una diferencia?",
+    "a": "Pulsa «Parpadear». Las dos fotos se alternan durante tres segundos y lo que no coincide salta. Después, «Pista» te muestra la zona y, la segunda vez, el lugar exacto."
+   },
+   {
+    "q": "¿Encontrar las diferencias te hace más inteligente?",
+    "a": "Te vuelves mejor en encontrar las diferencias. Que estos juegos hagan más inteligente en general o protejan la memoria no está bien demostrado: más de 70 investigadores lo escribieron juntos en 2014. Aun así, son media hora de calma."
+   },
+   {
+    "q": "¿La historia es real?",
+    "a": "El observatorio Nebelspitz, su gente y el robo son inventados. Son reales Plutón, el comparador y las estrellas: en la placa, cada una está donde estaba en enero de 1930."
+   }
+  ],
+  "schluss_h": "Buen ojo. ¿Y ahora un caso entero?",
+  "klein": "Todas las imágenes están pintadas, con ayuda de una IA. Las estrellas vienen del catálogo Gaia DR3 (ESA/Gaia/DPAC), calculadas hacia atrás hasta 1930, y la órbita de Plutón del cálculo DE421 (NASA/JPL).",
+  "raeume": [
+   [
+    "kuppel",
+    "Cúpula",
+    "Sala pintada bajo la cúpula de un observatorio: un telescopio sobre un pilar negro, una escalerilla, un escritorio con una vela y un libro, el cielo nocturno en la abertura",
+    [["kerze", "Vela", "un cabo", "casi entera"], ["himmel", "Cielo en la abertura", "estrellas", "otras estrellas"], ["handschuhe", "Guantes", "no están", "en la escalerilla"], ["laterne", "Farol rojo", "apagado", "encendido"], ["muetze", "Gorro de piel", "no está", "en el gancho"], ["lupe", "Lupa", "sobre el libro", "al lado del libro"], ["schnur", "Cuerda de la campana", "larga", "corta"]]
+   ],
+   [
+    "teestube",
+    "Salón de té",
+    "Salón pintado con una estufa, una mesa redonda, un pastel, un ajedrez, una lámpara de aceite y una ventana con nieve",
+    [["kuchen", "Pastel", "ya cortado", "entero"], ["katze", "Gato", "duerme en la silla", "no está"], ["holz", "Leño de arriba", "corteza hacia arriba", "cara clara hacia arriba"], ["becher", "Taza marrón", "en el gancho", "no está"], ["schuhe", "Pantuflas", "delante de la estufa", "no están"], ["barometer", "Barómetro", "aguja a la derecha", "aguja a la izquierda"], ["schach", "Tablero de ajedrez", "dama al fondo", "dama más adelante"]]
+   ],
+   [
+    "rechenstube",
+    "Sala de cálculo",
+    "Despacho pintado con una pizarra, una máquina de calcular, un globo y un sillón del que cuelga un tejido",
+    [["schal", "Bufanda tejida", "llega hasta el suelo", "es corta"], ["tafel", "Pizarra", "planeta a la izquierda de la órbita", "planeta a la derecha de la órbita"], ["maschine", "Máquina de calcular", "manivela abajo", "manivela arriba"], ["lampe", "Lámpara de escritorio", "pantalla recta", "pantalla torcida"], ["globus", "Globo celeste", "muestra el león", "muestra el oso"], ["korb", "Papelera", "llena", "vacía"], ["buecher", "Libro rojo", "acostado en la repisa", "no está"]]
+   ],
+   [
+    "archiv",
+    "Archivo de placas",
+    "Archivo pintado con estantes llenos de placas de vidrio, una mesa de luz, una escalera y una caja sellada",
+    [["siegel", "Sello de la caja", "roto", "intacto"], ["platte", "Placa de vidrio", "en la mesa de luz", "no está"], ["flasche", "Vaso junto a la botella", "está", "no está"], ["lupe", "Lupa", "en el estante izquierdo", "no está"], ["lade", "Cajón", "abierto", "cerrado"], ["brille", "Anteojos", "sobre el libro", "sobre la mesa de luz"], ["schluessel", "Tablero de llaves", "cuatro llaves", "tres llaves"]]
+   ],
+   [
+    "diele",
+    "Vestíbulo",
+    "Vestíbulo pintado con un perchero, unas botas, una mesita con un tulipán, una alfombra y la puerta de entrada",
+    [["blume", "Tulipán", "dos pétalos sobre la mesita", "todos los pétalos en su sitio"], ["stiefel", "Botas", "llenas de nieve", "secas"], ["hut", "Sombrero", "en el gancho izquierdo", "en el gancho derecho"], ["schirm", "Paraguas", "en el paragüero", "no está"], ["bild", "Cuadro de la pared", "torcido", "recto"], ["teppich", "Alfombra", "esquina doblada", "bien estirada"], ["glocke", "Tirador de la campanilla", "a la izquierda de la puerta", "a la derecha de la puerta"]]
+   ]
+  ]
+ }
+}
