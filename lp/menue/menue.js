@@ -8,6 +8,13 @@ const oben = knoepfe.find(k => !k.classList.contains('lose')), lose = knoepfe.fi
 const breit = matchMedia('(min-width:900px)'), gruppen = [...blatt.querySelectorAll('.mgr')], faelle = [...blatt.querySelectorAll('[data-mfall]')];
 const SPEICHER = {fall1: 'kaltakte_fall1_v2', fall2: 'truthfiles_fall2_v1', fall3: 'truthfiles_fall3_v1', fall4: 'truthfiles_fall4_v1', fall5: 'truthfiles_fall5_v1', fall6: 'truthfiles_fall6_v1'};
 const lies = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+// In der Play-Store-App gibt es weder den Verweis auf Google Play noch die Geschenkseite, denn Gutscheine gibt es nur im Browser
+let store = /[?&]quelle=twa(&|$)/.test(location.search); try { store = store || sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
+if (store){
+  const g = blatt.querySelector('[data-mweb]');
+  blatt.querySelectorAll('.gplay,[data-mweb]').forEach(a => { a.parentNode.hidden = true; });
+  if (g) document.querySelectorAll('footer a,.tmehr a').forEach(a => { if (a.href === g.href) a.style.display = 'none'; });
+}
 faelle.forEach(a => { a.dataset.gratis = a.querySelector('em').textContent; a.dataset.seite = a.getAttribute('href'); });
 
 // Dieselbe Seite in den anderen Sprachen (aus der Sprachwahl im Kopf), sonst deren Startseite

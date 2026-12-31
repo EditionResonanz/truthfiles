@@ -328,6 +328,7 @@ def app(l):
          'LINES': '\n    '.join(f'<p class="tw" data-t="{e(s)}"></p>' for s in t['lines']),
          'COUNT0': e(t['count'].replace('{n}', '0')),
          'AKTEN': akten(l, R), 'VERKAUF': verkauf(l),
+         'MENUE_CSS': menue.css(R), 'MKNOPF': menue.knopf(t), 'MENUE': menue.blatt(globals(), l, '../', app=True),
          'I18N': json.dumps({**{k: t[k] for k in ('clues', 'task', 'task_touch', 'task2', 'count', 'play', 'pause', 'snd_on', 'snd_off', 'auftritt', 'fenster')}, 'nur': 0}, ensure_ascii=False).replace('</', '<\\/')}
     return fill(TPL['app'], l, b)
 

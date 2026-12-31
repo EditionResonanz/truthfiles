@@ -6,7 +6,9 @@ const l = document.documentElement.lang, feld = document.getElementById('gname')
 // Store-App: kein Kauf und keine Preise außerhalb von Google Play (gleiche Merkmale wie storeApp() in lp/kauf.js)
 let app = /[?&]quelle=twa(&|$)/.test(location.search) || /^android-app:\/\/app\.truthfiles/.test(document.referrer || '');
 try { app = app || sessionStorage.getItem('tf_twa') === '1'; } catch (e) {}
-if (app){ document.querySelectorAll('.nurweb').forEach(x => { x.hidden = true; }); document.querySelectorAll('.nurapp').forEach(x => { x.hidden = false; }); const dl = document.querySelector('.tfakten div'); if (dl) dl.hidden = true; }
+if (app){ document.querySelectorAll('.nurweb').forEach(x => { x.hidden = true; }); document.querySelectorAll('.nurapp').forEach(x => { x.hidden = false; }); 
+  // Alles, was vom Kaufen und Gestalten erzählt, fehlt in der App: Es bleiben ein Satz, die Fälle und die anderen Themen
+  document.querySelectorAll('main>section:not(.nurapp):not(.gfall):not(.tschluss),.tschluss h2,.tschluss .tknopf').forEach(x => { x.hidden = true; }); document.body.classList.add('inapp'); }
 
 // Betrag in der eigenen Währung (lp/waehrung.js schreibt ihn in Klammern dahinter) klein unter den Europreis setzen
 const klein = () => document.querySelectorAll('.gpreis').forEach(p => { const m = /^([^(]+)\s\((.+)\)$/.exec(p.textContent); if (!m) return; const s = document.createElement('small'); s.textContent = m[2]; p.replaceChildren(m[1], ' ', s); });

@@ -128,7 +128,7 @@
   "kauf_im": "Drin sind je Fall alle drei Akte, sämtliche Stimmen, die Druckakten und die Gruppenermittlung.",
   "faelle_h": "Diese Fälle warten schon",
   "ansehen": "Ansehen",
-  "app": "Gutscheine zum Verschenken gibt es zurzeit nur im Browser.",
+  "app": "In der App gibt es keine Gutscheine.",
   "fakten_h": "Das Wichtigste",
   "fakten": [
    [
@@ -318,7 +318,7 @@
   "kauf_im": "Each case comes with all three acts, every voice, the printable files and group mode.",
   "faelle_h": "These cases are already waiting",
   "ansehen": "View",
-  "app": "Gift vouchers are currently available in the browser only.",
+  "app": "There are no gift vouchers in the app.",
   "fakten_h": "The essentials",
   "fakten": [
    [
@@ -508,7 +508,7 @@
   "kauf_im": "Chaque affaire comprend les trois actes, toutes les voix, les dossiers à imprimer et le mode groupe.",
   "faelle_h": "Ces affaires n’attendent plus que vous",
   "ansehen": "Voir",
-  "app": "Les bons cadeaux sont pour l’instant disponibles uniquement dans le navigateur.",
+  "app": "Il n’y a pas de bons cadeaux dans l’application.",
   "fakten_h": "L’essentiel",
   "fakten": [
    [
@@ -698,7 +698,7 @@
   "kauf_im": "Ogni caso comprende tutti e tre gli atti, tutte le voci, i documenti da stampare e l’indagine di gruppo.",
   "faelle_h": "Questi casi ti aspettano già",
   "ansehen": "Guarda",
-  "app": "Per ora i buoni regalo sono disponibili solo nel browser.",
+  "app": "Nell’app non ci sono buoni regalo.",
   "fakten_h": "L’essenziale",
   "fakten": [
    [
@@ -888,7 +888,7 @@
   "kauf_im": "Cada caso incluye los tres actos, todas las voces, los expedientes para imprimir y la investigación en grupo.",
   "faelle_h": "Estos casos ya están esperando",
   "ansehen": "Ver",
-  "app": "Por ahora, los vales regalo solo están disponibles en el navegador.",
+  "app": "En la aplicación no hay vales regalo.",
   "fakten_h": "Lo más importante",
   "fakten": [
    [

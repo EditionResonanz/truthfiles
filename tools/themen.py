@@ -1693,7 +1693,7 @@ class Themen:
         tpl = self.tpl
         if d['id'] == 'geschenk':   # eigener Kopf mit Gutschein und Namensfeld, eigene Gestaltung und Bedienung
             tpl = re.sub(r'<section class="tkopf">.*?</section>', lambda m: self.geschenkkopf(t, l), tpl, count=1, flags=re.S)
-            for x, y in (('<link rel="preload" href="{{R}}{{BILD}}.webp" as="image" fetchpriority="high">\n', ''), ('lp/thema.css?v=1">', 'lp/thema.css?v=1">\n<link rel="stylesheet" href="{{R}}lp/geschenk.css?v=1">'), ('<script src="{{R}}lp/zaehl.js"', '<script src="{{R}}lp/geschenk.js?v=1"></script>\n<script src="{{R}}lp/zaehl.js"')):
+            for x, y in (('<link rel="preload" href="{{R}}{{BILD}}.webp" as="image" fetchpriority="high">\n', ''), ('lp/thema.css?v=1">', 'lp/thema.css?v=1">\n<link rel="stylesheet" href="{{R}}lp/geschenk.css?v=2">'), ('<script src="{{R}}lp/zaehl.js"', '<script src="{{R}}lp/geschenk.js?v=2"></script>\n<script src="{{R}}lp/zaehl.js"')):
                 assert tpl.count(x) == 1, x
                 tpl = tpl.replace(x, y)
         out = b['fill'](tpl, l, c)

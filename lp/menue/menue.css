@@ -10,6 +10,8 @@
 .mknopf.lose.da{opacity:1;visibility:visible;transform:none}
 /* Wachtmeister und Mutter gehören dem Besucher allein: solange kein Menü */
 .appell-an .mknopf.lose{opacity:0;visibility:hidden}
+/* Eingang der App: Auch am Tatort steht die Mutter allein, bis jemand „Andere Akte wählen“ antippt */
+body.app:has(#scene.auf):not(:has(#akten:not([hidden]))) .mknopf.lose{opacity:0;visibility:hidden}
 /* Eine festklebende Werkzeugleiste liegt genau dort (lp/menue/menue.js) */
 .mknopf.lose.weicht{opacity:0;visibility:hidden}
 .mknopf:focus-visible,.mblatt :focus-visible{outline:3px solid #c9a25c;outline-offset:3px}
