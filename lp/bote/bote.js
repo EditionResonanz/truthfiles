@@ -160,7 +160,7 @@ async depesche(){texte(['telegramm'],'oeffnen');const t=tisch(['t1_an','t1_taste
  beweg(brief,[{opacity:0,transform:'translate(-34%,34%) rotate(-13deg) scale(1.12)'},{opacity:1,offset:.25},{opacity:1,transform:'none'}],480,{art:'cubic-bezier(.15,.75,.3,1)'});await zeit(300);knopf();await zeit(240);nochmal(morsen,[6200]);await tipp();
  Ton.spiel('b_auf',1.9);await hebe(brief,t)},
 /* Draußen rufen die Zeitungsjungen, die Zeitung landet auf dem Tisch. */
-async zeitung(p){texte(['zeitung'],'aufschlagen');const L={t2:{z:1.42,fx:.4,lage:{t2_zeit:[8.07,47.21,55.72,44.5]}},t3:{z:1.12,lage:{t3_zeit:[5.43,39.79,71.43,50.57]}},t4:{z:1.12}}[p.b],t=tisch(TISCH[p.b],L),z=t.i[1];masse();
+async zeitung(p){texte(['zeitung'],'aufschlagen');const L={t2:{z:1.42,fx:.4,lage:{t2_zeit:[8.07,47.21,55.72,44.5]}},t3:{z:1.12,lage:{t3_zeit:[5.43,39.79,71.43,50.57]}},t4:{z:1.12},t6:{z:1.12}}[p.b]||{},t=tisch(TISCH[p.b],L),z=t.i[1];masse();
  if(z){z.style.opacity=0;await zeit(260);const wurf=beweg(z,[{opacity:0,transform:'translate(-6%,-46%) rotate(-16deg) scale(1.55)'},{opacity:1,offset:.35},{opacity:1,transform:'translate(0,0) rotate(.6deg) scale(1.01)'}],300,{art:'cubic-bezier(.5,0,.9,.6)'});await zeit(262);Ton.spiel(p.b==='t3'?'b_wurf':'b_zeit',p.b==='t3'?1.9:1.7);zitter(p.b==='t3'?45:25);await wurf;
   beweg(z,[{transform:'translate(0,0) rotate(.6deg) scale(1.01)'},{transform:'none'}],160);if(!O.ruhig)beweg(t.b,[{filter:'brightness(1)'},{filter:'brightness(.78)'},{filter:'brightness(1.08)'},{filter:'brightness(.94)'},{filter:'brightness(1)'}],420,{art:'linear'})}
  else{beweg(t.b,[{opacity:0},{opacity:1}],420);await zeit(160);Ton.spiel('b_zeit',1.7);zitter(25);await zeit(200)}
