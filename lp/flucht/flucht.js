@@ -16,10 +16,12 @@ const hat = (S, w) => KRAEUTER.includes(w) ? !!S.kraut[w] : w === 'kraut' ? KRAE
 const geloest = (S) => RATEN.filter((r) => hat(S, r)).length, anzahlTipps = (S) => Object.values(S.tipps).reduce((a, b) => a + b, 0), minuten = (S) => Math.floor(S.sek / 60) + S.straf;
 /* Woran man gerade arbeiten kann: nur dafür gibt es Tipps */
 const offen = (S) => [S.ev.brief && !S.ev.rueck && 'rueck', S.ev.rueck && !S.ev.uhr && 'uhr', S.ev.karte && !S.ev.schluessel && 'schluessel', S.ev.rezept && !S.ev.alter && 'alter', S.ev.rezept && !hat(S, 'kraut') && 'kraut', S.ev.alter && hat(S, 'kraut') && !hat(S, 'paket') && 'paket'].filter(Boolean);
+/* Was noch herumliegt oder wartet: Dafür gibt es kein Rätsel, aber einen Satz auf dem Tippblatt */
+const rat = (S) => S.ev.ende || !S.ev.rezept ? [] : S.ev.schluessel && hat(S, 'paket') ? ['auf'] : [!S.ev.brief && !S.ev.uhr && 'brief', S.ev.uhr && !S.ev.karte && !S.ev.schluessel && 'karte'].filter(Boolean);
 const zielVon = (S) => S.ev.ende ? '' : !S.ev.rezept ? 'tuer' : S.ev.schluessel ? hat(S, 'paket') ? 'auf' : 'arznei' : hat(S, 'paket') ? 'schluessel' : 'beides';
-if (typeof document === 'undefined') { module.exports = { REGEL, SCHILDER, KRAEUTER, frisch, hat, geloest, anzahlTipps, minuten, offen, zielVon, soll }; return; }
+if (typeof document === 'undefined') { module.exports = { REGEL, SCHILDER, KRAEUTER, frisch, hat, geloest, anzahlTipps, minuten, offen, rat, zielVon, soll }; return; }
 
-const HIER = new URL('.', document.currentScript.src).href, TATORT = new URL('../tatort/', HIER).href, WURZEL = new URL('../../', HIER).href, FASSUNG = 1;
+const HIER = new URL('.', document.currentScript.src).href, TATORT = new URL('../tatort/', HIER).href, WURZEL = new URL('../../', HIER).href, FASSUNG = 2;
 const LANG = ['de', 'en', 'fr', 'it', 'es'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en', FEIN = matchMedia('(pointer:fine)').matches;
 const el = (t, k, x) => { const e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }, zwei = (n) => String(n).padStart(2, '0');
 const zaehl = (a, n) => { try { if (window._paq && /(^|\.)truthfiles\.app$/.test(location.hostname)) window._paq.push(['trackEvent', 'Escape-Room', a, n]); } catch (e) {} };
@@ -219,12 +221,13 @@ async function starte(neu) {
   const neuInMappe = (n) => { reiter = n; zeig(); const b = $('#mappe'); b.classList.remove('neu'); void b.offsetWidth; b.classList.add('neu'); };
 
   /* ---------- Tipps ---------- */
-  const ORT = { rueck: 'n_kugel', uhr: 'n_uhr', schluessel: 'n_schrank', alter: 'n_tuer', kraut: 'n_schrank', paket: 'n_waage' }; let weise = '';
+  const ORT = { rueck: 'n_kugel', uhr: 'n_uhr', schluessel: 'n_schrank', alter: 'n_tuer', kraut: 'n_schrank', paket: 'n_waage', brief: 'n_brief', karte: 'n_uhr', auf: 'n_tuer' }; let weise = '';
   function tippBlatt() {
-    const T = X.tipp, liste = offen(S), kinder = [el('p', 'klar', liste.length ? T.p : T.keine)];
+    const T = X.tipp, raete = rat(S), liste = raete[0] === 'auf' ? [] : offen(S), kinder = liste.length || !raete.length ? [el('p', 'klar', liste.length ? T.p : T.keine)] : [], zeigWo = (r) => knopf(T.wo, () => { weise = ORT[r]; blattZu(); setTimeout(() => { if (weise === ORT[r]) weise = ''; }, 25000); }, 'still');
+    for (const r of raete) { const d = el('div', 'tipp'); d.append(el('h3', '', T.rat[r])); if (!naheBei) { const reihe = el('div', 'reihe'); reihe.append(zeigWo(r)); d.append(reihe); } kinder.push(d); }
     for (const r of liste) { const n = S.tipps[r] || 0, [titel, ...t] = T.r[r], d = el('div', 'tipp'), reihe = el('div', 'reihe'); d.append(el('h3', '', titel)); if (n) { const o = el('ol'); t.slice(0, n).forEach((x) => o.append(el('li', '', x))); d.append(o); }
       if (n < 3) reihe.append(knopf(fuelle(T.n, { n: n + 1 }), () => { S.tipps[r] = n + 1; sichere(); zaehl('Tipp', `${r} ${n + 1}`); const y = I.scrollTop, y2 = B.scrollTop; tippBlatt(); I.scrollTop = y; B.scrollTop = y2; }, n ? 'still' : 'haupt'));
-      if (n > 1 && !naheBei) reihe.append(knopf(T.wo, () => { weise = ORT[r]; blattZu(); setTimeout(() => { if (weise === ORT[r]) weise = ''; }, 25000); }, 'still')); d.append(reihe); kinder.push(d); }
+      if (n > 1 && !naheBei) reihe.append(zeigWo(r)); d.append(reihe); kinder.push(d); }
     kinder.push(el('p', 'klar', FEIN ? X.los.maus : X.los.finger)); blatt(T.h, kinder);
   }
   $('#frag').onclick = () => { if (!z.raum || z.schluss) return; if (B.classList.contains('an') && B.querySelector('h2').textContent === X.tipp.h) blattZu(); else { if (blattEnde) blattZu(); tippBlatt(); } };
@@ -299,11 +302,11 @@ async function starte(neu) {
   /* ---------- Zeit: Es zählt nur, solange der Raum offen und zu sehen ist ---------- */
   z.takt = setInterval(() => { if (z.zu || document.hidden || !z.raum || !h.classList.contains('frei') || z.schluss) return; S.sek++; if (S.sek % 10 === 0) sichere(); const still0 = Date.now() - zuletzt;
     if (!S.ev.tuer && gelaeutet && Date.now() - gelaeutet > 42000 && gelaeutet !== 1 && (z.nochmal = (z.nochmal || 0) + 1) <= 3) { gelaeutet = Date.now(); melde('laeuten', .8); }
-    if (still0 > 240000 && !erinnert && !naheBei && !o.blatt() && offen(S).length) { erinnert = 1; kurz(X.tipp.steckt, 9000); const b = $('#frag'); b.classList.remove('neu'); void b.offsetWidth; b.classList.add('neu'); } }, 1000);
+    if (still0 > 240000 && !erinnert && !naheBei && !o.blatt() && (offen(S).length || rat(S).length)) { erinnert = 1; kurz(X.tipp.steckt, 9000); const b = $('#frag'); b.classList.remove('neu'); void b.offsetWidth; b.classList.add('neu'); } }, 1000);
 
   /* ---------- Schluss ---------- */
   function schlussblatt() {
-    still(); const E = X.ende, D = $('#ende>div'), n = anzahlTipps(S), zeit = uhrzeit(23 * 60 + S.zeit), b = el('ul', 'bilanz'); [[fuelle(E.minuten, { n: Math.max(1, Math.round(S.sek / 60)) }), 0], [n, 1], [S.fehl || 0, 2]].forEach(([w, i]) => { const li = el('li'); li.append(el('b', '', w), E.bilanz[i]); b.append(li); });
+    still(); const E = X.ende, D = $('#ende>div'), n = anzahlTipps(S), zeit = uhrzeit(23 * 60 + S.zeit), b = el('ul', 'bilanz'); [[fuelle(E.minuten, { n: Math.floor(S.sek / 60) + ':' + zwei(Math.floor(S.sek % 60)) }), 0], [n, 1], [S.straf, 2]].forEach(([w, i]) => { const li = el('li'); li.append(el('b', '', w), E.bilanz[i]); b.append(li); });
     const teil = el('div', 'reihe'), melden = el('p', 'unterschrift'); melden.setAttribute('role', 'status'); const text = umEins(fuelle(E.teiltext, { z: zeit, t: n ? n === 1 ? E.tipps1 : fuelle(E.tippsn, { n }) : E.tipps0 })), url = location.origin + location.pathname;
     teil.append(knopf(E.teilen, async () => { zaehl('geteilt', LANG); try { if (navigator.share && !FEIN) { await navigator.share({ text, url }); return; } await navigator.clipboard.writeText(`${text} ${url}`); melden.textContent = E.kopiert; } catch (e) { if (e && e.name === 'AbortError') return; melden.textContent = `${text} ${url}`; } }, 'still'));
     const m = el('div', 'mehr'), r = el('div', 'reihe'), a = el('a', 'haupt', E.mehr), g = el('a', 'still', E.store), d = document.querySelector('[data-flucht]'); a.href = d.dataset.spiel; g.href = d.dataset.store; g.target = '_blank'; g.rel = 'noopener'; a.onclick = () => zaehl('zu Akt I', LANG); g.onclick = () => zaehl('zu Google Play', LANG); r.append(a, g); m.append(el('h3', '', E.mehr_h), el('p', '', E.mehr_p), r);
@@ -322,9 +325,11 @@ async function starte(neu) {
 /* ---------- Knöpfe auf der Seite ---------- */
 const KNOEPFE = [...document.querySelectorAll('[data-flucht]')], meldung = document.querySelector('[data-flucht-meldung]');
 /* Meldung immer unter dem Knopf, der gedrückt wurde */
-const sage = (b, text) => { if (!meldung) return; (b.closest('.tknopf') || b).after(meldung); meldung.textContent = text; meldung.hidden = false; };
+const sage = (b, text, ...mehr) => { if (!meldung) return; (b.closest('.tknopf') || b).after(meldung); meldung.replaceChildren(text, ...mehr); meldung.hidden = false; };
+/* Ohne 3D: weiter zum Hotel oder noch einmal versuchen */
+const ohne3d = (b) => { const r = document.createElement('span'), a = document.createElement('a'), n = document.createElement('button'); r.className = 'fwahl'; a.href = b.dataset.hotel || KNOEPFE[0].dataset.hotel; a.textContent = X.los.hotel; a.onclick = () => zaehl('ohne 3D zum Hotel', LANG); n.type = 'button'; n.textContent = X.los.nochmal; n.onclick = () => b.click(); r.append(a, n); return r; };
 function knopfText() { const alt = lies(), an = alt && (alt.ev.ende ? !alt.gesehen : geloest(alt) > 0 || alt.ev.brief || alt.ev.rezept); for (const b of KNOEPFE) if (b.dataset.weiter) b.textContent = an ? b.dataset.weiter : b.dataset.flucht; }
-for (const b of KNOEPFE) { b.addEventListener('click', () => { if (meldung) meldung.hidden = true; b.disabled = true; starte().then((r) => { if (r === 'nicht' || r === 'fehler') sage(b, r === 'nicht' ? X.los.nicht : X.los.fehler); }).catch(() => sage(b, meldung && meldung.dataset.netz)).finally(() => { b.disabled = false; }); setTimeout(() => { b.disabled = false; }, 1500); }); b.addEventListener('pointerenter', () => { holeTexte().catch(() => {}); if (kann()) holeModul().catch(() => {}); }, { once: true }); }
+for (const b of KNOEPFE) { b.addEventListener('click', () => { if (meldung) meldung.hidden = true; b.disabled = true; starte().then((r) => { if (r === 'nicht' || r === 'fehler') r === 'nicht' ? sage(b, X.los.nicht, ohne3d(b)) : sage(b, X.los.fehler); }).catch(() => sage(b, meldung && meldung.dataset.netz)).finally(() => { b.disabled = false; }); setTimeout(() => { b.disabled = false; }, 1500); }); b.addEventListener('pointerenter', () => { holeTexte().catch(() => {}); if (kann()) holeModul().catch(() => {}); }, { once: true }); }
 knopfText();
 
 /* ---------- Seite: Nebel hinter der Türscheibe ---------- */

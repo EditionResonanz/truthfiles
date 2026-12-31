@@ -31,6 +31,8 @@ RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/co
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
 STAND.update({'valentin': 3, 'fern': 2})   # Bildverweise auf die Briefseiten
 STAND.update({'tag': 3, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
+STAND.update({'jagd/jagd': 2, 'jagd/werk.js': 2, 'jagd/druck.js': 2, 'jagd/texte.js': 2})   # Schatzsuche: zweite Route mit demselben Ziel, doppelte Verstecke
+STAND.update({'flucht/flucht': 2, 'flucht/flucht.js': 2})   # Nachtglocke: Tipps für alles, was herumliegt, und ein Weg ohne 3D
 STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die rechte Spalte dem Sprachschild Platz
 STAND.update({'logik/logik': 2, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
@@ -138,7 +140,7 @@ class Themen:
         if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
         if d['id'] == 'hoeren': return f'<a class="btn big" href="{self.los(d["ton"], 2)}">{e(t["btn"])}</a>'
         if d['id'] in ('schwer', 'einstein', 'logik', 'brief', 'siegel', 'falt'): return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(t["btn"])}</a>'
-        if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
+        if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-hotel="../{self.weg("schloss", l)}#raetsel" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
     # ---------- der eigene Teil je Thema ----------
@@ -1418,7 +1420,7 @@ class Themen:
     <fieldset class="jg-frage"><legend>{e(u["anlass"])}</legend><div class="jg-tags">{anlass}</div></fieldset>
     <fieldset class="jg-frage"><legend>{e(u["stufe"])}</legend><div class="jg-stufen">{stufen}</div></fieldset>
     <fieldset class="jg-frage jg-wer"><legend>{re.sub(r"[A-Za-z]+-vous", r'<span class="jg-fest">\g<0></span>', e(u["zeugen"]))}</legend><p class="jg-dazu">{e(u["zeugen_p"])}</p>
-      <div class="jg-leiste"><b class="jg-zahl" role="status"></b><button type="button" class="jg-knopf" data-tat="losen">{e(u["losen"])}</button><button type="button" class="jg-knopf" data-tat="mischen">{e(u["mischen"])}</button><button type="button" class="jg-text" data-tat="leeren">{e(u["leeren"])}</button></div>
+      <div class="jg-leiste"><b class="jg-zahl" role="status"></b><button type="button" class="jg-knopf" data-tat="losen">{e(u["losen"])}</button><button type="button" class="jg-knopf" data-tat="mischen">{e(u["mischen"])}</button><button type="button" class="jg-knopf" data-tat="zweite">{e(u["zweite"])}</button><button type="button" class="jg-text" data-tat="leeren">{e(u["leeren"])}</button></div><p class="jg-meld jg-neu" role="status"></p>
       <div class="jg-raeume">{raeume}</div>
       <details class="jg-eigen"><summary>{e(u["eigen"])}</summary><div><p class="jg-feld"><label for="jg-en">{e(u["eigen_n"])}</label><input id="jg-en" type="text" maxlength="28" placeholder="{e(u["eigen_n_ph"])}"></p><p class="jg-feld"><label for="jg-et">{e(u["eigen_t"])}</label><textarea id="jg-et" rows="3" maxlength="260" placeholder="{e(u["eigen_t_ph"])}"></textarea></p><p><button type="button" class="jg-knopf" data-tat="eigen">{e(u["eigen_ok"])}</button> <span class="jg-meld" role="status"></span></p></div></details></fieldset>
     <fieldset class="jg-frage"><legend>{e(u["texte"])}</legend><div class="jg-paar">{feld("name", u["name"], u["name_ph"], 30)}{feld("von", u["von"], u["von_ph"], 30)}</div>

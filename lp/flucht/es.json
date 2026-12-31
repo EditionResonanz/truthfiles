@@ -27,7 +27,7 @@
 "text": ["Noviembre de 1904, las once de la noche, niebla. Es tu primera noche de guardia en la farmacia, y no hay nadie para ayudarte.", "El viejo farmacéutico se fue a las ocho. Cerró la puerta y escondió la llave. Sobre el mostrador hay una carta para ti.", "Entonces suena el timbre de noche."],
 "laden": "Se enciende la lámpara …", "an": "Entrar", "weiter": "Continuar", "neu": "Empezar de nuevo", "raus": "Volver a la página",
 "finger": "Desliza para mirar a tu alrededor. Toca para acercarte.", "maus": "Arrastra para mirar a tu alrededor. Haz clic para acercarte. También sirven las flechas.",
-"nicht": "Lo sentimos, este dispositivo no puede mostrar la sala. Prueba con el teléfono o con otro navegador.", "fehler": "La sala no se abrió. Revisa la conexión e inténtalo otra vez.", "nochmal": "Intentar de nuevo"
+"nicht": "Esta farmacia necesita gráficos 3D en tu navegador. Puedes seguir ahora mismo con los acertijos del Hotel Octava.", "hotel": "Al Hotel Octava", "fehler": "La sala no se abrió. Revisa la conexión e inténtalo otra vez.", "nochmal": "Intentar de nuevo"
 },
 "ziel": {"tuer": "Mira quién llama.", "beides": "Encuentra la llave de la puerta y prepara el remedio.", "arznei": "Ya tienes la llave. Prepara el remedio.", "schluessel": "El remedio está listo. Encuentra la llave.", "auf": "Ábrele la puerta."},
 "k": {
@@ -96,7 +96,7 @@
 "blau": "Solo la letra azul, copiada:", "oben": "Fila de arriba", "unten": "Fila de abajo", "schluessel": "La llave de la puerta", "paket": "El paquetito con la tisana pectoral"
 },
 "tipp": {
-"h": "Pistas", "p": "Las pistas no cuestan tiempo. Al final solo se ve cuántas pediste.", "n": "Ver la pista {n} de 3", "wo": "Muéstrame dónde", "keine": "Ve a la puerta y mira quién llama. Después puedo ayudarte aquí.", "steckt": "¿No avanzas? Arriba a la derecha hay pistas.",
+"h": "Pistas", "p": "Las pistas no cuestan tiempo. Al final solo se ve cuántas pediste.", "n": "Ver la pista {n} de 3", "wo": "Muéstrame dónde", "keine": "Ve a la puerta y mira quién llama. Después puedo ayudarte aquí.", "rat": {"brief": "El viejo farmacéutico te dejó algo sobre el mostrador.", "karte": "Algo cayó del reloj. Vuelve a mirar allí.", "auf": "Alguien sigue esperando en la puerta. Ábrele."}, "steckt": "¿No avanzas? Arriba a la derecha hay pistas.",
 "steuer": "Controles",
 "r": {
 "rueck": ["El dorso de la carta", "El rojo desaparece donde todo es rojo. ¿En qué lugar de esta sala es todo rojo?", "En el paso, junto a la cajonera, hay una esfera de cristal roja.", "Pon el dorso de la carta detrás de la esfera y muévelo hasta que hayas leído todas las líneas."],
@@ -111,7 +111,7 @@
 "anhaenger": "De la llave cuelga una nota. No la lees hasta ahora.",
 "zettel": "Si lees esto, es que llamaron y tú abriste. Un farmacéutico no necesita saber más. La llave es tuya.",
 "h": "Abriste la puerta a las {z}.",
-"bilanz": ["Tiempo", "Pistas", "Fallos"], "minuten": "{n} min",
+"bilanz": ["Tiempo", "Pistas", "Minutos de penalización"], "minuten": "{n} min",
 "teilen": "Compartir el resultado", "kopiert": "Copiado. Ya puedes pegarlo.",
 "teiltext": "🔔 El timbre de noche: abrí la puerta a las {z}. {t} ¿Llegas tú antes?",
 "tipps0": "Sin una sola pista.", "tipps1": "Con una pista.", "tippsn": "Con {n} pistas.",

@@ -167,6 +167,8 @@ body:has(.langbar) .jg-nacht{padding-top:0}
 .jg-papier label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .jg-papier input{width:19px;height:19px;accent-color:var(--brass);margin:0}
 .jg-vorn>.jg-meld,.jg-amende .jg-meld{min-height:1.5em;margin-top:8px;text-align:center;font:15.5px/1.5 var(--sans);color:#f3e3bf;text-wrap:balance}
+.jg-neu{margin:8px 0 0;font:15.5px/1.5 var(--sans);color:#f3e3bf;text-wrap:balance}
+.jg-neu:empty{display:none}
 .jg-meld a{color:#ffdf9a}
 .jg-meld input{width:100%;margin-top:6px;padding:10px;border:1px solid #6e5a3c;background:#1c1513;color:#f3e3bf;font:14px var(--sans)}
 .jg-meld p{margin-top:4px}
