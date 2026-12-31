@@ -1586,7 +1586,7 @@ class Themen:
             return f'''<section class="band raet" id="r{n}"><div class="inner">
   <div class="rbild rv"><img src="{R}{bild}.webp" alt="" width="1280" height="960" loading="lazy"><h2>{e(f["h"])}</h2><p class="rort">{e(f["ort"])}</p><p class="rgesch">{e(f["gesch"])}</p></div>
   <div class="protokoll rv"><h3>{e(f["wer"])}</h3><ol>{saetze}</ol>
-    <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(t["tipp"])}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
+    <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(f.get("tipp", t["tipp"]))}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
     <details class="rloes"><summary>{e(t["loes"])}</summary><p>{e(f["loes"])}</p></details></div>
 </div></section>'''
         tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps']); tag, zw = next(x for x in self.D if x['id'] == 'tag')[l]['auf_raetsel'], next(x for x in self.D if x['id'] == 'schwer')[l]

@@ -11,7 +11,7 @@
   "lead": "Vier Protokolle, vier Lügen. In jeder Aussage steckt genau ein Satz, der nicht stimmen kann. Du brauchst kein Fachwissen, nur einen wachen Kopf und etwa fünf Minuten je Fall.",
   "btn": "Zum ersten Fall",
   "tipp": "Tippe den Satz an, der nicht wahr sein kann.",
-  "ja": "Erwischt. Dieser Satz ist gelogen.",
+  "ja": "Erwischt. Dieser Satz kann nicht stimmen.",
   "auf": "Auflösung zeigen",
   "loes": "Auflösung lesen",
   "ende": "Beim ersten Verdacht richtig: {n} von {m}.",
@@ -20,7 +20,7 @@
    {
     "h": "Der lange Walzer",
     "ort": "Wien, Herbst 1908",
-    "gesch": "Während einer Abendgesellschaft verschwindet eine Perlenkette aus dem Schlafzimmer. Der Klavierlehrer war als Einziger nicht bei den anderen. Das Hausmädchen erinnert sich an Musik im Salon, aber nicht daran, wie lange sie spielte.",
+    "gesch": "Während einer Abendgesellschaft verschwindet eine Perlenkette aus dem Schlafzimmer. Der Klavierlehrer war als Einziger nicht bei den anderen. Das Hausmädchen erinnert sich an Musik im Salon, aber nicht daran, wie lange sie spielte. Neben dem Grammophon liegt noch die Hülle der Platte: „Spieldauer 3:40 Minuten je Seite“.",
     "wer": "Aussage des Klavierlehrers",
     "luege": 2,
     "saetze": [
@@ -45,12 +45,12 @@
       "Das stimmt, sie bestätigt es."
      ]
     ],
-    "loes": "Eine Schallplatte dieser Zeit spielte je Seite nur etwa drei bis fünf Minuten. Danach musste jemand aufstehen, die Nadel zurücksetzen und die Feder aufziehen. Wer eine halbe Stunde Musik ohne Pause gehört haben will und dabei sitzen blieb, war nicht im Zimmer."
+    "loes": "Auf der Hülle steht es: 3:40 Minuten je Seite. Danach musste jemand aufstehen, die Nadel zurücksetzen und die Feder aufziehen. Eine halbe Stunde Musik ohne Pause, ohne einmal aus dem Sessel zu kommen, gab es an diesem Abend nicht. Seine Schilderung ist widerlegt. Was er in dieser halben Stunde wirklich tat, muss er jetzt erklären."
    },
    {
     "h": "Der Garten im Dezember",
     "ort": "Bei Florenz, kurz vor Weihnachten 1902",
-    "gesch": "In einer Villa brennt nachts das Arbeitszimmer aus, und mit ihm verbrennen alle Schuldscheine. Der Neffe des Hausherrn stand auf den meisten davon. Er sagt, er sei draußen gewesen.",
+    "gesch": "In einer Villa brennt nachts das Arbeitszimmer aus, und mit ihm verbrennen alle Schuldscheine. Der Neffe des Hausherrn stand auf den meisten davon. Er sagt, er sei draußen gewesen. Im Flur hängt ein Gartenkalender. Beim April steht „Nachtigallen zurück aus Afrika“, beim September „die letzten fort“.", "tipp": "Welches Detail lässt dich an dieser Aussage zweifeln? Tippe den Satz an.",
     "wer": "Aussage des Neffen",
     "luege": 1,
     "saetze": [
@@ -75,12 +75,12 @@
       "Das haben alle gesehen. Es entlastet ihn nur nicht."
      ]
     ],
-    "loes": "Nachtigallen sind Zugvögel. Sie verlassen Europa im Spätsommer, verbringen den Winter in Afrika und kehren erst im April zurück. Im Dezember singt in keinem toskanischen Garten eine Nachtigall. Der Neffe hat sich eine schöne Nacht ausgedacht, nur in der falschen Jahreszeit."
+    "loes": "Der Gartenkalender sagt es: Nachtigallen sind Zugvögel. Sie verlassen Europa im Spätsommer, verbringen den Winter in Afrika und kehren erst im April zurück. Kurz vor Weihnachten passt ihr Gesang nicht in einen toskanischen Garten. Damit ist noch kein Brand gelegt, aber seine schöne Nacht unter den Zypressen glaubt ihm niemand mehr."
    },
    {
     "h": "Das Gesicht im Hof",
     "ort": "Gasthof bei Burgos, Spanien, 30. August 1905",
-    "gesch": "Am Mittag wird der Tag zur Nacht: eine totale Sonnenfinsternis. Aus vielen Ländern sind Neugierige und Astronomen angereist, der Gasthof ist voll. In derselben Nacht räumt jemand die Kasse aus. Ein Gast beschuldigt den Stallknecht.",
+    "gesch": "Am Mittag wird der Tag zur Nacht: eine totale Sonnenfinsternis. Aus vielen Ländern sind Neugierige und Astronomen angereist, der Gasthof ist voll. In derselben Nacht räumt jemand die Kasse aus. Ein Gast beschuldigt den Stallknecht. An der Tür klebt noch der Aushang der Astronomen: „30. August, Neumond. Beginn der Finsternis gegen Mittag.“",
     "wer": "Aussage des Gastes",
     "luege": 4,
     "saetze": [
@@ -97,20 +97,20 @@
       "Die Kasse war schwer. Ein Sack ist möglich."
      ],
      [
-      "Eine Laterne hatte er nicht bei sich.",
+      "Im Hof brannte keine Lampe, und eine Laterne hatte er auch nicht bei sich.",
       "Wer stiehlt, macht selten Licht. Das beweist noch nichts."
      ],
      [
-      "Die Nacht war hell, der Vollmond schien ihm mitten ins Gesicht, und ich erkannte ihn genau.",
+      "Nur der Vollmond beleuchtete sein Gesicht, aber so hell, dass ich ihn genau erkannte.",
       ""
      ]
     ],
-    "loes": "Eine Sonnenfinsternis gibt es nur bei Neumond, denn der Mond muss genau zwischen Sonne und Erde stehen. In der Nacht danach steht er nicht als heller Vollmond am Himmel, die Nacht ist mondlos. Ohne Laterne hätte der Gast im Hof kein Gesicht erkannt. Er hat den Stallknecht erfunden, um von sich abzulenken."
+    "loes": "Eine Sonnenfinsternis gibt es nur bei Neumond, denn der Mond muss genau zwischen Sonne und Erde stehen. So steht es auch auf dem Aushang. In der Nacht danach scheint kein Vollmond, die Nacht ist fast mondlos. Das einzige Licht, das der Gast nennt, gab es also nicht. So hat er den Stallknecht nicht erkannt."
    },
    {
     "h": "Heiligabend in Sankt Petersburg",
     "ort": "Berlin, 28. Dezember 1910",
-    "gesch": "In der Nacht vom 24. auf den 25. Dezember wird bei einem Juwelier eingebrochen. Vier Tage später sitzt ein Vertreter für Uhren auf dem Revier. Er sagt, er sei in jener Nacht weit weg gewesen.",
+    "gesch": "In der Nacht vom 24. auf den 25. Dezember wird bei einem Juwelier eingebrochen. Vier Tage später sitzt ein Vertreter für Uhren auf dem Revier. Er sagt, er sei in jener Nacht weit weg gewesen. In seinem Koffer liegt ein Telegramm mit zwei Stempeln vom selben Tag: aufgegeben in Berlin am 10. Dezember, zugestellt in Sankt Petersburg am 27. November.",
     "wer": "Aussage des Vertreters",
     "luege": 3,
     "saetze": [
@@ -135,7 +135,7 @@
       "Das ginge auf. Die Fahrt dauerte ein bis zwei Tage."
      ]
     ],
-    "loes": "Russland rechnete bis 1918 nach dem alten julianischen Kalender und lag damals 13 Tage zurück. Als in Berlin der 24. Dezember war, schrieb man in Sankt Petersburg erst den 11. Dezember. Heiligabend feierte die Kathedrale erst, als in Berlin schon der 6. Januar war. Der Vertreter war in jener Nacht gar nicht verreist."
+    "loes": "Russland rechnete bis 1918 nach dem alten julianischen Kalender und lag damals 13 Tage zurück, wie die beiden Stempel zeigen. Als in Berlin der 24. Dezember war, schrieb man in Sankt Petersburg erst den 11. Dezember. Heiligabend feierte die Kathedrale erst, als in Berlin schon der 6. Januar war. Dieser Gottesdienst kann für jene Nacht nicht sein Alibi sein."
    }
   ],
   "tipps_h": "So findest du die Lüge schneller",
@@ -180,7 +180,7 @@
   "faq": [
    {
     "q": "Brauche ich Vorwissen?",
-    "a": "Nein. Jede Lüge lässt sich mit Allgemeinwissen und Nachdenken finden. Tippst du daneben, erfährst du, warum dieser Satz stimmen kann."
+    "a": "Nein. Alles, worauf es ankommt, steht im Fall selbst. Lies also auch, was herumliegt oder an der Wand hängt. Tippst du daneben, erfährst du, warum dieser Satz stimmen kann."
    },
    {
     "q": "Kann ich die Rätsel in einer Gruppe spielen?",
@@ -202,7 +202,7 @@
   "lead": "Four statements, four lies. Each one contains exactly one sentence that can’t be true. You don’t need special knowledge, just a sharp mind and about five minutes per case.",
   "btn": "Go to the first case",
   "tipp": "Tap the sentence that can’t be true.",
-  "ja": "Got them. That sentence is a lie.",
+  "ja": "Got it. That sentence can’t be true.",
   "auf": "Show the solution",
   "loes": "Read the solution",
   "ende": "Right on the first try: {n} of {m}.",
@@ -211,7 +211,7 @@
    {
     "h": "The long waltz",
     "ort": "Vienna, autumn 1908",
-    "gesch": "During an evening party, a pearl necklace vanishes from the bedroom. The piano teacher was the only guest away from the others. The maid remembers music in the drawing room, but not how long it played.",
+    "gesch": "During an evening party, a pearl necklace vanishes from the bedroom. The piano teacher was the only guest away from the others. The maid remembers music in the drawing room, but not how long it played. The record’s sleeve is still lying next to the gramophone: “Playing time 3:40 minutes per side.”",
     "wer": "Statement of the piano teacher",
     "luege": 2,
     "saetze": [
@@ -236,12 +236,12 @@
       "True, she confirms it."
      ]
     ],
-    "loes": "A record of that time played for only about three to five minutes a side. Then somebody had to get up, move the needle back and wind the spring. Anyone who claims half an hour of unbroken music without leaving his chair wasn’t in the room."
+    "loes": "It says so on the sleeve: 3:40 minutes per side. Then somebody had to get up, move the needle back and wind the spring. Half an hour of unbroken music without once leaving the chair didn’t happen that evening. His account is disproved. What he really did in that half hour is something he now has to explain."
    },
    {
     "h": "The garden in December",
     "ort": "Near Florence, just before Christmas 1902",
-    "gesch": "One night the study of a villa burns out, and every promissory note in it burns too. Most of them bore the name of the owner’s nephew. He says he was outside.",
+    "gesch": "One night the study of a villa burns out, and every promissory note in it burns too. Most of them bore the name of the owner’s nephew. He says he was outside. A garden calendar hangs in the hallway. April says “nightingales back from Africa,” September says “the last ones gone.”", "tipp": "Which detail makes you doubt this statement? Tap the sentence.",
     "wer": "Statement of the nephew",
     "luege": 1,
     "saetze": [
@@ -266,12 +266,12 @@
       "Everybody saw that. It just doesn’t clear him."
      ]
     ],
-    "loes": "Nightingales are migratory birds. They leave Europe in late summer, spend the winter in Africa and don’t return until April. No nightingale sings in a Tuscan garden in December. The nephew made up a lovely night and set it in the wrong season."
+    "loes": "The garden calendar has the answer: nightingales are migratory birds. They leave Europe in late summer, spend the winter in Africa and don’t return until April. Just before Christmas, their song doesn’t belong in a Tuscan garden. That doesn’t prove he set the fire, but nobody believes in his lovely night under the cypresses anymore."
    },
    {
     "h": "The face in the courtyard",
     "ort": "An inn near Burgos, Spain, August 30, 1905",
-    "gesch": "At midday the day turns to night: a total eclipse of the sun. Onlookers and astronomers have come from many countries, and the inn is full. That same night somebody empties the cash box. One guest accuses the stable hand.",
+    "gesch": "At midday the day turns to night: a total eclipse of the sun. Onlookers and astronomers have come from many countries, and the inn is full. That same night somebody empties the cash box. One guest accuses the stable hand. The astronomers’ notice is still up on the door: “August 30, new moon. Eclipse begins around midday.”",
     "wer": "Statement of the guest",
     "luege": 4,
     "saetze": [
@@ -288,20 +288,20 @@
       "The cash box was heavy. A sack is possible."
      ],
      [
-      "He wasn’t carrying a lantern.",
+      "There was no lamp burning in the courtyard, and he wasn’t carrying a lantern either.",
       "Thieves rarely bring a light. That proves nothing yet."
      ],
      [
-      "It was a bright night, the full moon shone right in his face, and I recognized him clearly.",
+      "Only the full moon lit his face, but so brightly that I recognized him clearly.",
       ""
      ]
     ],
-    "loes": "A solar eclipse only happens at new moon, because the moon has to stand exactly between the sun and the earth. The night that follows can’t have a bright full moon; it is moonless. Without a lantern, the guest couldn’t have recognized a face in the courtyard. He invented the stable hand to draw attention away from himself."
+    "loes": "A solar eclipse only happens at new moon, because the moon has to stand exactly between the sun and the earth. The notice says so, too. There is no full moon the night after; the sky is almost moonless. The only light the guest mentions didn’t exist. That is not how he recognized the stable hand."
    },
    {
     "h": "Christmas Eve in St. Petersburg",
     "ort": "Berlin, December 28, 1910",
-    "gesch": "On the night of December 24 to 25, a jeweler’s shop is broken into. Four days later a traveling watch salesman sits at the police station. He says he was far away that night.",
+    "gesch": "On the night of December 24 to 25, a jeweler’s shop is broken into. Four days later a traveling watch salesman sits at the police station. He says he was far away that night. In his suitcase there is a telegram with two postmarks from the same day: sent from Berlin on December 10, delivered in St. Petersburg on November 27.",
     "wer": "Statement of the salesman",
     "luege": 3,
     "saetze": [
@@ -326,7 +326,7 @@
       "That would work. The journey took one to two days."
      ]
     ],
-    "loes": "Until 1918 Russia kept the old Julian calendar, which by then was 13 days behind. When it was December 24 in Berlin, it was only December 11 in St. Petersburg. The cathedral celebrated Christmas Eve when Berlin had already reached January 6. The salesman hadn’t traveled at all that night."
+    "loes": "Until 1918 Russia kept the old Julian calendar, which by then was 13 days behind, as the two postmarks show. When it was December 24 in Berlin, it was only December 11 in St. Petersburg. The cathedral celebrated Christmas Eve when Berlin had already reached January 6. That service cannot be his alibi for the night in question."
    }
   ],
   "tipps_h": "How to spot the lie faster",
@@ -371,7 +371,7 @@
   "faq": [
    {
     "q": "Do I need any special knowledge?",
-    "a": "No. Every lie can be found with general knowledge and some thought. If you tap the wrong sentence, you learn why it could be true."
+    "a": "No. Everything that matters is in the case itself, so also read what is lying around or hanging on the wall. If you tap the wrong sentence, you learn why it could be true."
    },
    {
     "q": "Can we solve these murder mystery riddles as a group?",
@@ -393,7 +393,7 @@
   "lead": "Quatre dépositions, quatre mensonges. Dans chacune se cache une seule phrase qui ne peut pas être vraie. Aucune connaissance particulière n’est nécessaire, il suffit d’un esprit vif et de cinq minutes environ par enquête.",
   "btn": "Voir la première enquête",
   "tipp": "Touchez la phrase qui ne peut pas être vraie.",
-  "ja": "Bien vu. Cette phrase est un mensonge.",
+  "ja": "Bien vu. Cette phrase ne peut pas être vraie.",
   "auf": "Montrer la solution",
   "loes": "Lire la solution",
   "ende": "Trouvé du premier coup : {n} sur {m}.",
@@ -402,7 +402,7 @@
    {
     "h": "La valse interminable",
     "ort": "Vienne, automne 1908",
-    "gesch": "Pendant une soirée, un collier de perles disparaît de la chambre. Le professeur de piano est le seul à s’être éloigné des autres. La femme de chambre se souvient d’avoir entendu de la musique au salon, mais pas combien de temps.",
+    "gesch": "Pendant une soirée, un collier de perles disparaît de la chambre. Le professeur de piano est le seul à s’être éloigné des autres. La femme de chambre se souvient d’avoir entendu de la musique au salon, mais pas combien de temps. La pochette du disque est encore posée à côté du gramophone : « Durée : 3 min 40 par face ».",
     "wer": "Déposition du professeur de piano",
     "luege": 2,
     "saetze": [
@@ -427,12 +427,12 @@
       "C’est exact, elle le confirme."
      ]
     ],
-    "loes": "Un disque de cette époque ne jouait qu’environ trois à cinq minutes par face. Il fallait ensuite se lever, replacer l’aiguille et remonter le ressort. Celui qui prétend avoir écouté une demi-heure de musique sans pause et sans quitter son fauteuil n’était pas dans la pièce."
+    "loes": "C’est écrit sur la pochette : 3 min 40 par face. Il fallait ensuite se lever, replacer l’aiguille et remonter le ressort. Une demi-heure de musique sans pause, sans jamais quitter le fauteuil, n’a pas pu exister ce soir-là. Son récit est réfuté. Ce qu’il a vraiment fait pendant cette demi-heure, c’est à lui de l’expliquer maintenant."
    },
    {
     "h": "Le jardin en décembre",
     "ort": "Près de Florence, juste avant Noël 1902",
-    "gesch": "Une nuit, le bureau d’une villa brûle, et avec lui toutes les reconnaissances de dette. La plupart portaient le nom du neveu de la maison. Il dit qu’il était dehors.",
+    "gesch": "Une nuit, le bureau d’une villa brûle, et avec lui toutes les reconnaissances de dette. La plupart portaient le nom du neveu de la maison. Il dit qu’il était dehors. Un calendrier de jardinier est accroché dans le couloir. En avril, on y lit « rossignols revenus d’Afrique », en septembre « les derniers sont partis ».", "tipp": "Quel détail vous fait douter de cette déposition ? Touchez la phrase.",
     "wer": "Déposition du neveu",
     "luege": 1,
     "saetze": [
@@ -457,12 +457,12 @@
       "Tout le monde l’a vu. Cela ne l’innocente pas pour autant."
      ]
     ],
-    "loes": "Les rossignols sont des oiseaux migrateurs. Ils quittent l’Europe à la fin de l’été, passent l’hiver en Afrique et ne reviennent qu’en avril. En décembre, aucun rossignol ne chante dans un jardin toscan. Le neveu a inventé une belle nuit, mais il s’est trompé de saison."
+    "loes": "Le calendrier de jardinier donne la réponse : les rossignols sont des oiseaux migrateurs. Ils quittent l’Europe à la fin de l’été, passent l’hiver en Afrique et ne reviennent qu’en avril. Juste avant Noël, leur chant n’a pas sa place dans un jardin toscan. Cela ne prouve pas qu’il a mis le feu, mais plus personne ne croit à sa belle nuit sous les cyprès."
    },
    {
     "h": "Le visage dans la cour",
     "ort": "Une auberge près de Burgos, Espagne, 30 août 1905",
-    "gesch": "À midi, le jour devient nuit : c’est une éclipse totale de Soleil. Curieux et astronomes sont venus de nombreux pays, l’auberge est pleine. La même nuit, quelqu’un vide la caisse. Un client accuse le garçon d’écurie.",
+    "gesch": "À midi, le jour devient nuit : c’est une éclipse totale de Soleil. Curieux et astronomes sont venus de nombreux pays, l’auberge est pleine. La même nuit, quelqu’un vide la caisse. Un client accuse le garçon d’écurie. L’affiche des astronomes est encore collée à la porte : « 30 août, nouvelle lune. Début de l’éclipse vers midi. »",
     "wer": "Déposition du client",
     "luege": 4,
     "saetze": [
@@ -479,20 +479,20 @@
       "La caisse était lourde. Un sac, c’est possible."
      ],
      [
-      "Il n’avait pas de lanterne.",
+      "Aucune lampe ne brûlait dans la cour, et lui non plus n’avait pas de lanterne.",
       "Les voleurs s’éclairent rarement. Cela ne prouve rien encore."
      ],
      [
-      "La nuit était claire, la pleine lune éclairait son visage et je l’ai parfaitement reconnu.",
+      "Seule la pleine lune éclairait son visage, mais si bien que je l’ai parfaitement reconnu.",
       ""
      ]
     ],
-    "loes": "Une éclipse de Soleil ne se produit qu’à la nouvelle lune, car la Lune doit se trouver exactement entre le Soleil et la Terre. La nuit suivante ne peut donc pas être éclairée par la pleine lune, elle est sans lune. Sans lanterne, le client n’aurait reconnu aucun visage dans la cour. Il a inventé cette scène pour détourner les soupçons."
+    "loes": "Une éclipse de Soleil ne se produit qu’à la nouvelle lune, car la Lune doit se trouver exactement entre le Soleil et la Terre. L’affiche le dit aussi. La nuit suivante, il n’y a pas de pleine lune, le ciel est presque sans lune. La seule lumière dont parle le client n’existait donc pas. Ce n’est pas ainsi qu’il a reconnu le garçon d’écurie."
    },
    {
     "h": "Le réveillon à Saint-Pétersbourg",
     "ort": "Berlin, 28 décembre 1910",
-    "gesch": "Dans la nuit du 24 au 25 décembre, une bijouterie est cambriolée. Quatre jours plus tard, un représentant en montres est assis au commissariat. Il dit qu’il était très loin cette nuit-là.",
+    "gesch": "Dans la nuit du 24 au 25 décembre, une bijouterie est cambriolée. Quatre jours plus tard, un représentant en montres est assis au commissariat. Il dit qu’il était très loin cette nuit-là. Dans sa valise se trouve un télégramme portant deux cachets du même jour : déposé à Berlin le 10 décembre, remis à Saint-Pétersbourg le 27 novembre.",
     "wer": "Déposition du représentant",
     "luege": 3,
     "saetze": [
@@ -517,7 +517,7 @@
       "Ce serait possible. Le voyage durait un à deux jours."
      ]
     ],
-    "loes": "Jusqu’en 1918, la Russie suivait l’ancien calendrier julien, qui avait alors 13 jours de retard. Quand Berlin était au 24 décembre, Saint-Pétersbourg n’était qu’au 11. La cathédrale n’a célébré la veillée de Noël que lorsque Berlin en était déjà au 6 janvier. Cette nuit-là, le représentant n’était pas en voyage."
+    "loes": "Jusqu’en 1918, la Russie suivait l’ancien calendrier julien, qui avait alors 13 jours de retard, comme le montrent les deux cachets. Quand Berlin était au 24 décembre, Saint-Pétersbourg n’était qu’au 11. La cathédrale n’a célébré la veillée de Noël que lorsque Berlin en était déjà au 6 janvier. Cette messe ne peut pas être son alibi pour la nuit en question."
    }
   ],
   "tipps_h": "Repérer le mensonge plus vite",
@@ -562,7 +562,7 @@
   "faq": [
    {
     "q": "Faut-il des connaissances particulières ?",
-    "a": "Non. Chaque mensonge se trouve avec de la culture générale et un peu de réflexion. Si vous touchez une autre phrase, vous apprenez pourquoi elle peut être vraie."
+    "a": "Non. Tout ce qui compte se trouve dans l’affaire elle-même. Lisez donc aussi ce qui traîne ou ce qui est accroché au mur. Si vous touchez une autre phrase, vous apprenez pourquoi elle peut être vraie."
    },
    {
     "q": "Peut-on jouer à plusieurs ?",
@@ -584,7 +584,7 @@
   "lead": "Quattro deposizioni, quattro bugie. In ognuna c’è una sola frase che non può essere vera. Non servono conoscenze speciali, bastano una mente sveglia e circa cinque minuti per caso.",
   "btn": "Vai al primo caso",
   "tipp": "Tocca la frase che non può essere vera.",
-  "ja": "Presa. Questa frase è una bugia.",
+  "ja": "Presa. Questa frase non può essere vera.",
   "auf": "Mostra la soluzione",
   "loes": "Leggi la soluzione",
   "ende": "Indovinate al primo colpo: {n} su {m}.",
@@ -593,7 +593,7 @@
    {
     "h": "Il valzer infinito",
     "ort": "Vienna, autunno 1908",
-    "gesch": "Durante un ricevimento sparisce una collana di perle dalla camera da letto. Il maestro di pianoforte è l’unico che si era allontanato dagli altri. La cameriera ricorda della musica in salotto, ma non per quanto tempo.",
+    "gesch": "Durante un ricevimento sparisce una collana di perle dalla camera da letto. Il maestro di pianoforte è l’unico che si era allontanato dagli altri. La cameriera ricorda della musica in salotto, ma non per quanto tempo. Accanto al grammofono c’è ancora la custodia del disco: «Durata 3 minuti e 40 per lato».",
     "wer": "Deposizione del maestro di pianoforte",
     "luege": 2,
     "saetze": [
@@ -618,12 +618,12 @@
       "È vero, lei lo conferma."
      ]
     ],
-    "loes": "Un disco di quell’epoca suonava solo dai tre ai cinque minuti circa per lato. Poi qualcuno doveva alzarsi, riportare indietro la puntina e ricaricare la molla. Chi racconta di mezz’ora di musica senza pause e senza lasciare la poltrona non era in quella stanza."
+    "loes": "È scritto sulla custodia: 3 minuti e 40 per lato. Poi qualcuno doveva alzarsi, riportare indietro la puntina e ricaricare la molla. Mezz’ora di musica senza pause e senza mai lasciare la poltrona, quella sera, non c’è stata. Il suo racconto è smentito. Che cosa abbia fatto davvero in quella mezz’ora, ora deve spiegarlo lui."
    },
    {
     "h": "Il giardino a dicembre",
     "ort": "Vicino a Firenze, poco prima del Natale 1902",
-    "gesch": "Una notte brucia lo studio di una villa, e con lo studio bruciano tutte le cambiali. Quasi tutte portavano il nome del nipote del padrone di casa. Lui dice che era fuori.",
+    "gesch": "Una notte brucia lo studio di una villa, e con lo studio bruciano tutte le cambiali. Quasi tutte portavano il nome del nipote del padrone di casa. Lui dice che era fuori. Nel corridoio è appeso un calendario da giardino. Ad aprile si legge «usignoli tornati dall’Africa», a settembre «partiti gli ultimi».", "tipp": "Quale dettaglio ti fa dubitare di questa deposizione? Tocca la frase.",
     "wer": "Deposizione del nipote",
     "luege": 1,
     "saetze": [
@@ -648,12 +648,12 @@
       "L’hanno visto tutti. Però non basta a scagionarlo."
      ]
     ],
-    "loes": "Gli usignoli sono uccelli migratori. Lasciano l’Europa a fine estate, passano l’inverno in Africa e tornano solo ad aprile. A dicembre nessun usignolo canta in un giardino toscano. Il nipote si è inventato una bella notte, ma ha sbagliato stagione."
+    "loes": "La risposta è nel calendario da giardino: gli usignoli sono uccelli migratori. Lasciano l’Europa a fine estate, passano l’inverno in Africa e tornano solo ad aprile. Poco prima di Natale il loro canto non c’entra nulla con un giardino toscano. Questo non prova che abbia appiccato il fuoco, ma alla sua bella notte sotto i cipressi non crede più nessuno."
    },
    {
     "h": "Il volto nel cortile",
     "ort": "Una locanda vicino a Burgos, Spagna, 30 agosto 1905",
-    "gesch": "A mezzogiorno il giorno diventa notte: è un’eclissi totale di Sole. Curiosi e astronomi sono arrivati da molti Paesi, la locanda è piena. Quella stessa notte qualcuno svuota la cassa. Un ospite accusa lo stalliere.",
+    "gesch": "A mezzogiorno il giorno diventa notte: è un’eclissi totale di Sole. Curiosi e astronomi sono arrivati da molti Paesi, la locanda è piena. Quella stessa notte qualcuno svuota la cassa. Un ospite accusa lo stalliere. Alla porta è ancora attaccato l’avviso degli astronomi: «30 agosto, luna nuova. Inizio dell’eclissi verso mezzogiorno.»",
     "wer": "Deposizione dell’ospite",
     "luege": 4,
     "saetze": [
@@ -670,20 +670,20 @@
       "La cassa era pesante. Un sacco è possibile."
      ],
      [
-      "Non aveva con sé una lanterna.",
+      "Nel cortile non c’era nessuna lampada accesa, e nemmeno lui aveva con sé una lanterna.",
       "Chi ruba di rado accende una luce. Non prova ancora nulla."
      ],
      [
-      "La notte era chiara, la luna piena gli illuminava il volto e l’ho riconosciuto benissimo.",
+      "Solo la luna piena gli illuminava il volto, ma così bene che l’ho riconosciuto subito.",
       ""
      ]
     ],
-    "loes": "Un’eclissi di Sole avviene solo con la luna nuova, perché la Luna deve trovarsi esattamente tra il Sole e la Terra. La notte dopo non può esserci una luna piena luminosa: è una notte senza luna. Senza lanterna l’ospite non avrebbe riconosciuto nessun volto nel cortile. Ha inventato la scena per allontanare i sospetti da sé."
+    "loes": "Un’eclissi di Sole avviene solo con la luna nuova, perché la Luna deve trovarsi esattamente tra il Sole e la Terra. Lo dice anche l’avviso. La notte dopo non c’è luna piena, il cielo è quasi senza luna. L’unica luce di cui parla l’ospite, quindi, non c’era. Non è così che ha riconosciuto lo stalliere."
    },
    {
     "h": "La vigilia a San Pietroburgo",
     "ort": "Berlino, 28 dicembre 1910",
-    "gesch": "Nella notte tra il 24 e il 25 dicembre viene svaligiata una gioielleria. Quattro giorni dopo un rappresentante di orologi siede al commissariato. Dice che quella notte era molto lontano.",
+    "gesch": "Nella notte tra il 24 e il 25 dicembre viene svaligiata una gioielleria. Quattro giorni dopo un rappresentante di orologi siede al commissariato. Dice che quella notte era molto lontano. Nella sua valigia c’è un telegramma con due timbri dello stesso giorno: spedito da Berlino il 10 dicembre, consegnato a San Pietroburgo il 27 novembre.",
     "wer": "Deposizione del rappresentante",
     "luege": 3,
     "saetze": [
@@ -708,7 +708,7 @@
       "I tempi tornano. Il viaggio durava uno o due giorni."
      ]
     ],
-    "loes": "Fino al 1918 la Russia seguiva il vecchio calendario giuliano, che allora era indietro di 13 giorni. Quando a Berlino era il 24 dicembre, a San Pietroburgo era solo l’11. La cattedrale celebrò la vigilia quando a Berlino era già il 6 gennaio. Quella notte il rappresentante non era affatto in viaggio."
+    "loes": "Fino al 1918 la Russia seguiva il vecchio calendario giuliano, che allora era indietro di 13 giorni, come mostrano i due timbri. Quando a Berlino era il 24 dicembre, a San Pietroburgo era solo l’11. La cattedrale celebrò la vigilia quando a Berlino era già il 6 gennaio. Quella funzione non può essere il suo alibi per la notte del furto."
    }
   ],
   "tipps_h": "Come scoprire prima la bugia",
@@ -753,7 +753,7 @@
   "faq": [
    {
     "q": "Servono conoscenze particolari?",
-    "a": "No. Ogni bugia si trova con la cultura generale e un po’ di ragionamento. Se tocchi un’altra frase, scopri perché può essere vera."
+    "a": "No. Tutto quello che conta è scritto nel caso stesso. Leggi quindi anche ciò che è appoggiato in giro o appeso alla parete. Se tocchi un’altra frase, scopri perché può essere vera."
    },
    {
     "q": "Possiamo giocare in gruppo?",
@@ -775,7 +775,7 @@
   "lead": "Cuatro declaraciones, cuatro mentiras. En cada una hay una sola frase que no puede ser cierta. No necesitas conocimientos especiales, solo una mente despierta y unos cinco minutos por caso.",
   "btn": "Ir al primer caso",
   "tipp": "Toca la frase que no puede ser cierta.",
-  "ja": "Bien visto. Esa frase es mentira.",
+  "ja": "Bien visto. Esa frase no puede ser cierta.",
   "auf": "Mostrar la solución",
   "loes": "Leer la solución",
   "ende": "Acertaste a la primera: {n} de {m}.",
@@ -784,7 +784,7 @@
    {
     "h": "El vals interminable",
     "ort": "Viena, otoño de 1908",
-    "gesch": "Durante una velada desaparece un collar de perlas del dormitorio. El profesor de piano fue el único que se apartó de los demás. La sirvienta recuerda música en el salón, pero no cuánto tiempo sonó.",
+    "gesch": "Durante una velada desaparece un collar de perlas del dormitorio. El profesor de piano fue el único que se apartó de los demás. La sirvienta recuerda música en el salón, pero no cuánto tiempo sonó. Junto al gramófono sigue la funda del disco: «Duración: 3 minutos y 40 segundos por cara».",
     "wer": "Declaración del profesor de piano",
     "luege": 2,
     "saetze": [
@@ -809,12 +809,12 @@
       "Es cierto, ella lo confirma."
      ]
     ],
-    "loes": "Un disco de aquella época sonaba apenas de tres a cinco minutos por cara. Luego alguien tenía que levantarse, volver a colocar la aguja y dar cuerda. Quien dice haber oído media hora de música sin pausa y sin dejar el sillón no estaba en esa habitación."
+    "loes": "Lo dice la funda: 3 minutos y 40 segundos por cara. Luego alguien tenía que levantarse, volver a colocar la aguja y dar cuerda. Media hora de música sin pausa y sin dejar el sillón ni una vez no pudo existir aquella noche. Su relato queda desmentido. Lo que hizo de verdad en esa media hora tiene que explicarlo ahora él."
    },
    {
     "h": "El jardín en diciembre",
     "ort": "Cerca de Florencia, poco antes de la Navidad de 1902",
-    "gesch": "Una noche arde el despacho de una villa, y con él arden todos los pagarés. Casi todos llevaban el nombre del sobrino del dueño. Él dice que estaba afuera.",
+    "gesch": "Una noche arde el despacho de una villa, y con él arden todos los pagarés. Casi todos llevaban el nombre del sobrino del dueño. Él dice que estaba afuera. En el pasillo cuelga un calendario de jardín. En abril pone «ruiseñores de vuelta de África»; en septiembre, «se fueron los últimos».", "tipp": "¿Qué detalle te hace dudar de esta declaración? Toca la frase.",
     "wer": "Declaración del sobrino",
     "luege": 1,
     "saetze": [
@@ -839,12 +839,12 @@
       "Todos lo vieron. Pero eso no lo libra de sospechas."
      ]
     ],
-    "loes": "Los ruiseñores son aves migratorias. Dejan Europa a finales del verano, pasan el invierno en África y no vuelven hasta abril. En diciembre no canta ningún ruiseñor en un jardín toscano. El sobrino se inventó una noche hermosa, pero se equivocó de estación."
+    "loes": "La respuesta está en el calendario de jardín: los ruiseñores son aves migratorias. Dejan Europa a finales del verano, pasan el invierno en África y no vuelven hasta abril. Poco antes de Navidad, su canto no encaja en un jardín toscano. Eso no prueba que provocara el incendio, pero en su hermosa noche bajo los cipreses ya no cree nadie."
    },
    {
     "h": "El rostro en el patio",
     "ort": "Una posada cerca de Burgos, España, 30 de agosto de 1905",
-    "gesch": "Al mediodía, el día se vuelve noche: es un eclipse total de Sol. Curiosos y astrónomos han llegado de muchos países y la posada está llena. Esa misma noche alguien vacía la caja. Un huésped acusa al mozo de cuadra.",
+    "gesch": "Al mediodía, el día se vuelve noche: es un eclipse total de Sol. Curiosos y astrónomos han llegado de muchos países y la posada está llena. Esa misma noche alguien vacía la caja. Un huésped acusa al mozo de cuadra. En la puerta sigue pegado el aviso de los astrónomos: «30 de agosto, luna nueva. El eclipse empieza hacia el mediodía».",
     "wer": "Declaración del huésped",
     "luege": 4,
     "saetze": [
@@ -861,20 +861,20 @@
       "La caja pesaba mucho. Lo del saco es posible."
      ],
      [
-      "No llevaba farol.",
+      "En el patio no había ninguna lámpara encendida, y él tampoco llevaba farol.",
       "Quien roba rara vez enciende una luz. Eso todavía no prueba nada."
      ],
      [
-      "La noche era clara, la luna llena le daba en la cara y lo reconocí perfectamente.",
+      "Solo la luna llena le iluminaba la cara, pero tan bien que lo reconocí perfectamente.",
       ""
      ]
     ],
-    "loes": "Un eclipse de Sol solo ocurre con luna nueva, porque la Luna tiene que estar justo entre el Sol y la Tierra. La noche siguiente no puede haber una luna llena brillante: es una noche sin luna. Sin farol, el huésped no habría reconocido ningún rostro en el patio. Inventó la escena para alejar de sí las sospechas."
+    "loes": "Un eclipse de Sol solo ocurre con luna nueva, porque la Luna tiene que estar justo entre el Sol y la Tierra. También lo dice el aviso. La noche siguiente no hay luna llena; el cielo está casi sin luna. La única luz que menciona el huésped no existía. Así no reconoció al mozo de cuadra."
    },
    {
     "h": "Nochebuena en San Petersburgo",
     "ort": "Berlín, 28 de diciembre de 1910",
-    "gesch": "En la noche del 24 al 25 de diciembre roban en una joyería. Cuatro días después, un vendedor de relojes está sentado en la comisaría. Dice que aquella noche se encontraba muy lejos.",
+    "gesch": "En la noche del 24 al 25 de diciembre roban en una joyería. Cuatro días después, un vendedor de relojes está sentado en la comisaría. Dice que aquella noche se encontraba muy lejos. En su maleta hay un telegrama con dos sellos del mismo día: enviado desde Berlín el 10 de diciembre, entregado en San Petersburgo el 27 de noviembre.",
     "wer": "Declaración del vendedor",
     "luege": 3,
     "saetze": [
@@ -899,7 +899,7 @@
       "Los tiempos cuadran. El viaje duraba uno o dos días."
      ]
     ],
-    "loes": "Hasta 1918, Rusia se guiaba por el antiguo calendario juliano, que entonces llevaba 13 días de retraso. Cuando en Berlín era 24 de diciembre, en San Petersburgo era apenas 11. La catedral celebró la Nochebuena cuando en Berlín ya era 6 de enero. Aquella noche el vendedor no estaba de viaje."
+    "loes": "Hasta 1918, Rusia se guiaba por el antiguo calendario juliano, que entonces llevaba 13 días de retraso, como muestran los dos sellos. Cuando en Berlín era 24 de diciembre, en San Petersburgo era apenas 11. La catedral celebró la Nochebuena cuando en Berlín ya era 6 de enero. Esa misa no puede ser su coartada para aquella noche."
    }
   ],
   "tipps_h": "Cómo encontrar antes la mentira",
@@ -944,7 +944,7 @@
   "faq": [
    {
     "q": "¿Necesito conocimientos especiales?",
-    "a": "No. Cada mentira se descubre con cultura general y un poco de reflexión. Si tocas otra frase, te explicamos por qué puede ser cierta."
+    "a": "No. Todo lo que importa está en el propio caso. Lee también lo que está a la vista o cuelga de la pared. Si tocas otra frase, te explicamos por qué puede ser cierta."
    },
    {
     "q": "¿Podemos resolverlos en grupo?",
