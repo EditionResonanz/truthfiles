@@ -1699,7 +1699,7 @@ class Themen:
         out = b['fill'](tpl, l, c)
         if d.get('og'): out = out.replace(f'<meta property="og:image" content="{c["OGIMG"]}">', f'<meta property="og:image" content="{c["OGIMG"]}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
         if d['id'] in WERKZEUG:   # eigenes Werkzeug: eigene Stile und Skripte, bei tafel und sofort beginnt die Seite damit
-            i = d['id']; js = f'<script src="{R}lp/{i}.js?v=1"></script>'
+            i = d['id']; js = f'<script src="{R}lp/{i}.js?v={STAND.get(i + ".js", 1)}"></script>'
             out = out.replace('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'<link rel="stylesheet" href="{R}lp/thema.css?v=1">\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">')
             if i == 'sofort': js += f'\n<script type="module" src="{R}lp/lebend/lebend.js"></script>'
             if i == 'tafel': js = '<img id="tdruck" alt=""><style id="tseite"></style>\n' + js
