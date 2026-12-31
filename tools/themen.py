@@ -24,7 +24,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'geheim': 'geheim/geheim', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 3, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -92,6 +92,7 @@ PLAKAT_WAND = PLAKAT_QUER.replace(',', ' max(100vw, 178svh), ') + ' max(100vw, 1
 REBUS_QUER = '(min-width:900px) and (min-aspect-ratio:5/4),(max-height:500px) and (min-aspect-ratio:3/2)'   # Bilderrätsel: ab hier liegt der Schmuckkasten rechts neben dem Text, sonst darunter
 
 
+GEHEIM_FRONTEN = ('fall4/img/stadt_g.webp', 'fall6/img/stadt_g.webp', 'fall2/img/stadt_g.webp', 'fall3/img/stadt_g.webp', 'fall5/img/stadt_g.webp', 'img/stadt.webp', 'img/gartentor.webp', 'fall5/img/bahnhof_bologna.webp', 'fall2/img/hafen.webp')   # Geheimschrift: Vorderseiten der Postkarten. Reihenfolge nie ändern, sie steht in verschickten Links
 FOLIEN_HOCH = '(max-width:899.9px) and (min-height:500.1px),(max-aspect-ratio:1/1)'   # Präsentationsabend: hier hängt die Leinwand in der Mitte und das Formular darunter, sonst steht es links daneben
 FOLIEN_HOCH_B = '(max-width:700px) 100vw, 700px'
 FOLIEN_GLAS = ('dackel', 'taube', 'gans', 'ente', 'kartoffel', 'stuhl')   # sechs Glasbilder für die Laterne
@@ -132,6 +133,7 @@ class Themen:
         if d['id'] == 'zeitung': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'plakat': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'rebus': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
+        if d['id'] == 'geheim': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'folien': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'jagd': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'raetsel': return f'<a class="btn big" href="#r1">{e(t["btn"])}</a>'
@@ -1551,6 +1553,75 @@ class Themen:
         n_ = LAND[l][0]; daten = {'l': l, 'v': STAND.get('zeitung/druck.js', 1), 'ui': u, 'stile': sti, 'alle': w['name'], 'tiere': w['tiere'], 'los': [w['foto'], w['foto_neu']], 'teilen': w['teilen'], 'tippen': wd['tippen'], 'post': t['post'], 'los0': k['los'],
                                   'werk': {x: w[x] for x in ('film', 'pdf', 'jpg', 'link', 'teilen')}, 'gal': {g: x[0] for g, x in gal['l'].items()}, 'fall': {'a': [x[2] for x in fall['leute']], 'tipps': fall['tipps'], 'ja': fall['ja'], 'lohn': fall['lohn'], 'st': [fall['stempel_ja'], fall['stempel_nein']]}, 'kopf': [y for _, _, _, y in zl['l']], 'rest': sch['rest'], 'orte': orte, 'case': [ort(n_), b['txt'](l, n_)['case_h']]}
         return '\n'.join(aus) + f'\n<script type="application/json" id="zeitung-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
+    def geheim(self, t, l):
+        """Geheimschrift (lp/geheim/): Bühne mit dem Fall in vier Postkarten und der Messingscheibe, Werkstatt für eigene Karten in zwölf Geheimschriften, sprechender Fingerabdruck, zwölf Schubladen mit Anleitung, Maschine zum Aufbrechen, Druckvorlagen, wahre Geschichten.
+        geheim.js bedient die Seite, druck.js und knacken.js laden erst bei Bedarf. Ohne Skript bleiben Texte, Bilder und Druckvorlagen."""
+        B = f'{R}lp/geheim/'; b = self.b; k, fa, lo, w, a, ka, po, fi, la, ma, dr, ti, wa = (t[x] for x in ('kopf', 'fall', 'loes', 'werk', 'art', 'karte', 'post', 'finger', 'laden', 'maschine', 'druck', 'tinte', 'wahr')); US = l == 'en'; ORD = 'cftmkzvbslpe'
+        ort = lambda n: f'../{b["slug"](l, n)}/'; F1 = fa['karten'][0]
+        bild = lambda n, alt, b_, h_, mehr=' loading="lazy"': f'<img src="{B}{n}.webp" alt="{e(alt)}" width="{b_}" height="{h_}"{mehr}>'
+        verw = lambda s: re.sub(r'\[\[([^|\]]+)\|(.+?)\]\]', r'<a href="\1">\2</a>', s)
+        wahl = lambda name, paare, da, kl='gs-wahl': ''.join(f'<label class="{kl}"><input type="radio" name="gs-{name}" value="{e(str(x))}"{" checked" if x == da else ""}><span>{y}</span></label>' for x, y in paare)
+        stufen = lambda i, minus, plus: f'<div class="gs-stufen"><button type="button" class="gs-rund" data-{i}="-1" aria-label="{e(minus)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><p class="gs-stand" id="gs-{i}stand" role="status"></p><button type="button" class="gs-rund" data-{i}="1" aria-label="{e(plus)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'
+
+        # Kopf: das Zimmer bei Nacht, darauf die erste Karte und die Scheibe
+        aus = [f"""<section class="gs-kopf" id="karten"><script>if(/^#g=/.test(location.hash))document.documentElement.classList.add('gs-gastda')</script>
+  <div class="gs-bild"><picture><source media="(max-width:899px)" srcset="{B}bild/zimmer_h.webp" width="1172" height="960"><img src="{B}bild/zimmer.webp" alt="{e(k["alt"])}" width="1920" height="1080" fetchpriority="high"></picture></div>
+  <div class="gs-vorn"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p><p class="gs-wege"><a href="#werkstatt">{e(k["eigen"])}</a><a href="#alphabete">{e(k["alle"])}</a><a href="#maschine">{e(k["knacken"])}</a></p><noscript><p class="gs-ohne">{e(k["ohnejs"])}</p></noscript></div>
+  <div class="gs-fall" data-n="0">
+    <div class="gs-szene"><p class="gs-zeit">{e(F1["zeit"])}</p><p class="gs-ort">{e(k["ort"])}</p><p class="gs-rede">{e(F1["rede"])}</p><p class="gs-dazu" hidden></p><p class="gs-tu nurjs">{e(F1["tu"])}</p></div>
+    <div class="gs-tisch"><div class="gs-feld"><div class="gs-karte"><img class="gs-kbild" src="{B}bild/karte_1.webp" alt="{e(k["karte"])}" width="1240" height="790"><canvas class="gs-blatt"></canvas></div></div>
+      <div class="gs-werkzeug"><div class="gs-brett"><div class="gs-scheibe" style="background-image:url({B}bild/scheibe.webp)"></div></div><p class="gs-meld" role="status"></p><div class="gs-danach" hidden></div></div></div>
+    <p class="gs-hilfen nurjs"><button type="button" class="gs-text" data-f="hilfe">{e(lo["hilfe"])}</button><button type="button" class="gs-text" data-f="loesen" hidden>{e(lo["loesen"])}</button><button type="button" class="gs-text" data-f="neu" hidden>{e(fa["nochmal"])}</button></p>
+  </div>
+</section>"""]
+
+        # Werkstatt: Nachricht, zwölf Streifen, danach die Karte
+        streifen = ''.join(f'<label class="gs-streif" data-art="{x}"><input type="radio" name="gs-art" value="{x}"{" checked" if x == "f" else ""}><span class="gs-sname"><b>{e(a[x][0])}</b> <i>{e(a[x][1])}</i></span><canvas aria-hidden="true"></canvas></label>' for x in ORD)
+        fronten = ''.join(f'<label class="gs-front"><input type="radio" name="gs-bild" value="{i}"{" checked" if not i else ""}><img src="{B}bild/f{i}.webp" alt="{e(x)}" width="240" height="153" loading="lazy"></label>' for i, x in enumerate(t['fronten']))
+        tinten = ''.join(f'<label class="gs-fleck" data-t="{x}"><input type="radio" name="gs-tinte" value="{x}"{" checked" if x == "blau" else ""}><i></i><span class="nurhoer">{e(y)}</span></label>' for x, y in w['tinten'].items()); marken = ''.join(f'<label class="gs-fleck gs-mfarbe" data-m="{x}"><input type="radio" name="gs-marke" value="{x}"{" checked" if x == "rot" else ""}><i></i><span class="nurhoer">{e(y)}</span></label>' for x, y in w['marken'].items())
+        aus.append(f"""<section class="gs-werk" id="werkstatt"><div class="inner"><h2>{e(w["h"])}</h2><p class="lead">{e(w["p"])}</p><noscript><p class="gs-ohne">{e(k["ohnejs"])}</p></noscript>
+  <form class="gs-form nurjs" action="#werkstatt" novalidate autocomplete="off">
+    <div class="gs-oben"><div class="gs-nachricht"><div class="gs-notiz"><label for="gs-text">{e(w["text"])}</label><textarea id="gs-text" maxlength="240" rows="3" spellcheck="false">{e(w["bsp"][0])}</textarea></div><p class="gs-zeile"><button type="button" class="gs-text" data-w="vor">{e(w["vor"])}</button><span class="gs-klein gs-rest" role="status"></span></p></div>
+    <fieldset class="gs-streifen"><legend>{e(w["waehl"])}</legend>{streifen}<p class="gs-zu" role="status" hidden>{e(w["zu"])}. <button type="button" class="gs-text">{e(w["zu_k"])}</button></p></fieldset></div>
+    <div class="gs-post" id="karte"><div class="gs-pbild"><div class="gs-pkarte"><div class="gs-kasten"><div class="gs-dreher"><canvas class="gs-vorne" role="img" aria-hidden="true"></canvas><canvas class="gs-hinten" role="img"></canvas></div><button type="button" class="gs-umknopf" data-w="um" tabindex="-1" aria-hidden="true"></button><button type="button" class="gs-markenknopf" data-w="lage" aria-label="{e(w["lage"])}"></button></div></div><p class="gs-zeile gs-pknoepfe"><button type="button" class="gs-knopf" data-w="um">{e(w["um"])}</button><button type="button" class="gs-knopf" data-w="probe">{e(w["probe"])}</button></p></div>
+      <div class="gs-zettel"><fieldset class="gs-schl"><legend>{e(w["schluessel"])}</legend><div data-nur="c" hidden>{stufen("k", w["weniger"], w["mehr"])}</div><div data-nur="z" hidden>{stufen("n", lo["weniger"], lo["mehr"])}</div><div data-nur="v" hidden><label class="nurhoer" for="gs-w">{e(w["w"])}</label><input id="gs-w" type="text" maxlength="16" value="{e(la["wort"])}" autocapitalize="characters" spellcheck="false"><p class="gs-klein gs-wmeld" role="status">{e(w["w_p"])}</p></div><p class="gs-klein" data-nur="b" hidden>{e(w["b_p"])}</p></fieldset><p class="gs-klein gs-langp" role="status" hidden>{e(w["lang_p"])}</p>
+        <fieldset><legend>{e(w["bild"])}</legend><div class="gs-fronten">{fronten}</div></fieldset>
+        <div class="gs-paar"><fieldset><legend>{e(w["tinte"])}</legend><div class="gs-flecke">{tinten}</div></fieldset><fieldset><legend>{e(w["marke"])}</legend><div class="gs-flecke">{marken}</div></fieldset></div>
+        <div class="gs-lage"><button type="button" class="gs-knopf" data-w="lage">{e(w["lage"])}</button><p role="status">{e(w["lage_h"])}{chr(160) if l == "fr" else ""}: <b></b></p><details><summary class="gs-klein">{e(w["lage_s"])}</summary><p class="gs-klein">{e(w["lage_p"])}</p></details></div>
+        <div class="gs-paar"><p class="gs-ein"><label for="gs-an">{e(w["an"])}</label><input id="gs-an" type="text" maxlength="40" placeholder="{e(w["an_ph"])}"></p><p class="gs-ein"><label for="gs-von">{e(w["von"])}</label><input id="gs-von" type="text" maxlength="40" placeholder="{e(w["von_ph"])}"></p></div>
+        <fieldset><legend>{e(w["hilfe_h"])}</legend><div class="gs-hwahl">{wahl("hilfe", ((i, f"<b>{e(x)}</b> {e(y)}") for i, (x, y) in enumerate(w["hilfe"])), 1)}</div></fieldset>
+        <p class="gs-raus"><button type="button" class="btn big" data-w="link">{e(w["link"])}</button><button type="button" class="gs-knopf" data-w="jpg">{e(w["jpg"])}</button><button type="button" class="gs-knopf" data-w="pdf">{e(w["pdf"])}</button><button type="button" class="gs-knopf" data-w="text">{e(w["text_k"])}</button></p><p class="gs-meld gs-wmeldung" role="status"></p></div></div>
+  </form></div></section>""")
+
+        # Der Fingerabdruck, der reden kann
+        aus.append(f"""<section class="gs-finger" id="fingerabdruck"><div class="inner"><div class="gs-ftext"><h2>{e(fi["h"])}</h2><p class="lead">{e(fi["p"])}</p><div class="nurjs"><p class="gs-zeile gs-flos"><button type="button" class="btn" data-p="halt">{e(lo["halten"])}</button></p><div class="gs-streifband" aria-live="off"><p class="gs-klein">{e(fi["streif"])}</p><canvas aria-hidden="true"></canvas><p class="gs-fklar" role="status"></p></div>
+    <p class="gs-ein"><label for="gs-ftext">{e(fi["text"])}</label><input id="gs-ftext" type="text" maxlength="60" value="{e(fi["bsp"])}"></p><p class="gs-klein gs-fmeld" role="status"></p><p class="gs-zeile"><button type="button" class="gs-knopf" data-p="karte">{e(fi["karte"])}</button><button type="button" class="gs-knopf" data-p="jpg">{e(fi["jpg"])}</button></p></div></div>
+  <div class="gs-fbild">{bild(f"{l}/abdruck", fi["alt"], 700, 900)}</div></div></section>""")
+
+        # Zwölf Schubladen
+        def lade(x):
+            n, z, s = a[x]; tipp = x in 'ftmke' or x == 'l' and l == 'es'
+            return f'<details class="gs-lade" id="{x}-schrift" data-art="{x}"><summary><h3>{e(n)}</h3><span>{e(z)}</span></summary><div class="gs-innen"><p>{e(la["l"][x])}</p><figure>{bild(f"{l}/{t["bilder"][x]}", n + ": " + z, 960, t["hoch"][x])}</figure>' + (f'<div class="gs-lesen nurjs"><p class="gs-klein">{e(la["tipp"])}</p></div>' if tipp else '') + f'<p class="gs-zeile"><a class="gs-knopf nurjs" href="#werkstatt" data-nimm="{x}">{e(la["schreib"])}</a> <span class="gs-klein">{e(la["schwer"].format(s=s))}</span></p></div></details>'
+        aus.append(f"""<section class="gs-schrank" id="alphabete"><div class="inner"><h2>{e(la["h"])}</h2><p class="lead">{e(la["p"])}</p><div class="gs-laden">{"".join(map(lade, ORD))}</div></div></section>""")
+
+        # Die Maschine
+        aus.append(f"""<section class="gs-maschine" id="maschine"><div class="inner"><h2>{e(ma["h"])}</h2><p class="lead">{e(ma["p"])}</p><noscript><p class="gs-ohne">{e(k["ohnejs"])}</p></noscript><form class="gs-mform nurjs" action="#maschine" novalidate autocomplete="off"><label for="gs-roh">{e(ma["text"])}</label><textarea id="gs-roh" rows="4" maxlength="2000" placeholder="{e(ma["ph"])}" spellcheck="false" autocapitalize="characters"></textarea><p class="gs-klein">{e(ma["bsp_h"])}</p><div class="gs-beispiele gs-mbsp"></div><p class="gs-zeile"><button type="submit" class="btn big">{e(ma["los"])}</button></p><div class="gs-walzen" aria-hidden="true" hidden></div><p class="gs-meld" role="status"></p><div class="gs-funde"></div><p class="gs-klein">{verw(e(ma["zeichen"]))}</p></form></div></section>""")
+
+        # Druckvorlagen und Geheimtinte
+        datei = lambda i, f: f'{B}{l}/{dr["datei"][i]}-{f}.pdf'; reihe = ('letter', 'a4') if US else ('a4', 'letter')
+        vor = ''.join(f'<li><a href="{datei(i, reihe[0])}" tabindex="-1" aria-hidden="true">{bild(f"{l}/v_{i}", "", 480, 679 if not US else 621)}</a><div><h3>{e(h)}</h3><p>{e(p)}</p><p class="gs-pdfs">' + ' '.join(f'<a href="{datei(i, f)}" download aria-label="{e(h)}, PDF, {e(dr[f])}">PDF, {e(dr[f])}</a>' for f in reihe) + '</p></div></li>' for i, h, p in dr['l'])
+        aus.append(f"""<section class="band paper gs-druck" id="drucken"><div class="inner"><h2>{e(dr["h"])}</h2><ul class="gs-vorlagen">{vor}</ul></div></section>
+<section class="gs-kueche" id="geheimtinte"><div class="inner"><h2>{e(ti["h"])}</h2><p class="lead">{e(ti["p"])}</p><div class="gs-kreihe"><div class="gs-wachs nurjs"><canvas role="img" aria-label="{e(ti["aria"])}"></canvas><button type="button" class="gs-text">{e(ti["neu"])}</button></div><ol class="gs-rezepte">{"".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in ti["l"])}</ol></div></div></section>""")
+
+        # Wahre Geschichten
+        quell = lambda q: '\u00a0· '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in q)
+        aus.append(f"""<section class="band gs-wahr" id="geschichte"><div class="inner"><div class="gs-wkopf"><h2>{e(wa["h"])}</h2><p class="lead">{e(wa["p"])}</p></div><ol class="gs-jahre" role="list">{"".join(f"<li>{bild("bild/w_" + n, x, 720, 530)}<b>{e(j)}</b><h3>{e(h)}</h3><p>{e(p)}</p></li>" for (j, h, p), (n, x) in zip(wa["l"], wa["b"]))}</ol>
+  <div class="gs-wende"><p class="gs-quellen">{e(wa["quellen"])} {quell(wa["q"])}</p>
+  <details class="gs-aufl" id="wahr" data-nosnippet><summary><b>{e(wa["fall_h"])}</b> <span>{e(wa["fall_p"])}</span></summary>{bild("bild/w_geld", "", 720, 530)}{"".join(f"<p>{e(x)}</p>" for x in wa["fall"])}<p class="gs-quellen">{e(wa["quellen"])} {quell(wa["q2"])}</p></details><p class="gs-klein">{e(t["klein"])}</p></div></div></section>""")
+        n_ = LAND[l][0]; st = lambda n: STAND.get(f'geheim/{n}.js', 1)
+        daten = {'l': l, 'spiel': [self.los(l, LAND[l][0]), self.b['txt'](l, LAND[l][0])['case_h']], 'v': {x: st(x) for x in ('abdruck', 'druck', 'knacken')}, 'kopf': {x: k[x] for x in ('scheibe', 'links', 'rechts', 'stand')}, 'fall': fa, 'loes': lo, 'art': a, 'werk': {x: w[x] for x in w if x not in ('h', 'p')}, 'karte': ka, 'fronten': t['fronten'], 'post': po, 'finger': fi, 'laden': {x: la[x] for x in ('weg', 'leer', 'neu', 'tipp', 'zu', 'zu_k')}, 'maschine': {x: ma[x] for x in ma if x not in ('h', 'p', 'text', 'ph', 'bsp_h', 'zeichen')}, 'tinte': ti['versteckt'], 'pinsel': ti['pinsel'], 'seite': t['seite'], 'seite_h': t['seite_h'], 'bilder': [R + x for x in GEHEIM_FRONTEN]}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="geheim-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
+
     # ---------- Seiten mit eigenem Werkzeug (tafel, raetsel, sofort): eigene Dateien lp/<id>.css und lp/<id>.js ----------
     def tafel(self, t, l):
         u = t['ui']; tb = lambda tu, k, x='': f'<button class="tb{x}" type="button" data-tu="{tu}">{e(u[k])}</button>'
@@ -1684,7 +1755,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'plakat': self.plakat, 'zeitung': self.zeitung, 'folien': self.folien, 'jagd': self.jagd, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'plakat': self.plakat, 'zeitung': self.zeitung, 'folien': self.folien, 'geheim': self.geheim, 'jagd': self.jagd, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -1743,6 +1814,11 @@ class Themen:
             B = f'{R}lp/rebus/bild/'; hin = lambda x, n, k, s: f'<link rel="preload" href="{B}{x}_{n[0]}.webp" as="image" imagesrcset="{", ".join(f"{B}{x}_{w}.webp {w}w" for w in n)}" imagesizes="{s}" media="{k}" fetchpriority="high">'
             hochkant = '(max-width:899.9px) and (min-height:500.1px),(max-aspect-ratio:124/100),(max-height:500px) and (max-aspect-ratio:299/200)'
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin('kasten', (760, 1144), hochkant, '100vw') + '\n' + hin('tisch', (1280, 1600, 1984), REBUS_QUER, 'max(100vw, 178svh)'), out, count=1)
+        if d['id'] == 'geheim':   # die Seite beginnt mit der ersten Karte auf dem Tisch
+            B = f'{R}lp/geheim/'; out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S)
+            out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{B}bild/zimmer_h.webp" as="image" media="(max-width:899px)" fetchpriority="high"><link rel="preload" href="{B}bild/zimmer.webp" as="image" media="(min-width:900px)" fetchpriority="high">', out, count=1)
+            out = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', lambda m: m[1] + re.sub(r'\[\[#?\w+\|([^\]]+)\]\]', r'\1', m[2]) + m[3], out, flags=re.S); out = re.sub(r'\[\[(#?\w+)\|([^\]]+)\]\]', lambda m: f'<a href="{m[1] if m[1][0] == "#" else "../" + self.weg(m[1], l)}">{m[2]}</a>', out)   # [[ziel|Text]] in den Antworten wird zum Verweis
+            h2 = f'<h2 class="rv">{e(d[l]["schluss_h"])}</h2>'; assert out.count(h2) == 1; out = out.replace(h2, h2 + f'\n  <p class="lead rv">{e(d[l]["schluss_p"])}</p>')
         if d['id'] == 'folien':   # die Seite beginnt mit dem Wohnzimmer und der Leinwand
             B = f'{R}lp/folien/bild/'; hin = lambda n, k, s: f'<link rel="preload" href="{B}{n[0][0]}.webp" as="image" imagesrcset="{", ".join(f"{B}{x}.webp {w}w" for x, w in n)}" imagesizes="{s}" media="{k}" fetchpriority="high">'
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin([('abend_hoch_760', 760), ('abend_hoch', 1080)], FOLIEN_HOCH, FOLIEN_HOCH_B) + '\n' + hin([('abend_breit_1280', 1280), ('abend_breit', 1920), ('abend_breit_2560', 2560)], '(min-width:900px) and (min-aspect-ratio:1001/1000),(max-height:500px) and (min-aspect-ratio:1001/1000)', '100vw'), out, count=1)
