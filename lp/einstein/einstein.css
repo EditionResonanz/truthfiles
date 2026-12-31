@@ -95,6 +95,10 @@ body:has(.langbar) .estart{padding-top:calc(84px + var(--sprachschild,62px))}
 .efuss [aria-pressed=true]{background:#5b3a20;color:#fff3dc}
 .ezu{position:absolute;right:4px;top:6px;width:46px;height:46px;border:0;background:none;color:#3a2413;cursor:pointer}
 .ezu svg{display:block;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media (min-width:640px){.efach .viele{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.efach .enummer{min-height:46px;padding:0;background:#1b140f}
+.efach .enummer b{margin:0;font:700 19px/1 var(--serif)}
+.eende .elohn{margin-top:6px;font:700 18px/1.4 var(--serif);color:#8a1717}
 .efach .efalsch{margin-top:10px;font:600 16px/1.4 var(--sans);color:#8a1717}
 
 /* ---------- Notizbuch des Nachtwächters ---------- */

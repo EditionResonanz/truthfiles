@@ -27,7 +27,7 @@
 "text": ["November 1904, elf Uhr nachts, Nebel. Es ist deine erste Nacht allein in der Apotheke.", "Der alte Apotheker ist um acht gegangen. Die Ladentür hat er abgeschlossen und den Schlüssel versteckt. Auf der Theke liegt ein Brief für dich.", "Dann läutet die Nachtglocke."],
 "laden": "Drinnen wird Licht gemacht …", "an": "Eintreten", "weiter": "Weiterspielen", "neu": "Von vorn beginnen", "raus": "Zurück zur Seite",
 "finger": "Wischen: umsehen. Antippen: hingehen.", "maus": "Ziehen: umsehen. Klicken: hingehen. Pfeiltasten gehen auch.",
-"nicht": "Dieses Gerät kann den Raum leider nicht zeigen. Versuch es am Handy oder mit einem anderen Browser.", "fehler": "Der Raum hat sich nicht öffnen lassen. Prüf die Verbindung und versuch es noch einmal.", "nochmal": "Noch einmal versuchen"
+"nicht": "Für diese Apotheke braucht dein Browser 3D-Grafik. Du kannst hier direkt mit dem Hotel Oktave weiterrätseln.", "hotel": "Zum Hotel Oktave", "fehler": "Der Raum hat sich nicht öffnen lassen. Prüf die Verbindung und versuch es noch einmal.", "nochmal": "Noch einmal versuchen"
 },
 "ziel": {"tuer": "Sieh nach, wer läutet.", "beides": "Finde den Türschlüssel und mische die Arznei.", "arznei": "Den Schlüssel hast du. Mische die Arznei.", "schluessel": "Die Arznei ist fertig. Finde den Schlüssel.", "auf": "Schließ ihr auf."},
 "k": {
@@ -96,7 +96,7 @@
 "blau": "Nur die blaue Schrift, abgeschrieben:", "oben": "Obere Reihe", "unten": "Untere Reihe", "schluessel": "Der Türschlüssel", "paket": "Das Päckchen mit dem Brusttee"
 },
 "tipp": {
-"h": "Tipps", "p": "Tipps kosten keine Zeit. Am Ende steht nur, wie viele es waren.", "n": "Tipp {n} von 3 zeigen", "wo": "Zeig mir, wo", "keine": "Geh zur Ladentür und sieh nach, wer läutet. Danach helfe ich dir hier weiter.", "steckt": "Steckst du fest? Oben rechts gibt es Tipps.",
+"h": "Tipps", "p": "Tipps kosten keine Zeit. Am Ende steht nur, wie viele es waren.", "n": "Tipp {n} von 3 zeigen", "wo": "Zeig mir, wo", "keine": "Geh zur Ladentür und sieh nach, wer läutet. Danach helfe ich dir hier weiter.", "rat": {"brief": "Der alte Apotheker hat dir etwas auf der Theke hinterlassen.", "karte": "Aus der Uhr ist etwas gefallen. Schau dort noch einmal nach.", "auf": "An der Ladentür wartet noch jemand. Schließ auf."}, "steckt": "Steckst du fest? Oben rechts gibt es Tipps.",
 "steuer": "Steuerung",
 "r": {
 "rueck": ["Die Rückseite des Briefs", "Rot verschwindet dort, wo alles rot ist. Wo in diesem Raum ist alles rot?", "Im Durchgang neben dem Kräuterschrank steht eine rote Glaskugel.", "Halte die Rückseite des Briefs hinter die Glaskugel und schieb ihn hin und her, bis du jede Zeile gelesen hast."],
@@ -111,7 +111,7 @@
 "anhaenger": "Am Schlüssel hängt ein Zettel. Du liest ihn erst jetzt.",
 "zettel": "Wenn du das liest, hat es geläutet, und du hast aufgemacht. Mehr muss ein Apotheker nicht können. Den Schlüssel behältst du.",
 "h": "Du hast um {z} aufgeschlossen.",
-"bilanz": ["Gespielt", "Tipps", "Fehlgriffe"], "minuten": "{n} Min.",
+"bilanz": ["Gespielt", "Tipps", "Strafminuten"], "minuten": "{n} Min.",
 "teilen": "Ergebnis teilen", "kopiert": "Kopiert. Du kannst es jetzt einfügen.",
 "teiltext": "🔔 Die Nachtglocke: Ich habe um {z} aufgeschlossen. {t} Bist du früher an der Tür?",
 "tipps0": "Ohne einen einzigen Tipp.", "tipps1": "Mit einem Tipp.", "tippsn": "Mit {n} Tipps.",

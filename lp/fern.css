@@ -61,6 +61,9 @@
 .znamen button.hat{background:#8e1b1b;border-color:#b32a2a;color:#fff6e6;text-decoration:none}
 .znamen button.hat span{color:#f3d9c4}
 .zant{min-height:3.2em;margin:20px auto 0!important;max-width:36em;font:700 20px/1.45 var(--serif);color:#f3ead8!important}
+.zauf{margin:22px auto 0;text-align:center}
+.zauf[hidden]{display:none}
+.zloes:focus{outline:0}
 .zloes{max-width:46em;margin:clamp(34px,4vw,54px) auto 0}
 .zloes .zvor{margin-top:10px;color:#dccfb9}
 .zloes .zja{font:900 clamp(30px,4vw,54px)/1.08 var(--serif);color:#fbf3e2}

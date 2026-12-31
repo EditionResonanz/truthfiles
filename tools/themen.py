@@ -25,14 +25,17 @@ STIMMEN = [
 
 # Seiten mit eigenem Werkzeug
 EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
-STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 2, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
+STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 3, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
 SOFORT_BILD = ['fall2/img/stadt', 'fall2/img/varietee', 'fall2/img/praxis', 'fall2/img/gericht']
-STAND.update({'valentin': 3, 'fern': 2})   # Bildverweise auf die Briefseiten
+STAND.update({'valentin': 3, 'fern': 3, 'fern.js': 2})   # Bildverweise auf die Briefseiten
 STAND.update({'tag': 3, 'tag.js': 2})   # Rätsel des Tages: lp/tag.css und lp/tag.js. Eigene Skripte zählen getrennt von der CSS-Datei, Schlüssel mit .js
+STAND.update({'jagd/jagd': 2, 'jagd/werk.js': 2, 'jagd/druck.js': 2, 'jagd/texte.js': 2})   # Schatzsuche: zweite Route mit demselben Ziel, doppelte Verstecke
+STAND.update({'flucht/flucht': 2, 'flucht/flucht.js': 2})   # Nachtglocke: Tipps für alles, was herumliegt, und ein Weg ohne 3D
+STAND.update({'sofort': 2, 'sofort.js': 2, 'logik/logik.js': 2, 'einstein/einstein.js': 2, 'rebus/rebus.js': 2})   # Madame Vesper: Bilanz mit Auflösung; Einstein: Kopf und Zusatzfrage je Rätsel; Bilderrätsel: Ersatzschreibweise
 STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die rechte Spalte dem Sprachschild Platz
-STAND.update({'logik/logik': 2, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
+STAND.update({'logik/logik': 3, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
 MUSEUM = {'A': (90, 90, 340, 240), 'B': (430, 90, 340, 240), 'C': (770, 90, 340, 240), 'D': (90, 330, 255, 240), 'H': (345, 330, 510, 240), 'E': (855, 330, 255, 240), 'F': (90, 570, 340, 240), 'P': (430, 570, 340, 240), 'G': (770, 570, 340, 240)}
 MUSEUMSTUEREN = (('AB', 430, 182, 90, 80), ('AH', 359, 330, 0, -80), ('AD', 189, 330, 0, 80), ('BH', 572, 330, 0, -80), ('CH', 840, 330, 180, 80), ('CE', 1010, 330, 180, -80), ('DH', 345, 478, 270, -80), ('EH', 855, 422, 90, -80), ('FH', 359, 570, 0, 80), ('HP', 572, 570, 0, 80), ('GH', 840, 570, 180, -80), ('FP', 430, 662, 90, 80), ('GP', 770, 662, 90, -80))
@@ -138,7 +141,7 @@ class Themen:
         if d['id'] == 'tag': return f'<a class="btn big" href="#tag">{e(t["btn"])}</a>'
         if d['id'] == 'hoeren': return f'<a class="btn big" href="{self.los(d["ton"], 2)}">{e(t["btn"])}</a>'
         if d['id'] in ('schwer', 'einstein', 'logik', 'brief', 'siegel', 'falt'): return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(t["btn"])}</a>'
-        if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
+        if d['id'] == 'flucht': return f'<button class="btn big nurjs" type="button" data-flucht="{e(t["btn"])}" data-weiter="{e(t["weiter"])}" data-spiel="{e(self.los(l, LAND[l][0]))}" data-hotel="../{self.weg("schloss", l)}#raetsel" data-store="{e(self.b["PLAY_URL"])}">{e(t["btn"])}</button>'
         return f'<a class="btn big" href="{self.los(l)}">{e(t["btn"])}</a>'
 
     # ---------- der eigene Teil je Thema ----------
@@ -303,7 +306,7 @@ class Themen:
             return (f'<article class="zh z{h}"><header><h3>{e(r[h + "_h"])}</h3><p>{e(r[h + "_d"])}</p></header>'
                     f'<button class="btn nurjs" type="button" data-nimm="{h}">{e(r[h + "_btn"])}</button><dl>{zeilen}</dl></article>')
         namen = ''.join(f'<button type="button">{e(x["n"])}<span>{e(x["b"])}</span></button>' for x in r['leute'])
-        daten = json.dumps({'t': r['taeter'], 'f': [x.get('f', '') for x in r['leute']], 'ja_w': r['ja_w'], 'ja_p': r['ja_p'], 'ganz': r['loes'], 'kopiert': r['kopiert'],
+        daten = json.dumps({'t': r['taeter'], 'f': [x.get('f', '') for x in r['leute']], 'verdacht': r['verdacht'], 'ja_w': r['ja_w'], 'ja_p': r['ja_p'], 'ganz': r['loes'], 'kopiert': r['kopiert'],
                             'l': {x: {'u': self.url(d, x), 'w': d[x]['r']['brief_w'], 'p': d[x]['r']['brief_p']} for x in self.L}}, ensure_ascii=False).replace('<', '\\u003c')
         reihe = [l] + [x for x in self.L if x != l]
         opt = ''.join(f'<option value="{x}">{e(T[x]["name"])}</option>' for x in reihe)
@@ -332,7 +335,7 @@ class Themen:
       <div class="zfrage">
         <h3>{e(r["frage"])}</h3><p>{e(r["frage_p"])}</p>
         <div class="znamen nurjs">{namen}</div>
-        <p class="zant nurjs" role="status"></p>
+        <p class="zant nurjs" role="status"></p><p class="zauf nurjs" hidden><button type="button" class="btn big">{e(r["auf"])}</button></p>
         <div class="zloes" hidden><p class="zja">{e(r["ja"])}</p><p class="zvor">{e(r["ja_vor"])}</p><p class="zsatz"></p><details><summary>{e(r["loes_h"])}</summary><p>{e(r["loes"])}</p></details></div>
         <noscript><details><summary>{e(r["loes_h"])}</summary><p>{e(r["loes"])}</p></details></noscript>
       </div>
@@ -787,7 +790,7 @@ class Themen:
         bilder = {'schwer': 'lp/schwer/hafen_g', 'tag': 'lp/tag/titel', 'flucht': 'lp/flucht/seite/tuer_q'}; x = t['mehr']
         aus.append(f'<section class="band"><div class="inner"><h2 class="rv">{e(x["h"])}</h2><ul class="emehr">' + ''.join(f'<li class="rv"><a href="../{self.weg(k, l)}"><img src="{R}{bilder[k]}.webp" alt="" width="1280" height="720" loading="lazy"><h3>{e(h)}</h3><p>{e(p)}</p></a></li>' for k, h, p in x['l']) + '</ul></div></section>')
         daten = {'l': l, 'ui': {k: v for k, v in u.items() if k not in ('alt', 'stufen', 'tu')}, 'dinge': n, 'namen': t['reihen'], 'btn': t['btn'], 'los': self.los(l, LAND[l][0]), 'fenster': d['fenster'], 'bogen': d['bogen'], 'glas': d['glas'],
-                 'stufen': {s: {**{k: x[k] for k in ('n', 'namen', 'reihen', 'frage', 'falsch', 'hinweise', 'loesung', 'kette')}, **{k: t['stufen'][s][k] for k in ('h', 'f', 'ende', 'schild') if k in t['stufen'][s]}, 'gruende': {k.split('.')[1]: v for k, v in t['gruende'].items() if k.startswith(s + '.')}, 'luege': t['luege'] if x['falsch'] else 0} for s, x in S.items()}}
+                 'stufen': {s: {**{k: x[k] for k in ('n', 'namen', 'reihen', 'frage', 'falsch', 'hinweise', 'loesung', 'kette')}, **{k: t['stufen'][s][k] for k in ('h', 'f', 'ende', 'schild') if k in t['stufen'][s]}, 'kopf': t['kopf'].get(s, [t['h1'], t['lead']]), 'zusatz': t['zusatz'].get(s, 0), 'gruende': {k.split('.')[1]: v for k, v in t['gruende'].items() if k.startswith(s + '.')}, 'luege': t['luege'] if x['falsch'] else 0} for s, x in S.items()}}
         return '\n'.join(aus) + f'\n<script type="application/json" id="einstein-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
 
     def brief(self, t, l):
@@ -1418,7 +1421,7 @@ class Themen:
     <fieldset class="jg-frage"><legend>{e(u["anlass"])}</legend><div class="jg-tags">{anlass}</div></fieldset>
     <fieldset class="jg-frage"><legend>{e(u["stufe"])}</legend><div class="jg-stufen">{stufen}</div></fieldset>
     <fieldset class="jg-frage jg-wer"><legend>{re.sub(r"[A-Za-z]+-vous", r'<span class="jg-fest">\g<0></span>', e(u["zeugen"]))}</legend><p class="jg-dazu">{e(u["zeugen_p"])}</p>
-      <div class="jg-leiste"><b class="jg-zahl" role="status"></b><button type="button" class="jg-knopf" data-tat="losen">{e(u["losen"])}</button><button type="button" class="jg-knopf" data-tat="mischen">{e(u["mischen"])}</button><button type="button" class="jg-text" data-tat="leeren">{e(u["leeren"])}</button></div>
+      <div class="jg-leiste"><b class="jg-zahl" role="status"></b><button type="button" class="jg-knopf" data-tat="losen">{e(u["losen"])}</button><button type="button" class="jg-knopf" data-tat="mischen">{e(u["mischen"])}</button><button type="button" class="jg-knopf" data-tat="zweite">{e(u["zweite"])}</button><button type="button" class="jg-text" data-tat="leeren">{e(u["leeren"])}</button></div><p class="jg-meld jg-neu" role="status"></p>
       <div class="jg-raeume">{raeume}</div>
       <details class="jg-eigen"><summary>{e(u["eigen"])}</summary><div><p class="jg-feld"><label for="jg-en">{e(u["eigen_n"])}</label><input id="jg-en" type="text" maxlength="28" placeholder="{e(u["eigen_n_ph"])}"></p><p class="jg-feld"><label for="jg-et">{e(u["eigen_t"])}</label><textarea id="jg-et" rows="3" maxlength="260" placeholder="{e(u["eigen_t_ph"])}"></textarea></p><p><button type="button" class="jg-knopf" data-tat="eigen">{e(u["eigen_ok"])}</button> <span class="jg-meld" role="status"></span></p></div></details></fieldset>
     <fieldset class="jg-frage"><legend>{e(u["texte"])}</legend><div class="jg-paar">{feld("name", u["name"], u["name_ph"], 30)}{feld("von", u["von"], u["von_ph"], 30)}</div>
@@ -1584,7 +1587,7 @@ class Themen:
             return f'''<section class="band raet" id="r{n}"><div class="inner">
   <div class="rbild rv"><img src="{R}{bild}.webp" alt="" width="1280" height="960" loading="lazy"><h2>{e(f["h"])}</h2><p class="rort">{e(f["ort"])}</p><p class="rgesch">{e(f["gesch"])}</p></div>
   <div class="protokoll rv"><h3>{e(f["wer"])}</h3><ol>{saetze}</ol>
-    <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(t["tipp"])}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
+    <p class="rant nurjs" role="status" data-ja="{e(t["ja"])}">{e(f.get("tipp", t["tipp"]))}</p><button class="rknapp nurjs" type="button" data-auf>{e(t["auf"])}</button>
     <details class="rloes"><summary>{e(t["loes"])}</summary><p>{e(f["loes"])}</p></details></div>
 </div></section>'''
         tipps = ''.join(f'<div class="rv"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t['tipps']); tag, zw = next(x for x in self.D if x['id'] == 'tag')[l]['auf_raetsel'], next(x for x in self.D if x['id'] == 'schwer')[l]
@@ -1696,7 +1699,7 @@ class Themen:
         out = b['fill'](tpl, l, c)
         if d.get('og'): out = out.replace(f'<meta property="og:image" content="{c["OGIMG"]}">', f'<meta property="og:image" content="{c["OGIMG"]}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
         if d['id'] in WERKZEUG:   # eigenes Werkzeug: eigene Stile und Skripte, bei tafel und sofort beginnt die Seite damit
-            i = d['id']; js = f'<script src="{R}lp/{i}.js?v=1"></script>'
+            i = d['id']; js = f'<script src="{R}lp/{i}.js?v={STAND.get(i + ".js", 1)}"></script>'
             out = out.replace('<link rel="stylesheet" href="../../lp/thema.css?v=1">', f'<link rel="stylesheet" href="{R}lp/thema.css?v=1">\n<link rel="stylesheet" href="{R}lp/{i}.css?v={STAND.get(i, 1)}">')
             if i == 'sofort': js += f'\n<script type="module" src="{R}lp/lebend/lebend.js"></script>'
             if i == 'tafel': js = '<img id="tdruck" alt=""><style id="tseite"></style>\n' + js

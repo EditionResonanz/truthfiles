@@ -170,10 +170,10 @@
     "k": "Gagnon",
     "b": "näht in der Korsettfabrik",
     "an": "Liebe Post,",
-    "t": ["Schnee bis zur Fensterbank, und Sie kommen trotzdem, wie immer. Darum habe ich Ihnen von gestern eine Brioche aufgehoben. Die anderen hingen an den Türklinken, wie jeden Sonntag. (Nummer 6 hat die mit den meisten Rosinen. Kein Wort darüber!)"],
+    "t": ["Schnee bis zur Fensterbank, und Sie kommen trotzdem, wie immer. Darum habe ich Ihnen von gestern eine Brioche aufgehoben. Sonntags habe ich nie frei: Ab fünf backe ich für das ganze Haus, danach kommen die Brioches an die Türklinken. (Nummer 6 hat die mit den meisten Rosinen. Kein Wort darüber!)"],
     "u": "D. Gagnon",
     "x": 3,
-    "ja": "Sonntags Pause? Gerade dann hängt sie ihre Brioches an die Türklinken, auch an deine.",
+    "ja": "Sonntags Pause? Sie schreibt es selbst: Da hat sie nie frei. Sie backt und hängt ihre Brioches an die Türklinken, auch an deine.",
     "nein": {"0": "Sie kommt jeden Morgen auf dem Weg zur Fabrik an deiner Tür vorbei.", "1": "Außer „Guten Morgen“ hörst du nie etwas von ihr. Den Rest sagt sie mit Rosinen.", "2": "Sie hat schon hier gewohnt, als du eingezogen bist.", "4": "Sie ist in Québec aufgewachsen. Da braucht es mehr als das hier."}
    },
    {
@@ -192,10 +192,10 @@
     "k": "Sprague",
     "b": "arbeitet im Telefonamt",
     "an": "Liebe Post,",
-    "t": ["ich wohne erst seit Neujahr hier und kenne Ihren Schritt im Flur schon. Gestern habe ich den halben Vormittag darauf gehorcht, bis mir einfiel, dass Sonntag war. So weit ist es mit mir gekommen, und alles wegen eines Briefes aus Boston. Ist er heute dabei?"],
+    "t": ["ich bin erst an Neujahr eingezogen und kannte hier niemanden. Ihren Schritt im Flur kenne ich schon. Gestern habe ich den halben Vormittag darauf gehorcht, bis mir einfiel, dass Sonntag war. So weit ist es mit mir gekommen, und alles wegen eines Briefes aus Boston. Ist er heute dabei?"],
     "u": "Harriet Sprague",
     "x": 2,
-    "ja": "Elf Jahre? Sie ist an Neujahr eingezogen. Das sind sechs Wochen.",
+    "ja": "Elf Jahre? Vor Neujahr kannte sie hier niemanden. Das sind sechs Wochen.",
     "nein": {"0": "Ihre Tür liegt deiner gegenüber, und sie geht früh aus dem Haus.", "1": "Mehr als „Guten Morgen“ habt ihr zwei bisher nicht geredet.", "3": "Gestern saß sie in ihrem Zimmer und horchte. An deiner Tür war sie nicht.", "4": "Sie läuft sogar bei Schneesturm zu Fuß zum Telefonamt."}
    },
    {
@@ -314,7 +314,7 @@
    "r": [
     ["meer", "Briefe auf See", ["Sie wohnt in New York, er in Le Havre. Jeden Mittag legt in New York ein Schiff mit einem Brief von ihr ab und im selben Augenblick in Le Havre eins mit einem Brief von ihm. Die Überfahrt dauert genau sieben Tage.", "Wie vielen seiner Schiffe begegnet eins von ihren? Zähl auch das mit, das gerade anlegt, wenn ihres ablegt, und das, das gerade ablegt, wenn ihres ankommt."], "Wenn ihr Schiff ablegt, sind seine Briefe aus der letzten Woche längst unterwegs.", ["Fünfzehn. Wenn ihr Schiff ablegt, legt eins von seinen gerade an, sechs sind auf See und das nächste läuft soeben aus. In ihren sieben Tagen folgen noch sieben: 1 + 6 + 1 + 7.", "Die meisten sagen sieben. Sie vergessen die Briefe, die schon vorher geschrieben wurden. Ausgedacht haben soll sich das Rätsel im 19. Jahrhundert der französische Mathematiker Édouard Lucas."]],
     ["umschlaege", "Drei Umschläge", ["Auf dem Tisch liegen drei Umschläge, ein roter, ein weißer und ein blauer. In einem steckt der Liebesbrief. Auf jedem Umschlag stehen zwei Sätze, und auf jedem ist einer davon wahr und der andere falsch. Wo ist der Brief?"], "Angenommen, er steckt im blauen. Was heißt das dann für den roten Umschlag?", ["Im roten. Wäre er im blauen, dann wären auf dem roten Umschlag beide Sätze wahr. Wäre er im weißen, dann wären auf dem blauen beide falsch. Nur beim roten stimmt auf jedem Umschlag genau einer."]],
-    ["fuenf", "Fünf Briefe und kein einziges Paar", ["Am Valentinstag schreiben Ada, Bruno, Cleo, David und Elsa je einen Liebesbrief, und alle bekommen auch einen. Trotzdem haben keine zwei einander geschrieben.", "Ada schreibt nicht an Bruno. Wer Adas Brief bekommt, schreibt an David. Elsa schreibt weder an Ada noch an David. Wer hat an wen geschrieben?"], "Wenn keine zwei einander schreiben, bilden alle fünf Briefe einen großen Kreis. Fang bei Ada an.", ["Ada schreibt an Cleo, Cleo an David, David an Elsa, Elsa an Bruno und Bruno an Ada.", "An Bruno geht Adas Brief nicht. An David auch nicht, denn dann müsste er sich selbst schreiben, und an Elsa nicht, weil sie nicht an David schreibt. Bleibt Cleo. David kann danach nicht an Bruno schreiben, sonst müsste Elsa an Ada schreiben."]],
+    ["fuenf", "Fünf Briefe und kein einziges Paar", ["Am Valentinstag schreiben Ada, Bruno, Cleo, David und Elsa je einen Liebesbrief, und alle bekommen auch einen. Trotzdem haben keine zwei einander geschrieben.", "Niemand schreibt an sich selbst. Ada schreibt nicht an Bruno. Wer Adas Brief bekommt, schreibt an David. Elsa schreibt weder an Ada noch an David. Wer hat an wen geschrieben?"], "Wenn keine zwei einander schreiben, bilden alle fünf Briefe einen großen Kreis. Fang bei Ada an.", ["Ada schreibt an Cleo, Cleo an David, David an Elsa, Elsa an Bruno und Bruno an Ada.", "An Bruno geht Adas Brief nicht. An David auch nicht, denn dann müsste er sich selbst schreiben, und an Elsa nicht, weil sie nicht an David schreibt. Bleibt Cleo. David kann danach nicht an Bruno schreiben, sonst müsste Elsa an Ada schreiben."]],
     ["schloss", "Ein Ring mit der Post", ["Er will ihr einen Ring schicken. Aber was unverschlossen reist, wird gestohlen, und jeder Schlüssel auch. Er hat eine feste Kiste, an die mehr als ein Vorhängeschloss passt. Beide besitzen je ein Schloss und den einzigen Schlüssel dazu.", "Die Kiste darf hin und her reisen, so oft sie wollen. Wie kommt der Ring sicher an?"], "An der Kiste dürfen zwei Schlösser gleichzeitig hängen.", ["Er hängt sein Schloss an und schickt die Kiste los. Sie hängt ihres dazu und schickt sie zurück. Er nimmt seines ab und schickt sie noch einmal, und jetzt hängt nur noch ihres daran. Drei Reisen, und der Ring war nie ohne Schloss.", "Den Kniff kennt auch die Kryptografie: So tauschen zwei Menschen eine geheime Nachricht aus, ohne je einen Schlüssel zu teilen."]],
     ["kuesse", "Sechs Paare auf dem Fest", ["Zu einem Valentinsfest kommen sechs Paare. Zur Begrüßung gibt es für alle ein Küsschen auf die Wange, nur nicht für den eigenen Schatz, denn mit dem ist man ja gekommen. Je zwei Leute teilen sich ein einziges Küsschen. Wie viele sind das insgesamt?"], "Wie viele Leute küsst jeder Gast?", ["Sechzig. Zwölf Gäste küssen je zehn andere, das macht 120. An jedem Kuss sind aber zwei beteiligt, also wurde jeder doppelt gezählt."]]
    ],
@@ -493,10 +493,10 @@
     "k": "Gagnon",
     "b": "seamstress at the corset factory",
     "an": "Dear Carrier,",
-    "t": ["Snow up to the windowsills, and you’ll come all the same, you always do. So I’ve put aside a brioche for you from yesterday. The others were hanging on the doorknobs, like every Sunday. (Number 6 got the one with the most raisins. Not a word!)"],
+    "t": ["Snow up to the windowsills, and you’ll come all the same, you always do. So I’ve put aside a brioche for you from yesterday. I never get a Sunday off: from five o’clock on I bake for the whole house and hang the brioches on the doorknobs. (Number 6 got the one with the most raisins. Not a word!)"],
     "u": "D. Gagnon",
     "x": 1,
-    "ja": "She stays away on Sundays? That’s the very day she hangs her brioches on the doorknobs, yours included.",
+    "ja": "She stays away on Sundays? She says it herself: she never gets a Sunday off. That’s the day she bakes and hangs her brioches on the doorknobs, yours included.",
     "nein": {"0": "She passes your door every morning on her way to the factory.", "2": "She grew up in Québec. It takes more than this to impress her.", "3": "She was already living here when you moved in.", "4": "“Good morning” is all you ever hear from her. The rest she says in raisins."}
    },
    {
@@ -515,10 +515,10 @@
     "k": "Sprague",
     "b": "telephone operator",
     "an": "Dear Carrier,",
-    "t": ["I’ve only lived here since New Year’s, and already I know your step in the hall. Yesterday I listened for it half the morning before it came to me that it was Sunday. That’s how far gone I am, and all over a letter from Boston. Is it there today?"],
+    "t": ["I only moved in at New Year’s and had never met a soul here before. Already I know your step in the hall. Yesterday I listened for it half the morning before it came to me that it was Sunday. That’s how far gone I am, and all over a letter from Boston. Is it there today?"],
     "u": "Harriet Sprague",
     "x": 3,
-    "ja": "Eleven years? She moved in at New Year’s. That makes six weeks.",
+    "ja": "Eleven years? Before New Year’s she had never met a soul here. That makes six weeks.",
     "nein": {"0": "Her door is across from yours, and she leaves early.", "1": "Yesterday she sat in her room and listened. She wasn’t at your door.", "2": "She walks to the telephone exchange even in a blizzard.", "4": "So far the two of you have wished each other a good morning and nothing more."}
    },
    {
@@ -637,7 +637,7 @@
    "r": [
     ["meer", "Letters at sea", ["She lives in New York, he lives in Le Havre. Every day at noon a ship leaves New York with a letter from her, and at the same moment a ship leaves Le Havre with a letter from him. The crossing takes exactly seven days.", "How many of his ships does one of hers meet? Count the one that docks just as hers leaves and the one that leaves just as hers docks."], "When her ship leaves, his letters of the past week are already on their way.", ["Fifteen. As her ship leaves, one of his is just docking, six more are at sea and the next is just setting out. During her seven days, seven more follow: 1 + 6 + 1 + 7.", "Most people say seven. They forget the letters that were written before. The French mathematician Édouard Lucas is said to have come up with this puzzle in the 19th century."]],
     ["umschlaege", "Three envelopes", ["There are three envelopes on the table, one red, one white and one blue. The love letter is in one of them. Each envelope has two sentences on it, and on each envelope one is true and the other is false. Where is the letter?"], "Suppose it’s in the blue one. Then look at the red envelope.", ["In the red one. If it were in the blue one, both sentences on the red envelope would be true. If it were in the white one, both sentences on the blue envelope would be false. With red, exactly one is true on each."]],
-    ["fuenf", "Five letters and not one couple", ["On Valentine’s Day, Ada, Bruno, Cleo, David and Elsa each write one love letter, and each of them gets one. And still, no two of them wrote to each other.", "Ada doesn’t write to Bruno. Whoever gets Ada’s letter writes to David. Elsa writes neither to Ada nor to David. Who wrote to whom?"], "If no two wrote to each other, all five letters form one big circle. Start with Ada.", ["Ada writes to Cleo, Cleo to David, David to Elsa, Elsa to Bruno and Bruno to Ada.", "Ada’s letter can’t go to Bruno. It can’t go to David, because then he would be writing to himself, and not to Elsa, because she doesn’t write to David. That leaves Cleo. David can’t write to Bruno next, because then Elsa would have to write to Ada."]],
+    ["fuenf", "Five letters and not one couple", ["On Valentine’s Day, Ada, Bruno, Cleo, David and Elsa each write one love letter, and each of them gets one. And still, no two of them wrote to each other.", "Nobody writes to themselves. Ada doesn’t write to Bruno. Whoever gets Ada’s letter writes to David. Elsa writes neither to Ada nor to David. Who wrote to whom?"], "If no two wrote to each other, all five letters form one big circle. Start with Ada.", ["Ada writes to Cleo, Cleo to David, David to Elsa, Elsa to Bruno and Bruno to Ada.", "Ada’s letter can’t go to Bruno. It can’t go to David, because then he would be writing to himself, and not to Elsa, because she doesn’t write to David. That leaves Cleo. David can’t write to Bruno next, because then Elsa would have to write to Ada."]],
     ["schloss", "A ring in the mail", ["He wants to send her a ring, but anything that travels unlocked gets stolen, and so does any key. He has a sturdy box that takes more than one padlock. Each of them owns a padlock and the only key to it.", "The box may go back and forth as often as they like. How does the ring arrive safely?"], "The box can carry two padlocks at once.", ["He puts on his padlock and sends the box. She adds hers and sends it back. He takes his off and sends the box again, and now only hers is on it. Three trips, and the ring was never without a lock.", "Cryptographers know the same trick. It lets two people exchange a secret message without ever sharing a key."]],
     ["kuesse", "Six couples at the party", ["Six couples come to a Valentine’s party. To say hello, everyone gives everyone else a kiss on the cheek, except their own sweetheart, since they came together. Any two people share just one kiss. How many kisses is that?"], "How many people does each guest kiss?", ["Sixty. There are twelve guests, and each one kisses ten. That makes 120, but every kiss has two people in it and was counted twice."]]
    ],
@@ -816,10 +816,10 @@
     "k": "Gagnon",
     "b": "couturière à la fabrique de corsets",
     "an": "Cher facteur,",
-    "t": ["de la neige jusqu’aux fenêtres, et vous viendrez quand même, comme toujours. Je vous ai donc gardé une brioche d’hier. Les autres étaient accrochées aux poignées de porte, comme tous les dimanches. (Le numéro 6 a eu celle avec le plus de raisins. Pas un mot !)"],
+    "t": ["de la neige jusqu’aux fenêtres, et vous viendrez quand même, comme toujours. Je vous ai donc gardé une brioche d’hier. Le dimanche, je n’ai jamais congé : dès cinq heures, je prépare des brioches pour toute la maison et je les accroche aux poignées de porte. (Le numéro 6 a eu celle avec le plus de raisins. Pas un mot !)"],
     "u": "D. Gagnon",
     "x": 1,
-    "ja": "Jamais le dimanche ? C’est justement ce jour-là qu’elle accroche ses brioches aux poignées de porte, la vôtre comprise.",
+    "ja": "Jamais le dimanche ? Elle l’écrit elle-même : ce jour-là, elle n’a jamais congé. Elle prépare ses brioches et les accroche aux poignées de porte, la vôtre comprise.",
     "nein": {"0": "Elle passe devant votre porte tous les matins en allant à la fabrique.", "2": "Elle a grandi au Québec. Il en faut plus pour l’impressionner.", "3": "Elle habitait déjà ici quand vous avez emménagé.", "4": "« Bonjour », c’est tout ce que vous entendez d’elle. Le reste, elle le dit avec des raisins."}
    },
    {
@@ -838,10 +838,10 @@
     "k": "Sprague",
     "b": "téléphoniste",
     "an": "Cher facteur,",
-    "t": ["je n’habite ici que depuis le jour de l’An, et je reconnais déjà votre pas dans l’entrée. Hier, je l’ai guetté la moitié de la matinée avant de me rappeler que c’était dimanche. Voilà où j’en suis, et tout cela pour une lettre de Boston. Est-elle là aujourd’hui ?"],
+    "t": ["je n’ai emménagé qu’au jour de l’An et je ne connaissais personne ici, mais je reconnais déjà votre pas dans l’entrée. Hier, je l’ai guetté la moitié de la matinée avant de me rappeler que c’était dimanche. Voilà où j’en suis, et tout cela pour une lettre de Boston. Est-elle là aujourd’hui ?"],
     "u": "Harriet Sprague",
     "x": 3,
-    "ja": "Onze ans ? Elle a emménagé au jour de l’An. Cela fait six semaines.",
+    "ja": "Onze ans ? Avant le jour de l’An, elle ne connaissait personne ici. Cela fait six semaines.",
     "nein": {"0": "Sa porte est en face de la vôtre, et elle part tôt le matin.", "1": "Hier, elle est restée dans sa chambre à guetter. Elle n’était pas à votre porte.", "2": "Elle va au central téléphonique à pied, même en pleine tempête de neige.", "4": "Pour l’instant, vous vous êtes dit bonjour, et rien de plus."}
    },
    {
@@ -960,7 +960,7 @@
    "r": [
     ["meer", "Des lettres en mer", ["Elle vit à New York, lui au Havre. Chaque jour à midi, un bateau quitte New York avec une lettre d’elle, et au même instant un bateau quitte Le Havre avec une lettre de lui. La traversée dure exactement sept jours.", "Combien de ses bateaux à lui un bateau à elle rencontre-t-il ? Comptez aussi celui qui arrive au moment du départ et celui qui part au moment de l’arrivée."], "Quand son bateau part, les lettres qu’il a écrites la semaine passée sont déjà en route.", ["Quinze. Quand le bateau d’elle part, un des siens arrive, six sont en mer et le suivant lève l’ancre. Pendant ses sept jours, il en part encore sept : 1 + 6 + 1 + 7.", "La plupart des gens répondent sept. Ils oublient les lettres écrites avant. L’énigme viendrait du mathématicien français Édouard Lucas, au XIXe siècle."]],
     ["umschlaege", "Trois enveloppes", ["Sur la table, il y a trois enveloppes : une rouge, une blanche et une bleue. La lettre d’amour est dans l’une d’elles. Chaque enveloppe porte deux phrases, et sur chacune, l’une est vraie et l’autre fausse. Où est la lettre ?"], "Supposez qu’elle soit dans la bleue. Que devient alors l’enveloppe rouge ?", ["Dans la rouge. Si elle était dans la bleue, les deux phrases de la rouge seraient vraies. Si elle était dans la blanche, les deux phrases de la bleue seraient fausses. Avec la rouge, il y en a exactement une de vraie sur chaque enveloppe."]],
-    ["fuenf", "Cinq lettres et pas un seul couple", ["À la Saint-Valentin, Ada, Bruno, Cléo, David et Elsa écrivent chacun une lettre d’amour, et chacun en reçoit une. Pourtant, il n’y a pas deux personnes qui se soient écrit l’une à l’autre.", "Ada n’écrit pas à Bruno. Qui reçoit la lettre d’Ada écrit à David. Elsa n’écrit ni à Ada ni à David. Qui a écrit à qui ?"], "Si personne ne s’écrit l’un à l’autre, les cinq lettres forment un grand cercle. Commencez par Ada.", ["Ada écrit à Cléo, Cléo à David, David à Elsa, Elsa à Bruno et Bruno à Ada.", "La lettre d’Ada ne va pas à Bruno. Ni à David, car il devrait alors s’écrire à lui-même, ni à Elsa, puisqu’elle n’écrit pas à David. Reste Cléo. Ensuite, David ne peut pas écrire à Bruno, sinon Elsa devrait écrire à Ada."]],
+    ["fuenf", "Cinq lettres et pas un seul couple", ["À la Saint-Valentin, Ada, Bruno, Cléo, David et Elsa écrivent chacun une lettre d’amour, et chacun en reçoit une. Pourtant, il n’y a pas deux personnes qui se soient écrit l’une à l’autre.", "Personne ne s’écrit à soi-même. Ada n’écrit pas à Bruno. Qui reçoit la lettre d’Ada écrit à David. Elsa n’écrit ni à Ada ni à David. Qui a écrit à qui ?"], "Si personne ne s’écrit l’un à l’autre, les cinq lettres forment un grand cercle. Commencez par Ada.", ["Ada écrit à Cléo, Cléo à David, David à Elsa, Elsa à Bruno et Bruno à Ada.", "La lettre d’Ada ne va pas à Bruno. Ni à David, car il devrait alors s’écrire à lui-même, ni à Elsa, puisqu’elle n’écrit pas à David. Reste Cléo. Ensuite, David ne peut pas écrire à Bruno, sinon Elsa devrait écrire à Ada."]],
     ["schloss", "Une bague par la poste", ["Il veut lui envoyer une bague. Mais tout ce qui voyage sans cadenas est volé, et les clés aussi. Il a un coffret solide qui accepte plusieurs cadenas. Chacun des deux possède un cadenas et la seule clé qui l’ouvre.", "Le coffret peut faire autant d’allers-retours qu’ils le veulent. Comment la bague arrive-t-elle à bon port ?"], "Le coffret peut porter deux cadenas en même temps.", ["Il met son cadenas et envoie le coffret. Elle ajoute le sien et le renvoie. Il retire le sien et l’envoie de nouveau : il ne reste plus que son cadenas à elle. Trois voyages, et la bague n’a jamais été sans cadenas.", "La cryptographie connaît la même astuce : elle permet à deux personnes d’échanger un message secret sans jamais partager de clé."]],
     ["kuesse", "Six couples à la fête", ["Six couples viennent à une fête de Saint-Valentin. Pour se saluer, chacun fait une bise à tous les autres, sauf à la personne avec qui il est venu. Entre deux personnes, il n’y a qu’une seule bise. Combien y en a-t-il en tout ?"], "À combien de personnes chaque invité fait-il la bise ?", ["Soixante. Douze invités font la bise à dix autres, ce qui donne 120. Mais il faut être deux pour une bise, et chacune a donc été comptée deux fois."]]
    ],
@@ -1139,10 +1139,10 @@
     "k": "Gagnon",
     "b": "cucitrice in una fabbrica di busti",
     "an": "Caro postino,",
-    "t": ["neve fino ai davanzali, e tu arriverai lo stesso, come sempre. Perciò ti ho messo da parte una brioche di ieri. Le altre erano appese alle maniglie delle porte, come ogni domenica. (Al numero 6 è toccata quella con più uvetta. Acqua in bocca!)"],
+    "t": ["neve fino ai davanzali, e tu arriverai lo stesso, come sempre. Perciò ti ho messo da parte una brioche di ieri. La domenica non ho mai riposo: dalle cinque preparo brioche per tutta la casa e le appendo alle maniglie delle porte. (Al numero 6 è toccata quella con più uvetta. Acqua in bocca!)"],
     "u": "D. Gagnon",
     "x": 2,
-    "ja": "La domenica non torna? È proprio il giorno in cui appende le sue brioche alle maniglie, anche alla tua.",
+    "ja": "La domenica non torna? Lo scrive lei stessa: quel giorno non ha mai riposo. Prepara le brioche e le appende alle maniglie, anche alla tua.",
     "nein": {"0": "Passa davanti alla tua porta ogni mattina, quando va in fabbrica.", "1": "È cresciuta in Québec. Ci vuole ben altro per impressionarla.", "3": "Quando hai preso casa qui, lei c’era già.", "4": "Da lei senti solo «Buongiorno». Il resto lo dice con l’uvetta."}
    },
    {
@@ -1161,10 +1161,10 @@
     "k": "Sprague",
     "b": "centralinista",
     "an": "Caro postino,",
-    "t": ["abito qui solo da Capodanno e riconosco già il Suo passo nell’ingresso. Ieri l’ho aspettato per mezza mattina, finché non mi è venuto in mente che era domenica. Ecco come sono ridotta, e tutto per una lettera da Boston. Oggi c’è?"],
+    "t": ["sono arrivata solo a Capodanno e qui non conoscevo nessuno, eppure riconosco già il Suo passo nell’ingresso. Ieri l’ho aspettato per mezza mattina, finché non mi è venuto in mente che era domenica. Ecco come sono ridotta, e tutto per una lettera da Boston. Oggi c’è?"],
     "u": "Harriet Sprague",
     "x": 3,
-    "ja": "Undici anni? È arrivata a Capodanno. Fanno sei settimane.",
+    "ja": "Undici anni? Prima di Capodanno qui non conosceva nessuno. Fanno sei settimane.",
     "nein": {"0": "La sua porta è di fronte alla tua, e lei esce presto.", "1": "Va a piedi al centralino perfino con la bufera.", "2": "Ieri è rimasta in camera ad ascoltare. Alla tua porta non c’era.", "4": "Finora vi siete detti buongiorno e nient’altro."}
    },
    {
@@ -1283,7 +1283,7 @@
    "r": [
     ["meer", "Lettere in mare", ["Lei vive a New York, lui a Le Havre. Ogni giorno a mezzogiorno parte da New York una nave con una lettera di lei, e nello stesso istante parte da Le Havre una nave con una lettera di lui. La traversata dura esattamente sette giorni.", "Quante navi di lui incontra una nave di lei? Conta anche quella che arriva proprio alla partenza e quella che parte proprio all’arrivo."], "Quando la nave di lei parte, le lettere che lui ha scritto l’ultima settimana sono già in viaggio.", ["Quindici. Quando la nave di lei parte, una di lui sta attraccando, sei sono in mare e la prossima sta salpando. Nei suoi sette giorni ne partono altre sette: 1 + 6 + 1 + 7.", "Quasi tutti rispondono sette. Dimenticano le lettere scritte prima. L’enigma sarebbe del matematico francese Édouard Lucas, nell’Ottocento."]],
     ["umschlaege", "Tre buste", ["Sul tavolo ci sono tre buste, una rossa, una bianca e una blu. In una c’è la lettera d’amore. Su ogni busta ci sono due frasi, e su ciascuna una è vera e l’altra è falsa. Dov’è la lettera?"], "Supponi che sia in quella blu. Che cosa succede allora alla busta rossa?", ["In quella rossa. Se fosse in quella blu, sulla busta rossa sarebbero vere tutte e due le frasi. Se fosse in quella bianca, sulla blu sarebbero tutte e due false. Con la rossa, su ogni busta ce n’è esattamente una vera."]],
-    ["fuenf", "Cinque lettere e nemmeno una coppia", ["A San Valentino Ada, Bruno, Cleo, David ed Elsa scrivono una lettera d’amore ciascuno, e ognuno ne riceve una. Eppure non ci sono due persone che si siano scritte a vicenda.", "Ada non scrive a Bruno. Chi riceve la lettera di Ada scrive a David. Elsa non scrive né ad Ada né a David. Chi ha scritto a chi?"], "Se nessuno si scrive a vicenda, le cinque lettere formano un unico grande cerchio. Parti da Ada.", ["Ada scrive a Cleo, Cleo a David, David a Elsa, Elsa a Bruno e Bruno ad Ada.", "La lettera di Ada non va a Bruno. Nemmeno a David, che altrimenti dovrebbe scrivere a sé stesso, e nemmeno a Elsa, che non scrive a David. Resta Cleo. Poi David non può scrivere a Bruno, altrimenti Elsa dovrebbe scrivere ad Ada."]],
+    ["fuenf", "Cinque lettere e nemmeno una coppia", ["A San Valentino Ada, Bruno, Cleo, David ed Elsa scrivono una lettera d’amore ciascuno, e ognuno ne riceve una. Eppure non ci sono due persone che si siano scritte a vicenda.", "Nessuno scrive a se stesso. Ada non scrive a Bruno. Chi riceve la lettera di Ada scrive a David. Elsa non scrive né ad Ada né a David. Chi ha scritto a chi?"], "Se nessuno si scrive a vicenda, le cinque lettere formano un unico grande cerchio. Parti da Ada.", ["Ada scrive a Cleo, Cleo a David, David a Elsa, Elsa a Bruno e Bruno ad Ada.", "La lettera di Ada non va a Bruno. Nemmeno a David, che altrimenti dovrebbe scrivere a sé stesso, e nemmeno a Elsa, che non scrive a David. Resta Cleo. Poi David non può scrivere a Bruno, altrimenti Elsa dovrebbe scrivere ad Ada."]],
     ["schloss", "Un anello per posta", ["Lui vuole mandarle un anello. Ma tutto quello che viaggia senza lucchetto viene rubato, e le chiavi pure. Ha una cassetta robusta che accetta più di un lucchetto. Ognuno dei due ha un lucchetto e l’unica chiave che lo apre.", "La cassetta può andare avanti e indietro quante volte vogliono. Come arriva sano e salvo l’anello?"], "Alla cassetta si possono appendere due lucchetti insieme.", ["Lui mette il suo lucchetto e spedisce la cassetta. Lei aggiunge il proprio e la rimanda. Lui toglie il suo e la spedisce di nuovo, e adesso c’è solo quello di lei. Tre viaggi, e l’anello non è mai rimasto senza lucchetto.", "Anche la crittografia conosce questo trucco: permette a due persone di scambiarsi un messaggio segreto senza mai condividere una chiave."]],
     ["kuesse", "Sei coppie alla festa", ["A una festa di San Valentino arrivano sei coppie. Per salutarsi, ognuno dà un bacio sulla guancia a tutti gli altri, tranne alla persona con cui è venuto. Tra due persone c’è un solo bacio. Quanti sono in tutto?"], "Quante persone bacia ogni invitato?", ["Sessanta. Dodici invitati ne baciano dieci ciascuno, e fa 120. Ma per ogni bacio ci vogliono due persone, quindi ciascuno è stato contato due volte."]]
    ],
@@ -1458,10 +1458,10 @@
     "k": "Gagnon",
     "b": "costurera en la fábrica de corsés",
     "an": "Querido cartero:",
-    "t": ["Hay nieve hasta la ventana, y tú vendrás igual, como siempre. Por eso te he guardado un brioche de ayer. Los demás los colgué en las puertas, como todos los domingos. (El que más pasas tenía fue para el número 6. ¡Ni una palabra!)"],
+    "t": ["Hay nieve hasta la ventana, y tú vendrás igual, como siempre. Por eso te he guardado un brioche de ayer. Los domingos nunca descanso: desde las cinco hago brioches para toda la casa y los cuelgo en las puertas. (El que más pasas tenía fue para el número 6. ¡Ni una palabra!)"],
     "u": "D. Gagnon",
     "x": 2,
-    "ja": "¿Reposo los domingos? Justo ese día cuelga sus brioches en las puertas, también en la tuya.",
+    "ja": "¿Reposo los domingos? Lo escribe ella misma: los domingos nunca descansa. Hace brioches y los cuelga en las puertas, también en la tuya.",
     "nein": {"0": "Pasa por delante de tu puerta cada mañana, de camino a la fábrica.", "1": "Se crio en Quebec. Hace falta mucho más para impresionarla.", "3": "Ya vivía aquí cuando te mudaste.", "4": "De ella solo oyes «buenos días». Lo demás lo dice con pasas."}
    },
    {
@@ -1480,10 +1480,10 @@
     "k": "Sprague",
     "b": "telefonista",
     "an": "Querido cartero:",
-    "t": ["Vivo aquí solo desde Año Nuevo y ya reconozco sus pasos en la entrada. Ayer los esperé media mañana, hasta que caí en la cuenta de que era domingo. Así estoy, y todo por una carta de Boston. ¿La trae hoy?"],
+    "t": ["Vivo aquí solo desde Año Nuevo y antes no conocía a nadie. Ya reconozco sus pasos en la entrada. Ayer los esperé media mañana, hasta que caí en la cuenta de que era domingo. Así estoy, y todo por una carta de Boston. ¿La trae hoy?"],
     "u": "Harriet Sprague",
     "x": 3,
-    "ja": "¿Once inviernos? Se mudó en Año Nuevo. De eso hace seis semanas.",
+    "ja": "¿Once inviernos? Antes de Año Nuevo no conocía aquí a nadie. De eso hace seis semanas.",
     "nein": {"0": "Su puerta está enfrente de la tuya, y sale temprano.", "1": "Va a pie a la central telefónica hasta en plena nevada.", "2": "Ayer se quedó en su cuarto, escuchando. A tu puerta no llegó.", "4": "Entre ella y tú no ha habido más que un «buenos días»."}
    },
    {
@@ -1602,7 +1602,7 @@
    "r": [
     ["meer", "Cartas en el mar", ["Ella vive en Nueva York y él en El Havre. Cada día a mediodía sale de Nueva York un barco con una carta de ella, y en el mismo instante sale de El Havre un barco con una carta de él. La travesía dura exactamente siete días.", "¿Con cuántos barcos de él se cruza un barco de ella? Cuenta también el que llega justo cuando el suyo sale y el que sale justo cuando el suyo llega."], "Cuando sale el barco de ella, las cartas que él escribió la última semana ya van de camino.", ["Quince. Cuando sale el barco de ella, uno de los de él está llegando, seis van por el mar y el siguiente zarpa en ese momento. En sus siete días salen otros siete: 1 + 6 + 1 + 7.", "Casi todo el mundo dice siete. Olvidan las cartas que se escribieron antes. Se cree que el enigma es del matemático francés Édouard Lucas, del siglo XIX."]],
     ["umschlaege", "Tres sobres", ["En la mesa hay tres sobres: uno rojo, uno blanco y uno azul. En uno de ellos está la carta de amor. Cada sobre lleva dos frases, y en cada uno una es verdadera y la otra es falsa. ¿Dónde está la carta?"], "Supón que está en el azul. ¿Qué pasa entonces con el sobre rojo?", ["En el rojo. Si estuviera en el azul, las dos frases del sobre rojo serían verdaderas. Si estuviera en el blanco, las dos del azul serían falsas. Con el rojo hay exactamente una verdadera en cada sobre."]],
-    ["fuenf", "Cinco cartas y ni una sola pareja", ["En San Valentín, Ada, Bruno, Cleo, David y Elsa escriben una carta de amor cada uno, y cada uno recibe una. Aun así, no hay dos personas que se hayan escrito la una a la otra.", "Ada no escribe a Bruno. Quien recibe la carta de Ada escribe a David. Elsa no escribe ni a Ada ni a David. ¿Quién escribió a quién?"], "Si nadie se escribe mutuamente, las cinco cartas forman un solo círculo grande. Empieza por Ada.", ["Ada escribe a Cleo, Cleo a David, David a Elsa, Elsa a Bruno y Bruno a Ada.", "La carta de Ada no va a Bruno. Tampoco a David, porque tendría que escribirse a sí mismo, ni a Elsa, porque ella no escribe a David. Queda Cleo. Después, David no puede escribir a Bruno, porque entonces Elsa tendría que escribir a Ada."]],
+    ["fuenf", "Cinco cartas y ni una sola pareja", ["En San Valentín, Ada, Bruno, Cleo, David y Elsa escriben una carta de amor cada uno, y cada uno recibe una. Aun así, no hay dos personas que se hayan escrito la una a la otra.", "Nadie se escribe a sí mismo. Ada no escribe a Bruno. Quien recibe la carta de Ada escribe a David. Elsa no escribe ni a Ada ni a David. ¿Quién escribió a quién?"], "Si nadie se escribe mutuamente, las cinco cartas forman un solo círculo grande. Empieza por Ada.", ["Ada escribe a Cleo, Cleo a David, David a Elsa, Elsa a Bruno y Bruno a Ada.", "La carta de Ada no va a Bruno. Tampoco a David, porque tendría que escribirse a sí mismo, ni a Elsa, porque ella no escribe a David. Queda Cleo. Después, David no puede escribir a Bruno, porque entonces Elsa tendría que escribir a Ada."]],
     ["schloss", "Un anillo por correo", ["Él quiere enviarle un anillo. Pero todo lo que viaja sin candado lo roban, y las llaves también. Tiene un cofre resistente en el que cabe más de un candado. Cada uno tiene un candado y la única llave que lo abre.", "El cofre puede ir y venir tantas veces como quieran. ¿Cómo llega el anillo sano y salvo?"], "En el cofre pueden colgar dos candados a la vez.", ["Él pone su candado y envía el cofre. Ella añade el suyo y lo devuelve. Él quita el suyo y lo envía otra vez, y ahora solo queda el de ella. Tres viajes, y el anillo nunca estuvo sin candado.", "La criptografía conoce el mismo truco: permite que dos personas intercambien un mensaje secreto sin compartir nunca una llave."]],
     ["kuesse", "Seis parejas en la fiesta", ["A una fiesta de San Valentín llegan seis parejas. Al saludarse, cada uno da un beso en la mejilla a todos los demás, menos a la persona con la que ha venido. Entre dos personas hay un solo beso. ¿Cuántos son en total?"], "¿A cuántas personas besa cada invitado?", ["Sesenta. Doce invitados besan a diez cada uno, y eso da 120. Pero en cada beso participan dos personas, así que cada uno se ha contado dos veces."]]
    ],

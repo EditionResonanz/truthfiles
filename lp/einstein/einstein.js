@@ -17,8 +17,8 @@
   const PASST = { gleich: (a, b) => a === b, nicht: (a, b) => a !== b, neben: (a, b) => Math.abs(a - b) === 1, nichtneben: (a, b) => Math.abs(a - b) > 1, direkt: (a, b) => b === a + 1, eins: (a, b) => Math.abs(a - b) === 2,
     zwischen: (a, b, c) => (a < b && b < c) || (c < b && b < a), mitten: (a, b, c) => Math.abs(a - b) === 1 && Math.abs(b - c) === 1 && a !== c, haus1: a => a === 1, haus2: a => a === 2, haus3: a => a === 3 };
 
-  // ---------- Stand je Rätsel: p Licht (Ding: Haus), x Kreuze (Ding:Haus), l als gelogen markiert, h Hinweise, t Zeit in ms, f gelöst ----------
-  const leer = () => ({ p: {}, x: [], l: 0, h: 0, t: 0, f: 0 }), Z = { a: 'fuenf', s: {} };
+  // ---------- Stand je Rätsel: p Licht (Ding: Haus), x Kreuze (Ding:Haus), l als gelogen markiert, h Hinweise, t Zeit in ms, f gelöst, b Zusatzfrage gelöst ----------
+  const leer = () => ({ p: {}, x: [], l: 0, h: 0, t: 0, f: 0, b: 0 }), Z = { a: 'fuenf', s: {} };
   for (const k of STUFEN) { const S = D.stufen[k]; S.von = {}; for (const r in S.reihen) S.reihen[r].forEach(d => S.von[d] = r); Z.s[k] = leer(); }
   try {
     const alt = JSON.parse(localStorage.getItem(KEY)); if (alt && STUFEN.includes(alt.a)) Z.a = alt.a;
@@ -26,7 +26,7 @@
       const a = alt && alt.s && alt.s[k], S = D.stufen[k], z = Z.s[k], belegt = new Set(); if (!a) continue;
       for (const d in a.p) { const h = a.p[d], ort = S.von[d] + h; if (S.von[d] && h >= 1 && h <= S.n && !belegt.has(ort)) { belegt.add(ort); z.p[d] = h; } }
       z.x = (Array.isArray(a.x) ? a.x : []).filter(x => { const [d, h] = String(x).split(':'); return S.von[d] && h >= 1 && h <= S.n; });
-      for (const f of ['l', 'h', 't', 'f']) z[f] = Math.max(0, +a[f] || 0); if (z.l > S.hinweise.length) z.l = 0;
+      for (const f of ['l', 'h', 't', 'f', 'b']) z[f] = Math.max(0, +a[f] || 0); if (z.l > S.hinweise.length) z.l = 0;
     }
   } catch (e) {}
   const merke = () => { try { localStorage.setItem(KEY, JSON.stringify(Z)); } catch (e) {} };
@@ -34,7 +34,7 @@
   const inn = (h, r) => S.reihen[r] && S.reihen[r].find(d => z.p[d] === h), titel = r => D.namen[S.namen[r]], haeuser = () => [...Array(S.n).keys()].map(i => i + 1);
 
   // ---------- Bühne bauen ----------
-  const gitter = $('.egrid'), links = $('.elinks'), hof = $('.ehof'), buehne = $('.ebuehne'), gasse = $('.egasse'), ende = $('.eende'), heft = $('.eheft'), TX = [2.2, 21.2, 40.5, 59.7, 78.9, 97.8];
+  const gitter = $('.egrid'), links = $('.elinks'), hof = $('.ehof'), buehne = $('.ebuehne'), gasse = $('.egasse'), ende = $('.eende'), heft = $('.eheft'), kopf = [$('.ekopf h1'), $('.ekopf .lead')], TX = [2.2, 21.2, 40.5, 59.7, 78.9, 97.8];
   const lage = (e, w) => { for (const k in w) e.style.setProperty('--' + k, +w[k].toFixed(3)); return e; };
   const ZELLEN = [], voll = neu('i', 'evoll'), wand = neu('i', 'ewand');
   buehne.prepend(wand); buehne.setAttribute('role', 'group');
@@ -116,7 +116,7 @@
   const vorher = () => { zurueck.push(JSON.stringify({ p: z.p, x: z.x, l: z.l })); if (zurueck.length > 80) zurueck.shift(); };
   function geaendert(still) {
     tipp = null; hin.textContent = U.hinweis; sag(''); heb(0); male(!still); merke();
-    if (Object.keys(z.p).length === Object.keys(S.von).length) { if (Object.keys(S.loesung).every(d => z.p[d] === S.loesung[d])) fertig(); else if (!still) sag(U.h_f1); }
+    if (Object.keys(z.p).length === Object.keys(S.von).length) { if (Object.keys(S.loesung).every(d => z.p[d] === S.loesung[d])) { z.b = S.zusatz && (!S.falsch || z.l === S.falsch) ? 1 : 0; fertig(); } else if (!still) sag(U.h_f1); }
   }
   function zuende(d, h) { const alt = inn(h, S.von[d]); if (alt) delete z.p[alt]; z.p[d] = h; z.x = z.x.filter(x => x !== d + ':' + h); }
   const setz = (d, h) => { vorher(); zuende(d, h); geaendert(); }, nimm = d => { vorher(); delete z.p[d]; geaendert(); };
@@ -132,7 +132,7 @@
   function bild(d, h) { const r = S.von[d], i = neu('i'); if (r === 'tuer') { i.className = 'ek t'; lage(i, { c: h - 1, z: FARBEN.indexOf(d) }); } else { const [b, x, y] = D.glas[d]; i.className = 'ek b' + b; lage(i, { c: x, z: y }); } return i; }
   function kasten(anker, oben, klein, gross, dinge, tu, fuss) {
     schliess(); offen = anker; fach = neu('div', 'efach'); fach.setAttribute('role', 'dialog'); fach.setAttribute('aria-label', (klein ? klein + ': ' : '') + gross);
-    const h = neu('h3'); if (klein) h.append(neu('small', '', klein)); const f = neu('span', '', gross); h.append(f); const ul = neu('ul', dinge.length === 3 ? 'drei' : ''), x = knopf('ezu', null, () => schliess(true)); x.innerHTML = svg(X); x.setAttribute('aria-label', U.schliessen);
+    const h = neu('h3'); if (klein) h.append(neu('small', '', klein)); const f = neu('span', '', gross); h.append(f); const ul = neu('ul', dinge.length === 3 ? 'drei' : dinge.length > 5 ? 'viele' : ''), x = knopf('ezu', null, () => schliess(true)); x.innerHTML = svg(X); x.setAttribute('aria-label', U.schliessen);
     ul.append(...dinge.map(tu)); fach.append(h, ul, ...(fuss || []), x); links.append(fach); $$('b', ul).forEach(b => passe(b.firstChild, b.clientWidth)); stelle(anker, oben);
     const k = $$('button', ul); (k.find(b => b.getAttribute('aria-pressed') === 'true') || k[0]).focus({ preventScroll: true });
     an(fach, 'keydown', e => {
@@ -160,7 +160,13 @@
   }
   function frage() {   // „Ich weiß es“: wer es ist, steht fest, auch wenn noch nicht überall Licht brennt
     if (offen === weiss) return schliess(true); los(); const ziel = S.loesung[S.frage], meld = neu('p', 'efalsch'); meld.setAttribute('role', 'alert');
-    kasten(weiss, true, '', S.f, S.reihen.wer, d => teilbar(d, 1, (b, d) => { if (S.loesung[d] === ziel) { schliess(); fertig(); } else { b.classList.add('raus'); z.h++; merke(); meld.textContent = setze(U.nein, { d: N(d) }); zaehl('falsch'); if (breit()) stelle(weiss, true); } }), [meld]);
+    kasten(weiss, true, '', S.f, S.reihen.wer, d => teilbar(d, 1, (b, d) => { if (S.loesung[d] === ziel) { schliess(); S.zusatz ? zusatz() : fertig(); } else { b.classList.add('raus'); z.h++; merke(); meld.textContent = setze(U.nein, { d: N(d) }); zaehl('falsch'); if (breit()) stelle(weiss, true); } }), [meld]);
+  }
+  function zusatz() {   // wer nur die Hauptfrage beantwortet hat, darf vor der Auflösung noch eine zweite lösen
+    const meld = neu('p', 'efalsch'), fuss = neu('div', 'efuss'), gut = () => { schliess(); z.b = 1; zaehl('Zusatzfrage gelöst'); fertig(); }, nein = (b, t) => { b.classList.add('raus'); z.h++; merke(); meld.textContent = t; if (breit()) stelle(weiss, true); };
+    if (S.falsch && z.l === S.falsch) return gut(); meld.setAttribute('role', 'alert'); fuss.append(knopf('', U.zeigen, () => { schliess(); fertig(); }));
+    if (S.falsch) kasten(weiss, true, U.bonus, S.zusatz, S.hinweise.map((h, i) => i + 1), n => { const li = neu('li'), b = knopf('enummer', null, () => n === S.falsch ? gut() : nein(b, setze(U.wahr, { n }))), t = neu('b'); t.append(neu('span', '', n)); b.append(t); li.append(b); return li; }, [fuss, meld]);
+    else kasten(weiss, true, U.bonus, S.zusatz, S.reihen.wer, d => teilbar(d, 1, (b, d) => S.loesung[d] === S.loesung.wasser ? gut() : nein(b, setze(U.nein, { d: N(d) }))), [fuss, meld]);
   }
   an(document, 'pointerdown', e => { if (fach && !fach.contains(e.target) && !(offen && offen.contains(e.target)) && !(e.target.closest && e.target.closest('.ez'))) schliess(); });
   an(document, 'keydown', e => { if (e.key === 'Escape') { if (fach) schliess(true); else heb(0); } });
@@ -215,7 +221,7 @@
   function karte(ruf) {
     const [h, t] = S.ende, k = neu('div', 'eknoepfe'), fall = neu('a', 'btn', D.btn), i = STUFEN.indexOf(s), n = [...STUFEN.slice(i + 1), ...STUFEN.slice(0, i)].find(x => !Z.s[x].f), teil = knopf('eneu', U.teil, () => teile(teil)); fall.href = D.los; an(fall, 'click', () => zaehl('zum Fall'));
     k.append(fall); if (n) k.append(knopf('btn ghost', setze(U.weiter, { h: D.stufen[n].h }), () => { stufe(n); zeigGasse(); })); k.append(teil, knopf('eneu', U.nochmal, () => { vonvorn(); zeigGasse(); }));
-    ende.replaceChildren(neu('h2', '', h), neu('p', '', t), neu('p', 'ezeit', setze(U.geloest, { zeit: zeit(), hilfe: hilfe() }) + (n ? '' : ' ' + U.alle)), k); ende.hidden = false;
+    ende.replaceChildren(neu('h2', '', h), neu('p', '', t), neu('p', 'ezeit', setze(U.geloest, { zeit: zeit(), hilfe: hilfe() }) + (n ? '' : ' ' + U.alle)), ...(z.b ? [neu('p', 'elohn', U.lohn)] : []), k); ende.hidden = false;
     if (!ruf) return; ende.focus({ preventScroll: true }); const o = ende.getBoundingClientRect().top, ziel = breit() ? 40 : innerHeight * .6; if (o < 0 || o > innerHeight * .6) scrollBy({ top: o - ziel, behavior: ruhig() ? 'auto' : 'smooth' });
   }
   const zeigGasse = () => { const o = links.getBoundingClientRect(); if (o.top < 0 || o.top > innerHeight * .4 || breit()) scrollTo({ top: breit() ? 0 : scrollY + o.top, behavior: ruhig() ? 'auto' : 'smooth' }); };
@@ -232,6 +238,7 @@
   function stufe(k, winken) {
     const hatte = !!tafelteil; if (s) { uhrHalt(); schliess(); if (hatte) tafel(false); } laeuft = false; s = Z.a = k; S = D.stufen[k]; z = Z.s[k]; zurueck = []; tipp = null; hin.textContent = U.hinweis; sag('');
     gitter.classList.add('gleich'); gitter.classList.toggle('fertig', !!z.f); gitter.classList.toggle('gemalt', !!z.f && !!S.schild); gitter.classList.toggle('nah', S.n === 3); leiste.hidden = !!z.f; ende.hidden = true; buehne.setAttribute('aria-label', setze(U.spiel, { n: S.n }));
+    const weg = kopf[1].getBoundingClientRect().bottom < 0, vor = heft.offsetTop; kopf[0].textContent = S.kopf[0]; kopf[1].textContent = S.kopf[1]; if (weg && heft.offsetTop !== vor && !('overflowAnchor' in document.body.style)) scrollBy({ top: heft.offsetTop - vor, behavior: 'instant' });   // Überschrift und Vorspann gehören zum gewählten Rätsel
     schild.replaceChildren(...(S.schild ? [neu('b', '', S.schild[0]), S.schild[1]] : [])); $$('.estufe').forEach(a => a.classList.toggle('an', a.dataset.s === k)); reiterMalen();
     ZELLEN.forEach((c, i) => { c.d = undefined; c.b.classList.remove('an', 'springt', 'heb'); c.schein.classList.remove('an', 'springt'); c.geist.innerHTML = S.namen[c.r] ? svg(ZEICHEN[S.namen[c.r]], 'egeist') : ''; c.b.tabIndex = i === (S.n === 3 ? 1 : 0) ? 0 : -1; });
     heb(0); male(); if (z.f) karte(); if (hatte && !z.f) tafel(true); blaetter(); void gitter.offsetWidth; gitter.classList.remove('gleich');

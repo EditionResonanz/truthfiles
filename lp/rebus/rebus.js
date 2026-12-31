@@ -167,8 +167,13 @@
     felder.style.setProperty('--n', laengste);
   }
   const passt = w => w === grob(loesung), laenge = () => kasten.length;
+  function lese(v) {   // Ersatzschreibweise (OE statt Ö) nur dort, wo im gesuchten Wort wirklich ein Umlaut steht
+    const w = grob(v); if (l !== 'de' || grob(loesung).startsWith(w)) return w; let i = 0, n = '';
+    for (const c of Array.from(gross(loesung).normalize('NFC')).filter(grob)) { const kurz = grob(c), lang = { 'Ä': 'AE', 'Ö': 'OE', 'Ü': 'UE' }[c]; if (i >= w.length) break; if (lang && w.startsWith(lang, i)) { n += kurz; i += 2; } else if (w.startsWith(kurz, i)) { n += kurz; i += kurz.length; } else return w; }
+    return i === w.length ? n : w;
+  }
   function schreib() {   // Kästchen nach der Eingabe füllen; Umlaute und Akzente zählen als ihr Grundbuchstabe
-    const w = grob(ein.value).slice(0, laenge()); kasten.forEach((e, i) => { e.textContent = w[i] || ''; e.classList.toggle('jetzt', i === w.length); }); return w;
+    const w = lese(ein.value).slice(0, laenge()); kasten.forEach((e, i) => { e.textContent = w[i] || ''; e.classList.toggle('jetzt', i === w.length); }); return w;
   }
   function zeichne(k, alt, frisch) {
     const alteKarte = karte.firstElementChild, neueKarte = neu('div', 'rb-blatt'); neueKarte.innerHTML = T.svg(k, { alt }); if (gast || !frisch) { karte.replaceChildren(neueKarte); return; }
@@ -201,7 +206,7 @@
   function geh(i, von) { if (gast) gastWeg(); n = i; lade(true); if (von && buehne.getBoundingClientRect().top < -80) hin(buehne); if (!S.g[n] && matchMedia('(hover:hover) and (min-width:900px)').matches) ein.focus({ preventScroll: true }); }
 
   an(ein, 'input', () => {
-    if (voll && grob(ein.value).length > laenge()) ein.value = ein.value.slice(-1); voll = false; form.classList.remove('falsch'); const w = schreib(); if (w.length < laenge()) return;
+    if (voll && lese(ein.value).length > laenge()) ein.value = ein.value.slice(-1); voll = false; form.classList.remove('falsch'); const w = schreib(); if (w.length < laenge()) return;
     voll = true; if (passt(w)) { geloest(); return; }
     versuche++; form.classList.remove('falsch'); void form.offsetWidth; form.classList.add('falsch'); meld.textContent = D.st.falsch[Math.min(versuche, 3) - 1]; if (gast && versuche > 1) $('.rb-zeigen').hidden = false;
   });

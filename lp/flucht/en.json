@@ -27,7 +27,7 @@
 "text": ["November 1904, eleven at night, fog. It is your first night alone in the pharmacy.", "The old pharmacist left at eight. He locked the shop door and hid the key. On the counter there is a letter for you.", "Then the night bell rings."],
 "laden": "Lighting the lamp …", "an": "Step inside", "weiter": "Continue", "neu": "Start over", "raus": "Back to the page",
 "finger": "Swipe to look around. Tap to go there.", "maus": "Drag to look around. Click to go there. Arrow keys work too.",
-"nicht": "Sorry, this device cannot show the room. Try a phone or another browser.", "fehler": "The room would not open. Check your connection and try again.", "nochmal": "Try again"
+"nicht": "This pharmacy needs 3D graphics in your browser. You can go straight on puzzling at the Hotel Octave instead.", "hotel": "To the Hotel Octave", "fehler": "The room would not open. Check your connection and try again.", "nochmal": "Try again"
 },
 "ziel": {"tuer": "See who is ringing.", "beides": "Find the door key and mix the remedy.", "arznei": "You have the key. Mix the remedy.", "schluessel": "The remedy is ready. Find the key.", "auf": "Unlock the door for her."},
 "k": {
@@ -96,7 +96,7 @@
 "blau": "Only the blue writing, copied down:", "oben": "Top row", "unten": "Bottom row", "schluessel": "The door key", "paket": "The packet of cough tea"
 },
 "tipp": {
-"h": "Hints", "p": "Hints cost no time. At the end you only see how many you used.", "n": "Show hint {n} of 3", "wo": "Show me where", "keine": "Go to the shop door and see who is ringing. After that I can help you here.", "steckt": "Stuck? There are hints at the top right.",
+"h": "Hints", "p": "Hints cost no time. At the end you only see how many you used.", "n": "Show hint {n} of 3", "wo": "Show me where", "keine": "Go to the shop door and see who is ringing. After that I can help you here.", "rat": {"brief": "The old pharmacist left something for you on the counter.", "karte": "Something fell out of the clock. Take another look there.", "auf": "Somebody is still waiting at the shop door. Unlock it."}, "steckt": "Stuck? There are hints at the top right.",
 "steuer": "Controls",
 "r": {
 "rueck": ["The back of the letter", "Red disappears where everything is red. Where in this room is everything red?", "In the passage beside the herb cabinet stands a red glass globe.", "Hold the back of the letter behind the globe and move it around until you have read every line."],
@@ -111,7 +111,7 @@
 "anhaenger": "A note is tied to the key. Only now do you read it.",
 "zettel": "If you are reading this, the bell rang and you opened the door. A pharmacist needs to know no more than that. The key is yours to keep.",
 "h": "You unlocked the door at {z}.",
-"bilanz": ["Played", "Hints", "Mistakes"], "minuten": "{n} min",
+"bilanz": ["Played", "Hints", "Penalty minutes"], "minuten": "{n} min",
 "teilen": "Share your result", "kopiert": "Copied. You can paste it now.",
 "teiltext": "🔔 The Night Bell: I unlocked the door at {z}. {t} Can you get there sooner?",
 "tipps0": "Without a single hint.", "tipps1": "With one hint.", "tippsn": "With {n} hints.",

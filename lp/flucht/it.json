@@ -27,7 +27,7 @@
 "text": ["Novembre 1904, le undici di sera, nebbia. È la tua prima notte di turno in farmacia, e non c’è nessuno ad aiutarti.", "Il vecchio farmacista è andato via alle otto. Ha chiuso la porta e ha nascosto la chiave. Sul bancone c’è una lettera per te.", "Poi suona il campanello di notte."],
 "laden": "Si accende la lampada …", "an": "Entra", "weiter": "Continua", "neu": "Ricomincia da capo", "raus": "Torna alla pagina",
 "finger": "Scorri per guardarti intorno. Tocca per avvicinarti.", "maus": "Trascina per guardarti intorno. Clicca per avvicinarti. Funzionano anche le frecce.",
-"nicht": "Purtroppo questo dispositivo non può mostrare la stanza. Prova con il telefono o con un altro browser.", "fehler": "La stanza non si è aperta. Controlla la connessione e riprova.", "nochmal": "Riprova"
+"nicht": "Per questa farmacia il tuo browser ha bisogno della grafica 3D. Puoi continuare subito con gli enigmi dell’Hotel Ottava.", "hotel": "All’Hotel Ottava", "fehler": "La stanza non si è aperta. Controlla la connessione e riprova.", "nochmal": "Riprova"
 },
 "ziel": {"tuer": "Vai a vedere chi suona.", "beides": "Trova la chiave della porta e prepara il rimedio.", "arznei": "Hai la chiave. Prepara il rimedio.", "schluessel": "Il rimedio è pronto. Trova la chiave.", "auf": "Aprile la porta."},
 "k": {
@@ -96,7 +96,7 @@
 "blau": "Solo la scrittura blu, ricopiata:", "oben": "Fila in alto", "unten": "Fila in basso", "schluessel": "La chiave della porta", "paket": "Il pacchetto con la tisana pettorale"
 },
 "tipp": {
-"h": "Aiuti", "p": "Gli aiuti non costano tempo. Alla fine si vede solo quanti ne hai chiesti.", "n": "Mostra l’aiuto {n} di 3", "wo": "Mostrami dove", "keine": "Vai alla porta e guarda chi suona. Poi posso aiutarti qui.", "steckt": "Non riesci ad andare avanti? Gli aiuti sono in alto a destra.",
+"h": "Aiuti", "p": "Gli aiuti non costano tempo. Alla fine si vede solo quanti ne hai chiesti.", "n": "Mostra l’aiuto {n} di 3", "wo": "Mostrami dove", "keine": "Vai alla porta e guarda chi suona. Poi posso aiutarti qui.", "rat": {"brief": "Il vecchio farmacista ti ha lasciato qualcosa sul bancone.", "karte": "Dall’orologio è caduto qualcosa. Torna a dare un’occhiata.", "auf": "Alla porta c’è ancora qualcuno che aspetta. Apri."}, "steckt": "Non riesci ad andare avanti? Gli aiuti sono in alto a destra.",
 "steuer": "Comandi",
 "r": {
 "rueck": ["Il retro della lettera", "Il rosso sparisce dove tutto è rosso. In che punto di questa stanza è tutto rosso?", "Nel passaggio accanto alla cassettiera c’è una sfera di vetro rossa.", "Metti il retro della lettera dietro la sfera e spostalo finché non hai letto ogni riga."],
@@ -111,7 +111,7 @@
 "anhaenger": "Alla chiave è legato un biglietto. Lo leggi solo adesso.",
 "zettel": "Se leggi queste righe, qualcuno ha suonato e tu hai aperto. A un farmacista non serve sapere altro. La chiave è tua.",
 "h": "Hai aperto la porta alle {z}.",
-"bilanz": ["Tempo", "Aiuti", "Errori"], "minuten": "{n} min",
+"bilanz": ["Tempo", "Aiuti", "Minuti di penalità"], "minuten": "{n} min",
 "teilen": "Condividi il risultato", "kopiert": "Copiato. Ora puoi incollarlo.",
 "teiltext": "🔔 Il campanello di notte: ho aperto la porta alle {z}. {t} Tu fai prima?",
 "tipps0": "Senza nemmeno un aiuto.", "tipps1": "Con un aiuto.", "tippsn": "Con {n} aiuti.",

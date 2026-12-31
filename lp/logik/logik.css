@@ -272,6 +272,10 @@ body:has(.langbar) .lg-start{--runter:calc(20px + var(--sprachschild,62px));--sa
 .lg-wahl .nein{opacity:.6;text-decoration:line-through;text-decoration-color:rgba(255,120,100,.8)}
 .lg-wahl .ja{background:#f0e3c8;color:#241419;border-color:#f0e3c8}
 .lg-wahl.klar button:not(.ja){display:none}
+.lg-frage .lg-zusatz{margin-top:20px;font:17px/1.35 var(--type);color:var(--kerze)}
+.lg-frage .lg-zusatz+.lg-f{margin-top:4px}
+.lg-frage .lg-mit{margin-top:6px;font:18px/1.35 var(--type);color:#cdb893}
+.lg-sprung{min-height:44px}
 .lg-frage .lg-antwort{min-height:3em;color:#ffdca6}
 .lg-wahr h3{margin-top:26px;font:700 clamp(21px,1.9vw,26px)/1.2 var(--serif);color:var(--kerze)}
 .lg-quelle{font-size:15px;color:#bfae98!important}

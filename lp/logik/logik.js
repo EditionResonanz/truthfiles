@@ -391,16 +391,16 @@
     function zeigeFolge() {
       const a = D.ab[i], kino = neu('div', 'lg-kino'), frage = neu('div', 'lg-frage'), dunkel = $('.lg-bild img', art), d = foto(`a${i + 1}_dunkel_1200`, dunkel.alt, 1200, 670), h = foto(`a${i + 1}_licht_1200`, $(`#loesung-${i + 1} img`).alt, 1200, 670, 'lg-hell');
       folge.hidden = false; folge.replaceChildren(kino, frage); kino.append(d, h); kino.classList.toggle('hell', !!z.l); h.setAttribute('aria-hidden', String(!z.l));
-      frage.append(neu('h3', '', U.fertig)); if (a.p) frage.append(neu('p', '', a.p)); frage.append(neu('p', 'lg-f', a.f));
-      const wahl = neu('div', 'lg-wahl'), antwort = neu('p', 'lg-antwort'); antwort.setAttribute('role', 'status'); frage.append(wahl, antwort);
+      frage.append(neu('h3', '', U.fertig)); if (z.g === 2) frage.append(neu('p', 'lg-mit', U.gezeigt)); if (a.p) frage.append(neu('p', '', a.p)); frage.append(neu('p', 'lg-zusatz', U.zusatz), neu('p', 'lg-f', a.f));
+      const wahl = neu('div', 'lg-wahl'), antwort = neu('p', 'lg-antwort'); antwort.setAttribute('role', 'status'); const sprung = knopf('lg-nochmal lg-sprung', U.springen, () => { z.f = 1; merke(); richtig(); }); frage.append(wahl, antwort, sprung);
       const richtig = still => {
-        wahl.classList.add('klar'); $$('button', wahl).forEach((b, j) => { b.disabled = true; b.classList.toggle('ja', j === a.ok); }); antwort.textContent = a.w[a.ok][1];
+        sprung.remove(); wahl.classList.add('klar'); $$('button', wahl).forEach((b, j) => { b.disabled = true; b.classList.toggle('ja', j === a.ok); }); antwort.textContent = a.w[a.ok][1];
         if (z.l) return hell(true); const s = knopf('lg-schalter', null, () => { schalterton(); s.remove(); z.l = 1; merke(); zaehl(`Abend ${i + 1} Licht an`); kino.classList.add('geht'); hell(); }); s.append(neu('i'), neu('span', '', U.licht)); kino.append(s); if (!still) { hin(kino, 'nearest'); s.focus({ preventScroll: true }); }
       };
       const hell = async still => {
         kino.classList.add('hell'); h.setAttribute('aria-hidden', 'false'); d.setAttribute('aria-hidden', 'true'); reiterMalen(); if (!still) await warte(900);
         const w = $(`#loesung-${i + 1} .lg-wahr`).cloneNode(true), weiter = neu('p', 'lg-weiter'), offen = zahlen(6).map(x => (i + 1 + x) % 6).find(x => !Z.s[x].g); if (i === 0) $('h3:nth-of-type(2)', w).before(hoerprobe());
-        weiter.append(offen == null ? knopf('btn big', U.zum_finale, () => { hin($('#finale')); }) : knopf('btn big', setze(U.naechster, { n: offen + 1, h: D.ab[offen].h }), () => { location.hash = '#abend-' + (offen + 1); }), knopf('lg-nochmal', U.nochmal, () => { z.m = {}; z.w = []; z.g = z.f = z.l = 0; rueck = []; merke(); buch.classList.remove('zu'); folge.hidden = true; male(); hakenMalen(); melde(); reiterMalen(); hin(buch); }));
+        weiter.append(offen == null ? knopf('btn big', U.zum_finale, () => { hin($('#finale')); }) : knopf('btn big', setze(U.naechster, { n: offen + 1, h: D.ab[offen].h }), () => { location.hash = '#abend-' + (offen + 1); }), knopf('lg-nochmal', U.nochmal, () => { z.m = {}; z.w = []; z.g = z.f = z.l = 0; rueck = []; merke(); buch.classList.remove('zu'); folge.hidden = true; male(); hakenMalen(); melde(); reiterMalen(); maleFinale(); hin(buch); }));
         frage.append(w, weiter);
       };
       a.w.forEach(([x, sagt], j) => wahl.append(knopf('', x, e => { if (j === a.ok) { z.f = 1; merke(); richtig(); } else { e.currentTarget.classList.add('nein'); e.currentTarget.disabled = true; antwort.textContent = sagt; } })));
@@ -428,7 +428,7 @@
 
   // ---------- Reiter und Wechsel ----------
   const reiter = $$('.lg-abende a'), abende = [];
-  function reiterMalen() { reiter.forEach((a, i) => { a.setAttribute('aria-current', i === Z.a ? 'true' : 'false'); a.classList.toggle('hell', !!Z.s[i].l); a.classList.toggle('fertig', !!Z.s[i].g); const b = $('img', a), soll = `${BILD}a${i + 1}_${Z.s[i].l ? 'licht' : 'dunkel'}_700.webp`; if (b.getAttribute('src') !== soll) b.src = soll; if (Z.s[i].g) $('small', a).textContent = U.geloest; }); }
+  function reiterMalen() { reiter.forEach((a, i) => { a.setAttribute('aria-current', i === Z.a ? 'true' : 'false'); a.classList.toggle('hell', !!Z.s[i].l); a.classList.toggle('fertig', !!Z.s[i].g); const b = $('img', a), soll = `${BILD}a${i + 1}_${Z.s[i].l ? 'licht' : 'dunkel'}_700.webp`; if (b.getAttribute('src') !== soll) b.src = soll; const k = $('small', a); k.dataset.s = k.dataset.s || k.textContent; k.textContent = Z.s[i].g ? (Z.s[i].g === 2 ? U.gezeigt : U.geloest) : k.dataset.s; }); }
   function wechsle(i) { Z.a = i; $$('.lg-abend').forEach((e, j) => { e.hidden = j !== i; }); abende[i] = abende[i] || Abend(i); abende[i].groesse(); reiterMalen(); merke(); }
   const ausAdresse = () => { const m = /^#abend-([1-6])$/.exec(location.hash); if (m) { wechsle(m[1] - 1); return true; } };
   an(window, 'beforeprint', () => abende[Z.a].papier()); an(window, 'afterprint', () => abende[Z.a].groesse());
@@ -438,12 +438,12 @@
   // ---------- Finale: der Kreis der Hände ----------
   const finale = $('#finale'), RING = ['V', 'J', 'P', 'M', 'R', 'W'], NEBEN = D.r.map(r => r.loesung.map(x => x.find(d => D.wer[d]))), wer = k => D.wer[k][1];
   function maleFinale() {
-    const n = Z.s.filter(x => x.g).length; $$('.lg-zu li', finale).forEach((li, i) => li.classList.toggle('an', !!Z.s[i].g)); const s = $('.lg-stand', finale); if (s) s.textContent = setze(F.stand, { n });
+    const n = Z.s.filter(x => x.g).length; $$('.lg-zu li', finale).forEach((li, i) => li.classList.toggle('an', !!Z.s[i].g)); const s = $('.lg-stand', finale); if (s) s.textContent = n ? setze(F.bilanz, { n, a: Z.s.filter(x => x.g === 1).length, b: Z.s.filter(x => x.g === 2).length }) : setze(F.stand, { n });
     if (n === 6 && !finale.classList.contains('offen')) baueFinale();
   }
   function baueFinale() {
     finale.classList.add('offen'); const kopf = neu('div', 'lg-fk'), ring = neu('div', 'lg-ring'), reden = neu('ul', 'lg-reden'), meld = neu('p', 'lg-fmeld'), rest = neu('div', 'lg-frest'); meld.setAttribute('role', 'status');
-    kopf.append(neu('h2', '', F.h), ...F.p.map(x => neu('p', '', x))); finale.replaceChildren(kopf, ring, reden, meld, rest);
+    const bilanz = neu('p', 'lg-stand'); bilanz.setAttribute('role', 'status'); kopf.append(neu('h2', '', F.h), bilanz, ...F.p.map(x => neu('p', '', x))); finale.replaceChildren(kopf, ring, reden, meld, rest); maleFinale();
     const haende = {}; let erste = null; ring.setAttribute('role', 'group'); ring.setAttribute('aria-label', F.auf);
     RING.forEach((k, p) => {
       const w = p * Math.PI / 3, sitz = neu('div', 'lg-sitz'); sitz.style.cssText = `--x:${(50 + 42.5 * Math.sin(w)).toFixed(2)}%;--y:${(50 - 42.5 * Math.cos(w)).toFixed(2)}%`; sitz.append(foto('wer_' + k, '', 360, 450), neu('b', '', D.wer[k][0])); ring.append(sitz);

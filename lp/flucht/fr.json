@@ -27,7 +27,7 @@
 "text": ["Novembre 1904, onze heures du soir, brouillard. C’est ta première nuit de garde dans la pharmacie, et il n’y a personne pour t’aider.", "Le vieux pharmacien est parti à huit heures. Il a verrouillé la porte et caché la clé. Sur le comptoir, une lettre t’attend.", "Puis la sonnette de nuit retentit."],
 "laden": "On allume la lampe …", "an": "Entrer", "weiter": "Continuer", "neu": "Recommencer", "raus": "Retour à la page",
 "finger": "Glisse pour regarder autour de toi. Touche pour t’approcher.", "maus": "Glisse pour regarder autour de toi. Clique pour t’approcher. Les flèches marchent aussi.",
-"nicht": "Désolé, cet appareil ne peut pas afficher la pièce. Essaie sur un téléphone ou avec un autre navigateur.", "fehler": "La pièce ne s’est pas ouverte. Vérifie ta connexion et réessaie.", "nochmal": "Réessayer"
+"nicht": "Cette pharmacie a besoin de la 3D dans ton navigateur. Tu peux continuer tout de suite avec les énigmes de l’Hôtel Octave.", "hotel": "Vers l’Hôtel Octave", "fehler": "La pièce ne s’est pas ouverte. Vérifie ta connexion et réessaie.", "nochmal": "Réessayer"
 },
 "ziel": {"tuer": "Va voir qui sonne.", "beides": "Trouve la clé de la porte et prépare le remède.", "arznei": "Tu as la clé. Prépare le remède.", "schluessel": "Le remède est prêt. Trouve la clé.", "auf": "Ouvre-lui la porte."},
 "k": {
@@ -96,7 +96,7 @@
 "blau": "Seulement l’écriture bleue, recopiée :", "oben": "Rangée du haut", "unten": "Rangée du bas", "schluessel": "La clé de la porte", "paket": "Le paquet de tisane pectorale"
 },
 "tipp": {
-"h": "Indices", "p": "Les indices ne coûtent pas de temps. À la fin, on voit seulement combien tu en as demandé.", "n": "Voir l’indice {n} sur 3", "wo": "Montre-moi où", "keine": "Va à la porte et regarde qui sonne. Ensuite, je peux t’aider ici.", "steckt": "Ça coince ? Il y a des indices en haut à droite.",
+"h": "Indices", "p": "Les indices ne coûtent pas de temps. À la fin, on voit seulement combien tu en as demandé.", "n": "Voir l’indice {n} sur 3", "wo": "Montre-moi où", "keine": "Va à la porte et regarde qui sonne. Ensuite, je peux t’aider ici.", "rat": {"brief": "Le vieux pharmacien t’a laissé quelque chose sur le comptoir.", "karte": "Quelque chose est tombé de l’horloge. Retourne voir.", "auf": "Quelqu’un attend encore à la porte. Ouvre-lui."}, "steckt": "Ça coince ? Il y a des indices en haut à droite.",
 "steuer": "Commandes",
 "r": {
 "rueck": ["Le verso de la lettre", "Le rouge disparaît là où tout est rouge. Où tout est-il rouge dans cette pièce ?", "Dans le passage, à côté du meuble à tiroirs, il y a un globe de verre rouge.", "Tiens le verso de la lettre derrière le globe et déplace-le jusqu’à ce que tu aies lu chaque ligne."],
@@ -111,7 +111,7 @@
 "anhaenger": "Un mot est attaché à la clé. Tu ne le lis que maintenant.",
 "zettel": "Si tu lis ceci, c’est qu’on a sonné et que tu as ouvert. Un pharmacien n’a pas besoin d’en savoir plus. La clé est à toi.",
 "h": "Tu as ouvert la porte à {z}.",
-"bilanz": ["Temps", "Indices", "Erreurs"], "minuten": "{n} min",
+"bilanz": ["Temps", "Indices", "Minutes de pénalité"], "minuten": "{n} min",
 "teilen": "Partager le résultat", "kopiert": "Copié. Tu peux le coller maintenant.",
 "teiltext": "🔔 La sonnette de nuit : j’ai ouvert la porte à {z}. {t} Tu feras plus vite ?",
 "tipps0": "Sans un seul indice.", "tipps1": "Avec un indice.", "tippsn": "Avec {n} indices.",
