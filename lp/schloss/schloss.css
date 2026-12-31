@@ -272,6 +272,7 @@ body:has(.langbar) .zs-start{padding-top:calc(86px + var(--sprachschild,62px))}
 .zs-weiter h3{margin-top:20px;font:900 clamp(22px,2.3vw,31px)/1.25 var(--serif);text-wrap:balance}
 .zs-weiter h3 a{color:#fbf0da;text-decoration-color:rgba(216,176,106,.6);text-decoration-thickness:2px;text-underline-offset:6px}
 .zs-weiter p{margin-top:10px;max-width:33em;font-size:17.5px;line-height:1.55;color:#ddd0ba}
+.zs-weiter .inner>p{margin-top:clamp(32px,3.6vw,50px);max-width:46em}.zs-weiter .inner>p a{white-space:nowrap}
 .zs-weiter li:hover img{filter:brightness(1.14)}.zs-weiter h3 a:hover{color:#fff;text-decoration-color:var(--messing)}
 .zs-w3 li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:0 clamp(34px,3.4vw,46px);align-items:center}
 @media (max-width:899px){.zs-schritte ol,.zs-ideen .inner>div,.zs-schule>div,.zs-weiter ul,.zs-w3 li:first-child{grid-template-columns:minmax(0,1fr)}.zs-schule>div{gap:16px}}

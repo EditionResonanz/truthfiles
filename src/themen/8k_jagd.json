@@ -1,0 +1,2673 @@
+{
+ "id": "jagd",
+ "bild": "lp/jagd/{l}/titel",
+ "og": "lp/jagd/{l}/og.jpg",
+ "de": {
+  "slug": "schnitzeljagd-raetsel",
+  "fuss": "Schnitzeljagd-Rätsel",
+  "title": "Schnitzeljagd & Schatzsuche: 80 Rätsel zum Ausdrucken",
+  "description": "80 Rätsel für Schnitzeljagd und Schatzsuche im Haus. Verstecke antippen, Alter wählen, Karten als PDF drucken oder als Link verschicken. Kostenlos.",
+  "h1": "Rätsel für Schnitzeljagd und Schatzsuche: Die Möbel sagen aus",
+  "lead": "Kühlschrank, Fußmatte, Treppe: Alle haben etwas gesehen, keiner nennt seinen Namen. Erst ein kleiner Fall zum Üben, dann die Karten für dein eigenes Zuhause.",
+  "btn": "Taschenlampe an",
+  "direkt": ["Gleich Karten machen", "Alle 80 Rätsel lesen"],
+  "nacht": {
+   "h": "Die Nacht, in der das Haus wach blieb",
+   "p": "Mitternacht. Jemand schleicht mit einer Taschenlampe durchs Haus. Gestohlen wird nichts. Acht Zeugen haben es gesehen, aber sie stellen sich nicht vor.",
+   "alt": "Gemaltes Haus bei Nacht, aufgeschnitten wie eine Puppenstube: oben der Dachboden, darunter Bad und Schlafzimmer, unten Flur, Wohnzimmer und Küche.",
+   "spiegel_alt": "Ein hoher alter Spiegel auf einem dunklen Dachboden, davor ein Paket mit roter Schleife.",
+   "ohne": "Der kleine Fall und der Baukasten brauchen JavaScript. Alle 80 Rätsel stehen weiter unten auch ohne."
+  },
+  "werk": {"h": "Jetzt sagt dein Haus aus", "p": "Vier Fragen, dann kommen die Karten aus dem Drucker. Namen und Texte bleiben auf deinem Gerät."},
+  "liste": {
+   "h": "80 Rätsel für 40 Verstecke, mit Lösung",
+   "p": "Zu jedem Versteck gibt es einen Reim für Kinder ab fünf und eine Aussage für alle ab acht. Schreib sie ab oder nimm sie gleich in deine Suche.",
+   "reim": "Reim",
+   "aussage": "Aussage",
+   "wo": "Gut versteckt"
+  },
+  "tun": {
+   "h": "So wird aus acht Zetteln ein guter Nachmittag",
+   "l": [
+    ["Beim Schatz anfangen", "Leg zuerst fest, wo der Schatz liegt, und geh von dort rückwärts. Karte 1 gibst du selbst aus der Hand. Jede weitere liegt bei dem Zeugen, der auf der Karte davor gesprochen hat."],
+    ["Im Zickzack verstecken", "Küche, Bad, Küche, Flur: Kurze Wege hin und her machen aus einer kleinen Wohnung ein großes Haus. Der Baukasten mischt die Route schon so, dass nie zwei Stationen im selben Zimmer aufeinanderfolgen, wenn es sich vermeiden lässt."],
+    ["Verstecke fotografieren", "Mach von jedem ein Bild. Nach zwei Stunden Geburtstag weißt du selbst nicht mehr, wo Karte 6 liegt."],
+    ["Drei Joker ausgeben", "Für einen Joker gibt es einen Tipp. So bleibt niemand hängen, und keiner muss betteln."],
+    ["Zwei Teams, zwei Farben", "Druck die Karten, tipp auf „Route mischen“ und druck sie noch einmal auf farbiges Papier. Beide Teams suchen denselben Schatz, nur auf verschiedenen Wegen."],
+    ["Was nie ein Versteck ist", "Steckdosen, Medizinschrank, Putzmittel, heiße Herdplatten und alles, wofür man auf einen Stuhl steigen müsste."]
+   ],
+   "tab_h": "Wie viele Stationen passen zu welchem Alter?",
+   "tab_k": ["Alter", "Stationen", "Karten", "Dauer"],
+   "tab": [
+    ["3 bis 4 Jahre", "4 bis 5", "Bilder", "15 Minuten"],
+    ["5 bis 7 Jahre", "5 bis 6", "Reime, vorgelesen", "20 Minuten"],
+    ["8 bis 10 Jahre", "7 bis 9", "Aussagen", "30 bis 40 Minuten"],
+    ["11 bis 14 Jahre", "9 bis 12", "Mit Tücken", "45 bis 60 Minuten"],
+    ["Erwachsene", "8 bis 12", "Mit Tücken, dazu ein Lösungswort", "eine Stunde"]
+   ],
+   "tab_p": "Richtwerte für drei bis sechs Suchende. Eine Person allein ist schneller, zehn Kinder brauchen länger."
+  },
+  "alt": {
+   "h": "Schatzsuchen haben ein Vorstrafenregister",
+   "p": "London, Januar 1904. Alle graben an der falschen Stelle, dabei liegt die Marke längst da. Siehst du sie?",
+   "bild_alt": "Gemälde: Nachts graben Leute im Laternenlicht den Rasen am Straßenrand um, ein Polizist zu Pferd sieht zu. Vorn auf dem Pflaster liegt unbeachtet eine runde Marke.",
+   "fund": "Gefunden. So eine Marke war damals fünfzig Pfund wert.",
+   "nichts": "Hier graben schon die anderen.",
+   "l": [
+    ["1831", "Die Schulläufer von Shrewsbury schreiben zum ersten Mal auf, was sie treiben: Die einen legen eine Spur aus Papierschnitzeln, die anderen hetzen ihr nach, über Zäune, durch Bäche, bergauf und bergab. Im Wort Schnitzeljagd steckt das Papier bis heute.", "Shrewsbury School", "https://shrewsbury.org.uk/wiki/moments-in-our-history/the-royal-shrewsbury-school-hunt-1831"],
+    ["1904", "Der Weekly Dispatch versteckt Marken zu je fünfzig Pfund und druckt Hinweise dazu. Tausende graben Straßen und Gärten um, sogar rund um ein Gefängnis. Es hagelt Geldstrafen, nach rund sechs Wochen ist Schluss. 43 Marken wurden nie gefunden.", "Londonist", "https://londonist.com/2015/02/edwardian-geocaching-londons-craziest-treasure-hunt"],
+    ["1924", "Londons reiche Jugend jagt nachts um zwei im Automobil von Hinweis zu Hinweis. Einer steht mit Kreide auf dem Mantel eines Polizisten. Lois Sturt wird mit geschätzten 51 Meilen in der Stunde erwischt und verliert für drei Monate den Führerschein.", "Londonist", "https://londonist.com/london/history/london-s-secret-midnight-treasure-hunts"],
+    ["1927", "Elsa Maxwell schickt in Paris ihre Partygäste auf die Suche und macht das Spiel in den Dreißigern in New York berühmt. Amerika nennt es bis heute „scavenger hunt“.", "University of Chicago", "https://lib.uchicago.edu/collex/exhibits/scav-hunt/scavenger-hunt-origins"],
+    ["1982", "In einem Park in Bedfordshire wird ein goldener Hase ausgegraben, zu dem ein Bilderbuch voller Rätsel führte. Sechs Jahre später steht in der Zeitung: Der Finder hatte das Rätsel nie gelöst, sondern einen Tipp bekommen.", "Wikipedia", "https://en.wikipedia.org/wiki/Masquerade_(book)"]
+   ]
+  },
+  "ende": {
+   "h": "Wenn die Kinder schlafen, lügen die Zeugen",
+   "p": "Möbel sagen die Wahrheit, Menschen nicht immer. In Truth Files verhörst du die Verdächtigen echter historischer Kriminalfälle, mit Stimmen, Beweisen und einer Anklage, die du selbst erhebst. Akt I ist kostenlos, ab 16 Jahren."
+  },
+  "fakten_h": "Das bekommst du",
+  "fakten": [
+   ["Rätsel", "80 für 40 Verstecke, zu jedem ein Reim und eine Aussage"],
+   ["Alter", "Ab 3 mit Bildern, ab 5 mit Reimen, ab 8 mit Aussagen, ab 11 mit Tücken"],
+   ["Drucken", "PDF mit vier Karten pro Blatt, dazu Anschreiben, Protokoll und Versteckplan"],
+   ["Ohne Drucker", "Als Link verschicken, gesucht wird mit dem Telefon in der Hand"],
+   ["Vorbereitung", "Rund zehn Minuten, Schere und Klebestreifen"],
+   ["Preis", "Kostenlos, ohne Anmeldung"]
+  ],
+  "faq_h": "Fragen zu Schnitzeljagd und Schatzsuche",
+  "faq": [
+   {
+    "q": "Wie viele Stationen braucht eine Schatzsuche?",
+    "a": "Für Kinder bis vier Jahre reichen vier oder fünf, bis sieben Jahre fünf oder sechs, bis zehn Jahre sieben bis neun. Ältere und Erwachsene schaffen zwölf. Der Baukasten schlägt dir je nach Alter eine Zahl vor."
+   },
+   {
+    "q": "Wie geht eine Schnitzeljagd in der Wohnung?",
+    "a": "Du suchst Gegenstände aus, die es bei dir gibt, und druckst zu jedem eine Karte. Auf jeder Karte spricht ein Gegenstand, ohne seinen Namen zu nennen. Wer ihn errät, findet dort die nächste Karte. Am letzten Versteck liegt der Schatz."
+   },
+   {
+    "q": "Was ist der Unterschied zwischen Schnitzeljagd und Schatzsuche?",
+    "a": "Bei der Schnitzeljagd folgt man einer Spur, früher aus Papierschnitzeln. Bei der Schatzsuche führt jeder Hinweis zum nächsten, bis der Schatz gefunden ist. Beim Kindergeburtstag sagen die meisten beides und meinen dasselbe."
+   },
+   {
+    "q": "Geht das auch mit Kindern, die noch nicht lesen?",
+    "a": "Ja. Bei der Stufe „Bilder“ zeigt jede Karte ein gemaltes Bild des nächsten Verstecks. Das klappt ab etwa drei Jahren."
+   },
+   {
+    "q": "Kann ich die Rätsel kostenlos ausdrucken?",
+    "a": "Ja, als PDF in A4 mit vier Karten pro Blatt. Dazu kommen ein Anschreiben, ein Protokoll zum Ausfüllen und ein Versteckplan nur für dich. Für Geburtstag, Kita, Schule und Verein darfst du alles kopieren, so oft du magst."
+   },
+   {
+    "q": "Gibt es auch Rätsel für Erwachsene?",
+    "a": "Ja, die Stufe „Mit Tücken“: Spiegelschrift, geschwärzte Wörter, verschluckte Vokale und zerrissene Zettel. Dazu ein Lösungswort, dessen Buchstaben auf den Karten verteilt sind. Damit ist eine Runde Erwachsener rund eine Stunde beschäftigt."
+   },
+   {
+    "q": "Eignet sich das für einen Heiratsantrag?",
+    "a": "Dafür gibt es den Anlass „Die große Frage“. Die Zeugen führen von Station zu Station, und auf der letzten Karte steht nur noch ein Satz."
+   },
+   {
+    "q": "Was passiert mit den Namen, die ich eintippe?",
+    "a": "Sie bleiben auf deinem Gerät. Verschickst du den Link, stehen sie im Link selbst, in dem Teil, der nie an einen Server geht."
+   }
+  ],
+  "klein": "Bilder: gemalte Szenen, mit Hilfe einer KI erstellt. Alle Zeugen sind frei erfunden, auch wenn dein Kühlschrank das anders sieht.",
+  "schluss_h": "Der nächste Fall ist wirklich passiert",
+  "auf_schloss": "Lieber durch das ganze Haus? Hier sagen Kühlschrank, Treppe und Fußmatte aus:",
+  "ui": {
+   "anlass": "Was ist der Anlass?",
+   "stufe": "Wer sucht?",
+   "zeugen": "Welche Zeugen gibt es bei dir?",
+   "zeugen_p": "Tippe an, was im Haus steht. Die Reihenfolge ist der Weg der Suche, am letzten Zeugen liegt der Schatz.",
+   "losen": "Auslosen",
+   "mischen": "Route mischen",
+   "leeren": "Alle abwählen",
+   "eigen": "Eigenes Versteck",
+   "eigen_n": "Wer sagt aus?",
+   "eigen_n_ph": "Trampolin",
+   "eigen_t": "Was sagt dieser Zeuge?",
+   "eigen_t_ph": "Auf mir kommst du dem Himmel näher, aber immer nur kurz.",
+   "eigen_ok": "Dazunehmen",
+   "texte": "Was steht auf den Karten?",
+   "name": "Für wen?",
+   "name_ph": "Mia",
+   "von": "Von wem?",
+   "von_ph": "Papa",
+   "brief": "Anschreiben",
+   "brief_p": "Liegt der ersten Karte bei. Du kannst jedes Wort ändern.",
+   "brief_zur": "Vorschlag zurückholen",
+   "schatz": "Was wartet am Ziel?",
+   "wort": "Lösungswort",
+   "wort_ph": "z. B. KINO",
+   "wort_p": "Die Buchstaben verteilen sich auf die Karten. Wer alle Zeugen findet, kann das Wort lesen.",
+   "vorschau": "So sehen deine Karten aus",
+   "vor": "Nächste Karte",
+   "zurueck": "Vorige Karte",
+   "route": "Deine Route",
+   "drucken": "Karten drucken (PDF)",
+   "link": "Als Link verschicken",
+   "papier": "Papier",
+   "a4": "A4",
+   "letter": "US Letter",
+   "von_vorn": "Neu anfangen",
+   "dazu": "In meine Suche"
+  },
+  "anlass": [
+   ["einfach", "Einfach so"],
+   ["geburtstag", "Geburtstag"],
+   ["ostern", "Ostern"],
+   ["liebe", "Valentinstag"],
+   ["frage", "Die große Frage"],
+   ["weihnachten", "Weihnachten"]
+  ],
+  "stufen": [
+   ["bild", "Bilder", "ab 3 Jahren, ganz ohne Lesen", 5],
+   ["reim", "Reime", "ab 5 Jahren, zum Vorlesen", 6],
+   ["aussage", "Aussagen", "ab 8 Jahren und für Erwachsene", 8],
+   ["tuecke", "Mit Tücken", "ab 11 Jahren: Spiegelschrift, Schwärzungen, zerrissene Zettel", 10]
+  ],
+  "raeume": [
+   ["kueche", "Küche", 0, 8],
+   ["wohnen", "Wohnzimmer", 8, 17],
+   ["schlafen", "Schlafzimmer und Kinderzimmer", 17, 24],
+   ["bad", "Bad und Wäsche", 24, 30],
+   ["flur", "Flur und Treppe", 30, 36],
+   ["draussen", "Draußen", 36, 40]
+  ],
+  "orte": [
+   [
+    "kuehl",
+    "Kühlschrank",
+    "Eisschrank, Frigidaire",
+    "Machst du mich auf, dann brennt mein Licht,\nmachst du mich zu, ist Nacht.\nIch brumme leise vor mich hin\nund hab die Milch bewacht.",
+    "Ich stehe Tag und Nacht unter *Strom* und schlafe nie. Jeder hier kommt zu mir, meistens aus Langeweile, schaut hinein und geht wieder. Ob mein *Licht* wirklich ausgeht, wenn die Tür zu ist, habe ich bis heute niemandem verraten.",
+    "Innen an die Tür kleben oder unter die Butterdose legen. Im Gemüsefach wellt sich das Papier.",
+    "Dort ist es kalt, sogar im August."
+   ],
+   [
+    "ofen",
+    "Backofen",
+    "Ofen, Herd, Backrohr",
+    "Mein Bauch ist heiß, mein Fenster klein,\ndu schiebst mir rohe Sachen rein.\nDann duftet bald das ganze Haus,\nund du holst Kuchen wieder raus.",
+    "Ich bekomme alles *roh* und gebe alles braun zurück. Wer mich ohne *Handschuh* anfasst, macht das genau einmal. An dem Abend, als die Pizza verbrannte, habe ich pünktlich geklingelt. Es war nur niemand da, der zuhören wollte.",
+    "Nur außen an den Griff klemmen, nie hineinlegen. Irgendwann heizt jemand vor.",
+    "Er steht in der Küche und wird sehr heiß."
+   ],
+   [
+    "spuel",
+    "Spülmaschine",
+    "Geschirrspüler, Geschirrspülmaschine, Spüler, Abwaschmaschine",
+    "Nach jedem Essen komm ich dran,\nmit Tellern fängt mein Abend an.\nIch rausche, gurgle, dampfe sehr,\nund Soße siehst du keine mehr.",
+    "Zu mir bringt man die Beweise, bevor sie jemand sieht. *Fettflecken*, Lippenstift, Fingerabdrücke am Glas: Nach zwei Stunden weiß niemand mehr, wer mit wem gegessen hat. Ich arbeite gründlich. Nur *ausräumen* will mich danach keiner.",
+    "In den Besteckkorb, wenn sie leer und ausgeschaltet ist.",
+    "Sie macht Teller sauber, damit du es nicht musst."
+   ],
+   [
+    "kanne",
+    "Teekanne",
+    "Kanne",
+    "Ich hab einen Bauch und trag einen Hut,\nmit Blättern darin geht es mir gut.\nVerbeug ich mich, dann läuft es munter\naus meiner Nase zur Tasse hinunter.",
+    "Man nimmt mir den *Hut* ab und kippt mir kochendes Wasser in den Bauch. Ich schreie nicht. Ich lasse es ziehen. Nach fünf Minuten sage ich die Wahrheit, tassenweise, und zwar durch die *Nase*.",
+    "Gefaltet unter den Deckel. Vorher nachsehen, ob sie trocken ist.",
+    "Fünf Minuten ziehen lassen, dann einschenken."
+   ],
+   [
+    "keks",
+    "Keksdose",
+    "Keksglas, Plätzchendose, Kekse, Kekskiste",
+    "Ich bin ganz rund und gut verschlossen,\nmein Inhalt wird mit Milch genossen.\nUnd fehlt mal was, dann heißt es gleich:\nWer war das? Alle werden bleich.",
+    "Ich wurde öfter *bestohlen* als jede Bank. Immer dieselben Täter, immer ohne Maske, und am Ende war es angeblich der Hund. Dabei habe ich Beweise: *Krümel*, von hier bis zur Tür.",
+    "Unter die oberste Lage. Wer hier sucht, darf einen nehmen.",
+    "Süß, rund und immer zu schnell leer."
+   ],
+   [
+    "besteck",
+    "Besteckschublade",
+    "Besteck, Besteckkasten, Schublade",
+    "Die einen stechen, die andern schneiden,\ndie dritten löffeln ganz bescheiden.\nZieh an dem Griff, dann siehst du sie,\nbeim Mittagessen fehlen sie nie.",
+    "Bei mir liegen sie alle nebeneinander: die mit den *Zinken*, die Scharfen und die Runden, die keinem etwas tun. Jeder hat sein Fach. Nur der kleinste Runde fehlt ständig und taucht im *Joghurtbecher* wieder auf.",
+    "Ganz hinten unter den Einsatz, weit weg von den scharfen Messern.",
+    "Zieh daran, kurz bevor es Essen gibt."
+   ],
+   [
+    "obst",
+    "Obstschale",
+    "Obstkorb, Obst, Früchteschale, Früchtekorb",
+    "In mir liegt Gelbes, krumm gebogen,\nund Rotes, das vom Baum geflogen.\nNimm dir, so viel du tragen magst,\nauch ohne dass du jemand fragst.",
+    "Bei mir wohnen nur Leute, die gesund aussehen wollen. Die *Krummen* werden als Erste braun, die Roten behaupten, mit ihnen komme kein *Arzt* ins Haus. Alle schauen zu mir herüber, nicken anerkennend und holen sich dann Schokolade.",
+    "Unter die Bananen. Sie petzen nicht.",
+    "Hier liegen Vitamine, offen auf dem Tisch."
+   ],
+   [
+    "muell",
+    "Mülleimer",
+    "Müll, Abfalleimer, Papierkorb, Mülltonne, Mistkübel, Tonne",
+    "Ich krieg, was keiner haben mag,\nund schlucke es den ganzen Tag.\nUnd bin ich voll bis obenhin,\nsieht keiner mehr, wie voll ich bin.",
+    "Ich weiß, was hier wirklich *gegessen* wird. Ich kenne die zerrissenen Briefe, die leeren Chipstüten und den Pullover von Tante Hilde. Ich sage nichts, solange man mich rechtzeitig *rausbringt*.",
+    "Unter den Eimer, nicht hinein. Sonst fährt der Hinweis mit der Müllabfuhr davon.",
+    "Hier landet, was niemand mehr braucht."
+   ],
+   [
+    "tisch",
+    "Esstisch",
+    "Tisch, Küchentisch",
+    "Vier Beine und kein einz’ger Schritt,\ndoch jeder bringt mir etwas mit:\nTeller, Gläser, Brot und Braten.\nWer ich bin, kannst du erraten.",
+    "Jeden Abend sitzen sie um mich *herum* und reden durcheinander. Was obendrauf passiert, sieht jeder. Was darunter passiert, weiß nur ich: ein *Kaugummi* von früher und eine Scheibe Wurst für den Hund.",
+    "Von unten an die Platte kleben. Kinder finden das sofort, Erwachsene nie.",
+    "Hier wird gegessen."
+   ],
+   [
+    "sofa",
+    "Sofa",
+    "Couch",
+    "Ich bin kein Bett, doch schnarcht wer drauf,\nich nehme gern Besucher auf.\nUnd zwischen meinen Polstern steckt,\nwas keiner außer mir entdeckt.",
+    "Auf mir wollte schon mancher nur *kurz* die Augen zumachen. Drei Stunden später war der Film aus. Ich behalte gern ein Andenken: vier Münzen, einen Haargummi und die *Fernbedienung*, nach der seit Sonntag alle suchen.",
+    "Zwischen die Polster, ein Eckchen darf herausschauen.",
+    "Groß und weich, und abends will jeder den besten Platz."
+   ],
+   [
+    "regal",
+    "Bücherregal",
+    "Regal, Bücherschrank, Bücher, Buch",
+    "In mir sind Drachen, Hexen, Zwerge,\nverlorne Schätze, hohe Berge.\nSie schweigen alle, Reih an Reih,\nschlägst du sie auf, dann sind sie frei.",
+    "In mir stehen Diebe, Detektive, Köche und Drachen, alle ordentlich *Rücken* an Rücken. Keiner rührt sich, bevor ihn jemand *aufschlägt*. Vorhin war einer da, hat etwas dazwischengesteckt und nicht eine einzige Seite gelesen.",
+    "In ein Buch bei Seite 100, ein Zentimeter schaut heraus.",
+    "Hier stehen viele Geschichten nebeneinander."
+   ],
+   [
+    "tv",
+    "Fernseher",
+    "TV, Fernsehgerät, Bildschirm, Glotze",
+    "Ich bin ein Fenster in die Welt\nund zeig dir alles, was gefällt.\nDoch drückt wer auf den Knopf, dann, zack,\nbin ich so schwarz wie Autolack.",
+    "Jeden Abend sitzt ihr vor mir und *starrt* mich an. Ich kenne jeden Kommissar des Landes persönlich. Wer der Täter ist, weiß ich immer vorher, aber mich fragt ja keiner. Man schaltet mich höchstens *stumm*.",
+    "Hinter den Standfuß. Nichts auf den Bildschirm kleben.",
+    "Am Abend schauen alle hin."
+   ],
+   [
+    "pflanze",
+    "Zimmerpflanze",
+    "Pflanze, Blumentopf, Topfpflanze, Blume, Blumen",
+    "Ich habe Blätter, doch kein Wort,\nich stehe still am selben Ort.\nIch trinke nur, wenn du dran denkst\nund mir ein bisschen Wasser schenkst.",
+    "Ich stehe seit Jahren am Fenster und trinke nur *Wasser*. Wird es vergessen, lasse ich alles hängen, und plötzlich hat jemand ein schlechtes Gewissen. Man hat schon mit mir geredet. Ich habe nicht geantwortet, *gewachsen* bin ich trotzdem.",
+    "Zwischen Topf und Übertopf, in einem kleinen Gefrierbeutel.",
+    "Grün, still und immer durstig."
+   ],
+   [
+    "uhr",
+    "Wanduhr",
+    "Uhr, Standuhr, Küchenuhr",
+    "Ich gehe, doch ich geh nicht fort,\nich hänge stets am selben Ort.\nIch zähle mit, tagein, tagaus,\nund jag dich morgens aus dem Haus.",
+    "Ich *gehe* Tag und Nacht und komme keinen Schritt voran. Alle schauen mich an, besonders montags, und erschrecken. Wenn ein Detektiv ins Haus kommt, fragt er zuerst mich: Wann genau? Ich habe es auf die *Minute*.",
+    "Hinter den Rand klemmen, ein Stück darf herausschauen.",
+    "Tick, tack."
+   ],
+   [
+    "bild",
+    "Bild an der Wand",
+    "Bild, Gemälde, Bilderrahmen, Wandbild, Foto",
+    "Ich hänge fest an einem Nagel\nund zeig dir Sonne, Schnee und Hagel.\nMan schaut mich an, ich schau nicht weg,\nund hinter mir ist ein Versteck.",
+    "Ich *hänge* seit Jahren an derselben Stelle, und keiner sieht mich mehr an. Nur wenn ich *schief* bin, fällt es allen sofort auf. In Filmen ist hinter mir immer ein Tresor. Hier nicht. Aber sieh ruhig nach.",
+    "Hinter den unteren Rand klemmen, nur bei Bildern, die niedrig und fest hängen.",
+    "Es hängt an einem Nagel."
+   ],
+   [
+    "vorhang",
+    "Vorhang",
+    "Gardine, Gardinen, Vorhänge",
+    "Am Morgen schiebst du mich zur Seite,\nam Abend holst du mich zurück.\nIch hänge lang und bin voll Falten,\nund wer sich hier versteckt, hat Glück.",
+    "Hinter mir hat sich schon jeder einmal *versteckt*, und jedes Mal haben unten die *Füße* herausgeschaut. Morgens werde ich beiseitegeschoben, abends darf ich wieder vor. Was hier drinnen geschieht, geht draußen niemanden etwas an.",
+    "Mit einer Wäscheklammer an die Rückseite, auf Augenhöhe der Suchenden.",
+    "Er hängt am Fenster."
+   ],
+   [
+    "spiel",
+    "Brettspiel",
+    "Brettspiele, Spieleschachtel, Spiele, Spiel, Gesellschaftsspiel, Spielesammlung, Spieleschrank, Spieleregal",
+    "In meiner Schachtel schläft der Streit,\ner wartet auf die Regenzeit.\nMit Würfeln, Karten, bunten Steinen\nbring ich zum Lachen und zum Weinen.",
+    "Bei mir ist schon mancher *Streit* ausgebrochen, dabei bin ich nur aus Pappe. An Regentagen holt man mich vom Schrank. Nach einer Stunde schummelt jemand, jemand fliegt *raus*, und jemand will nie wieder mitmachen. Bis nächsten Sonntag.",
+    "Auf die Anleitung legen. Die liest sonst keiner.",
+    "Für Regentage, mit Würfeln."
+   ],
+   [
+    "bett",
+    "Bett",
+    "Kopfkissen, Kissen, Bettdecke",
+    "Am Abend willst du nicht hinein,\nam Morgen lässt du’s Aufstehn sein.\nIch bin ganz weich und halt dich warm,\nals hätt ich einen Riesenarm.",
+    "Am *Abend* will keiner zu mir, am Morgen will keiner weg. Ein Drittel eures Lebens verbringt ihr bei mir und könnt euch an nichts erinnern. Ich schon. Ich weiß, wer redet, wer *schnarcht* und wer heimlich unter der Decke liest.",
+    "Unter das Kopfkissen.",
+    "Kissen, Decke, gute Nacht."
+   ],
+   [
+    "schrank",
+    "Kleiderschrank",
+    "Schrank, Garderobenschrank",
+    "Ich habe Türen, bin kein Haus,\ndu nimmst dir morgens Hosen raus.\nUnd bin ich auch gestopft bis hier,\ndu sagst: Ich finde nichts in dir!",
+    "Ich bin zum Platzen *voll*, und jeden Morgen steht jemand vor mir und klagt, es sei nichts zum *Anziehen* da. In alten Theaterstücken versteckt sich in mir immer jemand, und immer muss er im falschen Moment niesen.",
+    "In die Tasche von etwas, das seit Jahren keiner trägt.",
+    "Hier hängen Hemden und Hosen."
+   ],
+   [
+    "wecker",
+    "Wecker",
+    "",
+    "Ich bin der Erste, der hier spricht,\nbeliebt bin ich am Morgen nicht.\nMan haut mir auf den Kopf, und dann\nfang ich noch mal von vorne an.",
+    "Ich tue nur meine Pflicht, und zum Dank *schlägt* man mir jeden *Morgen* auf den Kopf. Fünf Minuten später sage ich es noch einmal. Ich bin der einzige Zeuge, der täglich auf die Minute genau aussagt, und keiner dankt es mir.",
+    "Unten ankleben. Wer ihn ausschaltet, findet ihn.",
+    "Rrrring! Aufstehen!"
+   ],
+   [
+    "socken",
+    "Sockenschublade",
+    "Socken, Strümpfe, Sockenkiste, Schublade",
+    "Bei mir wohnt jeder gern zu zweit,\ngerollt und weich und startbereit.\nNur einer liegt allein dabei,\nsein Bruder fehlt seit letztem Mai.",
+    "Bei mir leben alle in *Paaren*. Trotzdem verschwindet immer wieder einer, spurlos, meistens nach dem *Waschen*. Elf Vermisstenfälle, kein einziger geklärt. Die Zurückgelassenen bewahre ich ganz hinten auf.",
+    "In ein zusammengerolltes Paar stecken.",
+    "Was darin liegt, gehört an die Füße."
+   ],
+   [
+    "spiegel",
+    "Spiegel",
+    "Wandspiegel",
+    "Hebst du die rechte Hand, heb ich\ndie linke Hand und schau auf dich.\nIch mache alles, was du machst,\nich lache immer, wenn du lachst.",
+    "Ich habe jedes *Gesicht* in diesem Haus gesehen, auch die, die ihr nur macht, wenn ihr allein seid. Ich merke mir keins davon. Nur eins kann ich nicht: lügen. Höchstens vertausche ich *rechts* und links.",
+    "Hinter den Rahmen stecken oder an den unteren Rand kleben.",
+    "Sieh hinein, dann siehst du, wer gerade sucht."
+   ],
+   [
+    "ranzen",
+    "Rucksack",
+    "Schulranzen, Ranzen, Schulrucksack, Schultasche, Tornister",
+    "Auf deinem Rücken darf ich reiten,\nich trage Hefte, Bücherseiten\nund unten, wo es keiner sieht,\nein Pausenbrot, das langsam flieht.",
+    "Fünf Tage die Woche sitze ich dir im *Nacken*. Ich trage alles, was du wissen sollst, dazu einen Stift ohne Kappe, drei Steine und ein *Brot* vom letzten Monat. Das Brot sollte man vernehmen, solange es noch kann.",
+    "In die kleine Seitentasche.",
+    "Du trägst mich auf dem Rücken."
+   ],
+   [
+    "schwein",
+    "Sparschwein",
+    "Spardose, Sparbüchse",
+    "Ich bin kein Tier, doch heiß ich so,\nbei jeder Münze bin ich froh.\nIch fresse nur, was klimpern kann,\nund irgendwann ist der Hammer dran.",
+    "Man füttert mich durch einen *Schlitz* im Rücken, und ich beschwere mich nicht. Ich werde immer schwerer und immer beliebter. Nur das Ende macht mir Sorgen: Alle meine Vorgänger bekamen eines Tages Besuch von einem *Hammer*.",
+    "Unter die Füße legen, nicht durch den Schlitz.",
+    "Rosa, und es klimpert."
+   ],
+   [
+    "wanne",
+    "Badewanne",
+    "Wanne, Dusche",
+    "Ich bin ein Meer, doch ohne Strand,\nmit Schaum statt Wellen bis zum Rand.\nBei mir gibt’s Schiffe, Enten auch,\nund du liegst drin bis an den Bauch.",
+    "Zu mir kommen die Leute *schmutzig* und ohne einen Faden am Leib. Ich urteile nicht. Ich halte sie warm, bis ihre Finger schrumpelig sind. Am Ende zieht jemand den *Stöpsel*, und alles, was ich wusste, ist den Abfluss hinunter.",
+    "Auf den Rand unter die Shampooflasche, nur wenn alles trocken ist.",
+    "Schaum, Ente, Stöpsel."
+   ],
+   [
+    "becher",
+    "Zahnputzbecher",
+    "Zahnbürste, Zahnbürsten, Zahnbecher, Becher",
+    "In mir, da stehen sie zu dritt,\nam Abend nimmst du eine mit.\nSie tanzt mit Schaum auf jedem Zahn\nund kommt dann wieder bei mir an.",
+    "Bei mir stehen sie dicht an dicht, mit gesträubten *Haaren*, und zweimal am Tag wird eine abgeholt. Danach kommt sie nass zurück und riecht nach *Minze*. Drei Minuten sollen es sein. Ich zähle mit: Es sind vierzig Sekunden.",
+    "Darunter, nicht hinein. Nasses Papier schweigt.",
+    "Morgens und abends, drei Minuten lang."
+   ],
+   [
+    "rolle",
+    "Toilettenpapier",
+    "Klopapier, Klorolle, Klopapierrolle, WC-Papier, Toilettenrolle",
+    "Ich bin ganz weiß, häng an der Wand\nund wickle mich in deine Hand.\nMan denkt an mich nur dann, o Schreck,\nwenn man mich braucht, und ich bin weg.",
+    "Über mich spricht man nicht, aber ohne mich geht nichts. Ich *drehe* mich durchs Leben und werde dabei immer dünner. Wirklich beachtet hat man mich nur einmal, als ich *fehlte*. Da wurde laut nach mir gerufen, durch die geschlossene Tür.",
+    "Drei Blatt abrollen, Karte einlegen, wieder aufwickeln.",
+    "Zwei Lagen, drei Lagen und hoffentlich genug."
+   ],
+   [
+    "waschm",
+    "Waschmaschine",
+    "",
+    "Bei mir fährt alles Karussell,\nzuerst ganz langsam, dann ganz schnell.\nWas schmutzig war, wird wieder rein,\nnur eine Socke bleibt allein.",
+    "Man steckt mir die schmutzigen Sachen durchs *Bullauge*, und ich mache alles wieder rein. Flecken, Spuren, Grasgeruch: weg. Mir wird dabei jedes Mal furchtbar *schwindlig*. Wo die zweite Socke geblieben ist, darüber möchte ich nicht sprechen.",
+    "In die leere Trommel, die Tür nur anlehnen. Vorher den Stecker ziehen.",
+    "Sie rumpelt und dreht sich."
+   ],
+   [
+    "korb",
+    "Wäschekorb",
+    "Wäsche, Wäschetonne, Wäschebox, Wäschesack",
+    "Ich stehe still in meiner Ecke\nund sammle Gras- und Soßenflecke.\nWirf alles rein, mit etwas Glück\nbekommst du’s bald gefaltet zurück.",
+    "In mir landet alles, was nicht mehr gut *riecht*. Jedenfalls in der Theorie. In Wirklichkeit landet es einen halben Meter *daneben*, jeden Abend. Ich kann an den Socken genau sagen, wer es war.",
+    "Unter die oberste Schicht. Nur für Mutige.",
+    "Für alles, was gewaschen werden muss."
+   ],
+   [
+    "sauger",
+    "Staubsauger",
+    "Sauger",
+    "Mein Rüssel frisst den ganzen Dreck,\nund wo ich war, ist alles weg.\nIch brülle laut, ich bin kein Tier,\ndoch Hund und Katze fliehn vor mir.",
+    "Sobald ich den Mund aufmache, verlässt die *Katze* das Zimmer. Ich beseitige Spuren: Krümel, Haare, einmal sogar einen Ohrring. Wer mich nach Mitternacht holt, hat etwas zu verbergen. Ich bin *laut*, aber ich schlucke alles.",
+    "Um das Kabel wickeln oder unter den Griff klemmen.",
+    "Er hat einen Rüssel und einen Stecker."
+   ],
+   [
+    "matte",
+    "Fußmatte",
+    "Matte, Fußabtreter, Abtreter, Türmatte, Schuhabtreter",
+    "Ich liege draußen vor der Tür,\nman tritt mich, und ich kann nichts dafür.\nGib mir den Matsch von deinen Schuhn,\nmehr hast du bei mir nicht zu tun.",
+    "Jeder, der kommt, *tritt* mich, und trotzdem heiße ich alle willkommen. Ich kenne die Leute von unten: Größe, Sohle, Wetter, Laune. Wer sich bei mir die *Füße* nicht abstreift, ist mir verdächtig.",
+    "Darunter, natürlich. Den Hausschlüssel bitte woanders verstecken.",
+    "Vor der Tür, bitte abtreten."
+   ],
+   [
+    "stiefel",
+    "Gummistiefel",
+    "Stiefel, Schuhe, Regenstiefel",
+    "Wir sind zu zweit und mögen Pfützen,\nweil wir dich vor der Nässe schützen.\nBei Sonne stehen wir im Flur,\nbei Regen gehn wir auf die Spur.",
+    "Wir sind *Zwillinge* und werden ständig verwechselt: der linke rechts, der rechte links. Bei schönem Wetter kennt uns keiner. Erst wenn es *schüttet*, sind wir gefragt. Hinterher stehen wir voller Matsch im Flur und verraten, wo ihr wirklich wart.",
+    "In die Spitze des linken, dort sucht man zuletzt.",
+    "Für Pfützen gemacht."
+   ],
+   [
+    "mantel",
+    "Mantel am Haken",
+    "Mantel, Jacke, Garderobe, Haken",
+    "Zwei Arme hab ich, keine Hand,\nich hänge wartend an der Wand.\nWird’s draußen kalt, schlüpfst du hinein,\ndann geh ich mit, nie ganz allein.",
+    "Ich habe zwei *Arme* und keine Hände, dafür Taschen voller Beweise: ein Kassenzettel, eine halbe Tüte Bonbons, ein einzelner Handschuh. Bis zum nächsten Frost *hänge* ich hier nur herum. Wer wissen will, wo ihr gestern wart, greift mir in die Tasche.",
+    "In die Innentasche, da fühlt man zuletzt.",
+    "Für draußen, wenn es kalt ist."
+   ],
+   [
+    "schirm",
+    "Regenschirm",
+    "Schirm",
+    "Ich bin ein Dach, das mit dir geht,\nbis mich der Wind nach außen dreht.\nBei Sonne steh ich in der Ecke,\nbei Regen bin ich deine Decke.",
+    "Ich bin nur *draußen* groß. Drinnen mache ich mich dünn und stehe in der Ecke, alles andere bringt *Unglück*. Man hat mich schon in vier Zügen, zwei Cafés und einem Museum vergessen. Immer an dem Tag, an dem die Sonne herauskam.",
+    "In die Falten stecken. Beim Aufspannen regnet es Hinweise.",
+    "Gegen nasse Haare."
+   ],
+   [
+    "treppe",
+    "Treppe",
+    "Stufen, Treppenhaus, Stufe, Treppenstufe",
+    "Ich führ hinauf und auch hinunter\nund rühr mich nicht von meinem Fleck.\nWer nachts nach unten schleicht, wird munter,\ndenn einmal knarrt es laut, o Schreck.",
+    "Den ganzen Tag gehe ich *rauf* und runter und bewege mich nie. Nachts bin ich das ehrlichste Stück im Haus: Auf halber Höhe *knarre* ich, und zwar bei jedem. Wer die Stelle überspringt, wohnt hier oder hat geübt.",
+    "Von unten ankleben oder ans Geländer binden. Nichts auf die Stufen legen, sonst rutscht jemand aus.",
+    "Damit kommst du nach oben."
+   ],
+   [
+    "schalter",
+    "Lichtschalter",
+    "Schalter",
+    "Ich bin ganz klein und an der Wand,\ndu findest mich mit einer Hand.\nEin Klick von mir, und schon ist Tag,\nnoch einer, wenn ich’s dunkel mag.",
+    "Mit einem einzigen *Klick* mache ich aus Nacht Tag. Im Dunkeln tastet jeder nach mir, und jeder sucht zuerst zu hoch. Wer an mir vorbeigeht, ohne mich zu *drücken*, will nicht gesehen werden.",
+    "Daneben an die Wand kleben, nie in die Dose.",
+    "Klick."
+   ],
+   [
+    "brief",
+    "Briefkasten",
+    "Postkasten, Post",
+    "Ich habe einen schmalen Mund\nund esse täglich, kerngesund,\nwas jemand bringt und bei mir lässt.\nZu Weihnachten gibt’s dann ein Fest.",
+    "Ich stehe bei jedem Wetter draußen und bekomme jeden Tag etwas in den *Mund* gesteckt. Meistens Rechnungen und Pizzawerbung. Ist einmal etwas mit der *Hand* geschrieben, merke ich das sofort. Dann klappert mein Deckel ganz anders.",
+    "Als echter Brief mit Namen. Den Schlüssel bereitlegen.",
+    "Hier wird jeden Tag etwas eingeworfen."
+   ],
+   [
+    "rad",
+    "Fahrrad",
+    "Rad, Velo, Bike, Drahtesel",
+    "Ich hab einen Sattel und wiehere nicht,\nich hab eine Klingel, doch keine Tür,\nich hab eine Kette, und nachts brennt mein Licht,\nund treten musst du, ich kann nichts dafür.",
+    "Ich habe eine *Klingel*, aber keine Tür. Einen Sattel, aber keinen Stall. Man legt mich an die Kette, obwohl ich nichts getan habe. Und lässt man mich *los*, falle ich um.",
+    "Mit einem Gummiband unter den Sattel.",
+    "Zwei Reifen, zwei Pedale."
+   ],
+   [
+    "auto",
+    "Auto",
+    "Wagen, PKW",
+    "Vier runde Schuhe hab ich an,\ndamit ich schneller laufen kann.\nAuf meinem Rücksitz fragt ein Kind\nzum zehnten Mal, wann wir da sind.",
+    "Auf meinem *Rücksitz* wurde schon gesungen, gestritten, geschlafen und gekrümelt. Ich kenne jede Ausrede für zu spätes Kommen. Alle paar Jahre bekomme ich neue *Schuhe*, und zwar gleich vier. Und jedes Mal fragt jemand, wann wir endlich da sind.",
+    "Unter den Scheibenwischer, wie ein Strafzettel. Nur wenn es steht und niemand losfahren will.",
+    "Es hat ein Nummernschild."
+   ],
+   [
+    "baum",
+    "Baum",
+    "Bäume",
+    "Im Sommer hab ich alles an,\nim Winter zieh ich alles aus.\nUnd wer gern klettert, der darf ran\nund schaut von oben auf das Haus.",
+    "Im *Winter* ziehe ich mich aus und im Sommer wieder an, das sagt alles über mich. Ich stand hier schon, bevor es das Haus gab. Auf meiner Haut stehen zwei Namen und ein *Herz*, geritzt mit einem Taschenmesser. Der Fall ist verjährt.",
+    "Mit einer Schnur um den Stamm binden, in Kinderhöhe. Bitte nicht nageln.",
+    "Vögel wohnen in ihm."
+   ]
+  ]
+ },
+ "en": {
+  "slug": "scavenger-hunt-clues",
+  "fuss": "Scavenger hunt clues",
+  "title": "Scavenger Hunt Clues: 80 Riddles to Print for Free",
+  "description": "80 scavenger hunt clues for around the house, with answers. Tap your hiding spots, pick an age, print the cards or send the hunt as a link. Free.",
+  "h1": "Scavenger hunt clues, told by the furniture",
+  "lead": "The fridge, the doormat, the stairs: they all saw something, and none of them will give a name. First a small case to practice on, then the cards for your own home.",
+  "btn": "Turn on the flashlight",
+  "direkt": ["Skip to the card maker", "Read all 80 clues"],
+  "nacht": {
+   "h": "The night the house stayed awake",
+   "p": "Midnight. Somebody is creeping through the house with a flashlight. Nothing gets stolen. Eight witnesses saw it, but they won’t introduce themselves.",
+   "alt": "Painted house at night, cut open like a dollhouse: the attic on top, bathroom and bedroom below it, hall, living room and kitchen on the ground floor.",
+   "spiegel_alt": "A tall old mirror in a dark attic, with a package tied with a red ribbon in front of it.",
+   "ohne": "The small case and the card maker need JavaScript. All 80 riddles are further down and work without it."
+  },
+  "werk": {"h": "Now your house takes the stand", "p": "Four questions, and the cards come out of your printer. Names and notes stay on your device."},
+  "liste": {
+   "h": "80 scavenger hunt riddles for 40 spots around the house, with answers",
+   "p": "Every hiding spot has a rhyme for ages five and up and a statement for ages eight and up. Copy them out or add them straight to your hunt.",
+   "reim": "Rhyme",
+   "aussage": "Statement",
+   "wo": "Where to hide it"
+  },
+  "tun": {
+   "h": "How eight slips of paper turn into a great afternoon",
+   "l": [
+    ["Start with the treasure", "Decide where the treasure goes first, then work backward. You hand over card 1 yourself. Every other card waits with the witness who spoke on the card before it."],
+    ["Hide in a zigzag", "Kitchen, bathroom, kitchen, hall: short trips back and forth turn a small apartment into a big house. The card maker shuffles the route so that two stops in a row are never in the same room if it can be avoided."],
+    ["Take a photo of every spot", "After two hours of birthday party, you won’t remember where card 6 is either."],
+    ["Hand out three lifelines", "One lifeline buys one hint. That way nobody gets stuck and nobody has to beg."],
+    ["Two teams, two colors", "Print the cards, tap “Shuffle the route” and print them again on colored paper. Both teams hunt for the same treasure, just along different paths."],
+    ["What is never a hiding spot", "Outlets, the medicine cabinet, cleaning supplies, hot burners and anything you’d have to climb on a chair to reach."]
+   ],
+   "tab_h": "How many clues for which age?",
+   "tab_k": ["Age", "Clues", "Cards", "Time"],
+   "tab": [
+    ["3 to 4", "4 to 5", "Pictures", "15 minutes"],
+    ["5 to 7", "5 to 6", "Rhymes, read aloud", "20 minutes"],
+    ["8 to 10", "7 to 9", "Statements", "30 to 40 minutes"],
+    ["11 to 14", "9 to 12", "Tricky", "45 to 60 minutes"],
+    ["Adults", "8 to 12", "Tricky, plus a secret word", "one hour"]
+   ],
+   "tab_p": "Rough numbers for three to six players. One person alone is faster, ten kids take longer."
+  },
+  "alt": {
+   "h": "Treasure hunts have a criminal record",
+   "p": "London, January 1904. Everybody is digging in the wrong spot while the medallion lies right there. Can you see it?",
+   "bild_alt": "Painting: at night, people dig up the roadside by lantern light while a mounted policeman looks on. In the foreground a round medallion lies unnoticed on the cobblestones.",
+   "fund": "Found it. A medallion like this was worth fifty pounds back then.",
+   "nichts": "Somebody’s already digging here.",
+   "l": [
+    ["1831", "The runners of Shrewsbury School in England start keeping written records of their sport: some of them lay a trail of torn paper, the others chase it over stiles, through streams, uphill and down. The game is still called a paper chase.", "Shrewsbury School", "https://shrewsbury.org.uk/wiki/moments-in-our-history/the-royal-shrewsbury-school-hunt-1831"],
+    ["1904", "The Weekly Dispatch hides medallions worth fifty pounds each and prints clues to where they are. Thousands of people dig up streets and gardens, even around a prison. There are fines, and after about six weeks it’s over. Forty-three medallions were never found.", "Londonist", "https://londonist.com/2015/02/edwardian-geocaching-londons-craziest-treasure-hunt"],
+    ["1924", "London’s wealthy young crowd races by car from clue to clue at two in the morning. One clue is chalked on a policeman’s coat. Lois Sturt is caught doing an estimated 51 miles an hour and loses her license for three months.", "Londonist", "https://londonist.com/london/history/london-s-secret-midnight-treasure-hunts"],
+    ["1927", "Elsa Maxwell sends her party guests out searching in Paris. In the 1930s she makes the scavenger hunt the talk of New York.", "University of Chicago", "https://lib.uchicago.edu/collex/exhibits/scav-hunt/scavenger-hunt-origins"],
+    ["1982", "In a park in Bedfordshire, England, a golden hare is dug up. A picture book full of riddles had led the way. Six years later the papers reveal that the finder never solved it, but had been given a tip.", "Wikipedia", "https://en.wikipedia.org/wiki/Masquerade_(book)"]
+   ]
+  },
+  "ende": {
+   "h": "When the kids are asleep, the witnesses start lying",
+   "p": "Furniture tells the truth. People don’t always. In Truth Files you question the suspects in real historical crimes, with voices, evidence and a charge that you bring yourself. Act I is free, ages 16 and up."
+  },
+  "fakten_h": "What you get",
+  "fakten": [
+   ["Riddles", "80 for 40 hiding spots, a rhyme and a statement for each"],
+   ["Ages", "3 and up with pictures, 5 and up with rhymes, 8 and up with statements, 11 and up with tricks"],
+   ["Printing", "A PDF with four cards per sheet, plus a letter, a case log and a hiding plan"],
+   ["No printer", "Send it as a link and hunt with a phone in hand"],
+   ["Prep time", "About ten minutes, scissors and tape"],
+   ["Price", "Free, no sign-up"]
+  ],
+  "faq_h": "Scavenger hunt questions",
+  "faq": [
+   {
+    "q": "How many clues should a scavenger hunt have?",
+    "a": "Four or five for kids up to age four, five or six up to age seven, seven to nine up to age ten. Older kids and adults can handle twelve. The card maker suggests a number for each age."
+   },
+   {
+    "q": "How do you do a scavenger hunt around the house?",
+    "a": "Pick things you have at home and print a card for each one. On every card an object speaks without giving its name. Whoever guesses it finds the next card there. The treasure waits at the last spot."
+   },
+   {
+    "q": "What’s the difference between a scavenger hunt and a treasure hunt?",
+    "a": "Strictly speaking, in a scavenger hunt you collect things from a list, and in a treasure hunt each clue leads to the next until you reach the treasure. In everyday speech many people say scavenger hunt for both. This page makes the second kind."
+   },
+   {
+    "q": "Does it work with kids who can’t read yet?",
+    "a": "Yes. On the “Pictures” level every card shows a painted picture of the next hiding spot. That works from about age three."
+   },
+   {
+    "q": "Can I print the clues for free?",
+    "a": "Yes, as a PDF in US Letter or A4 with four cards per sheet. You also get a letter, a case log to fill in and a hiding plan for your eyes only. For birthdays, classrooms and clubs you may copy everything as often as you like."
+   },
+   {
+    "q": "Are there scavenger hunt clues for adults, too?",
+    "a": "Yes, choose “Tricky”: mirror writing, blacked-out words, swallowed vowels and torn notes. Add a secret word whose letters are spread over the cards. That keeps a group of adults busy for about an hour."
+   },
+   {
+    "q": "Can I use it for a proposal?",
+    "a": "There’s an occasion called “The big question.” The witnesses lead from stop to stop, and the last card holds just one sentence: yours."
+   },
+   {
+    "q": "What happens to the names I type in?",
+    "a": "They stay on your device. If you send the link, they’re inside the link itself, in the part that never goes to a server."
+   }
+  ],
+  "klein": "Pictures: painted scenes, made with the help of AI. All witnesses are made up, even if your fridge sees it differently.",
+  "schluss_h": "The next case really happened",
+  "auf_schloss": "Rather search the whole house? The fridge, the stairs and the doormat are ready to testify:",
+  "ui": {
+   "anlass": "What’s the occasion?",
+   "stufe": "Who’s searching?",
+   "zeugen": "Which witnesses do you have at home?",
+   "zeugen_p": "Tap whatever you’ve got. The order is the route of the hunt, and the treasure waits with the last witness.",
+   "losen": "Pick for me",
+   "mischen": "Shuffle the route",
+   "leeren": "Clear all",
+   "eigen": "Add your own hiding spot",
+   "eigen_n": "Who’s testifying?",
+   "eigen_n_ph": "Trampoline",
+   "eigen_t": "What does this witness say?",
+   "eigen_t_ph": "I bring you closer to the sky, but never for long.",
+   "eigen_ok": "Add",
+   "texte": "What goes on the cards?",
+   "name": "Who is it for?",
+   "name_ph": "Mia",
+   "von": "Who is it from?",
+   "von_ph": "Dad",
+   "brief": "Letter",
+   "brief_p": "Goes with the first card. You can change every word.",
+   "brief_zur": "Bring back the suggestion",
+   "schatz": "What’s waiting at the end?",
+   "wort": "Secret word",
+   "wort_ph": "e.g. MOVIE",
+   "wort_p": "Its letters are spread over the cards. Find every witness and you can read the word.",
+   "vorschau": "This is what your cards look like",
+   "vor": "Next card",
+   "zurueck": "Previous card",
+   "route": "Your route",
+   "drucken": "Print the cards (PDF)",
+   "link": "Send as a link",
+   "papier": "Paper",
+   "a4": "A4",
+   "letter": "US Letter",
+   "von_vorn": "Start fresh",
+   "dazu": "Add to my hunt"
+  },
+  "anlass": [
+   ["einfach", "Just because"],
+   ["geburtstag", "Birthday"],
+   ["ostern", "Easter"],
+   ["liebe", "Valentine’s Day"],
+   ["frage", "The big question"],
+   ["weihnachten", "Christmas"]
+  ],
+  "stufen": [
+   ["bild", "Pictures", "ages 3 and up, no reading at all", 5],
+   ["reim", "Rhymes", "ages 5 and up, to read aloud", 6],
+   ["aussage", "Statements", "ages 8 and up, adults included", 8],
+   ["tuecke", "Tricky", "ages 11 and up: mirror writing, blacked-out words, torn notes", 10]
+  ],
+  "raeume": [
+   ["kueche", "Kitchen", 0, 8],
+   ["wohnen", "Living room", 8, 17],
+   ["schlafen", "Bedrooms", 17, 24],
+   ["bad", "Bathroom and laundry", 24, 30],
+   ["flur", "Hallway and stairs", 30, 36],
+   ["draussen", "Outside", 36, 40]
+  ],
+  "orte": [
+   [
+    "kuehl",
+    "Refrigerator",
+    "fridge, freezer, icebox",
+    "Open me up and my light turns on,\nshut me again and the light is gone.\nI hum all night and I stay awake\nto guard the milk and the birthday cake.",
+    "I stand here *humming* day and night, and nobody ever says thank you. People open me, stare inside for a full minute, sigh and close me again. Does my *light* really go out when the door shuts? I have never told a soul.",
+    "Tape it inside the door or slip it under the butter. Paper goes soggy in the veggie drawer.",
+    "It’s cold in there, even in July."
+   ],
+   [
+    "ofen",
+    "Oven",
+    "stove, range, cooker",
+    "My belly is hot and my window is small,\nyou slide in your dough, and I bake it all.\nThe whole house smells of what I make:\na pan of cookies, a pie, a cake.",
+    "Everything comes to me *raw* and leaves golden brown. People touch me without a *mitt* exactly once. The night the pizza burned, I rang my bell right on time. It’s not my fault nobody was listening.",
+    "Outside only: clip it to the handle and never put it inside. Sooner or later someone preheats.",
+    "It’s in the kitchen, and it gets very hot."
+   ],
+   [
+    "spuel",
+    "Dishwasher",
+    "dish washer, dishes",
+    "When dinner is over, my night has begun,\nwith plates and with glasses, I wash every one.\nI gurgle and splash and I steam and I spray,\nand all of your gravy goes swirling away.",
+    "They bring me the evidence before anyone sees it. *Grease*, lipstick, fingerprints on the glass: two hours later, nobody can prove who had dinner with whom. I do a thorough job. Funny how nobody ever wants to *unload* me.",
+    "In the silverware basket, when it’s empty and switched off.",
+    "It cleans the plates so you don’t have to."
+   ],
+   [
+    "kanne",
+    "Teapot",
+    "tea pot, pot, kettle, tea kettle",
+    "I’ve got a round belly, I’m wearing a hat,\njust feed me some leaves and I’m happy with that.\nI take a deep bow right in front of your cup,\nand out of my nose comes a drink to warm up.",
+    "They lift off my *hat* and pour boiling water into my belly. I don’t scream. I let it steep. Five minutes later I spill everything I know, one cup at a time, right through my *nose*.",
+    "Folded up under the lid. Check first that it’s dry.",
+    "Let it steep for five minutes, then pour."
+   ],
+   [
+    "keks",
+    "Cookie jar",
+    "cookies, cookie, cookie tin, biscuit tin, biscuit jar, jar",
+    "My lid makes a clink that the whole house can hear,\nand what is inside me will soon disappear.\nWhen somebody asks who it was, you will see:\nthey all shake their heads and they say, “Wasn’t me!”",
+    "I’ve been *robbed* more often than any bank. It’s always the same crew, never any masks, and somehow the dog takes the blame. I do have evidence, though: *crumbs*, all the way to the door.",
+    "Under the top layer. Whoever searches here gets to take one.",
+    "Sweet, round and always empty too soon."
+   ],
+   [
+    "besteck",
+    "Silverware drawer",
+    "silverware, cutlery drawer, cutlery, flatware, utensil drawer, drawer, forks, spoons",
+    "Some of us poke and some of us slice,\nand some of us scoop up your soup, which is nice.\nWe lie in the dark, side by side, out of view,\ntill somebody pulls us when dinner is due.",
+    "They all lie side by side in here: the ones with *teeth*, the sharp ones and the round ones who never hurt anybody. Everyone has a bunk. Only the smallest round one keeps escaping and turns up in a *yogurt* cup.",
+    "Way in the back, under the tray and far from the sharp knives.",
+    "Pull it open right before dinner."
+   ],
+   [
+    "obst",
+    "Fruit bowl",
+    "fruit, fruits, fruit basket, bowl, bananas, apples",
+    "My yellow ones curve like a great big grin,\nmy red ones are shiny and crunchy within.\nYou don’t have to ask me, you don’t have to pay,\njust help yourself to a couple a day.",
+    "Everyone in here wants to look healthy. The *curved* ones go brown first. The red ones claim they keep the *doctor* away. People walk by, nod at us with deep respect and then go get some chocolate.",
+    "Under the bananas. They won’t squeal.",
+    "Vitamins, right out in the open."
+   ],
+   [
+    "muell",
+    "Trash can",
+    "trash, garbage can, garbage, bin, wastebasket, waste basket, trash bin, rubbish bin",
+    "I swallow the things that nobody will keep,\na peel and a wrapper, the dust that you sweep.\nI’m eating all day and I’m never polite,\nand somebody carries me outside at night.",
+    "I know what this family really *eats*. I’ve seen the torn-up letters, the empty chip bags and the sweater from Aunt Carol. I’ll keep my mouth shut as long as somebody takes me *out* on time.",
+    "Under the can, not in it. Otherwise your clue leaves with the garbage truck.",
+    "This is where things go when nobody wants them."
+   ],
+   [
+    "tisch",
+    "Dining table",
+    "table, kitchen table, dinner table",
+    "Four legs, and I’ve never gone out for a run,\nbut everyone joins me when cooking is done.\nThey bring me potatoes and bread and some stew,\nI hold up your dinner and homework for you.",
+    "Every night they gather *around* me and all talk at once. What happens on top, everybody can see. What happens underneath, only I know: a wad of old *gum* and a slice of ham for the dog.",
+    "Tape it to the underside. Kids find it right away, grown-ups never do.",
+    "This is where you eat."
+   ],
+   [
+    "sofa",
+    "Couch",
+    "sofa, settee, loveseat",
+    "I’m not a bed, but they snore on me, too,\nI’m soft and I’m big and there’s room for a crew.\nAnd down in my cushions I hide, just for me,\nsome popcorn, a quarter and one missing key.",
+    "Plenty of people have closed their eyes on me for just a *second*. Three hours later the movie was over. I like to keep souvenirs: four quarters, a hair tie and the *remote* everyone’s been hunting for since Sunday.",
+    "Between the cushions, with one corner peeking out.",
+    "Big and soft, and everyone wants the best spot at night."
+   ],
+   [
+    "regal",
+    "Bookshelf",
+    "book shelf, bookcase, books, book, shelf",
+    "I’m home to a dragon, a witch and a king,\nto pirates and wizards and birds that can sing.\nThey all hold their breath as they stand in a row\ntill somebody opens them. Ready? Let’s go!",
+    "Thieves, detectives, cooks and dragons all live in me, standing *spine* to spine. Not one of them says a word until somebody *opens* them up. A while ago someone slipped something in between and didn’t read a single page.",
+    "Inside a book at page 100, sticking out half an inch.",
+    "Lots of stories, side by side."
+   ],
+   [
+    "tv",
+    "TV",
+    "television, tv set, telly, screen",
+    "I’m a window, but not one for looking outside,\nI’ll show you the ocean, a rocket, a ride.\nBut push on my button and, quick as a wink,\nI’m blacker than midnight and blacker than ink.",
+    "Every night you all sit down and *stare* at me. I know every detective in the country. I always know who did it long before you do, but nobody ever asks me. They just put me on *mute*.",
+    "Behind the stand. Don’t tape anything to the screen.",
+    "In the evening, all eyes are on it."
+   ],
+   [
+    "pflanze",
+    "Houseplant",
+    "plant, house plant, potted plant, flower pot, flowerpot, flower, flowers, pot plant",
+    "I’ve plenty of leaves but no pages to read,\nsome light and a drink are the things that I need.\nForget me a week, and I’ll hang down my head,\nso water me now and I’ll perk up instead.",
+    "I’ve stood by this window for years and I only drink *water*. When they forget me, I let everything hang, and suddenly somebody feels terrible. People have talked to me. I never answered, but I *grew* anyway.",
+    "Between the pot and the planter, in a small freezer bag.",
+    "Green, quiet and always thirsty."
+   ],
+   [
+    "uhr",
+    "Wall clock",
+    "clock, grandfather clock, kitchen clock",
+    "I’ve got a plain face and two hands, but no feet,\nI run all day long without leaving my seat.\nI count every minute, I never go slow,\nand each weekday morning I tell you to go.",
+    "I *run* all day and never get anywhere. Everybody looks me in the face, especially on Mondays, and then they panic. When a detective walks in, I’m the first one to be asked: when exactly? I can tell you to the *minute*.",
+    "Tuck it behind the edge so that a corner shows.",
+    "Tick, tock."
+   ],
+   [
+    "bild",
+    "Picture on the wall",
+    "picture, painting, picture frame, frame, photo, wall art",
+    "I hang by a nail and I never fall down,\nI’ll show you a mountain, a ship or a town.\nYou look straight at me and I look back at you,\nand back there behind me’s a hiding place, too.",
+    "I’ve been *hanging* here for years and nobody looks at me anymore. But let me be a little *crooked*, and everyone notices at once. In the movies there’s always a safe behind me. Not here. Go ahead and check, though.",
+    "Behind the bottom edge, but only if the picture hangs low and tight.",
+    "It hangs on a nail."
+   ],
+   [
+    "vorhang",
+    "Curtain",
+    "curtains, drapes, drape, blinds",
+    "You push me aside when the morning is bright,\nyou pull me back over to shut out the night.\nI’m long and I’m wavy, I reach to the floor,\nand someone has hidden behind me before.",
+    "Everybody has *hidden* behind me at least once, and every single time their *feet* stuck out at the bottom. In the morning I’m pushed aside, at night I’m back in the picture. What goes on in here is nobody else’s business.",
+    "On the back with a clothespin, at the seekers’ eye level.",
+    "It hangs at the window."
+   ],
+   [
+    "spiel",
+    "Board game",
+    "board games, game, games, game box, game shelf, game closet",
+    "I wait on the shelf for a day full of rain,\nwith dice and with cards and a little toy train.\nYou’ll laugh and you’ll grumble, you’ll win or you’ll lose,\nand argue which color you’re going to choose.",
+    "Plenty of *fights* have broken out over me, and I’m only made of cardboard. On rainy days they take me down. An hour later somebody cheats, somebody goes back to *start* and somebody swears never again. Until next Sunday.",
+    "On top of the rules. Nobody else reads those.",
+    "For rainy days, with dice."
+   ],
+   [
+    "bett",
+    "Bed",
+    "pillow, mattress, blanket, bunk bed",
+    "At night you don’t want to come to me at all,\nat sunrise you cling to me, curled in a ball.\nI’m soft and I’m warm and I don’t make a peep,\nI know all your dreams, but I guard them. Now sleep!",
+    "At *night* nobody wants to come to me, and in the morning nobody wants to leave. You spend a third of your life with me and can’t remember a thing. I can. I know who talks, who *snores* and who’s reading under the covers.",
+    "Under the pillow.",
+    "Pillow, blanket, good night."
+   ],
+   [
+    "schrank",
+    "Closet",
+    "wardrobe, armoire, clothes closet",
+    "I’m stuffed to the top with your shirts and your pants,\nyour costume, the shoes that you wore to the dance.\nAnd yet every morning you stand here and stare\nand tell me you don’t have a thing you can wear.",
+    "I’m so *full* that my doors won’t shut, and every morning somebody stands in front of me and moans that there’s nothing to *wear*. In old stage plays there’s always someone hiding in me, and they always sneeze at the wrong moment.",
+    "In the pocket of something nobody’s worn in years.",
+    "Shirts and pants hang here."
+   ],
+   [
+    "wecker",
+    "Alarm clock",
+    "alarm, clock radio",
+    "I’m always the first one to speak up each day,\nand nobody likes what I’m trying to say.\nThey give me a whack and they roll over, then\nI wait a few minutes and say it again.",
+    "I’m only doing my job, and what do I get? *Smacked* on the head, every single *morning*. Five minutes later I say it again. I’m the only witness in this house who’s on time every day, and nobody has ever thanked me for it.",
+    "Stick it underneath. Whoever shuts it off will find it.",
+    "Rrrring! Time to get up!"
+   ],
+   [
+    "socken",
+    "Sock drawer",
+    "socks, sock, drawer, stockings",
+    "We sleep two by two, all rolled up in a ball,\nwe warm up your toes in the winter and fall.\nBut one sleeps alone, and he has since last May:\nthe washing machine took his brother away.",
+    "Everybody in here lives in *pairs*. And still one of them vanishes now and then, without a trace, usually after the *wash*. Eleven missing persons cases, not one of them solved. I keep the ones left behind way in the back.",
+    "Inside a rolled-up pair.",
+    "What’s in here belongs on your feet."
+   ],
+   [
+    "spiegel",
+    "Mirror",
+    "looking glass, wall mirror",
+    "You wave at me, and I wave right back at you,\nyou stick out your tongue, and I stick mine out, too.\nI laugh when you laugh and I’m mad when you’re mad,\nI copy each face that you’ve ever had.",
+    "I’ve seen every *face* in this house, even the ones you only make when you’re alone. I don’t remember any of them. There’s just one thing I can’t do: lie. At most I mix up *right* and left.",
+    "Slip it behind the frame or tape it to the bottom edge.",
+    "Look into it and you’ll see who’s searching."
+   ],
+   [
+    "ranzen",
+    "Backpack",
+    "book bag, bookbag, school bag, schoolbag, bag",
+    "I ride piggyback when you’re going to class,\nI carry your books and your lunch and your pass.\nAnd deep at the bottom, where nobody goes,\na sandwich from March may be growing some toes.",
+    "Five days a week I’m right behind you, *hanging* on your shoulders. I carry everything you’re supposed to know, plus a pen with no cap, three rocks and a *sandwich* from last month. Somebody should question that sandwich while it can still talk.",
+    "In the small side pocket.",
+    "You carry it over your shoulders."
+   ],
+   [
+    "schwein",
+    "Piggy bank",
+    "piggybank, money box, coin bank, coin jar, pig",
+    "I’m pink and I’m round, but I don’t live in mud,\nI eat what goes clink and comes down with a thud.\nYou feed me all year and you’re saving me for\na hammer, one day, and a trip to the store.",
+    "They feed me through a *slot* in my back, and I don’t complain. I keep getting heavier and more popular. It’s only the end that worries me: everyone who had this job before me got a visit from a *hammer*.",
+    "Under the feet, not through the slot.",
+    "Pink, and it rattles."
+   ],
+   [
+    "wanne",
+    "Bathtub",
+    "bath tub, tub, bath, shower",
+    "I’m kind of an ocean, but don’t have a beach,\nmy waves are all bubbles, the faucet’s in reach.\nI’m home to a boat and a small rubber duck,\nand down in my water you leave all your muck.",
+    "People come to me *filthy* and without a stitch on. I don’t judge. I keep them warm until their fingers wrinkle. Then somebody pulls the *plug*, and everything I knew goes down the drain.",
+    "On the rim under the shampoo, only when everything’s dry.",
+    "Bubbles, a rubber duck and a drain."
+   ],
+   [
+    "becher",
+    "Toothbrush holder",
+    "toothbrush cup, toothbrush, toothbrushes, tooth brush, cup",
+    "I’m home to some skinny young fellows with hair,\nthey stand on one leg, and they sleep standing there.\nEach night one goes out for a dance on your teeth,\nwith foam on the top and a tongue underneath.",
+    "They stand in me shoulder to shoulder with their *hair* on end, and twice a day one gets picked up. It comes back soaking wet and smelling of *mint*. Two minutes, the dentist said. I’ve been counting: it’s twenty-five seconds.",
+    "Underneath, not inside. Wet paper doesn’t talk.",
+    "Morning and night, two minutes each."
+   ],
+   [
+    "rolle",
+    "Toilet paper",
+    "toilet roll, tp, toilet paper roll, bathroom tissue",
+    "I’m soft and I’m white and I hang on the wall,\nI roll and I roll and I end up quite small.\nYou don’t think about me, not even for fun,\nuntil you reach over and find there is none.",
+    "Nobody talks about me, but nobody gets by without me. I just *roll* with it and get a little thinner every day. I only got real attention once, the day I *ran* out. They were shouting for me, right through the closed door.",
+    "Unroll three sheets, lay the card in and roll it back up.",
+    "Two-ply, three-ply and hopefully plenty."
+   ],
+   [
+    "waschm",
+    "Washing machine",
+    "washer, laundry machine, clothes washer",
+    "My round door goes click and the ride can begin,\nfirst slowly, then faster, I spin and I spin.\nWhat goes in all muddy comes out nice and clean,\nexcept for one sock that has never been seen.",
+    "They stuff the dirty evidence through my *porthole*, and I make it all disappear. Stains, grass, spaghetti: gone. It makes me horribly *dizzy* every time. As for the whereabouts of the second sock, I’d rather not talk about that.",
+    "In the empty drum, with the door left ajar. Unplug it first.",
+    "It rumbles and spins."
+   ],
+   [
+    "korb",
+    "Laundry basket",
+    "hamper, laundry hamper, laundry, clothes hamper, clothes basket, basket",
+    "I stand in the corner and never complain,\nI’m eating your shirts with the big ketchup stain.\nJust toss it all in, and with luck, you will see\nit folded next week. And it won’t be by me.",
+    "Everything that doesn’t *smell* good anymore ends up in me. In theory. In real life it lands a foot and a half to the *left*, every night. I can tell by the socks exactly who it was.",
+    "Under the top layer. For the brave.",
+    "For everything that needs washing."
+   ],
+   [
+    "sauger",
+    "Vacuum cleaner",
+    "vacuum, hoover, vac",
+    "I’ve got a long nose and I roar like a bear,\nI gobble up crumbs, and I gobble up hair.\nThe dog starts to bark and the cat runs away.\nI shouldn’t eat socks, but I try anyway.",
+    "The moment I open my mouth, the *cat* leaves the room. I get rid of evidence: crumbs, hair, one time even an earring. Anybody who takes me out after midnight has something to hide. I’m *loud*, but I swallow everything.",
+    "Wrap it into the cord or clip it under the handle.",
+    "It has a hose and a plug."
+   ],
+   [
+    "matte",
+    "Doormat",
+    "door mat, mat, welcome mat",
+    "I lie at the door and I’m stepped on all day,\nI still say hello, and I don’t walk away.\nSo leave me your mud and your slush and your snow,\nand wipe both your feet before in you go.",
+    "Everyone who comes here *steps* on me, and I still say welcome. I know people from the bottom up: size, sole, weather, mood. Anybody who doesn’t wipe their *feet* on me is a suspect.",
+    "Underneath, of course. Please find a better spot for your house key.",
+    "Outside the front door. Wipe your feet!"
+   ],
+   [
+    "stiefel",
+    "Rain boots",
+    "boots, rainboots, rubber boots, galoshes, wellies, shoes",
+    "We’re twins and we’re crazy for puddles and muck,\nwe’ll carry you through, and we’ll never get stuck.\nWhen sunshine is out, we just wait in the hall,\nbut when it starts pouring, we’re having a ball.",
+    "We’re *twins*, and people mix us up all the time: the left one on the right, the right one on the left. In nice weather nobody knows us. When it *pours*, we’re suddenly in demand. Then we stand in the hall, covered in mud, and give away where you’ve really been.",
+    "In the toe of the left one, the last place anyone looks.",
+    "Made for puddles."
+   ],
+   [
+    "mantel",
+    "Coat on the hook",
+    "coat, jacket, coat rack, coat hook, hook, coats",
+    "I’ve got two long arms, but no hands of my own,\nI hang on my hook and I wait here alone.\nWhen winter comes knocking, you slip into me,\nand off we go out in the snow, warm as can be.",
+    "I’ve got two *arms* and no hands, but my pockets are full of evidence: a receipt, half a bag of candy and one lonely glove. I’m just *hanging* around until the next frost. If you want to know where somebody was yesterday, reach into my pocket.",
+    "In the inside pocket, the last place anyone checks.",
+    "For outside, when it’s cold."
+   ],
+   [
+    "schirm",
+    "Umbrella",
+    "umbrella stand, umbrellas, brolly",
+    "I’m kind of a roof you can take for a stroll,\nthough one gusty wind and I’m out of control.\nWhen sunshine comes out, I lean thin by the door,\nbut give me one raincloud, you’ll love me once more.",
+    "I’m only big *outside*. Indoors I stay skinny and stand in the corner, because anything else is bad *luck*. I’ve been left behind on four trains, in two cafés and at a museum. Always on the day the sun came out.",
+    "Tuck it into the folds. When it opens, it rains clues.",
+    "Keeps your hair dry."
+   ],
+   [
+    "treppe",
+    "Stairs",
+    "staircase, stairway, steps, step, stair",
+    "I go up and down, but I don’t move at all,\nI carry you up to your room from the hall.\nAnd if you come creeping for cookies at night,\none creak gives you up. Someone turns on the light.",
+    "All day long I go *up* and down and never move an inch. At night I’m the most honest thing in the house: halfway up I *creak*, and I do it for everyone. If you skip that spot, you either live here or you’ve been practicing.",
+    "Tape it underneath or tie it to the railing. Never leave anything lying on it, somebody could slip.",
+    "This takes you to the next floor."
+   ],
+   [
+    "schalter",
+    "Light switch",
+    "switch, lightswitch, lights, light",
+    "I’m small and I’m square and I live on the wall,\nI’m not very heavy, I’m not very tall.\nBut click me just once, and the night turns to day,\nand click me again, and the day goes away.",
+    "With one *click* I turn night into day. In the dark everybody gropes for me, and everybody starts too high. If somebody walks past me in the dark without *flipping* me, they don’t want to be seen.",
+    "Tape it to the wall right beside it, never into the box.",
+    "Click."
+   ],
+   [
+    "brief",
+    "Mailbox",
+    "mail box, letterbox, letter box, mail, postbox, post box",
+    "I’ve got a big mouth and I wait by the street,\nfor letters and bills, that is all that I eat.\nAnd once every year, when it’s cold and there’s snow,\nI’m stuffed full of wishes from people you know.",
+    "I stand outside in any weather, and every day somebody puts something in my *mouth*. Mostly bills and pizza coupons. When something’s written by *hand*, I can tell right away. My door squeaks differently.",
+    "Tape it to the post like a real letter, with a name on it.",
+    "Something gets delivered here almost every day."
+   ],
+   [
+    "rad",
+    "Bicycle",
+    "bike, cycle, tricycle",
+    "I wear a nice saddle, but I’m not a horse,\nI’ve got a loud bell, but no door, of course.\nI’m fast with two wheels, and I’m slow with a flat,\nand you do the work. How do you like that?",
+    "I’ve got a *bell*, but no door. A saddle, but no stable. They put me in chains, and I haven’t done a thing. And when they let me *go*, I fall over.",
+    "Under the seat with a rubber band.",
+    "Two wheels, two pedals."
+   ],
+   [
+    "auto",
+    "Car",
+    "automobile, minivan, van, truck, suv",
+    "I wear four round shoes and I drink at the pump,\nI hum on the highway and jump at a bump.\nAnd somebody small in the back, strapped in tight,\nkeeps asking how long, from the morning till night.",
+    "My *back seat* has seen singing, fighting, sleeping and an awful lot of crackers. I know every excuse for being late. Every few years I get new *shoes*, all four at once. And on every trip somebody asks if we’re there yet.",
+    "Under the wiper, like a parking ticket. Only while it’s parked and nobody’s about to leave.",
+    "It has a license plate."
+   ],
+   [
+    "baum",
+    "Tree",
+    "trees, oak, apple tree",
+    "All summer I’m dressed in my very best green,\nin winter I’m bare and I’m easily seen.\nMy arms are for climbing, come up if you dare,\na squirrel and a robin are already there.",
+    "I get undressed in *winter* and dressed again in spring, which tells you everything about me. I stood here long before the house did. There are two names and a *heart* in my skin, carved with a pocketknife. The statute of limitations has run out.",
+    "Tie it around the trunk at kids’ height. Please don’t use nails.",
+    "Birds live in it."
+   ]
+  ]
+ },
+ "fr": {
+  "slug": "enigmes-chasse-au-tresor",
+  "fuss": "Énigmes de chasse au trésor",
+  "title": "Énigmes de chasse au trésor : 80 à imprimer gratuitement",
+  "description": "80 énigmes pour une chasse au trésor à la maison, avec les réponses. Choisissez les cachettes et l’âge, imprimez les cartes ou envoyez un lien.",
+  "h1": "Énigmes de chasse au trésor : les meubles témoignent",
+  "lead": "Le frigo, le paillasson, l’escalier : ils ont tous vu quelque chose, et aucun ne donne son nom. D’abord une petite affaire pour s’entraîner, puis les cartes pour votre maison.",
+  "btn": "Allumer la lampe de poche",
+  "direkt": ["Créer mes cartes tout de suite", "Lire les 80 énigmes"],
+  "nacht": {
+   "h": "La nuit où la maison n’a pas dormi",
+   "p": "Minuit. Quelqu’un rôde dans la maison avec une lampe de poche. Rien n’est volé. Huit témoins ont tout vu, mais aucun ne se présente.",
+   "alt": "Maison peinte la nuit, ouverte comme une maison de poupée : le grenier en haut, puis la salle de bains et la chambre, en bas l’entrée, le salon et la cuisine.",
+   "spiegel_alt": "Un grand miroir ancien dans un grenier sombre, devant lui un paquet au ruban rouge.",
+   "ohne": "La petite affaire et la fabrique de cartes ont besoin de JavaScript. Les 80 énigmes sont plus bas et s’en passent."
+  },
+  "werk": {
+   "h": "Au tour de votre maison de témoigner",
+   "p": "Quatre questions, et les cartes sortent de l’imprimante. Les noms et les textes restent sur votre appareil."
+  },
+  "liste": {
+   "h": "80 énigmes de chasse au trésor pour 40 cachettes à la maison, avec les réponses",
+   "p": "Chaque cachette a une rime dès cinq ans et un témoignage dès huit ans. Recopiez-les ou ajoutez-les directement à votre chasse.",
+   "reim": "Rime",
+   "aussage": "Témoignage",
+   "wo": "Bien caché"
+  },
+  "tun": {
+   "h": "Comment huit bouts de papier font un bel après-midi",
+   "l": [
+    ["Commencer par le trésor", "Décidez d’abord où sera le trésor, puis remontez la piste. La carte 1, vous la remettez vous-même. Chaque carte suivante attend chez le témoin qui parlait sur la carte précédente."],
+    ["Cacher en zigzag", "Cuisine, salle de bains, cuisine, entrée : de petits allers-retours transforment un petit appartement en grande maison. La fabrique mélange le parcours pour éviter, si possible, deux étapes de suite dans la même pièce."],
+    ["Photographier chaque cachette", "Après deux heures d’anniversaire, vous ne saurez plus non plus où se trouve la carte 6."],
+    ["Distribuer trois jokers", "Un joker contre un indice. Ainsi, personne ne reste bloqué et personne n’a besoin de supplier."],
+    ["Deux équipes, deux couleurs", "Imprimez les cartes, touchez « Mélanger le parcours », puis imprimez-les de nouveau sur du papier de couleur. Les deux équipes cherchent le même trésor, mais par des chemins différents."],
+    ["Ce qui n’est jamais une cachette", "Prises électriques, armoire à pharmacie, produits ménagers, plaques de cuisson et tout ce qui oblige à monter sur une chaise."]
+   ],
+   "tab_h": "Combien d’étapes selon l’âge ?",
+   "tab_k": ["Âge", "Étapes", "Cartes", "Durée"],
+   "tab": [
+    ["3 à 4 ans", "4 à 5", "Images", "15 minutes"],
+    ["5 à 7 ans", "5 à 6", "Rimes, lues à voix haute", "20 minutes"],
+    ["8 à 10 ans", "7 à 9", "Témoignages", "30 à 40 minutes"],
+    ["11 à 14 ans", "9 à 12", "Corsé", "45 à 60 minutes"],
+    ["Adultes", "8 à 12", "Corsé, avec un mot secret", "une heure"]
+   ],
+   "tab_p": "Repères pour trois à six joueurs. Une personne seule va plus vite, dix enfants mettent plus longtemps."
+  },
+  "alt": {
+   "h": "Les chasses au trésor ont un casier judiciaire",
+   "p": "Londres, janvier 1904. Tout le monde creuse au mauvais endroit, alors que la médaille est là, bien visible. La voyez-vous ?",
+   "bild_alt": "Tableau : la nuit, à la lueur des lanternes, des gens creusent le bord d’une route sous les yeux d’un policier à cheval. Au premier plan, une médaille ronde passe inaperçue sur les pavés.",
+   "fund": "Trouvée. Une médaille comme celle-ci valait alors cinquante livres.",
+   "nichts": "Ici, d’autres creusent déjà.",
+   "l": [
+    ["1831", "Les coureurs de l’école de Shrewsbury, en Angleterre, commencent à consigner leur sport par écrit : les uns sèment une piste de papier déchiré, les autres la suivent par-dessus les clôtures et à travers les ruisseaux. En français, cela s’appelle un rallye-papier.", "Shrewsbury School", "https://shrewsbury.org.uk/wiki/moments-in-our-history/the-royal-shrewsbury-school-hunt-1831"],
+    ["1904", "Le Weekly Dispatch cache des médailles de cinquante livres chacune et publie des indices. Des milliers de gens retournent rues et jardins, jusqu’autour d’une prison. Les amendes pleuvent, et au bout de six semaines environ, tout s’arrête. Quarante-trois médailles n’ont jamais été retrouvées.", "Londonist", "https://londonist.com/2015/02/edwardian-geocaching-londons-craziest-treasure-hunt"],
+    ["1924", "La jeunesse dorée de Londres file en automobile d’indice en indice, à deux heures du matin. L’un d’eux est écrit à la craie sur le manteau d’un policier. Lois Sturt est arrêtée à une vitesse estimée à 82 km/h et perd son permis pour trois mois.", "Londonist", "https://londonist.com/london/history/london-s-secret-midnight-treasure-hunts"],
+    ["1927", "À Paris, Elsa Maxwell envoie les invités de ses fêtes en chasse à travers la ville. Dans les années trente, son jeu fait fureur à New York.", "University of Chicago", "https://lib.uchicago.edu/collex/exhibits/scav-hunt/scavenger-hunt-origins"],
+    ["1993", "Un livre paraît avec onze énigmes, et une chouette en bronze est enterrée quelque part en France. Des milliers de gens la cherchent. L’annonce tombe le 3 octobre 2024 : trouvée, après trente et un ans.", "Futura", "https://www.futura-sciences.com/sciences/actualites/histoire-histoire-incroyable-chasse-tresor-chouette-or-enfin-bouclee-116509/"]
+   ]
+  },
+  "ende": {
+   "h": "Quand les enfants dorment, les témoins mentent",
+   "p": "Les meubles disent la vérité, les gens pas toujours. Dans Truth Files, vous interrogez les suspects de vraies affaires criminelles historiques, avec des voix, des preuves et une accusation que vous portez vous-même. L’acte I est gratuit, dès 16 ans."
+  },
+  "fakten_h": "Ce que vous recevez",
+  "fakten": [
+   ["Énigmes", "80 pour 40 cachettes, chacune avec une rime et un témoignage"],
+   ["Âge", "Dès 3 ans en images, dès 5 ans en rimes, dès 8 ans en témoignages, dès 11 ans en version corsée"],
+   ["Impression", "Un PDF avec quatre cartes par feuille, une lettre, un carnet d’enquête et un plan des cachettes"],
+   ["Sans imprimante", "Envoyez un lien, on cherche téléphone en main"],
+   ["Préparation", "Une dizaine de minutes, des ciseaux et du ruban adhésif"],
+   ["Prix", "Gratuit, sans inscription"]
+  ],
+  "faq_h": "Questions sur la chasse au trésor",
+  "faq": [
+   {
+    "q": "Combien d’étapes faut-il pour une chasse au trésor ?",
+    "a": "Quatre ou cinq jusqu’à quatre ans, cinq ou six jusqu’à sept ans, sept à neuf jusqu’à dix ans. Les plus grands et les adultes en réussissent douze. La fabrique propose un nombre adapté à chaque âge."
+   },
+   {
+    "q": "Comment organiser une chasse au trésor à la maison ?",
+    "a": "Choisissez des objets que vous avez chez vous et imprimez une carte pour chacun. Sur chaque carte, un objet parle sans donner son nom. Qui le devine y trouve la carte suivante. Le trésor attend à la dernière cachette."
+   },
+   {
+    "q": "Quelle est la différence entre un jeu de piste et une chasse au trésor ?",
+    "a": "Dans un jeu de piste, on suit des traces et des signes, autrefois des bouts de papier. Dans une chasse au trésor, chaque énigme mène à la suivante, jusqu’au trésor. Pour un anniversaire, on dit souvent l’un pour l’autre."
+   },
+   {
+    "q": "Est-ce possible avec des enfants qui ne savent pas lire ?",
+    "a": "Oui. Au niveau « Images », chaque carte montre la peinture de la prochaine cachette. Cela marche dès trois ans environ."
+   },
+   {
+    "q": "Peut-on imprimer les énigmes gratuitement ?",
+    "a": "Oui, en PDF au format A4, avec quatre cartes par feuille. S’y ajoutent une lettre, un carnet d’enquête à remplir et un plan des cachettes rien que pour vous. Pour un anniversaire, une classe ou une association, copiez tout autant que vous voulez."
+   },
+   {
+    "q": "Y a-t-il aussi des énigmes pour les adultes ?",
+    "a": "Oui, au niveau « Corsé » : écriture en miroir, mots noircis, voyelles avalées et billets déchirés. Ajoutez un mot secret dont les lettres sont réparties sur les cartes. Un groupe d’adultes en a pour une heure environ."
+   },
+   {
+    "q": "Est-ce une bonne idée pour une demande en mariage ?",
+    "a": "L’occasion « La grande question » est faite pour cela. Les témoins mènent d’étape en étape, et sur la dernière carte, il ne reste qu’une phrase : la vôtre."
+   },
+   {
+    "q": "Que deviennent les noms que je saisis ?",
+    "a": "Ils restent sur votre appareil. Si vous envoyez le lien, ils sont dans le lien lui-même, dans la partie qui n’est jamais transmise à un serveur."
+   }
+  ],
+  "klein": "Images : scènes peintes, créées à l’aide d’une IA. Tous les témoins sont inventés, même si votre frigo n’est pas de cet avis.",
+  "schluss_h": "La prochaine affaire a vraiment eu lieu",
+  "auf_schloss": "Envie de fouiller toute la maison ? Le frigo, l’escalier et le paillasson sont prêts à témoigner :",
+  "ui": {
+   "anlass": "Quelle est l’occasion ?",
+   "stufe": "Qui cherche ?",
+   "zeugen": "Quels témoins avez-vous à la maison ?",
+   "zeugen_p": "Touchez ce qui se trouve chez vous. L’ordre est celui du parcours, et le trésor attend chez le dernier témoin.",
+   "losen": "Tirer au sort",
+   "mischen": "Mélanger le parcours",
+   "leeren": "Tout effacer",
+   "eigen": "Ajouter votre propre cachette",
+   "eigen_n": "Qui témoigne ?",
+   "eigen_n_ph": "Trampoline",
+   "eigen_t": "Que dit ce témoin ?",
+   "eigen_t_ph": "Avec moi, on se rapproche du ciel, mais jamais longtemps.",
+   "eigen_ok": "Ajouter",
+   "texte": "Que disent les cartes ?",
+   "name": "Pour qui ?",
+   "name_ph": "Léa",
+   "von": "De la part de qui ?",
+   "von_ph": "Papa",
+   "brief": "Lettre",
+   "brief_p": "Elle accompagne la première carte. Vous pouvez en changer chaque mot.",
+   "brief_zur": "Reprendre la proposition",
+   "schatz": "Qu’est-ce qui attend à l’arrivée ?",
+   "wort": "Mot secret",
+   "wort_ph": "p. ex. CINÉMA",
+   "wort_p": "Ses lettres sont réparties sur les cartes. Qui trouve tous les témoins peut lire le mot.",
+   "vorschau": "Voici vos cartes",
+   "vor": "Carte suivante",
+   "zurueck": "Carte précédente",
+   "route": "Votre parcours",
+   "drucken": "Imprimer les cartes (PDF)",
+   "link": "Envoyer par lien",
+   "papier": "Papier",
+   "a4": "A4",
+   "letter": "US Letter",
+   "von_vorn": "Tout recommencer",
+   "dazu": "Ajouter à ma chasse"
+  },
+  "anlass": [
+   ["einfach", "Pour le plaisir"],
+   ["geburtstag", "Anniversaire"],
+   ["ostern", "Pâques"],
+   ["liebe", "Saint-Valentin"],
+   ["frage", "La grande question"],
+   ["weihnachten", "Noël"]
+  ],
+  "stufen": [
+   ["bild", "Images", "dès 3 ans, sans savoir lire", 5],
+   ["reim", "Rimes", "dès 5 ans, à lire à voix haute", 6],
+   ["aussage", "Témoignages", "dès 8 ans, et pour les adultes", 8],
+   ["tuecke", "Corsé", "dès 11 ans : écriture en miroir, mots noircis, billets déchirés", 10]
+  ],
+  "raeume": [
+   ["kueche", "Cuisine", 0, 8],
+   ["wohnen", "Salon", 8, 17],
+   ["schlafen", "Chambres", 17, 24],
+   ["bad", "Salle de bains et linge", 24, 30],
+   ["flur", "Entrée et escalier", 30, 36],
+   ["draussen", "Dehors", 36, 40]
+  ],
+  "orte": [
+   [
+    "kuehl",
+    "Réfrigérateur",
+    "frigo, frigidaire, congélateur",
+    "Ouvre-moi, ma lampe s’allume,\nferme-moi, la nuit vient d’un coup.\nJe garde au frais beurre et légumes,\nje ronronne comme un matou.",
+    "Je reste *branché* jour et nuit et je ne dors jamais. Tout le monde vient me voir, surtout par ennui, regarde à l’intérieur et repart les mains vides. Ma *lumière* s’éteint-elle vraiment quand la porte se ferme ? Je ne l’ai jamais dit à personne.",
+    "À coller à l’intérieur de la porte ou à glisser sous le beurrier. Dans le bac à légumes, le papier gondole.",
+    "Il y fait froid, même en plein mois d’août."
+   ],
+   [
+    "ofen",
+    "Four",
+    "cuisinière, gazinière",
+    "J’ai le ventre chaud, l’œil en verre,\ntu me donnes un plat tout cru.\nUne bonne odeur de dessert,\net voilà ton gâteau, dodu !",
+    "On me donne tout *cru* et je rends tout doré. Ceux qui me touchent sans *gant* ne le font qu’une fois. Le soir où la pizza a brûlé, j’ai sonné à l’heure exacte. Ce n’est pas ma faute si personne n’écoutait.",
+    "À l’extérieur seulement, pincée sur la poignée. Jamais dedans, quelqu’un finira bien par le préchauffer.",
+    "Il est dans la cuisine et il devient brûlant."
+   ],
+   [
+    "spuel",
+    "Lave-vaisselle",
+    "lave vaisselle, machine à vaisselle, vaisselle",
+    "Après le repas, c’est mon tour,\nles plats viennent faire la ronde.\nDe l’eau qui jaillit tout autour,\net la sauce quitte ce monde.",
+    "On m’apporte les preuves avant que quelqu’un les voie. Taches de *gras*, rouge à lèvres, empreintes sur les verres : deux heures plus tard, plus personne ne sait qui a dîné avec qui. Je travaille proprement. Mais pour me *vider*, il n’y a jamais de volontaire.",
+    "Dans le panier à couverts, quand il est vide et éteint.",
+    "Il nettoie les assiettes à ta place."
+   ],
+   [
+    "kanne",
+    "Théière",
+    "cafetière, bouilloire",
+    "J’ai le ventre rond, un chapeau,\nchez moi, des feuilles se reposent.\nJe m’incline, et voilà que l’eau\nsort par mon nez, à douces doses.",
+    "On m’enlève mon *chapeau* et on me verse de l’eau bouillante dans le ventre. Je ne crie pas, je laisse infuser. Inutile de me tirer les vers du *nez* : au bout de cinq minutes, la vérité coule toute seule, tasse après tasse.",
+    "Carte pliée sous le couvercle, si l’intérieur est bien sec.",
+    "Cinq minutes d’infusion, puis on sert."
+   ],
+   [
+    "keks",
+    "Boîte à biscuits",
+    "boîte à gâteaux, bocal à biscuits, biscuits, biscuit, gâteaux, pot à biscuits",
+    "Mon couvercle fait clic et clac,\net toute la maison l’entend.\nQui a mis la main dans mon sac ?\n« Pas moi ! » disent petits et grands.",
+    "J’ai été *cambriolée* plus souvent que n’importe quelle banque. Toujours les mêmes, jamais de masque, et à la fin, il paraît que c’était le chien. J’ai pourtant des preuves : des *miettes*, d’ici jusqu’à la porte.",
+    "Sous la première couche. Qui cherche ici a le droit d’en prendre un.",
+    "Sucré, rond, et toujours vide trop vite."
+   ],
+   [
+    "besteck",
+    "Tiroir à couverts",
+    "couverts, range-couverts, tiroir, fourchettes, cuillères",
+    "L’une pique et l’autre découpe,\nla troisième aime le dessert\n(elle plonge aussi dans la soupe).\nTire, et voilà le bal ouvert !",
+    "Chez moi, tout le monde dort côte à côte : celles qui ont des *dents*, ceux qui coupent et les rondes, qui n’ont jamais fait de mal à personne. Chacun a sa place. Seule la plus petite des rondes s’évade sans cesse et réapparaît dans un pot de *yaourt*.",
+    "Tout au fond, sous le compartiment, loin des couteaux pointus.",
+    "On le tire juste avant de passer à table."
+   ],
+   [
+    "obst",
+    "Corbeille de fruits",
+    "coupe de fruits, coupe à fruits, panier de fruits, fruits, fruit, corbeille à fruits, saladier de fruits",
+    "J’ai des jaunes au dos courbé\net des rouges au teint carmin.\nSers-toi donc sans rien demander,\ndeux par jour te feront du bien.",
+    "Chez moi n’habitent que des gens qui veulent avoir l’air sains. Les *courbées* brunissent les premières, les rouges prétendent éloigner le *médecin*. Tout le monde nous regarde avec respect, hoche la tête et va chercher du chocolat.",
+    "Sous les bananes. Elles ne diront rien.",
+    "Des vitamines, en évidence sur la table."
+   ],
+   [
+    "muell",
+    "Poubelle",
+    "corbeille à papier, déchets, ordures, bac à ordures",
+    "J’avale tout ce qu’on me jette,\nun trognon, un vieux papier gras.\nJe finis toutes les assiettes,\nle soir, on me prend dans les bras.",
+    "Je sais ce qu’on *mange* vraiment dans cette maison. Je connais les lettres déchirées, les paquets de chips vides et le pull offert par tante Odile. Je ne dirai rien, à condition qu’on me *sorte* à temps.",
+    "Dessous, jamais dedans. Sinon, votre indice part avec les éboueurs.",
+    "C’est là que finit ce dont personne ne veut plus."
+   ],
+   [
+    "tisch",
+    "Table à manger",
+    "table, table de cuisine",
+    "Quatre pattes, jamais un pas,\net pourtant, tout le monde vient.\nOn me charge à chaque repas\navec les verres et le pain.",
+    "Chaque soir, ils se réunissent *autour* de moi et parlent tous en même temps. Ce qui se passe dessus, tout le monde le voit. Ce qui se passe dessous, je suis seule à le savoir : un vieux *chewing-gum* et une tranche de jambon pour le chien.",
+    "À scotcher sous le plateau. Les enfants trouvent tout de suite, les adultes jamais.",
+    "C’est là qu’on mange."
+   ],
+   [
+    "sofa",
+    "Canapé",
+    "sofa, divan, banquette",
+    "Pas un lit, mais on ronfle ici,\nj’accueille toute la famille.\nEntre mes coussins, j’ai aussi\ntrois sous, un stylo, une bille.",
+    "Plus d’un a voulu fermer les yeux sur moi juste une *minute*. Trois heures après, le film était fini. J’aime garder des souvenirs : quatre pièces, un élastique à cheveux et la *télécommande* que tout le monde cherche depuis dimanche.",
+    "Entre les coussins, un petit coin qui dépasse.",
+    "Grand, moelleux, et le soir, chacun veut la meilleure place."
+   ],
+   [
+    "regal",
+    "Bibliothèque",
+    "étagère, étagères, livres, livre, étagère à livres, rayonnage",
+    "Chez moi, des dragons et des rois\ndorment debout, serrés en rang.\nIls se taisent tous, mais crois-moi :\nouvre-les, ils parlent longtemps.",
+    "Des voleurs, des détectives, des cuisiniers et des dragons habitent chez moi, bien rangés *dos* à dos. Aucun ne bouge avant qu’on l’*ouvre*. Tout à l’heure, quelqu’un a glissé quelque chose entre deux d’entre eux et n’a même pas lu une page.",
+    "Entre les pages 100 et 101 d’un gros roman, un centimètre dépasse.",
+    "Beaucoup d’histoires, rangées côte à côte."
+   ],
+   [
+    "tv",
+    "Télévision",
+    "télé, téléviseur, tv, écran, poste",
+    "Fenêtre ouverte sur le monde,\nje montre tout ce qui te plaît.\nUn seul clic, et en deux secondes,\nje suis noire comme du jais.",
+    "Chaque soir, vous vous asseyez tous devant moi et vous me *fixez*. Je connais personnellement tous les commissaires du pays. Je sais toujours avant vous qui est coupable, mais personne ne me demande rien. Au mieux, on me coupe le *son*.",
+    "Derrière le pied. Rien de collé sur la vitre.",
+    "Le soir, tous les regards sont pour elle."
+   ],
+   [
+    "pflanze",
+    "Plante verte",
+    "plante, pot de fleurs, fleur, fleurs, plante en pot",
+    "J’ai des feuilles, mais rien à lire,\nje vis tranquille dans mon pot.\nSi tu veux me voir reverdir,\npense à m’apporter un peu d’eau.",
+    "Je vis depuis des années près de la fenêtre et je ne bois que de l’*eau*. Quand on m’oublie, je laisse tout pendre, et quelqu’un a soudain mauvaise conscience. On m’a déjà fait la conversation. Je n’ai pas répondu, mais j’ai quand même *poussé*.",
+    "Entre le pot et le cache-pot, dans un petit sachet de congélation.",
+    "Verte, muette et toujours assoiffée."
+   ],
+   [
+    "uhr",
+    "Horloge",
+    "pendule, comtoise, montre, horloge murale",
+    "Je marche et je n’avance pas,\nj’ai deux aiguilles, pas de fil.\nTic tac, tic tac, et me voilà\nà compter jusqu’à deux cent mille.",
+    "Je *marche* jour et nuit et je n’avance pas. Tout le monde me regarde, surtout le lundi, et prend peur. Quand un détective entre dans la maison, c’est moi qu’il interroge en premier : à quelle heure, exactement ? Je le sais à la *minute* près.",
+    "À glisser derrière le bord, un petit bout qui dépasse.",
+    "Tic tac."
+   ],
+   [
+    "bild",
+    "Tableau au mur",
+    "tableau, cadre, peinture, photo, cadre photo",
+    "Je tiens au mur par un seul clou,\nje te montre la mer, la neige.\nEt derrière, on peut mettre tout\nce que l’on cache ou qu’on protège.",
+    "Je suis *accroché* ici depuis des années, et plus personne ne me regarde. Mais que je sois un peu de *travers*, et tout le monde le remarque. Dans les films, il y a toujours un coffre-fort derrière moi. Pas ici. Mais allez-y, vérifiez.",
+    "À glisser derrière le bord du bas, seulement s’il est accroché bas et solidement.",
+    "Il tient par un clou."
+   ],
+   [
+    "vorhang",
+    "Rideau",
+    "rideaux, voilage, voilages, store",
+    "Au matin, on me pousse un peu,\nle soir, on me tire à nouveau.\nLong, plissé, je cache qui veut,\nmais ses pieds dépassent, nigaud !",
+    "Tout le monde s’est déjà *caché* derrière moi, et chaque fois, les *pieds* dépassaient. Le matin, on me pousse sur le côté, le soir, j’ai le droit de revenir. Ce qui se passe ici ne regarde personne dehors.",
+    "Au dos, avec une pince à linge, à hauteur des yeux de ceux qui cherchent.",
+    "Il est à la fenêtre."
+   ],
+   [
+    "spiel",
+    "Jeu de société",
+    "jeux de société, jeu, jeux, boîte de jeu, boîte de jeux",
+    "Dans ma boîte dort la dispute,\nelle attend la pluie et l’ennui.\nUn dé, des pions, quelques minutes,\net l’un triche, et l’autre s’enfuit.",
+    "Bien des *disputes* ont éclaté à cause de moi, alors que je ne suis qu’en carton. Les jours de pluie, on me descend de l’étagère. Une heure plus tard, l’un triche, l’autre retourne à la case *départ* et le troisième jure qu’on ne l’y reprendra plus. Jusqu’à dimanche.",
+    "Sur la règle. Personne d’autre ne la lit.",
+    "Pour les jours de pluie, avec des dés."
+   ],
+   [
+    "bett",
+    "Lit",
+    "oreiller, couette, lit superposé, matelas",
+    "Le soir, tu ne veux pas de moi,\net tu t’accroches au matin.\nJe te tiens chaud, je reste coi,\net tes rêves, je les sais bien.",
+    "Le *soir*, personne ne veut venir à moi, le matin, personne ne veut me quitter. Vous passez un tiers de votre vie avec moi et vous ne vous souvenez de rien. Moi, si. Je sais qui parle, qui *ronfle* et qui dévore un roman en cachette.",
+    "Sous l’oreiller.",
+    "Un oreiller, une couette, bonne nuit."
+   ],
+   [
+    "schrank",
+    "Armoire",
+    "placard, penderie, garde-robe, dressing",
+    "J’ai des portes, mais pas de toit,\nje suis pleine de pantalons.\nEt chaque matin, devant moi :\n« Je n’ai rien à mettre, allons bon ! »",
+    "Je suis *pleine* à craquer, et chaque matin, quelqu’un se plante devant moi et gémit qu’il n’a rien à se *mettre*. Dans les vaudevilles, il y a toujours quelqu’un caché chez moi, et il éternue toujours au mauvais moment.",
+    "Dans la poche d’un vêtement que personne ne porte plus.",
+    "Chemises et pantalons y sont pendus."
+   ],
+   [
+    "wecker",
+    "Réveil",
+    "réveille-matin, radio-réveil, alarme",
+    "Je suis le premier à parler,\npersonne ne me dit merci.\nOn me frappe pour me calmer :\ncinq minutes, c’est reparti !",
+    "Je ne fais que mon devoir, et pour me remercier, on me *tape* sur la tête chaque *matin*. Cinq minutes plus tard, je répète tout. Je suis le seul témoin de cette maison qui parle toujours à l’heure, et personne ne m’en a jamais félicité.",
+    "À coller dessous. Qui l’éteint trouve la carte.",
+    "Driiing ! Debout !"
+   ],
+   [
+    "socken",
+    "Tiroir à chaussettes",
+    "chaussettes, chaussette, tiroir",
+    "Chez moi, on dort toujours par deux,\nroulées en boule et bien au chaud.\nL’une est seule, c’est malheureux :\nsa sœur s’est perdue dans les eaux.",
+    "Chez moi, tout le monde vit en *couple*. Et pourtant, de temps en temps, l’une disparaît sans laisser de trace, en général après la *lessive*. Onze disparitions, pas une seule élucidée. Celles qui restent, je les garde tout au fond.",
+    "Dans une paire roulée en boule.",
+    "Ce qu’il contient se porte aux pieds."
+   ],
+   [
+    "spiegel",
+    "Miroir",
+    "glace, psyché",
+    "Tu me fais signe, je réponds,\ntu fais la moue, et moi de même.\nJe te copie à ma façon,\nà l’envers, c’est mon seul problème.",
+    "J’ai vu tous les *visages* de cette maison, même les grimaces que vous faites quand personne ne regarde. Je n’en retiens aucune. Il n’y a qu’une chose que je ne sais pas faire : mentir. Tout au plus, je confonds la *droite* et la gauche.",
+    "À glisser derrière le cadre ou à coller sur le bord du bas.",
+    "Regarde dedans, et tu verras qui cherche."
+   ],
+   [
+    "ranzen",
+    "Cartable",
+    "sac à dos, sac d’école, sac",
+    "Je monte sur ton dos, en route !\navec tes cahiers, ton goûter.\nTout au fond, écrasée, la croûte\nd’un vieux sandwich veut s’échapper.",
+    "Toute la semaine, je te *colle* au dos. Je porte tout ce qu’il faut savoir, plus un stylo sans capuchon, trois cailloux et un *sandwich* du mois dernier. Il faudrait l’interroger, ce sandwich, tant qu’il peut encore parler.",
+    "Dans la petite poche de côté.",
+    "On le porte pour aller à l’école."
+   ],
+   [
+    "schwein",
+    "Tirelire",
+    "cochon, tirelire cochon",
+    "J’ai le nez rond, la queue en vrille,\nmais je ne mange que des sous.\nPlus je pèse, plus tes yeux brillent.\nUn jour, le marteau, d’un seul coup…",
+    "On me nourrit par une *fente* dans le dos, et je ne me plains pas. Je deviens chaque jour plus lourde et plus aimée. C’est la fin qui m’inquiète : toutes celles qui ont fait ce métier avant moi ont reçu la visite d’un *marteau*.",
+    "Sous les pieds, pas dans la fente.",
+    "Rose, et ça tinte."
+   ],
+   [
+    "wanne",
+    "Baignoire",
+    "bain, douche",
+    "Je suis une mer sans rivage,\nma vague est faite de savon.\nUn canard jaune y fait naufrage,\net toi, tu trempes le menton.",
+    "On vient à moi *sale* et sans rien sur le dos. Je ne juge personne. Je tiens les gens au chaud jusqu’à ce que leurs doigts se fripent. À la fin, quelqu’un tire le *bouchon*, et tout ce que je savais part dans les tuyaux.",
+    "Sur le rebord, sous le shampooing, seulement si tout est sec.",
+    "De la mousse, un canard, un bouchon."
+   ],
+   [
+    "becher",
+    "Gobelet à brosses à dents",
+    "brosse à dents, brosses à dents, verre à dents, gobelet, verre à brosses à dents",
+    "Chez moi, elles dorment debout,\nune seule jambe et des poils.\nLe soir, l’une danse partout\nsur tes dents, et fait des étoiles.",
+    "Chez moi, elles se tiennent serrées, les *poils* hérissés, et deux fois par jour, on vient en chercher une. Elle revient trempée et sent la *menthe*. Deux minutes, a dit le dentiste. Moi, je compte : c’est plutôt quarante secondes.",
+    "Dessous, pas dedans. Le papier mouillé ne parle plus.",
+    "Matin et soir, deux minutes à chaque fois."
+   ],
+   [
+    "rolle",
+    "Papier toilette",
+    "papier hygiénique, papier wc, pq, rouleau de papier toilette, papier-toilette",
+    "Doux et blanc, j’habite un rouleau,\nje tourne et je maigris, parbleu !\nOn ne pense à moi qu’un peu trop\ntard, quand je manque, et c’est fâcheux.",
+    "On ne parle pas de moi, mais sans moi, rien ne va. Je *tourne* toute ma vie et je maigris chaque jour. On ne m’a vraiment remarqué qu’une fois : le jour où je *manquais*. On m’a appelé très fort, à travers la porte fermée.",
+    "Déroulez trois feuilles, posez la carte, enroulez.",
+    "Double épaisseur, triple épaisseur et, espérons-le, en quantité."
+   ],
+   [
+    "waschm",
+    "Lave-linge",
+    "machine à laver, lave linge, machine, laveuse",
+    "Mon hublot claque, et c’est parti :\nd’abord doucement, puis très vite.\nTout ressort propre, mais tant pis,\nune chaussette a pris la fuite.",
+    "On me passe les affaires sales par le *hublot*, et je rends tout propre. Taches, traces, herbe, spaghettis : disparus. À chaque fois, j’ai la tête qui *tourne*. Quant à la deuxième chaussette, je préfère ne pas en parler.",
+    "Dans le tambour vide, porte entrouverte. Débranchez d’abord l’appareil.",
+    "Ça gronde et ça tourne."
+   ],
+   [
+    "korb",
+    "Panier à linge",
+    "corbeille à linge, bac à linge, linge, linge sale, sac à linge",
+    "J’attends dans mon coin sans un mot\nles pulls tachés et les vieux bas.\nLance-moi tout, vise bien haut :\nà côté, ça ne compte pas !",
+    "Chez moi atterrit tout ce qui ne *sent* plus très bon. En théorie. En pratique, ça tombe cinquante centimètres à *côté*, tous les soirs. Rien qu’aux chaussettes, je peux dire exactement qui c’était.",
+    "Sous la première couche. Pour les courageux.",
+    "Pour tout ce qui doit être lavé."
+   ],
+   [
+    "sauger",
+    "Aspirateur",
+    "aspi, aspirateur-balai",
+    "J’ai une trompe et je rugis,\nj’avale miettes et poussière.\nLe chien aboie, le chat s’enfuit,\nmoi, je voulais juste leur plaire.",
+    "Dès que j’ouvre la bouche, le *chat* quitte la pièce. J’efface les traces : miettes, cheveux, une fois même une boucle d’oreille. Qui me sort après minuit a quelque chose à cacher. Je fais du *bruit*, mais j’avale tout.",
+    "À glisser dans le câble enroulé ou sous la poignée.",
+    "Il a une trompe et une prise."
+   ],
+   [
+    "matte",
+    "Paillasson",
+    "tapis, tapis-brosse, essuie-pieds, tapis d’entrée",
+    "Je vis couché devant chez toi,\non me marche dessus, tant pis.\nDonne ta boue, elle est pour moi,\net la maison te dit merci.",
+    "Tous ceux qui arrivent me *marchent* dessus, et je leur dis quand même bienvenue. Je connais les gens par le bas : pointure, semelle, météo, humeur. Quiconque ne s’*essuie* pas les pieds sur moi est suspect.",
+    "Dessous, évidemment. Pour la clé de la maison, trouvez mieux.",
+    "Devant la porte. Essuie tes pieds !"
+   ],
+   [
+    "stiefel",
+    "Bottes de pluie",
+    "bottes, bottes en caoutchouc, botte, chaussures",
+    "Nous sommes deux et nous sautons\ndans toutes les flaques qu’on voit.\nS’il fait beau, nous nous reposons,\ns’il pleut, on repart avec toi.",
+    "Nous sommes *jumelles*, et on nous confond sans arrêt : la gauche à droite, la droite à gauche. Quand il fait beau, plus personne ne nous connaît. Quand il pleut des *cordes*, on nous réclame. Ensuite, couvertes de boue dans l’entrée, nous racontons où vous étiez vraiment.",
+    "Au bout de la gauche, là où l’on cherche en dernier.",
+    "Faites pour les flaques."
+   ],
+   [
+    "mantel",
+    "Manteau au crochet",
+    "manteau, veste, portemanteau, porte-manteau, blouson, patère",
+    "J’ai deux bras et n’ai pas de mains,\nje t’attends, pendu au crochet.\nQuand il gèle, un petit matin,\nenfile-moi, nous voilà prêts.",
+    "J’ai deux *bras* et pas de mains, mais des poches pleines de preuves : un ticket de caisse, un demi-paquet de bonbons, un gant tout seul. Jusqu’aux prochaines gelées, je reste *pendu* ici. Pour savoir où quelqu’un était hier, il suffit de fouiller ma poche.",
+    "Dans la poche intérieure, là où l’on cherche en dernier.",
+    "Pour sortir quand il fait froid."
+   ],
+   [
+    "schirm",
+    "Parapluie",
+    "parapluies, ombrelle, porte-parapluies",
+    "Je suis un toit qu’on peut fermer,\nle vent me retourne parfois.\nAu soleil, je reste à sécher,\nmais sous l’averse, on pense à moi.",
+    "Je ne suis grand que *dehors*. À l’intérieur, je me fais tout mince dans mon coin, car autrement, ça porte *malheur*. On m’a déjà oublié dans quatre trains, deux cafés et un musée. Toujours le jour où le soleil est revenu.",
+    "Dans les plis. À l’ouverture, il pleuvra des indices.",
+    "Contre les cheveux mouillés."
+   ],
+   [
+    "treppe",
+    "Escalier",
+    "escaliers, marches, marche, cage d’escalier",
+    "Je monte, je descends, pourtant\nje n’ai jamais bougé d’un pas.\nLa nuit, si tu vas doucement,\nje craque, et on te trouvera.",
+    "Toute la journée, je *monte* et je descends sans jamais bouger. La nuit, je suis ce qu’il y a de plus honnête dans la maison : à mi-hauteur, je *grince*, et pour tout le monde. Qui saute cet endroit habite ici ou s’est entraîné.",
+    "À coller par-dessous ou à nouer à la rampe. Ne laissez rien traîner dessus, quelqu’un pourrait glisser.",
+    "Il mène à l’étage."
+   ],
+   [
+    "schalter",
+    "Interrupteur",
+    "bouton, lumière, interrupteur de lumière",
+    "Je suis tout petit sur le mur,\non me cherche à tâtons la nuit.\nUn clic, et plus rien n’est obscur,\nun autre clic, et tout s’enfuit.",
+    "D’un seul *clic*, je change la nuit en jour. Dans le noir, chacun me cherche à tâtons, et toujours trop haut. Si quelqu’un passe devant moi sans *appuyer*, c’est qu’il ne veut pas être vu.",
+    "À coller sur le mur juste à côté, jamais dans le boîtier.",
+    "Clic."
+   ],
+   [
+    "brief",
+    "Boîte aux lettres",
+    "boite à lettres, boîte à lettres, courrier, lettres",
+    "J’ai la bouche étroite et de fer,\non me nourrit chaque matin.\nÀ Noël, au cœur de l’hiver,\nje déborde de vœux, enfin !",
+    "Je reste dehors par tous les temps, et chaque jour, on me met quelque chose dans la *bouche*. Le plus souvent des factures et de la publicité pour des pizzas. Mais quand c’est écrit à la *main*, je le sens tout de suite. Ma porte grince alors tout autrement.",
+    "Comme une vraie lettre, avec un nom dessus. Préparez la clé.",
+    "Le facteur y passe presque tous les jours."
+   ],
+   [
+    "rad",
+    "Vélo",
+    "bicyclette, bécane, vtt, tricycle",
+    "J’ai une selle, et pas de crin,\nune sonnette, et pas de porte.\nAvec une chaîne et deux freins,\nc’est toi qui souffles, moi qui porte.",
+    "J’ai une *sonnette*, mais pas de porte. Une selle, mais pas d’écurie. On m’a mis à la chaîne, alors que je n’ai rien fait. Et dès qu’on me *lâche*, je tombe.",
+    "Sous la selle, avec un élastique.",
+    "Deux roues, deux pédales."
+   ],
+   [
+    "auto",
+    "Voiture",
+    "auto, automobile, bagnole",
+    "J’ai quatre chaussures bien rondes,\nje bois, je ronfle et je m’en vais.\nDerrière, toutes les secondes :\n« C’est encore loin ? » Quelle paix !",
+    "Sur ma *banquette* arrière, on a chanté, boudé, dormi et semé des miettes. Je connais toutes les excuses des retardataires. Tous les deux ou trois ans, on me change les *chaussures*, les quatre d’un coup. Et à chaque voyage, quelqu’un demande si on arrive bientôt.",
+    "Sous l’essuie-glace, comme une contravention. Seulement à l’arrêt, quand personne ne va partir.",
+    "Elle a une plaque d’immatriculation."
+   ],
+   [
+    "baum",
+    "Arbre",
+    "arbres, chêne, pommier, sapin",
+    "En été, je suis habillé,\nl’hiver, je n’ai rien sur le dos.\nTu peux grimper, tu peux crier :\nen haut, tu verras les oiseaux.",
+    "Je me déshabille en *hiver* et je me rhabille au printemps, c’est tout dire. J’étais là bien avant la maison. Sur ma peau, il y a deux prénoms et un *cœur*, gravés au canif. Il y a prescription.",
+    "À attacher autour du tronc avec une ficelle, à hauteur d’enfant. Pas de clous, s’il vous plaît.",
+    "Les oiseaux y habitent."
+   ]
+  ]
+ },
+ "it": {
+  "slug": "caccia-al-tesoro-indovinelli",
+  "fuss": "Indovinelli caccia al tesoro",
+  "title": "Caccia al tesoro in casa: 80 indovinelli da stampare",
+  "description": "80 indovinelli per la caccia al tesoro in casa, con le soluzioni. Tocca i nascondigli, scegli l’età, stampa i biglietti o invia un link. Gratis.",
+  "h1": "Indovinelli per la caccia al tesoro: parlano i mobili",
+  "lead": "Il frigo, lo zerbino, la scala: hanno visto tutti qualcosa, e nessuno dice il suo nome. Prima un piccolo caso per allenarti, poi i biglietti per casa tua.",
+  "btn": "Accendi la torcia",
+  "direkt": ["Vai subito alle carte", "Leggi tutti gli 80 indovinelli"],
+  "nacht": {
+   "h": "La notte in cui la casa non dormì",
+   "p": "Mezzanotte. Qualcuno si aggira per la casa con una torcia. Non ruba niente. Otto testimoni hanno visto tutto, ma nessuno si presenta.",
+   "alt": "Casa dipinta di notte, aperta come una casa delle bambole: in alto la soffitta, sotto il bagno e la camera da letto, al piano terra l’ingresso, il soggiorno e la cucina.",
+   "spiegel_alt": "Un grande specchio antico in una soffitta buia, davanti un pacco con il nastro rosso.",
+   "ohne": "Il piccolo caso e il laboratorio dei biglietti hanno bisogno di JavaScript. Gli 80 indovinelli sono più in basso e funzionano anche senza."
+  },
+  "werk": {"h": "Ora testimonia casa tua", "p": "Quattro domande, e i biglietti escono dalla stampante. Nomi e testi restano sul tuo dispositivo."},
+  "liste": {
+   "h": "80 indovinelli per la caccia al tesoro in casa: 40 nascondigli, con le soluzioni",
+   "p": "Per ogni nascondiglio c’è una rima dai cinque anni e una testimonianza dagli otto. Copiali o aggiungili subito alla tua caccia.",
+   "reim": "Rima",
+   "aussage": "Testimonianza",
+   "wo": "Dove nasconderlo"
+  },
+  "tun": {
+   "h": "Come otto foglietti diventano un gran pomeriggio",
+   "l": [
+    ["Comincia dal tesoro", "Decidi prima dove sarà il tesoro, poi procedi all’indietro. Il biglietto 1 lo consegni tu. Ogni altro biglietto aspetta dal testimone che parlava in quello precedente."],
+    ["Nascondi a zigzag", "Cucina, bagno, cucina, ingresso: brevi andirivieni trasformano un piccolo appartamento in una grande casa. Il laboratorio mescola il percorso in modo da evitare, se possibile, due tappe di fila nella stessa stanza."],
+    ["Fotografa ogni nascondiglio", "Dopo due ore di festa non saprai più nemmeno tu dov’è il biglietto 6."],
+    ["Distribuisci tre jolly", "Un jolly vale un aiuto. Così nessuno resta bloccato e nessuno deve supplicare."],
+    ["Due squadre, due colori", "Stampa i biglietti, tocca «Mescola il percorso» e stampali di nuovo su carta colorata. Le due squadre cercano lo stesso tesoro, ma per strade diverse."],
+    ["Dove non si nasconde mai niente", "Prese elettriche, armadietto dei medicinali, detersivi, fornelli e tutto ciò per cui bisognerebbe salire su una sedia."]
+   ],
+   "tab_h": "Quante tappe per quale età?",
+   "tab_k": ["Età", "Tappe", "Biglietti", "Durata"],
+   "tab": [
+    ["da 3 a 4 anni", "da 4 a 5", "Immagini", "15 minuti"],
+    ["da 5 a 7 anni", "da 5 a 6", "Rime, lette ad alta voce", "20 minuti"],
+    ["da 8 a 10 anni", "da 7 a 9", "Testimonianze", "da 30 a 40 minuti"],
+    ["da 11 a 14 anni", "da 9 a 12", "Con trabocchetti", "da 45 a 60 minuti"],
+    ["Adulti", "da 8 a 12", "Con trabocchetti e una parola segreta", "un’ora"]
+   ],
+   "tab_p": "Valori indicativi per gruppi da tre a sei. Una persona sola fa prima, dieci bambini ci mettono di più."
+  },
+  "alt": {
+   "h": "Le cacce al tesoro hanno la fedina penale sporca",
+   "p": "Londra, gennaio 1904. Scavano tutti nel posto sbagliato, e intanto il medaglione è lì, sotto i loro occhi. Lo vedi?",
+   "bild_alt": "Dipinto: di notte, alla luce delle lanterne, la gente scava sul bordo di una strada mentre un poliziotto a cavallo guarda. In primo piano, sul selciato, c’è un medaglione rotondo che nessuno nota.",
+   "fund": "Trovato. Un medaglione così valeva allora cinquanta sterline.",
+   "nichts": "Qui stanno già scavando altri.",
+   "l": [
+    ["1831", "I corridori della scuola di Shrewsbury, in Inghilterra, cominciano a mettere per iscritto il loro sport: alcuni lasciano una scia di carta strappata, gli altri la inseguono oltre gli steccati e attraverso i ruscelli.", "Shrewsbury School", "https://shrewsbury.org.uk/wiki/moments-in-our-history/the-royal-shrewsbury-school-hunt-1831"],
+    ["1904", "Il Weekly Dispatch nasconde medaglioni da cinquanta sterline l’uno e stampa gli indizi per trovarli. Migliaia di persone scavano in strade e giardini, perfino intorno a una prigione. Fioccano le multe, e dopo circa sei settimane è tutto finito. Quarantatré medaglioni non sono mai stati ritrovati.", "Londonist", "https://londonist.com/2015/02/edwardian-geocaching-londons-craziest-treasure-hunt"],
+    ["1924", "Alle due di notte la gioventù ricca di Londra sfreccia in automobile da un indizio all’altro. Uno è scritto con il gesso sul cappotto di un poliziotto. Lois Sturt viene fermata a una velocità stimata di 82 chilometri all’ora e perde la patente per tre mesi.", "Londonist", "https://londonist.com/london/history/london-s-secret-midnight-treasure-hunts"],
+    ["1927", "A Parigi Elsa Maxwell manda gli ospiti delle sue feste a caccia per la città. Negli anni Trenta il suo gioco fa furore a New York.", "University of Chicago", "https://lib.uchicago.edu/collex/exhibits/scav-hunt/scavenger-hunt-origins"],
+    ["1982", "In un parco del Bedfordshire, in Inghilterra, viene dissotterrata una lepre d’oro, a cui portava un libro illustrato pieno di enigmi. Sei anni dopo i giornali rivelano che il vincitore non aveva mai risolto l’enigma: qualcuno gli aveva passato una dritta.", "Wikipedia", "https://en.wikipedia.org/wiki/Masquerade_(book)"]
+   ]
+  },
+  "ende": {
+   "h": "Quando i bambini dormono, i testimoni mentono",
+   "p": "I mobili dicono la verità, le persone non sempre. In Truth Files interroghi i sospettati di veri casi storici, con voci, prove e un’accusa che formuli tu. L’atto I è gratis, dai 16 anni."
+  },
+  "fakten_h": "Che cosa ricevi",
+  "fakten": [
+   ["Indovinelli", "80 per 40 nascondigli, ognuno con una rima e una testimonianza"],
+   ["Età", "Da 3 anni con le immagini, da 5 con le rime, da 8 con le testimonianze, da 11 con i trabocchetti"],
+   ["Stampa", "Un PDF con quattro biglietti per foglio, più lettera, verbale e mappa dei nascondigli"],
+   ["Senza stampante", "Invia un link e si cerca con il telefono in mano"],
+   ["Preparazione", "Una decina di minuti, forbici e nastro adesivo"],
+   ["Prezzo", "Gratis, senza registrazione"]
+  ],
+  "faq_h": "Domande sulla caccia al tesoro",
+  "faq": [
+   {
+    "q": "Quante tappe servono per una caccia al tesoro?",
+    "a": "Fino a quattro anni ne bastano quattro o cinque, fino a sette anni cinque o sei, fino a dieci da sette a nove. I più grandi e gli adulti ne reggono dodici. Il laboratorio propone un numero per ogni età."
+   },
+   {
+    "q": "Come si organizza una caccia al tesoro in casa?",
+    "a": "Scegli oggetti che hai in casa e stampa un biglietto per ognuno. Su ogni biglietto parla un oggetto senza dire il suo nome. Chi lo indovina trova lì il biglietto successivo. All’ultimo nascondiglio c’è il tesoro."
+   },
+   {
+    "q": "Che differenza c’è tra un indizio e un indovinello?",
+    "a": "Un indizio può essere qualunque cosa che aiuta: un’immagine, una lettera, un’impronta. Un indovinello è un indizio che si fa pregare. Nella caccia al tesoro ogni indovinello risolto porta al nascondiglio successivo."
+   },
+   {
+    "q": "Funziona anche con bambini che non sanno leggere?",
+    "a": "Sì. Al livello «Immagini» ogni biglietto mostra il dipinto del prossimo nascondiglio. Funziona più o meno dai tre anni."
+   },
+   {
+    "q": "Posso stampare gli indovinelli gratis?",
+    "a": "Sì, in PDF formato A4 con quattro biglietti per foglio. In più ci sono una lettera, un verbale da compilare e una mappa dei nascondigli solo per te. Per compleanni, scuola e associazioni puoi copiare tutto quante volte vuoi."
+   },
+   {
+    "q": "Ci sono indovinelli anche per adulti?",
+    "a": "Sì, al livello «Con trabocchetti»: scrittura allo specchio, parole annerite, vocali mangiate e biglietti strappati. Aggiungi una parola segreta con le lettere distribuite sui biglietti. Un gruppo di adulti ci mette circa un’ora."
+   },
+   {
+    "q": "Va bene per una caccia al tesoro romantica?",
+    "a": "Sì. Scegli «San Valentino» oppure, per una proposta di matrimonio, «La grande domanda». I testimoni guidano di tappa in tappa, e sull’ultimo biglietto resta una frase sola: la tua."
+   },
+   {
+    "q": "Che fine fanno i nomi che scrivo?",
+    "a": "Restano sul tuo dispositivo. Se invii il link, sono dentro il link stesso, nella parte che non arriva mai a un server."
+   }
+  ],
+  "klein": "Immagini: scene dipinte, create con l’aiuto di un’IA. Tutti i testimoni sono inventati, anche se il tuo frigo la vede diversamente.",
+  "schluss_h": "Il prossimo caso è successo davvero",
+  "auf_schloss": "Preferisci perquisire tutta la casa? Il frigo, la scala e lo zerbino sono pronti a testimoniare:",
+  "ui": {
+   "anlass": "Qual è l’occasione?",
+   "stufe": "Chi cerca?",
+   "zeugen": "Quali testimoni hai in casa?",
+   "zeugen_p": "Tocca quello che c’è da te. L’ordine è il percorso della caccia, e il tesoro aspetta dall’ultimo testimone.",
+   "losen": "Estrai a sorte",
+   "mischen": "Mescola il percorso",
+   "leeren": "Togli tutti",
+   "eigen": "Aggiungi un tuo nascondiglio",
+   "eigen_n": "Chi testimonia?",
+   "eigen_n_ph": "Tappeto elastico",
+   "eigen_t": "Che cosa dice questo testimone?",
+   "eigen_t_ph": "Con me ti avvicini al cielo, ma mai per molto.",
+   "eigen_ok": "Aggiungi",
+   "texte": "Che cosa c’è scritto sui biglietti?",
+   "name": "Per chi?",
+   "name_ph": "Giulia",
+   "von": "Da parte di chi?",
+   "von_ph": "Papà",
+   "brief": "Lettera",
+   "brief_p": "Accompagna il primo biglietto. Puoi cambiare ogni parola.",
+   "brief_zur": "Rimetti il testo proposto",
+   "schatz": "Che cosa aspetta all’arrivo?",
+   "wort": "Parola segreta",
+   "wort_ph": "p. es. CINEMA",
+   "wort_p": "Le sue lettere sono distribuite sui biglietti. Chi trova tutti i testimoni può leggere la parola.",
+   "vorschau": "Ecco i tuoi biglietti",
+   "vor": "Biglietto successivo",
+   "zurueck": "Biglietto precedente",
+   "route": "Il tuo percorso",
+   "drucken": "Stampa i biglietti (PDF)",
+   "link": "Invia come link",
+   "papier": "Carta",
+   "a4": "A4",
+   "letter": "US Letter",
+   "von_vorn": "Ricomincia da capo",
+   "dazu": "Aggiungi alla mia caccia"
+  },
+  "anlass": [
+   ["einfach", "Così, per gioco"],
+   ["geburtstag", "Compleanno"],
+   ["ostern", "Pasqua"],
+   ["liebe", "San Valentino"],
+   ["frage", "La grande domanda"],
+   ["weihnachten", "Natale o Befana"]
+  ],
+  "stufen": [
+   ["bild", "Immagini", "da 3 anni, senza saper leggere", 5],
+   ["reim", "Rime", "da 5 anni, da leggere ad alta voce", 6],
+   ["aussage", "Testimonianze", "da 8 anni, e per gli adulti", 8],
+   ["tuecke", "Con trabocchetti", "da 11 anni: scrittura allo specchio, parole annerite, biglietti strappati", 10]
+  ],
+  "raeume": [
+   ["kueche", "Cucina", 0, 8],
+   ["wohnen", "Soggiorno", 8, 17],
+   ["schlafen", "Camere da letto", 17, 24],
+   ["bad", "Bagno e bucato", 24, 30],
+   ["flur", "Ingresso e scale", 30, 36],
+   ["draussen", "Fuori", 36, 40]
+  ],
+  "orte": [
+   [
+    "kuehl",
+    "Frigorifero",
+    "frigo, freezer, congelatore",
+    "Se mi apri, ho la luce accesa,\nse mi chiudi, buio nero.\nTengo in fresco latte e spesa,\ne non dormo mai, davvero.",
+    "Sto con la *spina* nel muro giorno e notte e non dormo mai. Vengono tutti da me, quasi sempre per noia, guardano dentro, sospirano e richiudono. Se la mia *luce* si spegne davvero quando la porta è chiusa, non l’ho mai detto a nessuno.",
+    "Attaccato all’interno dello sportello o sotto il burro. Nel cassetto della verdura la carta si arriccia.",
+    "Lì fa freddo anche in agosto."
+   ],
+   [
+    "ofen",
+    "Forno",
+    "fornello, cucina a gas, stufa",
+    "Ho la pancia che si scalda\ne di vetro il mio portone.\nEntra cruda ed esce calda\nla tua pizza, o il panettone.",
+    "Mi danno tutto *crudo* e io restituisco tutto dorato. Chi mi tocca senza *guanto* lo fa una volta sola. La sera in cui la pizza si è bruciata, ho suonato puntualissimo. Non è colpa mia se nessuno ascoltava.",
+    "Solo all’esterno, appeso alla maniglia. Mai dentro: prima o poi qualcuno lo accende.",
+    "Sta in cucina e diventa bollente."
+   ],
+   [
+    "spuel",
+    "Lavastoviglie",
+    "lavapiatti, piatti, stoviglie",
+    "Quando tutti hanno mangiato,\nio comincio il mio lavoro:\nschizzo, spruzzo, e il sugo è andato,\ne i bicchieri fanno coro.",
+    "Mi portano le prove prima che qualcuno le veda. Macchie di *unto*, rossetto, impronte sui bicchieri: due ore dopo nessuno sa più chi ha cenato con chi. Lavoro bene, io. Ma quando è ora di *svuotarmi*, spariscono tutti.",
+    "Nel cestello delle posate, quando è vuota e spenta.",
+    "Si occupa lei di quello che resta dopo cena."
+   ],
+   [
+    "kanne",
+    "Teiera",
+    "bollitore, caffettiera, moka",
+    "Pancia tonda e cappellino,\nfoglie dentro a riposare.\nPoi dal naso, in un inchino,\nverso il caldo da gustare.",
+    "Acqua in bocca, dicono agli altri. A me tolgono il *cappello* e la versano bollente nella pancia. Non urlo. Dopo cinque minuti dico tutta la verità, una tazza alla volta, e la dico dal *naso*.",
+    "Piegato sotto il coperchio, se l’interno è asciutto.",
+    "Cinque minuti in infusione, poi si versa."
+   ],
+   [
+    "keks",
+    "Biscottiera",
+    "barattolo dei biscotti, scatola dei biscotti, biscotti, biscotto, barattolo, latta dei biscotti",
+    "Il coperchio fa rumore,\ne lo sente chi è in cucina.\nDentro è dolce, e il ladro muore\ndalla voglia ogni mattina.",
+    "Mi hanno *svaligiata* più volte di qualsiasi banca. Sempre gli stessi, sempre senza maschera, e alla fine, guarda caso, è stato il cane. Io però le prove ce le ho: *briciole*, da qui fino alla porta.",
+    "Sotto il primo strato. Chi cerca qui può prenderne uno.",
+    "Dolce, rotonda e sempre vuota troppo presto."
+   ],
+   [
+    "besteck",
+    "Cassetto delle posate",
+    "posate, cassetto, forchette, cucchiai, portaposate",
+    "Una punge e l’altro taglia,\nuna sguazza nel brodino.\nSiamo pronti alla battaglia:\ntira, ed ecco lo spuntino!",
+    "Qui dentro dormono tutti fianco a fianco: quelle con i *denti*, quelli che tagliano e quelli rotondi, che non hanno mai fatto male a nessuno. Ognuno ha il suo posto. Solo il più piccolo dei rotondi evade di continuo e ricompare in un vasetto di *yogurt*.",
+    "In fondo, sotto lo scomparto, lontano dai coltelli affilati.",
+    "Si tira poco prima di mangiare."
+   ],
+   [
+    "obst",
+    "Fruttiera",
+    "cesto della frutta, frutta, cestino della frutta, ciotola della frutta, portafrutta",
+    "Ne ho di gialle, un po’ piegate,\ne di rosse, belle tonde.\nSu, coraggio, approfittate:\nqui nessuno si nasconde.",
+    "Da me abita solo gente che vuole sembrare sana. Le *curve* diventano marroni per prime, le rosse giurano di togliere il *medico* di torno. Tutti ci guardano con rispetto, annuiscono e vanno a prendersi il cioccolato.",
+    "Sotto le banane. Non fanno la spia.",
+    "Vitamine in bella vista, sul tavolo."
+   ],
+   [
+    "muell",
+    "Pattumiera",
+    "cestino, spazzatura, secchio della spazzatura, bidone, immondizia, cestino della spazzatura",
+    "Mangio quello che tu butti,\nbucce, carta, un osso, un torso.\nMi riempite un poco tutti,\ne poi fuori, per il corso!",
+    "So che cosa si *mangia* davvero in questa casa. Conosco le lettere strappate, i sacchetti di patatine vuoti e il maglione della zia Ida. Io non parlo, purché qualcuno mi *porti* fuori in tempo.",
+    "Sotto, mai dentro. Altrimenti il tuo indizio se ne va con il camion.",
+    "Qui finisce quello che nessuno vuole più."
+   ],
+   [
+    "tisch",
+    "Tavolo da pranzo",
+    "tavolo, tavola, tavolo della cucina",
+    "Quattro gambe e neanche un passo,\nma da me ci vengon tutti.\nPiatti, pane, un bel fracasso:\ntengo su pasta e prosciutti.",
+    "Ogni sera si siedono *intorno* a me e parlano tutti insieme. Quello che succede sopra lo vedono tutti. Quello che succede sotto lo so solo io: una vecchia *gomma* da masticare e una fetta di prosciutto per il cane.",
+    "Con il nastro adesivo sotto il piano. I bambini lo trovano subito, gli adulti mai.",
+    "Qui si mangia."
+   ],
+   [
+    "sofa",
+    "Divano",
+    "sofà, canapè, divanetto",
+    "Non son letto, ma si dorme,\nsono morbido e spazioso.\nTra i cuscini, un buco enorme:\nc’è un tesoro appiccicoso.",
+    "Su di me più di uno voleva chiudere gli occhi solo un *attimo*. Tre ore dopo il film era finito. Mi piace tenere qualche ricordo: quattro monete, un elastico per capelli e il *telecomando* che tutti cercano da domenica.",
+    "Tra i cuscini, con un angolino che spunta.",
+    "Grande e morbido, e la sera tutti vogliono il posto migliore."
+   ],
+   [
+    "regal",
+    "Libreria",
+    "scaffale, scaffali, libri, libro, mensola",
+    "Maghi, draghi e marinai\nstanno zitti, spalla a spalla.\nTira fuori uno, e vedrai\nche il racconto viene a galla.",
+    "In me vivono ladri, detective, cuochi e draghi, tutti in ordine, *dorso* contro dorso. Nessuno si muove finché qualcuno non lo *apre*. Poco fa è passato qualcuno, ha infilato una cosa lì in mezzo e non ha letto nemmeno una pagina.",
+    "In un grosso romanzo, a pagina 100, con un centimetro che spunta.",
+    "Tante storie, una accanto all’altra."
+   ],
+   [
+    "tv",
+    "Televisore",
+    "televisione, tv, tivù, tele, schermo",
+    "Son finestra sopra il mondo,\nmostro il mare e la città.\nPremi un tasto, e in un secondo\nsono nero, eccomi qua.",
+    "Ogni sera vi sedete tutti davanti a me e mi *fissate*. Conosco di persona ogni commissario del paese. Chi è il colpevole lo so sempre prima di voi, ma nessuno me lo chiede. Al massimo mi tolgono l’*audio*.",
+    "Dietro il piedistallo. Niente nastro adesivo sul vetro.",
+    "La sera lo guardano tutti."
+   ],
+   [
+    "pflanze",
+    "Pianta",
+    "pianta da appartamento, piante, vaso di fiori, fiori, fiore, pianta in vaso",
+    "Ho le foglie, ma non leggo,\nsto in un vaso e guardo fuori.\nSenza bere più non reggo:\nacqua, e tornano i colori.",
+    "Sto da anni accanto alla finestra e bevo soltanto *acqua*. Se si dimenticano di me, lascio cadere tutto, e di colpo a qualcuno viene il rimorso. C’è chi mi ha perfino parlato. Non ho risposto, ma sono *cresciuta* lo stesso.",
+    "Tra il vaso e il portavaso, in un sacchettino da freezer.",
+    "Verde, zitta e sempre assetata."
+   ],
+   [
+    "uhr",
+    "Orologio a muro",
+    "orologio, pendolo, pendola, orologio da parete",
+    "Corro sempre e resto fermo,\nho una faccia senza naso.\nConto l’ore, e lo confermo:\nsei in ritardo, guarda caso.",
+    "*Corro* giorno e notte e non faccio un passo. Mi guardano tutti, soprattutto il lunedì, e si spaventano. Quando in casa entra un detective, il primo che interroga sono io: a che ora, esattamente? Io lo so al *minuto*.",
+    "Dietro il bordo, con un pezzetto che spunta.",
+    "Tic tac."
+   ],
+   [
+    "bild",
+    "Quadro",
+    "dipinto, cornice, foto, fotografia, quadro alla parete",
+    "Mi sostiene un solo chiodo,\nmostro il mare, il bosco, il monte.\nDietro a me, trovato il modo,\nc’è un segreto, e tu di fronte.",
+    "Sono *appeso* qui da anni e nessuno mi guarda più. Ma basta che io sia un po’ *storto*, e se ne accorgono tutti. Nei film dietro di me c’è sempre una cassaforte. Qui no. Ma controlla pure.",
+    "Dietro il bordo inferiore, solo se è appeso basso e ben saldo.",
+    "Lo regge un chiodo."
+   ],
+   [
+    "vorhang",
+    "Tenda",
+    "tende, tendaggio, tendina, tendine",
+    "Al mattino sto da parte,\npoi la sera torno in scena.\nChi si cela qui, con arte,\nmostra i piedi, e che gran pena!",
+    "Dietro di me si sono *nascosti* tutti, almeno una volta, e ogni volta spuntavano i *piedi*. Al mattino mi mettono da parte, la sera torno in scena. Quello che succede qui dentro, fuori non riguarda nessuno.",
+    "Sul retro con una molletta, all’altezza degli occhi di chi cerca.",
+    "Sta alla finestra."
+   ],
+   [
+    "spiel",
+    "Gioco da tavolo",
+    "giochi da tavolo, gioco, giochi, gioco di società, giochi di società, scatola dei giochi, gioco in scatola",
+    "Nella scatola c’è un dado,\ndue pedine e un gran litigio.\nPiove? Vengo, non ci bado,\ne coloro il giorno grigio.",
+    "Per colpa mia sono scoppiate tante *liti*, eppure sono solo di cartone. Nei giorni di pioggia mi tirano giù dallo scaffale. Un’ora dopo uno bara, uno torna al *via* e uno giura che non succederà mai più. Fino a domenica.",
+    "Sopra le istruzioni. Quelle non le legge nessun altro.",
+    "Per i giorni di pioggia, con i dadi."
+   ],
+   [
+    "bett",
+    "Letto",
+    "cuscino, letto a castello, materasso, coperta",
+    "Alla sera non mi vuoi,\nal mattino vuoi restare.\nSono caldo, e i sogni tuoi\nnon li vado a raccontare.",
+    "La *sera* nessuno vuole venire da me, la mattina nessuno vuole andarsene. Passate con me un terzo della vita e non ricordate niente. Io sì. So chi parla, chi *russa* e chi legge di nascosto con la pila.",
+    "Sotto il cuscino.",
+    "Un cuscino, una coperta, buonanotte."
+   ],
+   [
+    "schrank",
+    "Armadio",
+    "guardaroba, cabina armadio, armadio dei vestiti",
+    "Sono pieno di vestiti,\ngonne, giacche, pantaloni.\nMa ogni giorno, inviperiti:\n«Non c’è niente!» Che lagnoni!",
+    "Sono *pieno* da scoppiare, e ogni mattina qualcuno si pianta davanti a me e si lamenta che non ha niente da *mettersi*. Nelle vecchie commedie c’è sempre qualcuno nascosto dentro di me, e starnutisce sempre nel momento sbagliato.",
+    "Nella tasca di qualcosa che nessuno mette più da anni.",
+    "Lì stanno appesi camicie e pantaloni."
+   ],
+   [
+    "wecker",
+    "Sveglia",
+    "radiosveglia",
+    "Sono la prima che parla,\ne nessuno mi ringrazia.\nLa mia voce, per fermarla,\ndanno pugni: che disgrazia!",
+    "Faccio solo il mio dovere, e per tutta risposta ogni *mattina* mi danno una *botta* in testa. Cinque minuti dopo lo ripeto. In questa casa sono l’unico testimone che parla sempre all’ora esatta, e nessuno mi ha mai detto grazie.",
+    "Attaccato sotto. Chi la spegne lo trova.",
+    "Driiin! In piedi!"
+   ],
+   [
+    "socken",
+    "Cassetto dei calzini",
+    "calzini, calze, calzino, cassetto",
+    "Qui viviamo sempre in coppia,\nuna palla e poi si dorme.\nUno è solo, e il cuor gli scoppia:\nha un gemello, e segue l’orme.",
+    "Da me vivono tutti in *coppia*. Eppure ogni tanto uno sparisce senza lasciare traccia, di solito dopo il *bucato*. Undici persone scomparse, nessun caso risolto. Quelli rimasti soli li tengo in fondo.",
+    "Dentro un paio arrotolato.",
+    "Quello che c’è dentro si mette ai piedi."
+   ],
+   [
+    "spiegel",
+    "Specchio",
+    "specchiera",
+    "Se saluti, ti saluto,\nse tu ridi, rido anch’io.\nCon la destra? Ti ho battuto:\nla sinistra è il gesto mio.",
+    "Ho visto ogni *faccia* di questa casa, anche le smorfie che fate solo quando nessuno vi guarda. Non me ne ricordo nemmeno una. C’è una sola cosa che non so fare: mentire. Al massimo confondo la *destra* con la sinistra.",
+    "Dietro la cornice o attaccato al bordo inferiore.",
+    "Guarda dentro e vedrai chi sta cercando."
+   ],
+   [
+    "ranzen",
+    "Zaino",
+    "cartella, zainetto, borsa",
+    "Vengo a scuola a cavalluccio,\nporto libri, astucci e penne.\nE sul fondo, come un cruccio,\nun panino un po’ ventenne.",
+    "Cinque giorni alla settimana ti sto *addosso*. Porto tutto quello che bisogna sapere, più una penna senza tappo, tre sassi e un *panino* del mese scorso. Quel panino andrebbe interrogato finché può ancora parlare.",
+    "Nella taschina laterale.",
+    "Si porta sulle spalle per andare a scuola."
+   ],
+   [
+    "schwein",
+    "Salvadanaio",
+    "maialino, porcellino, salvadanaio a porcellino",
+    "Naso tondo e coda a molla,\nma non mangio erba né ghiande.\nLe monete fanno folla,\ne il martello è un po’ più grande.",
+    "Mi danno da mangiare da una *fessura* sulla schiena, e io non mi lamento. Divento ogni giorno più pesante e più amato. È la fine che mi preoccupa: tutti quelli che facevano questo mestiere prima di me hanno ricevuto la visita di un *martello*.",
+    "Sotto le zampe, non nella fessura.",
+    "Rosa, e tintinna."
+   ],
+   [
+    "wanne",
+    "Vasca da bagno",
+    "vasca, doccia, bagno",
+    "Sono un mare senza spiaggia,\nle mie onde son di schiuma.\nUna paperella viaggia,\ne lo specchio, intanto, fuma.",
+    "La gente viene da me *sporca* e senza niente addosso. Io non giudico. La tengo al caldo finché le dita non diventano grinzose. Alla fine qualcuno toglie il *tappo*, e tutto quello che sapevo se ne va nello scarico.",
+    "Sul bordo, sotto lo shampoo, solo se è tutto asciutto.",
+    "Schiuma, paperella e tappo."
+   ],
+   [
+    "becher",
+    "Bicchiere degli spazzolini",
+    "portaspazzolini, spazzolino, spazzolini, bicchiere, spazzolino da denti, spazzolini da denti",
+    "Dentro me stan dritti in piedi,\nuna gamba e i peli in testa.\nOgni sera, se lo chiedi,\nsui tuoi denti fan la festa.",
+    "In me stanno tutti stretti, con i *peli* dritti, e due volte al giorno viene qualcuno a prenderne uno. Torna bagnato fradicio e sa di *menta*. Due minuti, ha detto il dentista. Io li conto: sono quaranta secondi.",
+    "Sotto, non dentro. La carta bagnata non parla.",
+    "Mattina e sera, due minuti ogni volta."
+   ],
+   [
+    "rolle",
+    "Carta igienica",
+    "rotolo di carta igienica, rotolo, carta",
+    "Sono bianca e appesa al muro,\ngiro, giro e mi assottiglio.\nQuando manco, è un caso duro:\nsi dispera padre e figlio.",
+    "Di me non si parla, ma senza di me non si va da nessuna parte. *Giro* tutta la vita e divento sempre più sottile. Mi hanno notata davvero una volta sola, il giorno in cui *mancavo*. Mi hanno chiamata a gran voce, attraverso la porta chiusa.",
+    "Srotola tre strappi, infila il biglietto, riarrotola.",
+    "Due veli, tre veli e, speriamo, in abbondanza."
+   ],
+   [
+    "waschm",
+    "Lavatrice",
+    "lavabiancheria",
+    "Dentro me si fa la giostra,\nprima piano, e poi che vento!\nLavo, lavo roba vostra.\n«E il calzino?» Non commento.",
+    "Mi infilano la roba sporca dall’*oblò*, e io restituisco tutto pulito. Macchie, tracce, erba, sugo: spariti. Ogni volta mi *gira* la testa. Quanto al secondo calzino, preferirei non parlarne.",
+    "Nel cestello vuoto, con lo sportello socchiuso. Prima stacca la spina.",
+    "Brontola e gira."
+   ],
+   [
+    "korb",
+    "Cesto della biancheria",
+    "cesta dei panni, cesto dei panni, cesta della biancheria, panni sporchi, portabiancheria, biancheria, cesta, cesto",
+    "Sto in un angolo e raccolgo\nmaglie sporche e calze stanche.\nButta dentro: io non mi dolgo,\ntorneranno tutte bianche.",
+    "Da me finisce tutto quello che non *profuma* più. In teoria. In pratica cade mezzo metro più in *là*, ogni sera. Dai calzini so dire con precisione chi è stato.",
+    "Sotto il primo strato. Solo per coraggiosi.",
+    "Per tutto quello che va lavato."
+   ],
+   [
+    "sauger",
+    "Aspirapolvere",
+    "aspiratore, scopa elettrica, bidone aspiratutto",
+    "Ho un nasone e un gran ruggito,\nmangio briciole e capelli.\nParlo, e il gatto è già sparito\nsotto il letto, coi fratelli.",
+    "Appena apro bocca, il *gatto* lascia la stanza. Io elimino le tracce: briciole, capelli, una volta perfino un orecchino. Chi mi tira fuori dopo mezzanotte ha qualcosa da nascondere. Faccio *rumore*, ma mando giù tutto.",
+    "Tra i giri del cavo o sotto il manico.",
+    "Ha un tubo e una spina."
+   ],
+   [
+    "matte",
+    "Zerbino",
+    "tappetino, stuoino, tappeto",
+    "Sto sdraiato sulla soglia,\nmi calpesta chi va e viene.\nLascia il fango, se n’hai voglia:\nio saluto e mi sta bene.",
+    "Chiunque arrivi mi *calpesta*, e io dico lo stesso benvenuti. Conosco la gente dal basso: numero di scarpe, suola, meteo, umore. Chi non si pulisce i *piedi* su di me è sospetto.",
+    "Sotto, ovviamente. Per la chiave di casa trova un posto migliore.",
+    "Davanti alla porta. Pulisciti i piedi!"
+   ],
+   [
+    "stiefel",
+    "Stivali di gomma",
+    "stivali, stivali da pioggia, galosce, stivale, scarpe",
+    "Siamo in due, siamo gemelli,\ncon le pozze è sempre festa.\nSe c’è il sole, poverelli,\naspettiamo la tempesta.",
+    "Siamo *gemelli* e ci confondono sempre: il sinistro a destra, il destro a sinistra. Con il bel tempo non ci conosce nessuno. Quando *diluvia*, ci vogliono tutti. Poi restiamo nell’ingresso pieni di fango e raccontiamo dove siete stati davvero.",
+    "Nella punta del sinistro, l’ultimo posto dove si guarda.",
+    "Fatti per le pozzanghere."
+   ],
+   [
+    "mantel",
+    "Cappotto appeso",
+    "cappotto, giacca, attaccapanni, giubbotto, appendiabiti, giaccone",
+    "Ho due braccia e niente mani,\nal mio gancio aspetto il gelo.\nSe fa freddo, oggi o domani,\nentra, e usciamo sotto il cielo.",
+    "Ho due *braccia* e niente mani, ma tasche piene di prove: uno scontrino, mezzo sacchetto di caramelle, un guanto solo. Fino alla prossima gelata resto *attaccato* qui. Chi vuole sapere dov’era qualcuno ieri, mi frughi in tasca.",
+    "Nella tasca interna, l’ultima che si controlla.",
+    "Per uscire quando fa freddo."
+   ],
+   [
+    "schirm",
+    "Ombrello",
+    "ombrelli, portaombrelli, parapioggia",
+    "Sono un tetto da passeggio,\nse c’è vento mi rivolto.\nCon il sole è proprio peggio:\nsto in un angolo, sepolto.",
+    "Sono grande soltanto *fuori*. In casa mi faccio sottile e sto nell’angolo, perché altrimenti porta *sfortuna*. Mi hanno già dimenticato su quattro treni, in due bar e in un museo. Sempre nel giorno in cui è uscito il sole.",
+    "Tra le pieghe. Quando si apre, piovono indizi.",
+    "Contro i capelli bagnati."
+   ],
+   [
+    "treppe",
+    "Scala",
+    "scale, gradini, gradino, scalinata",
+    "Vado su e vado giù,\nnon mi muovo mai di un passo.\nSe di notte scendi tu,\nfaccio crac, e che fracasso!",
+    "Tutto il giorno vado *su* e giù e non mi muovo mai. Di notte sono la più sincera della casa: a metà strada *scricchiolo*, e lo faccio con tutti. Chi salta quel punto abita qui o si è allenato.",
+    "Attaccato da sotto o legato alla ringhiera. Mai dove si cammina: qualcuno potrebbe scivolare.",
+    "Ti porta al piano di sopra."
+   ],
+   [
+    "schalter",
+    "Interruttore",
+    "interruttore della luce, pulsante, luce",
+    "Sono piccolo e sul muro,\nmi si cerca a mano tesa.\nUn clic, e va via lo scuro,\naltro clic: notte, sorpresa!",
+    "Con un solo *clic* trasformo la notte in giorno. Al buio mi cercano tutti a tentoni, e sempre troppo in alto. Se qualcuno mi passa davanti senza *premere*, non vuole farsi vedere.",
+    "Attaccato al muro lì accanto, mai dentro la scatola.",
+    "Clic."
+   ],
+   [
+    "brief",
+    "Cassetta delle lettere",
+    "cassetta della posta, buca delle lettere, posta, cassetta postale, casella postale",
+    "Ho la bocca stretta stretta,\nmangio carta, mai la pasta.\nIl postino arriva in fretta:\ntre bollette, e non gli basta!",
+    "Sto fuori con qualsiasi tempo, e ogni giorno qualcuno mi mette qualcosa in *bocca*. Quasi sempre bollette e pubblicità di pizzerie. Ma quando è scritto a *mano*, me ne accorgo subito. Il mio sportellino cigola in tutt’altro modo.",
+    "Come una vera lettera, con un nome sopra. Tieni pronta la chiave.",
+    "Il postino ci passa quasi ogni giorno."
+   ],
+   [
+    "rad",
+    "Bicicletta",
+    "bici, triciclo, mountain bike",
+    "Ho la sella e non nitrisco,\ncampanello senza porta.\nSe tu spingi, io ubbidisco:\ntu fatichi, e chi ti porta?",
+    "Ho un *campanello*, ma non una porta. Una sella, ma non una stalla. Mi mettono alla catena, eppure non ho fatto niente. E appena mi *lasciano*, cado.",
+    "Sotto la sella, con un elastico.",
+    "Due ruote, due pedali."
+   ],
+   [
+    "auto",
+    "Automobile",
+    "auto, macchina, automobile di famiglia",
+    "Porto quattro scarpe tonde,\nbevo, russo e vado via.\nUna voce, e chi risponde?\n«Quanto manca?» Mamma mia!",
+    "Sul mio *sedile* posteriore hanno cantato, litigato, dormito e sbriciolato di tutto. Conosco ogni scusa di chi arriva in ritardo. Ogni due o tre anni mi cambiano le *scarpe*, tutte e quattro insieme. E a ogni viaggio qualcuno chiede quanto manca.",
+    "Sotto il tergicristallo, come una multa. Solo da ferma, quando nessuno sta per partire.",
+    "Ha la targa."
+   ],
+   [
+    "baum",
+    "Albero",
+    "alberi, melo, quercia, pino",
+    "In estate son vestito,\nd’inverno non ho più niente.\nSali su, ti do un invito:\nlassù canta brava gente.",
+    "Mi spoglio in *inverno* e mi rivesto in primavera, e questo dice tutto di me. Ero qui molto prima della casa. Sulla mia pelle ci sono due nomi e un *cuore*, incisi con un coltellino. Reato caduto in prescrizione.",
+    "Legato intorno al tronco con uno spago, ad altezza di bambino. Niente chiodi, per favore.",
+    "Ci abitano gli uccelli."
+   ]
+  ]
+ },
+ "es": {
+  "slug": "pistas-busqueda-del-tesoro",
+  "fuss": "Pistas para búsqueda del tesoro",
+  "title": "Búsqueda del tesoro en casa: 80 pistas para imprimir",
+  "description": "80 pistas y acertijos para la búsqueda del tesoro en casa, con soluciones. Elige escondites y edad, imprime las tarjetas o envía un enlace. Gratis.",
+  "h1": "Pistas para la búsqueda del tesoro: declaran los muebles",
+  "lead": "La nevera, el felpudo, la escalera: todos han visto algo, y nadie dice su nombre. Primero, un pequeño caso para practicar. Después, las tarjetas para tu casa.",
+  "btn": "Enciende la linterna",
+  "direkt": ["Ir directo a las tarjetas", "Leer las 80 pistas"],
+  "nacht": {
+   "h": "La noche en que la casa no durmió",
+   "p": "Medianoche. Alguien anda por la casa con una linterna. No roba nada. Ocho testigos lo han visto todo, pero ninguno se presenta.",
+   "alt": "Casa pintada de noche, abierta como una casa de muñecas: arriba el desván, debajo el baño y el dormitorio, en la planta baja la entrada, el salón y la cocina.",
+   "spiegel_alt": "Un gran espejo antiguo en un desván oscuro, delante un paquete con un lazo rojo.",
+   "ohne": "El pequeño caso y el taller de tarjetas necesitan JavaScript. Las 80 pistas están más abajo y funcionan también sin él."
+  },
+  "werk": {"h": "Ahora declara tu casa", "p": "Cuatro preguntas, y las tarjetas salen de la impresora. Los nombres y los textos se quedan en tu dispositivo."},
+  "liste": {
+   "h": "80 pistas para la búsqueda del tesoro en casa: 40 escondites, con soluciones",
+   "p": "Para cada escondite hay una rima a partir de cinco años y una declaración a partir de ocho. Cópialas o añádelas directamente a tu búsqueda.",
+   "reim": "Rima",
+   "aussage": "Declaración",
+   "wo": "Dónde esconderla"
+  },
+  "tun": {
+   "h": "Cómo ocho papelitos se convierten en una gran tarde",
+   "l": [
+    ["Empieza por el tesoro", "Decide primero dónde estará el tesoro y avanza hacia atrás. La tarjeta 1 la entregas tú. Cada una de las demás espera junto al testigo que hablaba en la anterior."],
+    ["Esconde en zigzag", "Cocina, baño, cocina, entrada: con idas y venidas cortas, una vivienda pequeña se convierte en una casa enorme. El taller mezcla el recorrido para evitar, si es posible, dos paradas seguidas en la misma habitación."],
+    ["Haz una foto de cada escondite", "Después de dos horas de fiesta, ni tú sabrás dónde está la tarjeta 6."],
+    ["Reparte tres comodines", "Un comodín vale por una ayuda. Así nadie se atasca y nadie tiene que suplicar."],
+    ["Dos equipos, dos colores", "Imprime las tarjetas, toca «Mezclar el recorrido» y vuelve a imprimirlas en papel de color. Los dos equipos buscan el mismo tesoro, pero por caminos distintos."],
+    ["Dónde no se esconde nunca nada", "Enchufes, botiquín, productos de limpieza, fuegos de la cocina y todo lo que obligue a subirse a una silla."]
+   ],
+   "tab_h": "¿Cuántas paradas para cada edad?",
+   "tab_k": ["Edad", "Paradas", "Tarjetas", "Duración"],
+   "tab": [
+    ["de 3 a 4 años", "de 4 a 5", "Imágenes", "15 minutos"],
+    ["de 5 a 7 años", "de 5 a 6", "Rimas, leídas en voz alta", "20 minutos"],
+    ["de 8 a 10 años", "de 7 a 9", "Declaraciones", "de 30 a 40 minutos"],
+    ["de 11 a 14 años", "de 9 a 12", "Con trampas", "de 45 a 60 minutos"],
+    ["Adultos", "de 8 a 12", "Con trampas y una palabra secreta", "una hora"]
+   ],
+   "tab_p": "Valores orientativos para grupos de tres a seis. Una persona sola va más rápido, diez niños tardan más."
+  },
+  "alt": {
+   "h": "Las búsquedas del tesoro tienen antecedentes penales",
+   "p": "Londres, enero de 1904. Todos cavan en el lugar equivocado, y mientras tanto el medallón está ahí, a la vista. ¿Lo ves?",
+   "bild_alt": "Pintura: de noche, a la luz de los faroles, la gente cava al borde de una calle mientras un policía a caballo la observa. En primer plano, sobre los adoquines, hay un medallón redondo que nadie ve.",
+   "fund": "Encontrado. Un medallón así valía entonces cincuenta libras.",
+   "nichts": "Aquí ya están cavando otros.",
+   "l": [
+    ["1831", "Los corredores del colegio de Shrewsbury, en Inglaterra, empiezan a poner su deporte por escrito: unos dejan un rastro de papel roto, los demás lo siguen saltando cercas y cruzando arroyos.", "Shrewsbury School", "https://shrewsbury.org.uk/wiki/moments-in-our-history/the-royal-shrewsbury-school-hunt-1831"],
+    ["1904", "El Weekly Dispatch esconde medallones de cincuenta libras cada uno e imprime las pistas para encontrarlos. Miles de personas cavan en calles y jardines, incluso alrededor de una cárcel. Llueven las multas, y al cabo de unas seis semanas todo termina. Cuarenta y tres medallones no aparecieron nunca.", "Londonist", "https://londonist.com/2015/02/edwardian-geocaching-londons-craziest-treasure-hunt"],
+    ["1924", "A las dos de la madrugada, la juventud rica de Londres corre en automóvil de pista en pista. Una está escrita con tiza en el abrigo de un policía. A Lois Sturt la paran a una velocidad estimada de 82 kilómetros por hora, y se queda tres meses sin permiso de conducir.", "Londonist", "https://londonist.com/london/history/london-s-secret-midnight-treasure-hunts"],
+    ["1927", "En París, Elsa Maxwell envía a los invitados de sus fiestas a buscar cosas por la ciudad. En los años treinta, su juego hace furor en Nueva York.", "University of Chicago", "https://lib.uchicago.edu/collex/exhibits/scav-hunt/scavenger-hunt-origins"],
+    ["1982", "En un parque de Bedfordshire, en Inglaterra, desentierran una liebre de oro a la que conducía un libro ilustrado lleno de acertijos. Seis años después, la prensa revela que el ganador nunca había resuelto el enigma: alguien le había dado un soplo.", "Wikipedia", "https://en.wikipedia.org/wiki/Masquerade_(book)"]
+   ]
+  },
+  "ende": {
+   "h": "Cuando los niños duermen, los testigos mienten",
+   "p": "Los muebles dicen la verdad; las personas, no siempre. En Truth Files interrogas a los sospechosos de casos históricos reales, con voces, pruebas y una acusación que formulas tú. El acto I es gratis, a partir de 16 años."
+  },
+  "fakten_h": "Qué recibes",
+  "fakten": [
+   ["Pistas", "80 para 40 escondites, cada uno con una rima y una declaración"],
+   ["Edad", "Desde 3 años con imágenes, desde 5 con rimas, desde 8 con declaraciones, desde 11 con trampas"],
+   ["Impresión", "Un PDF con cuatro tarjetas por hoja, además de carta, acta y plano de los escondites"],
+   ["Sin impresora", "Envía un enlace y se busca con el teléfono en la mano"],
+   ["Preparación", "Unos diez minutos, tijeras y cinta adhesiva"],
+   ["Precio", "Gratis, sin registro"]
+  ],
+  "faq_h": "Preguntas sobre la búsqueda del tesoro",
+  "faq": [
+   {
+    "q": "¿Cuántas pistas hacen falta para una búsqueda del tesoro?",
+    "a": "Hasta los cuatro años bastan cuatro o cinco, hasta los siete años cinco o seis, hasta los diez de siete a nueve. Los mayores y los adultos aguantan doce. El taller propone un número para cada edad."
+   },
+   {
+    "q": "¿Cómo hacer una búsqueda del tesoro en casa?",
+    "a": "Elige objetos que haya en tu casa e imprime una tarjeta para cada uno. En cada tarjeta habla un objeto sin decir su nombre. Quien lo adivina encuentra allí la siguiente tarjeta. En el último escondite está el tesoro."
+   },
+   {
+    "q": "¿Qué diferencia hay entre una yincana y una búsqueda del tesoro?",
+    "a": "En una yincana, que mucha gente escribe gymkana, los equipos superan pruebas a lo largo de un recorrido. En una búsqueda del tesoro, cada pista lleva a la siguiente. Se pueden combinar: pon una prueba en cada escondite y entrega la tarjeta cuando esté superada."
+   },
+   {
+    "q": "¿Sirve para niños que todavía no saben leer?",
+    "a": "Sí. En el nivel «Imágenes», cada tarjeta muestra pintado el siguiente escondite. Funciona más o menos desde los tres años."
+   },
+   {
+    "q": "¿Puedo imprimir las pistas gratis?",
+    "a": "Sí, en PDF, en A4 o en papel carta, con cuatro tarjetas por hoja. Además hay una carta, un acta para rellenar y un plano de los escondites solo para ti. Para cumpleaños, escuelas y asociaciones puedes copiarlo todo cuantas veces quieras."
+   },
+   {
+    "q": "¿También hay pistas para adultos?",
+    "a": "Sí, en el nivel «Con trampas»: escritura en espejo, palabras tachadas, vocales desaparecidas y tarjetas rotas. Añade una palabra secreta con las letras repartidas entre las tarjetas. Un grupo de adultos necesita más o menos una hora."
+   },
+   {
+    "q": "¿Sirve para una búsqueda del tesoro romántica?",
+    "a": "Sí. Elige «San Valentín» o, para una pedida de mano, «La gran pregunta». Los testigos guían de parada en parada, y en la última tarjeta queda una sola frase: la tuya."
+   },
+   {
+    "q": "¿Qué pasa con los nombres que escribo?",
+    "a": "Se quedan en tu dispositivo. Si envías el enlace, van dentro del propio enlace, en la parte que nunca llega a un servidor."
+   }
+  ],
+  "klein": "Imágenes: escenas pintadas, creadas con ayuda de una IA. Todos los testigos son inventados, aunque tu nevera opine otra cosa.",
+  "schluss_h": "El próximo caso ocurrió de verdad",
+  "auf_schloss": "¿Prefieres registrar toda la casa? La nevera, la escalera y el felpudo están listos para declarar:",
+  "ui": {
+   "anlass": "¿Cuál es la ocasión?",
+   "stufe": "¿Quién busca?",
+   "zeugen": "¿Qué testigos hay en tu casa?",
+   "zeugen_p": "Toca lo que haya en tu casa. El orden es el recorrido de la búsqueda, y el tesoro espera junto al último testigo.",
+   "losen": "Elegir al azar",
+   "mischen": "Mezclar el recorrido",
+   "leeren": "Quitar todos",
+   "eigen": "Añadir un escondite propio",
+   "eigen_n": "¿Quién declara?",
+   "eigen_n_ph": "Cama elástica",
+   "eigen_t": "¿Qué dice este testigo?",
+   "eigen_t_ph": "Conmigo te acercas al cielo, pero nunca por mucho tiempo.",
+   "eigen_ok": "Añadir",
+   "texte": "¿Qué dirán las tarjetas?",
+   "name": "¿Para quién?",
+   "name_ph": "Lucía",
+   "von": "¿De parte de quién?",
+   "von_ph": "Papá",
+   "brief": "Carta",
+   "brief_p": "Acompaña a la primera tarjeta. Puedes cambiar cada palabra.",
+   "brief_zur": "Recuperar el texto propuesto",
+   "schatz": "¿Qué espera al final?",
+   "wort": "Palabra secreta",
+   "wort_ph": "p. ej. CINE",
+   "wort_p": "Sus letras se reparten entre las tarjetas. Quien encuentre a todos los testigos podrá leerla.",
+   "vorschau": "Así quedan tus tarjetas",
+   "vor": "Tarjeta siguiente",
+   "zurueck": "Tarjeta anterior",
+   "route": "Tu recorrido",
+   "drucken": "Imprimir las tarjetas (PDF)",
+   "link": "Enviar como enlace",
+   "papier": "Papel",
+   "a4": "A4",
+   "letter": "Carta (US Letter)",
+   "von_vorn": "Empezar desde cero",
+   "dazu": "Añadir a mi búsqueda"
+  },
+  "anlass": [
+   ["einfach", "Porque sí"],
+   ["geburtstag", "Cumpleaños"],
+   ["ostern", "Pascua"],
+   ["liebe", "San Valentín"],
+   ["frage", "La gran pregunta"],
+   ["weihnachten", "Navidad o Reyes"]
+  ],
+  "stufen": [
+   ["bild", "Imágenes", "a partir de 3 años, sin saber leer", 5],
+   ["reim", "Rimas", "a partir de 5 años, para leer en voz alta", 6],
+   ["aussage", "Declaraciones", "a partir de 8 años, también para adultos", 8],
+   ["tuecke", "Con trampas", "a partir de 11 años: escritura en espejo, palabras tachadas, tarjetas rotas", 10]
+  ],
+  "raeume": [
+   ["kueche", "Cocina", 0, 8],
+   ["wohnen", "Salón", 8, 17],
+   ["schlafen", "Dormitorios", 17, 24],
+   ["bad", "Baño y lavadero", 24, 30],
+   ["flur", "Entrada y escalera", 30, 36],
+   ["draussen", "Al aire libre", 36, 40]
+  ],
+  "orte": [
+   [
+    "kuehl",
+    "Nevera",
+    "frigorífico, frigo, refrigerador, refrigeradora, refri, heladera, congelador",
+    "Cuando me abres, se hace el día;\nsi me cierras, es de noche.\nGuardo el queso y la sandía\ny, a las doce, algún derroche.",
+    "Llevo noche y día con el *enchufe* en la pared y no duermo nunca. Todos vienen a verme, casi siempre por aburrimiento: abren, miran, suspiran y cierran. Nunca le he dicho a nadie si mi *luz* se apaga de verdad con la puerta cerrada.",
+    "Pegada por dentro de la puerta o debajo de la mantequilla. En el cajón de la verdura, el papel se arruga.",
+    "Ahí hace frío hasta en pleno verano."
+   ],
+   [
+    "ofen",
+    "Horno",
+    "estufa, cocina, hornillo",
+    "Tengo el vientre muy caliente\ny un cristal por el que miras.\nEntra masa y, de repente,\nsale pizza… y tú suspiras.",
+    "Me lo dan todo *crudo* y yo lo devuelvo todo dorado. Quien me toca sin *guante* lo hace una sola vez. La noche en que se quemó la pizza, yo había sonado a la hora exacta. No es culpa mía que nadie escuchara.",
+    "Solo por fuera, colgada del tirador. Nunca dentro: tarde o temprano alguien lo enciende.",
+    "Con él se hacen pizzas y bizcochos, y se pone ardiendo."
+   ],
+   [
+    "spuel",
+    "Lavavajillas",
+    "lavaplatos, lavatrastes, friegaplatos",
+    "Cuando todos han cenado,\nyo comienzo a trabajar:\nchorros, ruido, y lo manchado\nsale limpio hasta brillar.",
+    "Me traen las pruebas antes de que nadie las vea. *Grasa*, carmín, huellas en las copas: dos horas después, nadie sabe quién cenó con quién. Trabajo a conciencia. Pero cuando toca *vaciarme*, de pronto no hay nadie en casa.",
+    "En la cesta de los cubiertos, cuando esté vacío y apagado.",
+    "Se encarga de lo que queda después de cenar."
+   ],
+   [
+    "kanne",
+    "Tetera",
+    "cafetera, hervidor, pava",
+    "Barrigona y con sombrero,\nhojas dentro, a reposar.\nPor la nariz, lo primero,\nte doy algo que soplar.",
+    "Me quitan el *sombrero* y me echan agua hirviendo en la barriga. No grito. Espero cinco minutos y entonces lo suelto todo, taza a taza, por la *nariz*. Lo mío no es una confesión, es una infusión.",
+    "Doblada bajo la tapa, si está seca por dentro.",
+    "Cinco minutos de reposo, y a servir."
+   ],
+   [
+    "keks",
+    "Tarro de galletas",
+    "galletas, galleta, tarro, lata de galletas, galletero, bote de galletas, frasco de galletas, caja de galletas, bote, frasco",
+    "Quien levanta mi tapita\nhace ruido, y se oye bien.\nDentro hay algo que te invita:\ntoma una. ¿O fueron cien?",
+    "Me han *robado* más veces que a cualquier banco. Siempre los mismos, siempre sin máscara, y al final, qué casualidad, fue el perro. Yo, en cambio, tengo pruebas: *migas*, desde aquí hasta la puerta.",
+    "Debajo de la primera capa. Quien busque aquí puede tomar una.",
+    "Dulce por dentro y siempre vacío demasiado pronto."
+   ],
+   [
+    "besteck",
+    "Cajón de los cubiertos",
+    "cubiertos, cajón, tenedores, cucharas, tenedor, cuchara, cubertería, cubertero",
+    "Uno pincha, el otro corta,\nla redonda va a la sopa.\nTira fuerte, que no importa:\nya está lista nuestra tropa.",
+    "Aquí dormimos todos en fila: los que *pinchan*, los que cortan y las redondas, que nunca le han hecho daño a nadie. Cada cual tiene su sitio. Solo la más pequeña de las redondas se fuga una y otra vez, y siempre aparece en un *yogur*.",
+    "Al fondo, debajo de la bandeja, lejos de los cuchillos afilados.",
+    "Se abre justo antes de comer."
+   ],
+   [
+    "obst",
+    "Frutero",
+    "fruta, frutas, cesta de fruta, cesta de la fruta, bol de fruta, canasta de frutas, plátanos, manzanas",
+    "Tengo curvas amarillas\ny redondas coloradas,\nvitaminas muy sencillas\nque se quedan olvidadas.",
+    "Conmigo vive solo gente que quiere parecer sana. Las *curvas* son las primeras en ponerse negras, las rojas juran que mantienen lejos al *médico*. Todos nos miran con respeto, asienten y van a buscar el chocolate.",
+    "Debajo de los plátanos. No dirán nada.",
+    "Vitaminas a la vista, encima de la mesa."
+   ],
+   [
+    "muell",
+    "Cubo de la basura",
+    "basura, basurero, papelera, tacho, tacho de basura, bote de basura, cesto de basura, caneca, zafacón, cubo",
+    "Como todo lo que tiras,\ncáscaras, papel, un hueso.\nCuando huelo, tú suspiras\ny me sacas. ¡Cuánto peso!",
+    "Sé lo que de verdad se *come* en esta casa. Conozco las cartas rotas, las bolsas de golosinas vacías y el suéter de la tía Marga. No diré ni una palabra, siempre que alguien me *saque* a tiempo.",
+    "Debajo, nunca dentro. Si no, tu pista se irá con el camión.",
+    "Aquí acaba lo que ya nadie quiere."
+   ],
+   [
+    "tisch",
+    "Mesa del comedor",
+    "mesa, mesa de la cocina, mesa de comedor, mesa de cocina",
+    "Cuatro patas y no ando.\nCon mantel o sin mantel,\ntodos vienen, van llegando:\nplato, vaso, miga y miel.",
+    "Cada noche se sientan *alrededor* de mí y hablan todos a la vez. Lo que pasa arriba lo ve cualquiera. Lo que pasa debajo solo lo sé yo: un *chicle* viejo y un trozo de jamón para el perro.",
+    "Con cinta adhesiva por debajo. Los niños la encuentran enseguida; los mayores, nunca.",
+    "Aquí se come."
+   ],
+   [
+    "sofa",
+    "Sofá",
+    "sillón, diván, futón, sofá cama",
+    "Blando, grande y perezoso,\ntodos quieren mi rincón.\nEntre cojines, un foso:\ntres monedas y un botón.",
+    "Encima de mí, más de uno quiso cerrar los ojos solo un *momento*. Tres horas después, la película había terminado. Me gusta guardar recuerdos: cuatro monedas, una goma del pelo y el *mando a distancia* que todos buscan desde el domingo.",
+    "Entre los cojines, con una puntita a la vista.",
+    "Grande y blando, y por la noche todos quieren el mejor sitio."
+   ],
+   [
+    "regal",
+    "Estantería",
+    "estante, librería, librero, biblioteca, libros, libro, repisa, estantería de libros, estantes",
+    "Magos, reyes y dragones\nviven quietos en mi casa.\nAbre alguno y, a empujones,\nsale todo lo que pasa.",
+    "En mí viven ladrones, detectives, cocineros y dragones, todos en orden, *lomo* con lomo. Nadie se mueve hasta que alguien lo *abre*. Hace un rato vino alguien, metió algo entre dos historias y no leyó ni una página.",
+    "En una novela gorda, página 100, asomando un centímetro.",
+    "Muchas historias, una al lado de otra."
+   ],
+   [
+    "tv",
+    "Televisor",
+    "televisión, tele, tv, pantalla, teve",
+    "Soy ventana sin cortina,\nveo el mar desde el salón.\nSi me apagas, se termina\ny soy negro, sin función.",
+    "Cada noche se sientan todos delante de mí y me *miran* fijamente. Conozco en persona a todos los comisarios del país. Siempre sé quién es el culpable antes que nadie, pero nunca me lo preguntan. Como mucho, me quitan el *sonido*.",
+    "Detrás del pie. Nada de cinta adhesiva en la pantalla.",
+    "Por la noche, todos lo miran."
+   ],
+   [
+    "pflanze",
+    "Planta",
+    "maceta, planta de interior, plantas, flores, flor, matera, macetero",
+    "Tengo hojas y no las leo,\nvivo quieta en un rincón.\nSin el agua me mareo\ny me inclino hacia el balcón.",
+    "Llevo años junto a la ventana y solo bebo *agua*. Si se olvidan de mí, lo dejo caer todo, y de pronto a alguien le remuerde la conciencia. Hay quien hasta me ha hablado. No contesté, pero *crecí* de todos modos.",
+    "Entre la maceta y el cubremacetas, en una bolsita con cierre.",
+    "Verde, callada y siempre con sed."
+   ],
+   [
+    "uhr",
+    "Reloj de pared",
+    "reloj, reloj de péndulo, péndulo",
+    "Corro, corro y no me canso,\ntengo cara y no nariz.\nNunca duermo ni descanso:\ntic y tac, y tan feliz.",
+    "*Corro* noche y día y no doy un solo paso. Todos me miran, sobre todo los lunes, y se asustan. Cuando entra un detective en casa, a mí me interroga en primer lugar: ¿a qué hora exactamente? Yo lo sé al *minuto*.",
+    "Detrás del borde, con una puntita a la vista.",
+    "Tictac."
+   ],
+   [
+    "bild",
+    "Cuadro",
+    "pintura, foto, fotografía, marco, lienzo, retrato",
+    "Cuelgo de un clavo, sin miedo,\ncon un bosque, un lago, un puente.\nSi me tuerzo, con el dedo\nme endereza mucha gente.",
+    "Llevo años *colgado* aquí y ya nadie me mira. Pero basta con que me *tuerza* un poco y todo el mundo lo nota. En las películas, detrás de mí siempre hay una caja fuerte. Aquí no. Pero compruébalo, por favor.",
+    "Detrás del borde inferior, solo si cuelga bajo y está bien sujeto.",
+    "Lo sujeta un clavo."
+   ],
+   [
+    "vorhang",
+    "Cortina",
+    "cortinas, visillo, visillos, persiana, persianas",
+    "Por el día, recogida;\npor la noche, la función.\nQuien se esconde, ¡qué metida\nde pata! ¡Se ve el talón!",
+    "Detrás de mí se ha *escondido* todo el mundo alguna vez, y siempre asomaban los *pies*. Por la mañana me apartan, por la noche salgo a escena. Lo que pasa aquí dentro no le importa a nadie de ahí fuera.",
+    "Por detrás, con una pinza, a la altura de los ojos de quien busca.",
+    "Está en la ventana."
+   ],
+   [
+    "spiel",
+    "Juego de mesa",
+    "juegos de mesa, juego, juegos, parchís, caja de juegos, juguetes",
+    "Dados, fichas, un tablero\ny afuera, un gran chaparrón.\nTodos quieren ser primero,\ny hay trampas en el salón.",
+    "Por mi culpa ha habido muchas *peleas*, y eso que soy solo de cartón. Los días de lluvia me bajan del estante. Una hora después, uno hace trampas, otro vuelve a la *salida* y otro jura que nunca más. Hasta el domingo.",
+    "Encima de las instrucciones. Esas no las lee nadie más.",
+    "Para días de lluvia, con dados."
+   ],
+   [
+    "bett",
+    "Cama",
+    "almohada, litera, colchón, manta, cobija, edredón",
+    "Por la noche no me quieres;\ncuando es hora, no te vas.\nSé tus sueños, sé quién eres,\ny no cuento nada más.",
+    "Por la *noche* nadie quiere venir conmigo, por la mañana nadie quiere irse. Pasan conmigo un tercio de su vida y no se acuerdan de nada. Yo sí. Sé quién habla, quién *ronca* y quién lee a escondidas con una linterna.",
+    "Debajo de la almohada.",
+    "Una almohada, una manta, buenas noches."
+   ],
+   [
+    "schrank",
+    "Armario",
+    "ropero, clóset, closet, guardarropa, placard, escaparate",
+    "Guardo faldas y pijamas,\nveinte abrigos y un chaqué.\nY tú, cada día, clamas:\n«¡No tengo nada!» ¿Y por qué?",
+    "Estoy *lleno* a reventar, y cada mañana alguien se planta delante de mí y se queja de que no tiene nada que *ponerse*. En las comedias antiguas siempre hay alguien escondido dentro de mí, y siempre estornuda en el peor momento.",
+    "En el bolsillo de algo que nadie se pone desde hace años.",
+    "Ahí cuelgan camisas y pantalones."
+   ],
+   [
+    "wecker",
+    "Despertador",
+    "reloj despertador, radio despertador, alarma",
+    "Cada día grito: «¡Arriba!»\nNadie me da un buen abrazo.\nSoy puntual, y quien reciba\nmi canción me da un porrazo.",
+    "Solo cumplo con mi deber, y cada *mañana* me lo agradecen con un *golpe* en la cabeza. Cinco minutos después, lo repito. Soy el único testigo de esta casa que siempre declara a la hora exacta, y nadie me ha dado nunca las gracias.",
+    "Pegada por debajo. Quien lo apague la encontrará.",
+    "¡Riiing! ¡A levantarse!"
+   ],
+   [
+    "socken",
+    "Cajón de los calcetines",
+    "calcetines, medias, calcetín, media, calcetas, cajón, calceta",
+    "Aquí viven por parejas,\nen bolitas, sin roncar.\nUno, solo, da mil quejas:\nsu gemelo fue a nadar.",
+    "Aquí todos viven en *pareja*. Y, sin embargo, de vez en cuando desaparece uno sin dejar rastro, casi siempre después del *lavado*. Once personas desaparecidas, ningún caso resuelto. A los que se quedan solos los guardo al fondo.",
+    "Dentro de un par enrollado.",
+    "Lo que hay dentro se pone en los pies."
+   ],
+   [
+    "spiegel",
+    "Espejo",
+    "espejo de pie, espejos",
+    "Si saludas, te saludo;\nsi te ríes, yo también.\nCon la mano izquierda, y mudo.\nMira bien y dime quién.",
+    "He visto todas las *caras* de esta casa, también las que ponen cuando creen que nadie mira. No me acuerdo de ninguna. Solo hay una cosa que no sé hacer: mentir. Como mucho, confundo la *derecha* con la izquierda.",
+    "Detrás del marco o pegada al borde inferior.",
+    "Mira dentro y verás quién busca."
+   ],
+   [
+    "ranzen",
+    "Mochila",
+    "mochila escolar, bolsa, morral, maleta, bulto, cartera",
+    "Voy a cuestas al colegio\ncon los libros y el compás.\nLlevo, como un privilegio,\nun pan viejo… y algo más.",
+    "Cinco días a la semana voy *pegada* a ti. Llevo todo lo que hay que saber, además de un bolígrafo sin tapa, tres piedras y un *sándwich* del mes pasado. Habría que interrogarlo mientras aún pueda hablar.",
+    "En el bolsillo lateral.",
+    "Se lleva a la espalda para ir a clase."
+   ],
+   [
+    "schwein",
+    "Hucha de cerdito",
+    "hucha, alcancía, cerdito, cerdito de las monedas, chanchito, cochinito, marranito, puerquito",
+    "Soy rosado y regordete,\ny mi cena es de metal.\nGuárdame cada billete:\ncon martillo acabo mal.",
+    "Me dan de comer por una *ranura* en la espalda, y no me quejo. Cada día peso más y me quieren más. Lo que me preocupa es el final: a todos los que tuvieron este empleo antes que yo los visitó un *martillo*.",
+    "Debajo de las patas, no en la ranura.",
+    "De color rosa, y tintinea."
+   ],
+   [
+    "wanne",
+    "Bañera",
+    "tina, bañadera, ducha, baño, tina de baño",
+    "Soy un mar, aunque sin playa,\ncon espuma de jabón.\nUn pato de goma ensaya\ny tú quitas el tapón.",
+    "La gente viene a mí *sucia* y sin nada encima. Yo no juzgo. La mantengo caliente hasta que se le arrugan los dedos. Al final, alguien quita el *tapón*, y todo lo que yo sabía se va por el desagüe.",
+    "En el borde, debajo del champú, solo si todo está seco.",
+    "Espuma, patito y tapón."
+   ],
+   [
+    "becher",
+    "Vaso de los cepillos",
+    "cepillo de dientes, cepillos de dientes, cepillo, cepillos, vaso, portacepillos, vaso de los cepillos de dientes",
+    "En mí viven, muy tiesitos,\ncon los pelos hacia arriba,\nlos que barren, pobrecitos,\nla merienda y la saliva.",
+    "En mí están todos de pie, muy juntos, con los *pelos* de punta, y dos veces al día viene alguien a buscar uno. Vuelve empapado y huele a *menta*. Dos minutos, dijo el dentista. Yo los cuento: son cuarenta segundos.",
+    "Debajo, no dentro. El papel mojado no declara.",
+    "Mañana y noche, dos minutos cada vez."
+   ],
+   [
+    "rolle",
+    "Papel higiénico",
+    "rollo, papel, papel de baño, rollo de papel, papel sanitario, papel confort, rollo de papel higiénico",
+    "Doy mil vueltas, blanco y fino,\ny adelgazo sin querer.\nSi me acabo, ¡qué destino!:\nno te puedes ni mover.",
+    "De mí no se habla, pero sin mí no se va a ninguna parte. Doy *vueltas* toda la vida y cada vez estoy más delgado. Solo una vez se fijaron en mí de verdad: el día en que *faltaba*. Me llamaron a gritos, con la puerta cerrada.",
+    "Desenrolla tres hojas, mete la tarjeta y vuelve a enrollar.",
+    "Dos capas, tres capas y, ojalá, de sobra."
+   ],
+   [
+    "waschm",
+    "Lavadora",
+    "máquina de lavar, lavarropas",
+    "Soy un ojo muy redondo\ncon la ropa en un trajín.\nGiro, espumo y, en el fondo,\nsiempre falta un calcetín.",
+    "Me meten lo sucio por el *ojo* y yo lo devuelvo limpio. Manchas, huellas, hierba, tomate: todo fuera. Cada vez termino con un buen *mareo*. Sobre el segundo calcetín prefiero no declarar.",
+    "En el tambor vacío, con la puerta entreabierta. Antes, desenchúfala.",
+    "Gruñe y da vueltas."
+   ],
+   [
+    "korb",
+    "Cesto de la ropa",
+    "cesto, cesta, ropa sucia, canasto, cesto de la ropa sucia, cesta de la ropa, canasta de la ropa, canasta",
+    "Huele un poco en mis confines:\nvive en mí la colección\nde camisas, calcetines\ny un pijama sin perdón.",
+    "A mí llega todo lo que ya no *huele* bien. En teoría. En la práctica, cae medio metro más *allá*, cada noche. Por los calcetines puedo decir exactamente quién fue.",
+    "Debajo de la primera capa. Solo para valientes.",
+    "Para todo lo que hay que lavar."
+   ],
+   [
+    "sauger",
+    "Aspiradora",
+    "aspirador, escoba eléctrica",
+    "Tengo trompa y no soy bestia\nde la selva ni del mar.\nComo migas sin molestia\ny hago al gato galopar.",
+    "En cuanto abro la boca, el *gato* sale de la habitación. Yo borro las huellas: migas, pelos, una vez hasta un anillo. Quien me saca después de medianoche tiene algo que ocultar. Hago *ruido*, pero me lo trago todo.",
+    "Entre las vueltas del cable o debajo del asa.",
+    "Tiene un tubo y un enchufe."
+   ],
+   [
+    "matte",
+    "Felpudo",
+    "tapete, alfombra, alfombrilla, limpiapiés, tapete de entrada, alfombra de entrada",
+    "Me pisan y estoy contento,\ntumbado junto a tu puerta.\nFrota el pie solo un momento,\nque la casa sigue abierta.",
+    "Todo el que llega me *pisa*, y aun así yo saludo. Conozco a la gente desde abajo: número de zapato, suela, tiempo, humor. Quien no se limpia los *pies* en mí es sospechoso.",
+    "Debajo, claro. Para la llave de casa, busca un sitio mejor.",
+    "Delante de la puerta. ¡Límpiate los pies!"
+   ],
+   [
+    "stiefel",
+    "Botas de lluvia",
+    "botas, botas de agua, katiuskas, botas de goma, botas de hule, bota, zapatos",
+    "Dos hermanas siempre juntas,\nchapoteamos sin parar.\nCon el sol, ni nos preguntas;\ncon tormenta, a pasear.",
+    "Somos *gemelas* y siempre nos confunden: la izquierda a la derecha, la derecha a la izquierda. Con buen tiempo nadie nos conoce. Cuando cae un *diluvio*, todos nos quieren. Después contamos, llenas de barro, dónde han estado de verdad.",
+    "En la punta de la izquierda, el último sitio donde se mira.",
+    "Hechas para los charcos."
+   ],
+   [
+    "mantel",
+    "Abrigo del perchero",
+    "abrigo, chaqueta, perchero, chaquetón, chamarra, campera, tapado, saco, percha, abrigo colgado",
+    "Tengo brazos y no manos,\ny bolsillos, un montón.\nDuermo todos los veranos\nesperando mi ocasión.",
+    "Tengo dos *brazos* y ninguna mano, pero los bolsillos llenos de pruebas: un recibo, media bolsa de caramelos, un guante sin pareja. Aquí me quedo *colgado* hasta la próxima helada. Quien quiera saber dónde estuvo alguien ayer, que me registre.",
+    "En el bolsillo interior, el último que se registra.",
+    "Para salir cuando hace frío."
+   ],
+   [
+    "schirm",
+    "Paraguas",
+    "paragüero, sombrilla",
+    "Soy un techo de paseo,\nflaco y negro en mi rincón.\nSi hace sol, ¡qué mal me veo!,\ny si llueve, ¡a la función!",
+    "Solo soy grande *fuera*. En casa me hago delgado y me quedo en un rincón, porque dicen que lo contrario trae mala *suerte*. Ya me han olvidado en cuatro trenes, dos bares y un museo. Siempre el día en que salió el sol.",
+    "Entre los pliegues. Al abrirlo, llueven pistas.",
+    "Contra el pelo mojado."
+   ],
+   [
+    "treppe",
+    "Escalera",
+    "escaleras, escalón, escalones, peldaños, gradas, peldaño",
+    "Subo y bajo, y no me muevo,\ncon los pasos de la gente.\nDe noche crujo, y te llevo\narriba, si eres valiente.",
+    "Todo el día *subo* y bajo, y nunca me muevo del sitio. De noche soy la más sincera de la casa: a medio camino *crujo*, y lo hago con todos. Quien se salta ese punto vive aquí o ha ensayado.",
+    "Pegada por debajo o atada a la barandilla. Nunca donde se pisa: alguien podría resbalar.",
+    "Te lleva al piso de arriba."
+   ],
+   [
+    "schalter",
+    "Interruptor",
+    "interruptor de la luz, luz, apagador, llave de luz, llave de la luz, switch, botón de la luz",
+    "Con un clic te doy el día;\notro clic, y anocheció.\nA tientas, la mano fría,\npor la pared me buscó.",
+    "Con un solo *clic* convierto la noche en día. A oscuras, todos me buscan a tientas, y siempre demasiado arriba. Si alguien pasa a mi lado sin *tocarme*, es que no quiere que lo vean.",
+    "Pegada a la pared, al lado, nunca dentro de la caja.",
+    "Clic."
+   ],
+   [
+    "brief",
+    "Buzón",
+    "correo, buzón de correos, casilla, casillero, caja de correo, buzón del correo",
+    "Tengo boca y no converso,\ncomo cartas sin parar.\nEntre facturas, un verso\nque alguien me quiso dejar.",
+    "Estoy fuera haga el tiempo que haga, y cada día alguien me pone algo en la *boca*. Casi siempre facturas y publicidad de pizzerías. Pero cuando está escrito a *mano*, lo noto enseguida. Mi tapa chirría de otra manera.",
+    "Como una carta de verdad, con un nombre. Ten la llave a mano.",
+    "El cartero pasa por ahí casi todos los días."
+   ],
+   [
+    "rad",
+    "Bicicleta",
+    "bici, triciclo, patinete, cicla",
+    "Tengo silla y no me siento,\ntengo timbre y no hay portón.\nSi pedaleas, soy viento;\nsi me sueltas, ¡tropezón!",
+    "Tengo *timbre*, pero no tengo puerta. Tengo silla, pero no tengo cuadra. Me atan con una cadena, y eso que no he hecho nada. Y en cuanto me *sueltan*, me caigo.",
+    "Debajo del sillín, con una goma elástica.",
+    "Dos ruedas, dos pedales."
+   ],
+   [
+    "auto",
+    "Coche",
+    "auto, carro, automóvil, vehículo, camioneta",
+    "Llevo zapatos redondos,\nbebo, ronco y echo a andar.\nPreguntan desde los fondos:\n«¿Falta mucho por llegar?»",
+    "En mi *asiento* de atrás han cantado, discutido, dormido y dejado migas. Conozco todas las excusas de quien llega tarde. Cada dos o tres años me cambian los *zapatos*, los cuatro a la vez. Y en cada viaje alguien pregunta cuánto falta.",
+    "Bajo el limpiaparabrisas, como una multa. Solo con el coche parado y sin planes de salir.",
+    "Lleva matrícula."
+   ],
+   [
+    "baum",
+    "Árbol",
+    "árboles, manzano, roble, pino, limonero, palmera",
+    "En verano voy vestido\ny en invierno, sin abrigo.\nEn mis brazos hay un nido\ny a la sombra estás conmigo.",
+    "Me desnudo en *invierno* y me visto en primavera, y con eso está dicho todo. Yo estaba aquí mucho antes que la casa. En mi piel hay dos nombres y un *corazón*, grabados con una navaja. El delito ha prescrito.",
+    "Atada al tronco con un cordel, a la altura de los niños. Sin clavos, por favor.",
+    "Ahí viven los pájaros."
+   ]
+  ]
+ }
+}
