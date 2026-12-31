@@ -120,6 +120,7 @@ body:has(.langbar) .ub-spiel{padding-top:calc(72px + var(--sprachschild,62px))}
 .ub-brief p{font:16.5px/1.56 var(--type);text-wrap:pretty}
 .ub-brief p+p{margin-top:12px}
 .ub-brief .name{margin-top:4px;font:clamp(27px,2.3vw,33px)/1.2 var(--hand);color:#2b2f5a}
+@media (max-width:360px),(min-width:700px) and (max-width:800px){.ub-brief .name{font-size:23.5px}}   /* schmale Spalte: der Name bricht sonst mitten im Wort */
 .ub-dazu{margin-top:clamp(18px,2vw,28px);font:clamp(17px,1.35vw,20px)/1.5 var(--sans);color:#e6dbc6;text-wrap:pretty}
 .ub-buch h2{font:900 clamp(24px,2.3vw,34px)/1.15 var(--serif);color:#fbf3e2}
 .ub-buch>p{margin-top:12px;color:#cbbda5;font:17px/1.5 var(--sans);max-width:34em;text-wrap:pretty}
