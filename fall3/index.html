@@ -461,6 +461,8 @@ html.big .tlink{font-size:17px}html.big .keep span{font-size:17.5px}
 .fskip{position:absolute;top:14px;right:14px;z-index:3;background:#0009;border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:40px;font-size:13px}
 .fbarw{position:absolute;left:24px;right:24px;bottom:30px;height:3px;background:#fff2;z-index:2;border-radius:3px;overflow:hidden}.fbarw i{display:block;height:100%;background:var(--gold);transition:width .5s}
 .fhint{position:absolute;left:0;right:0;bottom:42px;text-align:center;font-size:12px;color:var(--mute);z-index:2;margin:0}
+/* Bilder des Finales (.film): am quer gehaltenen Handy steht der Text rechts neben dem Bild, er lag vorher unter dem Bildschirmrand */
+@media(orientation:landscape) and (max-height:540px) and (max-width:999px){#film{max-width:none;--fb:min(58vw,133.3vh,100vw - 290px)}#film .fimgw{inset:0 auto 0 0;margin:auto 0;width:var(--fb);height:calc(var(--fb)*.75);aspect-ratio:auto}#film .fcap{left:calc(var(--fb) + 20px);right:20px;top:64px}#film .fcap p{font-size:clamp(14px,2.2vw,17px);line-height:1.38;margin-top:6px}html.big #film .fcap p{font-size:clamp(15px,2.36vw,19px)}#film .fbarw{left:calc(var(--fb) + 20px);right:20px;bottom:14px}#film .fhint{left:calc(var(--fb) + 20px);right:20px;bottom:22px}}
 .lens{position:relative;border-radius:12px;overflow:hidden;touch-action:none;aspect-ratio:1;--mx:-300px;--my:-300px;user-select:none;-webkit-user-select:none}
 .lens img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) sepia(.35);display:block;pointer-events:none}
 .lens .wm{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle 62px at var(--mx) var(--my),#000 50%,transparent 100%);mask-image:radial-gradient(circle 62px at var(--mx) var(--my),#000 50%,transparent 100%)}
@@ -2363,9 +2365,12 @@ function film(cb){fCb=cb;fI=-1;$('#film').classList.add('on');if(!fKann()){ambSe
     if(e.r!=='fehler')return fEnd();ambSet('film');fI=e.i-1;fNext()})}
 function fNext(){clearTimeout(fH);fI++;if(fI>=FILM.length)return fEnd();const [im,t,p]=FILM[fI],el=$('#fImg'),c=$('#fCap');
   el.style.backgroundImage=`url(${IMG(im)})`;el.classList.remove('go');c.classList.remove('go');void el.offsetWidth;el.classList.add('go');c.classList.add('go');
-  $('#fT').textContent=t;$('#fP').textContent=p;$('#fBar').style.width=((fI+1)/FILM.length*100)+'%';
+  $('#fT').textContent=t;$('#fP').textContent=p;fPass();$('#fBar').style.width=((fI+1)/FILM.length*100)+'%';
   snd(fI===FILM.length-1?'stamp':'whoosh');if(fI===1)setTimeout(()=>snd('beat'),900);if(fI===3)snd('toll');const my=++fSeq;if(voSay('rb.'+fI,{ctx:'film'}))voThen(()=>{if(my===fSeq&&$('#film').classList.contains('on'))fNext()},5600,900);else fH=setTimeout(fNext,lesZeit(t+p,5600))}
 function fEnd(){clearTimeout(fH);fSeq++;voEnd('film');$('#film').classList.remove('on');ambSet('case');const cb=fCb;fCb=null;if(cb)cb()}
+/* Der Text unter den Bildern des Finales bleibt immer über der Hinweiszeile: Lange Texte liefen auf kleinen Handys und bei großer Systemschrift hinein, dann wird er schrittweise kleiner */
+function fPass(){const e=$('#fP'),c=$('#fCap'),h=$('#film .fhint');e.style.fontSize='';for(let g=parseFloat(getComputedStyle(e).fontSize);g>11&&c.offsetTop+e.offsetTop+e.offsetHeight>h.offsetTop-5;)e.style.fontSize=(g-=.5)+'px'}
+addEventListener('resize',()=>{if($('#film').classList.contains('on'))fPass()});
 $('#film').addEventListener('click',e=>{if(e.target.id==='fSkip')fEnd();else fNext()});
 
 /* =========== Ereignisse, Zeitleiste, Tafel =========== */
