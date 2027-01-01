@@ -1,12 +1,12 @@
 /* Suchbilder, zweiter Teil: die Auflösung des Falls, das Blinkgerät mit den echten Sternen und die drei Tricks. Wird erst geladen, wenn man es braucht. */
 (() => {
   'use strict';
-  const { q, qa, T, U, l, B, W, R, RUHE, Q, el, svg, bild, seiteF, schnitt, dauer, fuell, klang, zaehl, sichern, laden, ringpfad, klemme, zuBildern, hoch, mischen } = window.UB, Z = () => window.UB.Z, A = U.urteil, K = U.komp;
+  const { q, qa, T, U, l, B, W, R, RUHE, Q, el, svg, bild, seiteF, schnitt, dauer, fuell, klang, zaehl, sichern, laden, ringpfad, klemme, zuBildern, hoch, mischen, stimme, schweig } = window.UB, Z = () => window.UB.Z, A = U.urteil, K = U.komp;
   const knopf = (t, f, c = 'btn') => { const b = el('button', c, t); b.type = 'button'; b.onclick = f; return b; }, warte = ms => new Promise(f => setTimeout(f, ms));
 
   /* ---------- Auflösung ---------- */
   const buehne = q('.ub-urteil', W), raumVon = id => R.find(r => r.u.some(u => u.id === id)), unter = id => raumVon(id).u.find(u => u.id === id);
-  let schritt = 0; const szene = (...k) => { buehne.replaceChildren(...k.filter(Boolean)); buehne.hidden = false; const h = q('h2', buehne); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } const y = W.getBoundingClientRect().top + scrollY + 10; if (Math.abs(scrollY - y) > 60) scrollTo({ top: y, behavior: RUHE ? 'auto' : 'smooth' }); };
+  let schritt = 0; const szene = (...k) => { schweig(); buehne.replaceChildren(...k.filter(Boolean)); buehne.hidden = false; const h = q('h2', buehne); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } const y = W.getBoundingClientRect().top + scrollY + 10; if (Math.abs(scrollY - y) > 60) scrollTo({ top: y, behavior: RUHE ? 'auto' : 'smooth' }); };
   const start = () => { if (Z().ende) return ergebnis(true); notizen(); };
 
   // 1. Zehn Notizen, fünf davon unmöglich
@@ -19,7 +19,7 @@
       if (versuche === 2) qa('.ub-notizkarte', L).forEach(b => { const r = raumVon(b.dataset.id); if (T.unmoeglich.includes(b.dataset.id)) b.append(el('span', 'ub-kaussage', T.zeugen[r.id][1])); });
       if (versuche === 3) fuss.append(knopf(A.zeig, () => { qa('.ub-notizkarte', L).forEach(b => { const ja = T.unmoeglich.includes(b.dataset.id); b.setAttribute('aria-pressed', String(ja)); }); Z().n = -1; sichern(); zaehl('Notizen', 'gezeigt'); sagt.textContent = ''; setTimeout(zettel, RUHE ? 400 : 1700); }, 'ub-text'));
     };
-    const fuss = el('p', 'ub-kk'); fuss.append(los); const au = el('details', 'ub-aussagen'), ul = el('ul'); Object.values(T.zeugen).forEach(([wer, was]) => { const li = el('li'); li.append(el('b', '', wer), document.createTextNode(' ' + was)); ul.append(li); }); au.append(el('summary', '', U.pdf.aussagen), ul);
+    const fuss = el('p', 'ub-kk'); fuss.append(los); const au = el('details', 'ub-aussagen'), ul = el('ul'); Object.entries(T.zeugen).forEach(([id, [wer, was]]) => { const li = el('li'); li.append(el('b', '', wer), el('span', '', was), stimme(id)); ul.append(li); }); au.addEventListener('toggle', () => { if (!au.open) schweig(); }); au.append(el('summary', '', U.pdf.aussagen), ul);
     szene(el('h2', '', A.h1), el('p', 'lead', A.p1), au, L, sagt, fuss);
   };
 

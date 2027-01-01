@@ -441,7 +441,8 @@
     "q": "Kann ich die Karten für eine Schatzsuche oder einen Escape-Room nehmen?",
     "a": "Ja, dafür sind sie gemacht. Fertige Stationen findest du bei der [[jagd|Schnitzeljagd]], ein Zahlenschloss dazu beim [[schloss|Escape-Room fürs eigene Schloss]]."
    },
-   {"q": "Darf ich die Vorlagen im Unterricht benutzen?", "a": "Ja, kostenlos und so oft du willst."}
+   {"q": "Darf ich die Vorlagen im Unterricht benutzen?", "a": "Ja, kostenlos und so oft du willst."},
+   {"q": "Gibt es auch Geheimsprachen zum Sprechen?", "a": "Ja, die Löffelsprache zum Beispiel oder die B-⁠Sprache. Der [[sprache|Übersetzer für Geheimsprachen]] schreibt sie dir auf und liest sie vor."}
   ],
   "schluss_p": "Auch in den großen Fällen von Truth Files liegen Briefe, die nicht für dich bestimmt waren. Du liest sie, verhörst die Verdächtigen und erhebst am Ende selbst Anklage. Akt I ist kostenlos, ab 16 Jahren.",
   "schluss_h": "Die nächste Botschaft liegt in einer Akte",
@@ -904,7 +905,8 @@
     "q": "Can I use the cards for a treasure hunt or an escape room?",
     "a": "Yes, that is what they are for. You will find ready-made stops in the [[jagd|scavenger hunt]] and a combination lock to go with it in the [[schloss|escape room for your own lock]]."
    },
-   {"q": "May I use the printables in class?", "a": "Yes, for free and as often as you like."}
+   {"q": "May I use the printables in class?", "a": "Yes, for free and as often as you like."},
+   {"q": "Is there a secret language I can speak?", "a": "Yes. Pig Latin is the best known, and there are Ubbi Dubbi and Gibberish too. The [[sprache|Pig Latin translator]] writes them down for you and reads them aloud."}
   ],
   "schluss_p": "The big cases in Truth Files also hold letters that were never meant for you. You read them, question the suspects and bring the charge yourself in the end. Act I is free, ages 16 and up.",
   "schluss_h": "The next message is waiting in a case file",
@@ -1386,7 +1388,8 @@
     "q": "Puis-je utiliser les cartes pour une chasse au trésor ou un escape game ?",
     "a": "Oui, elles sont faites pour cela. Des étapes toutes prêtes vous attendent dans la [[jagd|chasse au trésor]], et un cadenas à chiffres dans l’[[schloss|escape game pour votre propre cadenas]]."
    },
-   {"q": "Puis-je utiliser les modèles en classe ?", "a": "Oui, gratuitement et autant que vous voulez."}
+   {"q": "Puis-je utiliser les modèles en classe ?", "a": "Oui, gratuitement et autant que vous voulez."},
+   {"q": "Existe-⁠t-⁠il aussi des langages secrets à parler ?", "a": "Oui, le javanais par exemple, ou la langue de feu. Le [[sprache|traducteur de javanais]] vous les écrit et les lit à voix haute."}
   ],
   "schluss_p": "Dans les grandes affaires de Truth Files aussi, il y a des lettres qui ne vous étaient pas destinées. Vous les lisez, vous interrogez les suspects et, à la fin, c’est vous qui portez l’accusation. L’acte I est gratuit, dès 16 ans.",
   "schluss_h": "Le prochain message vous attend dans un dossier",
@@ -1843,7 +1846,8 @@
     "q": "Posso usare le cartoline per una caccia al tesoro o un’escape room?",
     "a": "Sì, sono fatte per questo. Le tappe già pronte le trovi nella [[jagd|caccia al tesoro]], e un lucchetto a combinazione nell’[[schloss|escape room per il tuo lucchetto]]."
    },
-   {"q": "Posso usare i modelli a scuola?", "a": "Sì, gratis e tutte le volte che vuoi."}
+   {"q": "Posso usare i modelli a scuola?", "a": "Sì, gratis e tutte le volte che vuoi."},
+   {"q": "Esiste anche una lingua segreta da parlare?", "a": "Sì, l’alfabeto farfallino, che in tanti conoscono fin da bambini, e l’alfabeto serpentino. Il [[sprache|traduttore in farfallino]] te li scrive e li legge ad alta voce."}
   ],
   "schluss_p": "Anche nei grandi casi di Truth Files ci sono lettere che non erano per te. Le leggi, interroghi i sospettati e alla fine formuli tu l’accusa. L’atto I è gratis, dai 16 anni.",
   "schluss_h": "Il prossimo messaggio ti aspetta in un fascicolo",
@@ -2316,7 +2320,8 @@
     "q": "¿Puedo usar las postales para una búsqueda del tesoro o un escape room?",
     "a": "Sí, están hechas para eso. Las etapas ya preparadas las encuentras en la [[jagd|búsqueda del tesoro]], y un candado de combinación, en el [[schloss|escape room para tu propio candado]]."
    },
-   {"q": "¿Puedo usar las plantillas en clase?", "a": "Sí, gratis y todas las veces que quieras."}
+   {"q": "¿Puedo usar las plantillas en clase?", "a": "Sí, gratis y todas las veces que quieras."},
+   {"q": "¿Hay también lenguajes secretos para hablar?", "a": "Sí, la jerigonza, que en muchos países llaman idioma de la p, y el idioma de la f. El [[sprache|traductor de jerigonza]] te los escribe y los lee en voz alta."}
   ],
   "schluss_p": "También en los grandes casos de Truth Files hay cartas que no eran para ti. Las lees, interrogas a los sospechosos y al final formulas tú la acusación. El acto I es gratis, a partir de 16 años.",
   "schluss_h": "El próximo mensaje te espera en un expediente",

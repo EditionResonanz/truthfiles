@@ -24,7 +24,7 @@ STIMMEN = [
     ('julius', 'f3_{l}_julius', 'fall3/img/julius', 'Julius Kessler', None)]
 
 # Seiten mit eigenem Werkzeug
-EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'suchbild': 'suchbild/suchbild', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'geheim': 'geheim/geheim', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
+EIGENE = {'gruppe': 'abend', 'fern': 'fern', 'valentin': 'valentin', 'tag': 'tag', 'hoeren': 'hoeren', 'flucht': 'flucht/flucht', 'schwer': 'schwer/schwer', 'einstein': 'einstein/einstein', 'brief': 'brief/brief', 'siegel': 'brief/siegel', 'rebus': 'rebus/rebus', 'suchbild': 'suchbild/suchbild', 'plakat': 'plakat/plakat', 'zeitung': 'zeitung/zeitung', 'folien': 'folien/folien', 'geheim': 'geheim/geheim', 'sprache': 'sprache/sprache', 'jagd': 'jagd/jagd', 'schloss': 'schloss/schloss', 'logik': 'logik/logik', 'fest': 'fest/fest', 'falt': 'falt/falt'}   # Themenseiten mit eigenen Dateien lp/<name>.css und lp/<name>.js
 STAND = {'raetsel': 2, 'hoeren': 2, 'schloss/schloss': 3, 'einstein/einstein': 3, 'fest/fest': 2}   # Fassung der eigenen CSS-Datei einer Seite, bei jeder Änderung hochzählen
 WERKZEUG = ('tafel', 'raetsel', 'sofort')
 RAETSEL_BILD = ['fall2/img/salon_g', 'img/ev_klopfen', 'img/cover_moor', 'img/cover_zug']
@@ -38,6 +38,7 @@ STAND.update({'brief/brief': 2})   # Liebesbrief: quer am Handy macht auch die r
 STAND.update({'logik/logik': 3, 'folien/folien': 2, 'schwer/schwer': 2, 'tag': 4, 'fest/fest': 3})   # 31.12.2026: Kein Wort bricht mehr mitten durch, auch auf sehr schmalen Geräten nicht
 STAND.update({'rebus/rebus': 2})   # Bilderrätsel: vierte Kachel, die Suchbilder
 STAND.update({'suchbild/suchbild': 2})   # Suchbilder: der Name unter dem Brief bleibt auch in der schmalen Spalte ganz
+STAND.update({'suchbild/suchbild': 3, 'suchbild/suchbild.js': 2, 'suchbild/mehr.js': 2, 'suchbild/texte.js': 2})   # Suchbilder: die Aussagen der Zeugen zum Anhören
 # Schwere Rätsel mit Lösung (Methode schwer). Museumsplan lp/schwer/plan.webp, gezeichnet in 1200 x 900: Räume (x, y, Breite, Höhe) und Türen (Räume, Angel x, y, Winkel zu, Winkel offen)
 MUSEUM = {'A': (90, 90, 340, 240), 'B': (430, 90, 340, 240), 'C': (770, 90, 340, 240), 'D': (90, 330, 255, 240), 'H': (345, 330, 510, 240), 'E': (855, 330, 255, 240), 'F': (90, 570, 340, 240), 'P': (430, 570, 340, 240), 'G': (770, 570, 340, 240)}
 MUSEUMSTUEREN = (('AB', 430, 182, 90, 80), ('AH', 359, 330, 0, -80), ('AD', 189, 330, 0, 80), ('BH', 572, 330, 0, -80), ('CH', 840, 330, 180, 80), ('CE', 1010, 330, 180, -80), ('DH', 345, 478, 270, -80), ('EH', 855, 422, 90, -80), ('FH', 359, 570, 0, 80), ('HP', 572, 570, 0, 80), ('GH', 840, 570, 180, -80), ('FP', 430, 662, 90, 80), ('GP', 770, 662, 90, -80))
@@ -136,6 +137,7 @@ class Themen:
         if d['id'] == 'plakat': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'suchbild': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'rebus': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
+        if d['id'] == 'sprache': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'geheim': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'folien': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
         if d['id'] == 'jagd': return f'<a class="btn big" href="{self.los(l, LAND[l][0])}">{e(self.b["T"][l]["fragen_knopf"])}</a>'
@@ -1625,6 +1627,90 @@ class Themen:
         daten = {'l': l, 'spiel': [self.los(l, LAND[l][0]), self.b['txt'](l, LAND[l][0])['case_h']], 'v': {x: st(x) for x in ('abdruck', 'druck', 'knacken')}, 'kopf': {x: k[x] for x in ('scheibe', 'links', 'rechts', 'stand')}, 'fall': fa, 'loes': lo, 'art': a, 'werk': {x: w[x] for x in w if x not in ('h', 'p')}, 'karte': ka, 'fronten': t['fronten'], 'post': po, 'finger': fi, 'laden': {x: la[x] for x in ('weg', 'leer', 'neu', 'tipp', 'zu', 'zu_k')}, 'maschine': {x: ma[x] for x in ma if x not in ('h', 'p', 'text', 'ph', 'bsp_h', 'zeichen')}, 'tinte': ti['versteckt'], 'pinsel': ti['pinsel'], 'seite': t['seite'], 'seite_h': t['seite_h'], 'bilder': [R + x for x in GEHEIM_FRONTEN]}
         return '\n'.join(aus) + f'\n<script type="application/json" id="geheim-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
 
+    def sprache(self, t, l):
+        """Geheimsprachen (lp/sprache/): Übersetzer auf dem Gesprächszettel, Nachtschicht am Klappenschrank, Hörprüfung, Verzeichnis der dreizehn Geheimsprachen, eigene Silbe mit Spickzettel, Gaunerwörter, Geschichte.
+        sprache.js bedient die Seite, druck.js lädt erst bei Bedarf. Geheime Anrufe (#a=…e) öffnen denselben Kopf mit einer blinkenden Leitung. Ohne Skript bleiben Regeln, Beispiele, Wörterbuch und Geschichte."""
+        B = f'{R}lp/sprache/'; k, u, a, am, pr, bu, ei, an, ga, wa = (t[x] for x in ('kopf', 'ueb', 'art', 'amt', 'pruef', 'buch', 'eigen', 'anruf', 'gauner', 'wahr')); eig = t['eigene']; VOR = ' ' if l == 'fr' else ''
+        G = dict(b=1536, h=2048, sx=(360, 768, 1176), zy=(150, 530, 910, 1290), breit=372, lampe=66, buchse=172, schild=(238, 362), loch=((560, 1872), (976, 1872)))   # Klappenschrank: Lage der zwölf Felder und der zwei Kabellöcher im Gemälde
+        lampe = ';'.join(f'--{x}:{v}' for x, v in zip(('bx', 'by', 'br', 'hx', 'hy', 'hr'), next(d for d in self.D if d['id'] == 'sprache')['lampe']))   # das leuchtende Lämpchen im Kopfbild, breit und fürs Handy: Ort und Radius in Prozent
+        verw = lambda s: re.sub(r'\[\[([^|\]]+)\|(.+?)\]\]', r'<a href="\1">\2</a>', s)
+        silben = lambda teile: ''.join(f'<i>{e(x)}</i>' if y else e(x) for x, y in teile)
+        kreuz = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c5 4.5 11 11 16.5 14.5M19.5 3.5C14 9 8.5 15 4 20.5"/></svg>'
+        SPR = {'loeffel': 'de', 'b': 'de', 'huehner': 'de', 'raeuber': 'de', 'pig': 'en', 'ubbi': 'en', 'gib': 'en', 'javanais': 'fr', 'feu': 'fr', 'farfallino': 'it', 'esse': 'it', 'jerigonza': 'es', 'efe': 'es'}
+        REIHE = dict(de=('de', 'en', 'fr', 'it', 'es'), en=('en', 'fr', 'it', 'es', 'de'), fr=('fr', 'it', 'es', 'en', 'de'), it=('it', 'es', 'fr', 'en', 'de'), es=('es', 'it', 'fr', 'en', 'de'))   # das eigene Land zuerst, danach so, dass die Spalten des Verzeichnisses gleich lang werden
+        quell = lambda q: '\u00a0· '.join(f'<a href="{e(y)}" rel="noopener">{e(x)}</a>' for x, y in q)
+
+        # Kopf: das Amt bei Nacht, darauf der Gesprächszettel
+        wahl = ''.join(f'<label class="sp-kasten"><input type="radio" name="sp-art" value="{x}"{" checked" if x == eig[0] else ""}><span class="sp-box">{kreuz}</span><span>{e(a[x][0])}</span></label>' for x in (*eig, 'rueck', 'eigen'))
+        aus = [f"""<section class="sp-kopf" id="uebersetzer"><script>if(/^#a=/.test(location.hash))document.documentElement.classList.add('sp-gastda')</script>
+  <div class="sp-bild"><div class="sp-decke"><picture><source media="(max-width:899px)" srcset="{B}bild/amt_h.webp" width="1172" height="960"><img src="{B}bild/amt.webp" alt="{e(k["alt"])}" width="1920" height="1080" fetchpriority="high"></picture><i class="sp-glimm" style="{lampe}"></i></div></div>
+  <div class="sp-vorn"><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p><noscript><p class="sp-ohne">{e(k["ohnejs"])}</p></noscript></div>
+  <form class="sp-zettel sp-ueb" action="#uebersetzer" novalidate autocomplete="off">
+    <fieldset class="sp-wahl"><legend>{e(u["wahl"])}</legend>{wahl}</fieldset>
+    <div class="sp-eigenzeile" hidden><label for="sp-silbe0">{e(ei["silbe"])}</label><input id="sp-silbe0" type="text" maxlength="5" autocapitalize="none" spellcheck="false"><p class="sp-klein" role="status"></p></div>
+    <label class="sp-feldname" for="sp-text">{e(u["feld"])}</label><textarea id="sp-text" rows="2" maxlength="1000" spellcheck="false" placeholder="{e(u["ph"])}">{e(u["bsp"])}</textarea>
+    <div class="sp-ergebnis"><p class="sp-feldname sp-wie" id="sp-wie">{e(a[eig[0]][0])}</p><output class="sp-aus" for="sp-text" aria-labelledby="sp-wie">{silben(t["probe"]["_kopf"])}</output></div>
+    <p class="sp-regel sp-klein">{e(a[eig[0]][1])}</p>
+    <p class="sp-knoepfe nurjs"><button type="button" class="btn sp-hoer" data-u="hoer">{e(u["hoer"])}</button><button type="button" class="sp-knopf" data-u="langsam">{e(u["langsam"])}</button><button type="button" class="sp-knopf" data-u="kopie">{e(u["kopie"])}</button><button type="button" class="sp-knopf" data-u="drehen">{e(u["drehen"])}</button></p>
+    <p class="sp-meld" role="status"></p>
+    <p class="sp-proben nurjs"><span>{e(u["proben_h"])}</span> {" ".join(f'<button type="button" class="sp-text" data-probe="{i}">{e(x)}</button>' for i, x in enumerate(u["proben"]))} <button type="button" class="sp-text" data-probe="name">{e(u["name"])}</button></p>
+    <details class="sp-rufen nurjs"><summary>{e(u["anruf"])}</summary><p class="sp-klein">{e(u["von_p"])}</p><label for="sp-von">{e(u["von"])}</label><input id="sp-von" type="text" maxlength="40" placeholder="{e(u["von_ph"])}"><p class="sp-knoepfe"><button type="button" class="btn" data-u="link">{e(u["link"])}</button><button type="button" class="sp-knopf" data-u="probe">{e(u["probe"])}</button></p><p class="sp-meld sp-lmeld" role="status"></p></details>
+  </form>
+  <p class="sp-blinkt nurjs"><i class="sp-licht" aria-hidden="true"></i><span>{e(k["blinkt"])}</span> <a class="sp-knopf" href="#amt" data-geh>{e(k["geh"])}</a></p>
+</section>"""]
+
+        # Der Klappenschrank und die Nachtschicht
+        def feld(n):
+            x = G['sx'][(n - 1) % 3]; y = G['zy'][(n - 1) // 3]; z = [w for w in am['schild'][n - 1] if w]; p = lambda v, g: f'{v / g * 100:.3f}%'
+            name = ' '.join(z)
+            return f'<li style="left:{p(x - G["breit"] / 2, G["b"])};top:{p(y, G["h"])};width:{p(G["breit"], G["b"])};height:{p(G["schild"][1] - 0, G["h"])}"><button type="button" class="sp-feld" data-n="{n}" aria-label="{e(am["nr"].format(n=n, w=name))}" disabled><i class="sp-lampe" style="top:{p(G["lampe"], G["schild"][1])}"></i><i class="sp-buchse" style="top:{p(G["buchse"], G["schild"][1])}"></i><b class="sp-nr">{n}</b><span class="sp-schild" style="top:{p(G["schild"][0], G["schild"][1])}"><span>{"<br>".join(e(w) for w in z)}</span></span></button></li>'
+        aus.append(f"""<section class="sp-amt" id="amt"><div class="sp-raum">
+  <div class="sp-akopf"><h2>{e(am["h"])}</h2><p class="lead">{e(am["p"])}</p></div>
+  <div class="sp-arbeit" data-stand="vor">
+    <div class="sp-schrank"><div class="sp-brett"><img src="{B}bild/schrank.webp" alt="" width="1536" height="2048" loading="lazy"><ol class="sp-felder" role="list" aria-label="{e(am["schrank"])}">{"".join(feld(n) for n in range(1, 13))}</ol><canvas class="sp-seil" aria-hidden="true"></canvas></div></div>
+    <div class="sp-platz"><div class="sp-jetzt"><div class="sp-start"><p>{e(am["dauer"])}</p><p class="sp-knoepfe nurjs"><button type="button" class="btn big" data-a="start">{e(am["start"])}</button><button type="button" class="sp-knopf" data-a="stumm">{e(am["stumm"])}</button></p><noscript><p class="sp-ohne">{e(k["ohnejs"])}</p></noscript></div></div>
+      <div class="sp-ablage" hidden><button type="button" class="sp-knopf" data-a="heft">{e(am["heft"])}</button><button type="button" class="sp-knopf" data-a="karte">{e(am["postkarte"])}</button><button type="button" class="sp-text" data-a="tipp" hidden>{e(am["tipp"])}</button></div>
+      <div class="sp-nachtbuch" hidden><h3>{e(am["buch"])}</h3><p class="sp-datum">{e(am["datum"])}</p><ol role="list"></ol></div></div>
+  </div></div>
+  <div class="sp-flur" hidden></div>
+</section>""")
+
+        # Hörprüfung
+        zeilen = ''.join(f'<li><p class="sp-pk"><button type="button" class="sp-spiel" data-p="{i}" aria-label="{e(pr["spiel"].format(n=i + 1))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span><b>{i + 1}</b> {e(x)}</span></p><div class="sp-pf"><label class="nurhoer" for="sp-p{i}">{e(pr["feld"].format(n=i + 1))}</label><input id="sp-p{i}" type="text" maxlength="90" placeholder="{e(pr["ph"])}" spellcheck="false" autocomplete="off"><button type="button" class="sp-knopf sp-dunkel" data-pr="{i}">{e(pr["pruefen"])}</button><p class="sp-klein" role="status"></p></div></li>' for i, x in enumerate(pr['tempo']))
+        aus.append(f"""<section class="sp-pruef" id="pruefung"><div class="inner"><div class="sp-pkopf"><h2>{e(pr["h"])}</h2><p class="lead">{e(pr["p"])}</p><noscript><p class="sp-ohne">{e(k["ohnejs"])}</p></noscript><img class="sp-hoerer" src="{B}bild/hoerer.webp" alt="" width="637" height="760" loading="lazy"></div><div class="sp-bogen nurjs"><h3>{e(pr["bogen"])}</h3><ol role="list">{zeilen}</ol><p class="sp-stempel" role="status" hidden></p></div></div></section>""")
+
+        # Verzeichnis: das eigene Land zuerst
+        def eintrag(x):
+            n, r_, z = a[x]; s = SPR[x]; ziel = f'<span lang="{s}">' if s != l else ''
+            return f'<li class="sp-eintrag" id="{x}"><h4>{e(n)}</h4><p>{e(r_)} {e(z)}</p><div class="sp-probe"><button type="button" class="sp-spiel nurjs" data-b="{x}" aria-label="{e(bu["spiel"].format(s=n))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div><p class="sp-bsp">{ziel}{e(bu["bsp"][x])}{"</span>" if ziel else ""}</p><p class="sp-kling"{f" lang={s}" if s != l else ""}>{silben(t["probe"][x])}</p><p class="nurjs sp-pnimm"><a class="sp-text" href="#uebersetzer" data-nimm="{x}">{e(bu["nimm"])}</a></p></div></div></li>'
+        land = ''.join(f'<div class="sp-land"><h3>{e(bu["land"][s])}</h3><ul role="list">{"".join(eintrag(x) for x in SPR if SPR[x] == s)}</ul></div>' for s in REIHE[l])
+        aus.append(f"""<section class="band paper sp-buch" id="verzeichnis"><div class="inner"><h2>{e(bu["h"])}</h2><p class="lead">{e(bu["p"])}</p><div class="sp-spalten">{land}</div></div></section>""")
+
+        # Eigene Geheimsprache
+        aus.append(f"""<section class="sp-eigen" id="eigene"><div class="inner"><div class="sp-etext"><h2>{e(ei["h"])}</h2><p class="lead">{e(ei["p"])}</p><noscript><p class="sp-ohne">{e(k["ohnejs"])}</p></noscript>
+    <form class="nurjs" action="#eigene" novalidate autocomplete="off"><p class="sp-ein"><label for="sp-silbe">{e(ei["silbe"])}</label><input id="sp-silbe" type="text" maxlength="5" value="{e(ei["liste"][0])}" autocapitalize="none" spellcheck="false"> <button type="button" class="sp-text" data-e="neu">{e(ei["vorschlag"])}</button></p><p class="sp-klein sp-emeld" role="status"></p>
+    <p class="sp-ein"><label for="sp-ename">{e(ei["name"])}</label><input id="sp-ename" type="text" maxlength="28"></p>
+    <p class="sp-knoepfe"><button type="button" class="btn" data-e="hoer">{e(ei["hoer"])}</button><button type="button" class="sp-knopf" data-e="nimm">{e(ei["nimm"])}</button><button type="button" class="sp-knopf" data-e="druck">{e(ei["druck"])}</button></p><p class="sp-meld" role="status"></p></form></div>
+  <div class="sp-karte nurjs"><p class="sp-geheim">{e(ei["karte"])}</p><h3></h3><p class="sp-kregel"></p><p class="sp-klein">{e(ei["klingt"])}</p><p class="sp-ksatz"></p><dl></dl><p class="sp-klein sp-kschluss">{e(ei["schluss"])}</p></div></div></section>""")
+
+        # Gaunerwörter
+        woerter = ''.join(f'<div><dt>{e(x)}</dt><dd><b>{e(y)}</b> {e(z)}</dd></div>' for x, y, z in ga['l'])
+        def nebenan(n):   # Sprachen neben der Gaunersprache, auf Wunsch mit einem Satz zum Anhören (id, Satz, Klartext)
+            h = f'<div class="sp-probe"><button type="button" class="sp-spiel nurjs" data-g="{n["ton"][0]}" data-t="{e(n["ton"][1])}" aria-label="{e(bu["spiel"].format(s=n["h"]))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div><p class="sp-nsatz">{e(n["ton"][1])}</p><p class="sp-nklar">{e(n["ton"][2])}</p></div></div>' if n.get('ton') else ''
+            return f'<div class="sp-neben"><h3>{e(n["h"])}</h3><p>{e(n["p"])}</p>{h}<p class="sp-paare">' + ' '.join(f'<span><i>{e(x)}</i> {e(y)}</span>' for x, y in n['l']) + '</p></div>'
+        neben = f'<div class="sp-nebens{" sp-paarig" if len(ga["neben"]) > 1 else ""}">{"".join(nebenan(n) for n in ga["neben"])}</div>'
+        aus.append(f"""<section class="sp-gauner" id="gauner"><div class="inner"><div class="sp-gkopf"><h2>{e(ga["h"])}</h2><p class="lead">{e(ga["p"])}</p></div><div class="sp-notiz"><p class="sp-ntitel">{e(ga["buch"])}</p><dl>{woerter}</dl></div>{neben}<p class="sp-quellen">{e(wa["quellen"])} {quell(ga["q"])}</p></div></section>""")
+
+        # Wahre Geschichten
+        aus.append(f"""<section class="band sp-wahr" id="geschichte"><div class="inner"><h2>{e(wa["h"])}</h2><p class="lead">{e(wa["p"])}</p><figure class="sp-saal"><img src="{B}bild/saal.webp" alt="{e(wa["alt"])}" width="1600" height="900" loading="lazy"></figure><ol class="sp-jahre" role="list">{"".join(f"<li><b>{e(j)}</b><h3>{e(h)}</h3><p>{e(p)}</p></li>" for j, h, p in wa["l"])}</ol><p class="sp-quellen">{e(wa["quellen"])} {quell(wa["q"])}</p><p class="sp-klein">{e(t["klein"])}{" " + e(t["klein_ki"]) if self.sprache_ton(l) else ""}</p></div></section>""")
+        st = lambda n: STAND.get(f'sprache/{n}.js', 1)
+        daten = {'l': l, 'spiel': [self.los(l, LAND[l][0]), self.b['txt'](l, LAND[l][0])['case_h']], 'v': {x: st(x) for x in ('druck', 'pig')}, 'eigene': eig, 'spr': SPR, 'ueb': u, 'art': a, 'amt': am, 'pruef': {x: pr[x] for x in ('teil', 'nein', 'ja', 'zeig', 'erg', 'neu')}, 'bsp': bu['bsp'], 'eigen': ei, 'anruf': an, 'zeilen': t['zeilen'], 'ton': self.sprache_ton(l), 'schrank': G}
+        return '\n'.join(aus) + f'\n<script type="application/json" id="sprache-daten">{json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>'
+
+    def sprache_ton(self, l):
+        """Längen der Aufnahmen in Millisekunden, {} solange es keine gibt: Dann spricht die Stimme des Geräts."""
+        p = os.path.join(self.b['ROOT'], 'lp', 'sprache', l, 'ton.json'); return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
     def suchbild(self, t, l):
         """Suchbilder für Erwachsene (lp/suchbild/): fünf Räume einer Sternwarte, je zwei Aufnahmen und sieben Unterschiede, zusammen ein kleiner Fall. Darunter Brief und Notizbuch, drei Tricks, das PDF, das Blinkgerät mit den echten Sternen von 1930, Geschichte und Lösungen.
         suchbild.js bedient die Suchbilder, mehr.js Auflösung, Blinkgerät und Tricks, druck.js schreibt das PDF. Die Texte für die Skripte stehen in lp/suchbild/<l>/texte.js, die Stellen der Unterschiede unter „stellen“ in src/themen/8l_suchbild.json."""
@@ -1827,7 +1913,7 @@ class Themen:
         return b['ld'](g)
     def seite(self, d, l):
         b = self.b; t = d[l]; rel = lambda x: f'../../{x}/{d[x]["slug"]}/'
-        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'suchbild': self.suchbild, 'plakat': self.plakat, 'zeitung': self.zeitung, 'folien': self.folien, 'geheim': self.geheim, 'jagd': self.jagd, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
+        inhalt = {'zuzweit': self.zuzweit, 'gruppe': self.gruppe_, 'druck': self.druck, 'wahr': self.wahr, 'hoer': self.hoer, 'tafel': self.tafel, 'raetsel': self.raetsel, 'sofort': self.sofort, 'fern': self.fern, 'valentin': self.valentin, 'tag': self.tag, 'hoeren': self.hoeren, 'flucht': self.flucht, 'schwer': self.schwer, 'einstein': self.einstein, 'brief': self.brief, 'siegel': self.siegel, 'rebus': self.rebus, 'suchbild': self.suchbild, 'plakat': self.plakat, 'zeitung': self.zeitung, 'folien': self.folien, 'geheim': self.geheim, 'sprache': self.sprache, 'jagd': self.jagd, 'schloss': self.schloss, 'logik': self.logik, 'fest': self.fest, 'falt': self.falt, 'geschenk': self.geschenk}[d['id']]
         c = b['common'](l, lambda x: self.url(d, x), rel)
         c.update({'R': R, 'ID': d['id'], 'BILD': d['bild'].replace('{l}', l), 'OGIMG': f'{b["BASE"]}/{d.get("og", d["bild"] + ".webp").replace("{l}", l)}', 'TITLE': e(t['title']), 'DESCRIPTION': e(t['description']), 'H1': e(t['h1']), 'LEAD': e(t['lead']),
                   'KNOPF': self.knopf(d, l), 'INHALT': inhalt(t, l), 'FAKTEN_H': e(t['fakten_h']), 'FAKTEN': ''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in t['fakten']),
@@ -1889,6 +1975,11 @@ class Themen:
             B = f'{R}lp/rebus/bild/'; hin = lambda x, n, k, s: f'<link rel="preload" href="{B}{x}_{n[0]}.webp" as="image" imagesrcset="{", ".join(f"{B}{x}_{w}.webp {w}w" for w in n)}" imagesizes="{s}" media="{k}" fetchpriority="high">'
             hochkant = '(max-width:899.9px) and (min-height:500.1px),(max-aspect-ratio:124/100),(max-height:500px) and (max-aspect-ratio:299/200)'
             out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S); out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', hin('kasten', (760, 1144), hochkant, '100vw') + '\n' + hin('tisch', (1280, 1600, 1984), REBUS_QUER, 'max(100vw, 178svh)'), out, count=1)
+        if d['id'] == 'sprache':   # die Seite beginnt mit dem Übersetzer im Fernsprechamt
+            B = f'{R}lp/sprache/'; out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S)
+            out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{B}bild/amt_h.webp" as="image" media="(max-width:899px)" fetchpriority="high"><link rel="preload" href="{B}bild/amt.webp" as="image" media="(min-width:900px)" fetchpriority="high">', out, count=1)
+            out = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', lambda m: m[1] + re.sub(r'\[\[#?\w+\|([^\]]+)\]\]', r'\1', m[2]) + m[3], out, flags=re.S); out = re.sub(r'\[\[(#?\w+)\|([^\]]+)\]\]', lambda m: f'<a href="{m[1] if m[1][0] == "#" else "../" + self.weg(m[1], l)}">{m[2]}</a>', out)   # [[ziel|Text]] in den Antworten wird zum Verweis
+            h2 = f'<h2 class="rv">{e(d[l]["schluss_h"])}</h2>'; assert out.count(h2) == 1; out = out.replace(h2, h2 + f'\n  <p class="lead rv">{e(d[l]["schluss_p"])}</p>')
         if d['id'] == 'geheim':   # die Seite beginnt mit der ersten Karte auf dem Tisch
             B = f'{R}lp/geheim/'; out = re.sub(r'<section class="tkopf">.*?</section>\n', '', out, count=1, flags=re.S)
             out = re.sub(r'<link rel="preload" href="[^"]*" as="image"[^>]*>', f'<link rel="preload" href="{B}bild/zimmer_h.webp" as="image" media="(max-width:899px)" fetchpriority="high"><link rel="preload" href="{B}bild/zimmer.webp" as="image" media="(min-width:900px)" fetchpriority="high">', out, count=1)

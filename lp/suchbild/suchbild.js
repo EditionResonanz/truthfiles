@@ -69,7 +69,7 @@
   const vorladen = r => [bild(r), bild(r, '_f')].forEach(s => { const i = new Image(); i.src = s; });
   let lauf = 0;
   const zeigen = async (r, weich = true) => {
-    const nr = ++lauf; R0 = r; Z.r = R.indexOf(r); sichern(); blinkEnde(); karte.hidden = true; gegendWeg(); ziel = null; lupeWeg();
+    const nr = ++lauf; R0 = r; Z.r = R.indexOf(r); sichern(); schweig(); blinkEnde(); karte.hidden = true; gegendWeg(); ziel = null; lupeWeg();
     if (weich && !RUHE) { paar.classList.add('wechsel'); klang('glas'); await new Promise(f => setTimeout(f, 230)); if (nr !== lauf) return; }
     const neu = [bild(r), bild(r, '_f')]; await Promise.all(neu.map(s => { const i = new Image(); i.src = s; return i.decode().catch(() => { }); })); if (nr !== lauf) return;
     v.s = 1; v.x = v.y = 0; setzen(); paar.dataset.f = seiteF(r); tisch.dataset.raum = r.id;
@@ -96,6 +96,16 @@
   const notiz = (u, frisch) => { const li = el('li', frisch ? 'frisch' : ''); li.append(el('b', '', u.name + (gef(R0).includes('-' + u.id) ? ` (${U.gezeigt})` : ''))); for (const s of ['a', 'b']) { const f = el('span', 'ub-nseite'); f.append(schnitt(R0, u, s), el('small', '', u[s])); li.append(f); } return li; };
   const notizen = () => { const L = gef(R0).map(x => R0.u.find(u => u.id === x.replace('-', ''))).filter(Boolean); buch.replaceChildren(...L.map(u => notiz(u))); W.classList.toggle('leeres-buch', !L.length); };
 
+  /* ---------- Zeugen zum Anhören: eine Stimme zur Zeit. Wer einmal zugehört hat, hört die nächsten von selbst, solange der Ton an ist ---------- */
+  let rede = null; const schweig = () => { if (!rede) return; const r = rede; rede = null; r.a.pause(); r.b.classList.remove('spricht'); r.b.lastChild.textContent = U.hoer; };
+  const stimme = id => {
+    const b = el('button', 'ub-hoer'), a = new Audio(); b.type = 'button'; a.preload = Z.hoert ? 'auto' : 'none'; a.src = `${B}${l}/z_${id}.mp3?v=1`; b.append(el('i'), el('span', '', U.hoer)); b.dataset.wer = id;
+    a.onended = () => { if (rede && rede.a === a) schweig(); }; a.onerror = () => { if (rede && rede.a === a) schweig(); b.hidden = true; };   // ohne Aufnahme bleibt der Text
+    b.los = () => { schweig(); rede = { a, b }; try { a.currentTime = 0; } catch (e) { } b.classList.add('spricht'); b.lastChild.textContent = U.stopp; const p = a.play(); if (p) p.catch(() => { if (rede && rede.a === a) schweig(); }); };
+    b.onclick = () => { if (rede && rede.b === b) return schweig(); if (!Z.hoert) { Z.hoert = 1; sichern(); } b.los(); zaehl('Aussage gehört', id); }; return b;
+  };
+  addEventListener('pagehide', schweig); document.addEventListener('visibilitychange', () => { if (document.hidden) schweig(); });
+
   /* ---------- Finden, daneben, fertig ---------- */
   const fehl = []; let gesperrt = 0;
   const treffer = (x, y, rand) => { let best = null, d0 = 1e9; for (const u of R0.u) for (const [a, b, w, h] of u.r) { const dx = Math.max(a - x, 0, x - a - w), dy = Math.max(b - y, 0, y - b - h), d = Math.hypot(dx, dy) + (d0 < 1 ? .001 * w * h / 1e4 : 0); if (d <= rand && d < d0) { d0 = d; best = u; } } return best; };
@@ -114,9 +124,9 @@
   const fertig = () => {
     const r = R0, i = R.indexOf(r), t = Z.t[r.id] || 0, naechste = [...R.slice(i + 1), ...R.slice(0, i)].find(x => gef(x).length < 7); zaehl('Raum fertig', r.id); uhrAus();
     setTimeout(() => {
-      if (R0 !== r) return; klang('fertig'); zoomen(1); meld(''); const [wer, was] = T.zeugen[r.id];
-      karte.replaceChildren(el('p', 'ub-kh', fuell(U.fertig, { raum: r.name }) + (t ? ' ' + fuell(U.zeit, { t: dauer(t) }) : '') + (gez(r) ? ' ' + fuell(U.davon, { n: gez(r) }) : '')), el('p', 'ub-ks', fuell(U.aussage, { wer })), el('p', 'ub-kw', was)); const z = el('p', 'ub-kk'), a = el('button', 'btn', naechste ? fuell(U.weiter, { raum: naechste.name }) : U.zum_urteil), b = el('button', 'ub-text', U.ansehen); a.type = b.type = 'button';
-      a.onclick = () => { if (naechste) { zeigen(naechste); hoch(); } else urteil(); }; b.onclick = () => { karte.hidden = true; }; z.append(a, b); karte.append(z); karte.hidden = false; a.focus({ preventScroll: true }); stand();
+      if (R0 !== r) return; klang('fertig'); zoomen(1); meld(''); const [wer, was] = T.zeugen[r.id], zeuge = el('div', 'ub-kz'), ohr = stimme(r.id); zeuge.append(el('p', 'ub-ks', fuell(U.aussage, { wer })), ohr);
+      karte.replaceChildren(el('p', 'ub-kh', fuell(U.fertig, { raum: r.name }) + (t ? ' ' + fuell(U.zeit, { t: dauer(t).replace(/ /g, '\u00a0') }) : '') + (gez(r) ? ' ' + fuell(U.davon, { n: gez(r) }) : '')), zeuge, el('p', 'ub-kw', was)); const z = el('p', 'ub-kk'), a = el('button', 'btn', naechste ? fuell(U.weiter, { raum: naechste.name }) : U.zum_urteil), b = el('button', 'ub-text', U.ansehen); a.type = b.type = 'button';
+      a.onclick = () => { if (naechste) { zeigen(naechste); hoch(); } else urteil(); }; b.onclick = () => { karte.hidden = true; }; z.append(a, b); karte.append(z); karte.hidden = false; a.focus({ preventScroll: true }); stand(); if (Z.hoert && Z.ton) setTimeout(() => { if (ohr.isConnected && !karte.hidden && !rede) ohr.los(); }, 900);
     }, RUHE ? 200 : 1100);
   };
   const hoch = () => { const y = tisch.getBoundingClientRect().top + scrollY - (paar.offsetHeight + 90 > innerHeight || innerWidth < 760 ? 10 : 70); if (scrollY > y || scrollY < y - 260) scrollTo({ top: y, behavior: RUHE ? 'auto' : 'smooth' }); };
@@ -180,16 +190,16 @@
   paar.addEventListener('blur', () => { paar.classList.remove('tastet'); lupeWeg(); });
 
   /* ---------- Knöpfe ---------- */
-  const lupeUm = () => { lupeAn = !lupeAn; Z.lupe = lupeAn ? 1 : 0; sichern(); kn('lupe').setAttribute('aria-pressed', String(lupeAn)); if (!lupeAn) lupeWeg(); }, tonUm = () => { Z.ton = Z.ton ? 0 : 1; sichern(); kn('ton').setAttribute('aria-pressed', String(!!Z.ton)); klang('klick'); };
+  const lupeUm = () => { lupeAn = !lupeAn; Z.lupe = lupeAn ? 1 : 0; sichern(); kn('lupe').setAttribute('aria-pressed', String(lupeAn)); if (!lupeAn) lupeWeg(); }, tonUm = () => { Z.ton = Z.ton ? 0 : 1; sichern(); kn('ton').setAttribute('aria-pressed', String(!!Z.ton)); klang('klick'); if (!Z.ton) schweig(); };
   leiste.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ({ blink: blinken, rat: hinweis, lupe: lupeUm, ton: tonUm, plus: () => zoomen(v.s * 1.6), minus: () => zoomen(v.s / 1.6) })[b.dataset.tat](); });
   kn('lupe').setAttribute('aria-pressed', String(lupeAn)); kn('ton').setAttribute('aria-pressed', String(!!Z.ton));
   reiter.forEach((b, i) => b.addEventListener('click', () => { if (R[i]) { zuBildern(); zeigen(R[i]); if (innerWidth < 760) hoch(); } else if (offen()) { meld(fuell(U.zu, { n: offen() })); b.classList.remove('nein'); void b.offsetWidth; b.classList.add('nein'); } else urteil(); }));
-  const neu = q('[data-tat=neu]', W); let sicher = 0; neu.addEventListener('click', () => { if (Date.now() - sicher > 4000) { sicher = Date.now(); neu.textContent = U.neu_frage; setTimeout(() => { neu.textContent = U.neu; }, 4000); return; } sicher = 0; neu.textContent = U.neu; Z = { v: 1, r: 0, g: {}, t: {}, b: {}, h: {}, f: 0, n: 0, ton: Z.ton, lupe: Z.lupe, ende: 0 }; sichern(); zuBildern(); zeigen(R[0]); hoch(); });
+  const neu = q('[data-tat=neu]', W); let sicher = 0; neu.addEventListener('click', () => { if (Date.now() - sicher > 4000) { sicher = Date.now(); neu.textContent = U.neu_frage; setTimeout(() => { neu.textContent = U.neu; }, 4000); return; } sicher = 0; neu.textContent = U.neu; Z = { v: 1, r: 0, g: {}, t: {}, b: {}, h: {}, f: 0, n: 0, ton: Z.ton, lupe: Z.lupe, hoert: Z.hoert, ende: 0 }; sichern(); zuBildern(); zeigen(R[0]); hoch(); });
 
   /* ---------- Auflösung und übrige Teile kommen aus mehr.js ---------- */
   const laden = n => laden[n] = laden[n] || new Promise((ok, nein) => { const s = document.createElement('script'); s.src = `${B}${n}.js?v=${Q.dataset[n] || 1}`; s.onload = ok; s.onerror = () => { laden[n] = null; nein(); }; document.head.append(s); });
-  const zuBildern = () => { W.classList.remove('am-ende'); stand(); }, urteil = async () => { await laden('mehr'); W.classList.add('am-ende'); karte.hidden = true; stand(); window.UB.urteil(); };
-  window.UB = { q, qa, T, U, l, B, W, R, RUHE, MAUS, Q, el, svg, bild, seiteF, schnitt, dauer, fuell, klang, zaehl, sichern, laden, ringpfad, klemme, zeigen, hoch, zuBildern, mischen, selbst: () => R.reduce((n, r) => n + gef(r).length - gez(r), 0), get Z() { return Z; } };
+  const zuBildern = () => { W.classList.remove('am-ende'); stand(); }, urteil = async () => { await laden('mehr'); schweig(); W.classList.add('am-ende'); karte.hidden = true; stand(); window.UB.urteil(); };
+  window.UB = { q, qa, T, U, l, B, W, R, RUHE, MAUS, Q, el, svg, bild, seiteF, schnitt, dauer, fuell, klang, zaehl, sichern, laden, ringpfad, klemme, zeigen, hoch, zuBildern, mischen, stimme, schweig, selbst: () => R.reduce((n, r) => n + gef(r).length - gez(r), 0), get Z() { return Z; } };
   zeigen(R0, false);
 
   /* ---------- Ausdrucken ---------- */
