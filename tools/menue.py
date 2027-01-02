@@ -10,7 +10,7 @@ from datetime import date
 FASSUNG = 2   # bei jeder Änderung an lp/menue/menue.css oder menue.js hochzählen
 GRUPPEN = (('zusammen', ('zuzweit', 'fern', 'gruppe', 'fest', 'druck', 'plakat', 'zeitung', 'folien', 'jagd')),
            ('raetseln', ('tag', 'flucht', 'schloss', 'sofort', 'raetsel', 'schwer', 'einstein', 'logik', 'geheim', 'sprache', 'rebus', 'suchbild', 'tafel')),
-           ('schenken', ('geschenk', 'siegel', 'falt', 'brief', 'valentin')),
+           ('schenken', ('geschenk', 'siegel', 'falt', 'umschlag', 'brief', 'valentin')),
            ('hoeren', ('hoer', 'hoeren')),
            ('ueber', ('wahr',)))
 SPIEL = {1: 'spiel.html', **{n: f'fall{n}/' for n in range(2, 7)}}
